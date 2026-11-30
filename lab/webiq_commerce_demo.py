@@ -48953,6 +48953,82 @@ def evaluate_live_event_ticketing_r444_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bTailSpendSpotBuyR445PolicyInput:
+    quarterly_split_po_maverick_and_vmf_sprawl_pool_usd: float = 525000.0
+    rolling_14d_split_po_structuring_or_free_text_catalog_bypass: bool = False
+    single_pdf_quote_without_3bid_rfq_or_hr_vendor_coi_match: bool = False
+    one_time_tail_vendor_added_to_permanent_erp_vmf: bool = False
+    rolling_14d_graph_3bid_micro_rfq_and_master_mor_vcn_ready: bool = False
+
+
+def evaluate_b2b_tail_spend_spot_buy_r445_policy(
+    policy_input: B2bTailSpendSpotBuyR445PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_split_po_maverick_and_vmf_sprawl_pool_usd
+        ),
+    )
+    if policy_input.one_time_tail_vendor_added_to_permanent_erp_vmf:
+        return {
+            "status_code": 451,
+            "decision": "ONE_TIME_VENDOR_VMF_SPRAWL_OR_EXCESSIVE_ONBOARDING_COST_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.single_pdf_quote_without_3bid_rfq_or_hr_vendor_coi_match:
+        return {
+            "status_code": 403,
+            "decision": "SINGLE_BID_NO_MICRO_RFQ_OR_EMPLOYEE_COI_SHELL_VENDOR_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.rolling_14d_split_po_structuring_or_free_text_catalog_bypass:
+        return {
+            "status_code": 422,
+            "decision": "PO_SPLITTING_STRUCTURING_EVASION_OR_MAVERICK_CATALOG_BYPASS_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.rolling_14d_graph_3bid_micro_rfq_and_master_mor_vcn_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ROLLING_14D_GRAPH_3BID_MICRO_RFQ_AND_MASTER_MOR_VCN_CONFIRM",
+            "mandate_token": "b2b_tail_spend_spot_buy_r445_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_TAIL_SPEND_AND_SPOT_BUY_AUTHORIZED",
+        "mandate_token": "b2b_tail_spend_spot_buy_r445_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -66442,6 +66518,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_tail_spend_spot_buy_r445_guard = {
+        "authorized_200": evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput()
+        ),
+        "po_splitting_or_catalog_bypass_422": evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput(
+                rolling_14d_split_po_structuring_or_free_text_catalog_bypass=True
+            )
+        ),
+        "single_bid_or_employee_coi_403": evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput(
+                single_pdf_quote_without_3bid_rfq_or_hr_vendor_coi_match=True
+            )
+        ),
+        "zombie_vmf_sprawl_451": evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput(
+                one_time_tail_vendor_added_to_permanent_erp_vmf=True
+            )
+        ),
+        "anti_split_3bid_master_mor_round445_409": evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput(
+                rolling_14d_graph_3bid_micro_rfq_and_master_mor_vcn_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -67015,6 +67117,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_fx_treasury_335th_guard": cross_border_fx_treasury_335th_guard,
         "home_furnishing_white_glove_1440th_guard": home_furnishing_white_glove_1440th_guard,
         "live_event_ticketing_r444_guard": live_event_ticketing_r444_guard,
+        "b2b_tail_spend_spot_buy_r445_guard": b2b_tail_spend_spot_buy_r445_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -95709,6 +95812,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="tix444-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CONTIGUOUS_SEAT_BITMAP_15S_SAFETIX_AND_T3_EVENT_ESCROW_CONFIRM · Mandate: live_event_ticketing_r444_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-tail-spend-spot-buy-micro-rfq-round445-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 长尾零星采购 (Tail Spend &amp; Spot Buy)、自主三家微询价 (3-Bid Micro-RFQ) 与防拆单逃避审批 (Fairmarkit + Coupa vs. SAP Ariba Spot Buy vs. Amazon Business vs. Zip + Globality) 沙盒（🏆 第 445 轮研究重大里程碑！）</div>
+            <div class="finops-sub">Round 445 (#564 · 🏆 Round 445 Major Milestone! · SVG #888 · Sandbox #338 · Test #1,442) · 14天滚动窗口聚合 (成本中心, 供应商/UNSPSC) 拦截连拆 3单逃避 $10k 审批并将自由文本 PR 强制导流至 65折签约目录 (HTTP 422) + 单张 PDF 报价自动转 &gt;=3家盲标微询价并穿透筛查 HR 员工亲属利益冲突 COI (HTTP 403) + 严禁为 &lt;$10k 一次性供应商新建 ERP VMF 僵尸主数据并统一走 Master MoR / 单次虚拟卡 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="tail445-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度连拆 3笔 $9,500 逃避 $10k 审批、放着 65折年框不买野采、单家关联报价水分与新建僵尸供应商风险池 ($)
+            <input type="number" id="tail445-gross-input" value="525000" min="10000" step="5000" oninput="recalcB2bTailSpendSpotBuyR445Sandbox()" />
+          </label>
+          <label>14天滚动防拆单聚合图谱 (Rolling 14-Day Anti-Structuring) 与 65折签约目录强制导流门禁
+            <select id="tail445-split-select" onchange="recalcB2bTailSpendSpotBuyR445Sandbox()">
+              <option value="pass">14d 同部门/同品类累计金额未越界，且手写自由文本 PR 自动匹配替换为签约目录协议价 (合规)</option>
+              <option value="block_422">把 $28,500 拆成 3笔 $9,500 绕过 VP 审批，或放着 $420 年框目录显示器不买手写提单买 $650 零售货 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>单张 PDF 报价自动转 &gt;=3家盲标微询价 (Autonomous 3-Bid Micro-RFQ) 与 HR 利益冲突 (COI) 门禁
+            <select id="tail445-rfq-select" onchange="recalcB2bTailSpendSpotBuyR445Sandbox()">
+              <option value="pass">OCR 解析规格自动邀约 3+ 合格供应商盲标压价 17%，且通过 HR 通讯录零关联校验 (安全)</option>
+              <option value="block_403">仅上传单家高价 PDF 报价未经三方比价直采，或供应商地址/电话与内部员工家庭信息重合 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>零 VMF 僵尸膨胀 (Zero-VMF-Sprawl) 主代采商 (Master Tail-MoR) 与单次即焚虚拟卡结算门禁
+            <select id="tail445-vmf-select" onchange="recalcB2bTailSpendSpotBuyR445Sandbox()">
+              <option value="pass">一次性 &lt;$10k 零星供应商统一经单一 Master MoR 或 PO 绑定单次虚拟卡免建档结算 (合规)</option>
+              <option value="block_451">为 $600 一次性采购花 $1,800 审核成本在 SAP VMF 新建永久供应商主数据留下僵尸户 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>14d 防拆单图谱 + 自主 3-Bid 微询价 + 免建档 Master MoR 状态机
+            <select id="tail445-opt-select" onchange="recalcB2bTailSpendSpotBuyR445Sandbox()">
+              <option value="enabled" selected>启用 14d 防拆单 + 3家盲标微询价 + Master MoR 免建档 (-43% 长尾溢价与建档损耗 / HTTP 409)</option>
+              <option value="disabled">传统单笔阈值与单家报价直采基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度长尾拆单野采与建档风险池</div>
+            <div class="finops-kpi-val" id="tail445-gross-kpi">$525,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净长尾寻源与结算成本</div>
+            <div class="finops-kpi-val" id="tail445-net-kpi">$299,250</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省野采溢价与 VMF 成本</div>
+            <div class="finops-kpi-val" id="tail445-savings-kpi" style="color:#6ee7b7;">$225,750</div>
+          </div>
+        </div>
+        <div id="tail445-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ROLLING_14D_GRAPH_3BID_MICRO_RFQ_AND_MASTER_MOR_VCN_CONFIRM · Mandate: b2b_tail_spend_spot_buy_r445_optim_409
         </div>
       </div>
 
@@ -132541,6 +132700,79 @@ function recalcLiveEventTicketingR444Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_LIVE_EVENT_TICKETING_AUTHORIZED · Mandate: live_event_ticketing_r444_200';
+}}
+
+function recalcB2bTailSpendSpotBuyR445Sandbox() {{
+  const grossInput = document.getElementById('tail445-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '525000'));
+  const splitGate = document.getElementById('tail445-split-select').value;
+  const rfqGate = document.getElementById('tail445-rfq-select').value;
+  const vmfGate = document.getElementById('tail445-vmf-select').value;
+  const optMode = document.getElementById('tail445-opt-select').value;
+
+  const grossKpi = document.getElementById('tail445-gross-kpi');
+  const netKpi = document.getElementById('tail445-net-kpi');
+  const savingsKpi = document.getElementById('tail445-savings-kpi');
+  const statusKpi = document.getElementById('tail445-status-kpi');
+  const banner = document.getElementById('tail445-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (vmfGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 ONE_TIME_VENDOR_VMF_SPRAWL_OR_EXCESSIVE_ONBOARDING_COST_BREACH · Mandate: null';
+    return;
+  }}
+  if (rfqGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SINGLE_BID_NO_MICRO_RFQ_OR_EMPLOYEE_COI_SHELL_VENDOR_VETO · Mandate: null';
+    return;
+  }}
+  if (splitGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PO_SPLITTING_STRUCTURING_EVASION_OR_MAVERICK_CATALOG_BYPASS_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ROLLING_14D_GRAPH_3BID_MICRO_RFQ_AND_MASTER_MOR_VCN_CONFIRM · Mandate: b2b_tail_spend_spot_buy_r445_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_TAIL_SPEND_AND_SPOT_BUY_AUTHORIZED · Mandate: b2b_tail_spend_spot_buy_r445_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

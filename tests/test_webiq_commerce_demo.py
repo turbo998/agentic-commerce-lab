@@ -38765,6 +38765,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_tail_spend_spot_buy_r445_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bTailSpendSpotBuyR445PolicyInput,
+            evaluate_b2b_tail_spend_spot_buy_r445_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_tail_spend_spot_buy_r445_200"
+        )
+
+        split = evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput(
+                rolling_14d_split_po_structuring_or_free_text_catalog_bypass=True
+            )
+        )
+        self.assertEqual(split["status_code"], 422)
+        self.assertEqual(
+            split["decision"],
+            "PO_SPLITTING_STRUCTURING_EVASION_OR_MAVERICK_CATALOG_BYPASS_BREACH",
+        )
+
+        rfq = evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput(
+                single_pdf_quote_without_3bid_rfq_or_hr_vendor_coi_match=True
+            )
+        )
+        self.assertEqual(rfq["status_code"], 403)
+        self.assertEqual(
+            rfq["decision"],
+            "SINGLE_BID_NO_MICRO_RFQ_OR_EMPLOYEE_COI_SHELL_VENDOR_VETO",
+        )
+
+        vmf = evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput(
+                one_time_tail_vendor_added_to_permanent_erp_vmf=True
+            )
+        )
+        self.assertEqual(vmf["status_code"], 451)
+        self.assertEqual(
+            vmf["decision"],
+            "ONE_TIME_VENDOR_VMF_SPRAWL_OR_EXCESSIVE_ONBOARDING_COST_BREACH",
+        )
+
+        optim = evaluate_b2b_tail_spend_spot_buy_r445_policy(
+            B2bTailSpendSpotBuyR445PolicyInput(
+                quarterly_split_po_maverick_and_vmf_sprawl_pool_usd=525000.0,
+                rolling_14d_graph_3bid_micro_rfq_and_master_mor_vcn_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 225750.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 299250.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_tail_spend_spot_buy_r445_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-tail-spend-spot-buy-micro-rfq-round445-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

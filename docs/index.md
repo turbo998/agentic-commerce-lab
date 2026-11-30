@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`563` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`564` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（45 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（69 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（212 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（125 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（126 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（50 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（62 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -368,7 +368,7 @@
 | 212 | **🎟️ 文娱演出、体育赛事与热门景区“防黄牛抢票（`Anti-Scalper Queue`）、`15秒` 动态旋转检票码（`SafeTix`）与演出完结托管（`Event Escrow`）”Agent 选型对比（`Ticketmaster SafeTix + Queue-it` vs. `AXS / SeatGeek` vs. `DICE / Fever` vs. `Cloudflare + Stripe Connect`）、`O(1)` 防单座孤岛位图掩码（`Anti-Stranding Seat Bitmap`）与 `FTC 16 CFR Part 464` 首屏全包价披露、硬件绑定 `15s` 动态旋转 `TOTP` 检票码（过户即吊销旧种子）与 `EMVCo PAR` 限购 4 张及票款冻结至开演完结后 `72h (Curtain_Down + T+3)` 防演出取消主办方跑路净省 43% Agent 架构选型 FAQ** | [中文](live-event-ticketing-safetix-anti-scalper-stranded-seat-escrow-r444-selection-faq.md) · [English](live-event-ticketing-safetix-anti-scalper-stranded-seat-escrow-r444-selection-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（125 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（126 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -499,6 +499,7 @@
 | 123 | **🏆 企业 B2B 配置定价报价（`CPQ`）、商务审单台（`Deal Desk`）与订单转现金（`Quote-to-Cash`）Copilot 选型对比（`Salesforce Revenue Cloud` vs. `Conga CPQ` vs. `PROS Smart CPQ` vs. `DealHub + Stripe Billing` · 🏆 全库第 1,430 项确定性单元测试重大里程碑！）、砍减席位/缩短年限强制自动回退重算阶梯单价并绑定企业版必配实施服务包（`PS >= 15% ACV`）、扣除云算力成本/渠道返点/赠送积分/账期 `WACC` 后强验全要素口袋净毛利（`Pocket Margin >= 28%`）并禁私签随时无责退订条款及多年爬坡合同（`Ramp Deal`）分期映射与 `SAP Simulate` 对齐净省 43% Agent 架构选型 FAQ** | [中文](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-dealhub-pocket-margin-1430th-test-faq.md) · [English](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-dealhub-pocket-margin-1430th-test-faq.en.md) |
 | 124 | **🏆 企业采购费控、可编程按需虚拟卡（`JIT Virtual Cards`）与差旅费用报销审计（`Corporate Spend & T&E Audit`）Agent 选型对比（`Ramp / Brex` vs. `Airbase / Coupa Pay` vs. `SAP Concur + AppZen` vs. `Stripe Issuing + Navan` · 🏆 全库第 555 篇双语决策指南重大里程碑！）、制卡瞬间预冻结 `ERP` 成本中心预算并在 `<100ms ISO 8583` 首刷硬绑定收单商户 `MID` 防公卡串刷、全公司跨员工“公卡流水 vs. 现金贴票”五元组去重并拦截 `AIGC` 合成假小票与无 `NPI` 违规宴请及酒店水单逐行剥离私人酒水/SPA 并对缺 `IRS $75+` 水单超 `48h` 自动停卡净省 43% Agent 架构选型 FAQ** | [中文](corporate-spend-virtual-card-expense-audit-ramp-brex-concur-stripe-issuing-555th-guide-faq.md) · [English](corporate-spend-virtual-card-expense-audit-ramp-brex-concur-stripe-issuing-555th-guide-faq.en.md) |
 | 125 | **🏆 企业 B2B 采购合同全生命周期管理（`CLM`）、AI 条款初审修订（`MSA / SOW Redlining Copilot`）与防自动续约涨价陷阱选型对比（`Icertis ICI` vs. `Ironclad AI` vs. `DocuSign IAM` vs. `Agiloft + Word MCP` · 🏆 第四域 B2B 采购第 125 篇里程碑！）、不信来件修订标记并在服务端对冻结基准版 `Baseline_SHA256` 做全文逐词 `AST Diff` 与固化外部可变 URL、严禁大模型自由造句改写赔偿条款（强制从 GC 预批 `Tier-1/Tier-2` 枚举库替换并锁死数据/IP `3x Super-Cap` 与 `ZDR` 禁训锁）及自动续约涨幅封顶 `<=min(CPI,3%)` + `T-120d` 提前预警与自动直写 `SAP ME11 PIR` 价格表净省 43% Agent 架构选型 FAQ** | [中文](b2b-clm-contract-redlining-icertis-ironclad-docusign-agiloft-ast-diff-125th-b2b-faq.md) · [English](b2b-clm-contract-redlining-icertis-ironclad-docusign-agiloft-ast-diff-125th-b2b-faq.en.md) |
+| 126 | **🏆 企业 B2B 长尾零星采购（`Tail Spend & Spot Buy`）、自主三家微询价（`3-Bid Micro-RFQ`）与防拆单逃避审批（`Anti-Split-PO`）Agent 选型对比（`Fairmarkit + Coupa` vs. `SAP Ariba Spot Buy` vs. `Amazon Business PunchOut` vs. `Zip + Globality` · 🏆 第 445 轮研究重大里程碑！）、`14天` 滚动窗口聚合 `(成本中心, 供应商/UNSPSC)` 拦截连拆 3 单逃避 `$10k` 审批并将自由文本 PR 强制导流至 `65折` 签约目录、单张 PDF 报价自动转 `>=3家` 盲标微询价并穿透筛查 `HR` 员工亲属利益冲突（`COI`）及严禁为 `<$10k` 一次性供应商新建 `ERP VMF` 僵尸主数据（统一走 `Master MoR` / 单次虚拟卡）净省 43% Agent 架构选型 FAQ** | [中文](b2b-tail-spend-spot-buy-micro-rfq-po-splitting-fairmarkit-ariba-round445-faq.md) · [English](b2b-tail-spend-spot-buy-micro-rfq-po-splitting-fairmarkit-ariba-round445-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（50 篇）
