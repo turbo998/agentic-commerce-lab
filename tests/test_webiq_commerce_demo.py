@@ -37836,6 +37836,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "cross-border-mor-vs-sor-ddp-ioss-round430-sandbox", html_zh
         )
 
+    def test_saas_usage_metering_prepaid_credits_550th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasUsageMeteringPrepaidCredits550thPolicyInput,
+            evaluate_saas_usage_metering_prepaid_credits_550th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_saas_usage_metering_prepaid_credits_550th_policy(
+            SaasUsageMeteringPrepaidCredits550thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "saas_metering_x402_550th_guide_200"
+        )
+
+        uuid_err = evaluate_saas_usage_metering_prepaid_credits_550th_policy(
+            SaasUsageMeteringPrepaidCredits550thPolicyInput(
+                duplicate_uuidv7_replayed_or_non_2xx_error_response_billed=True
+            )
+        )
+        self.assertEqual(uuid_err["status_code"], 422)
+        self.assertEqual(
+            uuid_err["decision"],
+            "DUPLICATE_USAGE_EVENT_OR_NON_2XX_ERROR_BILLING_BREACH",
+        )
+
+        fefo = evaluate_saas_usage_metering_prepaid_credits_550th_policy(
+            SaasUsageMeteringPrepaidCredits550thPolicyInput(
+                non_fefo_credit_drawdown_or_runaway_auto_topup_loop_triggered=True
+            )
+        )
+        self.assertEqual(fefo["status_code"], 403)
+        self.assertEqual(
+            fefo["decision"],
+            "NON_FEFO_CREDIT_DRAWDOWN_OR_RUNAWAY_AUTO_TOPUP_VETO",
+        )
+
+        lcm = evaluate_saas_usage_metering_prepaid_credits_550th_policy(
+            SaasUsageMeteringPrepaidCredits550thPolicyInput(
+                sub5_dollar_charged_on_card_rail_or_subcent_truncated_without_lcm=True
+            )
+        )
+        self.assertEqual(lcm["status_code"], 451)
+        self.assertEqual(
+            lcm["decision"],
+            "CARD_FIXED_FEE_EROSION_OR_SUBCENT_TRUNCATION_LOSS_BREACH",
+        )
+
+        optim = evaluate_saas_usage_metering_prepaid_credits_550th_policy(
+            SaasUsageMeteringPrepaidCredits550thPolicyInput(
+                quarterly_bill_shock_subcent_truncation_and_retry_dispute_pool_usd=505000.0,
+                uuidv7_2xx_fefo_breaker_and_x402_lcm_step_alignment_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 217150.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 287850.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_usage_metering_prepaid_credits_550th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-usage-metering-prepaid-credits-550th-guide-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
