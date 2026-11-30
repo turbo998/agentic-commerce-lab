@@ -38296,6 +38296,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "ecommerce-bnpl-installment-klarna-affirm-330th-sandbox", html_zh
         )
 
+    def test_recommerce_trade_in_1435th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RecommerceTradeIn1435thPolicyInput,
+            evaluate_recommerce_trade_in_1435th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_recommerce_trade_in_1435th_policy(
+            RecommerceTradeIn1435thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "recommerce_trade_in_1435th_test_200"
+        )
+
+        imei = evaluate_recommerce_trade_in_1435th_policy(
+            RecommerceTradeIn1435thPolicyInput(
+                imei_gsma_blacklisted_or_icloud_mdm_activation_lock_active=True
+            )
+        )
+        self.assertEqual(imei["status_code"], 422)
+        self.assertEqual(
+            imei["decision"],
+            "IMEI_GSMA_BLACKLIST_OR_ICLOUD_MDM_ACTIVATION_LOCK_BREACH",
+        )
+
+        mirror = evaluate_recommerce_trade_in_1435th_policy(
+            RecommerceTradeIn1435thPolicyInput(
+                static_camera_roll_photo_or_missing_mirror_dynamic_qr_liveness=True
+            )
+        )
+        self.assertEqual(mirror["status_code"], 403)
+        self.assertEqual(
+            mirror["decision"],
+            "STATIC_PHOTO_REPLAY_OR_MISSING_MIRROR_QR_LIVENESS_VETO",
+        )
+
+        claw = evaluate_recommerce_trade_in_1435th_policy(
+            RecommerceTradeIn1435thPolicyInput(
+                prepaid_bin_for_instant_credit_or_forced_regrade_without_return_choice=True
+            )
+        )
+        self.assertEqual(claw["status_code"], 451)
+        self.assertEqual(
+            claw["decision"],
+            "UNSECURED_PREPAID_CLAWBACK_OR_NON_CONSENSUAL_REGRADE_BREACH",
+        )
+
+        optim = evaluate_recommerce_trade_in_1435th_policy(
+            RecommerceTradeIn1435thPolicyInput(
+                quarterly_locked_brick_photo_spoof_and_clawback_default_pool_usd=505000.0,
+                clean_imei_mirror_qr_liveness_and_mit_clawback_collateral_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 217150.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 287850.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("recommerce_trade_in_1435th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "recommerce-trade-in-valuation-clawback-1435th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

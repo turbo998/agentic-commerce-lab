@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`556` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`557` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（45 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（69 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（207 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（208 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（124 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（50 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（61 篇）](#tax-fx-privacy-disputes)
@@ -148,7 +148,7 @@
 | 69 | **🏆 商业智能体“先买后付（`BNPL: Klarna / Affirm / Afterpay`）与消费分期信贷”结账编排选型对比（`Stripe Payment Element` vs. `Adyen BNPL` vs. `Shop Pay Installments` vs. `PayPal Pay Later` · 🏆 第 880 张 SVG 与第 330 个策略沙盒双重大里程碑！）、扣除商户贴息（`MDR 4.5%–6.5%`）后净贡献毛利 `<15%` 自动切换买家付息方案并对多尺码试穿（`Bracketing`）屏蔽 `$0` 首付 `Pay-in-30`、严禁无头爬虫代填 `TILA/FCRA` 贷款协议并强制受控宿主 `A2UI WebView` 交接及退货快递首扫暂停代扣 `14天` 与尾期优先冲销（`Tail-First Re-Amortization`）净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-bnpl-installment-klarna-affirm-afterpay-mdr-margin-webview-330th-sandbox-faq.md) · [English](ecommerce-bnpl-installment-klarna-affirm-afterpay-mdr-margin-webview-330th-sandbox-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（207 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（208 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -361,6 +361,7 @@
 | 205 | **🏆 全渠道零售门店自提（`BOPIS / Curbside`）、门店前置仓发货（`Ship-from-Store`）与分布式订单寻源（`DOM`）选型对比（`Manhattan Active Omni` vs. `Fluent Commerce` vs. `Blue Yonder Luminate` vs. `Shopify POS + Narvar` · 🏆 第 875 张 SVG 与第 325 个策略沙盒双重大里程碑！）、区分后仓 `UHF-RFID` 与开放展厅安全库存缓冲（`>=3件`）防被散客买走导致 `22%` 缺货砍单、提货扫码才实扣 `Capture`（5天逾期自动 `0420` 冲正）与 `30s TOTP` 动态码防跑腿盗领及拆单包裹上限（`Max_Splits <= 2`）净省 43% Agent 架构选型 FAQ** | [中文](omnichannel-dom-bopis-ship-from-store-manhattan-fluent-blueyonder-shopify-325th-sandbox-faq.md) · [English](omnichannel-dom-bopis-ship-from-store-manhattan-fluent-blueyonder-shopify-325th-sandbox-faq.en.md) |
 | 206 | **🛒 生鲜商超即时零售与餐饮外卖（`Instant Grocery & QSR Delivery`）Agent 选型对比（`Instacart Carrot Platform` vs. `Uber Direct / DoorDash Drive` vs. `Toast / Olo KDS` vs. `VusionGroup ESL`）、非标称重商品（`Catch-Weight` 鲜肉果蔬）`+15%` 预授权缓冲与 `GS1 DataBar` 单次净额实扣封顶防二次补扣被银行拒付、`FDA 九大过敏原 / 清真 / 素食` 零容忍缺货平替锁（换大牌按原低价保体验）与 `USDA SNAP/EBT` 福利卡双轨分账及后厨点火（`KDS_FIRED`）撤单熔断与打包台出餐封签克重（`Scale-to-Seal ±5%`）防假少装净省 43% Agent 架构选型 FAQ** | [中文](grocery-qsr-instant-delivery-catch-weight-allergen-substitution-kds-cutoff-r434-selection-faq.md) · [English](grocery-qsr-instant-delivery-catch-weight-allergen-substitution-kds-cutoff-r434-selection-faq.en.md) |
 | 207 | **🏆 零售电商动态调价、竞品实时买贵必赔（`Price Match Guarantee`）与防促销码折上折穿仓 Agent 选型对比（`Competera / Intelligence Node` vs. `Prisync / Minderest` vs. `Talon.One / Voucherify` vs. `Shopify Functions + Microsoft Web IQ` · 🏆 第 435 轮研究重大里程碑！）、废除看买家截图退差价并强制服务端 `Web IQ /v3/browse` 核验竞品 `14位 GTIN + 全新自营现货 + 含运费总价`、硬锁品牌最低广告限价（`MAP Floor`）与 `>=18%` 贡献毛利底线防机器人螺旋降价及买贵跟价与优惠码硬互斥、购后价保严按实付净额（`Net_Paid_Cents`）计算差额净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-dynamic-repricing-price-match-promo-stacking-competera-talonone-webiq-round435-faq.md) · [English](ecommerce-dynamic-repricing-price-match-promo-stacking-competera-talonone-webiq-round435-faq.en.md) |
+| 208 | **🏆 3C 数码、奢侈品与汽车“以旧换新及二手循环电商（`Trade-In & Recommerce`）”智能估价与差额追回 Agent 选型对比（`Trove / Recurate` vs. `Assurant / Likewize` vs. `Back Market / Phobio` vs. `Aura Blockchain DPP` · 🏆 全库第 1,435 项确定性单元测试重大里程碑！）、授信前强制核验 `GSMA` 被盗挂失库与 `iCloud / MDM` 激活锁关闭（`FMI=OFF`）及高奢 `DPP NFC` 真品证书、对镜自拍动态旋转会话二维码（`Mirror-Selfie Dynamic QR`）与端侧电池/触控自检防网图骗取高估价及先行抵扣屏蔽预付卡 `BIN`、绑定 `21天 CIT-to-MIT` 差额追回令并赋予到仓降级 `72h` 包邮退回权净省 43% Agent 架构选型 FAQ** | [中文](recommerce-trade-in-valuation-activation-lock-clawback-trove-assurant-dpp-1435th-test-faq.md) · [English](recommerce-trade-in-valuation-activation-lock-clawback-trove-assurant-dpp-1435th-test-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（124 篇）
