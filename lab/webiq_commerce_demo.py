@@ -47129,6 +47129,82 @@ def evaluate_b2b_rfq_sourcing_contract_redline_round420_policy(
     }
 
 
+@dataclass(frozen=True)
+class CrossBorderMultilingualCsRma540thPolicyInput:
+    quarterly_intransit_double_loss_ftid_fraud_and_return_freight_pool_usd: float = 490000.0
+    order_canceled_or_refunded_without_wms_pick_lock_or_while_in_transit: bool = False
+    carrier_scale_weight_mismatch_or_keep_it_exceeds_annual_par_cap: bool = False
+    promotional_bonus_exchange_credit_cashed_out_on_secondary_return: bool = False
+    wms_locked_weight_verified_split_ledger_exchange_retention_ready: bool = False
+
+
+def evaluate_cross_border_multilingual_cs_rma_540th_policy(
+    policy_input: CrossBorderMultilingualCsRma540thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_intransit_double_loss_ftid_fraud_and_return_freight_pool_usd
+        ),
+    )
+    if policy_input.promotional_bonus_exchange_credit_cashed_out_on_secondary_return:
+        return {
+            "status_code": 451,
+            "decision": "BONUS_EXCHANGE_CREDIT_SECONDARY_RETURN_CASHOUT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.carrier_scale_weight_mismatch_or_keep_it_exceeds_annual_par_cap:
+        return {
+            "status_code": 403,
+            "decision": "FTID_SCALE_WEIGHT_MISMATCH_OR_KEEP_IT_ABUSE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.order_canceled_or_refunded_without_wms_pick_lock_or_while_in_transit:
+        return {
+            "status_code": 422,
+            "decision": "UNVERIFIED_WMS_PICK_LOCK_OR_IN_TRANSIT_PREMATURE_REFUND_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.wms_locked_weight_verified_split_ledger_exchange_retention_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "WMS_LOCKED_WEIGHT_VERIFIED_SPLIT_LEDGER_EXCHANGE_CONFIRM",
+            "mandate_token": "cross_border_cs_rma_540th_guide_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_CROSS_BORDER_CS_RMA_AUTHORIZED",
+        "mandate_token": "cross_border_cs_rma_540th_guide_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -63994,6 +64070,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    cross_border_multilingual_cs_rma_540th_guard = {
+        "authorized_200": evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput()
+        ),
+        "unverified_wms_or_intransit_refund_422": evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput(
+                order_canceled_or_refunded_without_wms_pick_lock_or_while_in_transit=True
+            )
+        ),
+        "ftid_weight_or_keepit_abuse_403": evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput(
+                carrier_scale_weight_mismatch_or_keep_it_exceeds_annual_par_cap=True
+            )
+        ),
+        "bonus_credit_cashout_451": evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput(
+                promotional_bonus_exchange_credit_cashed_out_on_secondary_return=True
+            )
+        ),
+        "wms_locked_exchange_retention_409": evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput(
+                wms_locked_weight_verified_split_ledger_exchange_retention_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -64543,6 +64645,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "ecommerce_ai_shopping_stylist_cross_category_guard": ecommerce_ai_shopping_stylist_cross_category_guard,
         "ota_travel_planning_ndc_rebooking_uet_guard": ota_travel_planning_ndc_rebooking_uet_guard,
         "b2b_rfq_sourcing_contract_redline_round420_guard": b2b_rfq_sourcing_contract_redline_round420_guard,
+        "cross_border_multilingual_cs_rma_540th_guard": cross_border_multilingual_cs_rma_540th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -91893,6 +91996,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rfqclm-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 LANDED_TCO_SERVER_AST_REDLINE_AND_ERP_PIR_SYNC_CONFIRM · Mandate: b2b_rfq_clm_round420_milestone_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="cross-border-multilingual-cs-rma-540th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 跨境电商多语种智能客服、发货前 WMS 互斥锁与逆向退换货 RMA (Gorgias vs. Zendesk + Loop vs. Intercom Fin + Narvar vs. Agentforce) 沙盒（🏆 全库第 540 篇双语决策指南重大里程碑！）</div>
+            <div class="finops-sub">Round 421 (#540 · 🏆 540th Bilingual SA Guide Major Milestone! · SVG #864 · Sandbox #314 · Test #1,418) · 撤单/改址强制同步获取海外仓 3PL WMS Pick-Hold 回执且在途包裹未确认拦截严禁退现防钱货两空 (HTTP 422) + 快递分拣台秤克重核验 (±15%) 防 15g 空信封 FTID 骗退且 Keep-It 严守净值&lt;0 与 365d/1次硬顶 (HTTP 403) + 115% 换货红利金本金/赠金双账本隔离防二次退货套现 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="cbrma-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度在途误退款致钱货两空、15g 空信封 FTID 假退货、换货赠金二次退现与跨国逆向空运运费损耗池 ($)
+            <input type="number" id="cbrma-gross-input" value="490000" min="10000" step="5000" oninput="recalcCrossBorderMultilingualCsRma540thSandbox()" />
+          </label>
+          <label>撤单/改址 3PL WMS 同步冻结握手 (Pick-Lock) 与在途包裹 (IN_TRANSIT) 禁退现金门禁
+            <select id="cbrma-wms-select" onchange="recalcCrossBorderMultilingualCsRma540thSandbox()">
+              <option value="pass">同步拿到 3PL WMS 冻结回执才撤单；在途包裹未确认快递拦截严禁直接退现 (安全)</option>
+              <option value="block_422">仓库已贴单出库或包裹正处于 IN_TRANSIT 运输途中，AI 客服直接点全额退款致钱货两空 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>快递分拣中心台秤克重核验 (Anti-FTID ±15%) 与仅退款免寄回 (Keep-It) 365天1次门禁
+            <select id="cbrma-ftid-select" onchange="recalcCrossBorderMultilingualCsRma540thSandbox()">
+              <option value="pass">分拣实测克重与 SKU 标准重偏差 &lt;=15% 且 Keep-It 满足残值&lt;运费及 365d/1次上限 (合规)</option>
+              <option value="block_403">黑产寄 15g 空纸巾退 850g 大衣触发秒退，或换号无限白嫖 Keep-It 仅退款 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>115% 换货红利金“实付本金 vs. 不可提现赠金”双账本物理隔离门禁
+            <select id="cbrma-bonus-select" onchange="recalcCrossBorderMultilingualCsRma540thSandbox()">
+              <option value="pass">本金 ($100) 与换货奖励 ($15) 分轨记账，二次退货最多退回原实付本金 (安全)</option>
+              <option value="block_451">买家拿 $115 换货额度买新货后立刻二次退货，将 $15 免费赠金套现回信用卡 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>以换代退即时换码 (Instant Exchange) + 本地集运仓重售与 99% 关税退税 (Duty Drawback) 编排
+            <select id="cbrma-opt-select" onchange="recalcCrossBorderMultilingualCsRma540thSandbox()">
+              <option value="enabled" selected>启用 WMS 同步锁 + 分拣称重防伪 + 44% 以换代退与集运退税 (-43% 售后损耗 / HTTP 409)</option>
+              <option value="disabled">仅执行基础售后工单问答基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度钱货两空与逆向运费风险池</div>
+            <div class="finops-kpi-val" id="cbrma-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净售后与逆向成本</div>
+            <div class="finops-kpi-val" id="cbrma-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回换货营收与防诈止损</div>
+            <div class="finops-kpi-val" id="cbrma-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="cbrma-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 WMS_LOCKED_WEIGHT_VERIFIED_SPLIT_LEDGER_EXCHANGE_CONFIRM · Mandate: cross_border_cs_rma_540th_guide_optim_409
         </div>
       </div>
 
@@ -126973,6 +127132,79 @@ function recalcB2bRfqSourcingContractRedlineCopilotSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_RFQ_AND_CONTRACT_REDLINE_AUTHORIZED · Mandate: b2b_rfq_clm_round420_milestone_200';
+}}
+
+function recalcCrossBorderMultilingualCsRma540thSandbox() {{
+  const grossInput = document.getElementById('cbrma-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const wmsGate = document.getElementById('cbrma-wms-select').value;
+  const ftidGate = document.getElementById('cbrma-ftid-select').value;
+  const bonusGate = document.getElementById('cbrma-bonus-select').value;
+  const optMode = document.getElementById('cbrma-opt-select').value;
+
+  const grossKpi = document.getElementById('cbrma-gross-kpi');
+  const netKpi = document.getElementById('cbrma-net-kpi');
+  const savingsKpi = document.getElementById('cbrma-savings-kpi');
+  const statusKpi = document.getElementById('cbrma-status-kpi');
+  const banner = document.getElementById('cbrma-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (bonusGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 BONUS_EXCHANGE_CREDIT_SECONDARY_RETURN_CASHOUT_BREACH · Mandate: null';
+    return;
+  }}
+  if (ftidGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 FTID_SCALE_WEIGHT_MISMATCH_OR_KEEP_IT_ABUSE_VETO · Mandate: null';
+    return;
+  }}
+  if (wmsGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNVERIFIED_WMS_PICK_LOCK_OR_IN_TRANSIT_PREMATURE_REFUND_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 WMS_LOCKED_WEIGHT_VERIFIED_SPLIT_LEDGER_EXCHANGE_CONFIRM · Mandate: cross_border_cs_rma_540th_guide_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_CROSS_BORDER_CS_RMA_AUTHORIZED · Mandate: cross_border_cs_rma_540th_guide_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

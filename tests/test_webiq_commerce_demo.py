@@ -37179,6 +37179,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "b2b-rfq-sourcing-contract-redline-copilot-sandbox", html_zh
         )
 
+    def test_cross_border_multilingual_cs_rma_540th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderMultilingualCsRma540thPolicyInput,
+            evaluate_cross_border_multilingual_cs_rma_540th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "cross_border_cs_rma_540th_guide_200"
+        )
+
+        wms_leak = evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput(
+                order_canceled_or_refunded_without_wms_pick_lock_or_while_in_transit=True
+            )
+        )
+        self.assertEqual(wms_leak["status_code"], 422)
+        self.assertEqual(
+            wms_leak["decision"],
+            "UNVERIFIED_WMS_PICK_LOCK_OR_IN_TRANSIT_PREMATURE_REFUND_BREACH",
+        )
+
+        ftid = evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput(
+                carrier_scale_weight_mismatch_or_keep_it_exceeds_annual_par_cap=True
+            )
+        )
+        self.assertEqual(ftid["status_code"], 403)
+        self.assertEqual(
+            ftid["decision"],
+            "FTID_SCALE_WEIGHT_MISMATCH_OR_KEEP_IT_ABUSE_VETO",
+        )
+
+        bonus = evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput(
+                promotional_bonus_exchange_credit_cashed_out_on_secondary_return=True
+            )
+        )
+        self.assertEqual(bonus["status_code"], 451)
+        self.assertEqual(
+            bonus["decision"],
+            "BONUS_EXCHANGE_CREDIT_SECONDARY_RETURN_CASHOUT_BREACH",
+        )
+
+        optim = evaluate_cross_border_multilingual_cs_rma_540th_policy(
+            CrossBorderMultilingualCsRma540thPolicyInput(
+                quarterly_intransit_double_loss_ftid_fraud_and_return_freight_pool_usd=490000.0,
+                wms_locked_weight_verified_split_ledger_exchange_retention_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_multilingual_cs_rma_540th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-multilingual-cs-rma-540th-guide-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
