@@ -49257,6 +49257,82 @@ def evaluate_creator_affiliate_marketing_1445th_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bTradeCreditFactoringR449PolicyInput:
+    quarterly_impersonation_bustout_and_dso_factoring_pool_usd: float = 530000.0
+    lookalike_domain_impersonation_or_unregistered_shipto_dock: bool = False
+    full_cycle_unbilled_exposure_exceeded_or_past_due_over_15d: bool = False
+    duplicate_invoice_double_pledge_or_unverified_pod_advance: bool = False
+    dnb_dock_lock_full_cycle_exposure_and_pod_t1_factoring_ready: bool = False
+
+
+def evaluate_b2b_trade_credit_factoring_r449_policy(
+    policy_input: B2bTradeCreditFactoringR449PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_impersonation_bustout_and_dso_factoring_pool_usd
+        ),
+    )
+    if policy_input.duplicate_invoice_double_pledge_or_unverified_pod_advance:
+        return {
+            "status_code": 451,
+            "decision": "INVOICE_DOUBLE_PLEDGE_FRAUD_OR_UNVERIFIED_POD_FACTORING_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.full_cycle_unbilled_exposure_exceeded_or_past_due_over_15d:
+        return {
+            "status_code": 403,
+            "decision": "FULL_CYCLE_CREDIT_LIMIT_EXCEEDED_OR_PAST_DUE_DSO_HOLD_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.lookalike_domain_impersonation_or_unregistered_shipto_dock:
+        return {
+            "status_code": 422,
+            "decision": "B2B_CORPORATE_IMPERSONATION_OR_UNREGISTERED_SHIPTO_DOCK_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.dnb_dock_lock_full_cycle_exposure_and_pod_t1_factoring_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DNB_DOCK_LOCK_FULL_CYCLE_EXPOSURE_AND_POD_T1_FACTORING_CONFIRM",
+            "mandate_token": "b2b_trade_credit_factoring_r449_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_TRADE_CREDIT_AND_FACTORING_AUTHORIZED",
+        "mandate_token": "b2b_trade_credit_factoring_r449_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -66850,6 +66926,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_trade_credit_factoring_r449_guard = {
+        "authorized_200": evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput()
+        ),
+        "impersonation_or_unregistered_dock_422": evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput(
+                lookalike_domain_impersonation_or_unregistered_shipto_dock=True
+            )
+        ),
+        "unbilled_exposure_or_past_due_dso_403": evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput(
+                full_cycle_unbilled_exposure_exceeded_or_past_due_over_15d=True
+            )
+        ),
+        "double_pledge_or_unverified_pod_451": evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput(
+                duplicate_invoice_double_pledge_or_unverified_pod_advance=True
+            )
+        ),
+        "dock_locked_full_exposure_t1_factored_r449_409": evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput(
+                dnb_dock_lock_full_cycle_exposure_and_pod_t1_factoring_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -67427,6 +67529,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agentic_otel_pci_gdpr_565th_guard": agentic_otel_pci_gdpr_565th_guard,
         "b2b_saas_csm_expansion_340th_guard": b2b_saas_csm_expansion_340th_guard,
         "creator_affiliate_marketing_1445th_guard": creator_affiliate_marketing_1445th_guard,
+        "b2b_trade_credit_factoring_r449_guard": b2b_trade_credit_factoring_r449_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -96345,6 +96448,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="aff1445-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SERVER_STAND_DOWN_SIVT_VERIFIED_AND_VPOD_30D_NET_ESCROW_CONFIRM · Mandate: creator_affiliate_marketing_1445th_test_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-trade-credit-net30-factoring-r449-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">💳 企业 B2B 贸易赊销账期核保 (Net-30 / Net-60)、防冒名名企骗货 (KYB) 与无追索权保理 (Balance / Hokodo / Mondu vs. Resolve / TreviPay vs. Allianz Trade vs. Stripe + Middesk) 策略沙盒</div>
+            <div class="finops-sub">Round 449 (#568 · SVG #892 · Sandbox #342 · Test #1,446) · 强验企业官方唯一主域名与对公网银并将赊销收货地址锁定在邓白氏 D&amp;B 注册仓库月台防高仿域名骗货 (HTTP 422) + 实时累加 (已开票 AR + 已发未开票 + 在途 PO) 全口径敞口并对逾期 &gt;15d 自动停供/在途拦截 (HTTP 403) + 发票 SHA-256 全局留置权防一票双押并凭签名 eBOL/POD 执行 T+1 无追索权放款 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="trc449-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度高仿域名冒用名企 EIN 申请 Net-30 寄往自提柜骗货、趁未开票空档超额 3倍爆仓与 54天 DSO 坏账风险池 ($)
+            <input type="number" id="trc449-gross-input" value="530000" min="10000" step="5000" oninput="recalcB2bTradeCreditFactoringR449Sandbox()" />
+          </label>
+          <label>防冒名对公网银核身 (Anti-Spoof KYB) 与邓白氏注册收货月台白名单 (D&amp;B Registered Dock Lock) 门禁
+            <select id="trc449-dock-select" onchange="recalcB2bTradeCreditFactoringR449Sandbox()">
+              <option value="pass">通过官方主域名 DMARC 与 Plaid 对公网银校验，且收货地址命中 D&amp;B 注册仓库月台 (合规)</option>
+              <option value="block_422">骗子注册 @walmart-buy.com 填公开 EIN 秒批 $80k 账期，把电脑寄往郊区自助储物柜洗劫 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>含已发货未开票 (Shipped-Unbilled) 的全口径信用敞口与逾期 &gt;15天停供/在途停运门禁
+            <select id="trc449-exp-select" onchange="recalcB2bTradeCreditFactoringR449Sandbox()">
+              <option value="pass">实时累加 (Invoiced_AR + Shipped_Unbilled + Open_PO) &lt;= 授信额，且无 &gt;15天逾期账单 (安全)</option>
+              <option value="block_403">因月底才开票漏算已发未开票货值，被濒临破产买家一周连下 3单超额 270% 提货爆仓 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>发票 SHA-256 全局留置权防双押 (Anti-Double-Pledge) 与凭签名 eBOL/POD 执行 T+1 无追索权放款门禁
+            <select id="trc449-pod-select" onchange="recalcB2bTradeCreditFactoringR449Sandbox()">
+              <option value="pass">全局发票哈希唯一无重复质押，且凭买方月台签名 eBOL/POD 在 T+1 释放无追索权全款 (合规)</option>
+              <option value="block_451">卖家将同一张 $120k 发票向两家机构重复质押融资，或未验签收单提前放款遭拒付 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>注册月台锁 + 全口径实时敞口 + 凭 POD 无追索权 T+1 保理状态机
+            <select id="trc449-opt-select" onchange="recalcB2bTradeCreditFactoringR449Sandbox()">
+              <option value="enabled" selected>启用 D&amp;B 月台锁 + 全口径敞口 + 凭 POD T+1 无追索权保理 (-43% 赊销坏账与资金损耗 / HTTP 409)</option>
+              <option value="disabled">传统查公开税号放行与月底算账基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度冒名骗货与赊销坏账风险池</div>
+            <div class="finops-kpi-val" id="trc449-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净保理贴现与核保成本</div>
+            <div class="finops-kpi-val" id="trc449-net-kpi">$302,100</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省坏账损失与 DSO 资金费</div>
+            <div class="finops-kpi-val" id="trc449-savings-kpi" style="color:#6ee7b7;">$227,900</div>
+          </div>
+        </div>
+        <div id="trc449-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DNB_DOCK_LOCK_FULL_CYCLE_EXPOSURE_AND_POD_T1_FACTORING_CONFIRM · Mandate: b2b_trade_credit_factoring_r449_optim_409
         </div>
       </div>
 
@@ -133469,6 +133628,79 @@ function recalcCreatorAffiliateMarketing1445thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CREATOR_AND_AFFILIATE_MARKETING_AUTHORIZED · Mandate: creator_affiliate_marketing_1445th_test_200';
+}}
+
+function recalcB2bTradeCreditFactoringR449Sandbox() {{
+  const grossInput = document.getElementById('trc449-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const dockGate = document.getElementById('trc449-dock-select').value;
+  const expGate = document.getElementById('trc449-exp-select').value;
+  const podGate = document.getElementById('trc449-pod-select').value;
+  const optMode = document.getElementById('trc449-opt-select').value;
+
+  const grossKpi = document.getElementById('trc449-gross-kpi');
+  const netKpi = document.getElementById('trc449-net-kpi');
+  const savingsKpi = document.getElementById('trc449-savings-kpi');
+  const statusKpi = document.getElementById('trc449-status-kpi');
+  const banner = document.getElementById('trc449-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (podGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 INVOICE_DOUBLE_PLEDGE_FRAUD_OR_UNVERIFIED_POD_FACTORING_BREACH · Mandate: null';
+    return;
+  }}
+  if (expGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 FULL_CYCLE_CREDIT_LIMIT_EXCEEDED_OR_PAST_DUE_DSO_HOLD_VETO · Mandate: null';
+    return;
+  }}
+  if (dockGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 B2B_CORPORATE_IMPERSONATION_OR_UNREGISTERED_SHIPTO_DOCK_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DNB_DOCK_LOCK_FULL_CYCLE_EXPOSURE_AND_POD_T1_FACTORING_CONFIRM · Mandate: b2b_trade_credit_factoring_r449_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_TRADE_CREDIT_AND_FACTORING_AUTHORIZED · Mandate: b2b_trade_credit_factoring_r449_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

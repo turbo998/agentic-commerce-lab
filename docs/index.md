@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`567` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`568` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（45 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（69 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（213 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（126 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（127 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（51 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（63 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -369,7 +369,7 @@
 | 213 | **🏆 跨境网红达人带货与联盟营销（`Creator & Affiliate Marketing`）智能寻源、反优惠券插件截胡归因（`Anti-Poaching`）与退货期满释放托管（`Post-Return Escrow`）Agent 选型对比（`impact.com` vs. `Partnerize / CJ` vs. `GRIN / CreatorIQ` vs. `TikTok Shop Affiliate` · 🏆 全库第 1,445 项确定性单元测试重大里程碑！）、服务端锁死首发种草达人 `Primary_Creator_ID` 对结账最后 3秒找券浏览器插件执行 `Stand-Down` 并屏蔽泄露通用码 `WELCOME10` 计佣、强验达人评论信息熵与假粉率 `SIVT <=15%`、禁抢投品牌商标词 `TM+` 并核实 `FTC 16 CFR Part 255 #ad` 披露及佣金冻结至“妥投 + 30天退货窗关闭（`vPOD+30d`）”按净货值打款防自买自退骗佣净省 43% Agent 架构选型 FAQ** | [中文](creator-affiliate-marketing-impact-partnerize-grin-anti-poaching-escrow-1445th-test-faq.md) · [English](creator-affiliate-marketing-impact-partnerize-grin-anti-poaching-escrow-1445th-test-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（126 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（127 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -501,6 +501,7 @@
 | 124 | **🏆 企业采购费控、可编程按需虚拟卡（`JIT Virtual Cards`）与差旅费用报销审计（`Corporate Spend & T&E Audit`）Agent 选型对比（`Ramp / Brex` vs. `Airbase / Coupa Pay` vs. `SAP Concur + AppZen` vs. `Stripe Issuing + Navan` · 🏆 全库第 555 篇双语决策指南重大里程碑！）、制卡瞬间预冻结 `ERP` 成本中心预算并在 `<100ms ISO 8583` 首刷硬绑定收单商户 `MID` 防公卡串刷、全公司跨员工“公卡流水 vs. 现金贴票”五元组去重并拦截 `AIGC` 合成假小票与无 `NPI` 违规宴请及酒店水单逐行剥离私人酒水/SPA 并对缺 `IRS $75+` 水单超 `48h` 自动停卡净省 43% Agent 架构选型 FAQ** | [中文](corporate-spend-virtual-card-expense-audit-ramp-brex-concur-stripe-issuing-555th-guide-faq.md) · [English](corporate-spend-virtual-card-expense-audit-ramp-brex-concur-stripe-issuing-555th-guide-faq.en.md) |
 | 125 | **🏆 企业 B2B 采购合同全生命周期管理（`CLM`）、AI 条款初审修订（`MSA / SOW Redlining Copilot`）与防自动续约涨价陷阱选型对比（`Icertis ICI` vs. `Ironclad AI` vs. `DocuSign IAM` vs. `Agiloft + Word MCP` · 🏆 第四域 B2B 采购第 125 篇里程碑！）、不信来件修订标记并在服务端对冻结基准版 `Baseline_SHA256` 做全文逐词 `AST Diff` 与固化外部可变 URL、严禁大模型自由造句改写赔偿条款（强制从 GC 预批 `Tier-1/Tier-2` 枚举库替换并锁死数据/IP `3x Super-Cap` 与 `ZDR` 禁训锁）及自动续约涨幅封顶 `<=min(CPI,3%)` + `T-120d` 提前预警与自动直写 `SAP ME11 PIR` 价格表净省 43% Agent 架构选型 FAQ** | [中文](b2b-clm-contract-redlining-icertis-ironclad-docusign-agiloft-ast-diff-125th-b2b-faq.md) · [English](b2b-clm-contract-redlining-icertis-ironclad-docusign-agiloft-ast-diff-125th-b2b-faq.en.md) |
 | 126 | **🏆 企业 B2B 长尾零星采购（`Tail Spend & Spot Buy`）、自主三家微询价（`3-Bid Micro-RFQ`）与防拆单逃避审批（`Anti-Split-PO`）Agent 选型对比（`Fairmarkit + Coupa` vs. `SAP Ariba Spot Buy` vs. `Amazon Business PunchOut` vs. `Zip + Globality` · 🏆 第 445 轮研究重大里程碑！）、`14天` 滚动窗口聚合 `(成本中心, 供应商/UNSPSC)` 拦截连拆 3 单逃避 `$10k` 审批并将自由文本 PR 强制导流至 `65折` 签约目录、单张 PDF 报价自动转 `>=3家` 盲标微询价并穿透筛查 `HR` 员工亲属利益冲突（`COI`）及严禁为 `<$10k` 一次性供应商新建 `ERP VMF` 僵尸主数据（统一走 `Master MoR` / 单次虚拟卡）净省 43% Agent 架构选型 FAQ** | [中文](b2b-tail-spend-spot-buy-micro-rfq-po-splitting-fairmarkit-ariba-round445-faq.md) · [English](b2b-tail-spend-spot-buy-micro-rfq-po-splitting-fairmarkit-ariba-round445-faq.en.md) |
+| 127 | **💳 企业 B2B 贸易赊销账期核保（`Net-30 / Net-60 Trade Credit`）、防冒名名企骗货（`Anti-Impersonation KYB`）与无追索权保理（`Non-Recourse Factoring`）Agent 选型对比（`Balance / Hokodo / Mondu` vs. `Resolve / TreviPay` vs. `Allianz Trade / Coface` vs. `Stripe Invoicing + Middesk`）、强验官方唯一主域名与对公网银并将赊销收货地址锁定在邓白氏 `D&B` 注册仓库月台防高仿域名骗货、实时累加 `(已开票 AR + 已发未开票 + 在途 PO)` 全口径敞口并对逾期 `>15d` 自动停供/在途拦截及发票 `SHA-256` 全局留置权防双押与凭签名 `eBOL/POD` 执行 `T+1` 无追索权放款净省 43% Agent 架构选型 FAQ** | [中文](b2b-trade-credit-net30-underwriting-non-recourse-factoring-balance-hokodo-r449-faq.md) · [English](b2b-trade-credit-net30-underwriting-non-recourse-factoring-balance-hokodo-r449-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（51 篇）

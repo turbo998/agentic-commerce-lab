@@ -39034,6 +39034,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_trade_credit_factoring_r449_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bTradeCreditFactoringR449PolicyInput,
+            evaluate_b2b_trade_credit_factoring_r449_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_trade_credit_factoring_r449_200"
+        )
+
+        dock = evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput(
+                lookalike_domain_impersonation_or_unregistered_shipto_dock=True
+            )
+        )
+        self.assertEqual(dock["status_code"], 422)
+        self.assertEqual(
+            dock["decision"],
+            "B2B_CORPORATE_IMPERSONATION_OR_UNREGISTERED_SHIPTO_DOCK_BREACH",
+        )
+
+        exp = evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput(
+                full_cycle_unbilled_exposure_exceeded_or_past_due_over_15d=True
+            )
+        )
+        self.assertEqual(exp["status_code"], 403)
+        self.assertEqual(
+            exp["decision"],
+            "FULL_CYCLE_CREDIT_LIMIT_EXCEEDED_OR_PAST_DUE_DSO_HOLD_VETO",
+        )
+
+        pod = evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput(
+                duplicate_invoice_double_pledge_or_unverified_pod_advance=True
+            )
+        )
+        self.assertEqual(pod["status_code"], 451)
+        self.assertEqual(
+            pod["decision"],
+            "INVOICE_DOUBLE_PLEDGE_FRAUD_OR_UNVERIFIED_POD_FACTORING_BREACH",
+        )
+
+        optim = evaluate_b2b_trade_credit_factoring_r449_policy(
+            B2bTradeCreditFactoringR449PolicyInput(
+                quarterly_impersonation_bustout_and_dso_factoring_pool_usd=530000.0,
+                dnb_dock_lock_full_cycle_exposure_and_pod_t1_factoring_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_trade_credit_factoring_r449_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-trade-credit-net30-factoring-r449-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
