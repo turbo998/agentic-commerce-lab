@@ -22191,6 +22191,1722 @@
       "independently_reproduced": false
     }
   },
+  "ecommerce_ai_shopping_stylist_cross_category_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_AI_SHOPPING_STYLIST_BUNDLE_AUTHORIZED",
+      "mandate_token": "ai_stylist_bundle_1415th_test_200",
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 460000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "target_size_oos_or_split_422": {
+      "status_code": 422,
+      "decision": "OUTFIT_BUNDLE_TARGET_SIZE_OOS_OR_EXCESSIVE_SPLIT_SHIP_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 460000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "pim_incompatibility_403": {
+      "status_code": 403,
+      "decision": "PIM_SPEC_OR_INGREDIENT_INCOMPATIBILITY_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 460000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "negative_margin_filler_451": {
+      "status_code": 451,
+      "decision": "NEGATIVE_MARGIN_THRESHOLD_FILLER_ARBITRAGE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 460000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "one_tap_compatible_outfit_409": {
+      "status_code": 409,
+      "decision": "IN_SIZE_PIM_VERIFIED_ONE_TAP_CART_HYDRATION_CONFIRM",
+      "mandate_token": "ai_stylist_bundle_1415th_test_optim_409",
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 262200.0,
+      "quarterly_savings_usd": 197800.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "ota_travel_planning_ndc_rebooking_uet_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_OTA_NDC_TRAVEL_REBOOKING_AUTHORIZED",
+      "mandate_token": "ota_ndc_rebook_uet_r419_200",
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 510000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "cancel_before_hold_422": {
+      "status_code": 422,
+      "decision": "DESTRUCTIVE_CANCEL_BEFORE_NEW_INVENTORY_HOLD_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 510000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "irrops_invol_or_noshow_403": {
+      "status_code": 403,
+      "decision": "IRROPS_INVOL_WAIVER_MISMATCH_OR_HOTEL_NOSHOW_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 510000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "stranded_uet_credit_451": {
+      "status_code": 451,
+      "decision": "UNUSED_ETICKET_CREDIT_BYPASSED_FRESH_CARD_SPEND_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 510000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ndc_reshop_uet_recycled_409": {
+      "status_code": 409,
+      "decision": "NDC_HOLD_BEFORE_CANCEL_INVOL_WAIVER_AND_UET_FEFO_CONFIRM",
+      "mandate_token": "ota_ndc_rebook_uet_r419_optim_409",
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 290700.0,
+      "quarterly_savings_usd": 219300.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "b2b_rfq_sourcing_contract_redline_round420_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_B2B_RFQ_AND_CONTRACT_REDLINE_AUTHORIZED",
+      "mandate_token": "b2b_rfq_clm_round420_milestone_200",
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 540000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "unnormalized_incoterms_422": {
+      "status_code": 422,
+      "decision": "UNNORMALIZED_INCOTERMS_RAW_QUOTE_COMPARISON_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 540000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "silent_msa_edit_or_poison_pill_403": {
+      "status_code": 403,
+      "decision": "SILENT_CONTRACT_EDIT_OR_UNCAPPED_LIABILITY_POISON_PILL_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 540000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "unsynced_erp_pir_451": {
+      "status_code": 451,
+      "decision": "UNSYNCED_CONTRACT_RATE_CARD_ERP_PIR_SAVINGS_LEAK_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 540000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "landed_tco_ast_pir_synced_409": {
+      "status_code": 409,
+      "decision": "LANDED_TCO_SERVER_AST_REDLINE_AND_ERP_PIR_SYNC_CONFIRM",
+      "mandate_token": "b2b_rfq_clm_round420_milestone_optim_409",
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 307800.0,
+      "quarterly_savings_usd": 232200.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "cross_border_multilingual_cs_rma_540th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_CROSS_BORDER_CS_RMA_AUTHORIZED",
+      "mandate_token": "cross_border_cs_rma_540th_guide_200",
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "unverified_wms_or_intransit_refund_422": {
+      "status_code": 422,
+      "decision": "UNVERIFIED_WMS_PICK_LOCK_OR_IN_TRANSIT_PREMATURE_REFUND_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ftid_weight_or_keepit_abuse_403": {
+      "status_code": 403,
+      "decision": "FTID_SCALE_WEIGHT_MISMATCH_OR_KEEP_IT_ABUSE_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "bonus_credit_cashout_451": {
+      "status_code": 451,
+      "decision": "BONUS_EXCHANGE_CREDIT_SECONDARY_RETURN_CASHOUT_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "wms_locked_exchange_retention_409": {
+      "status_code": 409,
+      "decision": "WMS_LOCKED_WEIGHT_VERIFIED_SPLIT_LEDGER_EXCHANGE_CONFIRM",
+      "mandate_token": "cross_border_cs_rma_540th_guide_optim_409",
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 279300.0,
+      "quarterly_savings_usd": 210700.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "saas_churn_retention_smart_dunning_315th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_SAAS_RETENTION_AND_DUNNING_AUTHORIZED",
+      "mandate_token": "saas_retention_dunning_315th_sandbox_200",
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 520000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "sleeping_dog_or_coupon_gaming_422": {
+      "status_code": 422,
+      "decision": "SLEEPING_DOG_WAKEUP_OR_SAVE_COUPON_GAMING_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 520000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ftc_click_to_cancel_violation_403": {
+      "status_code": 403,
+      "decision": "FTC_CLICK_TO_CANCEL_ASYMMETRIC_DARK_PATTERN_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 520000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "hard_decline_or_day1_dunning_451": {
+      "status_code": 451,
+      "decision": "HARD_DECLINE_EXCESSIVE_RETRY_OR_DAY1_DUNNING_WAKEUP_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 520000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "uplift_pause_silent_dunning_409": {
+      "status_code": 409,
+      "decision": "CAUSAL_UPLIFT_PAUSE_FIRST_AND_VAU_SILENT_DUNNING_CONFIRM",
+      "mandate_token": "saas_retention_dunning_315th_sandbox_optim_409",
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 296400.0,
+      "quarterly_savings_usd": 223600.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_E2E_CART_FSM_AND_ERP_SAGA_AUTHORIZED",
+      "mandate_token": "e2e_cart_fsm_erp_saga_1420th_test_200",
+      "gross_quarterly_pool_usd": 550000.0,
+      "net_Execution_cost_usd": 550000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "cart_hash_drift_or_expired_ttl_422": {
+      "status_code": 422,
+      "decision": "CART_FSM_CHECKOUT_HASH_DRIFT_OR_EXPIRED_QUOTE_TTL_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 550000.0,
+      "net_Execution_cost_usd": 550000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "inchat_yes_or_sod_violation_403": {
+      "status_code": 403,
+      "decision": "UNVERIFIED_INCHAT_TEXT_HITL_OR_SOD_SELF_APPROVAL_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 550000.0,
+      "net_Execution_cost_usd": 550000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "blind_504_retry_or_premature_capture_451": {
+      "status_code": 451,
+      "decision": "BLIND_504_RETRY_DUPLICATE_ORDER_OR_PREMATURE_CAPTURE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 550000.0,
+      "net_Execution_cost_usd": 550000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "four_step_erp_saga_confirmed_409": {
+      "status_code": 409,
+      "decision": "FIVE_STATE_CART_FSM_FIDO2_SOD_AND_FOUR_STEP_ERP_SAGA_CONFIRM",
+      "mandate_token": "e2e_cart_fsm_erp_saga_1420th_test_optim_409",
+      "gross_quarterly_pool_usd": 550000.0,
+      "net_Execution_cost_usd": 313500.0,
+      "quarterly_savings_usd": 236500.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "agent_payment_checkout_five_protocols_r424_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_AGENT_PAYMENT_FIVE_PROTOCOLS_AUTHORIZED",
+      "mandate_token": "agent_pay_5proto_r424_200",
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 530000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "shared_token_or_raw_pan_403": {
+      "status_code": 403,
+      "decision": "RAW_PAN_EXPOSURE_OR_SHARED_MULTI_SELLER_TOKEN_DRAIN_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 530000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "unlinked_mit_3ds_deadlock_422": {
+      "status_code": 422,
+      "decision": "UNLINKED_MIT_MISSING_CIT_TRACE_ID_3DS2_DEADLOCK_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 530000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "drift_corridor_or_unswept_vcn_451": {
+      "status_code": 451,
+      "decision": "MCC_DRIFT_CORRIDOR_MISMATCH_OR_UNSWEPT_VCN_FLOAT_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 530000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "five_rail_waterfall_routed_409": {
+      "status_code": 409,
+      "decision": "FIVE_RAIL_WATERFALL_PER_SELLER_TOKEN_AND_CIT_TRACE_CONFIRM",
+      "mandate_token": "agent_pay_5proto_r424_optim_409",
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 302100.0,
+      "quarterly_savings_usd": 227900.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "commercial_web_grounding_five_engines_r425_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_COMMERCIAL_WEB_GROUNDING_FIVE_ENGINES_AUTHORIZED",
+      "mandate_token": "web_grounding_5engine_round425_200",
+      "gross_quarterly_pool_usd": 470000.0,
+      "net_Execution_cost_usd": 470000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "stale_cache_or_gtin_mismatch_422": {
+      "status_code": 422,
+      "decision": "STALE_SEARCH_CACHE_OR_GTIN_VARIANT_MISMATCH_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 470000.0,
+      "net_Execution_cost_usd": 470000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "dom_injection_or_entity_confusion_403": {
+      "status_code": 403,
+      "decision": "INDIRECT_DOM_PROMPT_INJECTION_OR_ENTITY_CONFUSION_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 470000.0,
+      "net_Execution_cost_usd": 470000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "unfiltered_fullpage_token_bloat_451": {
+      "status_code": 451,
+      "decision": "UNFILTERED_FULL_PAGE_SCRAPE_TOKEN_EXPLOSION_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 470000.0,
+      "net_Execution_cost_usd": 470000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "five_engine_85_15_funnel_verified_409": {
+      "status_code": 409,
+      "decision": "FIVE_ENGINE_85_15_FUNNEL_LIVE_GTIN_AND_DOM_SANITIZER_CONFIRM",
+      "mandate_token": "web_grounding_5engine_round425_optim_409",
+      "gross_quarterly_pool_usd": 470000.0,
+      "net_Execution_cost_usd": 267900.0,
+      "quarterly_savings_usd": 202100.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "commercial_agent_platform_545th_guide_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_COMMERCIAL_AGENT_PLATFORM_545TH_AUTHORIZED",
+      "mandate_token": "agent_platform_545th_guide_200",
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 495000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "shared_admin_rls_or_dlp_403": {
+      "status_code": 403,
+      "decision": "SHARED_ADMIN_CREDENTIAL_RLS_BYPASS_OR_DLP_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 495000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "stateless_lowcode_partial_write_422": {
+      "status_code": 422,
+      "decision": "STATELESS_LOW_CODE_MULTI_SYSTEM_PARTIAL_WRITE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 495000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "public_chitchat_pack_burn_451": {
+      "status_code": 451,
+      "decision": "UNFILTERED_PUBLIC_ANONYMOUS_CHITCHAT_PACK_BURN_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 495000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "front_store_back_factory_545th_409": {
+      "status_code": 409,
+      "decision": "FRONT_STORE_OBO_AND_BACK_FACTORY_FOUNDRY_MCP_SAGA_CONFIRM",
+      "mandate_token": "agent_platform_545th_guide_optim_409",
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 282150.0,
+      "quarterly_savings_usd": 212850.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "marketplace_split_settlement_320th_sandbox_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_MARKETPLACE_SPLIT_SETTLEMENT_AUTHORIZED",
+      "mandate_token": "marketplace_split_320th_sandbox_200",
+      "gross_quarterly_pool_usd": 560000.0,
+      "net_Execution_cost_usd": 560000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "premature_payout_without_vpod_403": {
+      "status_code": 403,
+      "decision": "PREMATURE_SELLER_PAYOUT_WITHOUT_VPOD_OR_ROLLING_RESERVE_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 560000.0,
+      "net_Execution_cost_usd": 560000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "penny_drift_or_unlicensed_fbo_422": {
+      "status_code": 422,
+      "decision": "SPLIT_LEDGER_PENNY_DRIFT_OR_UNLICENSED_FBO_POOLING_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 560000.0,
+      "net_Execution_cost_usd": 560000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "unreversed_transfer_or_negative_balance_451": {
+      "status_code": 451,
+      "decision": "UNREVERSED_SELLER_TRANSFER_OR_UNRECOVERED_NEGATIVE_BALANCE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 560000.0,
+      "net_Execution_cost_usd": 560000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "vpod_hamilton_clawback_320th_409": {
+      "status_code": 409,
+      "decision": "VPOD_ESCROW_HAMILTON_CONSERVATION_AND_CLAWBACK_CONFIRM",
+      "mandate_token": "marketplace_split_320th_sandbox_optim_409",
+      "gross_quarterly_pool_usd": 560000.0,
+      "net_Execution_cost_usd": 319200.0,
+      "quarterly_savings_usd": 240800.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "ecommerce_chargeback_visa_ce30_1425th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_CHARGEBACK_CE30_AND_RDR_DEFENSE_AUTHORIZED",
+      "mandate_token": "chargeback_ce30_rdr_1425th_test_200",
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 485000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "rdr_oms_double_refund_422": {
+      "status_code": 422,
+      "decision": "RDR_ETHOCA_OMS_DOUBLE_REFUND_RACE_CONDITION_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 485000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "incomplete_ce30_proof_403": {
+      "status_code": 403,
+      "decision": "INCOMPLETE_VISA_CE30_TWO_OF_FOUR_EVIDENCE_REPRESENTMENT_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 485000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "negative_ev_or_vamp_breach_451": {
+      "status_code": 451,
+      "decision": "NEGATIVE_EV_DISPUTE_FIGHT_OR_VISA_VAMP_THRESHOLD_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 485000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ce30_rdr_mutex_ev_routed_409": {
+      "status_code": 409,
+      "decision": "RDR_OMS_MUTEX_CE30_COMPILER_AND_NET_EV_VAMP_ROUTER_CONFIRM",
+      "mandate_token": "chargeback_ce30_rdr_1425th_test_optim_409",
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 276450.0,
+      "quarterly_savings_usd": 208550.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "b2b_ap_three_way_match_r429_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_B2B_AP_THREE_WAY_MATCH_AUTHORIZED",
+      "mandate_token": "b2b_ap_3way_match_r429_200",
+      "gross_quarterly_pool_usd": 570000.0,
+      "net_Execution_cost_usd": 570000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "uom_or_unreceived_grn_422": {
+      "status_code": 422,
+      "decision": "BASE_UOM_CONVERSION_MISMATCH_OR_UNRECEIVED_GRN_OVERPAY_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 570000.0,
+      "net_Execution_cost_usd": 570000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "bec_iban_hijack_403": {
+      "status_code": 403,
+      "decision": "BEC_INVOICE_BANK_ACCOUNT_TAMPER_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 570000.0,
+      "net_Execution_cost_usd": 570000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "duplicate_invoice_or_missed_2_10_451": {
+      "status_code": 451,
+      "decision": "CROSS_CHANNEL_DUPLICATE_INVOICE_OR_MISSED_2_10_DISCOUNT_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 570000.0,
+      "net_Execution_cost_usd": 570000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "touchless_base_uom_early_pay_409": {
+      "status_code": 409,
+      "decision": "BASE_UOM_3WAY_MATCH_READONLY_VMF_AND_EARLY_PAY_CONFIRM",
+      "mandate_token": "b2b_ap_3way_match_r429_optim_409",
+      "gross_quarterly_pool_usd": 570000.0,
+      "net_Execution_cost_usd": 324900.0,
+      "quarterly_savings_usd": 245100.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "cross_border_mor_vs_sor_round430_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_CROSS_BORDER_MOR_SOR_TAX_AUTHORIZED",
+      "mandate_token": "cross_border_mor_sor_round430_200",
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ddu_refusal_or_6digit_hs_422": {
+      "status_code": 422,
+      "decision": "UNPAID_DDU_DOORSTEP_REFUSAL_OR_6DIGIT_HS_UNDERVALUATION_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ioss_gross_or_fake_vies_403": {
+      "status_code": 403,
+      "decision": "IOSS_PRE_DISCOUNT_GROSS_DECLARATION_OR_INVALID_VIES_VAT_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "mor_sor_misrouting_451": {
+      "status_code": 451,
+      "decision": "MOR_SOR_COST_INFLECTION_MISROUTING_OR_NEXUS_EXPOSURE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "hybrid_ddp_ioss_routed_409": {
+      "status_code": 409,
+      "decision": "GUARANTEED_DDP_NET_IOSS_AND_HYBRID_MOR_SOR_ROUTER_CONFIRM",
+      "mandate_token": "cross_border_mor_sor_round430_optim_409",
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 293550.0,
+      "quarterly_savings_usd": 221450.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "saas_usage_metering_prepaid_credits_550th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_SAAS_USAGE_METERING_AND_X402_AUTHORIZED",
+      "mandate_token": "saas_metering_x402_550th_guide_200",
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 505000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "duplicate_or_5xx_billing_422": {
+      "status_code": 422,
+      "decision": "DUPLICATE_USAGE_EVENT_OR_NON_2XX_ERROR_BILLING_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 505000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "non_fefo_or_runaway_topup_403": {
+      "status_code": 403,
+      "decision": "NON_FEFO_CREDIT_DRAWDOWN_OR_RUNAWAY_AUTO_TOPUP_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 505000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "card_fixed_fee_or_subcent_truncation_451": {
+      "status_code": 451,
+      "decision": "CARD_FIXED_FEE_EROSION_OR_SUBCENT_TRUNCATION_LOSS_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 505000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "uuidv7_fefo_x402_550th_409": {
+      "status_code": 409,
+      "decision": "UUIDV7_2XX_FEFO_BREAKER_AND_X402_LCM_STEP_CONFIRM",
+      "mandate_token": "saas_metering_x402_550th_guide_optim_409",
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 287850.0,
+      "quarterly_savings_usd": 217150.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "omnichannel_dom_bopis_sfs_325th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_OMNICHANNEL_DOM_BOPIS_SFS_AUTHORIZED",
+      "mandate_token": "omnichannel_dom_bopis_325th_sandbox_200",
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 535000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "phantom_floor_short_pick_422": {
+      "status_code": 422,
+      "decision": "PHANTOM_DISPLAY_FLOOR_STOCK_SHORT_PICK_CANCEL_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 535000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "static_qr_or_premature_capture_403": {
+      "status_code": 403,
+      "decision": "STATIC_QR_SCREENSHOT_MULE_PICKUP_OR_PREMATURE_CAPTURE_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 535000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "excessive_split_parcel_bleed_451": {
+      "status_code": 451,
+      "decision": "EXCESSIVE_SHIP_FROM_STORE_SPLIT_PARCEL_MARGIN_WIPEOUT_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 535000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "buffered_totp_profit_dom_325th_409": {
+      "status_code": 409,
+      "decision": "FLOOR_BUFFER_TOTP_CAPTURE_ON_PICKUP_AND_PROFIT_DOM_CONFIRM",
+      "mandate_token": "omnichannel_dom_bopis_325th_sandbox_optim_409",
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 304950.0,
+      "quarterly_savings_usd": 230050.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "b2b_cpq_deal_desk_1430th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_B2B_CPQ_AND_DEAL_DESK_AUTHORIZED",
+      "mandate_token": "b2b_cpq_deal_desk_1430th_test_200",
+      "gross_quarterly_pool_usd": 545000.0,
+      "net_Execution_cost_usd": 545000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "tier_drop_or_missing_ps_422": {
+      "status_code": 422,
+      "decision": "VOLUME_TIER_DROP_GAMING_OR_MISSING_MANDATORY_PS_ATTACH_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 545000.0,
+      "net_Execution_cost_usd": 545000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "pocket_margin_or_side_letter_403": {
+      "status_code": 403,
+      "decision": "POCKET_MARGIN_WATERFALL_FLOOR_OR_ASC606_SIDE_LETTER_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 545000.0,
+      "net_Execution_cost_usd": 545000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ramp_or_erp_drift_451": {
+      "status_code": 451,
+      "decision": "MULTI_YEAR_RAMP_MISBILLING_OR_CRM_ERP_PRICE_DRIFT_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 545000.0,
+      "net_Execution_cost_usd": 545000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "pocket_margin_ramp_synced_1430th_409": {
+      "status_code": 409,
+      "decision": "BRACKET_REPRICE_POCKET_MARGIN_AND_ERP_RAMP_SYNC_CONFIRM",
+      "mandate_token": "b2b_cpq_deal_desk_1430th_test_optim_409",
+      "gross_quarterly_pool_usd": 545000.0,
+      "net_Execution_cost_usd": 310650.0,
+      "quarterly_savings_usd": 234350.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "grocery_qsr_catch_weight_kds_r434_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_GROCERY_AND_QSR_DELIVERY_AUTHORIZED",
+      "mandate_token": "grocery_qsr_catch_weight_kds_r434_200",
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "catch_weight_or_scale_overcharge_422": {
+      "status_code": 422,
+      "decision": "CATCH_WEIGHT_EXACT_PREAUTH_OR_OVER_15PCT_SCALE_CAPTURE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "allergen_or_snap_ebt_403": {
+      "status_code": 403,
+      "decision": "ALLERGEN_DIETARY_SUBSTITUTION_CONFLICT_OR_SNAP_EBT_INELIGIBLE_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "kds_fired_or_seal_weight_451": {
+      "status_code": 451,
+      "decision": "POST_KDS_FIRED_FREE_CANCEL_OR_UNVERIFIED_MISSING_ITEM_REFUND_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "catch_weight_allergen_kds_safe_r434_409": {
+      "status_code": 409,
+      "decision": "CATCH_WEIGHT_CUSHION_ALLERGEN_SAFE_SUB_AND_KDS_SEAL_SCALE_CONFIRM",
+      "mandate_token": "grocery_qsr_catch_weight_kds_r434_optim_409",
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 279300.0,
+      "quarterly_savings_usd": 210700.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "ecommerce_repricing_price_match_r435_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_DYNAMIC_REPRICING_AND_PRICE_MATCH_AUTHORIZED",
+      "mandate_token": "ecommerce_repricing_price_match_r435_200",
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "screenshot_or_gtin_oos_422": {
+      "status_code": 422,
+      "decision": "UNVERIFIED_SCREENSHOT_PRICE_MATCH_OR_GTIN_OOS_MISMATCH_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "map_floor_or_price_spiral_403": {
+      "status_code": 403,
+      "decision": "MAP_POLICY_FLOOR_OR_BOT_PRICE_SPIRAL_CIRCUIT_BREAKER_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "promo_stack_or_gross_delta_451": {
+      "status_code": 451,
+      "decision": "PROMO_STACKING_DOUBLE_DIP_OR_GROSS_PRICE_PROTECTION_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "webiq_gtin_map_exclusive_r435_409": {
+      "status_code": 409,
+      "decision": "WEBIQ_LIVE_GTIN_MAP_FLOOR_AND_NET_PAID_EXCLUSIVITY_CONFIRM",
+      "mandate_token": "ecommerce_repricing_price_match_r435_optim_409",
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 293550.0,
+      "quarterly_savings_usd": 221450.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "corporate_spend_vcn_audit_555th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_CORPORATE_SPEND_AND_TE_AUDIT_AUTHORIZED",
+      "mandate_token": "corporate_spend_vcn_audit_555th_guide_200",
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 460000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "vcn_mid_or_budget_encumbrance_422": {
+      "status_code": 422,
+      "decision": "VCN_MERCHANT_MID_MISMATCH_OR_UNENCUMBERED_ERP_BUDGET_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 460000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "cross_rail_double_dip_or_aigc_403": {
+      "status_code": 403,
+      "decision": "CROSS_RAIL_CARD_CASH_DOUBLE_DIP_OR_SYNTHETIC_RECEIPT_FCPA_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 460000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "folio_personal_or_irs75_missing_451": {
+      "status_code": 451,
+      "decision": "UNITEMIZED_HOTEL_FOLIO_PERSONAL_SPEND_OR_IRS75_MISSING_RECEIPT_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 460000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "jit_vcn_dedup_folio_split_555th_409": {
+      "status_code": 409,
+      "decision": "JIT_VCN_MID_LOCK_CROSS_RAIL_DEDUP_AND_FOLIO_CARVEOUT_CONFIRM",
+      "mandate_token": "corporate_spend_vcn_audit_555th_guide_optim_409",
+      "gross_quarterly_pool_usd": 460000.0,
+      "net_Execution_cost_usd": 262200.0,
+      "quarterly_savings_usd": 197800.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "ecommerce_bnpl_installment_330th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_BNPL_INSTALLMENT_ORCHESTRATION_AUTHORIZED",
+      "mandate_token": "ecommerce_bnpl_installment_330th_sandbox_200",
+      "gross_quarterly_pool_usd": 480000.0,
+      "net_Execution_cost_usd": 480000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "mdr_margin_or_bracketing_422": {
+      "status_code": 422,
+      "decision": "BNPL_MDR_MARGIN_FLOOR_EROSION_OR_BRACKETING_ZERO_DOWN_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 480000.0,
+      "net_Execution_cost_usd": 480000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "headless_loan_or_requires_action_403": {
+      "status_code": 403,
+      "decision": "UNCONTROLLED_HEADLESS_BNPL_LOAN_SCRAPING_OR_REQUIRES_ACTION_LEAK_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 480000.0,
+      "net_Execution_cost_usd": 480000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "autopay_or_reamortization_451": {
+      "status_code": 451,
+      "decision": "BNPL_IN_TRANSIT_AUTOPAY_OR_PARTIAL_RETURN_REAMORTIZATION_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 480000.0,
+      "net_Execution_cost_usd": 480000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "mdr_safe_webview_tail_amortized_330th_409": {
+      "status_code": 409,
+      "decision": "MDR_MARGIN_STEERING_CONTROLLED_WEBVIEW_AND_TAIL_REAMORTIZATION_CONFIRM",
+      "mandate_token": "ecommerce_bnpl_installment_330th_sandbox_optim_409",
+      "gross_quarterly_pool_usd": 480000.0,
+      "net_Execution_cost_usd": 273600.0,
+      "quarterly_savings_usd": 206400.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "recommerce_trade_in_1435th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_RECOMMERCE_AND_TRADE_IN_AUTHORIZED",
+      "mandate_token": "recommerce_trade_in_1435th_test_200",
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 505000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "imei_blacklist_or_activation_lock_422": {
+      "status_code": 422,
+      "decision": "IMEI_GSMA_BLACKLIST_OR_ICLOUD_MDM_ACTIVATION_LOCK_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 505000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "static_photo_or_missing_mirror_qr_403": {
+      "status_code": 403,
+      "decision": "STATIC_PHOTO_REPLAY_OR_MISSING_MIRROR_QR_LIVENESS_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 505000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "prepaid_clawback_or_forced_regrade_451": {
+      "status_code": 451,
+      "decision": "UNSECURED_PREPAID_CLAWBACK_OR_NON_CONSENSUAL_REGRADE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 505000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "clean_imei_mirror_qr_clawback_1435th_409": {
+      "status_code": 409,
+      "decision": "CLEAN_IMEI_MIRROR_QR_LIVENESS_AND_MIT_CLAWBACK_CONFIRM",
+      "mandate_token": "recommerce_trade_in_1435th_test_optim_409",
+      "gross_quarterly_pool_usd": 505000.0,
+      "net_Execution_cost_usd": 287850.0,
+      "quarterly_savings_usd": 217150.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "b2b_clm_redline_125th_b2b_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_B2B_CLM_AND_CONTRACT_REDLINING_AUTHORIZED",
+      "mandate_token": "b2b_clm_redline_125th_b2b_200",
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 520000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "silent_edit_or_mutable_url_422": {
+      "status_code": 422,
+      "decision": "SILENT_UNMARKED_AST_DIFF_OR_MUTABLE_URL_PRECEDENCE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 520000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "freeform_clause_or_missing_zdr_403": {
+      "status_code": 403,
+      "decision": "UNAPPROVED_FREEFORM_CLAUSE_OR_MISSING_SUPERCAP_ZDR_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 520000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "evergreen_trap_or_erp_unsynced_451": {
+      "status_code": 451,
+      "decision": "UNCAPPED_EVERGREEN_RENEWAL_OR_UNSYNCED_ERP_RATE_CARD_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 520000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ast_diff_playbook_erp_synced_125th_b2b_409": {
+      "status_code": 409,
+      "decision": "BASELINE_AST_DIFF_PLAYBOOK_ENUM_AND_ERP_PIR_SYNC_CONFIRM",
+      "mandate_token": "b2b_clm_redline_125th_b2b_optim_409",
+      "gross_quarterly_pool_usd": 520000.0,
+      "net_Execution_cost_usd": 296400.0,
+      "quarterly_savings_usd": 223600.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "retail_media_network_rmn_r440_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_RETAIL_MEDIA_NETWORK_BIDDING_AUTHORIZED",
+      "mandate_token": "retail_media_network_rmn_r440_200",
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 535000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "lost_buybox_or_broken_size_422": {
+      "status_code": 422,
+      "decision": "LOST_BUY_BOX_OR_BROKEN_CORE_SIZE_CURVE_AD_BURN_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 535000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "branded_cannibalization_or_low_iroas_403": {
+      "status_code": 403,
+      "decision": "BRANDED_SEARCH_CANNIBALIZATION_OR_LOW_CAUSAL_IROAS_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 535000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "negative_net_poas_or_midnight_drain_451": {
+      "status_code": 451,
+      "decision": "NEGATIVE_POST_RETURN_NET_POAS_OR_MIDNIGHT_BUDGET_DRAIN_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 535000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "buybox_iroas_net_poas_round440_409": {
+      "status_code": 409,
+      "decision": "SUB60S_BUYBOX_PAUSE_CAUSAL_IROAS_AND_NET_POAS_DAYPARTING_CONFIRM",
+      "mandate_token": "retail_media_network_rmn_r440_optim_409",
+      "gross_quarterly_pool_usd": 535000.0,
+      "net_Execution_cost_usd": 304950.0,
+      "quarterly_savings_usd": 230050.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "ecommerce_subscription_box_560th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_SUBSCRIPTION_BOX_AND_AUTO_REPLENISHMENT_AUTHORIZED",
+      "mandate_token": "ecommerce_subscription_box_560th_guide_200",
+      "gross_quarterly_pool_usd": 475000.0,
+      "net_Execution_cost_usd": 475000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "first_box_hit_and_run_or_gift_422": {
+      "status_code": 422,
+      "decision": "FIRST_BOX_35PCT_DISCOUNT_HIT_AND_RUN_OR_GIFT_ABUSE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 475000.0,
+      "net_Execution_cost_usd": 475000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "silent_charge_or_missing_skip_swap_403": {
+      "status_code": 403,
+      "decision": "SILENT_AUTO_CHARGE_WITHOUT_T3D_NOTICE_OR_MISSING_SKIP_SWAP_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 475000.0,
+      "net_Execution_cost_usd": 475000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "child_sku_oos_or_mit_decline_451": {
+      "status_code": 451,
+      "decision": "SUBSCRIPTION_BOX_CHILD_OOS_POST_CHARGE_STALL_OR_MIT_RETRY_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 475000.0,
+      "net_Execution_cost_usd": 475000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "ladder_t3d_skip_bom_checked_560th_409": {
+      "status_code": 409,
+      "decision": "ESCALATING_LADDER_T3D_MAGIC_SKIP_SWAP_AND_PREBILL_BOM_ATP_CONFIRM",
+      "mandate_token": "ecommerce_subscription_box_560th_guide_optim_409",
+      "gross_quarterly_pool_usd": 475000.0,
+      "net_Execution_cost_usd": 270750.0,
+      "quarterly_savings_usd": 204250.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "cross_border_fx_treasury_335th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_CROSS_BORDER_FX_TREASURY_AUTHORIZED",
+      "mandate_token": "cross_border_fx_treasury_335th_sandbox_200",
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 510000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "iso4217_exponent_or_dcc_422": {
+      "status_code": 422,
+      "decision": "ISO4217_MINOR_UNIT_EXPONENT_100X_BUG_OR_PREDATORY_DCC_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 510000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "double_fx_or_unpinned_refund_403": {
+      "status_code": 403,
+      "decision": "FORCED_DOUBLE_FX_ROUNDTRIP_CONVERSION_OR_UNPINNED_REFUND_FX_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 510000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "weekend_spread_or_swift_short_pay_451": {
+      "status_code": 451,
+      "decision": "WEEKEND_FX_ILLIQUIDITY_SPREAD_OR_ISO20022_SHORT_PAY_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 510000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "like_for_like_netted_golden_fx_335th_409": {
+      "status_code": 409,
+      "decision": "LIKE_FOR_LIKE_VIBAN_NETTING_ISO4217_LOCK_AND_UTC_OVERLAP_CONFIRM",
+      "mandate_token": "cross_border_fx_treasury_335th_sandbox_optim_409",
+      "gross_quarterly_pool_usd": 510000.0,
+      "net_Execution_cost_usd": 290700.0,
+      "quarterly_savings_usd": 219300.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "home_furnishing_white_glove_1440th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_HEAVY_GOODS_AND_WHITE_GLOVE_AUTHORIZED",
+      "mandate_token": "home_furnishing_white_glove_1440th_test_200",
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 540000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "pathway_clearance_or_hookup_422": {
+      "status_code": 422,
+      "decision": "PATHWAY_DOORWAY_CLEARANCE_FAILURE_OR_MISSING_APPLIANCE_HOOKUP_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 540000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "post_cut_mto_or_sturdy_act_403": {
+      "status_code": 403,
+      "decision": "POST_FABRIC_CUT_MTO_FREE_CANCEL_OR_STURDY_ACT_NONCOMPLIANCE_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 540000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "missing_pod_photos_or_ltl_return_451": {
+      "status_code": 451,
+      "decision": "MISSING_WHITE_GLOVE_PRE_POST_PHOTOS_OR_UNNECESSARY_LTL_RETURN_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 540000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "pathway_mto_white_glove_1440th_409": {
+      "status_code": 409,
+      "decision": "PATHWAY_VERIFIED_MTO_CUTOFF_AND_PHOTO_POD_REPAIR_TRIAGE_CONFIRM",
+      "mandate_token": "home_furnishing_white_glove_1440th_test_optim_409",
+      "gross_quarterly_pool_usd": 540000.0,
+      "net_Execution_cost_usd": 307800.0,
+      "quarterly_savings_usd": 232200.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "live_event_ticketing_r444_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_LIVE_EVENT_TICKETING_AUTHORIZED",
+      "mandate_token": "live_event_ticketing_r444_200",
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 495000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "orphan_seat_or_ftc_drip_fee_422": {
+      "status_code": 422,
+      "decision": "ORPHAN_SINGLE_SEAT_STRANDING_OR_FTC_PART464_DRIP_PRICING_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 495000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "static_pdf_or_scalper_markup_403": {
+      "status_code": 403,
+      "decision": "STATIC_SCREENSHOT_BARCODE_OR_UNCAPPED_SCALPER_RESALE_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 495000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "pre_event_payout_or_unrefunded_cancel_451": {
+      "status_code": 451,
+      "decision": "PRE_EVENT_UNBONDED_PROMOTER_PAYOUT_OR_CANCELED_SHOW_REFUND_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 495000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "bitmap_safetix_escrow_r444_409": {
+      "status_code": 409,
+      "decision": "CONTIGUOUS_SEAT_BITMAP_15S_SAFETIX_AND_T3_EVENT_ESCROW_CONFIRM",
+      "mandate_token": "live_event_ticketing_r444_optim_409",
+      "gross_quarterly_pool_usd": 495000.0,
+      "net_Execution_cost_usd": 282150.0,
+      "quarterly_savings_usd": 212850.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "b2b_tail_spend_spot_buy_r445_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_B2B_TAIL_SPEND_AND_SPOT_BUY_AUTHORIZED",
+      "mandate_token": "b2b_tail_spend_spot_buy_r445_200",
+      "gross_quarterly_pool_usd": 525000.0,
+      "net_Execution_cost_usd": 525000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "po_splitting_or_catalog_bypass_422": {
+      "status_code": 422,
+      "decision": "PO_SPLITTING_STRUCTURING_EVASION_OR_MAVERICK_CATALOG_BYPASS_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 525000.0,
+      "net_Execution_cost_usd": 525000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "single_bid_or_employee_coi_403": {
+      "status_code": 403,
+      "decision": "SINGLE_BID_NO_MICRO_RFQ_OR_EMPLOYEE_COI_SHELL_VENDOR_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 525000.0,
+      "net_Execution_cost_usd": 525000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "zombie_vmf_sprawl_451": {
+      "status_code": 451,
+      "decision": "ONE_TIME_VENDOR_VMF_SPRAWL_OR_EXCESSIVE_ONBOARDING_COST_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 525000.0,
+      "net_Execution_cost_usd": 525000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "anti_split_3bid_master_mor_round445_409": {
+      "status_code": 409,
+      "decision": "ROLLING_14D_GRAPH_3BID_MICRO_RFQ_AND_MASTER_MOR_VCN_CONFIRM",
+      "mandate_token": "b2b_tail_spend_spot_buy_r445_optim_409",
+      "gross_quarterly_pool_usd": 525000.0,
+      "net_Execution_cost_usd": 299250.0,
+      "quarterly_savings_usd": 225750.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "agentic_otel_pci_gdpr_565th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_AGENTIC_OTEL_AND_PRIVACY_GOVERNANCE_AUTHORIZED",
+      "mandate_token": "agentic_otel_pci_gdpr_565th_guide_200",
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 485000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "pci_pan_cvv_in_otel_span_422": {
+      "status_code": 422,
+      "decision": "PCI_DSS_PLAINTEXT_PAN_CVV_LEAK_IN_OTEL_SPAN_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 485000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "gdpr_worm_conflict_or_mutation_403": {
+      "status_code": 403,
+      "decision": "GDPR_ART17_PLAINTEXT_WORM_LOCK_OR_LEDGER_MUTATION_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 485000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "head_sampling_gap_or_log_bloat_451": {
+      "status_code": 451,
+      "decision": "UNIFORM_HEAD_SAMPLING_DROPPED_DISPUTE_TRACE_OR_LOG_BLOAT_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 485000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "edge_scrub_kek_shred_tail_sampled_565th_409": {
+      "status_code": 409,
+      "decision": "EDGE_LUHN_SCRUB_PER_SUBJECT_KEK_SHRED_AND_TAIL_SAMPLING_CONFIRM",
+      "mandate_token": "agentic_otel_pci_gdpr_565th_guide_optim_409",
+      "gross_quarterly_pool_usd": 485000.0,
+      "net_Execution_cost_usd": 276450.0,
+      "quarterly_savings_usd": 208550.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "b2b_saas_csm_expansion_340th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_B2B_SAAS_CSM_EXPANSION_AUTHORIZED",
+      "mandate_token": "b2b_saas_csm_expansion_340th_sandbox_200",
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "p1_incident_active_upsell_422": {
+      "status_code": 422,
+      "decision": "P1_INCIDENT_ACTIVE_OR_LOW_HEALTH_SCORE_UPSELL_VETO_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "grandfathered_overwrite_or_non_coterm_403": {
+      "status_code": 403,
+      "decision": "GRANDFATHERED_RATE_OVERWRITE_OR_NON_COTERMED_PRORATION_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "zombie_shelfware_or_retro_trueup_451": {
+      "status_code": 451,
+      "decision": "ZOMBIE_SHELFWARE_CHURN_OR_RETROACTIVE_BURST_TRUEUP_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 515000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "p1_safe_coterm_scim_swapped_340th_409": {
+      "status_code": 409,
+      "decision": "P1_VETO_EXACT_SECOND_COTERM_AND_SCIM_SEAT_TO_CREDIT_SWAP_CONFIRM",
+      "mandate_token": "b2b_saas_csm_expansion_340th_sandbox_optim_409",
+      "gross_quarterly_pool_usd": 515000.0,
+      "net_Execution_cost_usd": 293550.0,
+      "quarterly_savings_usd": 221450.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "creator_affiliate_marketing_1445th_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_CREATOR_AND_AFFILIATE_MARKETING_AUTHORIZED",
+      "mandate_token": "creator_affiliate_marketing_1445th_test_200",
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "coupon_extension_poaching_or_leaked_code_422": {
+      "status_code": 422,
+      "decision": "COUPON_EXTENSION_LAST_CLICK_POACHING_OR_LEAKED_CODE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "bot_sivt_or_tm_bidding_ftc255_403": {
+      "status_code": 403,
+      "decision": "INFLUENCER_BOT_SIVT_FRAUD_OR_TM_BIDDING_FTC255_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "pre_return_window_payout_or_gross_basis_451": {
+      "status_code": 451,
+      "decision": "PRE_RETURN_WINDOW_COMMISSION_PAYOUT_OR_GROSS_BASIS_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 490000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "stand_down_sivt_30d_escrow_1445th_409": {
+      "status_code": 409,
+      "decision": "SERVER_STAND_DOWN_SIVT_VERIFIED_AND_VPOD_30D_NET_ESCROW_CONFIRM",
+      "mandate_token": "creator_affiliate_marketing_1445th_test_optim_409",
+      "gross_quarterly_pool_usd": 490000.0,
+      "net_Execution_cost_usd": 279300.0,
+      "quarterly_savings_usd": 210700.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "b2b_trade_credit_factoring_r449_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_B2B_TRADE_CREDIT_AND_FACTORING_AUTHORIZED",
+      "mandate_token": "b2b_trade_credit_factoring_r449_200",
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 530000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "impersonation_or_unregistered_dock_422": {
+      "status_code": 422,
+      "decision": "B2B_CORPORATE_IMPERSONATION_OR_UNREGISTERED_SHIPTO_DOCK_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 530000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "unbilled_exposure_or_past_due_dso_403": {
+      "status_code": 403,
+      "decision": "FULL_CYCLE_CREDIT_LIMIT_EXCEEDED_OR_PAST_DUE_DSO_HOLD_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 530000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "double_pledge_or_unverified_pod_451": {
+      "status_code": 451,
+      "decision": "INVOICE_DOUBLE_PLEDGE_FRAUD_OR_UNVERIFIED_POD_FACTORING_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 530000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "dock_locked_full_exposure_t1_factored_r449_409": {
+      "status_code": 409,
+      "decision": "DNB_DOCK_LOCK_FULL_CYCLE_EXPOSURE_AND_POD_T1_FACTORING_CONFIRM",
+      "mandate_token": "b2b_trade_credit_factoring_r449_optim_409",
+      "gross_quarterly_pool_usd": 530000.0,
+      "net_Execution_cost_usd": 302100.0,
+      "quarterly_savings_usd": 227900.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
+  "agentic_commerce_master_r450_guard": {
+    "authorized_200": {
+      "status_code": 200,
+      "decision": "VERIFIED_AGENTIC_COMMERCE_MASTER_STACK_AUTHORIZED",
+      "mandate_token": "agentic_commerce_master_r450_milestone_200",
+      "gross_quarterly_pool_usd": 600000.0,
+      "net_Execution_cost_usd": 600000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "grounding_or_cart_fsm_drift_422": {
+      "status_code": 422,
+      "decision": "GROUNDING_STALE_CACHE_OR_CART_FSM_CHECKOUT_HASH_DRIFT_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 600000.0,
+      "net_Execution_cost_usd": 600000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "raw_pan_or_unscoped_token_403": {
+      "status_code": 403,
+      "decision": "RAW_PAN_PLAIN_TEXT_YES_OR_UNSCOPED_PAYMENT_TOKEN_VETO",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 600000.0,
+      "net_Execution_cost_usd": 600000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "capture_before_erp_or_blind_retry_451": {
+      "status_code": 451,
+      "decision": "CAPTURE_BEFORE_ERP_COMMIT_OR_BLIND_504_RETRY_DUPLICATE_BREACH",
+      "mandate_token": null,
+      "gross_quarterly_pool_usd": 600000.0,
+      "net_Execution_cost_usd": 600000.0,
+      "quarterly_savings_usd": 0.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    },
+    "master_6plane_fullstack_round450_409": {
+      "status_code": 409,
+      "decision": "WEBIQ_85_15_CART_FSM_FIDO2_SCOPED_RAILS_AND_ERP_SAGA_CONFIRM",
+      "mandate_token": "agentic_commerce_master_r450_milestone_optim_409",
+      "gross_quarterly_pool_usd": 600000.0,
+      "net_Execution_cost_usd": 342000.0,
+      "quarterly_savings_usd": 258000.0,
+      "provenance": "synthetic",
+      "independently_reproduced": false
+    }
+  },
   "scenarios": [
     {
       "id": "W01",

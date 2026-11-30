@@ -39101,6 +39101,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agentic_commerce_master_r450_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgenticCommerceMasterR450PolicyInput,
+            evaluate_agentic_commerce_master_r450_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_agentic_commerce_master_r450_policy(
+            AgenticCommerceMasterR450PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "agentic_commerce_master_r450_milestone_200"
+        )
+
+        ground = evaluate_agentic_commerce_master_r450_policy(
+            AgenticCommerceMasterR450PolicyInput(
+                stale_cache_grounding_or_cart_fsm_checkout_hash_drift=True
+            )
+        )
+        self.assertEqual(ground["status_code"], 422)
+        self.assertEqual(
+            ground["decision"],
+            "GROUNDING_STALE_CACHE_OR_CART_FSM_CHECKOUT_HASH_DRIFT_BREACH",
+        )
+
+        token = evaluate_agentic_commerce_master_r450_policy(
+            AgenticCommerceMasterR450PolicyInput(
+                raw_pan_plaintext_yes_or_unscoped_multi_seller_token=True
+            )
+        )
+        self.assertEqual(token["status_code"], 403)
+        self.assertEqual(
+            token["decision"],
+            "RAW_PAN_PLAIN_TEXT_YES_OR_UNSCOPED_PAYMENT_TOKEN_VETO",
+        )
+
+        saga = evaluate_agentic_commerce_master_r450_policy(
+            AgenticCommerceMasterR450PolicyInput(
+                capture_before_erp_commit_or_blind_504_timeout_retry=True
+            )
+        )
+        self.assertEqual(saga["status_code"], 451)
+        self.assertEqual(
+            saga["decision"],
+            "CAPTURE_BEFORE_ERP_COMMIT_OR_BLIND_504_RETRY_DUPLICATE_BREACH",
+        )
+
+        optim = evaluate_agentic_commerce_master_r450_policy(
+            AgenticCommerceMasterR450PolicyInput(
+                quarterly_e2e_wrong_buy_token_burn_and_erp_saga_pool_usd=600000.0,
+                webiq_85_15_cart_fsm_fido2_scoped_rails_and_erp_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 258000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 342000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agentic_commerce_master_r450_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "enterprise-agentic-commerce-master-round450-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
