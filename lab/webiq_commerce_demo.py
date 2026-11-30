@@ -48801,6 +48801,82 @@ def evaluate_cross_border_fx_treasury_335th_policy(
     }
 
 
+@dataclass(frozen=True)
+class HomeFurnishingWhiteGlove1440thPolicyInput:
+    quarterly_ltl_doorway_refusal_mto_scrap_and_damage_pool_usd: float = 540000.0
+    pathway_doorway_too_narrow_or_missing_appliance_hookup_kit: bool = False
+    free_cancel_after_mto_fabric_cut_or_missing_sturdy_act_cert: bool = False
+    missing_pre_post_room_photos_or_unnecessary_ltl_cosmetic_return: bool = False
+    pathway_verified_mto_cutoff_and_photo_pod_repair_triage_ready: bool = False
+
+
+def evaluate_home_furnishing_white_glove_1440th_policy(
+    policy_input: HomeFurnishingWhiteGlove1440thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_ltl_doorway_refusal_mto_scrap_and_damage_pool_usd
+        ),
+    )
+    if policy_input.missing_pre_post_room_photos_or_unnecessary_ltl_cosmetic_return:
+        return {
+            "status_code": 451,
+            "decision": "MISSING_WHITE_GLOVE_PRE_POST_PHOTOS_OR_UNNECESSARY_LTL_RETURN_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.free_cancel_after_mto_fabric_cut_or_missing_sturdy_act_cert:
+        return {
+            "status_code": 403,
+            "decision": "POST_FABRIC_CUT_MTO_FREE_CANCEL_OR_STURDY_ACT_NONCOMPLIANCE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pathway_doorway_too_narrow_or_missing_appliance_hookup_kit:
+        return {
+            "status_code": 422,
+            "decision": "PATHWAY_DOORWAY_CLEARANCE_FAILURE_OR_MISSING_APPLIANCE_HOOKUP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pathway_verified_mto_cutoff_and_photo_pod_repair_triage_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PATHWAY_VERIFIED_MTO_CUTOFF_AND_PHOTO_POD_REPAIR_TRIAGE_CONFIRM",
+            "mandate_token": "home_furnishing_white_glove_1440th_test_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_HEAVY_GOODS_AND_WHITE_GLOVE_AUTHORIZED",
+        "mandate_token": "home_furnishing_white_glove_1440th_test_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -66238,6 +66314,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    home_furnishing_white_glove_1440th_guard = {
+        "authorized_200": evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput()
+        ),
+        "pathway_clearance_or_hookup_422": evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput(
+                pathway_doorway_too_narrow_or_missing_appliance_hookup_kit=True
+            )
+        ),
+        "post_cut_mto_or_sturdy_act_403": evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput(
+                free_cancel_after_mto_fabric_cut_or_missing_sturdy_act_cert=True
+            )
+        ),
+        "missing_pod_photos_or_ltl_return_451": evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput(
+                missing_pre_post_room_photos_or_unnecessary_ltl_cosmetic_return=True
+            )
+        ),
+        "pathway_mto_white_glove_1440th_409": evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput(
+                pathway_verified_mto_cutoff_and_photo_pod_repair_triage_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -66809,6 +66911,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "retail_media_network_rmn_r440_guard": retail_media_network_rmn_r440_guard,
         "ecommerce_subscription_box_560th_guard": ecommerce_subscription_box_560th_guard,
         "cross_border_fx_treasury_335th_guard": cross_border_fx_treasury_335th_guard,
+        "home_furnishing_white_glove_1440th_guard": home_furnishing_white_glove_1440th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -95391,6 +95494,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="fx335-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 LIKE_FOR_LIKE_VIBAN_NETTING_ISO4217_LOCK_AND_UTC_OVERLAP_CONFIRM · Mandate: cross_border_fx_treasury_335th_sandbox_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="home-furnishing-appliance-white-glove-1440th-test-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 大家电、定制家具与重货零售“3D 入户动线核验、按单定制开料锁 (MTO Cutoff) 与白手套送装托管” (Threekit 3D vs. Ryder Last Mile / JB Hunt vs. Manhattan Active vs. SAP PP) 沙盒（🏆 全库第 1,440 项单元测试重大里程碑！）</div>
+            <div class="finops-sub">Round 443 (#562 · 🏆 1,440th Deterministic Unit Test Major Milestone! · SVG #886 · Sandbox #336) · 出库前强制核验入户门/电梯对角线/楼梯转角尺寸并绑定 240V/燃气管必配安装包防 28% 卡门拒收 (HTTP 422) + 按单定制家具进入工厂裁布开料 (MTO_CUT_STARTED) 即锁死 35% 定制费并强验 CPSC STURDY Act 防倾倒认证 (HTTP 403) + 白手套进场前/完工后四向拍照签收并对轻微划痕优先导流 $120 上门修复/留用金防 $420 整车拉回 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="wgl1440-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度大冰箱/大沙发卡门拒收 ($420/单往返运费)、定制开料后毁单报废与轻微划痕整车拉回折旧风险池 ($)
+            <input type="number" id="wgl1440-gross-input" value="540000" min="10000" step="5000" oninput="recalcHomeFurnishingWhiteGlove1440thSandbox()" />
+          </label>
+          <label>出库前 3D 入户门/电梯/走廊转角通道包络核验与水电气安装套件 (240V NEMA / 燃气管) 门禁
+            <select id="wgl1440-path-select" onchange="recalcHomeFurnishingWhiteGlove1440thSandbox()">
+              <option value="pass">手机 LiDAR/问卷核验门宽 &gt;= 最小通道尺寸，且自动配齐对应孔数电源线与进水管套件 (合规)</option>
+              <option value="block_422">未测门宽直接发走 36寸大冰箱卡在 29寸房门外拒收，或漏带 4孔电源线无法安装白跑 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>按单定制 (MTO) 关联 SAP PP 裁布开料工序 (CUT_STARTED) 定金锁与 CPSC STURDY Act 防倾倒门禁
+            <select id="wgl1440-mto-select" onchange="recalcHomeFurnishingWhiteGlove1440thSandbox()">
+              <option value="pass">48h 冷静期后一旦工厂报工 CUT_STARTED 即锁死 35% 定制损耗金，且五斗柜具备防倾倒认证 (安全)</option>
+              <option value="block_403">工厂已裁开祖母绿真皮 10天仍允许 0成本全额退款沦为废品，或高柜无 STURDY 防倾倒墙锚 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>白手套“进场前+完工后”四向拍照签收 (Photo POD) 与轻微擦痕就地修复/折价留用分流门禁
+            <select id="wgl1440-pod-select" onchange="recalcHomeFurnishingWhiteGlove1440thSandbox()">
+              <option value="pass">强制上传进门地板照与完工四向照防讹诈，且轻微擦痕优先导流 $120 技师修复或 15% 留用金 (合规)</option>
+              <option value="block_451">未拍进门地板照被索赔 $900 划痕，或因背面 2cm 小擦痕开 $420 零担卡车整件拉回清仓 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>3D 入户动线锁 + MTO 开料熔断 + 白手套拍照与修复分流状态机
+            <select id="wgl1440-opt-select" onchange="recalcHomeFurnishingWhiteGlove1440thSandbox()">
+              <option value="enabled" selected>启用 3D 动线核验 + MTO 开料锁 + 白手套双拍照与就地修复 (-43% 重货逆向损耗 / HTTP 409)</option>
+              <option value="disabled">传统盲发重货与整件拉回退货基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度重货卡门拒收与折旧风险池</div>
+            <div class="finops-kpi-val" id="wgl1440-gross-kpi">$540,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净送装与修复成本</div>
+            <div class="finops-kpi-val" id="wgl1440-net-kpi">$307,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省 LTL 往返运费与定制报废</div>
+            <div class="finops-kpi-val" id="wgl1440-savings-kpi" style="color:#6ee7b7;">$232,200</div>
+          </div>
+        </div>
+        <div id="wgl1440-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PATHWAY_VERIFIED_MTO_CUTOFF_AND_PHOTO_POD_REPAIR_TRIAGE_CONFIRM · Mandate: home_furnishing_white_glove_1440th_test_optim_409
         </div>
       </div>
 
@@ -132077,6 +132236,79 @@ function recalcCrossBorderFxTreasury335thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CROSS_BORDER_FX_TREASURY_AUTHORIZED · Mandate: cross_border_fx_treasury_335th_sandbox_200';
+}}
+
+function recalcHomeFurnishingWhiteGlove1440thSandbox() {{
+  const grossInput = document.getElementById('wgl1440-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '540000'));
+  const pathGate = document.getElementById('wgl1440-path-select').value;
+  const mtoGate = document.getElementById('wgl1440-mto-select').value;
+  const podGate = document.getElementById('wgl1440-pod-select').value;
+  const optMode = document.getElementById('wgl1440-opt-select').value;
+
+  const grossKpi = document.getElementById('wgl1440-gross-kpi');
+  const netKpi = document.getElementById('wgl1440-net-kpi');
+  const savingsKpi = document.getElementById('wgl1440-savings-kpi');
+  const statusKpi = document.getElementById('wgl1440-status-kpi');
+  const banner = document.getElementById('wgl1440-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (podGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 MISSING_WHITE_GLOVE_PRE_POST_PHOTOS_OR_UNNECESSARY_LTL_RETURN_BREACH · Mandate: null';
+    return;
+  }}
+  if (mtoGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 POST_FABRIC_CUT_MTO_FREE_CANCEL_OR_STURDY_ACT_NONCOMPLIANCE_VETO · Mandate: null';
+    return;
+  }}
+  if (pathGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PATHWAY_DOORWAY_CLEARANCE_FAILURE_OR_MISSING_APPLIANCE_HOOKUP_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PATHWAY_VERIFIED_MTO_CUTOFF_AND_PHOTO_POD_REPAIR_TRIAGE_CONFIRM · Mandate: home_furnishing_white_glove_1440th_test_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_HEAVY_GOODS_AND_WHITE_GLOVE_AUTHORIZED · Mandate: home_furnishing_white_glove_1440th_test_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

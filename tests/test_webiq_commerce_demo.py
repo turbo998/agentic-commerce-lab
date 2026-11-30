@@ -38631,6 +38631,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_home_furnishing_white_glove_1440th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            HomeFurnishingWhiteGlove1440thPolicyInput,
+            evaluate_home_furnishing_white_glove_1440th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "home_furnishing_white_glove_1440th_test_200"
+        )
+
+        path = evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput(
+                pathway_doorway_too_narrow_or_missing_appliance_hookup_kit=True
+            )
+        )
+        self.assertEqual(path["status_code"], 422)
+        self.assertEqual(
+            path["decision"],
+            "PATHWAY_DOORWAY_CLEARANCE_FAILURE_OR_MISSING_APPLIANCE_HOOKUP_BREACH",
+        )
+
+        mto = evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput(
+                free_cancel_after_mto_fabric_cut_or_missing_sturdy_act_cert=True
+            )
+        )
+        self.assertEqual(mto["status_code"], 403)
+        self.assertEqual(
+            mto["decision"],
+            "POST_FABRIC_CUT_MTO_FREE_CANCEL_OR_STURDY_ACT_NONCOMPLIANCE_VETO",
+        )
+
+        pod = evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput(
+                missing_pre_post_room_photos_or_unnecessary_ltl_cosmetic_return=True
+            )
+        )
+        self.assertEqual(pod["status_code"], 451)
+        self.assertEqual(
+            pod["decision"],
+            "MISSING_WHITE_GLOVE_PRE_POST_PHOTOS_OR_UNNECESSARY_LTL_RETURN_BREACH",
+        )
+
+        optim = evaluate_home_furnishing_white_glove_1440th_policy(
+            HomeFurnishingWhiteGlove1440thPolicyInput(
+                quarterly_ltl_doorway_refusal_mto_scrap_and_damage_pool_usd=540000.0,
+                pathway_verified_mto_cutoff_and_photo_pod_repair_triage_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 232200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 307800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("home_furnishing_white_glove_1440th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "home-furnishing-appliance-white-glove-1440th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

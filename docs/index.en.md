@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`561` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`562` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (45 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (69 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (210 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (211 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (125 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (50 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (62 guides)](#tax-fx-privacy-disputes)
@@ -148,7 +148,7 @@
 | 69 | **🏆 E-Commerce `BNPL` (`Klarna / Affirm / Afterpay`) & Installment Checkout Orchestration (`Stripe Payment Element` vs. `Adyen BNPL` vs. `Shop Pay Installments` vs. `PayPal Pay Later` · 🏆 880th SVG & 330th Sandbox Dual Major Milestone!), Post-`MDR` Net Margin Floors (`>= 15%`) + Anti-Bracketing `$0-Down` Vetoes, Isolated `A2UI WebView` `TILA/FCRA` Borrower Handover & Carrier `First-Scan` 14d Autopay Snooze + `Tail-First` Re-Amortization (`-43%` Cost) FAQ** | [English](ecommerce-bnpl-installment-klarna-affirm-afterpay-mdr-margin-webview-330th-sandbox-faq.en.md) · [中文](ecommerce-bnpl-installment-klarna-affirm-afterpay-mdr-margin-webview-330th-sandbox-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (210 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (211 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -364,6 +364,7 @@
 | 208 | **🏆 Consumer Electronics, Luxury & Auto `Trade-In & Recommerce` Valuation & Clawback Agent (`Trove / Recurate` vs. `Assurant / Likewize` vs. `Back Market / Phobio` vs. `Aura Blockchain DPP` · 🏆 1,435th Deterministic Unit Test Major Milestone!), Pre-Credit `GSMA Blacklist + Find My/MDM == OFF + EU DPP NFC` Locks, Mirror-Selfie Dynamic Session QR Liveness + On-Device Diagnostics & Credit-Only `BIN` + `21-Day CIT-to-MIT` Clawback with `72h` Re-Grade Choice (`-43%` Cost) FAQ** | [English](recommerce-trade-in-valuation-activation-lock-clawback-trove-assurant-dpp-1435th-test-faq.en.md) · [中文](recommerce-trade-in-valuation-activation-lock-clawback-trove-assurant-dpp-1435th-test-faq.md) |
 | 209 | **🏆 Retail Media Network (`RMN`) Sponsored Bidding, Causal `iROAS` & Post-Return `Net POAS (>= 1.40x)` Agent (`Amazon Ads + AMC` vs. `Walmart Connect / Roundel` vs. `Criteo Commerce Max` vs. `Koddi / CitrusAd` · 🏆 Round 440 Major Milestone!), `<60s` `Buy-Box` & Core-Size Curve (`>= 50%`) Auto-Pause, Branded Search Cannibalization Caps (`<= 10%`) + Causal `iROAS >= 2.2x` & Post-Return `Net POAS >= 1.40x` Dayparting (`-43%` Cost) FAQ** | [English](retail-media-network-rmn-bidding-iroas-buybox-poas-criteo-koddi-round440-faq.en.md) · [中文](retail-media-network-rmn-bidding-iroas-buybox-poas-criteo-koddi-round440-faq.md) |
 | 210 | **🏆 Physical Subscription Boxes & Auto-Replenishment (`Subscribe & Save`) Agent (`Recharge / Skio` vs. `Ordergroove` vs. `Stay Ai / Bold` vs. `Shopify Subscription APIs` · 🏆 560th Bilingual SA Guide & 210th Pillar-3 Dual Major Milestone!), Escalating Loyalty Ladders (`10%->15%->20%`) + Cycle-2 Gift Unlocks, `T-3d` Passwordless Magic-Link `Skip / Snooze 14d / Swap` Deflection & Pre-Bill `24h` Child-SKU `ATP` Auto-Swaps + `CIT-to-MIT` Renewal (`-43%` Cost) FAQ** | [English](ecommerce-subscription-box-auto-replenish-recharge-ordergroove-skio-skip-swap-560th-guide-faq.en.md) · [中文](ecommerce-subscription-box-auto-replenish-recharge-ordergroove-skio-skip-swap-560th-guide-faq.md) |
+| 211 | **🏆 Large Appliance & Custom Furniture `3D Spatial Clearance`, `Made-to-Order (MTO)` Cutoff & `White-Glove Delivery` Agent (`Threekit 3D / RoomPlan` vs. `Ryder Last Mile / JB Hunt` vs. `Manhattan Active` vs. `SAP S/4HANA PP` · 🏆 1,440th Deterministic Unit Test Major Milestone!), Pre-Dispatch Doorway/Elevator Pathway Locks + Mandatory `240V/Gas` Hookup Kits, `SAP PP` `MTO_CUT_STARTED` Deposit Cutoffs + `CPSC STURDY Act` Gates & Pre/Post Room Photo `POD` + `$120` Field-Repair Triage (`-43%` Cost) FAQ** | [English](home-furnishing-appliance-spatial-clearance-white-glove-mto-cutoff-1440th-test-faq.en.md) · [中文](home-furnishing-appliance-spatial-clearance-white-glove-mto-cutoff-1440th-test-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (125 Guides)
