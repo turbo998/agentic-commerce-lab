@@ -38098,6 +38098,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "grocery-qsr-catch-weight-allergen-kds-r434-sandbox", html_zh
         )
 
+    def test_ecommerce_repricing_price_match_r435_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceRepricingPriceMatchR435PolicyInput,
+            evaluate_ecommerce_repricing_price_match_r435_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "ecommerce_repricing_price_match_r435_200"
+        )
+
+        gtin = evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput(
+                screenshot_only_price_match_or_gtin_condition_oos_mismatch=True
+            )
+        )
+        self.assertEqual(gtin["status_code"], 422)
+        self.assertEqual(
+            gtin["decision"],
+            "UNVERIFIED_SCREENSHOT_PRICE_MATCH_OR_GTIN_OOS_MISMATCH_BREACH",
+        )
+
+        map_floor = evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput(
+                below_brand_map_or_18pct_margin_floor_or_bot_price_spiral=True
+            )
+        )
+        self.assertEqual(map_floor["status_code"], 403)
+        self.assertEqual(
+            map_floor["decision"],
+            "MAP_POLICY_FLOOR_OR_BOT_PRICE_SPIRAL_CIRCUIT_BREAKER_VETO",
+        )
+
+        promo = evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput(
+                promo_code_stacked_with_price_match_or_gross_list_refund_delta=True
+            )
+        )
+        self.assertEqual(promo["status_code"], 451)
+        self.assertEqual(
+            promo["decision"],
+            "PROMO_STACKING_DOUBLE_DIP_OR_GROSS_PRICE_PROTECTION_BREACH",
+        )
+
+        optim = evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput(
+                quarterly_price_match_spoof_spiral_and_promo_stack_pool_usd=515000.0,
+                webiq_live_gtin_map_floor_and_net_paid_exclusivity_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 221450.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 293550.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_repricing_price_match_r435_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-dynamic-repricing-price-match-round435-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

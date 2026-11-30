@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`553` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`554` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（45 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（68 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（206 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（207 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（123 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（50 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（61 篇）](#tax-fx-privacy-disputes)
@@ -359,6 +359,7 @@
 | 204 | **🏆 多商户电商平台分账清结算（`Marketplace Split Settlement`）、妥投滚动保证金托管（`Rolling Reserve & vPOD Escrow`）与退货逆向扣回（`Clawback Waterfall`）选型对比（`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet` · 🏆 第 870 张 SVG 与第 320 个策略沙盒双重大里程碑！）、强制目的邮编 `ZIP+4 vPOD` 妥投满 7 天才释放 `90%` 货款并留存 `10%` 滚动保证金防假运单卷款跑路、`Hamilton` 最大余数法 `1对N` 整数美分守恒与持牌 `FBO` 隔离及退款原子级 `reverse_transfer` 与三级负余额代扣追偿净省 43% Agent 架构选型 FAQ** | [中文](marketplace-split-settlement-stripe-connect-adyen-mirakl-hyperwallet-escrow-clawback-320th-sandbox-faq.md) · [English](marketplace-split-settlement-stripe-connect-adyen-mirakl-hyperwallet-escrow-clawback-320th-sandbox-faq.en.md) |
 | 205 | **🏆 全渠道零售门店自提（`BOPIS / Curbside`）、门店前置仓发货（`Ship-from-Store`）与分布式订单寻源（`DOM`）选型对比（`Manhattan Active Omni` vs. `Fluent Commerce` vs. `Blue Yonder Luminate` vs. `Shopify POS + Narvar` · 🏆 第 875 张 SVG 与第 325 个策略沙盒双重大里程碑！）、区分后仓 `UHF-RFID` 与开放展厅安全库存缓冲（`>=3件`）防被散客买走导致 `22%` 缺货砍单、提货扫码才实扣 `Capture`（5天逾期自动 `0420` 冲正）与 `30s TOTP` 动态码防跑腿盗领及拆单包裹上限（`Max_Splits <= 2`）净省 43% Agent 架构选型 FAQ** | [中文](omnichannel-dom-bopis-ship-from-store-manhattan-fluent-blueyonder-shopify-325th-sandbox-faq.md) · [English](omnichannel-dom-bopis-ship-from-store-manhattan-fluent-blueyonder-shopify-325th-sandbox-faq.en.md) |
 | 206 | **🛒 生鲜商超即时零售与餐饮外卖（`Instant Grocery & QSR Delivery`）Agent 选型对比（`Instacart Carrot Platform` vs. `Uber Direct / DoorDash Drive` vs. `Toast / Olo KDS` vs. `VusionGroup ESL`）、非标称重商品（`Catch-Weight` 鲜肉果蔬）`+15%` 预授权缓冲与 `GS1 DataBar` 单次净额实扣封顶防二次补扣被银行拒付、`FDA 九大过敏原 / 清真 / 素食` 零容忍缺货平替锁（换大牌按原低价保体验）与 `USDA SNAP/EBT` 福利卡双轨分账及后厨点火（`KDS_FIRED`）撤单熔断与打包台出餐封签克重（`Scale-to-Seal ±5%`）防假少装净省 43% Agent 架构选型 FAQ** | [中文](grocery-qsr-instant-delivery-catch-weight-allergen-substitution-kds-cutoff-r434-selection-faq.md) · [English](grocery-qsr-instant-delivery-catch-weight-allergen-substitution-kds-cutoff-r434-selection-faq.en.md) |
+| 207 | **🏆 零售电商动态调价、竞品实时买贵必赔（`Price Match Guarantee`）与防促销码折上折穿仓 Agent 选型对比（`Competera / Intelligence Node` vs. `Prisync / Minderest` vs. `Talon.One / Voucherify` vs. `Shopify Functions + Microsoft Web IQ` · 🏆 第 435 轮研究重大里程碑！）、废除看买家截图退差价并强制服务端 `Web IQ /v3/browse` 核验竞品 `14位 GTIN + 全新自营现货 + 含运费总价`、硬锁品牌最低广告限价（`MAP Floor`）与 `>=18%` 贡献毛利底线防机器人螺旋降价及买贵跟价与优惠码硬互斥、购后价保严按实付净额（`Net_Paid_Cents`）计算差额净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-dynamic-repricing-price-match-promo-stacking-competera-talonone-webiq-round435-faq.md) · [English](ecommerce-dynamic-repricing-price-match-promo-stacking-competera-talonone-webiq-round435-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（122 篇）

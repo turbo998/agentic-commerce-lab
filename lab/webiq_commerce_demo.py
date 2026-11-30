@@ -48193,6 +48193,82 @@ def evaluate_grocery_qsr_catch_weight_kds_r434_policy(
     }
 
 
+@dataclass(frozen=True)
+class EcommerceRepricingPriceMatchR435PolicyInput:
+    quarterly_price_match_spoof_spiral_and_promo_stack_pool_usd: float = 515000.0
+    screenshot_only_price_match_or_gtin_condition_oos_mismatch: bool = False
+    below_brand_map_or_18pct_margin_floor_or_bot_price_spiral: bool = False
+    promo_code_stacked_with_price_match_or_gross_list_refund_delta: bool = False
+    webiq_live_gtin_map_floor_and_net_paid_exclusivity_ready: bool = False
+
+
+def evaluate_ecommerce_repricing_price_match_r435_policy(
+    policy_input: EcommerceRepricingPriceMatchR435PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_price_match_spoof_spiral_and_promo_stack_pool_usd
+        ),
+    )
+    if policy_input.promo_code_stacked_with_price_match_or_gross_list_refund_delta:
+        return {
+            "status_code": 451,
+            "decision": "PROMO_STACKING_DOUBLE_DIP_OR_GROSS_PRICE_PROTECTION_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.below_brand_map_or_18pct_margin_floor_or_bot_price_spiral:
+        return {
+            "status_code": 403,
+            "decision": "MAP_POLICY_FLOOR_OR_BOT_PRICE_SPIRAL_CIRCUIT_BREAKER_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.screenshot_only_price_match_or_gtin_condition_oos_mismatch:
+        return {
+            "status_code": 422,
+            "decision": "UNVERIFIED_SCREENSHOT_PRICE_MATCH_OR_GTIN_OOS_MISMATCH_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.webiq_live_gtin_map_floor_and_net_paid_exclusivity_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "WEBIQ_LIVE_GTIN_MAP_FLOOR_AND_NET_PAID_EXCLUSIVITY_CONFIRM",
+            "mandate_token": "ecommerce_repricing_price_match_r435_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_DYNAMIC_REPRICING_AND_PRICE_MATCH_AUTHORIZED",
+        "mandate_token": "ecommerce_repricing_price_match_r435_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -65422,6 +65498,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ecommerce_repricing_price_match_r435_guard = {
+        "authorized_200": evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput()
+        ),
+        "screenshot_or_gtin_oos_422": evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput(
+                screenshot_only_price_match_or_gtin_condition_oos_mismatch=True
+            )
+        ),
+        "map_floor_or_price_spiral_403": evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput(
+                below_brand_map_or_18pct_margin_floor_or_bot_price_spiral=True
+            )
+        ),
+        "promo_stack_or_gross_delta_451": evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput(
+                promo_code_stacked_with_price_match_or_gross_list_refund_delta=True
+            )
+        ),
+        "webiq_gtin_map_exclusive_r435_409": evaluate_ecommerce_repricing_price_match_r435_policy(
+            EcommerceRepricingPriceMatchR435PolicyInput(
+                webiq_live_gtin_map_floor_and_net_paid_exclusivity_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -65985,6 +66087,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "omnichannel_dom_bopis_sfs_325th_guard": omnichannel_dom_bopis_sfs_325th_guard,
         "b2b_cpq_deal_desk_1430th_guard": b2b_cpq_deal_desk_1430th_guard,
         "grocery_qsr_catch_weight_kds_r434_guard": grocery_qsr_catch_weight_kds_r434_guard,
+        "ecommerce_repricing_price_match_r435_guard": ecommerce_repricing_price_match_r435_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -94119,6 +94222,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="gro434-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CATCH_WEIGHT_CUSHION_ALLERGEN_SAFE_SUB_AND_KDS_SEAL_SCALE_CONFIRM · Mandate: grocery_qsr_catch_weight_kds_r434_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ecommerce-dynamic-repricing-price-match-round435-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售电商动态调价、竞品实时买贵必赔 (Price Match) 与防促销码折上折穿仓 (Competera vs. Prisync vs. Talon.One vs. Shopify Functions + Web IQ) 沙盒（🏆 第 435 轮研究重大里程碑！）</div>
+            <div class="finops-sub">Round 435 (#554 · 🏆 Round 435 Major Milestone! · SVG #878 · Sandbox #328) · 禁信买家截图！强制服务端 Microsoft Web IQ /v3/browse 核验 14位 GTIN + 全新自营现货 + 含运费总价 (HTTP 422) + 硬锁品牌最低广告限价 MAP 与 &gt;=18% 贡献毛利底线并熔断机器人互卷螺旋降价 (HTTP 403) + 跟价与折扣码硬互斥及购后价保严按 Net_Paid_Cents 退差 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="rep435-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度 F12 伪造竞品低价截图骗保、机器人互卷跌破品牌 MAP 与大促三重叠券穿仓风险池 ($)
+            <input type="number" id="rep435-gross-input" value="515000" min="10000" step="5000" oninput="recalcEcommerceRepricingPriceMatchR435Sandbox()" />
+          </label>
+          <label>服务端 Microsoft Web IQ (/v3/browse) 实时 14位 GTIN + 全新自营现货 + 含运费到手价验真门禁
+            <select id="rep435-gtin-select" onchange="recalcEcommerceRepricingPriceMatchR435Sandbox()">
+              <option value="pass">废除截图核准！服务端实时抓取白名单官方自营页并强验 14位 GTIN 与 InStock 状态 (合规)</option>
+              <option value="block_422">轻信买家 F12 篡改的 $299 假截图，或拿断码清仓/第三方无保修翻新链接退差价 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>品牌最低广告限价 (MAP Floor) 与 &gt;=18% 贡献毛利底线及防机器人螺旋降价熔断门禁
+            <select id="rep435-map-select" onchange="recalcEcommerceRepricingPriceMatchR435Sandbox()">
+              <option value="pass">硬锁 max(MAP, Cost/0.82) 毛利底线，且 1小时连续降价 &gt;3次即刻触发熔断 (安全)</option>
+              <option value="block_403">两家跟价机器人每隔 10秒互降 $0.01 砸穿品牌 MAP 遭断供或跌成负毛利 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>买贵跟价与优惠码互斥组 (Exclusivity) 及购后价保实付净额 (Net_Paid_Cents) 补差门禁
+            <select id="rep435-promo-select" onchange="recalcEcommerceRepricingPriceMatchR435Sandbox()">
+              <option value="pass">跟价行项目标记 promo_exclusive 禁叠折扣码，且购后价保严按 Net_Paid_Cents 计算差额 (合规)</option>
+              <option value="block_451">买贵跟价后再叠加网红 8折码与满减穿仓，或无视已享优惠按折前原标价多退差价 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>Web IQ 实时比价接地 + MAP 防螺旋锁 + 促销互斥控制面
+            <select id="rep435-opt-select" onchange="recalcEcommerceRepricingPriceMatchR435Sandbox()">
+              <option value="enabled" selected>启用 Web IQ 14位 GTIN 验真 + MAP/18% 毛利锁 + 促销互斥 (-43% 调价与叠券漏损 / HTTP 409)</option>
+              <option value="disabled">传统看截图退差与开放叠券基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度虚假比价与叠券穿仓风险池</div>
+            <div class="finops-kpi-val" id="rep435-gross-kpi">$515,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净促销与赔付成本</div>
+            <div class="finops-kpi-val" id="rep435-net-kpi">$293,550</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回毛利与防薅收益</div>
+            <div class="finops-kpi-val" id="rep435-savings-kpi" style="color:#6ee7b7;">$221,450</div>
+          </div>
+        </div>
+        <div id="rep435-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 WEBIQ_LIVE_GTIN_MAP_FLOOR_AND_NET_PAID_EXCLUSIVITY_CONFIRM · Mandate: ecommerce_repricing_price_match_r435_optim_409
         </div>
       </div>
 
@@ -130221,6 +130380,79 @@ function recalcGroceryQsrCatchWeightKdsR434Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_GROCERY_AND_QSR_DELIVERY_AUTHORIZED · Mandate: grocery_qsr_catch_weight_kds_r434_200';
+}}
+
+function recalcEcommerceRepricingPriceMatchR435Sandbox() {{
+  const grossInput = document.getElementById('rep435-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '515000'));
+  const gtinGate = document.getElementById('rep435-gtin-select').value;
+  const mapGate = document.getElementById('rep435-map-select').value;
+  const promoGate = document.getElementById('rep435-promo-select').value;
+  const optMode = document.getElementById('rep435-opt-select').value;
+
+  const grossKpi = document.getElementById('rep435-gross-kpi');
+  const netKpi = document.getElementById('rep435-net-kpi');
+  const savingsKpi = document.getElementById('rep435-savings-kpi');
+  const statusKpi = document.getElementById('rep435-status-kpi');
+  const banner = document.getElementById('rep435-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (promoGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 PROMO_STACKING_DOUBLE_DIP_OR_GROSS_PRICE_PROTECTION_BREACH · Mandate: null';
+    return;
+  }}
+  if (mapGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 MAP_POLICY_FLOOR_OR_BOT_PRICE_SPIRAL_CIRCUIT_BREAKER_VETO · Mandate: null';
+    return;
+  }}
+  if (gtinGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNVERIFIED_SCREENSHOT_PRICE_MATCH_OR_GTIN_OOS_MISMATCH_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 WEBIQ_LIVE_GTIN_MAP_FLOOR_AND_NET_PAID_EXCLUSIVITY_CONFIRM · Mandate: ecommerce_repricing_price_match_r435_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_DYNAMIC_REPRICING_AND_PRICE_MATCH_AUTHORIZED · Mandate: ecommerce_repricing_price_match_r435_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

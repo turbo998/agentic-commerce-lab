@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`553` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`554` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (45 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (68 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (206 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (207 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (123 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (50 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (61 guides)](#tax-fx-privacy-disputes)
@@ -359,6 +359,7 @@
 | 204 | **🏆 Multi-Merchant Marketplace Split Settlement, `vPOD` Delivery Escrow & Negative-Balance Clawback Agent (`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet` · 🏆 870th SVG & 320th Sandbox Dual Major Milestone!), Destination-`ZIP+4 vPOD + 7d` Escrow + `10%` Rolling Reserves, Hamilton Largest-Remainder Integer-Cent Conservation & Atomic `reverse_transfer` + 3-Tier `ACH` Clawback (`-43%` Cost) FAQ** | [English](marketplace-split-settlement-stripe-connect-adyen-mirakl-hyperwallet-escrow-clawback-320th-sandbox-faq.en.md) · [中文](marketplace-split-settlement-stripe-connect-adyen-mirakl-hyperwallet-escrow-clawback-320th-sandbox-faq.md) |
 | 205 | **🏆 Omnichannel Retail Distributed Order Management (`DOM`), `BOPIS / Curbside Pickup` & `Ship-from-Store (SFS)` Agent (`Manhattan Active Omni` vs. `Fluent Commerce` vs. `Blue Yonder Luminate` vs. `Shopify POS + Narvar` · 🏆 875th SVG & 325th Sandbox Dual Major Milestone!), Backroom `RFID` vs. Sales-Floor Safety Buffers (`>=3`), `Capture-on-Pickup` (`Day-5 0420` Void) + `30s TOTP` Anti-Mule Handover & `Max_Splits <= 2` Margin Caps (`-43%` Cost) FAQ** | [English](omnichannel-dom-bopis-ship-from-store-manhattan-fluent-blueyonder-shopify-325th-sandbox-faq.en.md) · [中文](omnichannel-dom-bopis-ship-from-store-manhattan-fluent-blueyonder-shopify-325th-sandbox-faq.md) |
 | 206 | **🛒 Instant Grocery & QSR Delivery Agent (`Instacart Carrot Platform` vs. `Uber Direct / DoorDash Drive` vs. `Toast / Olo KDS` vs. `VusionGroup ESL`), `+15%` Catch-Weight Pre-Auth Cushion + Single `GS1 DataBar` Capture Cap, Zero-Tolerance `FDA Top-9 Allergen / Halal / Kosher` Substitution Vetoes + `USDA SNAP/EBT` Split-Tender Locks & `KDS_FIRED` Cancel Cutoffs + Pack-Station `Scale-to-Seal (±5%)` Verification (`-43%` Cost) FAQ** | [English](grocery-qsr-instant-delivery-catch-weight-allergen-substitution-kds-cutoff-r434-selection-faq.en.md) · [中文](grocery-qsr-instant-delivery-catch-weight-allergen-substitution-kds-cutoff-r434-selection-faq.md) |
+| 207 | **🏆 E-Commerce Dynamic Repricing, Real-Time Price-Match Guarantee & Anti-Promo-Stacking Agent (`Competera / Intelligence Node` vs. `Prisync / Minderest` vs. `Talon.One / Voucherify` vs. `Shopify Functions + Microsoft Web IQ` · 🏆 Round 435 Major Milestone!), Server-Side `Web IQ /v3/browse` `14-Digit GTIN + 1P In-Stock` Proof, Hard `max(MAP, 18% Contribution Margin)` Floors + Anti-Spiral Circuit Breakers & Price-Match Promo Exclusivity + `Net_Paid_Cents` Refund Deltas (`-43%` Cost) FAQ** | [English](ecommerce-dynamic-repricing-price-match-promo-stacking-competera-talonone-webiq-round435-faq.en.md) · [中文](ecommerce-dynamic-repricing-price-match-promo-stacking-competera-talonone-webiq-round435-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (122 Guides)
