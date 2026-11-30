@@ -38230,6 +38230,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "corporate-spend-virtual-card-expense-555th-guide-sandbox", html_zh
         )
 
+    def test_ecommerce_bnpl_installment_330th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceBnplInstallment330thPolicyInput,
+            evaluate_ecommerce_bnpl_installment_330th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_bnpl_installment_330th_policy(
+            EcommerceBnplInstallment330thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "ecommerce_bnpl_installment_330th_sandbox_200"
+        )
+
+        mdr = evaluate_ecommerce_bnpl_installment_330th_policy(
+            EcommerceBnplInstallment330thPolicyInput(
+                zero_apr_mdr_erodes_15pct_margin_floor_or_bracketing_pay_in_30=True
+            )
+        )
+        self.assertEqual(mdr["status_code"], 422)
+        self.assertEqual(
+            mdr["decision"],
+            "BNPL_MDR_MARGIN_FLOOR_EROSION_OR_BRACKETING_ZERO_DOWN_BREACH",
+        )
+
+        webview = evaluate_ecommerce_bnpl_installment_330th_policy(
+            EcommerceBnplInstallment330thPolicyInput(
+                headless_bot_scrapes_tila_fcra_loan_or_ssn_in_chat_context=True
+            )
+        )
+        self.assertEqual(webview["status_code"], 403)
+        self.assertEqual(
+            webview["decision"],
+            "UNCONTROLLED_HEADLESS_BNPL_LOAN_SCRAPING_OR_REQUIRES_ACTION_LEAK_VETO",
+        )
+
+        tail = evaluate_ecommerce_bnpl_installment_330th_policy(
+            EcommerceBnplInstallment330thPolicyInput(
+                in_transit_return_autopay_not_snoozed_or_non_tail_first_refund=True
+            )
+        )
+        self.assertEqual(tail["status_code"], 451)
+        self.assertEqual(
+            tail["decision"],
+            "BNPL_IN_TRANSIT_AUTOPAY_OR_PARTIAL_RETURN_REAMORTIZATION_BREACH",
+        )
+
+        optim = evaluate_ecommerce_bnpl_installment_330th_policy(
+            EcommerceBnplInstallment330thPolicyInput(
+                quarterly_bnpl_mdr_wipeout_bracketing_and_autopay_dispute_pool_usd=480000.0,
+                mdr_margin_steering_controlled_webview_and_tail_reamortization_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_bnpl_installment_330th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-bnpl-installment-klarna-affirm-330th-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
