@@ -37902,6 +37902,70 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "saas-usage-metering-prepaid-credits-550th-guide-sandbox", html_zh
         )
 
+    def test_omnichannel_dom_bopis_sfs_325th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OmnichannelDomBopisSfs325thPolicyInput,
+            evaluate_omnichannel_dom_bopis_sfs_325th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_omnichannel_dom_bopis_sfs_325th_policy(
+            OmnichannelDomBopisSfs325thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "omnichannel_dom_bopis_325th_sandbox_200"
+        )
+
+        buf = evaluate_omnichannel_dom_bopis_sfs_325th_policy(
+            OmnichannelDomBopisSfs325thPolicyInput(
+                open_display_floor_stock_sold_without_safety_buffer_or_rfid=True
+            )
+        )
+        self.assertEqual(buf["status_code"], 422)
+        self.assertEqual(
+            buf["decision"],
+            "PHANTOM_DISPLAY_FLOOR_STOCK_SHORT_PICK_CANCEL_BREACH",
+        )
+
+        totp = evaluate_omnichannel_dom_bopis_sfs_325th_policy(
+            OmnichannelDomBopisSfs325thPolicyInput(
+                static_qr_screenshot_accepted_or_card_captured_before_pickup=True
+            )
+        )
+        self.assertEqual(totp["status_code"], 403)
+        self.assertEqual(
+            totp["decision"],
+            "STATIC_QR_SCREENSHOT_MULE_PICKUP_OR_PREMATURE_CAPTURE_VETO",
+        )
+
+        split = evaluate_omnichannel_dom_bopis_sfs_325th_policy(
+            OmnichannelDomBopisSfs325thPolicyInput(
+                sfs_order_split_across_more_than_two_stores_wiping_out_margin=True
+            )
+        )
+        self.assertEqual(split["status_code"], 451)
+        self.assertEqual(
+            split["decision"],
+            "EXCESSIVE_SHIP_FROM_STORE_SPLIT_PARCEL_MARGIN_WIPEOUT_BREACH",
+        )
+
+        optim = evaluate_omnichannel_dom_bopis_sfs_325th_policy(
+            OmnichannelDomBopisSfs325thPolicyInput(
+                quarterly_short_pick_split_freight_and_mule_pickup_pool_usd=535000.0,
+                floor_buffer_totp_capture_on_pickup_and_profit_dom_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 230050.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 304950.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("omnichannel_dom_bopis_sfs_325th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn("omnichannel-dom-bopis-sfs-325th-sandbox", html_zh)
+
 
 if __name__ == "__main__":
     unittest.main()
