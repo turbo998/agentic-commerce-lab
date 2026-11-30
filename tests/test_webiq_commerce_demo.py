@@ -38430,6 +38430,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_media_network_rmn_r440_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailMediaNetworkRmnR440PolicyInput,
+            evaluate_retail_media_network_rmn_r440_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "retail_media_network_rmn_r440_200"
+        )
+
+        buybox = evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput(
+                lost_buy_box_or_core_size_curve_below_50pct_ad_burn=True
+            )
+        )
+        self.assertEqual(buybox["status_code"], 422)
+        self.assertEqual(
+            buybox["decision"],
+            "LOST_BUY_BOX_OR_BROKEN_CORE_SIZE_CURVE_AD_BURN_BREACH",
+        )
+
+        iroas = evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput(
+                branded_cannibalization_over_10pct_or_causal_iroas_below_2_2x=True
+            )
+        )
+        self.assertEqual(iroas["status_code"], 403)
+        self.assertEqual(
+            iroas["decision"],
+            "BRANDED_SEARCH_CANNIBALIZATION_OR_LOW_CAUSAL_IROAS_VETO",
+        )
+
+        poas = evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput(
+                post_return_net_poas_below_1_4x_or_midnight_bot_budget_drain=True
+            )
+        )
+        self.assertEqual(poas["status_code"], 451)
+        self.assertEqual(
+            poas["decision"],
+            "NEGATIVE_POST_RETURN_NET_POAS_OR_MIDNIGHT_BUDGET_DRAIN_BREACH",
+        )
+
+        optim = evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput(
+                quarterly_broken_size_ad_burn_cannibalization_and_poas_pool_usd=535000.0,
+                sub60s_buybox_pause_causal_iroas_and_net_poas_dayparting_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 230050.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 304950.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_media_network_rmn_r440_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-media-network-rmn-iroas-poas-round440-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

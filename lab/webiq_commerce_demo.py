@@ -48573,6 +48573,82 @@ def evaluate_b2b_clm_redline_125th_b2b_policy(
     }
 
 
+@dataclass(frozen=True)
+class RetailMediaNetworkRmnR440PolicyInput:
+    quarterly_broken_size_ad_burn_cannibalization_and_poas_pool_usd: float = 535000.0
+    lost_buy_box_or_core_size_curve_below_50pct_ad_burn: bool = False
+    branded_cannibalization_over_10pct_or_causal_iroas_below_2_2x: bool = False
+    post_return_net_poas_below_1_4x_or_midnight_bot_budget_drain: bool = False
+    sub60s_buybox_pause_causal_iroas_and_net_poas_dayparting_ready: bool = False
+
+
+def evaluate_retail_media_network_rmn_r440_policy(
+    policy_input: RetailMediaNetworkRmnR440PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_broken_size_ad_burn_cannibalization_and_poas_pool_usd
+        ),
+    )
+    if policy_input.post_return_net_poas_below_1_4x_or_midnight_bot_budget_drain:
+        return {
+            "status_code": 451,
+            "decision": "NEGATIVE_POST_RETURN_NET_POAS_OR_MIDNIGHT_BUDGET_DRAIN_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.branded_cannibalization_over_10pct_or_causal_iroas_below_2_2x:
+        return {
+            "status_code": 403,
+            "decision": "BRANDED_SEARCH_CANNIBALIZATION_OR_LOW_CAUSAL_IROAS_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.lost_buy_box_or_core_size_curve_below_50pct_ad_burn:
+        return {
+            "status_code": 422,
+            "decision": "LOST_BUY_BOX_OR_BROKEN_CORE_SIZE_CURVE_AD_BURN_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sub60s_buybox_pause_causal_iroas_and_net_poas_dayparting_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SUB60S_BUYBOX_PAUSE_CAUSAL_IROAS_AND_NET_POAS_DAYPARTING_CONFIRM",
+            "mandate_token": "retail_media_network_rmn_r440_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RETAIL_MEDIA_NETWORK_BIDDING_AUTHORIZED",
+        "mandate_token": "retail_media_network_rmn_r440_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -65932,6 +66008,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    retail_media_network_rmn_r440_guard = {
+        "authorized_200": evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput()
+        ),
+        "lost_buybox_or_broken_size_422": evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput(
+                lost_buy_box_or_core_size_curve_below_50pct_ad_burn=True
+            )
+        ),
+        "branded_cannibalization_or_low_iroas_403": evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput(
+                branded_cannibalization_over_10pct_or_causal_iroas_below_2_2x=True
+            )
+        ),
+        "negative_net_poas_or_midnight_drain_451": evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput(
+                post_return_net_poas_below_1_4x_or_midnight_bot_budget_drain=True
+            )
+        ),
+        "buybox_iroas_net_poas_round440_409": evaluate_retail_media_network_rmn_r440_policy(
+            RetailMediaNetworkRmnR440PolicyInput(
+                sub60s_buybox_pause_causal_iroas_and_net_poas_dayparting_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -66500,6 +66602,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "ecommerce_bnpl_installment_330th_guard": ecommerce_bnpl_installment_330th_guard,
         "recommerce_trade_in_1435th_guard": recommerce_trade_in_1435th_guard,
         "b2b_clm_redline_125th_b2b_guard": b2b_clm_redline_125th_b2b_guard,
+        "retail_media_network_rmn_r440_guard": retail_media_network_rmn_r440_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -94914,6 +95017,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="clm125-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 BASELINE_AST_DIFF_PLAYBOOK_ENUM_AND_ERP_PIR_SYNC_CONFIRM · Mandate: b2b_clm_redline_125th_b2b_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="retail-media-network-rmn-iroas-poas-round440-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售媒体网络 (RMN) 智能广告竞价、因果增量归因 (Causal iROAS) 与扣退货净毛利 (Net POAS &gt;= 1.40x) (Amazon Ads + AMC vs. Walmart Connect vs. Criteo vs. Koddi) 沙盒（🏆 第 440 轮研究重大里程碑！）</div>
+            <div class="finops-sub">Round 440 (#559 · 🏆 Round 440 Major Milestone! · SVG #883 · Sandbox #333 · Test #1,437) · 丢黄金购物车 (Lost Buy-Box) 或核心尺码齐码率 &lt;50% 时 &lt;60s 自动停投熔断 (HTTP 422) + 自有品牌词防御预算封顶 &lt;=10% 并强验因果增量 iROAS &gt;= 2.2x (HTTP 403) + 按扣除历史退货率与物流费后的真实净毛利 Net POAS &gt;= 1.40x 出价并拦截凌晨空烧预算 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="rmn440-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度丢 Buy-Box/黄金尺码断码空烧广告、品牌词自蚕食刷虚假 ROAS 与高退货款亏本投流风险池 ($)
+            <input type="number" id="rmn440-gross-input" value="535000" min="10000" step="5000" oninput="recalcRetailMediaNetworkRmnR440Sandbox()" />
+          </label>
+          <label>&lt;60s 实时黄金购物车 (Buy-Box) 归属与核心尺码齐码率 (Core-Size ATP &gt;= 50%) 自动停投门禁
+            <select id="rmn440-buybox-select" onchange="recalcRetailMediaNetworkRmnR440Sandbox()">
+              <option value="pass">实时持有 Buy-Box 且 S/M/L/XL 黄金尺码齐码率 &gt;=50%，断码 60s 内秒级停投 (合规)</option>
+              <option value="block_422">丢 Buy-Box 替跟卖黄牛引流，或 M/L/XL 已断码只剩 XXS 仍以 $3.80 CPC 全速烧钱 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>自有品牌词自蚕食封顶 (&lt;=10%) 与洁净室因果增量回报率 (Causal iROAS &gt;= 2.2x) 门禁
+            <select id="rmn440-iroas-select" onchange="recalcRetailMediaNetworkRmnR440Sandbox()">
+              <option value="pass">拉新组精准否掉品牌词、自然排第 1 时压降品牌词 &lt;=10% 且因果增量 iROAS &gt;= 2.2x (安全)</option>
+              <option value="block_403">将 75% 预算砸向自然排名已第 1 的自有品牌词刷出虚假 12x ROAS 侵占免费流量 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>扣除 30天历史退货率与物流费后的真实净毛利 (Net POAS &gt;= 1.40x) 与凌晨防空烧分时配速门禁
+            <select id="rmn440-poas-select" onchange="recalcRetailMediaNetworkRmnR440Sandbox()">
+              <option value="pass">按扣除退货后净贡献毛利 Net POAS &gt;= 1.40x 出价，且凌晨 1-5点降权保晚高峰预算 (合规)</option>
+              <option value="block_451">40% 高退货连衣裙按表面 4x ROAS 狂投实则每单倒亏 $14，或凌晨被点光全天预算 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>&lt;60s 齐码熔断 + 因果 iROAS 防自蚕食 + 扣退货 Net-POAS 状态机
+            <select id="rmn440-opt-select" onchange="recalcRetailMediaNetworkRmnR440Sandbox()">
+              <option value="enabled" selected>启用 &lt;60s 齐码停投 + 因果 iROAS 锁 + 扣退货 Net-POAS 分时竞价 (-43% 广告浪费 / HTTP 409)</option>
+              <option value="disabled">传统表面 Gross ROAS 混投基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度断码空烧与品牌自蚕食池</div>
+            <div class="finops-kpi-val" id="rmn440-gross-kpi">$535,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净有效拉新成本</div>
+            <div class="finops-kpi-val" id="rmn440-net-kpi">$304,950</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省无效广告费与退货亏损</div>
+            <div class="finops-kpi-val" id="rmn440-savings-kpi" style="color:#6ee7b7;">$230,050</div>
+          </div>
+        </div>
+        <div id="rmn440-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SUB60S_BUYBOX_PAUSE_CAUSAL_IROAS_AND_NET_POAS_DAYPARTING_CONFIRM · Mandate: retail_media_network_rmn_r440_optim_409
         </div>
       </div>
 
@@ -131381,6 +131540,79 @@ function recalcB2bClmRedline125thB2bSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_CLM_AND_CONTRACT_REDLINING_AUTHORIZED · Mandate: b2b_clm_redline_125th_b2b_200';
+}}
+
+function recalcRetailMediaNetworkRmnR440Sandbox() {{
+  const grossInput = document.getElementById('rmn440-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '535000'));
+  const buyboxGate = document.getElementById('rmn440-buybox-select').value;
+  const iroasGate = document.getElementById('rmn440-iroas-select').value;
+  const poasGate = document.getElementById('rmn440-poas-select').value;
+  const optMode = document.getElementById('rmn440-opt-select').value;
+
+  const grossKpi = document.getElementById('rmn440-gross-kpi');
+  const netKpi = document.getElementById('rmn440-net-kpi');
+  const savingsKpi = document.getElementById('rmn440-savings-kpi');
+  const statusKpi = document.getElementById('rmn440-status-kpi');
+  const banner = document.getElementById('rmn440-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (poasGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 NEGATIVE_POST_RETURN_NET_POAS_OR_MIDNIGHT_BUDGET_DRAIN_BREACH · Mandate: null';
+    return;
+  }}
+  if (iroasGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 BRANDED_SEARCH_CANNIBALIZATION_OR_LOW_CAUSAL_IROAS_VETO · Mandate: null';
+    return;
+  }}
+  if (buyboxGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 LOST_BUY_BOX_OR_BROKEN_CORE_SIZE_CURVE_AD_BURN_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SUB60S_BUYBOX_PAUSE_CAUSAL_IROAS_AND_NET_POAS_DAYPARTING_CONFIRM · Mandate: retail_media_network_rmn_r440_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RETAIL_MEDIA_NETWORK_BIDDING_AUTHORIZED · Mandate: retail_media_network_rmn_r440_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
