@@ -37511,6 +37511,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "commercial-web-grounding-five-engines-round425-sandbox", html_zh
         )
 
+    def test_commercial_agent_platform_545th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialAgentPlatform545thGuidePolicyInput,
+            evaluate_commercial_agent_platform_545th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "agent_platform_545th_guide_200"
+        )
+
+        obo = evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput(
+                shared_admin_service_principal_used_without_entra_obo_or_dlp=True
+            )
+        )
+        self.assertEqual(obo["status_code"], 403)
+        self.assertEqual(
+            obo["decision"],
+            "SHARED_ADMIN_CREDENTIAL_RLS_BYPASS_OR_DLP_VETO",
+        )
+
+        saga = evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput(
+                multi_system_financial_write_executed_in_stateless_lowcode_flow=True
+            )
+        )
+        self.assertEqual(saga["status_code"], 422)
+        self.assertEqual(
+            saga["decision"],
+            "STATELESS_LOW_CODE_MULTI_SYSTEM_PARTIAL_WRITE_BREACH",
+        )
+
+        slm = evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput(
+                public_anonymous_traffic_routed_to_paid_pack_without_slm_cache=True
+            )
+        )
+        self.assertEqual(slm["status_code"], 451)
+        self.assertEqual(
+            slm["decision"],
+            "UNFILTERED_PUBLIC_ANONYMOUS_CHITCHAT_PACK_BURN_BREACH",
+        )
+
+        optim = evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput(
+                quarterly_pack_burn_orphan_write_and_rls_remediation_pool_usd=495000.0,
+                front_store_obo_and_back_factory_foundry_mcp_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 212850.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 282150.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("commercial_agent_platform_545th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-agent-platform-545th-guide-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

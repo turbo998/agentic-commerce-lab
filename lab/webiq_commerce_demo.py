@@ -47509,6 +47509,82 @@ def evaluate_commercial_web_grounding_five_engines_r425_policy(
     }
 
 
+@dataclass(frozen=True)
+class CommercialAgentPlatform545thGuidePolicyInput:
+    quarterly_pack_burn_orphan_write_and_rls_remediation_pool_usd: float = 495000.0
+    shared_admin_service_principal_used_without_entra_obo_or_dlp: bool = False
+    multi_system_financial_write_executed_in_stateless_lowcode_flow: bool = False
+    public_anonymous_traffic_routed_to_paid_pack_without_slm_cache: bool = False
+    front_store_obo_and_back_factory_foundry_mcp_saga_ready: bool = False
+
+
+def evaluate_commercial_agent_platform_545th_guide_policy(
+    policy_input: CommercialAgentPlatform545thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_pack_burn_orphan_write_and_rls_remediation_pool_usd
+        ),
+    )
+    if policy_input.public_anonymous_traffic_routed_to_paid_pack_without_slm_cache:
+        return {
+            "status_code": 451,
+            "decision": "UNFILTERED_PUBLIC_ANONYMOUS_CHITCHAT_PACK_BURN_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.shared_admin_service_principal_used_without_entra_obo_or_dlp:
+        return {
+            "status_code": 403,
+            "decision": "SHARED_ADMIN_CREDENTIAL_RLS_BYPASS_OR_DLP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.multi_system_financial_write_executed_in_stateless_lowcode_flow:
+        return {
+            "status_code": 422,
+            "decision": "STATELESS_LOW_CODE_MULTI_SYSTEM_PARTIAL_WRITE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.front_store_obo_and_back_factory_foundry_mcp_saga_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FRONT_STORE_OBO_AND_BACK_FACTORY_FOUNDRY_MCP_SAGA_CONFIRM",
+            "mandate_token": "agent_platform_545th_guide_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_COMMERCIAL_AGENT_PLATFORM_545TH_AUTHORIZED",
+        "mandate_token": "agent_platform_545th_guide_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -64504,6 +64580,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    commercial_agent_platform_545th_guide_guard = {
+        "authorized_200": evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput()
+        ),
+        "shared_admin_rls_or_dlp_403": evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput(
+                shared_admin_service_principal_used_without_entra_obo_or_dlp=True
+            )
+        ),
+        "stateless_lowcode_partial_write_422": evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput(
+                multi_system_financial_write_executed_in_stateless_lowcode_flow=True
+            )
+        ),
+        "public_chitchat_pack_burn_451": evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput(
+                public_anonymous_traffic_routed_to_paid_pack_without_slm_cache=True
+            )
+        ),
+        "front_store_back_factory_545th_409": evaluate_commercial_agent_platform_545th_guide_policy(
+            CommercialAgentPlatform545thGuidePolicyInput(
+                front_store_obo_and_back_factory_foundry_mcp_saga_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -65058,6 +65160,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard": e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard,
         "agent_payment_checkout_five_protocols_r424_guard": agent_payment_checkout_five_protocols_r424_guard,
         "commercial_web_grounding_five_engines_r425_guard": commercial_web_grounding_five_engines_r425_guard,
+        "commercial_agent_platform_545th_guide_guard": commercial_agent_platform_545th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -92688,6 +92791,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="gnd425-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 FIVE_ENGINE_85_15_FUNNEL_LIVE_GTIN_AND_DOM_SANITIZER_CONFIRM · Mandate: web_grounding_5engine_round425_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="commercial-agent-platform-545th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 商业智能体构建路径与四大平台选型 (Copilot Studio + D365 vs. Azure AI Foundry + LangGraph vs. Agentforce vs. Shopify) 沙盒（🏆 全库第 545 篇双语决策指南重大里程碑！）</div>
+            <div class="finops-sub">Round 426 (#545 · 🏆 545th Bilingual SA Guide Major Milestone! · SVG #869 · Sandbox #319 · Test #1,423) · 强制透传登录用户 Entra ID OBO 令牌并启用 Power Platform DLP 阻断共享管理员密钥越权查底价 (HTTP 403) + 跨系统资金/库存写操作经 MCP 卸载至 Foundry LangGraph 持久化补偿 Saga 防超时吞钱无单 (HTTP 422) + 公网匿名流量前置 Foundry SLM+语义缓存防烧穿按次消息包 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="plt545-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度公网百万级匿名逛店流量烧穿按次对话包、无状态低代码流跨系统超时扣款漏建单及共享密钥越权池 ($)
+            <input type="number" id="plt545-gross-input" value="495000" min="10000" step="5000" oninput="recalcCommercialAgentPlatform545thGuideSandbox()" />
+          </label>
+          <label>Microsoft Entra ID On-Behalf-Of (OBO) 身份透传与 Power Platform DLP 行级隔离门禁
+            <select id="plt545-obo-select" onchange="recalcCommercialAgentPlatform545thGuideSandbox()">
+              <option value="pass">全链路透传用户 OBO JWT 令牌执行 D365/SAP 原生 RLS，并隔离 Business 连接器 (安全)</option>
+              <option value="block_403">连接器后台硬编码共享系统管理员密钥，导致经销商 A 问出竞争对手 B 的保密协议底价 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>跨异构系统金融/库存写事务经 MCP 卸载至 Foundry + LangGraph 持久化补偿 Saga 门禁
+            <select id="plt545-saga-select" onchange="recalcCommercialAgentPlatform545thGuideSandbox()">
+              <option value="pass">前店负责交互，多系统写操作经 MCP 交由后厂 LangGraph Saga 执行先回读再重试与 0420 冲正 (安全)</option>
+              <option value="block_422">在无状态线性低代码流里直接串接“扣信用卡-&gt;建SAP单”，SAP 504 超时导致扣了钱却没建单 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>公网匿名流量前置 Foundry SLM ($0.0006/次) + 语义缓存防烧穿按次对话包门禁
+            <select id="plt545-slm-select" onchange="recalcCommercialAgentPlatform545thGuideSandbox()">
+              <option value="pass">公网未登录问答由 Phi-4/Mini SLM 与语义缓存吸收 88% 流量，认证交易才调企业连接器 (合规)</option>
+              <option value="block_451">将 $2/次会话的企业低代码消息包直接挂在公网商城首页陪 220 万匿名游客闲聊烧穿预算 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>“前店 (Copilot Studio / Agentforce / Sidekick) + 后厂 (Azure AI Foundry + LangGraph)”混合编排
+            <select id="plt545-opt-select" onchange="recalcCommercialAgentPlatform545thGuideSandbox()">
+              <option value="enabled" selected>启用“前店后厂”混合架构 + Entra OBO + SLM 前置分流 (-43% 许可与孤儿单损耗 / HTTP 409)</option>
+              <option value="disabled">默认单一平台一刀切基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度消息包浪费与孤儿单风险池</div>
+            <div class="finops-kpi-val" id="plt545-gross-kpi">$495,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净平台与运维成本</div>
+            <div class="finops-kpi-val" id="plt545-net-kpi">$282,150</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省许可费与研发赔付</div>
+            <div class="finops-kpi-val" id="plt545-savings-kpi" style="color:#6ee7b7;">$212,850</div>
+          </div>
+        </div>
+        <div id="plt545-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FRONT_STORE_OBO_AND_BACK_FACTORY_FOUNDRY_MCP_SAGA_CONFIRM · Mandate: agent_platform_545th_guide_optim_409
         </div>
       </div>
 
@@ -128133,6 +128292,79 @@ function recalcCommercialWebGroundingFiveEnginesR425Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_WEB_GROUNDING_FIVE_ENGINES_AUTHORIZED · Mandate: web_grounding_5engine_round425_200';
+}}
+
+function recalcCommercialAgentPlatform545thGuideSandbox() {{
+  const grossInput = document.getElementById('plt545-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '495000'));
+  const oboGate = document.getElementById('plt545-obo-select').value;
+  const sagaGate = document.getElementById('plt545-saga-select').value;
+  const slmGate = document.getElementById('plt545-slm-select').value;
+  const optMode = document.getElementById('plt545-opt-select').value;
+
+  const grossKpi = document.getElementById('plt545-gross-kpi');
+  const netKpi = document.getElementById('plt545-net-kpi');
+  const savingsKpi = document.getElementById('plt545-savings-kpi');
+  const statusKpi = document.getElementById('plt545-status-kpi');
+  const banner = document.getElementById('plt545-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (slmGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNFILTERED_PUBLIC_ANONYMOUS_CHITCHAT_PACK_BURN_BREACH · Mandate: null';
+    return;
+  }}
+  if (oboGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SHARED_ADMIN_CREDENTIAL_RLS_BYPASS_OR_DLP_VETO · Mandate: null';
+    return;
+  }}
+  if (sagaGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STATELESS_LOW_CODE_MULTI_SYSTEM_PARTIAL_WRITE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FRONT_STORE_OBO_AND_BACK_FACTORY_FOUNDRY_MCP_SAGA_CONFIRM · Mandate: agent_platform_545th_guide_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_AGENT_PLATFORM_545TH_AUTHORIZED · Mandate: agent_platform_545th_guide_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
