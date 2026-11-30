@@ -38698,6 +38698,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_live_event_ticketing_r444_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            LiveEventTicketingR444PolicyInput,
+            evaluate_live_event_ticketing_r444_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "live_event_ticketing_r444_200"
+        )
+
+        seat = evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput(
+                orphan_single_seat_stranded_or_ftc_part464_drip_fee_hidden=True
+            )
+        )
+        self.assertEqual(seat["status_code"], 422)
+        self.assertEqual(
+            seat["decision"],
+            "ORPHAN_SINGLE_SEAT_STRANDING_OR_FTC_PART464_DRIP_PRICING_BREACH",
+        )
+
+        totp = evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput(
+                static_pdf_barcode_issued_or_resale_above_1_10x_face_value_cap=True
+            )
+        )
+        self.assertEqual(totp["status_code"], 403)
+        self.assertEqual(
+            totp["decision"],
+            "STATIC_SCREENSHOT_BARCODE_OR_UNCAPPED_SCALPER_RESALE_VETO",
+        )
+
+        escrow = evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput(
+                pre_event_unbonded_promoter_payout_or_canceled_show_unrefunded=True
+            )
+        )
+        self.assertEqual(escrow["status_code"], 451)
+        self.assertEqual(
+            escrow["decision"],
+            "PRE_EVENT_UNBONDED_PROMOTER_PAYOUT_OR_CANCELED_SHOW_REFUND_BREACH",
+        )
+
+        optim = evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput(
+                quarterly_orphan_seat_scalper_fraud_and_promoter_default_pool_usd=495000.0,
+                contiguous_seat_bitmap_15s_totp_safetix_and_t3_event_escrow_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 212850.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 282150.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("live_event_ticketing_r444_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "live-event-ticketing-safetix-anti-scalper-r444-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

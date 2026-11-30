@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`562` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`563` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（45 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（69 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（211 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（212 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（125 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（50 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（62 篇）](#tax-fx-privacy-disputes)
@@ -148,7 +148,7 @@
 | 69 | **🏆 商业智能体“先买后付（`BNPL: Klarna / Affirm / Afterpay`）与消费分期信贷”结账编排选型对比（`Stripe Payment Element` vs. `Adyen BNPL` vs. `Shop Pay Installments` vs. `PayPal Pay Later` · 🏆 第 880 张 SVG 与第 330 个策略沙盒双重大里程碑！）、扣除商户贴息（`MDR 4.5%–6.5%`）后净贡献毛利 `<15%` 自动切换买家付息方案并对多尺码试穿（`Bracketing`）屏蔽 `$0` 首付 `Pay-in-30`、严禁无头爬虫代填 `TILA/FCRA` 贷款协议并强制受控宿主 `A2UI WebView` 交接及退货快递首扫暂停代扣 `14天` 与尾期优先冲销（`Tail-First Re-Amortization`）净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-bnpl-installment-klarna-affirm-afterpay-mdr-margin-webview-330th-sandbox-faq.md) · [English](ecommerce-bnpl-installment-klarna-affirm-afterpay-mdr-margin-webview-330th-sandbox-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（211 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（212 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -365,6 +365,7 @@
 | 209 | **🏆 零售媒体网络（`RMN: Retail Media Network`）智能广告竞价、因果增量归因（`Causal iROAS`）与扣退货净毛利（`Net POAS >= 1.40x`）Agent 选型对比（`Amazon Ads + AMC` vs. `Walmart Connect / Roundel` vs. `Criteo Commerce Max` vs. `Koddi / CitrusAd` · 🏆 第 440 轮研究重大里程碑！）、丢黄金购物车（`Lost Buy-Box`）或核心尺码齐码率 `<50%` 时 `<60s` 自动停投防替跟卖引流、自有品牌词防御预算封顶 `<=10%` 并强验洁净室因果增量 `iROAS >= 2.2x` 防自蚕食及按扣除 30天历史退货率后的真实净毛利 `Net POAS >= 1.40x` 分时竞价净省 43% Agent 架构选型 FAQ** | [中文](retail-media-network-rmn-bidding-iroas-buybox-poas-criteo-koddi-round440-faq.md) · [English](retail-media-network-rmn-bidding-iroas-buybox-poas-criteo-koddi-round440-faq.en.md) |
 | 210 | **🏆 零售电商与健康快消“定期购订阅盒子与消耗品自动补货（`Subscription Boxes & Auto-Replenishment`）”Agent 选型对比（`Recharge / Skio` vs. `Ordergroove` vs. `Stay Ai / Bold` vs. `Shopify Subscription APIs` · 🏆 全库第 560 篇双语决策指南与第三域第 210 篇双重大里程碑！）、阶梯递进式留存折扣（`10%->15%->20%`）与第 2期解锁正装赠品拦截“首箱 65折白嫖即退”、扣款前 3天（`T-3d`）免密短信魔法链接一键“跳过本期 `Skip` / 推迟 14天 `Snooze` / 换口味 `Swap`”防囤货退订及扣款前 `24h` 核验自选礼盒全体子 SKU 库存自动替味与 `CIT-to-MIT` 续费锁净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-subscription-box-auto-replenish-recharge-ordergroove-skio-skip-swap-560th-guide-faq.md) · [English](ecommerce-subscription-box-auto-replenish-recharge-ordergroove-skio-skip-swap-560th-guide-faq.en.md) |
 | 211 | **🏆 大家电、定制家具与重货零售“3D 入户动线核验（`Spatial Clearance`）、按单定制开料锁（`MTO Cutoff`）与白手套送装托管（`White-Glove Delivery`）”Agent 选型对比（`Threekit 3D / RoomPlan` vs. `Ryder Last Mile / JB Hunt` vs. `Manhattan Active` vs. `SAP S/4HANA PP` · 🏆 全库第 1,440 项确定性单元测试重大里程碑！）、出库前强制核验入户门/电梯对角线/楼梯转角尺寸并绑定 `240V/燃气管` 必配安装包防 `28%` 卡门拒收、按单定制家具进入工厂裁布开料（`MTO_CUT_STARTED`）即锁死 `35%` 定制费并强验 `CPSC STURDY Act` 防倾倒认证及白手套进场前/完工后四向拍照签收与轻微擦痕优先导流 `$120` 技师修复/留用金防 `$420` 整车拉回净省 43% Agent 架构选型 FAQ** | [中文](home-furnishing-appliance-spatial-clearance-white-glove-mto-cutoff-1440th-test-faq.md) · [English](home-furnishing-appliance-spatial-clearance-white-glove-mto-cutoff-1440th-test-faq.en.md) |
+| 212 | **🎟️ 文娱演出、体育赛事与热门景区“防黄牛抢票（`Anti-Scalper Queue`）、`15秒` 动态旋转检票码（`SafeTix`）与演出完结托管（`Event Escrow`）”Agent 选型对比（`Ticketmaster SafeTix + Queue-it` vs. `AXS / SeatGeek` vs. `DICE / Fever` vs. `Cloudflare + Stripe Connect`）、`O(1)` 防单座孤岛位图掩码（`Anti-Stranding Seat Bitmap`）与 `FTC 16 CFR Part 464` 首屏全包价披露、硬件绑定 `15s` 动态旋转 `TOTP` 检票码（过户即吊销旧种子）与 `EMVCo PAR` 限购 4 张及票款冻结至开演完结后 `72h (Curtain_Down + T+3)` 防演出取消主办方跑路净省 43% Agent 架构选型 FAQ** | [中文](live-event-ticketing-safetix-anti-scalper-stranded-seat-escrow-r444-selection-faq.md) · [English](live-event-ticketing-safetix-anti-scalper-stranded-seat-escrow-r444-selection-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（125 篇）

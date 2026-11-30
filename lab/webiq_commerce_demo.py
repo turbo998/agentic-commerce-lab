@@ -48877,6 +48877,82 @@ def evaluate_home_furnishing_white_glove_1440th_policy(
     }
 
 
+@dataclass(frozen=True)
+class LiveEventTicketingR444PolicyInput:
+    quarterly_orphan_seat_scalper_fraud_and_promoter_default_pool_usd: float = 495000.0
+    orphan_single_seat_stranded_or_ftc_part464_drip_fee_hidden: bool = False
+    static_pdf_barcode_issued_or_resale_above_1_10x_face_value_cap: bool = False
+    pre_event_unbonded_promoter_payout_or_canceled_show_unrefunded: bool = False
+    contiguous_seat_bitmap_15s_totp_safetix_and_t3_event_escrow_ready: bool = False
+
+
+def evaluate_live_event_ticketing_r444_policy(
+    policy_input: LiveEventTicketingR444PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_orphan_seat_scalper_fraud_and_promoter_default_pool_usd
+        ),
+    )
+    if policy_input.pre_event_unbonded_promoter_payout_or_canceled_show_unrefunded:
+        return {
+            "status_code": 451,
+            "decision": "PRE_EVENT_UNBONDED_PROMOTER_PAYOUT_OR_CANCELED_SHOW_REFUND_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.static_pdf_barcode_issued_or_resale_above_1_10x_face_value_cap:
+        return {
+            "status_code": 403,
+            "decision": "STATIC_SCREENSHOT_BARCODE_OR_UNCAPPED_SCALPER_RESALE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.orphan_single_seat_stranded_or_ftc_part464_drip_fee_hidden:
+        return {
+            "status_code": 422,
+            "decision": "ORPHAN_SINGLE_SEAT_STRANDING_OR_FTC_PART464_DRIP_PRICING_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.contiguous_seat_bitmap_15s_totp_safetix_and_t3_event_escrow_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "CONTIGUOUS_SEAT_BITMAP_15S_SAFETIX_AND_T3_EVENT_ESCROW_CONFIRM",
+            "mandate_token": "live_event_ticketing_r444_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_LIVE_EVENT_TICKETING_AUTHORIZED",
+        "mandate_token": "live_event_ticketing_r444_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -66340,6 +66416,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    live_event_ticketing_r444_guard = {
+        "authorized_200": evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput()
+        ),
+        "orphan_seat_or_ftc_drip_fee_422": evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput(
+                orphan_single_seat_stranded_or_ftc_part464_drip_fee_hidden=True
+            )
+        ),
+        "static_pdf_or_scalper_markup_403": evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput(
+                static_pdf_barcode_issued_or_resale_above_1_10x_face_value_cap=True
+            )
+        ),
+        "pre_event_payout_or_unrefunded_cancel_451": evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput(
+                pre_event_unbonded_promoter_payout_or_canceled_show_unrefunded=True
+            )
+        ),
+        "bitmap_safetix_escrow_r444_409": evaluate_live_event_ticketing_r444_policy(
+            LiveEventTicketingR444PolicyInput(
+                contiguous_seat_bitmap_15s_totp_safetix_and_t3_event_escrow_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -66912,6 +67014,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "ecommerce_subscription_box_560th_guard": ecommerce_subscription_box_560th_guard,
         "cross_border_fx_treasury_335th_guard": cross_border_fx_treasury_335th_guard,
         "home_furnishing_white_glove_1440th_guard": home_furnishing_white_glove_1440th_guard,
+        "live_event_ticketing_r444_guard": live_event_ticketing_r444_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -95550,6 +95653,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="wgl1440-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PATHWAY_VERIFIED_MTO_CUTOFF_AND_PHOTO_POD_REPAIR_TRIAGE_CONFIRM · Mandate: home_furnishing_white_glove_1440th_test_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="live-event-ticketing-safetix-anti-scalper-r444-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🎟️ 文娱演出、体育赛事与热门景区“防黄牛抢票、15秒动态旋转检票码 (SafeTix) 与演出完结托管” (Ticketmaster SafeTix + Queue-it vs. AXS / SeatGeek vs. DICE / Fever vs. Cloudflare + Stripe Connect) 策略沙盒</div>
+            <div class="finops-sub">Round 444 (#563 · SVG #887 · Sandbox #337 · Test #1,441) · O(1) 连座位图掩码拦截“单座孤岛 (Orphaned Single Seat)”并在首屏 100% 披露含服务费全包总价合规 FTC 16 CFR Part 464 (HTTP 422) + 硬件绑定 15秒动态旋转 TOTP 检票码、EMVCo PAR 限购 4张与 &lt;=1.10x 原价候补流转 (HTTP 403) + 票款冻结至演出完结后 72h (Curtain_Down + T+3) 防取消跑路 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="tix444-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度单座孤岛浪费 6% 场馆票房、静态 PDF 门票截图一票十卖及演出取消主办方跑路拒付风险池 ($)
+            <input type="number" id="tix444-gross-input" value="495000" min="10000" step="5000" oninput="recalcLiveEventTicketingR444Sandbox()" />
+          </label>
+          <label>防单座孤岛位图掩码 (Anti-Stranding Seat Bitmap) 与 FTC 16 CFR Part 464 首屏全包价门禁
+            <select id="tix444-seat-select" onchange="recalcLiveEventTicketingR444Sandbox()">
+              <option value="pass">位运算禁止在连座区留下 1个孤立空座，且搜索/选座首屏 100% 显示含服务费全包价 (合规)</option>
+              <option value="block_422">3连座被挑走 B2/B3 留下 B1 变成卖不掉的单座孤岛，或结账最后一步突加 32% 隐藏服务费 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>15秒动态旋转 TOTP 检票码 (SafeTix)、EMVCo PAR 限购 4张与 &lt;=1.10x 官方候补流转门禁
+            <select id="tix444-totp-select" onchange="recalcLiveEventTicketingR444Sandbox()">
+              <option value="pass">每 15s 旋转加密条码(过户即作废旧种子)，按底层 PAR 限购 4张并锁死 &lt;=1.10x 候补转售 (安全)</option>
+              <option value="block_403">发放静态 PDF 条码被黄牛截图卖给 10名歌迷，或用千张虚拟卡绕限扫货加价 500% 倒卖 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>演出完结后 72h (Curtain_Down + T+3) 主办方票款托管释放与演出取消秒级全退门禁
+            <select id="tix444-escrow-select" onchange="recalcLiveEventTicketingR444Sandbox()">
+              <option value="pass">票款托管至演出落幕且核销率 &gt;=60% 满 72h 才放款，取消则 24h 内自动原路全退 (合规)</option>
+              <option value="block_451">提前半年把 $300万预售款打给无保函主办方，演出取消后主办方跑路致平台倒赔拒付 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>防孤座位图锁 + 15s 动态 SafeTix + 开演后 T+3 托管状态机
+            <select id="tix444-opt-select" onchange="recalcLiveEventTicketingR444Sandbox()">
+              <option value="enabled" selected>启用防孤座位图 + 15s 动态检票码 + 开演后 T+3 托管 (-43% 空座与拒付损耗 / HTTP 409)</option>
+              <option value="disabled">传统自由点座与静态 PDF 票基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度孤座浪费与假票取消风险池</div>
+            <div class="finops-kpi-val" id="tix444-gross-kpi">$495,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净票务与托管成本</div>
+            <div class="finops-kpi-val" id="tix444-net-kpi">$282,150</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净增票房与防拒付收益</div>
+            <div class="finops-kpi-val" id="tix444-savings-kpi" style="color:#6ee7b7;">$212,850</div>
+          </div>
+        </div>
+        <div id="tix444-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 CONTIGUOUS_SEAT_BITMAP_15S_SAFETIX_AND_T3_EVENT_ESCROW_CONFIRM · Mandate: live_event_ticketing_r444_optim_409
         </div>
       </div>
 
@@ -132309,6 +132468,79 @@ function recalcHomeFurnishingWhiteGlove1440thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_HEAVY_GOODS_AND_WHITE_GLOVE_AUTHORIZED · Mandate: home_furnishing_white_glove_1440th_test_200';
+}}
+
+function recalcLiveEventTicketingR444Sandbox() {{
+  const grossInput = document.getElementById('tix444-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '495000'));
+  const seatGate = document.getElementById('tix444-seat-select').value;
+  const totpGate = document.getElementById('tix444-totp-select').value;
+  const escrowGate = document.getElementById('tix444-escrow-select').value;
+  const optMode = document.getElementById('tix444-opt-select').value;
+
+  const grossKpi = document.getElementById('tix444-gross-kpi');
+  const netKpi = document.getElementById('tix444-net-kpi');
+  const savingsKpi = document.getElementById('tix444-savings-kpi');
+  const statusKpi = document.getElementById('tix444-status-kpi');
+  const banner = document.getElementById('tix444-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (escrowGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 PRE_EVENT_UNBONDED_PROMOTER_PAYOUT_OR_CANCELED_SHOW_REFUND_BREACH · Mandate: null';
+    return;
+  }}
+  if (totpGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 STATIC_SCREENSHOT_BARCODE_OR_UNCAPPED_SCALPER_RESALE_VETO · Mandate: null';
+    return;
+  }}
+  if (seatGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 ORPHAN_SINGLE_SEAT_STRANDING_OR_FTC_PART464_DRIP_PRICING_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 CONTIGUOUS_SEAT_BITMAP_15S_SAFETIX_AND_T3_EVENT_ESCROW_CONFIRM · Mandate: live_event_ticketing_r444_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_LIVE_EVENT_TICKETING_AUTHORIZED · Mandate: live_event_ticketing_r444_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
