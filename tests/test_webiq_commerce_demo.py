@@ -37049,6 +37049,70 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ota_travel_planning_ndc_rebooking_uet_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OtaTravelPlanningNdcRebookingUetPolicyInput,
+            evaluate_ota_travel_planning_ndc_rebooking_uet_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(auth["mandate_token"], "ota_ndc_rebook_uet_r419_200")
+
+        cancel_first = evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput(
+                rebooking_cancels_existing_pnr_before_new_hold_or_drops_emd=True
+            )
+        )
+        self.assertEqual(cancel_first["status_code"], 422)
+        self.assertEqual(
+            cancel_first["decision"],
+            "DESTRUCTIVE_CANCEL_BEFORE_NEW_INVENTORY_HOLD_BREACH",
+        )
+
+        invol = evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput(
+                irrops_rebook_missing_invol_waiver_or_downstream_hotel_sync=True
+            )
+        )
+        self.assertEqual(invol["status_code"], 403)
+        self.assertEqual(
+            invol["decision"],
+            "IRROPS_INVOL_WAIVER_MISMATCH_OR_HOTEL_NOSHOW_VETO",
+        )
+
+        uet = evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput(
+                fresh_card_charged_while_matching_corporate_uet_credit_available=True
+            )
+        )
+        self.assertEqual(uet["status_code"], 451)
+        self.assertEqual(
+            uet["decision"],
+            "UNUSED_ETICKET_CREDIT_BYPASSED_FRESH_CARD_SPEND_BREACH",
+        )
+
+        optim = evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput(
+                quarterly_expired_uet_destructive_rebook_and_irrops_adm_pool_usd=510000.0,
+                ndc_hold_before_cancel_invol_waiver_and_uet_fefo_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ota_travel_planning_ndc_rebooking_uet_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ota-travel-planning-ndc-rebooking-uet-credit-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

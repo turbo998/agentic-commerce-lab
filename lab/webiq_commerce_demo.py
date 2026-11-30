@@ -46977,6 +46977,82 @@ def evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
     }
 
 
+@dataclass(frozen=True)
+class OtaTravelPlanningNdcRebookingUetPolicyInput:
+    quarterly_expired_uet_destructive_rebook_and_irrops_adm_pool_usd: float = 510000.0
+    rebooking_cancels_existing_pnr_before_new_hold_or_drops_emd: bool = False
+    irrops_rebook_missing_invol_waiver_or_downstream_hotel_sync: bool = False
+    fresh_card_charged_while_matching_corporate_uet_credit_available: bool = False
+    ndc_hold_before_cancel_invol_waiver_and_uet_fefo_ready: bool = False
+
+
+def evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+    policy_input: OtaTravelPlanningNdcRebookingUetPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_expired_uet_destructive_rebook_and_irrops_adm_pool_usd
+        ),
+    )
+    if policy_input.fresh_card_charged_while_matching_corporate_uet_credit_available:
+        return {
+            "status_code": 451,
+            "decision": "UNUSED_ETICKET_CREDIT_BYPASSED_FRESH_CARD_SPEND_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.irrops_rebook_missing_invol_waiver_or_downstream_hotel_sync:
+        return {
+            "status_code": 403,
+            "decision": "IRROPS_INVOL_WAIVER_MISMATCH_OR_HOTEL_NOSHOW_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.rebooking_cancels_existing_pnr_before_new_hold_or_drops_emd:
+        return {
+            "status_code": 422,
+            "decision": "DESTRUCTIVE_CANCEL_BEFORE_NEW_INVENTORY_HOLD_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ndc_hold_before_cancel_invol_waiver_and_uet_fefo_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "NDC_HOLD_BEFORE_CANCEL_INVOL_WAIVER_AND_UET_FEFO_CONFIRM",
+            "mandate_token": "ota_ndc_rebook_uet_r419_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_OTA_NDC_TRAVEL_REBOOKING_AUTHORIZED",
+        "mandate_token": "ota_ndc_rebook_uet_r419_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -63790,6 +63866,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ota_travel_planning_ndc_rebooking_uet_guard = {
+        "authorized_200": evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput()
+        ),
+        "cancel_before_hold_422": evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput(
+                rebooking_cancels_existing_pnr_before_new_hold_or_drops_emd=True
+            )
+        ),
+        "irrops_invol_or_noshow_403": evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput(
+                irrops_rebook_missing_invol_waiver_or_downstream_hotel_sync=True
+            )
+        ),
+        "stranded_uet_credit_451": evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput(
+                fresh_card_charged_while_matching_corporate_uet_credit_available=True
+            )
+        ),
+        "ndc_reshop_uet_recycled_409": evaluate_ota_travel_planning_ndc_rebooking_uet_policy(
+            OtaTravelPlanningNdcRebookingUetPolicyInput(
+                ndc_hold_before_cancel_invol_waiver_and_uet_fefo_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -64337,6 +64439,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "commercial_search_grounding_five_engine_guard": commercial_search_grounding_five_engine_guard,
         "commercial_agent_build_path_four_platform_guard": commercial_agent_build_path_four_platform_guard,
         "ecommerce_ai_shopping_stylist_cross_category_guard": ecommerce_ai_shopping_stylist_cross_category_guard,
+        "ota_travel_planning_ndc_rebooking_uet_guard": ota_travel_planning_ndc_rebooking_uet_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -91575,6 +91678,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="stylist-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 IN_SIZE_PIM_VERIFIED_ONE_TAP_CART_HYDRATION_CONFIRM · Mandate: ai_stylist_bundle_1415th_test_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ota-travel-planning-ndc-rebooking-uet-credit-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">✈️ OTA 机酒差旅规划、降价自动重订与航变 IRROPs 改签 (Amadeus NDC vs. Sabre Mosaic vs. Navan vs. SAP Concur) 沙盒</div>
+            <div class="finops-sub">Round 419 (#538 · SVG #862 · Sandbox #312 · Test #1,416) · 降价重订强制先锁新位再退原单 Hold-Before-Cancel 并保护已付选座/行李 EMD-A 防无座裸奔 (HTTP 422) + 非自愿航变 IRROPs 强制挂载 ATPCO Cat-33 INVOL 豁免码防 $250 ADM 罚单并同步酒店晚到保房 (HTTP 403) + 结账前强制 FEFO 优先核销企业未用退票池 UET (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="otandc-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度离职员工未用退票代金券 (UET) 过期作废、先退后买踏空高价补票、航变 ADM 罚单与酒店 No-Show 损耗池 ($)
+            <input type="number" id="otandc-gross-input" value="510000" min="10000" step="5000" oninput="recalcOtaTravelPlanningNdcRebookingUetSandbox()" />
+          </label>
+          <label>降价重订“先锁新舱位/新房源再退旧单 (Hold-Before-Cancel)”与 EMD-A 辅营伴随门禁
+            <select id="otandc-hold-select" onchange="recalcOtaTravelPlanningNdcRebookingUetSandbox()">
+              <option value="pass">执行原地 NDC OrderChange 或确认新 PNR/HCN 与 EMD-A 承接后才取消旧单 (安全)</option>
+              <option value="block_422">为省 $120 先取消已确认机票/酒店再去抢最后1张特价票失败致旅客无座裸奔 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>非自愿航变 (IRROPs) ATPCO Cat-33 INVOL 豁免码核验与下游酒店晚到保房联动门禁
+            <select id="otandc-invol-select" onchange="recalcOtaTravelPlanningNdcRebookingUetSandbox()">
+              <option value="pass">航司延误 &gt;=3h 自动挂载官方 INVOL 豁免码 $0 换开并通知目的地酒店 PMS 保房 (合规)</option>
+              <option value="block_403">航变按自愿改签白交 $380 差价、无豁免码强改引爆 $250 ADM 罚单或漏通知酒店致 No-Show (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>企业未使用退票积分池 (Unused e-Ticket Credit Bank) FEFO 强制优先抵扣门禁
+            <select id="otandc-uet-select" onchange="recalcOtaTravelPlanningNdcRebookingUetSandbox()">
+              <option value="pass">自动将离职员工退票归入企业池并按最短有效期 FEFO 优先抵扣新机票 (合规)</option>
+              <option value="block_451">账上躺着 $180,000 同航司未用退票代金券任其过期，订新票仍直接刷公司信用卡 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>IATA NDC 21.3 连续定价 + 门到门全包行程成本 (All-In Trip TCO) + UET 自动回收状态机
+            <select id="otandc-opt-select" onchange="recalcOtaTravelPlanningNdcRebookingUetSandbox()">
+              <option value="enabled" selected>启用 Hold-Before-Cancel + INVOL 豁免 + UET 优先核销 (-43% 差旅损耗 / HTTP 409)</option>
+              <option value="disabled">仅执行基础单次订票基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度退票作废与航变改签损耗池</div>
+            <div class="finops-kpi-val" id="otandc-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净差旅与改签成本</div>
+            <div class="finops-kpi-val" id="otandc-net-kpi">$290,700</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回退票资产与罚单节省</div>
+            <div class="finops-kpi-val" id="otandc-savings-kpi" style="color:#6ee7b7;">$219,300</div>
+          </div>
+        </div>
+        <div id="otandc-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 NDC_HOLD_BEFORE_CANCEL_INVOL_WAIVER_AND_UET_FEFO_CONFIRM · Mandate: ota_ndc_rebook_uet_r419_optim_409
         </div>
       </div>
 
@@ -126509,6 +126668,79 @@ function recalcEcommerceAiShoppingStylistCrossCategorySandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AI_SHOPPING_STYLIST_BUNDLE_AUTHORIZED · Mandate: ai_stylist_bundle_1415th_test_200';
+}}
+
+function recalcOtaTravelPlanningNdcRebookingUetSandbox() {{
+  const grossInput = document.getElementById('otandc-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const holdGate = document.getElementById('otandc-hold-select').value;
+  const involGate = document.getElementById('otandc-invol-select').value;
+  const uetGate = document.getElementById('otandc-uet-select').value;
+  const optMode = document.getElementById('otandc-opt-select').value;
+
+  const grossKpi = document.getElementById('otandc-gross-kpi');
+  const netKpi = document.getElementById('otandc-net-kpi');
+  const savingsKpi = document.getElementById('otandc-savings-kpi');
+  const statusKpi = document.getElementById('otandc-status-kpi');
+  const banner = document.getElementById('otandc-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (uetGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNUSED_ETICKET_CREDIT_BYPASSED_FRESH_CARD_SPEND_BREACH · Mandate: null';
+    return;
+  }}
+  if (involGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 IRROPS_INVOL_WAIVER_MISMATCH_OR_HOTEL_NOSHOW_VETO · Mandate: null';
+    return;
+  }}
+  if (holdGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 DESTRUCTIVE_CANCEL_BEFORE_NEW_INVENTORY_HOLD_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 NDC_HOLD_BEFORE_CANCEL_INVOL_WAIVER_AND_UET_FEFO_CONFIRM · Mandate: ota_ndc_rebook_uet_r419_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_OTA_NDC_TRAVEL_REBOOKING_AUTHORIZED · Mandate: ota_ndc_rebook_uet_r419_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
