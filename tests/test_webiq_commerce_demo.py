@@ -38032,6 +38032,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "b2b-cpq-deal-desk-quote-to-cash-1430th-test-sandbox", html_zh
         )
 
+    def test_grocery_qsr_catch_weight_kds_r434_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            GroceryQsrCatchWeightKdsR434PolicyInput,
+            evaluate_grocery_qsr_catch_weight_kds_r434_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "grocery_qsr_catch_weight_kds_r434_200"
+        )
+
+        weight = evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput(
+                exact_preauth_on_catch_weight_or_over_15pct_scale_overcharge=True
+            )
+        )
+        self.assertEqual(weight["status_code"], 422)
+        self.assertEqual(
+            weight["decision"],
+            "CATCH_WEIGHT_EXACT_PREAUTH_OR_OVER_15PCT_SCALE_CAPTURE_BREACH",
+        )
+
+        allergen = evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput(
+                allergen_dietary_sub_conflict_or_snap_ebt_ineligible_item_charged=True
+            )
+        )
+        self.assertEqual(allergen["status_code"], 403)
+        self.assertEqual(
+            allergen["decision"],
+            "ALLERGEN_DIETARY_SUBSTITUTION_CONFLICT_OR_SNAP_EBT_INELIGIBLE_VETO",
+        )
+
+        kds = evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput(
+                free_cancel_after_kds_fired_or_unverified_missing_item_refund=True
+            )
+        )
+        self.assertEqual(kds["status_code"], 451)
+        self.assertEqual(
+            kds["decision"],
+            "POST_KDS_FIRED_FREE_CANCEL_OR_UNVERIFIED_MISSING_ITEM_REFUND_BREACH",
+        )
+
+        optim = evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput(
+                quarterly_catch_weight_allergen_sub_and_kds_spoilage_pool_usd=490000.0,
+                catch_weight_cushion_allergen_safe_sub_and_kds_seal_scale_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("grocery_qsr_catch_weight_kds_r434_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "grocery-qsr-catch-weight-allergen-kds-r434-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

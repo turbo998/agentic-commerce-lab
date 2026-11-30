@@ -48117,6 +48117,82 @@ def evaluate_b2b_cpq_deal_desk_1430th_policy(
     }
 
 
+@dataclass(frozen=True)
+class GroceryQsrCatchWeightKdsR434PolicyInput:
+    quarterly_catch_weight_allergen_sub_and_kds_spoilage_pool_usd: float = 490000.0
+    exact_preauth_on_catch_weight_or_over_15pct_scale_overcharge: bool = False
+    allergen_dietary_sub_conflict_or_snap_ebt_ineligible_item_charged: bool = False
+    free_cancel_after_kds_fired_or_unverified_missing_item_refund: bool = False
+    catch_weight_cushion_allergen_safe_sub_and_kds_seal_scale_ready: bool = False
+
+
+def evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+    policy_input: GroceryQsrCatchWeightKdsR434PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_catch_weight_allergen_sub_and_kds_spoilage_pool_usd
+        ),
+    )
+    if policy_input.free_cancel_after_kds_fired_or_unverified_missing_item_refund:
+        return {
+            "status_code": 451,
+            "decision": "POST_KDS_FIRED_FREE_CANCEL_OR_UNVERIFIED_MISSING_ITEM_REFUND_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.allergen_dietary_sub_conflict_or_snap_ebt_ineligible_item_charged:
+        return {
+            "status_code": 403,
+            "decision": "ALLERGEN_DIETARY_SUBSTITUTION_CONFLICT_OR_SNAP_EBT_INELIGIBLE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.exact_preauth_on_catch_weight_or_over_15pct_scale_overcharge:
+        return {
+            "status_code": 422,
+            "decision": "CATCH_WEIGHT_EXACT_PREAUTH_OR_OVER_15PCT_SCALE_CAPTURE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.catch_weight_cushion_allergen_safe_sub_and_kds_seal_scale_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "CATCH_WEIGHT_CUSHION_ALLERGEN_SAFE_SUB_AND_KDS_SEAL_SCALE_CONFIRM",
+            "mandate_token": "grocery_qsr_catch_weight_kds_r434_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_GROCERY_AND_QSR_DELIVERY_AUTHORIZED",
+        "mandate_token": "grocery_qsr_catch_weight_kds_r434_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -65320,6 +65396,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    grocery_qsr_catch_weight_kds_r434_guard = {
+        "authorized_200": evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput()
+        ),
+        "catch_weight_or_scale_overcharge_422": evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput(
+                exact_preauth_on_catch_weight_or_over_15pct_scale_overcharge=True
+            )
+        ),
+        "allergen_or_snap_ebt_403": evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput(
+                allergen_dietary_sub_conflict_or_snap_ebt_ineligible_item_charged=True
+            )
+        ),
+        "kds_fired_or_seal_weight_451": evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput(
+                free_cancel_after_kds_fired_or_unverified_missing_item_refund=True
+            )
+        ),
+        "catch_weight_allergen_kds_safe_r434_409": evaluate_grocery_qsr_catch_weight_kds_r434_policy(
+            GroceryQsrCatchWeightKdsR434PolicyInput(
+                catch_weight_cushion_allergen_safe_sub_and_kds_seal_scale_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -65882,6 +65984,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "saas_usage_metering_prepaid_credits_550th_guard": saas_usage_metering_prepaid_credits_550th_guard,
         "omnichannel_dom_bopis_sfs_325th_guard": omnichannel_dom_bopis_sfs_325th_guard,
         "b2b_cpq_deal_desk_1430th_guard": b2b_cpq_deal_desk_1430th_guard,
+        "grocery_qsr_catch_weight_kds_r434_guard": grocery_qsr_catch_weight_kds_r434_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -93960,6 +94063,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cpq1430-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 BRACKET_REPRICE_POCKET_MARGIN_AND_ERP_RAMP_SYNC_CONFIRM · Mandate: b2b_cpq_deal_desk_1430th_test_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="grocery-qsr-catch-weight-allergen-kds-r434-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🛒 生鲜商超即时零售与餐饮外卖 (Instacart Carrot vs. Uber Direct / DoorDash Drive vs. Toast / Olo KDS vs. VusionGroup ESL) 策略沙盒</div>
+            <div class="finops-sub">Round 434 (#553 · SVG #877 · Sandbox #327) · 非标称重商品 +15% 预授权缓冲与 GS1 DataBar 单次净额实扣封顶 (HTTP 422) + FDA 九大过敏原/清真零容忍缺货平替与 SNAP/EBT 福利卡双轨分账 (HTTP 403) + 后厨点火 KDS_FIRED 撤单熔断与出餐封签克重 ±5% 防假少装 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="gro434-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度非标称重二次补扣拒付、过敏原错替索赔、后厨下锅后恶意秒退报废与假少装骗退风险池 ($)
+            <input type="number" id="gro434-gross-input" value="490000" min="10000" step="5000" oninput="recalcGroceryQsrCatchWeightKdsR434Sandbox()" />
+          </label>
+          <label>非标称重鲜肉果蔬 (Catch-Weight) +15% 预授权缓冲与 GS1 DataBar 单次净额实扣封顶门禁
+            <select id="gro434-weight-select" onchange="recalcGroceryQsrCatchWeightKdsR434Sandbox()">
+              <option value="pass">下单预留 +15% 缓冲垫，凭电子秤 GS1 实际克重单次实扣且超 +15% 部分不转嫁买家 (合规)</option>
+              <option value="block_422">按标品精确金额预授权后对多切出的 12% 发起第二笔补扣遭银行拒付，或超 +15% 强扣买家 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>FDA 九大过敏原 / 清真 / 素食零容忍缺货平替与 USDA SNAP/EBT 双轨分账门禁
+            <select id="gro434-allergen-select" onchange="recalcGroceryQsrCatchWeightKdsR434Sandbox()">
+              <option value="pass">强制 PIM 配料表布尔交集过滤、换高端品牌按原低价结算，且热食/配送费自动走备用银行卡 (安全)</option>
+              <option value="block_403">向量相似把无坚果葵花籽酱替成花生酱，或将热食/小费/酒类刷入 SNAP/EBT 福利卡 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>后厨点火状态 (KDS_FIRED) 撤单熔断与打包台出餐封签电子秤 (Scale-to-Seal ±5%) 门禁
+            <select id="gro434-kds-select" onchange="recalcGroceryQsrCatchWeightKdsR434Sandbox()">
+              <option value="pass">KDS_FIRED 即刻锁死免费撤单，且凭打包台 ±5% 封签称重照片拦截假少装骗退 (合规)</option>
+              <option value="block_451">后厨下锅烤熟 8分钟后仍允许 0元秒退导致食材报废，或无视出餐满重记录秒退假少装索赔 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>+15% 称重单次实扣 + 过敏安全升档平替 + KDS/封签秤防损状态机
+            <select id="gro434-opt-select" onchange="recalcGroceryQsrCatchWeightKdsR434Sandbox()">
+              <option value="enabled" selected>启用 +15% 称重缓冲 + 过敏原零容忍平替 + KDS/封签秤锁 (-43% 耗损与拒付 / HTTP 409)</option>
+              <option value="disabled">传统刚性扣款与无状态退单基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度称重漏损与餐损骗退风险池</div>
+            <div class="finops-kpi-val" id="gro434-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净损耗与履约成本</div>
+            <div class="finops-kpi-val" id="gro434-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省食材报废与拒付成本</div>
+            <div class="finops-kpi-val" id="gro434-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="gro434-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 CATCH_WEIGHT_CUSHION_ALLERGEN_SAFE_SUB_AND_KDS_SEAL_SCALE_CONFIRM · Mandate: grocery_qsr_catch_weight_kds_r434_optim_409
         </div>
       </div>
 
@@ -129989,6 +130148,79 @@ function recalcB2bCpqDealDesk1430thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_CPQ_AND_DEAL_DESK_AUTHORIZED · Mandate: b2b_cpq_deal_desk_1430th_test_200';
+}}
+
+function recalcGroceryQsrCatchWeightKdsR434Sandbox() {{
+  const grossInput = document.getElementById('gro434-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const weightGate = document.getElementById('gro434-weight-select').value;
+  const allergenGate = document.getElementById('gro434-allergen-select').value;
+  const kdsGate = document.getElementById('gro434-kds-select').value;
+  const optMode = document.getElementById('gro434-opt-select').value;
+
+  const grossKpi = document.getElementById('gro434-gross-kpi');
+  const netKpi = document.getElementById('gro434-net-kpi');
+  const savingsKpi = document.getElementById('gro434-savings-kpi');
+  const statusKpi = document.getElementById('gro434-status-kpi');
+  const banner = document.getElementById('gro434-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (kdsGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 POST_KDS_FIRED_FREE_CANCEL_OR_UNVERIFIED_MISSING_ITEM_REFUND_BREACH · Mandate: null';
+    return;
+  }}
+  if (allergenGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ALLERGEN_DIETARY_SUBSTITUTION_CONFLICT_OR_SNAP_EBT_INELIGIBLE_VETO · Mandate: null';
+    return;
+  }}
+  if (weightGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 CATCH_WEIGHT_EXACT_PREAUTH_OR_OVER_15PCT_SCALE_CAPTURE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 CATCH_WEIGHT_CUSHION_ALLERGEN_SAFE_SUB_AND_KDS_SEAL_SCALE_CONFIRM · Mandate: grocery_qsr_catch_weight_kds_r434_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_GROCERY_AND_QSR_DELIVERY_AUTHORIZED · Mandate: grocery_qsr_catch_weight_kds_r434_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
