@@ -37311,6 +37311,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "saas-churn-retention-smart-dunning-315th-sandbox", html_zh
         )
 
+    def test_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput,
+            evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "e2e_cart_fsm_erp_saga_1420th_test_200"
+        )
+
+        fsm_drift = evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput(
+                resumed_approval_has_drifted_checkout_hash_or_expired_quote_ttl=True
+            )
+        )
+        self.assertEqual(fsm_drift["status_code"], 422)
+        self.assertEqual(
+            fsm_drift["decision"],
+            "CART_FSM_CHECKOUT_HASH_DRIFT_OR_EXPIRED_QUOTE_TTL_BREACH",
+        )
+
+        hitl_veto = evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput(
+                inchat_plaintext_yes_used_or_approver_equals_requester_sod_breach=True
+            )
+        )
+        self.assertEqual(hitl_veto["status_code"], 403)
+        self.assertEqual(
+            hitl_veto["decision"],
+            "UNVERIFIED_INCHAT_TEXT_HITL_OR_SOD_SELF_APPROVAL_VETO",
+        )
+
+        erp_retry = evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput(
+                blind_504_retry_without_readback_or_capture_before_erp_commit=True
+            )
+        )
+        self.assertEqual(erp_retry["status_code"], 451)
+        self.assertEqual(
+            erp_retry["decision"],
+            "BLIND_504_RETRY_DUPLICATE_ORDER_OR_PREMATURE_CAPTURE_BREACH",
+        )
+
+        optim = evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput(
+                quarterly_drift_wrong_buy_twin_order_and_orphan_capture_pool_usd=550000.0,
+                five_state_cart_fsm_fido2_sod_and_four_step_erp_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 236500.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313500.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "e2e-cart-fsm-tiered-hitl-erp-idempotent-saga-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

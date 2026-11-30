@@ -47281,6 +47281,82 @@ def evaluate_saas_churn_retention_smart_dunning_315th_policy(
     }
 
 
+@dataclass(frozen=True)
+class E2eCartFsmTieredHitlErpSaga1420thPolicyInput:
+    quarterly_drift_wrong_buy_twin_order_and_orphan_capture_pool_usd: float = 550000.0
+    resumed_approval_has_drifted_checkout_hash_or_expired_quote_ttl: bool = False
+    inchat_plaintext_yes_used_or_approver_equals_requester_sod_breach: bool = False
+    blind_504_retry_without_readback_or_capture_before_erp_commit: bool = False
+    five_state_cart_fsm_fido2_sod_and_four_step_erp_saga_ready: bool = False
+
+
+def evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+    policy_input: E2eCartFsmTieredHitlErpSaga1420thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_drift_wrong_buy_twin_order_and_orphan_capture_pool_usd
+        ),
+    )
+    if policy_input.blind_504_retry_without_readback_or_capture_before_erp_commit:
+        return {
+            "status_code": 451,
+            "decision": "BLIND_504_RETRY_DUPLICATE_ORDER_OR_PREMATURE_CAPTURE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.inchat_plaintext_yes_used_or_approver_equals_requester_sod_breach:
+        return {
+            "status_code": 403,
+            "decision": "UNVERIFIED_INCHAT_TEXT_HITL_OR_SOD_SELF_APPROVAL_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.resumed_approval_has_drifted_checkout_hash_or_expired_quote_ttl:
+        return {
+            "status_code": 422,
+            "decision": "CART_FSM_CHECKOUT_HASH_DRIFT_OR_EXPIRED_QUOTE_TTL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.five_state_cart_fsm_fido2_sod_and_four_step_erp_saga_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FIVE_STATE_CART_FSM_FIDO2_SOD_AND_FOUR_STEP_ERP_SAGA_CONFIRM",
+            "mandate_token": "e2e_cart_fsm_erp_saga_1420th_test_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_E2E_CART_FSM_AND_ERP_SAGA_AUTHORIZED",
+        "mandate_token": "e2e_cart_fsm_erp_saga_1420th_test_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -64198,6 +64274,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard = {
+        "authorized_200": evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput()
+        ),
+        "cart_hash_drift_or_expired_ttl_422": evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput(
+                resumed_approval_has_drifted_checkout_hash_or_expired_quote_ttl=True
+            )
+        ),
+        "inchat_yes_or_sod_violation_403": evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput(
+                inchat_plaintext_yes_used_or_approver_equals_requester_sod_breach=True
+            )
+        ),
+        "blind_504_retry_or_premature_capture_451": evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput(
+                blind_504_retry_without_readback_or_capture_before_erp_commit=True
+            )
+        ),
+        "four_step_erp_saga_confirmed_409": evaluate_e2e_cart_fsm_tiered_hitl_erp_saga_1420th_policy(
+            E2eCartFsmTieredHitlErpSaga1420thPolicyInput(
+                five_state_cart_fsm_fido2_sod_and_four_step_erp_saga_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -64749,6 +64851,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_rfq_sourcing_contract_redline_round420_guard": b2b_rfq_sourcing_contract_redline_round420_guard,
         "cross_border_multilingual_cs_rma_540th_guard": cross_border_multilingual_cs_rma_540th_guard,
         "saas_churn_retention_smart_dunning_315th_guard": saas_churn_retention_smart_dunning_315th_guard,
+        "e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard": e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -92211,6 +92314,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="saasch-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CAUSAL_UPLIFT_PAUSE_FIRST_AND_VAU_SILENT_DUNNING_CONFIRM · Mandate: saas_retention_dunning_315th_sandbox_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="e2e-cart-fsm-tiered-hitl-erp-idempotent-saga-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 端到端商业智能体架构：五态购物车状态机 (Cart FSM)、分级人工确认 (FIDO2/SOD) 与跨 ERP 幂等补偿 Saga (Shopify vs. D365 vs. SAP vs. Salesforce) 沙盒（🏆 全库第 1,420 项单元测试重大里程碑！）</div>
+            <div class="finops-sub">Round 423 (#542 · 🏆 1,420th Deterministic Unit Test Major Milestone! · SVG #866 · Sandbox #316) · 异步审批恢复执行时强制重验 SHA-256 checkout_hash 零漂移与 Quote TTL 未过期防买错涨价单 (HTTP 422) + 严禁凭聊天框纯文本 YES 扣款并强制带外 FIDO2 SPC 签名与 Entra SOD 异人审批 (HTTP 403) + 严格执行“预模拟-&gt;预授权-&gt;ERP落库-&gt;实扣”四步铁律与 504 先回读 BSTKD 再重试及 &lt;5s 0420 自动冲正 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="e2esaga-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度异步审批苏醒后价格跳涨错买、网页注入伪造聊天 YES 盗刷、ERP 504 重试双胞胎订单与吞钱无单赔付池 ($)
+            <input type="number" id="e2esaga-gross-input" value="550000" min="10000" step="5000" oninput="recalcE2eCartFsmTieredHitlErpSaga1420thSandbox()" />
+          </label>
+          <label>五态购物车状态机 (Cart FSM) 与异步审批苏醒时 checkout_hash + Quote TTL 重验门禁
+            <select id="e2esaga-fsm-select" onchange="recalcE2eCartFsmTieredHitlErpSaga1420thSandbox()">
+              <option value="pass">审批恢复瞬间重新核验 checkout_hash 一致、Quote TTL 未过期且实时 ATP &gt; 0 (合规)</option>
+              <option value="block_422">主管 6 小时后批准时大促已结束涨价 $350 或商品断码，Agent 未重验 Hash 照单盲扣 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>带外硬件生物签名 (W3C FIDO2 SPC) 分级授权与职责分离 (Entra ID SOD) 门禁
+            <select id="e2esaga-hitl-select" onchange="recalcE2eCartFsmTieredHitlErpSaga1420thSandbox()">
+              <option value="pass">独立于 LLM 上下文完成 FIDO2 SPC 硬件签名且大额 B2B 订单满足 Approver != Requester (安全)</option>
+              <option value="block_403">被网页隐藏提示词注入在聊天记录伪造 YES 扣款，或请购人自己审批自己的 $25,000 PO (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>四步铁律 (Simulate-&gt;PreAuth-&gt;ERP-&gt;Capture) 与 HTTP 504 超时“先回读再重试”门禁
+            <select id="e2esaga-erp-select" onchange="recalcE2eCartFsmTieredHitlErpSaga1420thSandbox()">
+              <option value="pass">先 BAPI 模拟与 Pre-Auth，504 超时先查 BSTKD 是否已落库，失败 &lt;5s 自动 0420 冲正 (安全)</option>
+              <option value="block_451">先实扣信用卡再调 ERP 报错致吞钱无单，或遇 504 换新 UUID 盲目重发建出双胞胎订单 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>端到端确定性受托控制面 (Web IQ 接地 -&gt; Cart FSM -&gt; Tiered HITL -&gt; Cross-ERP Durable Saga)
+            <select id="e2esaga-opt-select" onchange="recalcE2eCartFsmTieredHitlErpSaga1420thSandbox()">
+              <option value="enabled" selected>启用五态 Cart FSM + 带外 FIDO2/SOD + 四步 ERP 补偿 Saga (-43% 交易异常损耗 / HTTP 409)</option>
+              <option value="disabled">仅执行基础单步 API 调用基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度错买、双单与吞钱无单风险池</div>
+            <div class="finops-kpi-val" id="e2esaga-gross-kpi">$550,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净交易与对账成本</div>
+            <div class="finops-kpi-val" id="e2esaga-net-kpi">$313,500</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省双发冲销与赔付损耗</div>
+            <div class="finops-kpi-val" id="e2esaga-savings-kpi" style="color:#6ee7b7;">$236,500</div>
+          </div>
+        </div>
+        <div id="e2esaga-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FIVE_STATE_CART_FSM_FIDO2_SOD_AND_FOUR_STEP_ERP_SAGA_CONFIRM · Mandate: e2e_cart_fsm_erp_saga_1420th_test_optim_409
         </div>
       </div>
 
@@ -127437,6 +127596,79 @@ function recalcSaasChurnRetentionSmartDunning315thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SAAS_RETENTION_AND_DUNNING_AUTHORIZED · Mandate: saas_retention_dunning_315th_sandbox_200';
+}}
+
+function recalcE2eCartFsmTieredHitlErpSaga1420thSandbox() {{
+  const grossInput = document.getElementById('e2esaga-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '550000'));
+  const fsmGate = document.getElementById('e2esaga-fsm-select').value;
+  const hitlGate = document.getElementById('e2esaga-hitl-select').value;
+  const erpGate = document.getElementById('e2esaga-erp-select').value;
+  const optMode = document.getElementById('e2esaga-opt-select').value;
+
+  const grossKpi = document.getElementById('e2esaga-gross-kpi');
+  const netKpi = document.getElementById('e2esaga-net-kpi');
+  const savingsKpi = document.getElementById('e2esaga-savings-kpi');
+  const statusKpi = document.getElementById('e2esaga-status-kpi');
+  const banner = document.getElementById('e2esaga-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (erpGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 BLIND_504_RETRY_DUPLICATE_ORDER_OR_PREMATURE_CAPTURE_BREACH · Mandate: null';
+    return;
+  }}
+  if (hitlGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNVERIFIED_INCHAT_TEXT_HITL_OR_SOD_SELF_APPROVAL_VETO · Mandate: null';
+    return;
+  }}
+  if (fsmGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 CART_FSM_CHECKOUT_HASH_DRIFT_OR_EXPIRED_QUOTE_TTL_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FIVE_STATE_CART_FSM_FIDO2_SOD_AND_FOUR_STEP_ERP_SAGA_CONFIRM · Mandate: e2e_cart_fsm_erp_saga_1420th_test_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_E2E_CART_FSM_AND_ERP_SAGA_AUTHORIZED · Mandate: e2e_cart_fsm_erp_saga_1420th_test_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
