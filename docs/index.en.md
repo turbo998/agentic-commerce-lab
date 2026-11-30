@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`554` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`555` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (45 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (68 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (207 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (123 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (124 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (50 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (61 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -362,7 +362,7 @@
 | 207 | **🏆 E-Commerce Dynamic Repricing, Real-Time Price-Match Guarantee & Anti-Promo-Stacking Agent (`Competera / Intelligence Node` vs. `Prisync / Minderest` vs. `Talon.One / Voucherify` vs. `Shopify Functions + Microsoft Web IQ` · 🏆 Round 435 Major Milestone!), Server-Side `Web IQ /v3/browse` `14-Digit GTIN + 1P In-Stock` Proof, Hard `max(MAP, 18% Contribution Margin)` Floors + Anti-Spiral Circuit Breakers & Price-Match Promo Exclusivity + `Net_Paid_Cents` Refund Deltas (`-43%` Cost) FAQ** | [English](ecommerce-dynamic-repricing-price-match-promo-stacking-competera-talonone-webiq-round435-faq.en.md) · [中文](ecommerce-dynamic-repricing-price-match-promo-stacking-competera-talonone-webiq-round435-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (122 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (124 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -491,6 +491,7 @@
 | 121 | **🏆 Enterprise B2B `RFQ` Sourcing, Multi-Supplier Quote Comparison & Contract Redline (`MSA / SOW`) Copilot (`SAP Ariba + Icertis` vs. `Coupa + Ironclad AI` vs. `Zip + Fairmarkit` vs. `Microsoft Copilot Studio + Dynamics 365 SCM` · 🏆 Round 420 Major Milestone!), `Incoterms (EXW->DDP) + HTS + WACC` Landed-TCO Leveling, Server-Side `AST` Full-Text Diffs + Playbook Fallbacks & Automated `SAP ME11 PIR` Price Sync (`-43%` Cost) FAQ** | [English](b2b-rfq-sourcing-contract-redline-ariba-coupa-zip-ironclad-d365-landed-tco-selection-faq.en.md) · [中文](b2b-rfq-sourcing-contract-redline-ariba-coupa-zip-ironclad-d365-landed-tco-selection-faq.md) |
 | 122 | **🧾 Enterprise B2B Accounts Payable (`AP`) 3-Way Match (`PO == GRN == Invoice`), Anti-`BEC` Bank Shield & `2/10 Net 30` Dynamic Discounting Agent (`Coupa Pay + SAP S/4HANA` vs. `SAP Ariba + Taulia` vs. `Tipalti + NetSuite` vs. `Stampli / Medius + Azure AI Document Intelligence`), `MARM Base-UoM` (`EA`) Normalization + `MIGO 101 GRN` Caps, Read-Only `VMF` Bank Master + `Nacha/SEPA CoP` Locks & 5-Tuple Dedup + `<4h` `36.7% APR` Early-Pay Capture (`-43%` Cost) FAQ** | [English](b2b-ap-three-way-match-coupa-ariba-taulia-tipalti-stampli-bec-dynamic-discount-r429-faq.en.md) · [中文](b2b-ap-three-way-match-coupa-ariba-taulia-tipalti-stampli-bec-dynamic-discount-r429-faq.md) |
 | 123 | **🏆 Enterprise B2B `CPQ` (Configure-Price-Quote), Deal Desk Pocket-Margin Waterfall & `Quote-to-Cash` Copilot (`Salesforce Revenue Cloud` vs. `Conga CPQ` vs. `PROS Smart CPQ` vs. `DealHub + Stripe Billing` · 🏆 1,430th Deterministic Unit Test Major Milestone!), Automatic Volume-Tier Drop Repricing + Mandatory `PS >= 15% ACV` Locks, Full `Pocket Margin >= 28%` Waterfalls + Anti-Walkaway Side-Letter Gates & Phased Multi-Year `Ramp` + `SAP Simulate` Parity (`-43%` Cost) FAQ** | [English](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-dealhub-pocket-margin-1430th-test-faq.en.md) · [中文](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-dealhub-pocket-margin-1430th-test-faq.md) |
+| 124 | **🏆 Corporate Spend Management, Programmable `JIT` Virtual Cards & AI `T&E` Expense Audit Agent (`Ramp / Brex` vs. `Airbase / Coupa Pay` vs. `SAP Concur + AppZen` vs. `Stripe Issuing + Navan` · 🏆 555th Bilingual SA Guide Major Milestone!), Pre-Issuance `ERP` Budget Encumbrance + `<100ms ISO 8583` First-Swipe `MID` Pinning, Company-Wide Cross-Rail (`Card vs. Cash`) 5-Tuple Dedup + `AIGC` Forensics & Itemized Hotel Folio Personal Carve-Outs + `48h` `IRS $75+` Auto-Freeze (`-43%` Cost) FAQ** | [English](corporate-spend-virtual-card-expense-audit-ramp-brex-concur-stripe-issuing-555th-guide-faq.en.md) · [中文](corporate-spend-virtual-card-expense-audit-ramp-brex-concur-stripe-issuing-555th-guide-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (50 Guides)

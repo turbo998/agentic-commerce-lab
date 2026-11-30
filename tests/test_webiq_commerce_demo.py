@@ -38164,6 +38164,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "ecommerce-dynamic-repricing-price-match-round435-sandbox", html_zh
         )
 
+    def test_corporate_spend_vcn_audit_555th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CorporateSpendVcnAudit555thPolicyInput,
+            evaluate_corporate_spend_vcn_audit_555th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_corporate_spend_vcn_audit_555th_policy(
+            CorporateSpendVcnAudit555thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "corporate_spend_vcn_audit_555th_guide_200"
+        )
+
+        mid = evaluate_corporate_spend_vcn_audit_555th_policy(
+            CorporateSpendVcnAudit555thPolicyInput(
+                unpinned_merchant_mid_or_unencumbered_erp_cost_center_budget=True
+            )
+        )
+        self.assertEqual(mid["status_code"], 422)
+        self.assertEqual(
+            mid["decision"],
+            "VCN_MERCHANT_MID_MISMATCH_OR_UNENCUMBERED_ERP_BUDGET_BREACH",
+        )
+
+        dedup = evaluate_corporate_spend_vcn_audit_555th_policy(
+            CorporateSpendVcnAudit555thPolicyInput(
+                cross_rail_card_cash_5tuple_duplicate_or_synthetic_aigc_receipt=True
+            )
+        )
+        self.assertEqual(dedup["status_code"], 403)
+        self.assertEqual(
+            dedup["decision"],
+            "CROSS_RAIL_CARD_CASH_DOUBLE_DIP_OR_SYNTHETIC_RECEIPT_FCPA_VETO",
+        )
+
+        folio = evaluate_corporate_spend_vcn_audit_555th_policy(
+            CorporateSpendVcnAudit555thPolicyInput(
+                unitemized_hotel_folio_personal_spend_or_irs75_receipt_overdue_48h=True
+            )
+        )
+        self.assertEqual(folio["status_code"], 451)
+        self.assertEqual(
+            folio["decision"],
+            "UNITEMIZED_HOTEL_FOLIO_PERSONAL_SPEND_OR_IRS75_MISSING_RECEIPT_BREACH",
+        )
+
+        optim = evaluate_corporate_spend_vcn_audit_555th_policy(
+            CorporateSpendVcnAudit555thPolicyInput(
+                quarterly_ghost_card_double_dip_and_folio_leakage_pool_usd=460000.0,
+                jit_vcn_mid_lock_cross_rail_dedup_and_folio_carveout_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 262200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("corporate_spend_vcn_audit_555th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "corporate-spend-virtual-card-expense-555th-guide-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
