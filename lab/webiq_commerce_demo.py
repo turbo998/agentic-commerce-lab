@@ -47737,6 +47737,82 @@ def evaluate_ecommerce_chargeback_visa_ce30_1425th_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bApThreeWayMatchR429PolicyInput:
+    quarterly_missed_early_pay_uom_overpay_and_bec_fraud_pool_usd: float = 570000.0
+    invoice_base_uom_qty_exceeds_accepted_grn_or_price_drift_over_2pct: bool = False
+    invoice_ocr_attempts_vendor_bank_master_mutation_without_cop: bool = False
+    cross_channel_fuzzy_duplicate_invoice_or_missed_2_10_early_pay: bool = False
+    base_uom_3way_match_readonly_vmf_and_4h_early_pay_ready: bool = False
+
+
+def evaluate_b2b_ap_three_way_match_r429_policy(
+    policy_input: B2bApThreeWayMatchR429PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_missed_early_pay_uom_overpay_and_bec_fraud_pool_usd
+        ),
+    )
+    if policy_input.cross_channel_fuzzy_duplicate_invoice_or_missed_2_10_early_pay:
+        return {
+            "status_code": 451,
+            "decision": "CROSS_CHANNEL_DUPLICATE_INVOICE_OR_MISSED_2_10_DISCOUNT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.invoice_ocr_attempts_vendor_bank_master_mutation_without_cop:
+        return {
+            "status_code": 403,
+            "decision": "BEC_INVOICE_BANK_ACCOUNT_TAMPER_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.invoice_base_uom_qty_exceeds_accepted_grn_or_price_drift_over_2pct:
+        return {
+            "status_code": 422,
+            "decision": "BASE_UOM_CONVERSION_MISMATCH_OR_UNRECEIVED_GRN_OVERPAY_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.base_uom_3way_match_readonly_vmf_and_4h_early_pay_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "BASE_UOM_3WAY_MATCH_READONLY_VMF_AND_EARLY_PAY_CONFIRM",
+            "mandate_token": "b2b_ap_3way_match_r429_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_AP_THREE_WAY_MATCH_AUTHORIZED",
+        "mandate_token": "b2b_ap_3way_match_r429_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -64810,6 +64886,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_ap_three_way_match_r429_guard = {
+        "authorized_200": evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput()
+        ),
+        "uom_or_unreceived_grn_422": evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput(
+                invoice_base_uom_qty_exceeds_accepted_grn_or_price_drift_over_2pct=True
+            )
+        ),
+        "bec_iban_hijack_403": evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput(
+                invoice_ocr_attempts_vendor_bank_master_mutation_without_cop=True
+            )
+        ),
+        "duplicate_invoice_or_missed_2_10_451": evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput(
+                cross_channel_fuzzy_duplicate_invoice_or_missed_2_10_early_pay=True
+            )
+        ),
+        "touchless_base_uom_early_pay_409": evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput(
+                base_uom_3way_match_readonly_vmf_and_4h_early_pay_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -65367,6 +65469,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "commercial_agent_platform_545th_guide_guard": commercial_agent_platform_545th_guide_guard,
         "marketplace_split_settlement_320th_sandbox_guard": marketplace_split_settlement_320th_sandbox_guard,
         "ecommerce_chargeback_visa_ce30_1425th_guard": ecommerce_chargeback_visa_ce30_1425th_guard,
+        "b2b_ap_three_way_match_r429_guard": b2b_ap_three_way_match_r429_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -93165,6 +93268,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ce30r428-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 RDR_OMS_MUTEX_CE30_COMPILER_AND_NET_EV_VAMP_ROUTER_CONFIRM · Mandate: chargeback_ce30_rdr_1425th_test_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-ap-three-way-match-bec-dynamic-discount-r429-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🧾 企业 B2B 应付账款 (AP) 三单匹配、防 BEC 改号与 2/10 动态贴现 (Coupa Pay vs. SAP Ariba + Taulia vs. Tipalti vs. Stampli/Medius) 沙盒</div>
+            <div class="finops-sub">Round 429 (#548 · SVG #872 · Sandbox #322 · Test #1,426) · 强制将 PO/GRN/Invoice 折算为物料主数据最小基本单位 Base EA 并锁死 MIGO 101 已验收上限防 12倍错付 (HTTP 422) + 物理只读隔离供应商银行主数据 VMF 并校验 Nacha/SEPA CoP 防 BEC 篡改发票 IBAN 骗汇 (HTTP 403) + 跨通道五元组去零模糊去重与 &lt;4h 极速过审抢捕 36.7% APR 早付收益 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="apr429-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度审单耗时 14天错失 2/10 Net 30 早付折扣、箱/件单位错配 12倍多付、BEC 发票改号与双通道重付损耗池 ($)
+            <input type="number" id="apr429-gross-input" value="570000" min="10000" step="5000" oninput="recalcB2bApThreeWayMatchR429Sandbox()" />
+          </label>
+          <label>行项目级物料主数据最小单位 (Base-UoM: CS-&gt;EA) 折算与 MIGO 101 实收余额门禁
+            <select id="apr429-uom-select" onchange="recalcB2bApThreeWayMatchR429Sandbox()">
+              <option value="pass">通过 SAP MARM 统一折算为 Base EA，且开票量 &lt;= 已合格入库 MIGO 101 余额 (合规)</option>
+              <option value="block_422">PO 订 10箱 (120个)，发票按 120个 乘以箱单价多付 12 倍，或货只到 60% 却付全款 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>发票面银行账号零信任隔离 (只读 VMF 主数据 + Nacha/SEPA CoP 户名核验) 防 BEC 门禁
+            <select id="apr429-bec-select" onchange="recalcB2bApThreeWayMatchR429Sandbox()">
+              <option value="pass">物理禁止发票 OCR 修改 SAP LFBK 银行表，发票印制 IBAN 不符立即冻结报警 (安全)</option>
+              <option value="block_403">黑客在真发票 PDF 底部印上新 IBAN，AI 直接覆盖主数据汇走 $420,000 货款 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>跨通道五元组去零模糊去重 (EDI 810 + PDF) 与 &lt;4h 极速早付 (2/10 Net 30 = 36.7% APR) 门禁
+            <select id="apr429-dedup-select" onchange="recalcB2bApThreeWayMatchR429Sandbox()">
+              <option value="pass">剥离发票号前导零/横杠拦截双交，&lt;4h 无接触直通自动锁死 36.7% APR 早付折扣 (合规)</option>
+              <option value="block_451">EDI 传 INV-00891 且邮件发 INV-891 导致付两遍钱，或审单拖延 14天痛失 2% 早付折扣 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>行项目 Base-UoM 三单匹配 + 只读 VMF 防诈 + 滑动标尺动态贴现 (Dynamic Discounting) 状态机
+            <select id="apr429-opt-select" onchange="recalcB2bApThreeWayMatchR429Sandbox()">
+              <option value="enabled" selected>启用 Base-UoM 匹配 + 只读 VMF 防 BEC + &lt;4h 极速早付 (-43% AP 与司库损耗 / HTTP 409)</option>
+              <option value="disabled">传统人工审单对账基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度早付流失、错付与重付风险池</div>
+            <div class="finops-kpi-val" id="apr429-gross-kpi">$570,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净 AP 运营与资金成本</div>
+            <div class="finops-kpi-val" id="apr429-net-kpi">$324,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净增早付收益与防诈止损</div>
+            <div class="finops-kpi-val" id="apr429-savings-kpi" style="color:#6ee7b7;">$245,100</div>
+          </div>
+        </div>
+        <div id="apr429-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 BASE_UOM_3WAY_MATCH_READONLY_VMF_AND_EARLY_PAY_CONFIRM · Mandate: b2b_ap_3way_match_r429_optim_409
         </div>
       </div>
 
@@ -128829,6 +128988,79 @@ function recalcEcommerceChargebackVisaCe301425thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CHARGEBACK_CE30_AND_RDR_DEFENSE_AUTHORIZED · Mandate: chargeback_ce30_rdr_1425th_test_200';
+}}
+
+function recalcB2bApThreeWayMatchR429Sandbox() {{
+  const grossInput = document.getElementById('apr429-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '570000'));
+  const uomGate = document.getElementById('apr429-uom-select').value;
+  const becGate = document.getElementById('apr429-bec-select').value;
+  const dedupGate = document.getElementById('apr429-dedup-select').value;
+  const optMode = document.getElementById('apr429-opt-select').value;
+
+  const grossKpi = document.getElementById('apr429-gross-kpi');
+  const netKpi = document.getElementById('apr429-net-kpi');
+  const savingsKpi = document.getElementById('apr429-savings-kpi');
+  const statusKpi = document.getElementById('apr429-status-kpi');
+  const banner = document.getElementById('apr429-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (dedupGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 CROSS_CHANNEL_DUPLICATE_INVOICE_OR_MISSED_2_10_DISCOUNT_BREACH · Mandate: null';
+    return;
+  }}
+  if (becGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 BEC_INVOICE_BANK_ACCOUNT_TAMPER_VETO · Mandate: null';
+    return;
+  }}
+  if (uomGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 BASE_UOM_CONVERSION_MISMATCH_OR_UNRECEIVED_GRN_OVERPAY_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 BASE_UOM_3WAY_MATCH_READONLY_VMF_AND_EARLY_PAY_CONFIRM · Mandate: b2b_ap_3way_match_r429_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_AP_THREE_WAY_MATCH_AUTHORIZED · Mandate: b2b_ap_3way_match_r429_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

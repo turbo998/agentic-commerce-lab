@@ -37707,6 +37707,69 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "ecommerce-chargeback-visa-ce30-rdr-1425th-test-sandbox", html_zh
         )
 
+    def test_b2b_ap_three_way_match_r429_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bApThreeWayMatchR429PolicyInput,
+            evaluate_b2b_ap_three_way_match_r429_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(auth["mandate_token"], "b2b_ap_3way_match_r429_200")
+
+        uom = evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput(
+                invoice_base_uom_qty_exceeds_accepted_grn_or_price_drift_over_2pct=True
+            )
+        )
+        self.assertEqual(uom["status_code"], 422)
+        self.assertEqual(
+            uom["decision"],
+            "BASE_UOM_CONVERSION_MISMATCH_OR_UNRECEIVED_GRN_OVERPAY_BREACH",
+        )
+
+        bec = evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput(
+                invoice_ocr_attempts_vendor_bank_master_mutation_without_cop=True
+            )
+        )
+        self.assertEqual(bec["status_code"], 403)
+        self.assertEqual(
+            bec["decision"], "BEC_INVOICE_BANK_ACCOUNT_TAMPER_VETO"
+        )
+
+        dedup = evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput(
+                cross_channel_fuzzy_duplicate_invoice_or_missed_2_10_early_pay=True
+            )
+        )
+        self.assertEqual(dedup["status_code"], 451)
+        self.assertEqual(
+            dedup["decision"],
+            "CROSS_CHANNEL_DUPLICATE_INVOICE_OR_MISSED_2_10_DISCOUNT_BREACH",
+        )
+
+        optim = evaluate_b2b_ap_three_way_match_r429_policy(
+            B2bApThreeWayMatchR429PolicyInput(
+                quarterly_missed_early_pay_uom_overpay_and_bec_fraud_pool_usd=570000.0,
+                base_uom_3way_match_readonly_vmf_and_4h_early_pay_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 245100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 324900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_ap_three_way_match_r429_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-ap-three-way-match-bec-dynamic-discount-r429-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
