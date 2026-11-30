@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`536` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`537` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (42 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (67 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (201 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (202 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (120 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (48 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (58 guides)](#tax-fx-privacy-disputes)
@@ -143,7 +143,7 @@
 | 67 | **🏆 Agent Payment & Checkout Rails 5-Way Deep-Dive Selection (`Stripe Agent Toolkit SPT` vs. `Visa Intelligent Commerce VIC` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Enterprise Single-Use JIT VCN` · 🏆 Round 415 Major Milestone!), Per-Seller Child-Token Partitioning & `2PC` Conservation, `CIT-to-MIT` `15-Digit Trace ID` + `FIDO2` Chaining & 5-Rail Waterfall Routing (`-43%` Cost) FAQ** | [English](agent-payment-rails-five-way-stripe-spt-visa-vic-mastercard-paypal-vcn-selection-faq.en.md) · [中文](agent-payment-rails-five-way-stripe-spt-visa-vic-mastercard-paypal-vcn-selection-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (201 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (202 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -350,6 +350,7 @@
 | 199 | **🏆 Omnichannel Retail Click-and-Collect (`BOPIS / Curbside Pickup`), Display-Floor Safety Buffer, Dynamic `TOTP` Handover & `Capture-on-Pickup / Day-5 Auto-0420 Restock` Agent (`Manhattan Active Omni / Fluent Commerce / Blue Yonder / Shopify POS` · 🏆 1,405th Deterministic Unit Test Major Milestone!), Backroom `RFID` vs. Sales-Floor Safety Buffers, `Capture-on-Pickup` + `Day-5 0420` Restocks & Rotating `30s TOTP` Anti-Mule Handover (`-42%` Cost) FAQ** | [English](omnichannel-bopis-curbside-manhattan-fluent-shopify-pos-safety-buffer-totp-selection-faq.en.md) · [中文](omnichannel-bopis-curbside-manhattan-fluent-shopify-pos-safety-buffer-totp-selection-faq.md) |
 | 200 | **🏆 Corporate Travel & OTA Hotel Single-Use Virtual Card (`VCN`) Check-In, Split-Folio Incidental Routing, Pre-Arrival Digital Auth (`Sertifi / Canary`) & Post-Stay Folio Reconciliation Agent (`Conferma Pay / Sertifi / Amadeus B2B Wallet / WEX + Stripe Issuing` · 🏆 Round 410 & 200th Pillar-3 Guide Dual Milestone!), `OPERA Window 1/2` Split-Folio + `+8%` Tax Collars, `T-24h` Digital PMS Auth Ack & `48h` Post-Stay Float Sweep (`-43%` Cost) FAQ** | [English](ota-corporate-hotel-virtual-card-vcn-conferma-sertifi-split-folio-selection-faq.en.md) · [中文](ota-corporate-hotel-virtual-card-vcn-conferma-sertifi-split-folio-selection-faq.md) |
 | 201 | **🏆 E-Commerce Virtual Product Bundles & `BYOB` Kits, Bottleneck Component `ATP`, `3PL WMS` `BOM` Explosion & `BOGO / GWP` Partial-Return Clawback Agent (`Shopify Bundles API / Simple Bundles / Pipe17 / NetSuite Kit` · 🏆 530th Bilingual SA Guide Major Milestone!), Single-DC `min(floor(Child_ATP/Qty))` Bottleneck Locks, Physical Child-SKU `GTIN` Explosion + Largest-Remainder Cents & Kept-Item Retail Deduction (`-43%` Cost) FAQ** | [English](ecommerce-virtual-bundles-bom-atp-proration-shopify-simple-bundles-bogo-return-selection-faq.en.md) · [中文](ecommerce-virtual-bundles-bom-atp-proration-shopify-simple-bundles-bogo-return-selection-faq.md) |
+| 202 | **🏆 E-Commerce Personalized AI Shopping Stylist, Cross-Category `Shop-the-Look` Kit Bundling & Cart Conversion Agent (`Shopify Storefront MCP + Sidekick` vs. `Constructor.io AI Shopping Assistant` vs. `Salesforce Agentforce for Retail` vs. `Azure AI Foundry + Azure AI Search` · 🏆 1,415th Deterministic Unit Test Milestone!), Pre-Retrieval Target-Size `ATP >= 2` Co-Location Locks, `PIM` Physical/Ingredient Compatibility Graph, Margin-Safe Promo Fillers & 1-Tap `cartLinesAdd` (`-43%` Cost) FAQ** | [English](ecommerce-ai-shopping-assistant-cross-category-styling-shopify-mcp-constructor-agentforce-foundry-selection-faq.en.md) · [中文](ecommerce-ai-shopping-assistant-cross-category-styling-shopify-mcp-constructor-agentforce-foundry-selection-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (120 Guides)

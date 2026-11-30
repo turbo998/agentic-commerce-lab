@@ -36982,6 +36982,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
         html_zh = render_webiq_live_demo_html(suite, lang="zh")
         self.assertIn("commercial-agent-build-path-four-platform-sandbox", html_zh)
 
+    def test_ecommerce_ai_shopping_stylist_cross_category_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput,
+            evaluate_ecommerce_ai_shopping_stylist_cross_category_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "ai_stylist_bundle_1415th_test_200"
+        )
+
+        size_oos = evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput(
+                recommended_outfit_variant_target_size_oos_or_split_dc_exceeds_two=True
+            )
+        )
+        self.assertEqual(size_oos["status_code"], 422)
+        self.assertEqual(
+            size_oos["decision"],
+            "OUTFIT_BUNDLE_TARGET_SIZE_OOS_OR_EXCESSIVE_SPLIT_SHIP_BREACH",
+        )
+
+        pim_veto = evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput(
+                cross_category_kit_violates_pim_mount_or_ingredient_compatibility=True
+            )
+        )
+        self.assertEqual(pim_veto["status_code"], 403)
+        self.assertEqual(
+            pim_veto["decision"],
+            "PIM_SPEC_OR_INGREDIENT_INCOMPATIBILITY_VETO",
+        )
+
+        filler = evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput(
+                promo_threshold_filler_causes_negative_net_basket_margin=True
+            )
+        )
+        self.assertEqual(filler["status_code"], 451)
+        self.assertEqual(
+            filler["decision"],
+            "NEGATIVE_MARGIN_THRESHOLD_FILLER_ARBITRAGE_BREACH",
+        )
+
+        optim = evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput(
+                quarterly_oos_bounce_incompatible_return_and_split_freight_pool_usd=460000.0,
+                in_size_co_located_pim_verified_one_tap_cart_hydration_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 262200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_ai_shopping_stylist_cross_category_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-ai-shopping-assistant-cross-category-styling-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -46901,6 +46901,82 @@ def evaluate_commercial_agent_build_path_four_platform_policy(
     }
 
 
+@dataclass(frozen=True)
+class EcommerceAiShoppingStylistCrossCategoryPolicyInput:
+    quarterly_oos_bounce_incompatible_return_and_split_freight_pool_usd: float = 460000.0
+    recommended_outfit_variant_target_size_oos_or_split_dc_exceeds_two: bool = False
+    cross_category_kit_violates_pim_mount_or_ingredient_compatibility: bool = False
+    promo_threshold_filler_causes_negative_net_basket_margin: bool = False
+    in_size_co_located_pim_verified_one_tap_cart_hydration_ready: bool = False
+
+
+def evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+    policy_input: EcommerceAiShoppingStylistCrossCategoryPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_oos_bounce_incompatible_return_and_split_freight_pool_usd
+        ),
+    )
+    if policy_input.promo_threshold_filler_causes_negative_net_basket_margin:
+        return {
+            "status_code": 451,
+            "decision": "NEGATIVE_MARGIN_THRESHOLD_FILLER_ARBITRAGE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cross_category_kit_violates_pim_mount_or_ingredient_compatibility:
+        return {
+            "status_code": 403,
+            "decision": "PIM_SPEC_OR_INGREDIENT_INCOMPATIBILITY_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.recommended_outfit_variant_target_size_oos_or_split_dc_exceeds_two:
+        return {
+            "status_code": 422,
+            "decision": "OUTFIT_BUNDLE_TARGET_SIZE_OOS_OR_EXCESSIVE_SPLIT_SHIP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.in_size_co_located_pim_verified_one_tap_cart_hydration_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "IN_SIZE_PIM_VERIFIED_ONE_TAP_CART_HYDRATION_CONFIRM",
+            "mandate_token": "ai_stylist_bundle_1415th_test_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AI_SHOPPING_STYLIST_BUNDLE_AUTHORIZED",
+        "mandate_token": "ai_stylist_bundle_1415th_test_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -63688,6 +63764,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ecommerce_ai_shopping_stylist_cross_category_guard = {
+        "authorized_200": evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput()
+        ),
+        "target_size_oos_or_split_422": evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput(
+                recommended_outfit_variant_target_size_oos_or_split_dc_exceeds_two=True
+            )
+        ),
+        "pim_incompatibility_403": evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput(
+                cross_category_kit_violates_pim_mount_or_ingredient_compatibility=True
+            )
+        ),
+        "negative_margin_filler_451": evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput(
+                promo_threshold_filler_causes_negative_net_basket_margin=True
+            )
+        ),
+        "one_tap_compatible_outfit_409": evaluate_ecommerce_ai_shopping_stylist_cross_category_policy(
+            EcommerceAiShoppingStylistCrossCategoryPolicyInput(
+                in_size_co_located_pim_verified_one_tap_cart_hydration_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -64234,6 +64336,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agent_payment_rails_five_way_comparison_guard": agent_payment_rails_five_way_comparison_guard,
         "commercial_search_grounding_five_engine_guard": commercial_search_grounding_five_engine_guard,
         "commercial_agent_build_path_four_platform_guard": commercial_agent_build_path_four_platform_guard,
+        "ecommerce_ai_shopping_stylist_cross_category_guard": ecommerce_ai_shopping_stylist_cross_category_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -91416,6 +91519,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="bld4p-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 FRONT_STORE_COPILOT_STUDIO_AND_BACK_FACTORY_FOUNDRY_SAGA_CONFIRM · Mandate: agent_build_path_310th_sandbox_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ecommerce-ai-shopping-assistant-cross-category-styling-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 电商个性化 AI 导购、跨品类穿搭/配单与一键加购 (Shopify Storefront MCP vs. Constructor.io vs. Agentforce vs. Foundry) 沙盒（🏆 全库第 1,415 项单元测试里程碑！）</div>
+            <div class="finops-sub">Round 418 (#537 · 🏆 1,415th Unit Test Milestone! · SVG #861 · Sandbox #311) · 检索前强制过滤买家目标尺码现货 ATP &gt;= 2 且整套拆单仓 &lt;= 2 防点进去断码跳出与运费穿仓 (HTTP 422) + 强制校验 PIM 物理卡口/插槽与护肤早C晚A成分确定性兼容图谱防乱搭退货 (HTTP 403) + 阶梯满减凑单强制校验扣除补贴与运费后净毛利底线 (HTTP 451) + 一键多 SKU 原子加购 cartLinesAdd 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="stylist-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度推荐断码单品跳出流失、镜头卡口/护肤成分配错拆封退货、跨仓拆单运费及满减凑单利润倒挂池 ($)
+            <input type="number" id="stylist-gross-input" value="460000" min="10000" step="5000" oninput="recalcEcommerceAiShoppingStylistCrossCategorySandbox()" />
+          </label>
+          <label>检索前买家精确变体尺码现货 (Variant Target-Size ATP &gt;= 2) 与同仓合箱门禁
+            <select id="stylist-size-select" onchange="recalcEcommerceAiShoppingStylistCrossCategorySandbox()">
+              <option value="pass">预过滤买家目标尺码 ATP &gt;= 2 且整套搭配由 1–2 个就近仓库合箱发出 (合规)</option>
+              <option value="block_422">按父商品向量推荐 4 件套，点进去发现 M 码断货或分散在 4 个异地仓产生 $24 拆单运费 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>PIM 物理接口/插槽规格与美妆活性成分确定性兼容图谱 (Compatibility Graph) 门禁
+            <select id="stylist-pim-select" onchange="recalcEcommerceAiShoppingStylistCrossCategorySandbox()">
+              <option value="pass">100% 通过 PIM 兼容关系边校验 (E卡口配E卡口 / 果酸与A醇早晚隔离) (安全)</option>
+              <option value="block_403">大模型凭语义把索尼 E 卡口镜头配给佳能 RF 机身或同晚叠加高浓度果酸与 A 醇 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>阶梯满减差额凑单 (Tiered Threshold Filler) 边际净毛利底线门禁
+            <select id="stylist-filler-select" onchange="recalcEcommerceAiShoppingStylistCrossCategorySandbox()">
+              <option value="pass">推荐同仓 &gt;=55% 高毛利配件凑满 $100 减 $20，确保整篮净贡献为正 (安全)</option>
+              <option value="block_451">差 $8 满减时错推毛利仅 $1 且触发 $7 异地拆单运费的清仓品导致整单利润倒挂 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>聊天内声明式穿搭卡片 (A2UI) + 一键多 SKU 原子加购 (Batch cartLinesAdd) 转化状态机
+            <select id="stylist-opt-select" onchange="recalcEcommerceAiShoppingStylistCrossCategorySandbox()">
+              <option value="enabled" selected>启用尺码同仓预锁 + PIM 兼容图谱 + 一键成套原子加购 (-43% 跳出与错配退货损耗 / HTTP 409)</option>
+              <option value="disabled">仅执行基础单品问答检索基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度断码跳出与错配退货风险池</div>
+            <div class="finops-kpi-val" id="stylist-gross-kpi">$460,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净退货与履约损耗</div>
+            <div class="finops-kpi-val" id="stylist-net-kpi">$262,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回毛利与运费节省</div>
+            <div class="finops-kpi-val" id="stylist-savings-kpi" style="color:#6ee7b7;">$197,800</div>
+          </div>
+        </div>
+        <div id="stylist-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 IN_SIZE_PIM_VERIFIED_ONE_TAP_CART_HYDRATION_CONFIRM · Mandate: ai_stylist_bundle_1415th_test_optim_409
         </div>
       </div>
 
@@ -126277,6 +126436,79 @@ function recalcCommercialAgentBuildPathFourPlatformSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_AGENT_BUILD_PATH_AUTHORIZED · Mandate: agent_build_path_310th_sandbox_200';
+}}
+
+function recalcEcommerceAiShoppingStylistCrossCategorySandbox() {{
+  const grossInput = document.getElementById('stylist-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '460000'));
+  const sizeGate = document.getElementById('stylist-size-select').value;
+  const pimGate = document.getElementById('stylist-pim-select').value;
+  const fillerGate = document.getElementById('stylist-filler-select').value;
+  const optMode = document.getElementById('stylist-opt-select').value;
+
+  const grossKpi = document.getElementById('stylist-gross-kpi');
+  const netKpi = document.getElementById('stylist-net-kpi');
+  const savingsKpi = document.getElementById('stylist-savings-kpi');
+  const statusKpi = document.getElementById('stylist-status-kpi');
+  const banner = document.getElementById('stylist-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (fillerGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 NEGATIVE_MARGIN_THRESHOLD_FILLER_ARBITRAGE_BREACH · Mandate: null';
+    return;
+  }}
+  if (pimGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 PIM_SPEC_OR_INGREDIENT_INCOMPATIBILITY_VETO · Mandate: null';
+    return;
+  }}
+  if (sizeGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 OUTFIT_BUNDLE_TARGET_SIZE_OOS_OR_EXCESSIVE_SPLIT_SHIP_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 IN_SIZE_PIM_VERIFIED_ONE_TAP_CART_HYDRATION_CONFIRM · Mandate: ai_stylist_bundle_1415th_test_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AI_SHOPPING_STYLIST_BUNDLE_AUTHORIZED · Mandate: ai_stylist_bundle_1415th_test_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
