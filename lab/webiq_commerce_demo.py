@@ -48649,6 +48649,82 @@ def evaluate_retail_media_network_rmn_r440_policy(
     }
 
 
+@dataclass(frozen=True)
+class EcommerceSubscriptionBox560thPolicyInput:
+    quarterly_box1_hit_and_run_pantry_churn_and_oos_stall_pool_usd: float = 475000.0
+    unbounded_box1_35pct_discount_or_upfront_free_gift_hit_and_run: bool = False
+    silent_auto_charge_without_t3d_notice_or_missing_magic_skip_swap: bool = False
+    byob_child_sku_oos_charged_and_stalled_or_missing_cit_mit_trace: bool = False
+    escalating_ladder_t3d_magic_skip_swap_and_prebill_bom_atp_ready: bool = False
+
+
+def evaluate_ecommerce_subscription_box_560th_policy(
+    policy_input: EcommerceSubscriptionBox560thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_box1_hit_and_run_pantry_churn_and_oos_stall_pool_usd
+        ),
+    )
+    if policy_input.byob_child_sku_oos_charged_and_stalled_or_missing_cit_mit_trace:
+        return {
+            "status_code": 451,
+            "decision": "SUBSCRIPTION_BOX_CHILD_OOS_POST_CHARGE_STALL_OR_MIT_RETRY_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.silent_auto_charge_without_t3d_notice_or_missing_magic_skip_swap:
+        return {
+            "status_code": 403,
+            "decision": "SILENT_AUTO_CHARGE_WITHOUT_T3D_NOTICE_OR_MISSING_SKIP_SWAP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unbounded_box1_35pct_discount_or_upfront_free_gift_hit_and_run:
+        return {
+            "status_code": 422,
+            "decision": "FIRST_BOX_35PCT_DISCOUNT_HIT_AND_RUN_OR_GIFT_ABUSE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.escalating_ladder_t3d_magic_skip_swap_and_prebill_bom_atp_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ESCALATING_LADDER_T3D_MAGIC_SKIP_SWAP_AND_PREBILL_BOM_ATP_CONFIRM",
+            "mandate_token": "ecommerce_subscription_box_560th_guide_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SUBSCRIPTION_BOX_AND_AUTO_REPLENISHMENT_AUTHORIZED",
+        "mandate_token": "ecommerce_subscription_box_560th_guide_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -66034,6 +66110,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ecommerce_subscription_box_560th_guard = {
+        "authorized_200": evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput()
+        ),
+        "first_box_hit_and_run_or_gift_422": evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput(
+                unbounded_box1_35pct_discount_or_upfront_free_gift_hit_and_run=True
+            )
+        ),
+        "silent_charge_or_missing_skip_swap_403": evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput(
+                silent_auto_charge_without_t3d_notice_or_missing_magic_skip_swap=True
+            )
+        ),
+        "child_sku_oos_or_mit_decline_451": evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput(
+                byob_child_sku_oos_charged_and_stalled_or_missing_cit_mit_trace=True
+            )
+        ),
+        "ladder_t3d_skip_bom_checked_560th_409": evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput(
+                escalating_ladder_t3d_magic_skip_swap_and_prebill_bom_atp_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -66603,6 +66705,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "recommerce_trade_in_1435th_guard": recommerce_trade_in_1435th_guard,
         "b2b_clm_redline_125th_b2b_guard": b2b_clm_redline_125th_b2b_guard,
         "retail_media_network_rmn_r440_guard": retail_media_network_rmn_r440_guard,
+        "ecommerce_subscription_box_560th_guard": ecommerce_subscription_box_560th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -95073,6 +95176,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rmn440-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SUB60S_BUYBOX_PAUSE_CAUSAL_IROAS_AND_NET_POAS_DAYPARTING_CONFIRM · Mandate: retail_media_network_rmn_r440_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ecommerce-subscription-box-auto-replenish-560th-guide-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售电商与健康快消“定期购订阅盒子与消耗品自动补货 (Subscription Boxes &amp; Auto-Replenishment)” (Skio / Recharge vs. Ordergroove vs. Stay Ai vs. Shopify Native) 沙盒（🏆 全库第 560 篇双语指南与第三域第 210 篇双重大里程碑！）</div>
+            <div class="finops-sub">Round 441 (#560 · 🏆 560th Bilingual SA Guide &amp; 210th Pillar-3 Dual Milestone! · SVG #884 · Sandbox #334 · Test #1,438) · 阶梯递进式折扣 (10%-&gt;15%-&gt;20%) 与第 2期解锁正装赠品拦截“首箱 65折白嫖即退” (HTTP 422) + 扣款前 3天 (T-3d) 免密短信魔法链接一键“跳过本期 Skip / 推迟 14天 Snooze / 换口味 Swap”防囤货退订 (HTTP 403) + 扣款前 24h 核验自选礼盒全体子 SKU 库存自动替味并挂载 CIT-to-MIT 令牌 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="sub560-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度羊毛党首箱 65折白嫖即退、家里囤货未吃完被静默强扣退订与礼盒单口味缺货卡单风险池 ($)
+            <input type="number" id="sub560-gross-input" value="475000" min="10000" step="5000" oninput="recalcEcommerceSubscriptionBox560thSandbox()" />
+          </label>
+          <label>阶梯递进式留存折扣 (10%-&gt;15%-&gt;20% Escalating Ladder) 与第 2期赠品防首箱白嫖门禁
+            <select id="sub560-ladder-select" onchange="recalcEcommerceSubscriptionBox560thSandbox()">
+              <option value="pass">采用 10%-&gt;15%-&gt;20% 阶梯递增折扣并将高价正装赠品锚定在第 2期续费包裹发放 (合规)</option>
+              <option value="block_422">首箱无门槛给 35% 巨额折扣+免费送正装，被羊毛党签收 5分钟后立即取消订阅白嫖 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>扣款前 3天 (T-3d) 法定提醒与免密码魔法链接一键 Skip / Snooze 14d / Swap 门禁
+            <select id="sub560-skip-select" onchange="recalcEcommerceSubscriptionBox560thSandbox()">
+              <option value="pass">提前 72h 发送免密 Magic-Link，支持家里有余粮客户 1秒推迟 14天或同价换新口味 (安全)</option>
+              <option value="block_403">无提前通知凌晨静默强扣，或改周期需繁琐登录逼迫囤货客户彻底取消订阅并拒付 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>扣款前 24h 自选礼盒 (BYOB) 子件库存预检自动替味与 CIT-to-MIT 网络令牌续费门禁
+            <select id="sub560-bom-select" onchange="recalcEcommerceSubscriptionBox560thSandbox()">
+              <option value="pass">扣款前 24h 确认全部子口味现货(缺货自动换备选口味)，并挂载 15位 CIT Trace ID (合规)</option>
+              <option value="block_451">6罐礼盒有 1个口味断货却照扣全款并在 WMS 死锁整箱不出库，或漏传 CIT 标识扣款失败 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>阶梯留存激励 + T-3d 免密顺延/换味 + 扣款前子件预检状态机
+            <select id="sub560-opt-select" onchange="recalcEcommerceSubscriptionBox560thSandbox()">
+              <option value="enabled" selected>启用阶梯折扣 + T-3d 免密顺延/换味 + 扣款前子件预检 (-43% 订阅流失与获客损耗 / HTTP 409)</option>
+              <option value="disabled">传统首箱大折与静默强扣基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度首箱白嫖与囤货退订风险池</div>
+            <div class="finops-kpi-val" id="sub560-gross-kpi">$475,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净获客补贴与履约成本</div>
+            <div class="finops-kpi-val" id="sub560-net-kpi">$270,750</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回订阅 LTV 与赠品损耗</div>
+            <div class="finops-kpi-val" id="sub560-savings-kpi" style="color:#6ee7b7;">$204,250</div>
+          </div>
+        </div>
+        <div id="sub560-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ESCALATING_LADDER_T3D_MAGIC_SKIP_SWAP_AND_PREBILL_BOM_ATP_CONFIRM · Mandate: ecommerce_subscription_box_560th_guide_optim_409
         </div>
       </div>
 
@@ -131613,6 +131772,79 @@ function recalcRetailMediaNetworkRmnR440Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_MEDIA_NETWORK_BIDDING_AUTHORIZED · Mandate: retail_media_network_rmn_r440_200';
+}}
+
+function recalcEcommerceSubscriptionBox560thSandbox() {{
+  const grossInput = document.getElementById('sub560-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '475000'));
+  const ladderGate = document.getElementById('sub560-ladder-select').value;
+  const skipGate = document.getElementById('sub560-skip-select').value;
+  const bomGate = document.getElementById('sub560-bom-select').value;
+  const optMode = document.getElementById('sub560-opt-select').value;
+
+  const grossKpi = document.getElementById('sub560-gross-kpi');
+  const netKpi = document.getElementById('sub560-net-kpi');
+  const savingsKpi = document.getElementById('sub560-savings-kpi');
+  const statusKpi = document.getElementById('sub560-status-kpi');
+  const banner = document.getElementById('sub560-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (bomGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 SUBSCRIPTION_BOX_CHILD_OOS_POST_CHARGE_STALL_OR_MIT_RETRY_BREACH · Mandate: null';
+    return;
+  }}
+  if (skipGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SILENT_AUTO_CHARGE_WITHOUT_T3D_NOTICE_OR_MISSING_SKIP_SWAP_VETO · Mandate: null';
+    return;
+  }}
+  if (ladderGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FIRST_BOX_35PCT_DISCOUNT_HIT_AND_RUN_OR_GIFT_ABUSE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ESCALATING_LADDER_T3D_MAGIC_SKIP_SWAP_AND_PREBILL_BOM_ATP_CONFIRM · Mandate: ecommerce_subscription_box_560th_guide_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SUBSCRIPTION_BOX_AND_AUTO_REPLENISHMENT_AUTHORIZED · Mandate: ecommerce_subscription_box_560th_guide_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

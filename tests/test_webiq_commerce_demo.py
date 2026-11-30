@@ -38497,6 +38497,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_subscription_box_560th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceSubscriptionBox560thPolicyInput,
+            evaluate_ecommerce_subscription_box_560th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "ecommerce_subscription_box_560th_guide_200"
+        )
+
+        ladder = evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput(
+                unbounded_box1_35pct_discount_or_upfront_free_gift_hit_and_run=True
+            )
+        )
+        self.assertEqual(ladder["status_code"], 422)
+        self.assertEqual(
+            ladder["decision"],
+            "FIRST_BOX_35PCT_DISCOUNT_HIT_AND_RUN_OR_GIFT_ABUSE_BREACH",
+        )
+
+        skip_swap = evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput(
+                silent_auto_charge_without_t3d_notice_or_missing_magic_skip_swap=True
+            )
+        )
+        self.assertEqual(skip_swap["status_code"], 403)
+        self.assertEqual(
+            skip_swap["decision"],
+            "SILENT_AUTO_CHARGE_WITHOUT_T3D_NOTICE_OR_MISSING_SKIP_SWAP_VETO",
+        )
+
+        bom = evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput(
+                byob_child_sku_oos_charged_and_stalled_or_missing_cit_mit_trace=True
+            )
+        )
+        self.assertEqual(bom["status_code"], 451)
+        self.assertEqual(
+            bom["decision"],
+            "SUBSCRIPTION_BOX_CHILD_OOS_POST_CHARGE_STALL_OR_MIT_RETRY_BREACH",
+        )
+
+        optim = evaluate_ecommerce_subscription_box_560th_policy(
+            EcommerceSubscriptionBox560thPolicyInput(
+                quarterly_box1_hit_and_run_pantry_churn_and_oos_stall_pool_usd=475000.0,
+                escalating_ladder_t3d_magic_skip_swap_and_prebill_bom_atp_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 204250.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 270750.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_subscription_box_560th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-subscription-box-auto-replenish-560th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
