@@ -37443,6 +37443,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "agent-payment-checkout-five-protocols-r424-sandbox", html_zh
         )
 
+    def test_commercial_web_grounding_five_engines_r425_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialWebGroundingFiveEnginesR425PolicyInput,
+            evaluate_commercial_web_grounding_five_engines_r425_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "web_grounding_5engine_round425_200"
+        )
+
+        stale = evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput(
+                checkout_or_price_match_uses_stale_cache_without_live_gtin_offer=True
+            )
+        )
+        self.assertEqual(stale["status_code"], 422)
+        self.assertEqual(
+            stale["decision"],
+            "STALE_SEARCH_CACHE_OR_GTIN_VARIANT_MISMATCH_BREACH",
+        )
+
+        dom_veto = evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput(
+                scraped_dom_has_hidden_0px_injection_or_unverified_lei_entity=True
+            )
+        )
+        self.assertEqual(dom_veto["status_code"], 403)
+        self.assertEqual(
+            dom_veto["decision"],
+            "INDIRECT_DOM_PROMPT_INJECTION_OR_ENTITY_CONFUSION_VETO",
+        )
+
+        funnel = evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput(
+                full_page_scrape_invoked_on_top_results_without_85_15_passage_funnel=True
+            )
+        )
+        self.assertEqual(funnel["status_code"], 451)
+        self.assertEqual(
+            funnel["decision"],
+            "UNFILTERED_FULL_PAGE_SCRAPE_TOKEN_EXPLOSION_BREACH",
+        )
+
+        optim = evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput(
+                quarterly_token_burn_stale_price_match_and_entity_error_pool_usd=470000.0,
+                five_engine_85_15_funnel_live_gtin_and_dom_sanitizer_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "commercial_web_grounding_five_engines_r425_guard", suite
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-web-grounding-five-engines-round425-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

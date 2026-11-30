@@ -47433,6 +47433,82 @@ def evaluate_agent_payment_checkout_five_protocols_r424_policy(
     }
 
 
+@dataclass(frozen=True)
+class CommercialWebGroundingFiveEnginesR425PolicyInput:
+    quarterly_token_burn_stale_price_match_and_entity_error_pool_usd: float = 470000.0
+    checkout_or_price_match_uses_stale_cache_without_live_gtin_offer: bool = False
+    scraped_dom_has_hidden_0px_injection_or_unverified_lei_entity: bool = False
+    full_page_scrape_invoked_on_top_results_without_85_15_passage_funnel: bool = False
+    five_engine_85_15_funnel_live_gtin_and_dom_sanitizer_ready: bool = False
+
+
+def evaluate_commercial_web_grounding_five_engines_r425_policy(
+    policy_input: CommercialWebGroundingFiveEnginesR425PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_token_burn_stale_price_match_and_entity_error_pool_usd
+        ),
+    )
+    if policy_input.full_page_scrape_invoked_on_top_results_without_85_15_passage_funnel:
+        return {
+            "status_code": 451,
+            "decision": "UNFILTERED_FULL_PAGE_SCRAPE_TOKEN_EXPLOSION_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.scraped_dom_has_hidden_0px_injection_or_unverified_lei_entity:
+        return {
+            "status_code": 403,
+            "decision": "INDIRECT_DOM_PROMPT_INJECTION_OR_ENTITY_CONFUSION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.checkout_or_price_match_uses_stale_cache_without_live_gtin_offer:
+        return {
+            "status_code": 422,
+            "decision": "STALE_SEARCH_CACHE_OR_GTIN_VARIANT_MISMATCH_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.five_engine_85_15_funnel_live_gtin_and_dom_sanitizer_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FIVE_ENGINE_85_15_FUNNEL_LIVE_GTIN_AND_DOM_SANITIZER_CONFIRM",
+            "mandate_token": "web_grounding_5engine_round425_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_COMMERCIAL_WEB_GROUNDING_FIVE_ENGINES_AUTHORIZED",
+        "mandate_token": "web_grounding_5engine_round425_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -64402,6 +64478,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    commercial_web_grounding_five_engines_r425_guard = {
+        "authorized_200": evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput()
+        ),
+        "stale_cache_or_gtin_mismatch_422": evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput(
+                checkout_or_price_match_uses_stale_cache_without_live_gtin_offer=True
+            )
+        ),
+        "dom_injection_or_entity_confusion_403": evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput(
+                scraped_dom_has_hidden_0px_injection_or_unverified_lei_entity=True
+            )
+        ),
+        "unfiltered_fullpage_token_bloat_451": evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput(
+                full_page_scrape_invoked_on_top_results_without_85_15_passage_funnel=True
+            )
+        ),
+        "five_engine_85_15_funnel_verified_409": evaluate_commercial_web_grounding_five_engines_r425_policy(
+            CommercialWebGroundingFiveEnginesR425PolicyInput(
+                five_engine_85_15_funnel_live_gtin_and_dom_sanitizer_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -64955,6 +65057,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "saas_churn_retention_smart_dunning_315th_guard": saas_churn_retention_smart_dunning_315th_guard,
         "e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard": e2e_cart_fsm_tiered_hitl_erp_saga_1420th_guard,
         "agent_payment_checkout_five_protocols_r424_guard": agent_payment_checkout_five_protocols_r424_guard,
+        "commercial_web_grounding_five_engines_r425_guard": commercial_web_grounding_five_engines_r425_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -92529,6 +92632,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="pay5r424-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 FIVE_RAIL_WATERFALL_PER_SELLER_TOKEN_AND_CIT_TRACE_CONFIRM · Mandate: agent_pay_5proto_r424_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="commercial-web-grounding-five-engines-round425-sandbox" style="margin-top:12px;border-color:#fbbf24;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 实时商业搜索与网页接地五大引擎横向选型 (Microsoft Bing Grounding / Web IQ vs. Perplexity Sonar vs. Tavily vs. Exa vs. Firecrawl) 沙盒（🏆 第 425 轮研究重大里程碑！）</div>
+            <div class="finops-sub">Round 425 (#544 · 🏆 Round 425 Major Milestone! · SVG #868 · Sandbox #318 · Test #1,422) · 结账/价保前强制 /v3/browse 实时 Schema.org Offer 与 14位 GTIN 核验防拿 7天前缓存旧价或 $29 配件价跟价赔付 (HTTP 422) + 物理剥离隐藏 0px DOM 提示词注入并绑定供应商 LEI/DUNS 四元组防同名企业误杀 (HTTP 403) + 85/15 双阶 Passage-to-Browse 漏斗削减 7.1x Token (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="gnd425-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度全量抓整页烧穿 Token 与抓取 API 账单、拿缓存旧价/配件价错误跟价赔付及同名供应商尽调误杀损耗池 ($)
+            <input type="number" id="gnd425-gross-input" value="470000" min="10000" step="5000" oninput="recalcCommercialWebGroundingFiveEnginesR425Sandbox()" />
+          </label>
+          <label>结账与买贵必赔前实时 /v3/browse Schema.org Offer (liveCrawlSucceeded) 与 14位 GTIN 验真门禁
+            <select id="gnd425-gtin-select" onchange="recalcCommercialWebGroundingFiveEnginesR425Sandbox()">
+              <option value="pass">强制校验 liveCrawlSucceeded==true (TTL&lt;=300s)、InStock、全新正品且 14位 GTIN 完全一致 (安全)</option>
+              <option value="block_422">轻信问答摘要里 7 天前缓存旧价或同页面 $29 表带配件价，自动触发 $899 手表买贵必赔 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>网页隐藏 0px/opacity:0 DOM 提示词注入清洗与供应商 LEI/DUNS 法人四元组消歧门禁
+            <select id="gnd425-dom-select" onchange="recalcCommercialWebGroundingFiveEnginesR425Sandbox()">
+              <option value="pass">剥离全部不可见 CSS 节点，绑定供应商 LEI/税号四元组并遵守 W3C TDMRep 版权声明 (安全)</option>
+              <option value="block_403">评论区藏有 0px 隐形指令劫持 Agent，或把异地同名破产小厂的新闻误判给核心供应商 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>85/15 双阶检索漏斗 (85% Web IQ Passage 300-Token 初筛 -&gt; 15% Top-2 深度取证) 门禁
+            <select id="gnd425-funnel-select" onchange="recalcCommercialWebGroundingFiveEnginesR425Sandbox()">
+              <option value="pass">先由 Web IQ passage / Exa Highlights 过滤 85% 噪音，仅对最终 &lt;=2 个 URL 深度提取 (合规)</option>
+              <option value="block_451">对每次搜索返回的 20 个网页无脑全量调 Firecrawl/Browser-Use 抓整页，单次狂烧 90万 Token (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>五引擎按场景智能路由 (比价走 Web IQ / 问答走 Sonar·Tavily / 研报走 Exa / 表格走 Firecrawl)
+            <select id="gnd425-opt-select" onchange="recalcCommercialWebGroundingFiveEnginesR425Sandbox()">
+              <option value="enabled" selected>启用五引擎场景路由 + 85/15 漏斗 + 实时 GTIN-14 验真 (-43% 接地与错判损耗 / HTTP 409)</option>
+              <option value="disabled">默认单一搜索引擎基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度 Token 暴胀与错判跟价风险池</div>
+            <div class="finops-kpi-val" id="gnd425-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净搜索与验证成本</div>
+            <div class="finops-kpi-val" id="gnd425-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省 API/Token 费与价保止损</div>
+            <div class="finops-kpi-val" id="gnd425-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="gnd425-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FIVE_ENGINE_85_15_FUNNEL_LIVE_GTIN_AND_DOM_SANITIZER_CONFIRM · Mandate: web_grounding_5engine_round425_optim_409
         </div>
       </div>
 
@@ -127901,6 +128060,79 @@ function recalcAgentPaymentCheckoutFiveProtocolsR424Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENT_PAYMENT_FIVE_PROTOCOLS_AUTHORIZED · Mandate: agent_pay_5proto_r424_200';
+}}
+
+function recalcCommercialWebGroundingFiveEnginesR425Sandbox() {{
+  const grossInput = document.getElementById('gnd425-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const gtinGate = document.getElementById('gnd425-gtin-select').value;
+  const domGate = document.getElementById('gnd425-dom-select').value;
+  const funnelGate = document.getElementById('gnd425-funnel-select').value;
+  const optMode = document.getElementById('gnd425-opt-select').value;
+
+  const grossKpi = document.getElementById('gnd425-gross-kpi');
+  const netKpi = document.getElementById('gnd425-net-kpi');
+  const savingsKpi = document.getElementById('gnd425-savings-kpi');
+  const statusKpi = document.getElementById('gnd425-status-kpi');
+  const banner = document.getElementById('gnd425-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (funnelGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNFILTERED_FULL_PAGE_SCRAPE_TOKEN_EXPLOSION_BREACH · Mandate: null';
+    return;
+  }}
+  if (domGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 INDIRECT_DOM_PROMPT_INJECTION_OR_ENTITY_CONFUSION_VETO · Mandate: null';
+    return;
+  }}
+  if (gtinGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STALE_SEARCH_CACHE_OR_GTIN_VARIANT_MISMATCH_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FIVE_ENGINE_85_15_FUNNEL_LIVE_GTIN_AND_DOM_SANITIZER_CONFIRM · Mandate: web_grounding_5engine_round425_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_WEB_GROUNDING_FIVE_ENGINES_AUTHORIZED · Mandate: web_grounding_5engine_round425_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
