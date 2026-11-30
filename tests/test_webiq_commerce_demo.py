@@ -37641,6 +37641,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
         html_zh = render_webiq_live_demo_html(suite, lang="zh")
         self.assertIn("marketplace-split-settlement-320th-sandbox", html_zh)
 
+    def test_ecommerce_chargeback_visa_ce30_1425th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceChargebackVisaCe301425thPolicyInput,
+            evaluate_ecommerce_chargeback_visa_ce30_1425th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_chargeback_visa_ce30_1425th_policy(
+            EcommerceChargebackVisaCe301425thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "chargeback_ce30_rdr_1425th_test_200"
+        )
+
+        mutex = evaluate_ecommerce_chargeback_visa_ce30_1425th_policy(
+            EcommerceChargebackVisaCe301425thPolicyInput(
+                oms_support_refund_issued_while_rdr_ethoca_dispute_active=True
+            )
+        )
+        self.assertEqual(mutex["status_code"], 422)
+        self.assertEqual(
+            mutex["decision"],
+            "RDR_ETHOCA_OMS_DOUBLE_REFUND_RACE_CONDITION_BREACH",
+        )
+
+        ce30 = evaluate_ecommerce_chargeback_visa_ce30_1425th_policy(
+            EcommerceChargebackVisaCe301425thPolicyInput(
+                visa_10_4_representment_submitted_without_ce30_2of4_historical_match=True
+            )
+        )
+        self.assertEqual(ce30["status_code"], 403)
+        self.assertEqual(
+            ce30["decision"],
+            "INCOMPLETE_VISA_CE30_TWO_OF_FOUR_EVIDENCE_REPRESENTMENT_VETO",
+        )
+
+        ev = evaluate_ecommerce_chargeback_visa_ce30_1425th_policy(
+            EcommerceChargebackVisaCe301425thPolicyInput(
+                negative_ev_sub35_dispute_fought_or_vamp_ratio_exceeds_safe_cap=True
+            )
+        )
+        self.assertEqual(ev["status_code"], 451)
+        self.assertEqual(
+            ev["decision"],
+            "NEGATIVE_EV_DISPUTE_FIGHT_OR_VISA_VAMP_THRESHOLD_BREACH",
+        )
+
+        optim = evaluate_ecommerce_chargeback_visa_ce30_1425th_policy(
+            EcommerceChargebackVisaCe301425thPolicyInput(
+                quarterly_friendly_fraud_double_refund_and_dispute_fee_pool_usd=485000.0,
+                rdr_oms_mutex_ce30_compiler_and_net_ev_vamp_router_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 208550.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 276450.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_chargeback_visa_ce30_1425th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-chargeback-visa-ce30-rdr-1425th-test-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
