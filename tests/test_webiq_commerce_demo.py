@@ -37577,6 +37577,70 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "commercial-agent-platform-545th-guide-sandbox", html_zh
         )
 
+    def test_marketplace_split_settlement_320th_sandbox_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MarketplaceSplitSettlement320thSandboxPolicyInput,
+            evaluate_marketplace_split_settlement_320th_sandbox_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_marketplace_split_settlement_320th_sandbox_policy(
+            MarketplaceSplitSettlement320thSandboxPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "marketplace_split_320th_sandbox_200"
+        )
+
+        vpod = evaluate_marketplace_split_settlement_320th_sandbox_policy(
+            MarketplaceSplitSettlement320thSandboxPolicyInput(
+                seller_payout_released_before_destination_vpod_7d_or_without_reserve=True
+            )
+        )
+        self.assertEqual(vpod["status_code"], 403)
+        self.assertEqual(
+            vpod["decision"],
+            "PREMATURE_SELLER_PAYOUT_WITHOUT_VPOD_OR_ROLLING_RESERVE_VETO",
+        )
+
+        penny = evaluate_marketplace_split_settlement_320th_sandbox_policy(
+            MarketplaceSplitSettlement320thSandboxPolicyInput(
+                float_rounding_causes_penny_drift_or_funds_pooled_outside_fbo=True
+            )
+        )
+        self.assertEqual(penny["status_code"], 422)
+        self.assertEqual(
+            penny["decision"],
+            "SPLIT_LEDGER_PENNY_DRIFT_OR_UNLICENSED_FBO_POOLING_BREACH",
+        )
+
+        claw = evaluate_marketplace_split_settlement_320th_sandbox_policy(
+            MarketplaceSplitSettlement320thSandboxPolicyInput(
+                buyer_refund_missing_atomic_reverse_transfer_or_ach_clawback=True
+            )
+        )
+        self.assertEqual(claw["status_code"], 451)
+        self.assertEqual(
+            claw["decision"],
+            "UNREVERSED_SELLER_TRANSFER_OR_UNRECOVERED_NEGATIVE_BALANCE_BREACH",
+        )
+
+        optim = evaluate_marketplace_split_settlement_320th_sandbox_policy(
+            MarketplaceSplitSettlement320thSandboxPolicyInput(
+                quarterly_seller_bustout_unreversed_refund_and_penny_drift_pool_usd=560000.0,
+                vpod_escrow_hamilton_conservation_and_three_tier_clawback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 240800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 319200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("marketplace_split_settlement_320th_sandbox_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn("marketplace-split-settlement-320th-sandbox", html_zh)
+
 
 if __name__ == "__main__":
     unittest.main()
