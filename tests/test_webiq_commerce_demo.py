@@ -37770,6 +37770,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "b2b-ap-three-way-match-bec-dynamic-discount-r429-sandbox", html_zh
         )
 
+    def test_cross_border_mor_vs_sor_round430_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderMorVsSorRound430PolicyInput,
+            evaluate_cross_border_mor_vs_sor_round430_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "cross_border_mor_sor_round430_200"
+        )
+
+        ddp = evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput(
+                parcel_shipped_unpaid_ddu_or_classified_with_coarse_6digit_hs=True
+            )
+        )
+        self.assertEqual(ddp["status_code"], 422)
+        self.assertEqual(
+            ddp["decision"],
+            "UNPAID_DDU_DOORSTEP_REFUSAL_OR_6DIGIT_HS_UNDERVALUATION_BREACH",
+        )
+
+        ioss = evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput(
+                ioss_manifest_declares_pre_discount_gross_or_missing_vies_quorum=True
+            )
+        )
+        self.assertEqual(ioss["status_code"], 403)
+        self.assertEqual(
+            ioss["decision"],
+            "IOSS_PRE_DISCOUNT_GROSS_DECLARATION_OR_INVALID_VIES_VAT_VETO",
+        )
+
+        route = evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput(
+                core_market_or_large_b2b_deal_misrouted_to_high_fee_mor=True
+            )
+        )
+        self.assertEqual(route["status_code"], 451)
+        self.assertEqual(
+            route["decision"],
+            "MOR_SOR_COST_INFLECTION_MISROUTING_OR_NEXUS_EXPOSURE_BREACH",
+        )
+
+        optim = evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput(
+                quarterly_ddu_refusal_ioss_double_tax_and_mor_overpay_pool_usd=515000.0,
+                guaranteed_ddp_net_ioss_and_hybrid_mor_sor_router_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 221450.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 293550.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_mor_vs_sor_round430_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-mor-vs-sor-ddp-ioss-round430-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

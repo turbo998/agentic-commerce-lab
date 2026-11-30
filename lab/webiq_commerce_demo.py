@@ -47813,6 +47813,82 @@ def evaluate_b2b_ap_three_way_match_r429_policy(
     }
 
 
+@dataclass(frozen=True)
+class CrossBorderMorVsSorRound430PolicyInput:
+    quarterly_ddu_refusal_ioss_double_tax_and_mor_overpay_pool_usd: float = 515000.0
+    parcel_shipped_unpaid_ddu_or_classified_with_coarse_6digit_hs: bool = False
+    ioss_manifest_declares_pre_discount_gross_or_missing_vies_quorum: bool = False
+    core_market_or_large_b2b_deal_misrouted_to_high_fee_mor: bool = False
+    guaranteed_ddp_net_ioss_and_hybrid_mor_sor_router_ready: bool = False
+
+
+def evaluate_cross_border_mor_vs_sor_round430_policy(
+    policy_input: CrossBorderMorVsSorRound430PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_ddu_refusal_ioss_double_tax_and_mor_overpay_pool_usd
+        ),
+    )
+    if policy_input.core_market_or_large_b2b_deal_misrouted_to_high_fee_mor:
+        return {
+            "status_code": 451,
+            "decision": "MOR_SOR_COST_INFLECTION_MISROUTING_OR_NEXUS_EXPOSURE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ioss_manifest_declares_pre_discount_gross_or_missing_vies_quorum:
+        return {
+            "status_code": 403,
+            "decision": "IOSS_PRE_DISCOUNT_GROSS_DECLARATION_OR_INVALID_VIES_VAT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.parcel_shipped_unpaid_ddu_or_classified_with_coarse_6digit_hs:
+        return {
+            "status_code": 422,
+            "decision": "UNPAID_DDU_DOORSTEP_REFUSAL_OR_6DIGIT_HS_UNDERVALUATION_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.guaranteed_ddp_net_ioss_and_hybrid_mor_sor_router_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "GUARANTEED_DDP_NET_IOSS_AND_HYBRID_MOR_SOR_ROUTER_CONFIRM",
+            "mandate_token": "cross_border_mor_sor_round430_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_CROSS_BORDER_MOR_SOR_TAX_AUTHORIZED",
+        "mandate_token": "cross_border_mor_sor_round430_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -64912,6 +64988,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    cross_border_mor_vs_sor_round430_guard = {
+        "authorized_200": evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput()
+        ),
+        "ddu_refusal_or_6digit_hs_422": evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput(
+                parcel_shipped_unpaid_ddu_or_classified_with_coarse_6digit_hs=True
+            )
+        ),
+        "ioss_gross_or_fake_vies_403": evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput(
+                ioss_manifest_declares_pre_discount_gross_or_missing_vies_quorum=True
+            )
+        ),
+        "mor_sor_misrouting_451": evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput(
+                core_market_or_large_b2b_deal_misrouted_to_high_fee_mor=True
+            )
+        ),
+        "hybrid_ddp_ioss_routed_409": evaluate_cross_border_mor_vs_sor_round430_policy(
+            CrossBorderMorVsSorRound430PolicyInput(
+                guaranteed_ddp_net_ioss_and_hybrid_mor_sor_router_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -65470,6 +65572,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "marketplace_split_settlement_320th_sandbox_guard": marketplace_split_settlement_320th_sandbox_guard,
         "ecommerce_chargeback_visa_ce30_1425th_guard": ecommerce_chargeback_visa_ce30_1425th_guard,
         "b2b_ap_three_way_match_r429_guard": b2b_ap_three_way_match_r429_guard,
+        "cross_border_mor_vs_sor_round430_guard": cross_border_mor_vs_sor_round430_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -93324,6 +93427,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="apr429-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 BASE_UOM_3WAY_MATCH_READONLY_VMF_AND_EARLY_PAY_CONFIRM · Mandate: b2b_ap_3way_match_r429_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="cross-border-mor-vs-sor-ddp-ioss-round430-sandbox" style="margin-top:12px;border-color:#fbbf24;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 跨境名义商户 (MoR: Global-e / Paddle) vs. 自营计税 (SoR: Stripe Tax + Anrok / Zonos DDP) 沙盒（🏆 第 430 轮研究重大里程碑！）</div>
+            <div class="finops-sub">Round 430 (#549 · 🏆 Round 430 Major Milestone! · SVG #873 · Sandbox #323 · Test #1,427) · 严禁未完税 DDU 发货致 34% 门口拒收并强制 10位 HTSUS/TARIC 完税 DDP (HTTP 422) + 欧盟 IOSS (&lt;=€150) 强制按折后实付净额报关并核验 B2B VIES 税号 (HTTP 403) + 核心国/&gt;=$2,500 B2B 走 SoR 与 180+ 长尾国走 MoR 双轨动态路由 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="morr430-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度未完税 DDU 包裹被快递加收 $18 代垫费致 34% 门口拒收、折前原价冲破 IOSS 二次征税及核心国多交 MoR 费率池 ($)
+            <input type="number" id="morr430-gross-input" value="515000" min="10000" step="5000" oninput="recalcCrossBorderMorVsSorRound430Sandbox()" />
+          </label>
+          <label>10位海关编码 (10-Digit HTSUS/TARIC + 原产地 CoO) 完税交货 (Guaranteed DDP) 门禁
+            <select id="morr430-ddp-select" onchange="recalcCrossBorderMorVsSorRound430Sandbox()">
+              <option value="pass">结账 100% 锁死 10位税号 Guaranteed DDP 到手价，预清关免除快递上门代垫费 (安全)</option>
+              <option value="block_422">发未完税 DDU 包裹害买家上门被收 €18 代垫费致 34% 拒收，或仅用 6位粗粒度 HS6 报错税 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>欧盟 IOSS (&lt;=€150) 折后实付净额报关 (H7/CN23) 与 B2B VIES 税号实时核验门禁
+            <select id="morr430-ioss-select" onchange="recalcCrossBorderMorVsSorRound430Sandbox()">
+              <option value="pass">按扣除优惠券后的实付净额报关并单列运费，B2B 免税强验 VIES Consultation ID (合规)</option>
+              <option value="block_403">实付 €135 却在报关单填折前原价 €165 冲破 €150 IOSS 被二次征税，或未验 VIES 免税 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>“核心市场/&gt;=$2,500 B2B 走 SoR + 180个长尾国家走 MoR”成本拐点双轨路由门禁
+            <select id="morr430-route-select" onchange="recalcCrossBorderMorVsSorRound430Sandbox()">
+              <option value="pass">已注册税号核心国与 &gt;=$2,500 B2B ACH 大单走低费率 SoR，长尾国走全包 MoR (合规)</option>
+              <option value="block_451">将 $2,000万本土核心市场或 $50k B2B 大单全走 5.5% MoR 多交 $600k 抽成 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>Guaranteed DDP 预清关 + IOSS 净值绿通 + MoR/SoR 双轨混合分流状态机
+            <select id="morr430-opt-select" onchange="recalcCrossBorderMorVsSorRound430Sandbox()">
+              <option value="enabled" selected>启用 Guaranteed DDP + IOSS 净值报关 + MoR/SoR 双轨分流 (-43% 跨境财税与拒收损耗 / HTTP 409)</option>
+              <option value="disabled">传统 DDU 直发与单一通道基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度门口拒收与 MoR 溢价风险池</div>
+            <div class="finops-kpi-val" id="morr430-gross-kpi">$515,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净清关与通道成本</div>
+            <div class="finops-kpi-val" id="morr430-net-kpi">$293,550</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省弃件运费与通道抽成</div>
+            <div class="finops-kpi-val" id="morr430-savings-kpi" style="color:#6ee7b7;">$221,450</div>
+          </div>
+        </div>
+        <div id="morr430-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 GUARANTEED_DDP_NET_IOSS_AND_HYBRID_MOR_SOR_ROUTER_CONFIRM · Mandate: cross_border_mor_sor_round430_optim_409
         </div>
       </div>
 
@@ -129061,6 +129220,79 @@ function recalcB2bApThreeWayMatchR429Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_AP_THREE_WAY_MATCH_AUTHORIZED · Mandate: b2b_ap_3way_match_r429_200';
+}}
+
+function recalcCrossBorderMorVsSorRound430Sandbox() {{
+  const grossInput = document.getElementById('morr430-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '515000'));
+  const ddpGate = document.getElementById('morr430-ddp-select').value;
+  const iossGate = document.getElementById('morr430-ioss-select').value;
+  const routeGate = document.getElementById('morr430-route-select').value;
+  const optMode = document.getElementById('morr430-opt-select').value;
+
+  const grossKpi = document.getElementById('morr430-gross-kpi');
+  const netKpi = document.getElementById('morr430-net-kpi');
+  const savingsKpi = document.getElementById('morr430-savings-kpi');
+  const statusKpi = document.getElementById('morr430-status-kpi');
+  const banner = document.getElementById('morr430-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (routeGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 MOR_SOR_COST_INFLECTION_MISROUTING_OR_NEXUS_EXPOSURE_BREACH · Mandate: null';
+    return;
+  }}
+  if (iossGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 IOSS_PRE_DISCOUNT_GROSS_DECLARATION_OR_INVALID_VIES_VAT_VETO · Mandate: null';
+    return;
+  }}
+  if (ddpGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNPAID_DDU_DOORSTEP_REFUSAL_OR_6DIGIT_HS_UNDERVALUATION_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 GUARANTEED_DDP_NET_IOSS_AND_HYBRID_MOR_SOR_ROUTER_CONFIRM · Mandate: cross_border_mor_sor_round430_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_CROSS_BORDER_MOR_SOR_TAX_AUTHORIZED · Mandate: cross_border_mor_sor_round430_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
