@@ -38832,6 +38832,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agentic_otel_pci_gdpr_565th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgenticOtelPciGdpr565thPolicyInput,
+            evaluate_agentic_otel_pci_gdpr_565th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_agentic_otel_pci_gdpr_565th_policy(
+            AgenticOtelPciGdpr565thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "agentic_otel_pci_gdpr_565th_guide_200"
+        )
+
+        pci = evaluate_agentic_otel_pci_gdpr_565th_policy(
+            AgenticOtelPciGdpr565thPolicyInput(
+                unredacted_luhn_pan_or_cvv_exported_in_otel_span=True
+            )
+        )
+        self.assertEqual(pci["status_code"], 422)
+        self.assertEqual(
+            pci["decision"],
+            "PCI_DSS_PLAINTEXT_PAN_CVV_LEAK_IN_OTEL_SPAN_BREACH",
+        )
+
+        gdpr = evaluate_agentic_otel_pci_gdpr_565th_policy(
+            AgenticOtelPciGdpr565thPolicyInput(
+                plaintext_pii_in_worm_or_financial_row_deleted_on_gdpr_erasure=True
+            )
+        )
+        self.assertEqual(gdpr["status_code"], 403)
+        self.assertEqual(
+            gdpr["decision"],
+            "GDPR_ART17_PLAINTEXT_WORM_LOCK_OR_LEDGER_MUTATION_VETO",
+        )
+
+        tail = evaluate_agentic_otel_pci_gdpr_565th_policy(
+            AgenticOtelPciGdpr565thPolicyInput(
+                uniform_head_sampling_dropped_dispute_trace_or_100pct_browse_log_bloat=True
+            )
+        )
+        self.assertEqual(tail["status_code"], 451)
+        self.assertEqual(
+            tail["decision"],
+            "UNIFORM_HEAD_SAMPLING_DROPPED_DISPUTE_TRACE_OR_LOG_BLOAT_BREACH",
+        )
+
+        optim = evaluate_agentic_otel_pci_gdpr_565th_policy(
+            AgenticOtelPciGdpr565thPolicyInput(
+                quarterly_pci_contamination_gdpr_conflict_and_log_bloat_pool_usd=485000.0,
+                edge_luhn_scrub_per_subject_kek_shred_and_tail_sampling_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 208550.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 276450.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agentic_otel_pci_gdpr_565th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agentic-commerce-otel-pci-gdpr-565th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
