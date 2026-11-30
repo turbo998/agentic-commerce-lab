@@ -37377,6 +37377,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "e2e-cart-fsm-tiered-hitl-erp-idempotent-saga-sandbox", html_zh
         )
 
+    def test_agent_payment_checkout_five_protocols_r424_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentPaymentCheckoutFiveProtocolsR424PolicyInput,
+            evaluate_agent_payment_checkout_five_protocols_r424_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_agent_payment_checkout_five_protocols_r424_policy(
+            AgentPaymentCheckoutFiveProtocolsR424PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(auth["mandate_token"], "agent_pay_5proto_r424_200")
+
+        split_veto = evaluate_agent_payment_checkout_five_protocols_r424_policy(
+            AgentPaymentCheckoutFiveProtocolsR424PolicyInput(
+                raw_pan_in_prompt_or_multi_seller_cart_shares_single_token=True
+            )
+        )
+        self.assertEqual(split_veto["status_code"], 403)
+        self.assertEqual(
+            split_veto["decision"],
+            "RAW_PAN_EXPOSURE_OR_SHARED_MULTI_SELLER_TOKEN_DRAIN_VETO",
+        )
+
+        mit_deadlock = evaluate_agent_payment_checkout_five_protocols_r424_policy(
+            AgentPaymentCheckoutFiveProtocolsR424PolicyInput(
+                unattended_mit_missing_original_cit_15digit_trace_id=True
+            )
+        )
+        self.assertEqual(mit_deadlock["status_code"], 422)
+        self.assertEqual(
+            mit_deadlock["decision"],
+            "UNLINKED_MIT_MISSING_CIT_TRACE_ID_3DS2_DEADLOCK_BREACH",
+        )
+
+        drift = evaluate_agent_payment_checkout_five_protocols_r424_policy(
+            AgentPaymentCheckoutFiveProtocolsR424PolicyInput(
+                mcc_drift_corridor_unconfigured_or_vcn_float_unswept_after_capture=True
+            )
+        )
+        self.assertEqual(drift["status_code"], 451)
+        self.assertEqual(
+            drift["decision"],
+            "MCC_DRIFT_CORRIDOR_MISMATCH_OR_UNSWEPT_VCN_FLOAT_BREACH",
+        )
+
+        optim = evaluate_agent_payment_checkout_five_protocols_r424_policy(
+            AgentPaymentCheckoutFiveProtocolsR424PolicyInput(
+                quarterly_mit_3ds_deadlock_tax_decline_and_cross_seller_drain_pool_usd=530000.0,
+                five_rail_waterfall_per_seller_token_and_cit_trace_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "agent_payment_checkout_five_protocols_r424_guard", suite
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-payment-checkout-five-protocols-r424-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

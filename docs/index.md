@@ -2,12 +2,12 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`542` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`543` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（43 篇）](#platform-grounding)
-- [二、智能体支付协议、加密授权令牌（Mandates）与强核身（67 篇）](#payments-mandates)
+- [二、智能体支付协议、加密授权令牌（Mandates）与强核身（68 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（203 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（121 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（49 篇）](#saas-finops-micropayments)
@@ -69,7 +69,7 @@
 | 43 | **🏆 端到端商业智能体架构设计：五态购物车状态机（`Cart FSM`）、带外分级人工确认（`Tiered HITL / FIDO2 SPC`）与对接企业 `ERP / CRM`（`Shopify / Dynamics 365 / SAP S/4HANA / Salesforce`）幂等下单及异常补偿（`Saga`）选型对比（🏆 全库第 1,420 项确定性单元测试重大里程碑！）、异步审批苏醒重验 `SHA-256 checkout_hash` 与 `Quote TTL`、废除聊天纯文本 `YES` 强制带外 `FIDO2 + Entra SOD` 异人双签及“预模拟→预授权→ERP落库→实扣”四步铁律与 `504` 先回读 `BSTKD` 再重试净省 43% Agent 架构选型 FAQ** | [中文](e2e-cart-fsm-tiered-hitl-erp-idempotent-saga-shopify-d365-sap-salesforce-selection-faq.md) · [English](e2e-cart-fsm-tiered-hitl-erp-idempotent-saga-shopify-d365-sap-salesforce-selection-faq.en.md) |
 
 <a id="payments-mandates"></a>
-## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（67 篇）
+## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（68 篇）
 
 > 涵盖 Google AP2、Stripe SPT、Visa VIC / TAP、Mastercard Agent Pay、PayPal、UCP/ACP 协议互操作、3DS2 无浏览器挑战、FIDO2/Passkey 硬件签名及幂等防重扣架构。
 
@@ -142,6 +142,7 @@
 | 65 | **🏆 跨境电商本地替代支付方式（`Local APMs`: 巴西 `PIX` / 印度 `UPI` / 荷兰 `iDEAL` / 日本 `Konbini & PayPay`）、异步二维码过期与锁库对齐及现金单退款出金（`dLocal / EBANX / Adyen / Stripe / Rapyd` · 🏆 第 845 张 SVG 与第 295 个策略沙盒双里程碑！）、动态二维码 `TTL <= 库存租约 - 60s` 与离线凭条到账才扣库、巴西 `CPF` 模11校验与本地退款账号采集及本土 `Local MID` 收单免 `4.38% IOF` 税净省 42% Agent 架构选型 FAQ** | [中文](cross-border-local-apm-pix-upi-ideal-konbini-dlocal-adyen-qr-expiry-selection-faq.md) · [English](cross-border-local-apm-pix-upi-ideal-konbini-dlocal-adyen-qr-expiry-selection-faq.en.md) |
 | 66 | **💳 企业预算虚拟卡与商用采购卡（`Corporate Virtual P-Card & Spend Control`）、`ISO 8583` 实时刷卡风控、行项目小票核销（`Level-3 Receipt Match`）与防一单两报（`Ramp / Brex / Airbase / Navan Expense`）、首刷自动绑定供应商唯一 `Acquirer_MID` 与 `24h` 滚动防拆单连刷、公司卡流水与个人现金垫付报销单跨轨去重及 `>$75` 强制行项目明细与 7 天逾期自动冻卡净省 42% Agent 架构选型 FAQ** | [中文](corporate-virtual-card-spend-control-ramp-brex-airbase-navan-level3-double-dip-selection-faq.md) · [English](corporate-virtual-card-spend-control-ramp-brex-airbase-navan-level3-double-dip-selection-faq.en.md) |
 | 67 | **🏆 Agent 支付与结账五大协议深度横向选型对比（`Stripe Agent Toolkit SPT` vs. `Visa Intelligent Commerce VIC` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `企业单次虚拟卡 JIT VCN` · 🏆 第 415 轮重大里程碑！）、跨多商户购物车强制 `1店1独立子令牌` 拆分与美分守恒、凌晨无人值守 `MIT` 强制挂载初始 `15位 CIT Trace ID` 与 `FIDO2` 密文防 `3DS2` 死锁及五轨优先级瀑布路由净省 43% Agent 架构选型 FAQ** | [中文](agent-payment-rails-five-way-stripe-spt-visa-vic-mastercard-paypal-vcn-selection-faq.md) · [English](agent-payment-rails-five-way-stripe-spt-visa-vic-mastercard-paypal-vcn-selection-faq.en.md) |
+| 68 | **💳 Agent 支付与结账五大协议横向选型与分账/强核身实战指南（`Stripe Agent Toolkit SPT` vs. `Visa Intelligent Commerce VIC` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `企业预算单次虚拟卡 JIT VCN`）、跨商户购物车 `1店1独立子令牌` 与美分守恒锁、凌晨自动下单 `MIT` 绑定首次 `15位 CIT Trace ID` 防 `3DS2` 短信死锁及按 `MCC` 分级预授权微漂移走廊（`0% / +2% / +15%`）与 `<5s` 实扣清零净省 43% Agent 架构选型 FAQ** | [中文](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-drift-corridor-selection-faq.md) · [English](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-drift-corridor-selection-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
 ## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（203 篇）
