@@ -37966,6 +37966,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
         html_zh = render_webiq_live_demo_html(suite, lang="zh")
         self.assertIn("omnichannel-dom-bopis-sfs-325th-sandbox", html_zh)
 
+    def test_b2b_cpq_deal_desk_1430th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bCpqDealDesk1430thPolicyInput,
+            evaluate_b2b_cpq_deal_desk_1430th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_cpq_deal_desk_1430th_policy(
+            B2bCpqDealDesk1430thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_cpq_deal_desk_1430th_test_200"
+        )
+
+        tier = evaluate_b2b_cpq_deal_desk_1430th_policy(
+            B2bCpqDealDesk1430thPolicyInput(
+                quantity_dropped_without_bracket_reprice_or_missing_mandatory_ps=True
+            )
+        )
+        self.assertEqual(tier["status_code"], 422)
+        self.assertEqual(
+            tier["decision"],
+            "VOLUME_TIER_DROP_GAMING_OR_MISSING_MANDATORY_PS_ATTACH_BREACH",
+        )
+
+        margin = evaluate_b2b_cpq_deal_desk_1430th_policy(
+            B2bCpqDealDesk1430thPolicyInput(
+                pocket_margin_below_28pct_floor_or_unapproved_walkaway_side_letter=True
+            )
+        )
+        self.assertEqual(margin["status_code"], 403)
+        self.assertEqual(
+            margin["decision"],
+            "POCKET_MARGIN_WATERFALL_FLOOR_OR_ASC606_SIDE_LETTER_VETO",
+        )
+
+        ramp = evaluate_b2b_cpq_deal_desk_1430th_policy(
+            B2bCpqDealDesk1430thPolicyInput(
+                multi_year_ramp_billed_upfront_or_crm_erp_simulate_cents_drift=True
+            )
+        )
+        self.assertEqual(ramp["status_code"], 451)
+        self.assertEqual(
+            ramp["decision"],
+            "MULTI_YEAR_RAMP_MISBILLING_OR_CRM_ERP_PRICE_DRIFT_BREACH",
+        )
+
+        optim = evaluate_b2b_cpq_deal_desk_1430th_policy(
+            B2bCpqDealDesk1430thPolicyInput(
+                quarterly_tier_gaming_pocket_margin_bleed_and_ramp_error_pool_usd=545000.0,
+                bracket_reprice_pocket_margin_waterfall_and_erp_ramp_sync_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 234350.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 310650.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_cpq_deal_desk_1430th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-cpq-deal-desk-quote-to-cash-1430th-test-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
