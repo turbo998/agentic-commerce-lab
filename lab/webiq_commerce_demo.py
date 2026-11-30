@@ -49105,6 +49105,82 @@ def evaluate_agentic_otel_pci_gdpr_565th_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bSaasCsmExpansion340thPolicyInput:
+    quarterly_shelfware_contraction_outage_upsell_and_coterm_pool_usd: float = 515000.0
+    active_p1_sev1_incident_or_health_below_60_upsell_pitched: bool = False
+    grandfathered_base_rate_overwritten_or_non_cotermed_proration: bool = False
+    unreclaimed_90d_zombie_sso_seats_or_retroactive_burst_trueup: bool = False
+    p1_veto_exact_second_coterm_and_scim_seat_to_credit_swap_ready: bool = False
+
+
+def evaluate_b2b_saas_csm_expansion_340th_policy(
+    policy_input: B2bSaasCsmExpansion340thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_shelfware_contraction_outage_upsell_and_coterm_pool_usd
+        ),
+    )
+    if policy_input.unreclaimed_90d_zombie_sso_seats_or_retroactive_burst_trueup:
+        return {
+            "status_code": 451,
+            "decision": "ZOMBIE_SHELFWARE_CHURN_OR_RETROACTIVE_BURST_TRUEUP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.grandfathered_base_rate_overwritten_or_non_cotermed_proration:
+        return {
+            "status_code": 403,
+            "decision": "GRANDFATHERED_RATE_OVERWRITE_OR_NON_COTERMED_PRORATION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.active_p1_sev1_incident_or_health_below_60_upsell_pitched:
+        return {
+            "status_code": 422,
+            "decision": "P1_INCIDENT_ACTIVE_OR_LOW_HEALTH_SCORE_UPSELL_VETO_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.p1_veto_exact_second_coterm_and_scim_seat_to_credit_swap_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "P1_VETO_EXACT_SECOND_COTERM_AND_SCIM_SEAT_TO_CREDIT_SWAP_CONFIRM",
+            "mandate_token": "b2b_saas_csm_expansion_340th_sandbox_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SAAS_CSM_EXPANSION_AUTHORIZED",
+        "mandate_token": "b2b_saas_csm_expansion_340th_sandbox_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -66646,6 +66722,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_saas_csm_expansion_340th_guard = {
+        "authorized_200": evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput()
+        ),
+        "p1_incident_active_upsell_422": evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput(
+                active_p1_sev1_incident_or_health_below_60_upsell_pitched=True
+            )
+        ),
+        "grandfathered_overwrite_or_non_coterm_403": evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput(
+                grandfathered_base_rate_overwritten_or_non_cotermed_proration=True
+            )
+        ),
+        "zombie_shelfware_or_retro_trueup_451": evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput(
+                unreclaimed_90d_zombie_sso_seats_or_retroactive_burst_trueup=True
+            )
+        ),
+        "p1_safe_coterm_scim_swapped_340th_409": evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput(
+                p1_veto_exact_second_coterm_and_scim_seat_to_credit_swap_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -67221,6 +67323,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "live_event_ticketing_r444_guard": live_event_ticketing_r444_guard,
         "b2b_tail_spend_spot_buy_r445_guard": b2b_tail_spend_spot_buy_r445_guard,
         "agentic_otel_pci_gdpr_565th_guard": agentic_otel_pci_gdpr_565th_guard,
+        "b2b_saas_csm_expansion_340th_guard": b2b_saas_csm_expansion_340th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -96027,6 +96130,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="otl565-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 EDGE_LUHN_SCRUB_PER_SUBJECT_KEK_SHRED_AND_TAIL_SAMPLING_CONFIRM · Mandate: agentic_otel_pci_gdpr_565th_guide_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-saas-csm-expansion-coterm-340th-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B SaaS 客户成功 (CSM) 智能增购、统一到期日折算 (Co-Termed Proration) 与僵尸席位治理 (Stripe Billing v2 + Gainsight vs. Zuora + Totango vs. Chargebee vs. Zylo) 沙盒（🏆 第 890 张 SVG 与第 340 个策略沙盒双重大里程碑！）</div>
+            <div class="finops-sub">Round 447 (#566 · 🏆 890th SVG &amp; 340th Sandbox Dual Major Milestone! · Test #1,444) · 客户存在未结 P1/Sev-1 严重故障或处于 14d 恢复期时 100% 物理熔断增购推销 (HTTP 422) + 期中加购严格隔离保护存量老席位元老折扣 (Grandfathered Rate) 并按秒定点数对齐主合同到期日 Co-Term (HTTP 403) + 优先通过 SCIM 回收 90d 零登录僵尸席位并在续约前将闲置席位额 1:1 置换为 AI 算力积分保 100% NRR (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="csm340-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度 P1 宕机期间盲发推销信激怒退订、期中加购误刷元老折扣拒付及 35% 僵尸席位导致续约大砍单风险池 ($)
+            <input type="number" id="csm340-gross-input" value="515000" min="10000" step="5000" oninput="recalcB2bSaasCsmExpansion340thSandbox()" />
+          </label>
+          <label>生产故障期 (P1 / Sev-1 Incident) 与低健康分 (&lt;60) 商业增购推销静默门禁
+            <select id="csm340-p1-select" onchange="recalcB2bSaasCsmExpansion340thSandbox()">
+              <option value="pass">实时联查 Zendesk/PagerDuty 确认零 P1/P2 故障且健康分 &gt;=60 后才触发扩容建议 (合规)</option>
+              <option value="block_422">客户核心系统正遭遇 P1 宕机投诉，AI CSM 却自动发邮件推销 $50k 升级包激怒高管退订 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>老客户元老特批单价保护 (Grandfathered Rate Guard) 与统一到期日按秒折算 (Co-Term) 门禁
+            <select id="csm340-coterm-select" onchange="recalcB2bSaasCsmExpansion340thSandbox()">
+              <option value="pass">存量 200个老席位保持 $35 元老价不变，仅对新增 10席按秒对齐 Master_Contract_End_Epoch (安全)</option>
+              <option value="block_403">期中加购 10席误将存量 200席全刷成 $60 新版高价多扣 $40k，或生成不同到期日碎片账单 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>90天零登录僵尸席位 SCIM 自动回收与续约 T-60d“闲置席位 1:1 置换 AI 算力积分”门禁
+            <select id="csm340-scim-select" onchange="recalcB2bSaasCsmExpansion340thSandbox()">
+              <option value="pass">优先 SCIM 回收 90d 闲置座、给 14d 峰值宽限期，并在 T-60d 将剩余闲置席位 1:1 转为 AI 积分 (合规)</option>
+              <option value="block_451">临时外包登录 3天被强收全年费，或放任 35% 僵尸席位不管致续约时被买方 CFO 大砍 35% 合同额 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>P1 故障静默 + 按秒 Co-Term 折算 + 僵尸席位转 AI 算力状态机
+            <select id="csm340-opt-select" onchange="recalcB2bSaasCsmExpansion340thSandbox()">
+              <option value="enabled" selected>启用 P1 静默锁 + 元老保护按秒 Co-Term + SCIM 回收与转算力 (-43% 缩容与流失损耗 / HTTP 409)</option>
+              <option value="disabled">传统盲目催购与粗暴重算基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度续约砍单与折算纠纷风险池</div>
+            <div class="finops-kpi-val" id="csm340-gross-kpi">$515,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净客户成功与折算成本</div>
+            <div class="finops-kpi-val" id="csm340-net-kpi">$293,550</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净保住 NRR 营收与防流失收益</div>
+            <div class="finops-kpi-val" id="csm340-savings-kpi" style="color:#6ee7b7;">$221,450</div>
+          </div>
+        </div>
+        <div id="csm340-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 P1_VETO_EXACT_SECOND_COTERM_AND_SCIM_SEAT_TO_CREDIT_SWAP_CONFIRM · Mandate: b2b_saas_csm_expansion_340th_sandbox_optim_409
         </div>
       </div>
 
@@ -133005,6 +133164,79 @@ function recalcAgenticOtelPciGdpr565thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENTIC_OTEL_AND_PRIVACY_GOVERNANCE_AUTHORIZED · Mandate: agentic_otel_pci_gdpr_565th_guide_200';
+}}
+
+function recalcB2bSaasCsmExpansion340thSandbox() {{
+  const grossInput = document.getElementById('csm340-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '515000'));
+  const p1Gate = document.getElementById('csm340-p1-select').value;
+  const cotermGate = document.getElementById('csm340-coterm-select').value;
+  const scimGate = document.getElementById('csm340-scim-select').value;
+  const optMode = document.getElementById('csm340-opt-select').value;
+
+  const grossKpi = document.getElementById('csm340-gross-kpi');
+  const netKpi = document.getElementById('csm340-net-kpi');
+  const savingsKpi = document.getElementById('csm340-savings-kpi');
+  const statusKpi = document.getElementById('csm340-status-kpi');
+  const banner = document.getElementById('csm340-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (scimGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 ZOMBIE_SHELFWARE_CHURN_OR_RETROACTIVE_BURST_TRUEUP_BREACH · Mandate: null';
+    return;
+  }}
+  if (cotermGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 GRANDFATHERED_RATE_OVERWRITE_OR_NON_COTERMED_PRORATION_VETO · Mandate: null';
+    return;
+  }}
+  if (p1Gate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 P1_INCIDENT_ACTIVE_OR_LOW_HEALTH_SCORE_UPSELL_VETO_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 P1_VETO_EXACT_SECOND_COTERM_AND_SCIM_SEAT_TO_CREDIT_SWAP_CONFIRM · Mandate: b2b_saas_csm_expansion_340th_sandbox_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SAAS_CSM_EXPANSION_AUTHORIZED · Mandate: b2b_saas_csm_expansion_340th_sandbox_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

@@ -38899,6 +38899,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_saas_csm_expansion_340th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bSaasCsmExpansion340thPolicyInput,
+            evaluate_b2b_saas_csm_expansion_340th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_saas_csm_expansion_340th_sandbox_200"
+        )
+
+        p1 = evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput(
+                active_p1_sev1_incident_or_health_below_60_upsell_pitched=True
+            )
+        )
+        self.assertEqual(p1["status_code"], 422)
+        self.assertEqual(
+            p1["decision"],
+            "P1_INCIDENT_ACTIVE_OR_LOW_HEALTH_SCORE_UPSELL_VETO_BREACH",
+        )
+
+        coterm = evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput(
+                grandfathered_base_rate_overwritten_or_non_cotermed_proration=True
+            )
+        )
+        self.assertEqual(coterm["status_code"], 403)
+        self.assertEqual(
+            coterm["decision"],
+            "GRANDFATHERED_RATE_OVERWRITE_OR_NON_COTERMED_PRORATION_VETO",
+        )
+
+        scim = evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput(
+                unreclaimed_90d_zombie_sso_seats_or_retroactive_burst_trueup=True
+            )
+        )
+        self.assertEqual(scim["status_code"], 451)
+        self.assertEqual(
+            scim["decision"],
+            "ZOMBIE_SHELFWARE_CHURN_OR_RETROACTIVE_BURST_TRUEUP_BREACH",
+        )
+
+        optim = evaluate_b2b_saas_csm_expansion_340th_policy(
+            B2bSaasCsmExpansion340thPolicyInput(
+                quarterly_shelfware_contraction_outage_upsell_and_coterm_pool_usd=515000.0,
+                p1_veto_exact_second_coterm_and_scim_seat_to_credit_swap_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 221450.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 293550.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_saas_csm_expansion_340th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-saas-csm-expansion-coterm-340th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
