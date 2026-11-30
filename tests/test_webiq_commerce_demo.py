@@ -38564,6 +38564,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_fx_treasury_335th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderFxTreasury335thPolicyInput,
+            evaluate_cross_border_fx_treasury_335th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_cross_border_fx_treasury_335th_policy(
+            CrossBorderFxTreasury335thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "cross_border_fx_treasury_335th_sandbox_200"
+        )
+
+        iso = evaluate_cross_border_fx_treasury_335th_policy(
+            CrossBorderFxTreasury335thPolicyInput(
+                iso4217_zero_decimal_100x_bug_or_predatory_dcc_markup=True
+            )
+        )
+        self.assertEqual(iso["status_code"], 422)
+        self.assertEqual(
+            iso["decision"],
+            "ISO4217_MINOR_UNIT_EXPONENT_100X_BUG_OR_PREDATORY_DCC_BREACH",
+        )
+
+        net = evaluate_cross_border_fx_treasury_335th_policy(
+            CrossBorderFxTreasury335thPolicyInput(
+                forced_double_fx_roundtrip_or_unpinned_refund_fx_rate=True
+            )
+        )
+        self.assertEqual(net["status_code"], 403)
+        self.assertEqual(
+            net["decision"],
+            "FORCED_DOUBLE_FX_ROUNDTRIP_CONVERSION_OR_UNPINNED_REFUND_FX_VETO",
+        )
+
+        utc = evaluate_cross_border_fx_treasury_335th_policy(
+            CrossBorderFxTreasury335thPolicyInput(
+                weekend_illiquidity_fx_sweep_or_iso20022_swift_short_pay=True
+            )
+        )
+        self.assertEqual(utc["status_code"], 451)
+        self.assertEqual(
+            utc["decision"],
+            "WEEKEND_FX_ILLIQUIDITY_SPREAD_OR_ISO20022_SHORT_PAY_BREACH",
+        )
+
+        optim = evaluate_cross_border_fx_treasury_335th_policy(
+            CrossBorderFxTreasury335thPolicyInput(
+                quarterly_double_fx_weekend_spread_and_exponent_pool_usd=510000.0,
+                like_for_like_viban_netting_iso4217_lock_and_utc_overlap_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_fx_treasury_335th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-fx-treasury-like-for-like-335th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
