@@ -37245,6 +37245,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "cross-border-multilingual-cs-rma-540th-guide-sandbox", html_zh
         )
 
+    def test_saas_churn_retention_smart_dunning_315th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasChurnRetentionSmartDunning315thPolicyInput,
+            evaluate_saas_churn_retention_smart_dunning_315th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_saas_churn_retention_smart_dunning_315th_policy(
+            SaasChurnRetentionSmartDunning315thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "saas_retention_dunning_315th_sandbox_200"
+        )
+
+        uplift = evaluate_saas_churn_retention_smart_dunning_315th_policy(
+            SaasChurnRetentionSmartDunning315thPolicyInput(
+                sleeping_dog_pinged_or_save_discount_issued_within_365d_cooldown=True
+            )
+        )
+        self.assertEqual(uplift["status_code"], 422)
+        self.assertEqual(
+            uplift["decision"],
+            "SLEEPING_DOG_WAKEUP_OR_SAVE_COUPON_GAMING_BREACH",
+        )
+
+        ftc = evaluate_saas_churn_retention_smart_dunning_315th_policy(
+            SaasChurnRetentionSmartDunning315thPolicyInput(
+                cancel_flow_exceeds_two_steps_or_violates_ftc_channel_symmetry=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 403)
+        self.assertEqual(
+            ftc["decision"],
+            "FTC_CLICK_TO_CANCEL_ASYMMETRIC_DARK_PATTERN_VETO",
+        )
+
+        dunning = evaluate_saas_churn_retention_smart_dunning_315th_policy(
+            SaasChurnRetentionSmartDunning315thPolicyInput(
+                hard_decline_retried_or_day1_dunning_email_sent_before_vau_silent_window=True
+            )
+        )
+        self.assertEqual(dunning["status_code"], 451)
+        self.assertEqual(
+            dunning["decision"],
+            "HARD_DECLINE_EXCESSIVE_RETRY_OR_DAY1_DUNNING_WAKEUP_BREACH",
+        )
+
+        optim = evaluate_saas_churn_retention_smart_dunning_315th_policy(
+            SaasChurnRetentionSmartDunning315thPolicyInput(
+                quarterly_voluntary_churn_coupon_gaming_and_dunning_loss_pool_usd=520000.0,
+                causal_uplift_pause_first_and_vau_silent_payday_dunning_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_churn_retention_smart_dunning_315th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-churn-retention-smart-dunning-315th-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
