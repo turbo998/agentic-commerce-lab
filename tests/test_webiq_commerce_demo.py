@@ -37113,6 +37113,72 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             "ota-travel-planning-ndc-rebooking-uet-credit-sandbox", html_zh
         )
 
+    def test_b2b_rfq_sourcing_contract_redline_round420_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRfqSourcingContractRedlineRound420PolicyInput,
+            evaluate_b2b_rfq_sourcing_contract_redline_round420_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_rfq_sourcing_contract_redline_round420_policy(
+            B2bRfqSourcingContractRedlineRound420PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_rfq_clm_round420_milestone_200"
+        )
+
+        unleveled = evaluate_b2b_rfq_sourcing_contract_redline_round420_policy(
+            B2bRfqSourcingContractRedlineRound420PolicyInput(
+                rfq_quotes_ranked_by_raw_unit_price_without_ddp_tariff_wacc_leveling=True
+            )
+        )
+        self.assertEqual(unleveled["status_code"], 422)
+        self.assertEqual(
+            unleveled["decision"],
+            "UNNORMALIZED_INCOTERMS_RAW_QUOTE_COMPARISON_BREACH",
+        )
+
+        silent_edit = evaluate_b2b_rfq_sourcing_contract_redline_round420_policy(
+            B2bRfqSourcingContractRedlineRound420PolicyInput(
+                supplier_contract_has_unredlined_silent_edit_or_uncapped_liability=True
+            )
+        )
+        self.assertEqual(silent_edit["status_code"], 403)
+        self.assertEqual(
+            silent_edit["decision"],
+            "SILENT_CONTRACT_EDIT_OR_UNCAPPED_LIABILITY_POISON_PILL_VETO",
+        )
+
+        pir_leak = evaluate_b2b_rfq_sourcing_contract_redline_round420_policy(
+            B2bRfqSourcingContractRedlineRound420PolicyInput(
+                signed_contract_rate_card_not_synced_to_erp_pir_or_renewal_calendar=True
+            )
+        )
+        self.assertEqual(pir_leak["status_code"], 451)
+        self.assertEqual(
+            pir_leak["decision"],
+            "UNSYNCED_CONTRACT_RATE_CARD_ERP_PIR_SAVINGS_LEAK_BREACH",
+        )
+
+        optim = evaluate_b2b_rfq_sourcing_contract_redline_round420_policy(
+            B2bRfqSourcingContractRedlineRound420PolicyInput(
+                quarterly_unleveled_rfq_silent_msa_edit_and_pir_leak_pool_usd=540000.0,
+                landed_tco_server_ast_redline_and_erp_pir_auto_sync_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 232200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 307800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_rfq_sourcing_contract_redline_round420_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-rfq-sourcing-contract-redline-copilot-sandbox", html_zh
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
