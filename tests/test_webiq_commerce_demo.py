@@ -38966,6 +38966,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_creator_affiliate_marketing_1445th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CreatorAffiliateMarketing1445thPolicyInput,
+            evaluate_creator_affiliate_marketing_1445th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"],
+            "creator_affiliate_marketing_1445th_test_200",
+        )
+
+        poach = evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput(
+                coupon_extension_overwrote_creator_or_leaked_house_code_used=True
+            )
+        )
+        self.assertEqual(poach["status_code"], 422)
+        self.assertEqual(
+            poach["decision"],
+            "COUPON_EXTENSION_LAST_CLICK_POACHING_OR_LEAKED_CODE_BREACH",
+        )
+
+        sivt = evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput(
+                influencer_bot_sivt_over_15pct_or_tm_bidding_or_missing_ftc_ad=True
+            )
+        )
+        self.assertEqual(sivt["status_code"], 403)
+        self.assertEqual(
+            sivt["decision"],
+            "INFLUENCER_BOT_SIVT_FRAUD_OR_TM_BIDDING_FTC255_VETO",
+        )
+
+        escrow = evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput(
+                commission_paid_before_vpod_plus_30d_return_close_or_gross_basis=True
+            )
+        )
+        self.assertEqual(escrow["status_code"], 451)
+        self.assertEqual(
+            escrow["decision"],
+            "PRE_RETURN_WINDOW_COMMISSION_PAYOUT_OR_GROSS_BASIS_BREACH",
+        )
+
+        optim = evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput(
+                quarterly_toolbar_poaching_bot_sivt_and_return_commission_pool_usd=490000.0,
+                server_stand_down_sivt_verified_and_vpod_30d_net_escrow_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("creator_affiliate_marketing_1445th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "creator-affiliate-marketing-anti-poaching-1445th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

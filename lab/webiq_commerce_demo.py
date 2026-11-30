@@ -49181,6 +49181,82 @@ def evaluate_b2b_saas_csm_expansion_340th_policy(
     }
 
 
+@dataclass(frozen=True)
+class CreatorAffiliateMarketing1445thPolicyInput:
+    quarterly_toolbar_poaching_bot_sivt_and_return_commission_pool_usd: float = 490000.0
+    coupon_extension_overwrote_creator_or_leaked_house_code_used: bool = False
+    influencer_bot_sivt_over_15pct_or_tm_bidding_or_missing_ftc_ad: bool = False
+    commission_paid_before_vpod_plus_30d_return_close_or_gross_basis: bool = False
+    server_stand_down_sivt_verified_and_vpod_30d_net_escrow_ready: bool = False
+
+
+def evaluate_creator_affiliate_marketing_1445th_policy(
+    policy_input: CreatorAffiliateMarketing1445thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_toolbar_poaching_bot_sivt_and_return_commission_pool_usd
+        ),
+    )
+    if policy_input.commission_paid_before_vpod_plus_30d_return_close_or_gross_basis:
+        return {
+            "status_code": 451,
+            "decision": "PRE_RETURN_WINDOW_COMMISSION_PAYOUT_OR_GROSS_BASIS_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.influencer_bot_sivt_over_15pct_or_tm_bidding_or_missing_ftc_ad:
+        return {
+            "status_code": 403,
+            "decision": "INFLUENCER_BOT_SIVT_FRAUD_OR_TM_BIDDING_FTC255_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.coupon_extension_overwrote_creator_or_leaked_house_code_used:
+        return {
+            "status_code": 422,
+            "decision": "COUPON_EXTENSION_LAST_CLICK_POACHING_OR_LEAKED_CODE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.server_stand_down_sivt_verified_and_vpod_30d_net_escrow_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SERVER_STAND_DOWN_SIVT_VERIFIED_AND_VPOD_30D_NET_ESCROW_CONFIRM",
+            "mandate_token": "creator_affiliate_marketing_1445th_test_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_CREATOR_AND_AFFILIATE_MARKETING_AUTHORIZED",
+        "mandate_token": "creator_affiliate_marketing_1445th_test_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -66748,6 +66824,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    creator_affiliate_marketing_1445th_guard = {
+        "authorized_200": evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput()
+        ),
+        "coupon_extension_poaching_or_leaked_code_422": evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput(
+                coupon_extension_overwrote_creator_or_leaked_house_code_used=True
+            )
+        ),
+        "bot_sivt_or_tm_bidding_ftc255_403": evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput(
+                influencer_bot_sivt_over_15pct_or_tm_bidding_or_missing_ftc_ad=True
+            )
+        ),
+        "pre_return_window_payout_or_gross_basis_451": evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput(
+                commission_paid_before_vpod_plus_30d_return_close_or_gross_basis=True
+            )
+        ),
+        "stand_down_sivt_30d_escrow_1445th_409": evaluate_creator_affiliate_marketing_1445th_policy(
+            CreatorAffiliateMarketing1445thPolicyInput(
+                server_stand_down_sivt_verified_and_vpod_30d_net_escrow_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -67324,6 +67426,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_tail_spend_spot_buy_r445_guard": b2b_tail_spend_spot_buy_r445_guard,
         "agentic_otel_pci_gdpr_565th_guard": agentic_otel_pci_gdpr_565th_guard,
         "b2b_saas_csm_expansion_340th_guard": b2b_saas_csm_expansion_340th_guard,
+        "creator_affiliate_marketing_1445th_guard": creator_affiliate_marketing_1445th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -96186,6 +96289,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="csm340-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 P1_VETO_EXACT_SECOND_COTERM_AND_SCIM_SEAT_TO_CREDIT_SWAP_CONFIRM · Mandate: b2b_saas_csm_expansion_340th_sandbox_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="creator-affiliate-marketing-anti-poaching-1445th-test-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 跨境网红达人带货与联盟营销 (Creator &amp; Affiliate Marketing) 智能寻源、反插件截胡归因与退货期满托管 (impact.com vs. Partnerize / CJ vs. GRIN / CreatorIQ vs. TikTok Shop) 沙盒（🏆 全库第 1,445 项单元测试重大里程碑！）</div>
+            <div class="finops-sub">Round 448 (#567 · 🏆 1,445th Deterministic Unit Test Major Milestone! · SVG #891 · Sandbox #341) · 服务端锁死首发种草达人 Primary_Creator_ID 对结账最后 3秒找券浏览器插件执行 Stand-Down 并屏蔽泄露通用码 WELCOME10 计佣 (HTTP 422) + 强验达人假粉率 SIVT &lt;=15%、禁抢投品牌商标词 TM+ 并核实 FTC 16 CFR Part 255 #ad 披露 (HTTP 403) + 佣金冻结至“妥投 + 30天退货窗关闭 (vPOD+30d)”按净商品额结算防自买自退骗佣 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="aff1445-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度结账找券插件最后 3秒截胡 30% 种草达人佣金、80% 假粉网红骗保底坑位费与自买自退骗佣风险池 ($)
+            <input type="number" id="aff1445-gross-input" value="490000" min="10000" step="5000" oninput="recalcCreatorAffiliateMarketing1445thSandbox()" />
+          </label>
+          <label>服务端首发种草达人归因锁与比价插件退让协议 (IAB Stand-Down &amp; Exclusive Promo Lock) 门禁
+            <select id="aff1445-poach-select" onchange="recalcCreatorAffiliateMarketing1445thSandbox()">
+              <option value="pass">服务端锚定首发种草 Creator_ID，拦截末次找券插件覆写并屏蔽全站通用码计佣 (合规)</option>
+              <option value="block_422">找券插件在结账最后 3秒自动填 WELCOME10 覆写 Cookie 抢走种草达人全额佣金 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>达人受众真实互动熵 (SIVT &lt;= 15%)、禁投品牌商标词 (Anti-TM+) 与 FTC #ad 披露门禁
+            <select id="aff1445-sivt-select" onchange="recalcCreatorAffiliateMarketing1445thSandbox()">
+              <option value="pass">评论信息熵通过 SIVT &lt;=15% 核验、零品牌商标词抢投且显著标注 #ad (安全)</option>
+              <option value="block_403">向 80% 机刷假粉网红支付 $25k 一口价坑位费，或联盟客竞价抢投品牌商标词截流自然客 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>妥投 + 30天退货窗关闭 (vPOD + 30d RMA Close) 佣金托管与实收净货值 (Ex-Tax/Ship) 门禁
+            <select id="aff1445-escrow-select" onchange="recalcCreatorAffiliateMarketing1445thSandbox()">
+              <option value="pass">佣金冻结至 vPOD + 30d 无退货且完成 W-9/8BEN 后，按扣除税费运费与退货后净货值打款 (合规)</option>
+              <option value="block_451">下单 T+1 即放款被黑产用自己 20% 链接买 $10k 提现 $2k 后第 14天全额退货白嫖 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>服务端 Stand-Down 反截胡 + SIVT 真粉锁 + 30d 退货窗托管状态机
+            <select id="aff1445-opt-select" onchange="recalcCreatorAffiliateMarketing1445thSandbox()">
+              <option value="enabled" selected>启用 Stand-Down 反截胡 + SIVT 真粉锁 + vPOD+30d 托管 (-43% 佣金截胡与骗佣损耗 / HTTP 409)</option>
+              <option value="disabled">传统末次点击归因与下单即结佣基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度插件截胡与退货骗佣风险池</div>
+            <div class="finops-kpi-val" id="aff1445-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净有效达人分佣成本</div>
+            <div class="finops-kpi-val" id="aff1445-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净夺回被截胡与假粉预算</div>
+            <div class="finops-kpi-val" id="aff1445-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="aff1445-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SERVER_STAND_DOWN_SIVT_VERIFIED_AND_VPOD_30D_NET_ESCROW_CONFIRM · Mandate: creator_affiliate_marketing_1445th_test_optim_409
         </div>
       </div>
 
@@ -133237,6 +133396,79 @@ function recalcB2bSaasCsmExpansion340thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_SAAS_CSM_EXPANSION_AUTHORIZED · Mandate: b2b_saas_csm_expansion_340th_sandbox_200';
+}}
+
+function recalcCreatorAffiliateMarketing1445thSandbox() {{
+  const grossInput = document.getElementById('aff1445-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const poachGate = document.getElementById('aff1445-poach-select').value;
+  const sivtGate = document.getElementById('aff1445-sivt-select').value;
+  const escrowGate = document.getElementById('aff1445-escrow-select').value;
+  const optMode = document.getElementById('aff1445-opt-select').value;
+
+  const grossKpi = document.getElementById('aff1445-gross-kpi');
+  const netKpi = document.getElementById('aff1445-net-kpi');
+  const savingsKpi = document.getElementById('aff1445-savings-kpi');
+  const statusKpi = document.getElementById('aff1445-status-kpi');
+  const banner = document.getElementById('aff1445-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (escrowGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 PRE_RETURN_WINDOW_COMMISSION_PAYOUT_OR_GROSS_BASIS_BREACH · Mandate: null';
+    return;
+  }}
+  if (sivtGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 INFLUENCER_BOT_SIVT_FRAUD_OR_TM_BIDDING_FTC255_VETO · Mandate: null';
+    return;
+  }}
+  if (poachGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 COUPON_EXTENSION_LAST_CLICK_POACHING_OR_LEAKED_CODE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SERVER_STAND_DOWN_SIVT_VERIFIED_AND_VPOD_30D_NET_ESCROW_CONFIRM · Mandate: creator_affiliate_marketing_1445th_test_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_CREATOR_AND_AFFILIATE_MARKETING_AUTHORIZED · Mandate: creator_affiliate_marketing_1445th_test_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
