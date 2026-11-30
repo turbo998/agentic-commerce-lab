@@ -38363,6 +38363,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_clm_redline_125th_b2b_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bClmRedline125thB2bPolicyInput,
+            evaluate_b2b_clm_redline_125th_b2b_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_clm_redline_125th_b2b_200"
+        )
+
+        ast_diff = evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput(
+                silent_unmarked_ast_diff_or_mutable_external_url_precedence=True
+            )
+        )
+        self.assertEqual(ast_diff["status_code"], 422)
+        self.assertEqual(
+            ast_diff["decision"],
+            "SILENT_UNMARKED_AST_DIFF_OR_MUTABLE_URL_PRECEDENCE_BREACH",
+        )
+
+        playbook = evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput(
+                freeform_llm_legal_clause_or_missing_supercap_and_zdr_rider=True
+            )
+        )
+        self.assertEqual(playbook["status_code"], 403)
+        self.assertEqual(
+            playbook["decision"],
+            "UNAPPROVED_FREEFORM_CLAUSE_OR_MISSING_SUPERCAP_ZDR_VETO",
+        )
+
+        erp = evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput(
+                uncapped_evergreen_auto_renewal_or_unsynced_sap_pir_rate_card=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "UNCAPPED_EVERGREEN_RENEWAL_OR_UNSYNCED_ERP_RATE_CARD_BREACH",
+        )
+
+        optim = evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput(
+                quarterly_evergreen_hike_silent_edit_and_unsynced_erp_pool_usd=520000.0,
+                baseline_ast_diff_playbook_enum_and_erp_pir_sync_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_clm_redline_125th_b2b_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-clm-contract-redlining-125th-b2b-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

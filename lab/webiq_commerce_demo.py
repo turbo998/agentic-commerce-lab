@@ -48497,6 +48497,82 @@ def evaluate_recommerce_trade_in_1435th_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bClmRedline125thB2bPolicyInput:
+    quarterly_evergreen_hike_silent_edit_and_unsynced_erp_pool_usd: float = 520000.0
+    silent_unmarked_ast_diff_or_mutable_external_url_precedence: bool = False
+    freeform_llm_legal_clause_or_missing_supercap_and_zdr_rider: bool = False
+    uncapped_evergreen_auto_renewal_or_unsynced_sap_pir_rate_card: bool = False
+    baseline_ast_diff_playbook_enum_and_erp_pir_sync_ready: bool = False
+
+
+def evaluate_b2b_clm_redline_125th_b2b_policy(
+    policy_input: B2bClmRedline125thB2bPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_evergreen_hike_silent_edit_and_unsynced_erp_pool_usd
+        ),
+    )
+    if policy_input.uncapped_evergreen_auto_renewal_or_unsynced_sap_pir_rate_card:
+        return {
+            "status_code": 451,
+            "decision": "UNCAPPED_EVERGREEN_RENEWAL_OR_UNSYNCED_ERP_RATE_CARD_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.freeform_llm_legal_clause_or_missing_supercap_and_zdr_rider:
+        return {
+            "status_code": 403,
+            "decision": "UNAPPROVED_FREEFORM_CLAUSE_OR_MISSING_SUPERCAP_ZDR_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.silent_unmarked_ast_diff_or_mutable_external_url_precedence:
+        return {
+            "status_code": 422,
+            "decision": "SILENT_UNMARKED_AST_DIFF_OR_MUTABLE_URL_PRECEDENCE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.baseline_ast_diff_playbook_enum_and_erp_pir_sync_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "BASELINE_AST_DIFF_PLAYBOOK_ENUM_AND_ERP_PIR_SYNC_CONFIRM",
+            "mandate_token": "b2b_clm_redline_125th_b2b_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_CLM_AND_CONTRACT_REDLINING_AUTHORIZED",
+        "mandate_token": "b2b_clm_redline_125th_b2b_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -65830,6 +65906,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_clm_redline_125th_b2b_guard = {
+        "authorized_200": evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput()
+        ),
+        "silent_edit_or_mutable_url_422": evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput(
+                silent_unmarked_ast_diff_or_mutable_external_url_precedence=True
+            )
+        ),
+        "freeform_clause_or_missing_zdr_403": evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput(
+                freeform_llm_legal_clause_or_missing_supercap_and_zdr_rider=True
+            )
+        ),
+        "evergreen_trap_or_erp_unsynced_451": evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput(
+                uncapped_evergreen_auto_renewal_or_unsynced_sap_pir_rate_card=True
+            )
+        ),
+        "ast_diff_playbook_erp_synced_125th_b2b_409": evaluate_b2b_clm_redline_125th_b2b_policy(
+            B2bClmRedline125thB2bPolicyInput(
+                baseline_ast_diff_playbook_enum_and_erp_pir_sync_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -66397,6 +66499,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "corporate_spend_vcn_audit_555th_guard": corporate_spend_vcn_audit_555th_guard,
         "ecommerce_bnpl_installment_330th_guard": ecommerce_bnpl_installment_330th_guard,
         "recommerce_trade_in_1435th_guard": recommerce_trade_in_1435th_guard,
+        "b2b_clm_redline_125th_b2b_guard": b2b_clm_redline_125th_b2b_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -94755,6 +94858,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="trd1435-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CLEAN_IMEI_MIRROR_QR_LIVENESS_AND_MIT_CLAWBACK_CONFIRM · Mandate: recommerce_trade_in_1435th_test_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-clm-contract-redlining-125th-b2b-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 采购合同全生命周期管理 (CLM)、AI 条款初审修订与防自动续约涨价陷阱 (Icertis ICI vs. Ironclad AI vs. DocuSign IAM vs. Agiloft) 沙盒（🏆 第四域 B2B 采购第 125 篇里程碑！）</div>
+            <div class="finops-sub">Round 439 (#558 · 🏆 125th B2B Procurement Guide Milestone! · SVG #882 · Sandbox #332 · Test #1,436) · 服务端对冻结 Baseline_SHA256 做全文逐词 AST Diff 并拦截可变外部网页条款 URL (HTTP 422) + 严禁大模型自由造句改写免责条款、强制从 GC 预批 Tier-1/Tier-2 枚举库替换并锁死 3x Super-Cap 与 ZDR 禁训大模型 (HTTP 403) + 自动续约涨幅封顶 &lt;=min(CPI,3%)、T-120d 预警并直写 SAP PIR 价格表 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="clm125-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度供应商关修订模式暗删赔偿上限、错失 90天通知期遭静默续约暴涨 12% 与谈判低价未同步 SAP 风险池 ($)
+            <input type="number" id="clm125-gross-input" value="520000" min="10000" step="5000" oninput="recalcB2bClmRedline125thB2bSandbox()" />
+          </label>
+          <label>服务端对冻结基准版 (Baseline_SHA256) 全文本 AST Diff 与外部可变 URL / MSA 优先级门禁
+            <select id="clm125-ast-select" onchange="recalcB2bClmRedline125thB2bSandbox()">
+              <option value="pass">不信来件修订标签！服务端全文 AST Diff 揪出全部改动、固化外部 URL 并守恒 MSA&gt;SOW (合规)</option>
+              <option value="block_422">对方关掉 Word 修订模式偷删 3倍数据泄露赔偿上限，或在 SOW 内引用可单方修改的网页 URL (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>法务预批退让条款库 (Tier-1/Tier-2 Playbook Enum) 与 2x-3x Super-Cap / ZDR 禁训锁门禁
+            <select id="clm125-playbook-select" onchange="recalcB2bClmRedline125thB2bSandbox()">
+              <option value="pass">100% 采用总法律顾问签名预批语句替换，且锁死数据/IP 3x Super-Cap 与 ZDR 零数据留存 (安全)</option>
+              <option value="block_403">大模型自由发挥改写赔偿条款埋下败诉歧义，或漏审供应商拿买方数据训练公共大模型条款 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>自动续约涨幅封顶 (&lt;=min(CPI, 3%))、T-120d 提前预警与 SAP ME11 PIR 价格主数据同步门禁
+            <select id="clm125-erp-select" onchange="recalcB2bClmRedline125thB2bSandbox()">
+              <option value="pass">锁死续约涨幅 &lt;=min(CPI,3%)、注册 T-120d 复核工单，且电子双签后毫秒级同步 SAP PIR (合规)</option>
+              <option value="block_451">隐藏提前 90天通知自动续约且每年暴涨 12%，或签好的 75折费率锁在 PDF 未同步进 ERP (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>服务端基准 AST Diff + 预批 Playbook 枚举 + 续约/ERP 同步状态机
+            <select id="clm125-opt-select" onchange="recalcB2bClmRedline125thB2bSandbox()">
+              <option value="enabled" selected>启用基准 AST Diff + 预批条款库 + CPI 封顶与 SAP PIR 同步 (-43% 法务与采购漏损 / HTTP 409)</option>
+              <option value="disabled">传统看红字审阅与 PDF 孤岛归档基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度暗改漏检与被动续约涨价池</div>
+            <div class="finops-kpi-val" id="clm125-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净法务与履约成本</div>
+            <div class="finops-kpi-val" id="clm125-net-kpi">$296,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回合同溢价与折扣流失</div>
+            <div class="finops-kpi-val" id="clm125-savings-kpi" style="color:#6ee7b7;">$223,600</div>
+          </div>
+        </div>
+        <div id="clm125-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 BASELINE_AST_DIFF_PLAYBOOK_ENUM_AND_ERP_PIR_SYNC_CONFIRM · Mandate: b2b_clm_redline_125th_b2b_optim_409
         </div>
       </div>
 
@@ -131149,6 +131308,79 @@ function recalcRecommerceTradeIn1435thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RECOMMERCE_AND_TRADE_IN_AUTHORIZED · Mandate: recommerce_trade_in_1435th_test_200';
+}}
+
+function recalcB2bClmRedline125thB2bSandbox() {{
+  const grossInput = document.getElementById('clm125-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const astGate = document.getElementById('clm125-ast-select').value;
+  const playbookGate = document.getElementById('clm125-playbook-select').value;
+  const erpGate = document.getElementById('clm125-erp-select').value;
+  const optMode = document.getElementById('clm125-opt-select').value;
+
+  const grossKpi = document.getElementById('clm125-gross-kpi');
+  const netKpi = document.getElementById('clm125-net-kpi');
+  const savingsKpi = document.getElementById('clm125-savings-kpi');
+  const statusKpi = document.getElementById('clm125-status-kpi');
+  const banner = document.getElementById('clm125-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (erpGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNCAPPED_EVERGREEN_RENEWAL_OR_UNSYNCED_ERP_RATE_CARD_BREACH · Mandate: null';
+    return;
+  }}
+  if (playbookGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNAPPROVED_FREEFORM_CLAUSE_OR_MISSING_SUPERCAP_ZDR_VETO · Mandate: null';
+    return;
+  }}
+  if (astGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SILENT_UNMARKED_AST_DIFF_OR_MUTABLE_URL_PRECEDENCE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 BASELINE_AST_DIFF_PLAYBOOK_ENUM_AND_ERP_PIR_SYNC_CONFIRM · Mandate: b2b_clm_redline_125th_b2b_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_CLM_AND_CONTRACT_REDLINING_AUTHORIZED · Mandate: b2b_clm_redline_125th_b2b_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
