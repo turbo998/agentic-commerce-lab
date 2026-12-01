@@ -39839,6 +39839,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_site_search_580th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceSiteSearch580thPolicyInput,
+            evaluate_ecommerce_site_search_580th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "ecommerce_site_search_580th_guide_200"
+        )
+
+        rrf = evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput(
+                accessory_pollution_on_main_unit_or_model_number_drift=True
+            )
+        )
+        self.assertEqual(rrf["status_code"], 422)
+        self.assertEqual(
+            rrf["decision"],
+            "ACCESSORY_POLLUTION_ON_MAIN_UNIT_SEARCH_OR_MODEL_DRIFT_BREACH",
+        )
+
+        size = evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput(
+                swiss_cheese_broken_size_hero_hogging_or_b2b_price_acl_leak=True
+            )
+        )
+        self.assertEqual(size["status_code"], 403)
+        self.assertEqual(
+            size["decision"],
+            "SWISS_CHEESE_BROKEN_SIZE_HERO_HOGGING_OR_B2B_PRICE_ACL_VETO",
+        )
+
+        ltr = evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput(
+                high_return_negative_net_margin_merchandising_boost=True
+            )
+        )
+        self.assertEqual(ltr["status_code"], 451)
+        self.assertEqual(
+            ltr["decision"],
+            "HIGH_RETURN_NEGATIVE_NET_MARGIN_MERCHANDISING_BOOST_BREACH",
+        )
+
+        optim = evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput(
+                quarterly_broken_size_bounce_accessory_pollution_and_return_pool_usd=530000.0,
+                primary_unit_rrf_core_size_curve_and_net_profit_ltr_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_site_search_580th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-site-search-merchandising-580th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

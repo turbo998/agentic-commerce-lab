@@ -2,11 +2,11 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`579` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`580` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
-- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（49 篇）](#platform-grounding)
+- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（50 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（70 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（215 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（129 篇）](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（49 篇）
+## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（50 篇）
 
 > 面向企业架构师的平台底座选型（Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify）、搜索接地（Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl）、目录同步屏障、A2UI 渲染隔离与可信 Bot 鉴权。
 
@@ -73,6 +73,7 @@
 | 47 | **🏆 实时商业搜索与网页接地（`Web Grounding`）五大引擎横向选型对比实战指南（`Microsoft Bing Grounding / Web IQ` vs. `Perplexity Sonar API` vs. `Tavily` vs. `Exa` vs. `Firecrawl / Browser-Use` · 🏆 第 895 张 SVG 架构图与第 345 个交互式策略沙盒双重大里程碑！）、结账与价保赔付前强制调用 `/v3/browse` 实时核验 `liveCrawlSucceeded + 14位 GTIN + 全新现货` 防拿缓存旧价或 `$49` 配件价拍板、边缘物理剥离评论区隐藏 `0px DOM` 提示词注入并核验真实首发日期与 `20位 LEI` 剔除篡改年份的软文农场及 `85/12/3` 三级漏斗削减 `7.1x` Token 与严守 `W3C TDMRep` 版权锁净省 43% Agent 架构选型 FAQ** | [中文](commercial-web-grounding-search-webiq-sonar-tavily-exa-firecrawl-345th-sandbox-faq.md) · [English](commercial-web-grounding-search-webiq-sonar-tavily-exa-firecrawl-345th-sandbox-faq.en.md) |
 | 48 | **🏆 商业 Agent 构建路径与四大平台横向选型对比实战指南（`Microsoft Copilot Studio + Dynamics 365` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 全库第 1,450 项确定性单元测试重大里程碑！）、废除静态共享管理员 `Service Principal` 强制全链路透传 `Entra ID OBO` 用户令牌与 `Power Platform DLP` 严守 `RLS`、“前店后厂”架构将跨系统扣款/锁库/建 `SAP` 单写操作经 `MCP` 卸载至 `Foundry LangGraph` 持久化 `Outbox Saga` 防 `504` 超时吞钱无单及公网匿名流量前置 `语义缓存 + Foundry Phi-4 SLM` 拦截 `80%` 闲聊净省 43% Agent 架构选型 FAQ** | [中文](commercial-agent-build-path-copilot-studio-foundry-langgraph-agentforce-shopify-1450th-test-faq.md) · [English](commercial-agent-build-path-copilot-studio-foundry-langgraph-agentforce-shopify-1450th-test-faq.en.md) |
 | 49 | **🏗️ 端到端商业智能体架构设计：五态购物车状态机（`Cart FSM & checkout_hash`）、带外分级人工确认（`Tiered HITL / FIDO2 SPC`）与对接企业 `ERP / CRM`（`Shopify Plus / Dynamics 365 / SAP S/4HANA / Salesforce`）幂等下单、防重扣款及异常补偿（`Saga`）选型对比、异步审批苏醒时刻重算并核验 `SHA-256 checkout_hash + Quote TTL` 防等待期跳价与 `54%` 缺货乱买、废除聊天纯文本 `YES` 强制带外 `W3C FIDO2 SPC` 硬件签名与 `>$5k Entra ID SOD` 异人双签及“预模拟（`Simulate`）→预授权→先回读 `BSTKD` 再落库→实扣 / 失败 `<5s 0420` 冲正”四步跨系统 `Saga` 净省 43% Agent 架构选型 FAQ** | [中文](e2e-commercial-agent-cart-fsm-tiered-hitl-erp-idempotent-saga-r459-faq.md) · [English](e2e-commercial-agent-cart-fsm-tiered-hitl-erp-idempotent-saga-r459-faq.en.md) |
+| 50 | **🏆 全渠道零售电商站内混合搜索、对话式商品发现与毛利感知智能重排（`Hybrid Search & Profit-Weighted Merchandising`）Agent 选型对比（`Constructor.io` vs. `Algolia NeuralSearch` vs. `Coveo for Commerce` vs. `Azure AI Search + Vertex AI Search` · 🏆 全库第 580 篇双语决策指南与第一域第 50 篇双重大里程碑！）、前置主商品类目锁防搜 `$1,199` 手机跳出 `$12` 手机壳霸屏并执行 `BM25 精确型号 × 稠密向量 RRF` 融合、强制首屏商品核心尺码齐码率 `>=50%` 消灭断码僵尸爆款并在服务端按 `Entra ACL` 裁剪 B2B 专享底价及按扣减 30天退货率与逆向运费后的期望净贡献毛利 `LTR` 精排净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-hybrid-search-profit-merchandising-constructor-algolia-coveo-580th-guide-faq.md) · [English](ecommerce-hybrid-search-profit-merchandising-constructor-algolia-coveo-580th-guide-faq.en.md) |
 
 <a id="payments-mandates"></a>
 ## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（70 篇）

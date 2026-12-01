@@ -50169,6 +50169,82 @@ def evaluate_b2b_ap_three_way_match_r460_policy(
     }
 
 
+@dataclass(frozen=True)
+class EcommerceSiteSearch580thPolicyInput:
+    quarterly_broken_size_bounce_accessory_pollution_and_return_pool_usd: float = 530000.0
+    accessory_pollution_on_main_unit_or_model_number_drift: bool = False
+    swiss_cheese_broken_size_hero_hogging_or_b2b_price_acl_leak: bool = False
+    high_return_negative_net_margin_merchandising_boost: bool = False
+    primary_unit_rrf_core_size_curve_and_net_profit_ltr_ready: bool = False
+
+
+def evaluate_ecommerce_site_search_580th_policy(
+    policy_input: EcommerceSiteSearch580thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_broken_size_bounce_accessory_pollution_and_return_pool_usd
+        ),
+    )
+    if policy_input.high_return_negative_net_margin_merchandising_boost:
+        return {
+            "status_code": 451,
+            "decision": "HIGH_RETURN_NEGATIVE_NET_MARGIN_MERCHANDISING_BOOST_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.swiss_cheese_broken_size_hero_hogging_or_b2b_price_acl_leak:
+        return {
+            "status_code": 403,
+            "decision": "SWISS_CHEESE_BROKEN_SIZE_HERO_HOGGING_OR_B2B_PRICE_ACL_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.accessory_pollution_on_main_unit_or_model_number_drift:
+        return {
+            "status_code": 422,
+            "decision": "ACCESSORY_POLLUTION_ON_MAIN_UNIT_SEARCH_OR_MODEL_DRIFT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.primary_unit_rrf_core_size_curve_and_net_profit_ltr_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PRIMARY_UNIT_RRF_CORE_SIZE_CURVE_AND_NET_PROFIT_LTR_CONFIRM",
+            "mandate_token": "ecommerce_site_search_580th_guide_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_OMNICHANNEL_HYBRID_SEARCH_AND_LTR_AUTHORIZED",
+        "mandate_token": "ecommerce_site_search_580th_guide_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -68074,6 +68150,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ecommerce_site_search_580th_guard = {
+        "authorized_200": evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput()
+        ),
+        "accessory_pollution_or_sku_drift_422": evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput(
+                accessory_pollution_on_main_unit_or_model_number_drift=True
+            )
+        ),
+        "broken_size_curve_or_b2b_acl_leak_403": evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput(
+                swiss_cheese_broken_size_hero_hogging_or_b2b_price_acl_leak=True
+            )
+        ),
+        "negative_net_profit_merchandising_451": evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput(
+                high_return_negative_net_margin_merchandising_boost=True
+            )
+        ),
+        "hybrid_rrf_size_curve_profit_ltr_580th_409": evaluate_ecommerce_site_search_580th_policy(
+            EcommerceSiteSearch580thPolicyInput(
+                primary_unit_rrf_core_size_curve_and_net_profit_ltr_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -68663,6 +68765,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "saas_churn_retention_1455th_guard": saas_churn_retention_1455th_guard,
         "e2e_cart_fsm_erp_saga_r459_guard": e2e_cart_fsm_erp_saga_r459_guard,
         "b2b_ap_three_way_match_r460_guard": b2b_ap_three_way_match_r460_guard,
+        "ecommerce_site_search_580th_guard": ecommerce_site_search_580th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -98253,6 +98356,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ap460-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 BASE_UOM_READ_ONLY_VMF_AND_4H_DYNAMIC_DISCOUNT_CONFIRM · Mandate: b2b_ap_three_way_match_r460_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ecommerce-site-search-merchandising-580th-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全渠道零售电商站内混合搜索、对话式商品发现与毛利感知智能重排 (Constructor.io vs. Algolia NeuralSearch vs. Coveo for Commerce vs. Azure AI Search + Vertex AI) 沙盒（🏆 全库第 580 篇双语决策指南与第一域第 50 篇双重大里程碑！）</div>
+            <div class="finops-sub">Round 461 (#580 · 🏆 580th Bilingual SA Guide &amp; 50th Pillar-1 Guide Dual Milestone! · SVG #904 · Sandbox #354 · Test #1,458) · 前置主商品类目锁防搜 $1,199 手机跳出 $12 手机壳霸屏并执行 BM25 精确型号与稠密向量 RRF 融合 (HTTP 422) + 强制首屏商品核心尺码齐码率 &gt;=50% 消灭断码僵尸爆款并在服务端按 Entra ACL 裁剪 B2B 专享批发底价 (HTTP 403) + 按扣减 30天退货率与逆向运费后的期望净贡献毛利 LTR 精排 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="src580-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度断码僵尸爆款霸占首屏第 1行浪费 41% 曝光、$12 手机壳霸屏旗舰机搜索与高退货清仓款倒贴毛利风险池 ($)
+            <input type="number" id="src580-gross-input" value="530000" min="10000" step="5000" oninput="recalcEcommerceSiteSearch580thSandbox()" />
+          </label>
+          <label>主商品 vs. 配件意图类目隔离与 BM25 精确型号 × 稠密向量 RRF 混合融合门禁
+            <select id="src580-rrf-select" onchange="recalcEcommerceSiteSearch580thSandbox()">
+              <option value="pass">搜主机自动过滤配件类目，且通过 BM25+Vector RRF 确保精确零件型号 100% 置顶 (合规)</option>
+              <option value="block_422">搜 iPhone 16 Pro Max 首屏前 8名全被 $12 硅胶壳霸占，或纯向量搞混工业零件尾缀 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>黄金核心尺码齐码率 (Core Size ATP &gt;= 50%) 首屏门禁与 B2B 客户组 ACL 协议价物理裁剪门禁
+            <select id="src580-size-select" onchange="recalcEcommerceSiteSearch580thSandbox()">
+              <option value="pass">首屏商品核心尺码齐码率 &gt;=50%，且服务端按调用者 ACL 物理剥离非授权 B2B 批发底价 (安全)</option>
+              <option value="block_403">仅剩 XXS/XXXL 的断码爆款霸占第 1位浪费 41% 流量，或前端 JSON 泄露一级总代 55折底价 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>扣减预期退货成本后的单次曝光期望净贡献毛利 LTR 重排与竞价广告相关性 (&gt;=0.72) 门禁
+            <select id="src580-ltr-select" onchange="recalcEcommerceSiteSearch580thSandbox()">
+              <option value="pass">按 P(购买)×(净毛利 - 30d退货率×逆向物流损耗) 精排，且广告槽相关度 Cosine &gt;=0.72 (合规)</option>
+              <option value="block_451">只按表面 GMV 排序把 48% 退货率的 3折清仓裙顶上首屏，每卖一件算上退货倒亏 $8 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>主品 RRF 混合检索 + 黄金齐码率门禁 + 扣退货期望净毛利 LTR 状态机
+            <select id="src580-opt-select" onchange="recalcEcommerceSiteSearch580thSandbox()">
+              <option value="enabled" selected>启用主品 RRF 锁 + 齐码率 &gt;=50% + 期望净毛利 LTR (-43% 搜索跳出与退货损耗 / HTTP 409)</option>
+              <option value="disabled">传统纯向量或历史总销量 GMV 排序基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度断码曝光、配件霸屏与退货池</div>
+            <div class="finops-kpi-val" id="src580-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净搜索与逆向损耗成本</div>
+            <div class="finops-kpi-val" id="src580-net-kpi">$302,100</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净增有效转化与净贡献毛利</div>
+            <div class="finops-kpi-val" id="src580-savings-kpi" style="color:#6ee7b7;">$227,900</div>
+          </div>
+        </div>
+        <div id="src580-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PRIMARY_UNIT_RRF_CORE_SIZE_CURVE_AND_NET_PROFIT_LTR_CONFIRM · Mandate: ecommerce_site_search_580th_guide_optim_409
         </div>
       </div>
 
@@ -136253,6 +136412,79 @@ function recalcB2bApThreeWayMatchR460Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_AP_THREE_WAY_MATCH_AND_TREASURY_AUTHORIZED · Mandate: b2b_ap_three_way_match_r460_200';
+}}
+
+function recalcEcommerceSiteSearch580thSandbox() {{
+  const grossInput = document.getElementById('src580-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const rrfGate = document.getElementById('src580-rrf-select').value;
+  const sizeGate = document.getElementById('src580-size-select').value;
+  const ltrGate = document.getElementById('src580-ltr-select').value;
+  const optMode = document.getElementById('src580-opt-select').value;
+
+  const grossKpi = document.getElementById('src580-gross-kpi');
+  const netKpi = document.getElementById('src580-net-kpi');
+  const savingsKpi = document.getElementById('src580-savings-kpi');
+  const statusKpi = document.getElementById('src580-status-kpi');
+  const banner = document.getElementById('src580-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (ltrGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 HIGH_RETURN_NEGATIVE_NET_MARGIN_MERCHANDISING_BOOST_BREACH · Mandate: null';
+    return;
+  }}
+  if (sizeGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SWISS_CHEESE_BROKEN_SIZE_HERO_HOGGING_OR_B2B_PRICE_ACL_VETO · Mandate: null';
+    return;
+  }}
+  if (rrfGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 ACCESSORY_POLLUTION_ON_MAIN_UNIT_SEARCH_OR_MODEL_DRIFT_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PRIMARY_UNIT_RRF_CORE_SIZE_CURVE_AND_NET_PROFIT_LTR_CONFIRM · Mandate: ecommerce_site_search_580th_guide_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_OMNICHANNEL_HYBRID_SEARCH_AND_LTR_AUTHORIZED · Mandate: ecommerce_site_search_580th_guide_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
