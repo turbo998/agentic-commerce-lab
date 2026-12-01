@@ -39369,6 +39369,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_ai_stylist_r454_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceAiStylistR454PolicyInput,
+            evaluate_ecommerce_ai_stylist_r454_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_ai_stylist_r454_policy(
+            EcommerceAiStylistR454PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "ecommerce_ai_stylist_r454_200"
+        )
+
+        atp = evaluate_ecommerce_ai_stylist_r454_policy(
+            EcommerceAiStylistR454PolicyInput(
+                target_size_out_of_stock_or_excessive_split_shipment_nodes=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "TARGET_SIZE_OUT_OF_STOCK_OR_EXCESSIVE_SPLIT_SHIPMENT_BREACH",
+        )
+
+        pim = evaluate_ecommerce_ai_stylist_r454_policy(
+            EcommerceAiStylistR454PolicyInput(
+                cross_category_pim_mount_or_ingredient_incompatibility=True
+            )
+        )
+        self.assertEqual(pim["status_code"], 403)
+        self.assertEqual(
+            pim["decision"],
+            "CROSS_CATEGORY_MOUNT_OR_INGREDIENT_INCOMPATIBILITY_VETO",
+        )
+
+        cart = evaluate_ecommerce_ai_stylist_r454_policy(
+            EcommerceAiStylistR454PolicyInput(
+                promo_filler_margin_floor_breach_or_non_atomic_cart_add=True
+            )
+        )
+        self.assertEqual(cart["status_code"], 451)
+        self.assertEqual(
+            cart["decision"],
+            "PROMO_MARGIN_FLOOR_BREACH_OR_NON_ATOMIC_BUNDLE_CART_ADD",
+        )
+
+        optim = evaluate_ecommerce_ai_stylist_r454_policy(
+            EcommerceAiStylistR454PolicyInput(
+                quarterly_size_bounce_incompatible_return_and_cart_drop_pool_usd=500000.0,
+                in_size_atp_pim_graph_and_atomic_cart_lines_add_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_ai_stylist_r454_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-ai-shopping-stylist-r454-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
