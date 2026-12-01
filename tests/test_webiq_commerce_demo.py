@@ -39302,6 +39302,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_commercial_agent_platform_1450th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialAgentPlatform1450thPolicyInput,
+            evaluate_commercial_agent_platform_1450th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_commercial_agent_platform_1450th_policy(
+            CommercialAgentPlatform1450thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "commercial_agent_platform_1450th_test_200"
+        )
+
+        obo = evaluate_commercial_agent_platform_1450th_policy(
+            CommercialAgentPlatform1450thPolicyInput(
+                shared_admin_service_principal_or_rls_bypass_leak=True
+            )
+        )
+        self.assertEqual(obo["status_code"], 422)
+        self.assertEqual(
+            obo["decision"],
+            "SHARED_ADMIN_SERVICE_PRINCIPAL_OR_RLS_BYPASS_LEAK_BREACH",
+        )
+
+        saga = evaluate_commercial_agent_platform_1450th_policy(
+            CommercialAgentPlatform1450thPolicyInput(
+                low_code_sync_multi_erp_dirty_write_or_missing_mcp_saga=True
+            )
+        )
+        self.assertEqual(saga["status_code"], 403)
+        self.assertEqual(
+            saga["decision"],
+            "LOW_CODE_SYNC_MULTI_ERP_DIRTY_WRITE_OR_MISSING_SAGA_VETO",
+        )
+
+        slm = evaluate_commercial_agent_platform_1450th_policy(
+            CommercialAgentPlatform1450thPolicyInput(
+                public_anonymous_traffic_burning_enterprise_message_packs=True
+            )
+        )
+        self.assertEqual(slm["status_code"], 451)
+        self.assertEqual(
+            slm["decision"],
+            "PUBLIC_ANONYMOUS_CHAT_MESSAGE_PACK_BURN_BREACH",
+        )
+
+        optim = evaluate_commercial_agent_platform_1450th_policy(
+            CommercialAgentPlatform1450thPolicyInput(
+                quarterly_message_pack_burn_dirty_write_and_rls_leak_pool_usd=540000.0,
+                entra_obo_durable_langgraph_mcp_saga_and_slm_front_door_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 232200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 307800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("commercial_agent_platform_1450th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-agent-platform-1450th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
