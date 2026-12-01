@@ -41315,6 +41315,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_trusted_agent_rfc9421_1480th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            TrustedAgentRfc94211480thPolicyInput,
+            evaluate_trusted_agent_rfc9421_1480th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "trusted_agent_rfc9421_1480th_200"
+        )
+
+        sig = evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput(
+                unsigned_agent_request_or_visual_captcha_false_block=True
+            )
+        )
+        self.assertEqual(sig["status_code"], 422)
+        self.assertEqual(
+            sig["decision"],
+            "UNSIGNED_AGENT_REQUEST_OR_VISUAL_CAPTCHA_DEADLOCK_BREACH",
+        )
+
+        dig = evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput(
+                missing_rfc9530_content_digest_or_replayed_signature_nonce=True
+            )
+        )
+        self.assertEqual(dig["status_code"], 403)
+        self.assertEqual(
+            dig["decision"],
+            "MISSING_RFC9530_CONTENT_DIGEST_OR_NONCE_REPLAY_VETO",
+        )
+
+        lne = evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput(
+                unattested_scraper_hitting_origin_checkout_without_visa_tap=True
+            )
+        )
+        self.assertEqual(lne["status_code"], 451)
+        self.assertEqual(
+            lne["decision"],
+            "UNATTESTED_SCRAPER_HITTING_ORIGIN_CHECKOUT_WITHOUT_BUYER_TAP_BREACH",
+        )
+
+        optim = evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput(
+                quarterly_captcha_false_block_scalper_spoof_and_origin_drain_pool_usd=510000.0,
+                ed25519_rfc9421_rfc9530_digest_and_dual_lane_visa_tap_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("trusted_agent_rfc9421_1480th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "trusted-agent-rfc9421-1480th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

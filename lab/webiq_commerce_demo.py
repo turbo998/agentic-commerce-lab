@@ -51843,6 +51843,84 @@ def evaluate_voice_commerce_ccaas_925th_policy(
     }
 
 
+@dataclass(frozen=True)
+class TrustedAgentRfc94211480thPolicyInput:
+    quarterly_captcha_false_block_scalper_spoof_and_origin_drain_pool_usd: float = (
+        510000.0
+    )
+    unsigned_agent_request_or_visual_captcha_false_block: bool = False
+    missing_rfc9530_content_digest_or_replayed_signature_nonce: bool = False
+    unattested_scraper_hitting_origin_checkout_without_visa_tap: bool = False
+    ed25519_rfc9421_rfc9530_digest_and_dual_lane_visa_tap_ready: bool = False
+
+
+def evaluate_trusted_agent_rfc9421_1480th_policy(
+    policy_input: TrustedAgentRfc94211480thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_captcha_false_block_scalper_spoof_and_origin_drain_pool_usd
+        ),
+    )
+    if policy_input.unattested_scraper_hitting_origin_checkout_without_visa_tap:
+        return {
+            "status_code": 451,
+            "decision": "UNATTESTED_SCRAPER_HITTING_ORIGIN_CHECKOUT_WITHOUT_BUYER_TAP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.missing_rfc9530_content_digest_or_replayed_signature_nonce:
+        return {
+            "status_code": 403,
+            "decision": "MISSING_RFC9530_CONTENT_DIGEST_OR_NONCE_REPLAY_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unsigned_agent_request_or_visual_captcha_false_block:
+        return {
+            "status_code": 422,
+            "decision": "UNSIGNED_AGENT_REQUEST_OR_VISUAL_CAPTCHA_DEADLOCK_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ed25519_rfc9421_rfc9530_digest_and_dual_lane_visa_tap_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ED25519_RFC9421_RFC9530_DIGEST_AND_DUAL_LANE_VISA_TAP_CONFIRM",
+            "mandate_token": "trusted_agent_rfc9421_1480th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_TRUSTED_AGENT_RFC9421_AND_TAP_AUTHORIZED",
+        "mandate_token": "trusted_agent_rfc9421_1480th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -70320,6 +70398,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    trusted_agent_rfc9421_1480th_guard = {
+        "authorized_200": evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput()
+        ),
+        "unsigned_agent_or_captcha_block_422": evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput(
+                unsigned_agent_request_or_visual_captcha_false_block=True
+            )
+        ),
+        "missing_rfc9530_digest_or_replay_403": evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput(
+                missing_rfc9530_content_digest_or_replayed_signature_nonce=True
+            )
+        ),
+        "unattested_scraper_origin_drain_451": evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput(
+                unattested_scraper_hitting_origin_checkout_without_visa_tap=True
+            )
+        ),
+        "ed25519_rfc9530_dual_lane_tap_1480th_409": evaluate_trusted_agent_rfc9421_1480th_policy(
+            TrustedAgentRfc94211480thPolicyInput(
+                ed25519_rfc9421_rfc9530_digest_and_dual_lane_visa_tap_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -70931,6 +71035,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_retail_vendor_otif_round480_guard": b2b_retail_vendor_otif_round480_guard,
         "agentic_commerce_600th_master_guard": agentic_commerce_600th_master_guard,
         "voice_commerce_ccaas_925th_guard": voice_commerce_ccaas_925th_guard,
+        "trusted_agent_rfc9421_1480th_guard": trusted_agent_rfc9421_1480th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -101753,6 +101858,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="vce925-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SIP_DTMF_PAYLINK_2S_VAD_BUFFER_AND_TCPA_GATE_CONFIRM · Mandate: voice_commerce_ccaas_925th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="trusted-agent-rfc9421-1480th-sandbox" style="margin-top:12px;border-color:#f97316;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 电商防爬反欺诈与可信智能体边缘身份认证 (Trusted Agent Identity)、RFC 9421 密码学签名与 Visa TAP 双车道分流 (Cloudflare Web Bot Auth vs. Visa TAP vs. Akamai / DataDome vs. DPoP) 沙盒（🏆 全库第 1,480 项确定性单元测试重大里程碑！）</div>
+            <div class="finops-sub">Round 483 (#602 · 🏆 1,480th Deterministic Unit Test Major Milestone! · SVG #926 · Sandbox #376) · 废除 User-Agent/IP 明文白名单强制 CDN 边缘 &lt;2ms 校验 RFC 9421 (Ed25519) .well-known 公钥目录并对验签通过 Agent 免除图形验证码 (HTTP 422) + 强制签名覆盖 RFC 9530 Content-Digest (SHA-256) 与 &lt;=300s Nonce 防改包重放 (HTTP 403) + 边缘双车道分流：泛爬只读 CDN 缓存，持 Visa TAP / FIDO2 真实买家证明直通源站结账 VIP 专道 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="tap1480-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度图形验证码误杀合规代购 Agent 损失 38% 订单、黄牛伪造 UA 绕限、重放改包与爬虫打崩源站 ERP 风险池 ($)
+            <input type="number" id="tap1480-gross-input" value="510000" min="10000" step="5000" oninput="recalcTrustedAgentRfc94211480thSandbox()" />
+          </label>
+          <label>CDN 边缘 RFC 9421 (Ed25519) .well-known 公钥目录验签与免除视觉验证码 (Zero-CAPTCHA) 门禁
+            <select id="tap1480-sig-select" onchange="recalcTrustedAgentRfc94211480thSandbox()">
+              <option value="pass">&lt;2ms 核验调用方官方 .well-known Ed25519 签名，验签通过 100% 免弹图形验证码 (合规)</option>
+              <option value="block_422">对真买家代购 Agent 弹出图片验证码致 38% 弃单，或仅凭可伪造的 User-Agent/IP 白名单放行黄牛 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>RFC 9530 Content-Digest 请求体 SHA-256 完整性绑定与 &lt;=300s 边缘 Nonce 防重放门禁
+            <select id="tap1480-dig-select" onchange="recalcTrustedAgentRfc94211480thSandbox()">
+              <option value="pass">Signature-Input 强含 content-digest，且 expires-created &lt;=300s 并经边缘 KV Nonce 去重 (安全)</option>
+              <option value="block_403">仅签请求头未绑 RFC 9530 摘要遭中间人把数量 1 改为 50，或截获合法请求包重放 100 次 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>边缘双车道分流 (Lane A 静态缓存 vs. Lane B 持 Visa TAP 真实买家授权源站结账专道) 门禁
+            <select id="tap1480-lne-select" onchange="recalcTrustedAgentRfc94211480thSandbox()">
+              <option value="pass">无买家委托的检索爬虫仅走 CDN 缓存快照，持 Visa TAP / FIDO2 买家断言才入源站锁库结账 (合规)</option>
+              <option value="block_451">未携带真实持卡人 Visa TAP 购买证明的比价爬虫以 500 RPS 直接打穿源站 SAP/OMS 库存接口 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>RFC 9421 Ed25519 + RFC 9530 摘要 + Visa TAP 双车道状态机
+            <select id="tap1480-opt-select" onchange="recalcTrustedAgentRfc94211480thSandbox()">
+              <option value="enabled" selected>启用 RFC 9421 验签 + RFC 9530 摘要 + Visa TAP 双车道 (-43% 误杀弃单与源站爬虫损耗 / HTTP 409)</option>
+              <option value="disabled">传统静态 UA 白名单与全量图形验证码拦截基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度误杀代购单、黄牛与源站过载池</div>
+            <div class="finops-kpi-val" id="tap1480-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净边缘防护与源站成本</div>
+            <div class="finops-kpi-val" id="tap1480-net-kpi">$290,700</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省代购转化与源站减负收益</div>
+            <div class="finops-kpi-val" id="tap1480-savings-kpi" style="color:#6ee7b7;">$219,300</div>
+          </div>
+        </div>
+        <div id="tap1480-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ED25519_RFC9421_RFC9530_DIGEST_AND_DUAL_LANE_VISA_TAP_CONFIRM · Mandate: trusted_agent_rfc9421_1480th_optim_409
         </div>
       </div>
 
@@ -141359,6 +141520,79 @@ function recalcVoiceCommerceCcaas925thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_VOICE_COMMERCE_AND_CCAAS_AUTHORIZED · Mandate: voice_commerce_ccaas_925th_200';
+}}
+
+function recalcTrustedAgentRfc94211480thSandbox() {{
+  const grossInput = document.getElementById('tap1480-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const sigGate = document.getElementById('tap1480-sig-select').value;
+  const digGate = document.getElementById('tap1480-dig-select').value;
+  const lneGate = document.getElementById('tap1480-lne-select').value;
+  const optMode = document.getElementById('tap1480-opt-select').value;
+
+  const grossKpi = document.getElementById('tap1480-gross-kpi');
+  const netKpi = document.getElementById('tap1480-net-kpi');
+  const savingsKpi = document.getElementById('tap1480-savings-kpi');
+  const statusKpi = document.getElementById('tap1480-status-kpi');
+  const banner = document.getElementById('tap1480-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (lneGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNATTESTED_SCRAPER_HITTING_ORIGIN_CHECKOUT_WITHOUT_BUYER_TAP_BREACH · Mandate: null';
+    return;
+  }}
+  if (digGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 MISSING_RFC9530_CONTENT_DIGEST_OR_NONCE_REPLAY_VETO · Mandate: null';
+    return;
+  }}
+  if (sigGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNSIGNED_AGENT_REQUEST_OR_VISUAL_CAPTCHA_DEADLOCK_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ED25519_RFC9421_RFC9530_DIGEST_AND_DUAL_LANE_VISA_TAP_CONFIRM · Mandate: trusted_agent_rfc9421_1480th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_TRUSTED_AGENT_RFC9421_AND_TAP_AUTHORIZED · Mandate: trusted_agent_rfc9421_1480th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
