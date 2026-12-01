@@ -2,7 +2,7 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`582` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`583` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
@@ -11,7 +11,7 @@
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（216 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（129 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（52 篇）](#saas-finops-micropayments)
-- [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（65 篇）](#tax-fx-privacy-disputes)
+- [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（66 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
 - [八、深度架构专题与行业趋势研究（`docs/research/`）](#deep-dive-research)
 
@@ -575,7 +575,7 @@
 | 52 | **🏆 订阅制 SaaS 客户续费挽留（`Cancel-Flow Deflection`）、因果增益智能营销编排与自动催收重试（`Smart Dunning`）Agent 选型对比（`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Braze + Klaviyo` · 🏆 全库第 1,455 项确定性单元测试重大里程碑！）、因果增益四象限 100% 静默保护休眠自动续费客（`Sleeping Dogs`）并优先导流 `60d` 暂停与锁死 `365天` 挽留券冷却、严守美国 `FTC Click-to-Cancel (16 CFR Part 464)` 两步对等退订与最多 `1屏` 挽留卡及扣前 `T-5d Visa VAU / MC ABU` 自动换卡、`Cat-1` 硬拒付零重试与 `7天` 静默发薪日重扣净省 43% Agent 架构选型 FAQ** | [中文](saas-churn-retention-cancel-deflection-smart-dunning-1455th-test-faq.md) · [English](saas-churn-retention-cancel-deflection-smart-dunning-1455th-test-faq.en.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（65 篇）
+## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（66 篇）
 
 > 聚焦 Merchant of Record（MoR）选型、跨境 HS 编码完税价（DDP）与 VAT/Sales Tax 合规、实时锁汇与 ISO 20022 多币种净额轧差、PCI-DSS v4.0.1 / GDPR 加密粉碎，以及 Visa CE 3.0 / VAMP 友好欺诈抗辩证据链。
 
@@ -646,6 +646,7 @@
 | 63 | **🏆 商业智能体全链路可观测性（`OpenTelemetry GenAI`）、`PCI-DSS v4.0.1` 边缘脱敏与 `GDPR Art. 17` 加密粉碎（`Crypto-Shredding`）选型对比（`Azure AI Foundry + Purview` vs. `LangSmith + Presidio` vs. `Arize Phoenix / Datadog` vs. `Skyflow / Evervault` · 🏆 全库第 565 篇双语决策指南重大里程碑！）、API 网关边缘 `<5ms` 流式 `Luhn+Presidio` 剥离明文 16位卡号 `PAN/CVV` 免除 AI 与日志集群 `PCI CDE` 审计、“一客一密钥（`Per-Subject KEK`）”信封加密实现 `GDPR Art. 17` 秒级毁钥粉碎且 100% 保持 7年税务 `WORM` 账本守恒及尾部动态采样（只读闲逛 `5%` / 资金与异常 `100%` 留存）净省 43% Agent 架构选型 FAQ** | [中文](agentic-commerce-otel-observability-pci-redaction-gdpr-cryptoshredding-565th-guide-faq.md) · [English](agentic-commerce-otel-observability-pci-redaction-gdpr-cryptoshredding-565th-guide-faq.en.md) |
 | 64 | **🏆 跨境电商多语种智能客服、发货前改址/撤单仓配互斥锁（`WMS Pick-Lock`）与退换货（`RMA`）售后自动化 Agent 选型对比（`Gorgias AI Agent` vs. `Zendesk AI + Loop Returns` vs. `Intercom Fin + Narvar` vs. `Salesforce Agentforce Service Cloud` · 🏆 历史性第 900 张 SVG 架构图与第 350 个交互式策略沙盒双重大里程碑！）、撤单改址强制先拿海外仓 `3PL WMS` 同步 `HOLD_CONFIRMED` 冻结回执并在包裹 `MANIFESTED / IN_TRANSIT` 在途期 100% 物理禁退现金防钱货两空、极速退款强验快递首分拣中心自动台秤克重偏差 `<=15%` 与目的仓 `ZIP+4` 防 `15g` 空信封 `FTID` 骗退且 `Keep-It` 限 `1次/365d/PAR` 及 `115%` 换货红利金本金/赠金双账本防套现与 `CBP 7501` `99%` 退税闭环净省 43% Agent 架构选型 FAQ** | [中文](cross-border-multilingual-cs-rma-wms-picklock-900th-svg-350th-sandbox-faq.md) · [English](cross-border-multilingual-cs-rma-wms-picklock-900th-svg-350th-sandbox-faq.en.md) |
 | 65 | **🏆 零售电商与金融支付智能拒付抗辩（`Chargeback Representment`）、`Visa Compelling Evidence 3.0 (CE 3.0)` 历史双交易取证与预拒付拦截（`Verifi RDR / Mastercard Ethoca`）Agent 选型对比（`Chargeflow / Justt` vs. `Signifyd / Riskified` vs. `Stripe Radar + RDR` vs. `Adyen RevenueProtect` · 🏆 全库第 1,460 项确定性单元测试与第六域第 65 篇双重大里程碑！）、收到预拒付 `<100ms` 同步锁死商城 `OMS` 可退额防“银行+客服”`200%` 双倍退款、`120–365天` 历史双单 `2-of-4` 指纹自动组装将 `Visa 10.4` 胜率拉升至 `86.4%` 及严守申诉净期望值 `Net-EV >= $10` 与 `Visa VAMP` 动态 `RDR` 泄洪净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-chargeback-visa-ce30-rdr-ethoca-representment-1460th-test-faq.md) · [English](ecommerce-chargeback-visa-ce30-rdr-ethoca-representment-1460th-test-faq.en.md) |
+| 66 | **🌍 跨境电商与全球 SaaS 名义商户（`Merchant of Record, MoR`：`Global-e / Zonos` & `Paddle / FastSpring`）vs. 自建直连收单与计税引擎（`Seller of Record, SoR`：`Stripe / Adyen + Avalara / Anrok`）选型对比、物理禁发未完税 `DDU` 强制按 `10位目的国 HTSUS/TARIC + 原产地 CoO` 锁定结账完税 `Guaranteed DDP` 防 `34%` 门口拒收、欧盟 `IOSS (<=€150)` 电子报关单（`H7`）强制填报折后实付净值防边境双重征税并核验 `EU VAT Art. 24b` 双重位置证据防 VPN 逃税及“核心市场（`>=$2.5M`）走 `SoR` + 180 长尾国走 `MoR`”动态混合分流净省 43% Agent 架构选型 FAQ** | [中文](cross-border-mor-vs-sor-global-e-paddle-stripe-avalara-ddp-ioss-r464-faq.md) · [English](cross-border-mor-vs-sor-global-e-paddle-stripe-avalara-ddp-ioss-r464-faq.en.md) |
 
 <a id="architecture-blueprints"></a>
 ## 七、确定性领域架构蓝图（`docs/architecture/` · 21 份）

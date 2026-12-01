@@ -40042,6 +40042,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_mor_sor_r464_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderMorSorR464PolicyInput,
+            evaluate_cross_border_mor_sor_r464_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_cross_border_mor_sor_r464_policy(
+            CrossBorderMorSorR464PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "cross_border_mor_sor_r464_200"
+        )
+
+        ddp = evaluate_cross_border_mor_sor_r464_policy(
+            CrossBorderMorSorR464PolicyInput(
+                unpaid_ddu_doorstep_refusal_or_6digit_hs_tariff_approximation=True
+            )
+        )
+        self.assertEqual(ddp["status_code"], 422)
+        self.assertEqual(
+            ddp["decision"],
+            "UNPAID_DDU_DOORSTEP_REFUSAL_RISK_OR_6DIGIT_HS_TARIFF_BREACH",
+        )
+
+        ioss = evaluate_cross_border_mor_sor_r464_policy(
+            CrossBorderMorSorR464PolicyInput(
+                ioss_pre_discount_msrp_double_tax_or_vpn_location_spoof=True
+            )
+        )
+        self.assertEqual(ioss["status_code"], 403)
+        self.assertEqual(
+            ioss["decision"],
+            "IOSS_PRE_DISCOUNT_MSRP_DOUBLE_TAX_OR_VPN_LOCATION_SPOOF_VETO",
+        )
+
+        route = evaluate_cross_border_mor_sor_r464_policy(
+            CrossBorderMorSorR464PolicyInput(
+                suboptimal_all_mor_domestic_fee_bleed_or_long_tail_nexus_fine=True
+            )
+        )
+        self.assertEqual(route["status_code"], 451)
+        self.assertEqual(
+            route["decision"],
+            "SUBOPTIMAL_ALL_MOR_DOMESTIC_FEE_BLEED_OR_LONG_TAIL_NEXUS_FINE_BREACH",
+        )
+
+        optim = evaluate_cross_border_mor_sor_r464_policy(
+            CrossBorderMorSorR464PolicyInput(
+                quarterly_ddu_refusal_ioss_double_tax_and_mor_fee_pool_usd=530000.0,
+                guaranteed_10d_ddp_ioss_net_paid_and_hybrid_mor_sor_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_mor_sor_r464_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-mor-vs-sor-r464-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
