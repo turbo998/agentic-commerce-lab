@@ -39235,6 +39235,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_commercial_web_grounding_345th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialWebGrounding345thPolicyInput,
+            evaluate_commercial_web_grounding_345th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_commercial_web_grounding_345th_policy(
+            CommercialWebGrounding345thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "commercial_web_grounding_345th_sandbox_200"
+        )
+
+        gtin = evaluate_commercial_web_grounding_345th_policy(
+            CommercialWebGrounding345thPolicyInput(
+                stale_search_cache_or_accessory_refurb_gtin_mismatch=True
+            )
+        )
+        self.assertEqual(gtin["status_code"], 422)
+        self.assertEqual(
+            gtin["decision"],
+            "STALE_SEARCH_CACHE_OR_ACCESSORY_REFURB_GTIN_MISMATCH_BREACH",
+        )
+
+        dom = evaluate_commercial_web_grounding_345th_policy(
+            CommercialWebGrounding345thPolicyInput(
+                hidden_0px_dom_prompt_injection_or_seo_content_farm_spoof=True
+            )
+        )
+        self.assertEqual(dom["status_code"], 403)
+        self.assertEqual(
+            dom["decision"],
+            "INDIRECT_DOM_PROMPT_INJECTION_OR_SEO_CONTENT_FARM_POISON_VETO",
+        )
+
+        funnel = evaluate_commercial_web_grounding_345th_policy(
+            CommercialWebGrounding345thPolicyInput(
+                unfiltered_full_html_token_burn_or_tdmrep_copyright_scrape=True
+            )
+        )
+        self.assertEqual(funnel["status_code"], 451)
+        self.assertEqual(
+            funnel["decision"],
+            "FULL_HTML_TOKEN_BURN_OR_TDMREP_COPYRIGHT_SCRAPE_BREACH",
+        )
+
+        optim = evaluate_commercial_web_grounding_345th_policy(
+            CommercialWebGrounding345thPolicyInput(
+                quarterly_grounding_token_burn_stale_cache_and_poison_pool_usd=510000.0,
+                tiered_85_12_3_funnel_live_gtin_and_0px_sanitizer_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("commercial_web_grounding_345th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-web-grounding-five-engines-345th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
