@@ -41717,6 +41717,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_duty_drawback_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderDutyDrawbackPolicyInput,
+            evaluate_cross_border_duty_drawback_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_cross_border_duty_drawback_policy(
+            CrossBorderDutyDrawbackPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "cross_border_duty_drawback_200"
+        )
+
+        nrv = evaluate_cross_border_duty_drawback_policy(
+            CrossBorderDutyDrawbackPolicyInput(
+                negative_nrv_individual_air_return_label=True
+            )
+        )
+        self.assertEqual(nrv["status_code"], 422)
+        self.assertEqual(
+            nrv["decision"],
+            "NEGATIVE_NRV_INDIVIDUAL_AIR_RETURN_LABEL_BREACH",
+        )
+
+        drw = evaluate_cross_border_duty_drawback_policy(
+            CrossBorderDutyDrawbackPolicyInput(
+                unlinked_cbp7501_import_to_aes_itn_duty_drawback=True
+            )
+        )
+        self.assertEqual(drw["status_code"], 403)
+        self.assertEqual(
+            drw["decision"],
+            "UNLINKED_CBP7501_IMPORT_TO_AES_ITN_DUTY_DRAWBACK_VETO",
+        )
+
+        hts = evaluate_cross_border_duty_drawback_policy(
+            CrossBorderDutyDrawbackPolicyInput(
+                missing_hts9801_or_eu_rgr_return_relief_double_duty=True
+            )
+        )
+        self.assertEqual(hts["status_code"], 451)
+        self.assertEqual(
+            hts["decision"],
+            "MISSING_HTS9801_OR_EU_RGR_RETURN_RELIEF_DOUBLE_DUTY_BREACH",
+        )
+
+        optim = evaluate_cross_border_duty_drawback_policy(
+            CrossBorderDutyDrawbackPolicyInput(
+                quarterly_negative_nrv_air_return_forfeited_drawback_and_double_duty_pool_usd=490000.0,
+                local_3pl_restock_99pct_7551_drawback_and_hts9801_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_duty_drawback_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-duty-drawback-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
