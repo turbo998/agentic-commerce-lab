@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`602` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`603` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（53 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（71 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（220 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（133 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（134 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（55 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（70 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -386,7 +386,7 @@
 | 220 | **🏆 零售媒体网络（`Retail Media Network, RMN`）商品广告智能竞价、闭环真实增量归因（`Causal iROAS`）与库存联动熔断 Agent 选型对比（`Criteo Commerce Max` vs. `CitrusAd / Kevel` vs. `PromoteIQ (Microsoft)` vs. `Pacvue + Amazon AMC` · 🏆 全库第 915 张 SVG、第 365 个策略沙盒与第三域第 220 篇三重大里程碑！）、区域邮编现货 `ZIP ATP > 0` 与黄金购物车 `Buy-Box` `<5s` 实时停投并锁死单品保本 `Target_ROAS >= 1.15 / Margin_Pct`、幽灵广告对照组考核真实增量 `iROAS >= 1.8x` 防自然复购老客被抢功与 `SIVT` 爬虫过滤及 `FTC / EU DSA Art. 26` `[Sponsored]` 强制披露签名净省 43% Agent 架构选型 FAQ** | [中文](retail-media-network-rmn-sponsored-ads-iroas-915th-svg-faq.md) · [English](retail-media-network-rmn-sponsored-ads-iroas-915th-svg-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（133 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（134 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -525,6 +525,7 @@
 | 131 | **🏆 企业预算虚拟卡（`JIT Corporate Virtual Cards`）、采购费控与差旅费用报销智能审计（`T&E Expense Audit`）Agent 选型对比（`Ramp / Brex` vs. `Airbase / Coupa Pay` vs. `SAP Concur + AppZen` vs. `Stripe Issuing + Navan` · 🏆 全库第 1,465 项确定性单元测试重大里程碑！）、制卡瞬间预冻结 `ERP` 成本中心预算并在 `<100ms ISO 8583` 首刷自动钉死收单商户 `Acquirer_MID` 防公卡私刷、全公司跨员工比对“公卡流水 vs. 现金报销”五元组拦截一单两报并执行 `AIGC` 合成假小票鉴伪与医生 `NPI` 核查及酒店水单逐行剥离私人酒水/SPA 自动工资代扣净省 43% Agent 架构选型 FAQ** | [中文](corporate-spend-virtual-card-expense-audit-ramp-brex-concur-1465th-test-faq.md) · [English](corporate-spend-virtual-card-expense-audit-ramp-brex-concur-1465th-test-faq.en.md) |
 | 132 | **🏆 企业 SaaS 采购寻源、闲置席位自动回收（`Zero-Login Seat Harvesting`）与续约涨幅锁死谈判 Copilot 选型对比（`Zylo / Productiv` vs. `Vendr / Tropic` vs. `ServiceNow SAM` vs. `Okta SCIM + Coupa` · 🏆 全库第 1,470 项确定性单元测试重大里程碑！）、结合 `SSO` 登录与应用内写操作遥测回收 `>60d` 零登录席位并将只读用户降级为免费 `Viewer` 同时归并商务卡影子 IT、到期前 `T-95d` 自动发出保护性暂停自动续约通知函并锁死年度涨幅 `<=5%` 及 `Safe-SCIM` 先过户看板/云盘资产再销号与引用脱敏 `P25/P50` 价格基准净省 42% Agent 架构选型 FAQ** | [中文](enterprise-saas-procurement-license-harvesting-vendr-zylo-1470th-test-faq.md) · [English](enterprise-saas-procurement-license-harvesting-vendr-zylo-1470th-test-faq.en.md) |
 | 133 | **🏆 B2B 大型商超供应商合规（`Retail Vendor OTIF`）、`EDI 812` 自动扣款申诉与联合营销基金（`Co-Op / MDF`）核销 Agent 选型对比（`SupplyPike (SPS Commerce)` vs. `HighRadius` vs. `SAP S/4HANA` vs. `TrueCommerce` · 🏆 第 480 轮研究重大里程碑！）、出厂道闸强制校验 `EDI 856 AS2 MDN` 加密回执与产线 `GS1-128` 条码 `ISO 15416 Grade B+` 视觉检测防 `$25/箱` 罚单、自动关联 `EDI 214` 卡车准时到门 GPS 与满额签名 `BOL/POD` 抗辩商超月台拥堵甩锅的 `3% OTIF` 罚款与短装误扣及强验 `Co-Op` 促销 `POS Scan-Down POP` 实绩并按 `FASB ASC 606` 冲减营业收入净省 43% Agent 架构选型 FAQ** | [中文](b2b-retail-vendor-otif-edi812-dispute-coop-mdf-round480-faq.md) · [English](b2b-retail-vendor-otif-edi812-dispute-coop-mdf-round480-faq.en.md) |
+| 134 | **企业 B2B 服务外包采购（`SOW`）、里程碑验收托管（`SAP SES Escrow`）、防范围蔓延变更单（`Change Order Lock`）与全球自由职业者税务预提（`1099-NEC / W-8BEN`）Agent 选型对比（`SAP Fieldglass / Coupa VMS` vs. `Deel / Remote` vs. `Beeline / VNDLY` vs. `Stripe Connect` · 第 603 篇双语指南）、强制服务三单匹配（`PO == Signed SAP SES + 交付物 CI/UAT 哈希 == Invoice`）与 `T&M` 工时 `NTE` 封顶锁、范围外需求强制绑定双签变更单（`CO`）与 `AB5/IR35` 满 `365天` 任期熔断转 `EOR` 及首笔放款前实时核验 `IRS TIN Matching (W-9)` 或有效 `W-8BEN` 否则强制代扣 `24%/30%` 预提税净省 42% Agent 架构选型 FAQ** | [中文](b2b-sow-services-milestone-escrow-fieldglass-deel-1099-w8ben-faq.md) · [English](b2b-sow-services-milestone-escrow-fieldglass-deel-1099-w8ben-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（55 篇）

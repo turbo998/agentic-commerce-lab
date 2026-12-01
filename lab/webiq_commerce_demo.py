@@ -51921,6 +51921,82 @@ def evaluate_trusted_agent_rfc9421_1480th_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bSowServicesEscrowPolicyInput:
+    quarterly_sow_overrun_scope_creep_and_backup_withholding_pool_usd: float = 480000.0
+    unaccepted_service_entry_sheet_or_nte_hours_cap_breach: bool = False
+    unapproved_scope_creep_change_order_or_ab5_ir35_tenure_breach: bool = False
+    unverified_w9_tin_match_or_w8ben_backup_withholding_breach: bool = False
+    ses_deliverable_hash_signed_co_and_tin_w8ben_escrow_ready: bool = False
+
+
+def evaluate_b2b_sow_services_escrow_policy(
+    policy_input: B2bSowServicesEscrowPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_sow_overrun_scope_creep_and_backup_withholding_pool_usd
+        ),
+    )
+    if policy_input.unverified_w9_tin_match_or_w8ben_backup_withholding_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNVERIFIED_W9_TIN_MATCH_OR_W8BEN_BACKUP_WITHHOLDING_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unapproved_scope_creep_change_order_or_ab5_ir35_tenure_breach:
+        return {
+            "status_code": 403,
+            "decision": "UNAPPROVED_SCOPE_CREEP_CHANGE_ORDER_OR_AB5_IR35_MISCLASSIFICATION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unaccepted_service_entry_sheet_or_nte_hours_cap_breach:
+        return {
+            "status_code": 422,
+            "decision": "UNACCEPTED_SERVICE_ENTRY_SHEET_OR_NTE_HOURS_CAP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ses_deliverable_hash_signed_co_and_tin_w8ben_escrow_ready:
+        savings = round(gross_pool * 0.42, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SES_DELIVERABLE_HASH_SIGNED_CO_AND_TIN_W8BEN_ESCROW_CONFIRM",
+            "mandate_token": "b2b_sow_services_escrow_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SOW_SERVICES_AND_TAX_ESCROW_AUTHORIZED",
+        "mandate_token": "b2b_sow_services_escrow_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -70424,6 +70500,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_sow_services_escrow_guard = {
+        "authorized_200": evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput()
+        ),
+        "unaccepted_ses_or_nte_cap_422": evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput(
+                unaccepted_service_entry_sheet_or_nte_hours_cap_breach=True
+            )
+        ),
+        "scope_creep_or_ab5_ir35_403": evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput(
+                unapproved_scope_creep_change_order_or_ab5_ir35_tenure_breach=True
+            )
+        ),
+        "unverified_tin_or_w8ben_451": evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput(
+                unverified_w9_tin_match_or_w8ben_backup_withholding_breach=True
+            )
+        ),
+        "ses_hash_signed_co_tin_escrow_409": evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput(
+                ses_deliverable_hash_signed_co_and_tin_w8ben_escrow_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -71036,6 +71138,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agentic_commerce_600th_master_guard": agentic_commerce_600th_master_guard,
         "voice_commerce_ccaas_925th_guard": voice_commerce_ccaas_925th_guard,
         "trusted_agent_rfc9421_1480th_guard": trusted_agent_rfc9421_1480th_guard,
+        "b2b_sow_services_escrow_guard": b2b_sow_services_escrow_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -101914,6 +102017,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="tap1480-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ED25519_RFC9421_RFC9530_DIGEST_AND_DUAL_LANE_VISA_TAP_CONFIRM · Mandate: trusted_agent_rfc9421_1480th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-sow-services-escrow-sandbox" style="margin-top:12px;border-color:#14b8a6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">📋 企业 B2B 服务外包采购 (SOW)、里程碑验收托管 (SAP SES)、防范围蔓延与 1099/W-8BEN 税务预提 (SAP Fieldglass / Coupa VMS vs. Deel / Remote vs. Beeline vs. Stripe) 沙盒</div>
+            <div class="finops-sub">Round 484 (#603 · SVG #927 · Sandbox #377 · Test #1,481) · 强制服务三单匹配 (PO == Signed SAP SES + 交付物 CI/UAT 哈希 == Invoice) 与 T&amp;M 工时周上限/总封顶 NTE 锁 (HTTP 422) + 范围外新增需求强制绑定双签变更单 (Change Order) 与 AB5/IR35 满 365 天任期硬熔断转 EOR (HTTP 403) + 首笔放款前实时核验 IRS TIN Matching (W-9) 或有效 W-8BEN 否则强制冻结代扣 24%/30% 备用预提税 (HTTP 451) + 净省 42% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="sow484-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度无验收单凭 PPT 放款、T&amp;M 工时突破封顶、无变更单挤占主预算、AB5 假外包罚款与未验税号自赔 24% 预提税风险池 ($)
+            <input type="number" id="sow484-gross-input" value="480000" min="10000" step="5000" oninput="recalcB2bSowServicesEscrowSandbox()" />
+          </label>
+          <label>服务三单匹配 (Signed SAP SES + 交付物 UAT 哈希) 与 T&amp;M 工时封顶 (Not-to-Exceed, NTE) 门禁
+            <select id="sow484-ses-select" onchange="recalcB2bSowServicesEscrowSandbox()">
+              <option value="pass">集齐自动化 UAT 通过哈希与业务主管签署的 SAP SES，且周工时 &lt;=40h 未超 NTE 封顶 (合规)</option>
+              <option value="block_422">外包商仅发一份 PPT 周报即试图划走 $45k 里程碑款，或顾问每周虚报 65 小时击穿 NTE 上限 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>范围外需求独立变更单 (Change Order, CO) 隔离锁与 AB5 / IR35 连续坐班任期 (&lt;=365d) 门禁
+            <select id="sow484-scp-select" onchange="recalcB2bSowServicesEscrowSandbox()">
+              <option value="pass">范围外需求绑定双签 CO 追加预算，且受内部经理排班或满 12 个月岗位强制转入 EOR/W-2 (安全)</option>
+              <option value="block_403">将 $35k 临时需求直接扣在主合同 PO 致主项目烂尾，或 1099 个人全职坐班超 1 年触发 AB5 重罚 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>首笔出金前 IRS TIN Matching (W-9) / 3年有效期 W-8BEN 强核验与 24%/30% 备用预提税托管门禁
+            <select id="sow484-tax-select" onchange="recalcB2bSowServicesEscrowSandbox()">
+              <option value="pass">实时通过 IRS 姓名+税号匹配或持有未过期 W-8BEN，未过检自动划转 24%/30% 入预提税专户 (合规)</option>
+              <option value="block_451">未验 W-9 税号或 W-8BEN 已过期仍 100% 全额放款，导致企业自掏腰包补缴 24%–30% 预提税 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>SAP SES 交付物哈希 + 变更单锁 + IRS TIN 预提状态机
+            <select id="sow484-opt-select" onchange="recalcB2bSowServicesEscrowSandbox()">
+              <option value="enabled" selected>启用 SES 交付物三单匹配 + 变更单隔离 + TIN 预提锁 (-42% 服务外包超支与补税损耗 / HTTP 409)</option>
+              <option value="disabled">传统二单匹配凭账单放款与年底补催税表基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度外包超支、假外包与补税风险池</div>
+            <div class="finops-kpi-val" id="sow484-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净服务采购与合规成本</div>
+            <div class="finops-kpi-val" id="sow484-net-kpi">$278,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省里程碑防超支与免赔税收益</div>
+            <div class="finops-kpi-val" id="sow484-savings-kpi" style="color:#6ee7b7;">$201,600</div>
+          </div>
+        </div>
+        <div id="sow484-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SES_DELIVERABLE_HASH_SIGNED_CO_AND_TIN_W8BEN_ESCROW_CONFIRM · Mandate: b2b_sow_services_escrow_optim_409
         </div>
       </div>
 
@@ -141593,6 +141752,79 @@ function recalcTrustedAgentRfc94211480thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_TRUSTED_AGENT_RFC9421_AND_TAP_AUTHORIZED · Mandate: trusted_agent_rfc9421_1480th_200';
+}}
+
+function recalcB2bSowServicesEscrowSandbox() {{
+  const grossInput = document.getElementById('sow484-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const sesGate = document.getElementById('sow484-ses-select').value;
+  const scpGate = document.getElementById('sow484-scp-select').value;
+  const taxGate = document.getElementById('sow484-tax-select').value;
+  const optMode = document.getElementById('sow484-opt-select').value;
+
+  const grossKpi = document.getElementById('sow484-gross-kpi');
+  const netKpi = document.getElementById('sow484-net-kpi');
+  const savingsKpi = document.getElementById('sow484-savings-kpi');
+  const statusKpi = document.getElementById('sow484-status-kpi');
+  const banner = document.getElementById('sow484-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (taxGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNVERIFIED_W9_TIN_MATCH_OR_W8BEN_BACKUP_WITHHOLDING_BREACH · Mandate: null';
+    return;
+  }}
+  if (scpGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNAPPROVED_SCOPE_CREEP_CHANGE_ORDER_OR_AB5_IR35_MISCLASSIFICATION_VETO · Mandate: null';
+    return;
+  }}
+  if (sesGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNACCEPTED_SERVICE_ENTRY_SHEET_OR_NTE_HOURS_CAP_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.42);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SES_DELIVERABLE_HASH_SIGNED_CO_AND_TIN_W8BEN_ESCROW_CONFIRM · Mandate: b2b_sow_services_escrow_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SOW_SERVICES_AND_TAX_ESCROW_AUTHORIZED · Mandate: b2b_sow_services_escrow_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

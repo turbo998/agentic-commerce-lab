@@ -41382,6 +41382,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_sow_services_escrow_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bSowServicesEscrowPolicyInput,
+            evaluate_b2b_sow_services_escrow_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_sow_services_escrow_200"
+        )
+
+        ses = evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput(
+                unaccepted_service_entry_sheet_or_nte_hours_cap_breach=True
+            )
+        )
+        self.assertEqual(ses["status_code"], 422)
+        self.assertEqual(
+            ses["decision"],
+            "UNACCEPTED_SERVICE_ENTRY_SHEET_OR_NTE_HOURS_CAP_BREACH",
+        )
+
+        scp = evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput(
+                unapproved_scope_creep_change_order_or_ab5_ir35_tenure_breach=True
+            )
+        )
+        self.assertEqual(scp["status_code"], 403)
+        self.assertEqual(
+            scp["decision"],
+            "UNAPPROVED_SCOPE_CREEP_CHANGE_ORDER_OR_AB5_IR35_MISCLASSIFICATION_VETO",
+        )
+
+        tax = evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput(
+                unverified_w9_tin_match_or_w8ben_backup_withholding_breach=True
+            )
+        )
+        self.assertEqual(tax["status_code"], 451)
+        self.assertEqual(
+            tax["decision"],
+            "UNVERIFIED_W9_TIN_MATCH_OR_W8BEN_BACKUP_WITHHOLDING_BREACH",
+        )
+
+        optim = evaluate_b2b_sow_services_escrow_policy(
+            B2bSowServicesEscrowPolicyInput(
+                quarterly_sow_overrun_scope_creep_and_backup_withholding_pool_usd=480000.0,
+                ses_deliverable_hash_signed_co_and_tin_w8ben_escrow_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 201600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 278400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_sow_services_escrow_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-sow-services-escrow-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
