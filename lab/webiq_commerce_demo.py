@@ -49789,6 +49789,82 @@ def evaluate_ota_travel_ndc_rebooking_r455_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bRfqSourcingRedline575thPolicyInput:
+    quarterly_pir_leakage_tariff_mismatch_and_redline_pool_usd: float = 560000.0
+    unleveled_exw_ddp_tariff_tco_or_ubo_bid_collusion: bool = False
+    silent_ast_clause_tamper_or_uncapped_liability_evergreen: bool = False
+    unsynced_sap_me11_pir_price_or_single_source_100pct: bool = False
+    npv_landed_tco_ast_diff_and_sap_me11_pir_sync_ready: bool = False
+
+
+def evaluate_b2b_rfq_sourcing_redline_575th_policy(
+    policy_input: B2bRfqSourcingRedline575thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_pir_leakage_tariff_mismatch_and_redline_pool_usd
+        ),
+    )
+    if policy_input.unsynced_sap_me11_pir_price_or_single_source_100pct:
+        return {
+            "status_code": 451,
+            "decision": "UNSIGNED_ERP_PIR_PRICE_SYNC_DRIFT_OR_SINGLE_SOURCE_LOCK_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.silent_ast_clause_tamper_or_uncapped_liability_evergreen:
+        return {
+            "status_code": 403,
+            "decision": "SILENT_AST_CLAUSE_TAMPER_OR_UNCAPPED_LIABILITY_EVERGREEN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unleveled_exw_ddp_tariff_tco_or_ubo_bid_collusion:
+        return {
+            "status_code": 422,
+            "decision": "UNLEVELED_INCOTERMS_TARIFF_TCO_OR_UBO_BID_COLLUSION_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.npv_landed_tco_ast_diff_and_sap_me11_pir_sync_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "NPV_LANDED_TCO_AST_DIFF_AND_SAP_ME11_PIR_SYNC_CONFIRM",
+            "mandate_token": "b2b_rfq_sourcing_redline_575th_guide_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_RFQ_SOURCING_AND_CLM_REDLINE_AUTHORIZED",
+        "mandate_token": "b2b_rfq_sourcing_redline_575th_guide_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -67564,6 +67640,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_rfq_sourcing_redline_575th_guard = {
+        "authorized_200": evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput()
+        ),
+        "unleveled_tco_or_ubo_collusion_422": evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput(
+                unleveled_exw_ddp_tariff_tco_or_ubo_bid_collusion=True
+            )
+        ),
+        "silent_ast_tamper_or_liability_cap_403": evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput(
+                silent_ast_clause_tamper_or_uncapped_liability_evergreen=True
+            )
+        ),
+        "unsynced_erp_pir_or_single_source_451": evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput(
+                unsynced_sap_me11_pir_price_or_single_source_100pct=True
+            )
+        ),
+        "landed_tco_ast_verified_me11_synced_575th_409": evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput(
+                npv_landed_tco_ast_diff_and_sap_me11_pir_sync_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -68148,6 +68250,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "commercial_agent_platform_1450th_guard": commercial_agent_platform_1450th_guard,
         "ecommerce_ai_stylist_r454_guard": ecommerce_ai_stylist_r454_guard,
         "ota_travel_ndc_rebooking_r455_guard": ota_travel_ndc_rebooking_r455_guard,
+        "b2b_rfq_sourcing_redline_575th_guard": b2b_rfq_sourcing_redline_575th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -97458,6 +97561,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ota455-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ATOMIC_HOLD_BEFORE_CANCEL_CAT33_HOTEL_SYNC_AND_FEFO_UET_CONFIRM · Mandate: ota_travel_ndc_rebooking_r455_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-rfq-sourcing-redline-575th-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 采购寻源询价 (RFQ)、供应商比价对齐与合同条款初审 (SAP Ariba + Icertis vs. Coupa + Ironclad AI vs. Zip + Fairmarkit vs. Copilot Studio + D365) 沙盒（🏆 全库第 575 篇双语决策指南重大里程碑！）</div>
+            <div class="finops-sub">Round 456 (#575 · 🏆 575th Bilingual SA Guide Major Milestone! · SVG #899 · Sandbox #349 · Test #1,453) · 强制将 EXW/FOB 报价叠加 10位 HTS 关税与账期 WACC 折算为统一 DDP 净现值全成本并穿透 D&amp;B UBO 拦截关联空壳围标 (HTTP 422) + 不信 Word 修订标记在服务端对 Golden_SHA256 做逐词 AST Diff 并锁死 GC 枚举条款库、3x Super-Cap 与 &lt;=3% 自动续约顶 (HTTP 403) + 双签合同阶梯价原子直写 SAP ME11 PIR 价格主数据并执行 70/30 双源分包 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="rfq575-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度签妥阶梯降价合同未入 SAP ME11 致按旧高价付款、EXW/DDP 关税错判与供应商暗删赔偿上限风险池 ($)
+            <input type="number" id="rfq575-gross-input" value="560000" min="10000" step="5000" oninput="recalcB2bRfqSourcingRedline575thSandbox()" />
+          </label>
+          <label>Incoterms (EXW-&gt;DDP) + 10位 HTS 关税 + 账期 WACC 到厂全成本归一与 D&amp;B UBO 防串标门禁
+            <select id="rfq575-tco-select" onchange="recalcB2bRfqSourcingRedline575thSandbox()">
+              <option value="pass">折算 DDP 完税净现值全成本排序，且穿透 D&amp;B UBO 确认所有参标商股权完全独立 (合规)</option>
+              <option value="block_422">只看 $92 EXW 表面低于 $104 DDP 漏算 $37 关税运费倒亏 24%，或 3家投标商实为同一 UBO 空壳围标 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>服务端基准哈希 AST Token Diff 全文比对与 GC 预批枚举条款库 / 3x Super-Cap 门禁
+            <select id="rfq575-ast-select" onchange="recalcB2bRfqSourcingRedline575thSandbox()">
+              <option value="pass">服务端 Golden_SHA256 全文 AST Diff 零暗改，且严格锁定 3x 责任上限、ZDR 与 &lt;=3% 续约顶 (安全)</option>
+              <option value="block_403">供应商关闭 Word 修订模式暗删 3x 数据泄露赔偿上限，或塞入 8% 自动续约涨价条款 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>双签合同阶梯价自动原子直写 SAP ME11 PIR 价格主数据与关键物料 70/30 双源分包门禁
+            <select id="rfq575-pir-select" onchange="recalcB2bRfqSourcingRedline575thSandbox()">
+              <option value="pass">双签瞬间将阶梯单价原子直写 SAP ME11 PIR 采购信息记录，且核心物料按 70/30 双源分包 (合规)</option>
+              <option value="block_451">85折 PDF 合同锁进抽屉未同步 SAP ME11 致按原价多付 12.4%，或 100% 独家中标给单一工厂 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>Landed TCO 归一 + 服务端 AST Diff + SAP ME11 自动直写寻源状态机
+            <select id="rfq575-opt-select" onchange="recalcB2bRfqSourcingRedline575thSandbox()">
+              <option value="enabled" selected>启用 Landed TCO + 服务端 AST Diff + SAP ME11 直写 (-43% 采购与合同漏损 / HTTP 409)</option>
+              <option value="disabled">传统裸单价 Excel 比价与手工录入 ERP 基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度价格漏损、关税错判与法务风险池</div>
+            <div class="finops-kpi-val" id="rfq575-gross-kpi">$560,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净寻源与合同执行成本</div>
+            <div class="finops-kpi-val" id="rfq575-net-kpi">$319,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净夺回阶梯降本与关税损耗</div>
+            <div class="finops-kpi-val" id="rfq575-savings-kpi" style="color:#6ee7b7;">$240,800</div>
+          </div>
+        </div>
+        <div id="rfq575-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 NPV_LANDED_TCO_AST_DIFF_AND_SAP_ME11_PIR_SYNC_CONFIRM · Mandate: b2b_rfq_sourcing_redline_575th_guide_optim_409
         </div>
       </div>
 
@@ -135093,6 +135252,79 @@ function recalcOtaTravelNdcRebookingR455Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OTA_TRAVEL_NDC_AND_IRROPS_AUTHORIZED · Mandate: ota_travel_ndc_rebooking_r455_200';
+}}
+
+function recalcB2bRfqSourcingRedline575thSandbox() {{
+  const grossInput = document.getElementById('rfq575-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '560000'));
+  const tcoGate = document.getElementById('rfq575-tco-select').value;
+  const astGate = document.getElementById('rfq575-ast-select').value;
+  const pirGate = document.getElementById('rfq575-pir-select').value;
+  const optMode = document.getElementById('rfq575-opt-select').value;
+
+  const grossKpi = document.getElementById('rfq575-gross-kpi');
+  const netKpi = document.getElementById('rfq575-net-kpi');
+  const savingsKpi = document.getElementById('rfq575-savings-kpi');
+  const statusKpi = document.getElementById('rfq575-status-kpi');
+  const banner = document.getElementById('rfq575-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (pirGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNSIGNED_ERP_PIR_PRICE_SYNC_DRIFT_OR_SINGLE_SOURCE_LOCK_BREACH · Mandate: null';
+    return;
+  }}
+  if (astGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SILENT_AST_CLAUSE_TAMPER_OR_UNCAPPED_LIABILITY_EVERGREEN_VETO · Mandate: null';
+    return;
+  }}
+  if (tcoGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNLEVELED_INCOTERMS_TARIFF_TCO_OR_UBO_BID_COLLUSION_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 NPV_LANDED_TCO_AST_DIFF_AND_SAP_ME11_PIR_SYNC_CONFIRM · Mandate: b2b_rfq_sourcing_redline_575th_guide_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_RFQ_SOURCING_AND_CLM_REDLINE_AUTHORIZED · Mandate: b2b_rfq_sourcing_redline_575th_guide_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

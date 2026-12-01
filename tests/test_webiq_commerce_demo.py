@@ -39503,6 +39503,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_rfq_sourcing_redline_575th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRfqSourcingRedline575thPolicyInput,
+            evaluate_b2b_rfq_sourcing_redline_575th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_rfq_sourcing_redline_575th_guide_200"
+        )
+
+        tco = evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput(
+                unleveled_exw_ddp_tariff_tco_or_ubo_bid_collusion=True
+            )
+        )
+        self.assertEqual(tco["status_code"], 422)
+        self.assertEqual(
+            tco["decision"],
+            "UNLEVELED_INCOTERMS_TARIFF_TCO_OR_UBO_BID_COLLUSION_BREACH",
+        )
+
+        ast = evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput(
+                silent_ast_clause_tamper_or_uncapped_liability_evergreen=True
+            )
+        )
+        self.assertEqual(ast["status_code"], 403)
+        self.assertEqual(
+            ast["decision"],
+            "SILENT_AST_CLAUSE_TAMPER_OR_UNCAPPED_LIABILITY_EVERGREEN_VETO",
+        )
+
+        pir = evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput(
+                unsynced_sap_me11_pir_price_or_single_source_100pct=True
+            )
+        )
+        self.assertEqual(pir["status_code"], 451)
+        self.assertEqual(
+            pir["decision"],
+            "UNSIGNED_ERP_PIR_PRICE_SYNC_DRIFT_OR_SINGLE_SOURCE_LOCK_BREACH",
+        )
+
+        optim = evaluate_b2b_rfq_sourcing_redline_575th_policy(
+            B2bRfqSourcingRedline575thPolicyInput(
+                quarterly_pir_leakage_tariff_mismatch_and_redline_pool_usd=560000.0,
+                npv_landed_tco_ast_diff_and_sap_me11_pir_sync_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 240800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 319200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_rfq_sourcing_redline_575th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-rfq-sourcing-redline-575th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
