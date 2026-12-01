@@ -39974,6 +39974,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_chargeback_ce30_1460th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceChargebackCe301460thPolicyInput,
+            evaluate_ecommerce_chargeback_ce30_1460th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_chargeback_ce30_1460th_policy(
+            EcommerceChargebackCe301460thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"],
+            "ecommerce_chargeback_ce30_1460th_test_200",
+        )
+
+        mutex = evaluate_ecommerce_chargeback_ce30_1460th_policy(
+            EcommerceChargebackCe301460thPolicyInput(
+                pre_dispute_rdr_ethoca_and_oms_cs_double_refund_race=True
+            )
+        )
+        self.assertEqual(mutex["status_code"], 422)
+        self.assertEqual(
+            mutex["decision"],
+            "PRE_DISPUTE_RDR_ETHOCA_AND_OMS_CS_DOUBLE_REFUND_BREACH",
+        )
+
+        ce30 = evaluate_ecommerce_chargeback_ce30_1460th_policy(
+            EcommerceChargebackCe301460thPolicyInput(
+                visa_10_4_dispute_missing_ce30_historical_2of4_match=True
+            )
+        )
+        self.assertEqual(ce30["status_code"], 403)
+        self.assertEqual(
+            ce30["decision"],
+            "VISA_10_4_DISPUTE_MISSING_CE30_HISTORICAL_2OF4_MATCH_VETO",
+        )
+
+        ev = evaluate_ecommerce_chargeback_ce30_1460th_policy(
+            EcommerceChargebackCe301460thPolicyInput(
+                negative_net_ev_blind_representment_or_vamp_ratio_breach=True
+            )
+        )
+        self.assertEqual(ev["status_code"], 451)
+        self.assertEqual(
+            ev["decision"],
+            "NEGATIVE_NET_EV_BLIND_REPRESENTMENT_OR_VAMP_RATIO_BREACH",
+        )
+
+        optim = evaluate_ecommerce_chargeback_ce30_1460th_policy(
+            EcommerceChargebackCe301460thPolicyInput(
+                quarterly_friendly_fraud_double_refund_and_fee_bleed_pool_usd=510000.0,
+                sub_100ms_rdr_mutex_ce30_2of4_and_net_ev_triage_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_chargeback_ce30_1460th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-chargeback-ce30-1460th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
