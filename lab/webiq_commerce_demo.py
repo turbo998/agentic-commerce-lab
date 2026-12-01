@@ -51691,6 +51691,82 @@ def evaluate_b2b_retail_vendor_otif_round480_policy(
     }
 
 
+@dataclass(frozen=True)
+class AgenticCommerce600thMasterPolicyInput:
+    quarterly_full_stack_wrong_buy_payment_fraud_and_erp_saga_pool_usd: float = 800000.0
+    stale_grounding_accessory_pollution_or_checkout_hash_drift: bool = False
+    in_chat_plaintext_yes_raw_pan_or_unscoped_multi_seller_token: bool = False
+    shared_admin_service_principal_obo_or_unreversed_erp_504_saga: bool = False
+    six_plane_webiq_fido2_spt_vic_and_4step_erp_saga_master_ready: bool = False
+
+
+def evaluate_agentic_commerce_600th_master_policy(
+    policy_input: AgenticCommerce600thMasterPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_full_stack_wrong_buy_payment_fraud_and_erp_saga_pool_usd
+        ),
+    )
+    if policy_input.shared_admin_service_principal_obo_or_unreversed_erp_504_saga:
+        return {
+            "status_code": 451,
+            "decision": "SHARED_SERVICE_PRINCIPAL_OBO_BREACH_OR_UNREVERSED_ERP_SAGA_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.in_chat_plaintext_yes_raw_pan_or_unscoped_multi_seller_token:
+        return {
+            "status_code": 403,
+            "decision": "IN_CHAT_YES_BYPASS_RAW_PAN_OR_UNSCOPED_MULTI_SELLER_TOKEN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stale_grounding_accessory_pollution_or_checkout_hash_drift:
+        return {
+            "status_code": 422,
+            "decision": "STALE_GROUNDING_ACCESSORY_POLLUTION_OR_CHECKOUT_HASH_DRIFT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.six_plane_webiq_fido2_spt_vic_and_4step_erp_saga_master_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SIX_PLANE_WEBIQ_FIDO2_SPT_VIC_AND_4STEP_ERP_SAGA_MASTER_CONFIRM",
+            "mandate_token": "agentic_commerce_600th_master_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AGENTIC_COMMERCE_600TH_MASTER_AUTHORIZED",
+        "mandate_token": "agentic_commerce_600th_master_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -70116,6 +70192,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agentic_commerce_600th_master_guard = {
+        "authorized_200": evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput()
+        ),
+        "stale_grounding_or_hash_drift_422": evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput(
+                stale_grounding_accessory_pollution_or_checkout_hash_drift=True
+            )
+        ),
+        "plaintext_yes_raw_pan_or_unscoped_token_403": evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput(
+                in_chat_plaintext_yes_raw_pan_or_unscoped_multi_seller_token=True
+            )
+        ),
+        "obo_rls_or_unreversed_erp_saga_451": evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput(
+                shared_admin_service_principal_obo_or_unreversed_erp_504_saga=True
+            )
+        ),
+        "six_plane_master_600th_guide_409": evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput(
+                six_plane_webiq_fido2_spt_vic_and_4step_erp_saga_master_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -70725,6 +70827,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "otel_pci_redaction_gdpr_1475th_guard": otel_pci_redaction_gdpr_1475th_guard,
         "sales_tax_vat_nexus_70th_p6_guard": sales_tax_vat_nexus_70th_p6_guard,
         "b2b_retail_vendor_otif_round480_guard": b2b_retail_vendor_otif_round480_guard,
+        "agentic_commerce_600th_master_guard": agentic_commerce_600th_master_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -101435,6 +101538,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="otf480-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PRE_SHIP_AS2_MDN_EDI214_POD_DISPUTE_AND_ASC606_COOP_CONFIRM · Mandate: b2b_retail_vendor_otif_round480_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agentic-commerce-600th-master-sandbox" style="margin-top:12px;border-color:#fbbf24;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业智能体商业全栈参考架构与平台/支付/搜索接地全景选型总纲 (Web IQ / Sonar / Exa × Cart FSM × Stripe SPT / Visa VIC / MC / VCN × Copilot Studio / Foundry LangGraph / SAP Saga) 沙盒（🏆 历史性全库第 600 篇双语决策指南重大里程碑！）</div>
+            <div class="finops-sub">Round 481 (🏆 Historic 600th Bilingual SA Decision Guide Major Milestone! · SVG #924 · Sandbox #374 · Test #1,478) · 85/15 双阶商业接地 + 结账前 /v3/browse 强验 14位 GTIN 与尺码 ATP + 唤醒重验 SHA-256 checkout_hash (HTTP 422) + 废除聊天纯文本 "YES" 强制带外 W3C FIDO2 SPC 硬件签名与 1店1受限子令牌及 CIT-to-MIT 15位 Trace 链 (HTTP 403) + 全链路透传 Entra ID OBO + 跨 ERP 四步幂等下单 (Simulate-&gt;Hold-&gt;BSTKD-&gt;Capture/&lt;5s 0420 冲正) (HTTP 451) + 全栈净省 44% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="mst600-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度全栈缓存旧价/配件买错货、聊天框注入盗刷/多店串刷、ERP 504 吞钱无单与公网推理空耗总风险池 ($)
+            <input type="number" id="mst600-gross-input" value="800000" min="10000" step="10000" oninput="recalcAgenticCommerce600thMasterSandbox()" />
+          </label>
+          <label>第一层：85/15 双阶实时网页接地 (/v3/browse GTIN-14 + ZIP ATP) 与五态购物车 checkout_hash 门禁
+            <select id="mst600-grd-select" onchange="recalcAgenticCommerce600thMasterSandbox()">
+              <option value="pass">85/15 漏斗 + /v3/browse 强验 liveCrawlSucceeded 与 14位 GTIN/尺码 ATP，且唤醒重验 checkout_hash 零漂移 (合规)</option>
+              <option value="block_422">拿 24h 缓存旧价或把 $12 手机壳当 $1,199 手机拍下，或审批等待期价格跳变未重验 checkout_hash (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>第二层：带外 W3C FIDO2 SPC 硬件签名 (叠 &gt;$5k Entra SOD) 与五大支付协议 1店1受限子令牌门禁
+            <select id="mst600-pay-select" onchange="recalcAgenticCommerce600thMasterSandbox()">
+              <option value="pass">严禁聊天文本 "YES"，强制带外 FIDO2 SPC 签名 + 1店1子令牌 (MID+Cap+900s) + CIT 绑 15位 Trace ID (安全)</option>
+              <option value="block_403">提示词注入伪造聊天框 "YES" 盗刷、暴露明文 16位 PAN，或多商户拼单共用单一无上限支付令牌 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>第三层：前店后厂 Entra ID OBO 权限透传与跨 ERP 四步幂等补偿 Saga (&lt;5s 0420 冲正) 门禁
+            <select id="mst600-erp-select" onchange="recalcAgenticCommerce600thMasterSandbox()">
+              <option value="pass">全链路透传用户 OBO 令牌，且执行 Simulate-&gt;Pre-Auth-&gt;回读 BSTKD-&gt;Capture/失败 &lt;5s 0420 冲正 (合规)</option>
+              <option value="block_451">连接器共用管理员密钥越权泄露底价，或 SAP 504 超时盲目重发 POST 建双份单 / 失败不退预授权 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>第 600 篇全栈六平面 (6-Plane) 确定性控制面状态机
+            <select id="mst600-opt-select" onchange="recalcAgenticCommerce600thMasterSandbox()">
+              <option value="enabled" selected>启用 85/15 实时接地 + FIDO2 受限令牌 + 4步跨 ERP 幂等 Saga (-44% 全栈风控与 TCO 损耗 / HTTP 409)</option>
+              <option value="disabled">传统单层提示词直连支付与 ERP 裸奔基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度全栈买错、盗刷与掉单总风险池</div>
+            <div class="finops-kpi-val" id="mst600-gross-kpi">$800,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">全栈六平面介入后净运行与风控总成本</div>
+            <div class="finops-kpi-val" id="mst600-net-kpi">$448,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度全栈净省资损与 TCO 优化收益</div>
+            <div class="finops-kpi-val" id="mst600-savings-kpi" style="color:#fde68a;">$352,000</div>
+          </div>
+        </div>
+        <div id="mst600-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(251,191,36,0.6);color:#fde68a;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SIX_PLANE_WEBIQ_FIDO2_SPT_VIC_AND_4STEP_ERP_SAGA_MASTER_CONFIRM · Mandate: agentic_commerce_600th_master_optim_409
         </div>
       </div>
 
@@ -140895,6 +141054,79 @@ function recalcB2bRetailVendorOtifRound480Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_RETAIL_VENDOR_OTIF_AND_EDI812_AUTHORIZED · Mandate: b2b_retail_vendor_otif_round480_200';
+}}
+
+function recalcAgenticCommerce600thMasterSandbox() {{
+  const grossInput = document.getElementById('mst600-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '800000'));
+  const grdGate = document.getElementById('mst600-grd-select').value;
+  const payGate = document.getElementById('mst600-pay-select').value;
+  const erpGate = document.getElementById('mst600-erp-select').value;
+  const optMode = document.getElementById('mst600-opt-select').value;
+
+  const grossKpi = document.getElementById('mst600-gross-kpi');
+  const netKpi = document.getElementById('mst600-net-kpi');
+  const savingsKpi = document.getElementById('mst600-savings-kpi');
+  const statusKpi = document.getElementById('mst600-status-kpi');
+  const banner = document.getElementById('mst600-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (erpGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 SHARED_SERVICE_PRINCIPAL_OBO_BREACH_OR_UNREVERSED_ERP_SAGA_BREACH · Mandate: null';
+    return;
+  }}
+  if (payGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 IN_CHAT_YES_BYPASS_RAW_PAN_OR_UNSCOPED_MULTI_SELLER_TOKEN_VETO · Mandate: null';
+    return;
+  }}
+  if (grdGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STALE_GROUNDING_ACCESSORY_POLLUTION_OR_CHECKOUT_HASH_DRIFT_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#fde68a';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(251, 191, 36, 0.6)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 409 SIX_PLANE_WEBIQ_FIDO2_SPT_VIC_AND_4STEP_ERP_SAGA_MASTER_CONFIRM · Mandate: agentic_commerce_600th_master_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AGENTIC_COMMERCE_600TH_MASTER_AUTHORIZED · Mandate: agentic_commerce_600th_master_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

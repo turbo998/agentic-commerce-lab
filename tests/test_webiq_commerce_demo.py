@@ -41181,6 +41181,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agentic_commerce_600th_master_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgenticCommerce600thMasterPolicyInput,
+            evaluate_agentic_commerce_600th_master_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "agentic_commerce_600th_master_200"
+        )
+
+        grd = evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput(
+                stale_grounding_accessory_pollution_or_checkout_hash_drift=True
+            )
+        )
+        self.assertEqual(grd["status_code"], 422)
+        self.assertEqual(
+            grd["decision"],
+            "STALE_GROUNDING_ACCESSORY_POLLUTION_OR_CHECKOUT_HASH_DRIFT_BREACH",
+        )
+
+        pay = evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput(
+                in_chat_plaintext_yes_raw_pan_or_unscoped_multi_seller_token=True
+            )
+        )
+        self.assertEqual(pay["status_code"], 403)
+        self.assertEqual(
+            pay["decision"],
+            "IN_CHAT_YES_BYPASS_RAW_PAN_OR_UNSCOPED_MULTI_SELLER_TOKEN_VETO",
+        )
+
+        erp = evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput(
+                shared_admin_service_principal_obo_or_unreversed_erp_504_saga=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "SHARED_SERVICE_PRINCIPAL_OBO_BREACH_OR_UNREVERSED_ERP_SAGA_BREACH",
+        )
+
+        optim = evaluate_agentic_commerce_600th_master_policy(
+            AgenticCommerce600thMasterPolicyInput(
+                quarterly_full_stack_wrong_buy_payment_fraud_and_erp_saga_pool_usd=800000.0,
+                six_plane_webiq_fido2_spt_vic_and_4step_erp_saga_master_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 352000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 448000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agentic_commerce_600th_master_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agentic-commerce-600th-master-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
