@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg914" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr914" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh914" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg914)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh914)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr914)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="18" font-weight="700">Retail Dynamic Pricing, Competitor Price-Match &amp; MAP Guard (🏆 590th Guide Milestone! · SVG #914)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Competera / PROS vs. Prisync + Web IQ vs. Feedvisor vs. Shopify Functions · COGS Floor, Brand MAP Lock &amp; EU Omnibus 30d Rule</text>
+  <rect x="968" y="32" width="192" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1064" y="50" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="700">590TH GUIDE MILESTONE</text>
+  <text x="1064" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">-43% Repricing Margin Loss</text>
+
+  <!-- Left Column: Dynamic Pricing & Price-Match Failure Modes -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh914)"/>
+  <text x="42" y="128" fill="#fde68a" font-size="14.5" font-weight="700">1. Repricing &amp; Price-Match Failure Vectors</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why naive repricers &amp; chat price-match bleed profit</text>
+
+  <rect x="40" y="162" width="324" height="104" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. Algorithmic Price-War &amp; OOS Bait Spiral</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Two bots undercut each other by $0.05 every 60s</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">• Competitor posts $49 bait price on OOS SKU</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Repricer drops 5,000 in-stock units below COGS</text>
+  <text x="54" y="251" fill="#fbbf24" font-size="11" font-weight="700">• Guard: In-Stock 1P + COGS*1.12 Floor (422)</text>
+
+  <rect x="40" y="278" width="324" height="112" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="299" fill="#fca5a5" font-size="12.5" font-weight="700">B. Brand MAP Breach &amp; Fake Screenshot Match</text>
+  <text x="54" y="317" fill="#cbd5e1" font-size="11">• Public PDP drops $1 below Dyson/Sony MAP floor</text>
+  <text x="54" y="333" fill="#cbd5e1" font-size="11">  -&gt; Brand revokes authorized reseller supply</text>
+  <text x="54" y="349" fill="#cbd5e1" font-size="11">• Buyer uploads F12-edited HTML screenshot to</text>
+  <text x="54" y="365" fill="#cbd5e1" font-size="11">  claim 40% chat price-match refund</text>
+  <text x="54" y="381" fill="#f87171" font-size="11" font-weight="700">• Guard: MAP Gate + Live DOM GTIN Check (403)</text>
+
+  <rect x="40" y="402" width="324" height="104" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="423" fill="#f9a8d4" font-size="12.5" font-weight="700">C. EU Omnibus 30-Day &amp; Anti-Gouging Breach</text>
+  <text x="54" y="441" fill="#cbd5e1" font-size="11">• Agent inflates "Was $200" anchor for 48h before</text>
+  <text x="54" y="457" fill="#cbd5e1" font-size="11">  Black Friday (violates EU Omnibus Art. 6a)</text>
+  <text x="54" y="473" fill="#cbd5e1" font-size="11">• Emergency weather surge spikes water/batteries</text>
+  <text x="54" y="491" fill="#f472b6" font-size="11" font-weight="700">• Guard: 30d Lowest Ledger &amp; +10% Cap (451)</text>
+
+  <!-- Center Column: Deterministic Pricing & MAP Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh914)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic Pricing &amp; Price-Match Guard</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">COGS/MAP floor + Live Web IQ DOM check + 30d anchor</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: In-Stock Competitor Filter &amp; COGS*1.12 Floor</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Ignore OOS, clearance, or unauthorized 3P sellers</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Enforce Price &gt;= Unit_COGS * 1.12 &amp; Max_Drop &lt;= 8%/d</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Circuit-break algorithmic death spirals (Else 422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: Brand MAP Lock &amp; Live URL Price-Match Verify</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Public PDP/Feed Price &gt;= Brand_MAP (or In-Cart Hidden)</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Reject screenshots; fetch live URL via Web IQ + GTIN-14</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• Require exact model, 1P allowlist &amp; local ZIP stock (403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: EU Omnibus 30d Anchor &amp; Anti-Gouging Cap</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Strikethrough Anchor == MIN(Price_Ledger[T-30d : T])</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Essential SKU surge capped at &lt;= +10% in emergencies</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Block fake strikethrough &amp; price gouging (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Margin-Optimal Repricing Execution (409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• +14% gross profit lift &amp; -43% price-match/MAP loss</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: retail_dynamic_pricing_map_590th_optim_409</text>
+
+  <!-- Right Column: 4-Platform Architecture Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh914)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. Dynamic Pricing &amp; Price-Match Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Matching catalog scale &amp; channel to pricing engine</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#bae6fd" font-size="12" font-weight="700">1. Competera / PROS AI Price Optimization</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: 100k+ SKU omnichannel retail &amp; grocery</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Cross-elasticity &amp; KVIs margin guards</text>
+  <text x="850" y="228" fill="#93c5fd" font-size="10.5">• Cost: $60k–$220k+/yr enterprise subscription</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#a7f3d0" font-size="12" font-weight="700">2. Intelligence Node / Prisync + Web IQ</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Real-time competitor price-match chat</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Exact GTIN/UPC live DOM stock check</text>
+  <text x="850" y="318" fill="#6ee7b7" font-size="10.5">• Cost: $12k–$75k/yr + Web IQ grounding calls</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Feedvisor / Boomerang (Marketplace Buy-Box)</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Amazon / Walmart 3P Buy-Box repricing</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: FBA fee-aware floor &amp; spiral breaker</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: $18k–$65k/yr (% of managed GMV)</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Shopify Plus Functions + Omnibus Ledger</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: D2C brands needing MAP &amp; EU Omnibus</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: In-cart hidden MAP promo + 30d history</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: Included in Shopify Plus ($2,300+/mo)</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Dynamic Pricing, MAP Lock &amp; EU Omnibus State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 SPIRAL_OR_COGS_BREACH</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Repricer follows OOS bait or drops</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">price below Unit_COGS * 1.12 floor.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 MAP_OR_FAKE_MATCH_VETO</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Public PDP breaches Brand MAP floor</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">or unverified screenshot price-match.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 OMNIBUS_30D_BREACH</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Strikethrough exceeds 30d lowest price</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">(EU Omnibus) or emergency gouging.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 DYNAMIC_PRICE_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">COGS/MAP floor + Live GTIN match +</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">30d Omnibus ledger (-43% / $232.2k).</text>
+</svg>

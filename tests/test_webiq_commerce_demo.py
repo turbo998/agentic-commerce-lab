@@ -40511,6 +40511,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_dynamic_pricing_map_590th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailDynamicPricingMap590thPolicyInput,
+            evaluate_retail_dynamic_pricing_map_590th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_retail_dynamic_pricing_map_590th_policy(
+            RetailDynamicPricingMap590thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "retail_dynamic_pricing_map_590th_200"
+        )
+
+        cog = evaluate_retail_dynamic_pricing_map_590th_policy(
+            RetailDynamicPricingMap590thPolicyInput(
+                algorithmic_price_spiral_oos_bait_or_cogs_floor_breach=True
+            )
+        )
+        self.assertEqual(cog["status_code"], 422)
+        self.assertEqual(
+            cog["decision"],
+            "ALGORITHMIC_PRICE_SPIRAL_OR_COGS_FLOOR_BREACH",
+        )
+
+        map_v = evaluate_retail_dynamic_pricing_map_590th_policy(
+            RetailDynamicPricingMap590thPolicyInput(
+                public_pdp_brand_map_breach_or_screenshot_price_match_spoof=True
+            )
+        )
+        self.assertEqual(map_v["status_code"], 403)
+        self.assertEqual(
+            map_v["decision"],
+            "BRAND_MAP_PUBLIC_VIOLATION_OR_UNVERIFIED_PRICE_MATCH_VETO",
+        )
+
+        omn = evaluate_retail_dynamic_pricing_map_590th_policy(
+            RetailDynamicPricingMap590thPolicyInput(
+                eu_omnibus_30d_strikethrough_or_emergency_surge_gouging_breach=True
+            )
+        )
+        self.assertEqual(omn["status_code"], 451)
+        self.assertEqual(
+            omn["decision"],
+            "EU_OMNIBUS_30D_STRIKETHROUGH_OR_SURGE_GOUGING_BREACH",
+        )
+
+        optim = evaluate_retail_dynamic_pricing_map_590th_policy(
+            RetailDynamicPricingMap590thPolicyInput(
+                quarterly_price_spiral_map_breach_and_fake_match_pool_usd=540000.0,
+                in_stock_1p_cogs_map_floor_live_dom_match_and_30d_ledger_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 232200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 307800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_dynamic_pricing_map_590th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-dynamic-pricing-map-590th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
