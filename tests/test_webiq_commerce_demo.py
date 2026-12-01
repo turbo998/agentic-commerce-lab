@@ -40243,6 +40243,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_omnichannel_dom_bopis_360th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OmnichannelDomBopis360thPolicyInput,
+            evaluate_omnichannel_dom_bopis_360th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_omnichannel_dom_bopis_360th_policy(
+            OmnichannelDomBopis360thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "omnichannel_dom_bopis_360th_sandbox_200"
+        )
+
+        buf = evaluate_omnichannel_dom_bopis_360th_policy(
+            OmnichannelDomBopis360thPolicyInput(
+                sales_floor_phantom_inventory_or_missing_safety_buffer=True
+            )
+        )
+        self.assertEqual(buf["status_code"], 422)
+        self.assertEqual(
+            buf["decision"],
+            "SALES_FLOOR_PHANTOM_INVENTORY_OR_MISSING_SAFETY_BUFFER_BREACH",
+        )
+
+        totp = evaluate_omnichannel_dom_bopis_360th_policy(
+            OmnichannelDomBopis360thPolicyInput(
+                pre_pickup_early_capture_or_static_qr_mule_takeover=True
+            )
+        )
+        self.assertEqual(totp["status_code"], 403)
+        self.assertEqual(
+            totp["decision"],
+            "PRE_PICKUP_EARLY_CAPTURE_OR_STATIC_QR_MULE_TAKEOVER_VETO",
+        )
+
+        spl = evaluate_omnichannel_dom_bopis_360th_policy(
+            OmnichannelDomBopis360thPolicyInput(
+                excessive_sfs_split_parcel_bleed_or_boris_store_penalty=True
+            )
+        )
+        self.assertEqual(spl["status_code"], 451)
+        self.assertEqual(
+            spl["decision"],
+            "EXCESSIVE_SFS_SPLIT_PARCEL_BLEED_OR_BORIS_STORE_PENALTY_BREACH",
+        )
+
+        optim = evaluate_omnichannel_dom_bopis_360th_policy(
+            OmnichannelDomBopis360thPolicyInput(
+                quarterly_short_pick_mule_fraud_and_split_freight_pool_usd=520000.0,
+                backroom_rfid_buffer_totp_pickup_and_profit_dom_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("omnichannel_dom_bopis_360th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "omnichannel-dom-bopis-sfs-360th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
