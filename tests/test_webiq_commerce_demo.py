@@ -39570,6 +39570,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_cs_rma_900th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderCsRma900thPolicyInput,
+            evaluate_cross_border_cs_rma_900th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_cross_border_cs_rma_900th_policy(
+            CrossBorderCsRma900thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"],
+            "cross_border_cs_rma_900th_svg_350th_sandbox_200",
+        )
+
+        wms = evaluate_cross_border_cs_rma_900th_policy(
+            CrossBorderCsRma900thPolicyInput(
+                wms_manifested_race_or_in_transit_cash_refund_attempt=True
+            )
+        )
+        self.assertEqual(wms["status_code"], 422)
+        self.assertEqual(
+            wms["decision"],
+            "WMS_MANIFESTED_RACE_CONDITION_OR_IN_TRANSIT_CASH_REFUND_BREACH",
+        )
+
+        wt = evaluate_cross_border_cs_rma_900th_policy(
+            CrossBorderCsRma900thPolicyInput(
+                carrier_scale_weight_ftid_mismatch_or_keep_it_par_exceeded=True
+            )
+        )
+        self.assertEqual(wt["status_code"], 403)
+        self.assertEqual(
+            wt["decision"],
+            "CARRIER_SCALE_WEIGHT_FTID_MISMATCH_OR_KEEP_IT_QUOTA_VETO",
+        )
+
+        led = evaluate_cross_border_cs_rma_900th_policy(
+            CrossBorderCsRma900thPolicyInput(
+                bonus_exchange_cashout_arbitrage_or_unlinked_duty_drawback=True
+            )
+        )
+        self.assertEqual(led["status_code"], 451)
+        self.assertEqual(
+            led["decision"],
+            "BONUS_EXCHANGE_CASH_OUT_ARBITRAGE_OR_UNLINKED_DUTY_DRAWBACK_BREACH",
+        )
+
+        optim = evaluate_cross_border_cs_rma_900th_policy(
+            CrossBorderCsRma900thPolicyInput(
+                quarterly_wms_double_loss_ftid_fraud_and_refund_bleed_pool_usd=490000.0,
+                sync_wms_pick_lock_scale_weight_and_split_exchange_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_cs_rma_900th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-cs-rma-350th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
