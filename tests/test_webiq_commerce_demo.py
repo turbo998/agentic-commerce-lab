@@ -40578,6 +40578,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_media_rmn_iroas_915th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailMediaRmnIroas915thPolicyInput,
+            evaluate_retail_media_rmn_iroas_915th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_retail_media_rmn_iroas_915th_policy(
+            RetailMediaRmnIroas915thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "retail_media_rmn_iroas_915th_200"
+        )
+
+        atp = evaluate_retail_media_rmn_iroas_915th_policy(
+            RetailMediaRmnIroas915thPolicyInput(
+                regional_oos_buybox_loss_or_below_breakeven_margin_roas=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "OOS_BUYBOX_LOSS_OR_BELOW_BREAKEVEN_ROAS_BREACH",
+        )
+
+        iro = evaluate_retail_media_rmn_iroas_915th_policy(
+            RetailMediaRmnIroas915thPolicyInput(
+                organic_repeat_cannibalization_low_iroas_or_bot_sivt_clicks=True
+            )
+        )
+        self.assertEqual(iro["status_code"], 403)
+        self.assertEqual(
+            iro["decision"],
+            "ORGANIC_CANNIBALIZATION_LOW_IROAS_OR_BOT_SIVT_VETO",
+        )
+
+        ftc = evaluate_retail_media_rmn_iroas_915th_policy(
+            RetailMediaRmnIroas915thPolicyInput(
+                low_semantic_relevance_or_missing_ftc_dsa_sponsored_badge=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 451)
+        self.assertEqual(
+            ftc["decision"],
+            "SEMANTIC_RELEVANCE_FLOOR_OR_FTC_DSA_DISCLOSURE_BREACH",
+        )
+
+        optim = evaluate_retail_media_rmn_iroas_915th_policy(
+            RetailMediaRmnIroas915thPolicyInput(
+                quarterly_rmn_oos_waste_organic_cannibalization_and_sivt_pool_usd=570000.0,
+                regional_atp_buybox_lock_holdout_iroas_and_ftc_dsa_badge_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 245100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 324900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_media_rmn_iroas_915th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-media-rmn-iroas-915th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
