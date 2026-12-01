@@ -40444,6 +40444,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_bnpl_b2b_trade_credit_round470_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            BnplB2bTradeCreditRound470PolicyInput,
+            evaluate_bnpl_b2b_trade_credit_round470_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "bnpl_b2b_trade_credit_round470_200"
+        )
+
+        mdr = evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput(
+                subsidized_zero_apr_bnpl_mdr_basket_margin_breach=True
+            )
+        )
+        self.assertEqual(mdr["status_code"], 422)
+        self.assertEqual(
+            mdr["decision"],
+            "BNPL_MDR_CART_MARGIN_FLOOR_BREACH",
+        )
+
+        rma = evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput(
+                unadjusted_loan_principal_on_rma_or_b2b_kyb_bustout=True
+            )
+        )
+        self.assertEqual(rma["status_code"], 403)
+        self.assertEqual(
+            rma["decision"],
+            "LOAN_PRINCIPAL_RMA_DESYNC_OR_B2B_KYB_BUSTOUT_VETO",
+        )
+
+        reg = evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput(
+                cfpb_reg_z_tila_disclosure_or_dispute_autodebit_breach=True
+            )
+        )
+        self.assertEqual(reg["status_code"], 451)
+        self.assertEqual(
+            reg["decision"],
+            "CFPB_REG_Z_TILA_DISCLOSURE_OR_DISPUTE_AUTODEBIT_BREACH",
+        )
+
+        optim = evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput(
+                quarterly_bnpl_mdr_erosion_rma_principal_desync_and_bustout_pool_usd=520000.0,
+                margin_adaptive_apr_principal_first_rma_and_non_recourse_kyb_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("bnpl_b2b_trade_credit_round470_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "bnpl-b2b-trade-credit-round470-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

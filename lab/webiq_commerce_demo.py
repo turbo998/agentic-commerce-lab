@@ -50853,6 +50853,84 @@ def evaluate_retail_loyalty_coupon_stacking_policy(
     }
 
 
+@dataclass(frozen=True)
+class BnplB2bTradeCreditRound470PolicyInput:
+    quarterly_bnpl_mdr_erosion_rma_principal_desync_and_bustout_pool_usd: float = (
+        520000.0
+    )
+    subsidized_zero_apr_bnpl_mdr_basket_margin_breach: bool = False
+    unadjusted_loan_principal_on_rma_or_b2b_kyb_bustout: bool = False
+    cfpb_reg_z_tila_disclosure_or_dispute_autodebit_breach: bool = False
+    margin_adaptive_apr_principal_first_rma_and_non_recourse_kyb_ready: bool = False
+
+
+def evaluate_bnpl_b2b_trade_credit_round470_policy(
+    policy_input: BnplB2bTradeCreditRound470PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_bnpl_mdr_erosion_rma_principal_desync_and_bustout_pool_usd
+        ),
+    )
+    if policy_input.cfpb_reg_z_tila_disclosure_or_dispute_autodebit_breach:
+        return {
+            "status_code": 451,
+            "decision": "CFPB_REG_Z_TILA_DISCLOSURE_OR_DISPUTE_AUTODEBIT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unadjusted_loan_principal_on_rma_or_b2b_kyb_bustout:
+        return {
+            "status_code": 403,
+            "decision": "LOAN_PRINCIPAL_RMA_DESYNC_OR_B2B_KYB_BUSTOUT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.subsidized_zero_apr_bnpl_mdr_basket_margin_breach:
+        return {
+            "status_code": 422,
+            "decision": "BNPL_MDR_CART_MARGIN_FLOOR_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.margin_adaptive_apr_principal_first_rma_and_non_recourse_kyb_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "MARGIN_ADAPTIVE_APR_PRINCIPAL_FIRST_RMA_AND_NON_RECOURSE_KYB_CONFIRM",
+            "mandate_token": "bnpl_b2b_trade_credit_round470_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_BNPL_AND_B2B_TRADE_CREDIT_AUTHORIZED",
+        "mandate_token": "bnpl_b2b_trade_credit_round470_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -68992,6 +69070,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    bnpl_b2b_trade_credit_round470_guard = {
+        "authorized_200": evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput()
+        ),
+        "bnpl_mdr_margin_floor_422": evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput(
+                subsidized_zero_apr_bnpl_mdr_basket_margin_breach=True
+            )
+        ),
+        "loan_principal_rma_or_kyb_bustout_403": evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput(
+                unadjusted_loan_principal_on_rma_or_b2b_kyb_bustout=True
+            )
+        ),
+        "cfpb_reg_z_disclosure_or_dispute_451": evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput(
+                cfpb_reg_z_tila_disclosure_or_dispute_autodebit_breach=True
+            )
+        ),
+        "margin_adaptive_principal_rma_kyb_round470_409": evaluate_bnpl_b2b_trade_credit_round470_policy(
+            BnplB2bTradeCreditRound470PolicyInput(
+                margin_adaptive_apr_principal_first_rma_and_non_recourse_kyb_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -69590,6 +69694,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "omnichannel_dom_bopis_360th_guard": omnichannel_dom_bopis_360th_guard,
         "corporate_spend_vcn_1465th_guard": corporate_spend_vcn_1465th_guard,
         "retail_loyalty_coupon_stacking_guard": retail_loyalty_coupon_stacking_guard,
+        "bnpl_b2b_trade_credit_round470_guard": bnpl_b2b_trade_credit_round470_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -99684,6 +99789,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="loy469-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 EXCLUSIVITY_DAG_PENDING_ESCROW_AND_NET_REFUND_CLAWBACK_CONFIRM · Mandate: retail_loyalty_coupon_stacking_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="bnpl-b2b-trade-credit-round470-sandbox" style="margin-top:12px;border-color:#ec4899;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 电商先买后付 (BNPL)、企业采购账期授信 (B2B Net-Terms) 与混合分期路由 (Affirm / Klarna vs. Balance / Slope / Hokodo vs. Stripe vs. Adyen) 沙盒（🏆 第 470 轮研究重大里程碑！）</div>
+            <div class="finops-sub">Round 470 (🏆 Round 470 Major Milestone! · #589 · SVG #913 · Sandbox #363 · Test #1,467) · 购物车扣除 BNPL MDR 后净毛利 &gt;=15% 才开放商户贴息 0% APR 否则切买家付息或 ACH (HTTP 422) + 部分退货强制优先冲减未还贷款本金 (/adjust_principal) 防现金多退与 B2B 四要素 KYB 无追索权保理锁 (HTTP 403) + CFPB Reg Z / TILA 贷前披露哈希存证与争议期 &lt;1s 秒级暂停分期代扣 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="bnpl470-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度低毛利单品免息贴息 (6%–10% MDR) 穿底、Pay-in-4 部分退货未冲本金多退现金与 B2B 空壳公司骗贷风险池 ($)
+            <input type="number" id="bnpl470-gross-input" value="520000" min="10000" step="5000" oninput="recalcBnplB2bTradeCreditRound470Sandbox()" />
+          </label>
+          <label>购物车扣除 BNPL MDR 后贡献毛利底线 (&gt;=15%) 与三级自适应 APR 贴息路由门禁
+            <select id="bnpl470-mdr-select" onchange="recalcBnplB2bTradeCreditRound470Sandbox()">
+              <option value="pass">扣除 BNPL MDR 后净毛利 &gt;=15%，低毛利标品自动切买家付息 APR 或 ACH 直付 (合规)</option>
+              <option value="block_422">在 9% 毛利笔记本电脑上开放 8.5% MDR 的 12 期商户贴息 0% APR 导致单台净利仅剩 0.5% (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>Pay-in-4 部分退货优先冲减未还本金 (/adjust_principal) 与 B2B 四要素 KYB 无追索保理门禁
+            <select id="bnpl470-rma-select" onchange="recalcBnplB2bTradeCreditRound470Sandbox()">
+              <option value="pass">退货优先冲减未到期分期本金，且 B2B Net-60 经 DUNS+银行流水核验由保理商 100% 无追索承保 (安全)</option>
+              <option value="block_403">首付 $150 买 $600 后退货 $450 却未冲本金直接退现，或向刚注册空壳 LLC 裸放 $25k 账期被跑路 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>CFPB Regulation Z / TILA 标准化贷前费率披露哈希与售后争议期秒级冻结分期代扣门禁
+            <select id="bnpl470-reg-select" onchange="recalcBnplB2bTradeCreditRound470Sandbox()">
+              <option value="pass">放款前存证 TILA Schumer Box 确认哈希，且发生未收到货/质量争议 &lt;1s 自动冻结分期代扣 (合规)</option>
+              <option value="block_451">对话式结账未展示 CFPB Reg Z 法定分期披露框，或在退货争议调查期间继续强扣买家分期款 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>毛利自适应 APR + 本金优先冲销 + 无追索保理状态机
+            <select id="bnpl470-opt-select" onchange="recalcBnplB2bTradeCreditRound470Sandbox()">
+              <option value="enabled" selected>启用毛利自适应 APR + 本金优先冲减 + 无追索 KYB 保理 (-43% 贴息穿底与违约损耗 / HTTP 409)</option>
+              <option value="disabled">传统全品类一刀切免息分期与自担风险赊销基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度分期贴息穿底与账期坏账风险池</div>
+            <div class="finops-kpi-val" id="bnpl470-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净分期与保理成本</div>
+            <div class="finops-kpi-val" id="bnpl470-net-kpi">$296,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省贴息损耗与坏账拦截收益</div>
+            <div class="finops-kpi-val" id="bnpl470-savings-kpi" style="color:#6ee7b7;">$223,600</div>
+          </div>
+        </div>
+        <div id="bnpl470-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 MARGIN_ADAPTIVE_APR_PRINCIPAL_FIRST_RMA_AND_NON_RECOURSE_KYB_CONFIRM · Mandate: bnpl_b2b_trade_credit_round470_optim_409
         </div>
       </div>
 
@@ -138341,6 +138502,79 @@ function recalcRetailLoyaltyCouponStackingSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_LOYALTY_AND_COUPON_STACKING_AUTHORIZED · Mandate: retail_loyalty_coupon_stacking_200';
+}}
+
+function recalcBnplB2bTradeCreditRound470Sandbox() {{
+  const grossInput = document.getElementById('bnpl470-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const mdrGate = document.getElementById('bnpl470-mdr-select').value;
+  const rmaGate = document.getElementById('bnpl470-rma-select').value;
+  const regGate = document.getElementById('bnpl470-reg-select').value;
+  const optMode = document.getElementById('bnpl470-opt-select').value;
+
+  const grossKpi = document.getElementById('bnpl470-gross-kpi');
+  const netKpi = document.getElementById('bnpl470-net-kpi');
+  const savingsKpi = document.getElementById('bnpl470-savings-kpi');
+  const statusKpi = document.getElementById('bnpl470-status-kpi');
+  const banner = document.getElementById('bnpl470-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (regGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 CFPB_REG_Z_TILA_DISCLOSURE_OR_DISPUTE_AUTODEBIT_BREACH · Mandate: null';
+    return;
+  }}
+  if (rmaGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 LOAN_PRINCIPAL_RMA_DESYNC_OR_B2B_KYB_BUSTOUT_VETO · Mandate: null';
+    return;
+  }}
+  if (mdrGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 BNPL_MDR_CART_MARGIN_FLOOR_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 MARGIN_ADAPTIVE_APR_PRINCIPAL_FIRST_RMA_AND_NON_RECOURSE_KYB_CONFIRM · Mandate: bnpl_b2b_trade_credit_round470_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_BNPL_AND_B2B_TRADE_CREDIT_AUTHORIZED · Mandate: bnpl_b2b_trade_credit_round470_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
