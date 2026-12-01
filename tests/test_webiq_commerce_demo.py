@@ -40712,6 +40712,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_saas_pls_domain_rollup_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bSaasPlsDomainRollupPolicyInput,
+            evaluate_b2b_saas_pls_domain_rollup_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_saas_pls_domain_rollup_200"
+        )
+
+        crd = evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput(
+                unmerged_child_credit_cards_or_missing_proration_rollup=True
+            )
+        )
+        self.assertEqual(crd["status_code"], 422)
+        self.assertEqual(
+            crd["decision"],
+            "UNMERGED_CHILD_CARDS_OR_MISSING_PRORATION_ROLLUP_BREACH",
+        )
+
+        pro = evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput(
+                deal_room_self_serve_coupon_cannibalization_or_duns_collision=True
+            )
+        )
+        self.assertEqual(pro["status_code"], 403)
+        self.assertEqual(
+            pro["decision"],
+            "DEAL_ROOM_PROMO_CANNIBALIZATION_OR_PQA_TERRITORY_COLLISION_VETO",
+        )
+
+        acl = evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput(
+                flat_workspace_merge_rbac_leak_or_unverified_eu_vies_vat=True
+            )
+        )
+        self.assertEqual(acl["status_code"], 451)
+        self.assertEqual(
+            acl["decision"],
+            "FLAT_MERGE_RBAC_LEAK_OR_UNVERIFIED_EU_VIES_VAT_BREACH",
+        )
+
+        optim = evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput(
+                quarterly_child_card_double_bill_deal_promo_and_rbac_leak_pool_usd=490000.0,
+                atomic_child_proration_duns_deal_shield_and_parent_child_acl_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 205800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 284200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_saas_pls_domain_rollup_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-saas-pls-domain-rollup-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

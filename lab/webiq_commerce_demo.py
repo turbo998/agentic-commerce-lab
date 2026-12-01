@@ -51159,6 +51159,82 @@ def evaluate_saas_procurement_harvest_1470th_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bSaasPlsDomainRollupPolicyInput:
+    quarterly_child_card_double_bill_deal_promo_and_rbac_leak_pool_usd: float = 490000.0
+    unmerged_child_credit_cards_or_missing_proration_rollup: bool = False
+    deal_room_self_serve_coupon_cannibalization_or_duns_collision: bool = False
+    flat_workspace_merge_rbac_leak_or_unverified_eu_vies_vat: bool = False
+    atomic_child_proration_duns_deal_shield_and_parent_child_acl_ready: bool = False
+
+
+def evaluate_b2b_saas_pls_domain_rollup_policy(
+    policy_input: B2bSaasPlsDomainRollupPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_child_card_double_bill_deal_promo_and_rbac_leak_pool_usd
+        ),
+    )
+    if policy_input.flat_workspace_merge_rbac_leak_or_unverified_eu_vies_vat:
+        return {
+            "status_code": 451,
+            "decision": "FLAT_MERGE_RBAC_LEAK_OR_UNVERIFIED_EU_VIES_VAT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.deal_room_self_serve_coupon_cannibalization_or_duns_collision:
+        return {
+            "status_code": 403,
+            "decision": "DEAL_ROOM_PROMO_CANNIBALIZATION_OR_PQA_TERRITORY_COLLISION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unmerged_child_credit_cards_or_missing_proration_rollup:
+        return {
+            "status_code": 422,
+            "decision": "UNMERGED_CHILD_CARDS_OR_MISSING_PRORATION_ROLLUP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.atomic_child_proration_duns_deal_shield_and_parent_child_acl_ready:
+        savings = round(gross_pool * 0.42, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ATOMIC_CHILD_PRORATION_DUNS_DEAL_SHIELD_AND_PARENT_CHILD_ACL_CONFIRM",
+            "mandate_token": "b2b_saas_pls_domain_rollup_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SAAS_PLS_DOMAIN_ROLLUP_AUTHORIZED",
+        "mandate_token": "b2b_saas_pls_domain_rollup_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -69402,6 +69478,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_saas_pls_domain_rollup_guard = {
+        "authorized_200": evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput()
+        ),
+        "unmerged_child_cards_or_proration_422": evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput(
+                unmerged_child_credit_cards_or_missing_proration_rollup=True
+            )
+        ),
+        "deal_room_promo_or_duns_collision_403": evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput(
+                deal_room_self_serve_coupon_cannibalization_or_duns_collision=True
+            )
+        ),
+        "flat_merge_rbac_or_vies_vat_451": evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput(
+                flat_workspace_merge_rbac_leak_or_unverified_eu_vies_vat=True
+            )
+        ),
+        "atomic_child_proration_deal_shield_409": evaluate_b2b_saas_pls_domain_rollup_policy(
+            B2bSaasPlsDomainRollupPolicyInput(
+                atomic_child_proration_duns_deal_shield_and_parent_child_acl_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -70004,6 +70106,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "retail_dynamic_pricing_map_590th_guard": retail_dynamic_pricing_map_590th_guard,
         "retail_media_rmn_iroas_915th_guard": retail_media_rmn_iroas_915th_guard,
         "saas_procurement_harvest_1470th_guard": saas_procurement_harvest_1470th_guard,
+        "b2b_saas_pls_domain_rollup_guard": b2b_saas_pls_domain_rollup_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -100322,6 +100425,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="sam1470-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 LOGIN_WRITE_SEAT_HARVEST_T95D_NOTICE_AND_SAFE_SCIM_P25_CONFIRM · Mandate: saas_procurement_harvest_1470th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-saas-pls-domain-rollup-sandbox" style="margin-top:12px;border-color:#3b82f6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🚀 B2B SaaS 产品驱动销售 (PLS)、企业域名工作区聚合并账与自助转大客户年框按秒退差 (Pocus / Common Room vs. Stripe Billing + Salesforce vs. Zuora vs. WorkOS) 沙盒</div>
+            <div class="finops-sub">Round 474 (#593 · SVG #917 · Sandbox #367 · Test #1,471) · 集团 ELA 生效瞬间原子级停扣全部同域名员工自助信用卡并按秒折算未使用预付余额冲抵主发票 (HTTP 422) + 按 DUNS 母公司聚合唯一 PQA 防多销售撞单并在大客户商机跟进期自动屏蔽自助版打折码背刺 (HTTP 403) + 顶层并账保留各部门子工作区私有 RBAC 边界与欧盟 VIES 税号实时验真 (HTTP 451) + 净省 42% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="pls474-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度签完集团 ELA 后员工自助卡继续被重复扣款拒付、自助 7 折券背刺在谈大单与扁平合并泄密风险池 ($)
+            <input type="number" id="pls474-gross-input" value="490000" min="10000" step="5000" oninput="recalcB2bSaasPlsDomainRollupSandbox()" />
+          </label>
+          <label>集团 ELA 激活瞬间全域名员工自助卡原子停扣与按秒折算剩余价值冲抵主发票门禁
+            <select id="pls474-crd-select" onchange="recalcB2bSaasPlsDomainRollupSandbox()">
+              <option value="pass">原子停扣 @domain 下全部 18 张员工自助卡，且未使用预付余额 $14.6k 全额冲抵主发票 (合规)</option>
+              <option value="block_422">客户已付 $120k 集团对公年框但 18 名员工信用卡仍每月继续被扣款且未退剩余预付额 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>DUNS 母公司唯一 PQA 聚类与在谈企业商机 (Stage &gt;= SAL) 自助打折码静默门禁
+            <select id="pls474-pro-select" onchange="recalcB2bSaasPlsDomainRollupSandbox()">
+              <option value="pass">过滤公共邮箱后按 DUNS 母公司归属唯一销售，且在谈大单期间 100% 屏蔽自助促销券 (安全)</option>
+              <option value="block_403">AE 正在谈 $150k 企业年框时增长机器人给客户管理员发送 7 折自助升级码砸盘，或多销售撞单 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>父子层级工作区 (Parent Billing Org + Isolated Child Workspaces) RBAC 隔离与欧盟 VIES 门禁
+            <select id="pls474-acl-select" onchange="recalcB2bSaasPlsDomainRollupSandbox()">
+              <option value="pass">顶层统一账单与 SSO/SCIM 同时严格保留各部门子工作区私有 ACL，且通过 EU VIES 税号验真 (合规)</option>
+              <option value="block_451">粗暴扁平合并 18 个工作区导致 HR 薪酬与并购看板对全员泄露，或未验 VIES 开具 0% VAT 发票 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>子卡原子停扣冲抵 + 在谈商机促销锁 + 父子工作区隔离状态机
+            <select id="pls474-opt-select" onchange="recalcB2bSaasPlsDomainRollupSandbox()">
+              <option value="enabled" selected>启用子卡按秒冲抵 + 在谈商机静默锁 + 父子工作区 ACL (-42% 升舱流失与重复计费损耗 / HTTP 409)</option>
+              <option value="disabled">传统自助刷卡与企业对公发票手工割裂管理基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度子卡重扣、商机砸盘与泄密风险池</div>
+            <div class="finops-kpi-val" id="pls474-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净 PLS 升舱与结算成本</div>
+            <div class="finops-kpi-val" id="pls474-net-kpi">$284,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省重复退款与大单保护收益</div>
+            <div class="finops-kpi-val" id="pls474-savings-kpi" style="color:#6ee7b7;">$205,800</div>
+          </div>
+        </div>
+        <div id="pls474-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ATOMIC_CHILD_PRORATION_DUNS_DEAL_SHIELD_AND_PARENT_CHILD_ACL_CONFIRM · Mandate: b2b_saas_pls_domain_rollup_optim_409
         </div>
       </div>
 
@@ -139271,6 +139430,79 @@ function recalcSaasProcurementHarvest1470thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SAAS_PROCUREMENT_AND_LICENSE_HARVEST_AUTHORIZED · Mandate: saas_procurement_harvest_1470th_200';
+}}
+
+function recalcB2bSaasPlsDomainRollupSandbox() {{
+  const grossInput = document.getElementById('pls474-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const crdGate = document.getElementById('pls474-crd-select').value;
+  const proGate = document.getElementById('pls474-pro-select').value;
+  const aclGate = document.getElementById('pls474-acl-select').value;
+  const optMode = document.getElementById('pls474-opt-select').value;
+
+  const grossKpi = document.getElementById('pls474-gross-kpi');
+  const netKpi = document.getElementById('pls474-net-kpi');
+  const savingsKpi = document.getElementById('pls474-savings-kpi');
+  const statusKpi = document.getElementById('pls474-status-kpi');
+  const banner = document.getElementById('pls474-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (aclGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 FLAT_MERGE_RBAC_LEAK_OR_UNVERIFIED_EU_VIES_VAT_BREACH · Mandate: null';
+    return;
+  }}
+  if (proGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 DEAL_ROOM_PROMO_CANNIBALIZATION_OR_PQA_TERRITORY_COLLISION_VETO · Mandate: null';
+    return;
+  }}
+  if (crdGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNMERGED_CHILD_CARDS_OR_MISSING_PRORATION_ROLLUP_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.42);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ATOMIC_CHILD_PRORATION_DUNS_DEAL_SHIELD_AND_PARENT_CHILD_ACL_CONFIRM · Mandate: b2b_saas_pls_domain_rollup_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SAAS_PLS_DOMAIN_ROLLUP_AUTHORIZED · Mandate: b2b_saas_pls_domain_rollup_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
