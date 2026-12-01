@@ -52151,6 +52151,84 @@ def evaluate_open_banking_a2a_vrp_605th_policy(
     }
 
 
+@dataclass(frozen=True)
+class HospitalityIncrementalAuth930thPolicyInput:
+    quarterly_double_hold_misuse_ota_vcn_decline_and_damage_dispute_pool_usd: float = (
+        470000.0
+    )
+    standalone_reauth_double_hold_or_missing_0420_deposit_reversal: bool = False
+    ota_vcn_incidental_folio_routing_collision: bool = False
+    unconsented_post_checkout_smoking_or_damage_charge: bool = False
+    tid_incremental_auth_split_folio_and_sub5s_0420_release_ready: bool = False
+
+
+def evaluate_hospitality_incremental_auth_930th_policy(
+    policy_input: HospitalityIncrementalAuth930thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_double_hold_misuse_ota_vcn_decline_and_damage_dispute_pool_usd
+        ),
+    )
+    if policy_input.unconsented_post_checkout_smoking_or_damage_charge:
+        return {
+            "status_code": 451,
+            "decision": "UNCONSENTED_POST_CHECKOUT_DAMAGE_OR_SMOKING_CHARGE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ota_vcn_incidental_folio_routing_collision:
+        return {
+            "status_code": 403,
+            "decision": "OTA_VCN_INCIDENTAL_FOLIO_ROUTING_COLLISION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.standalone_reauth_double_hold_or_missing_0420_deposit_reversal:
+        return {
+            "status_code": 422,
+            "decision": "STANDALONE_REAUTH_DOUBLE_HOLD_OR_MISSING_0420_REVERSAL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.tid_incremental_auth_split_folio_and_sub5s_0420_release_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "TID_INCREMENTAL_AUTH_SPLIT_FOLIO_AND_SUB5S_0420_RELEASE_CONFIRM",
+            "mandate_token": "hospitality_incremental_auth_930th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_HOSPITALITY_INCREMENTAL_AUTH_AUTHORIZED",
+        "mandate_token": "hospitality_incremental_auth_930th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -70732,6 +70810,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    hospitality_incremental_auth_930th_guard = {
+        "authorized_200": evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput()
+        ),
+        "double_hold_or_missing_0420_422": evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput(
+                standalone_reauth_double_hold_or_missing_0420_deposit_reversal=True
+            )
+        ),
+        "ota_vcn_incidental_collision_403": evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput(
+                ota_vcn_incidental_folio_routing_collision=True
+            )
+        ),
+        "unconsented_smoking_or_damage_451": evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput(
+                unconsented_post_checkout_smoking_or_damage_charge=True
+            )
+        ),
+        "tid_incremental_split_folio_930th_409": evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput(
+                tid_incremental_auth_split_folio_and_sub5s_0420_release_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -71347,6 +71451,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_sow_services_escrow_guard": b2b_sow_services_escrow_guard,
         "b2b_tail_spend_round485_guard": b2b_tail_spend_round485_guard,
         "open_banking_a2a_vrp_605th_guard": open_banking_a2a_vrp_605th_guard,
+        "hospitality_incremental_auth_930th_guard": hospitality_incremental_auth_930th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -102393,6 +102498,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="a2a605-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 LIVE_BALANCE_PACS002_COP_VERIFY_AND_FAPI2_VRP_CAPS_CONFIRM · Mandate: open_banking_a2a_vrp_605th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="hospitality-incremental-auth-930th-sandbox" style="margin-top:12px;border-color:#8b5cf6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 酒店酒旅与租车 (Hospitality &amp; Car Rental) 增量预授权 (TID Incremental Auth)、离店押金 &lt;5s 0420 解冻与双水单分流 (Adyen + OPERA Cloud vs. Mews + Stripe vs. FreedomPay / Shift4 vs. Sertifi) 沙盒（🏆 第 930 张 SVG 与第 380 个策略沙盒双重大里程碑！）</div>
+            <div class="finops-sub">Round 487 (#606 · 🏆 930th SVG &amp; 380th Sandbox Dual Major Milestone! · Test #1,484) · 续住与挂账绑定原 15 位 TID 发起 ISO 8583 0100 增量预授权并在退房瞬间 &lt;5s 发送 0420 部分冲正解冻剩余押金 (HTTP 422) + 入店自动拆分 Folio A (OTA VCN 仅限房费税费) 与 Folio B (住客个人卡承接餐饮/迷你吧) 防整单超限拒付 (HTTP 403) + 严禁退房/还车后无独立签字强扣吸烟罚款或车损维修费违反 Visa 13.5 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="hsp930-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度重刷独立预授权双倍冻卡与 Misuse 罚金、OTA 虚拟卡混入迷你吧拒付及退房强扣吸烟/车损败诉风险池 ($)
+            <input type="number" id="hsp930-gross-input" value="470000" min="10000" step="5000" oninput="recalcHospitalityIncrementalAuth930thSandbox()" />
+          </label>
+          <label>原 15 位 TID 关联增量预授权 (ISO 8583 0100 Incremental) 与退房 &lt;5s 0420 差额押金解冻门禁
+            <select id="hsp930-tid-select" onchange="recalcHospitalityIncrementalAuth930thSandbox()">
+              <option value="pass">续住/餐饮挂账关联原 TID 仅追加差额，且退房 Capture 同时 &lt;5s 发送 0420 释放剩余押金 (合规)</option>
+              <option value="block_422">续住时重新刷一笔 $1,950 独立预授权冻死客户双倍额度，或退房不发 0420 冻结押金 30 天 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>AB 双水单自动分流 (Window A: OTA VCN 仅房费+税 vs. Window B: 住客个人卡承接杂费) 门禁
+            <select id="hsp930-fol-select" onchange="recalcHospitalityIncrementalAuth930thSandbox()">
+              <option value="pass">OTA VCN 严格只刷房费与法定税，迷你吧/餐厅/SPA 100% 路由至住客个人卡 Window B (安全)</option>
+              <option value="block_403">将 $180 迷你吧混入限额 $1,200 的 Expedia/Navan 房费虚拟卡导致退房 $1,380 整单拒付 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>离店/还车后延迟扣款白名单 (Visa 13.5 / MC 规则) 与吸烟/车损独立 3DS2 签字门禁
+            <select id="hsp930-dmg-select" onchange="recalcHospitalityIncrementalAuth930thSandbox()">
+              <option value="pass">延迟扣款仅限漏记餐饮/高速费，房间吸烟或车损强制发送带证据照片的独立 3DS2 链接签字 (合规)</option>
+              <option value="block_451">退房后未经客人单独签字直接从入住担保卡强扣 $500 吸烟罚款/保险杠维修费 100% 拒付败诉 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>TID 增量预授权 + AB 水单隔离 + &lt;5s 0420 秒解冻状态机
+            <select id="hsp930-opt-select" onchange="recalcHospitalityIncrementalAuth930thSandbox()">
+              <option value="enabled" selected>启用原 TID 增量追加 + AB 双水单 + &lt;5s 0420 冲正 (-43% 预授权罚金与拒付损耗 / HTTP 409)</option>
+              <option value="disabled">传统重刷独立预授权与单水单混刷基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度预授权罚金、VCN 拒付与车损败诉池</div>
+            <div class="finops-kpi-val" id="hsp930-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净酒旅收单与结算成本</div>
+            <div class="finops-kpi-val" id="hsp930-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省卡组织罚金与防拒付收益</div>
+            <div class="finops-kpi-val" id="hsp930-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="hsp930-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 TID_INCREMENTAL_AUTH_SPLIT_FOLIO_AND_SUB5S_0420_RELEASE_CONFIRM · Mandate: hospitality_incremental_auth_930th_optim_409
         </div>
       </div>
 
@@ -142291,6 +142452,79 @@ function recalcOpenBankingA2aVrp605thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OPEN_BANKING_A2A_AND_VRP_AUTHORIZED · Mandate: open_banking_a2a_vrp_605th_200';
+}}
+
+function recalcHospitalityIncrementalAuth930thSandbox() {{
+  const grossInput = document.getElementById('hsp930-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const tidGate = document.getElementById('hsp930-tid-select').value;
+  const folGate = document.getElementById('hsp930-fol-select').value;
+  const dmgGate = document.getElementById('hsp930-dmg-select').value;
+  const optMode = document.getElementById('hsp930-opt-select').value;
+
+  const grossKpi = document.getElementById('hsp930-gross-kpi');
+  const netKpi = document.getElementById('hsp930-net-kpi');
+  const savingsKpi = document.getElementById('hsp930-savings-kpi');
+  const statusKpi = document.getElementById('hsp930-status-kpi');
+  const banner = document.getElementById('hsp930-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (dmgGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNCONSENTED_POST_CHECKOUT_DAMAGE_OR_SMOKING_CHARGE_BREACH · Mandate: null';
+    return;
+  }}
+  if (folGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 OTA_VCN_INCIDENTAL_FOLIO_ROUTING_COLLISION_VETO · Mandate: null';
+    return;
+  }}
+  if (tidGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STANDALONE_REAUTH_DOUBLE_HOLD_OR_MISSING_0420_REVERSAL_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 TID_INCREMENTAL_AUTH_SPLIT_FOLIO_AND_SUB5S_0420_RELEASE_CONFIRM · Mandate: hospitality_incremental_auth_930th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_HOSPITALITY_INCREMENTAL_AUTH_AUTHORIZED · Mandate: hospitality_incremental_auth_930th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

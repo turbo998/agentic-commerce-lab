@@ -41583,6 +41583,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_hospitality_incremental_auth_930th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            HospitalityIncrementalAuth930thPolicyInput,
+            evaluate_hospitality_incremental_auth_930th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "hospitality_incremental_auth_930th_200"
+        )
+
+        tid = evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput(
+                standalone_reauth_double_hold_or_missing_0420_deposit_reversal=True
+            )
+        )
+        self.assertEqual(tid["status_code"], 422)
+        self.assertEqual(
+            tid["decision"],
+            "STANDALONE_REAUTH_DOUBLE_HOLD_OR_MISSING_0420_REVERSAL_BREACH",
+        )
+
+        fol = evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput(
+                ota_vcn_incidental_folio_routing_collision=True
+            )
+        )
+        self.assertEqual(fol["status_code"], 403)
+        self.assertEqual(
+            fol["decision"],
+            "OTA_VCN_INCIDENTAL_FOLIO_ROUTING_COLLISION_VETO",
+        )
+
+        dmg = evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput(
+                unconsented_post_checkout_smoking_or_damage_charge=True
+            )
+        )
+        self.assertEqual(dmg["status_code"], 451)
+        self.assertEqual(
+            dmg["decision"],
+            "UNCONSENTED_POST_CHECKOUT_DAMAGE_OR_SMOKING_CHARGE_BREACH",
+        )
+
+        optim = evaluate_hospitality_incremental_auth_930th_policy(
+            HospitalityIncrementalAuth930thPolicyInput(
+                quarterly_double_hold_misuse_ota_vcn_decline_and_damage_dispute_pool_usd=470000.0,
+                tid_incremental_auth_split_folio_and_sub5s_0420_release_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("hospitality_incremental_auth_930th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "hospitality-incremental-auth-930th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
