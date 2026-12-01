@@ -39906,6 +39906,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_marketplace_split_settlement_355th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MarketplaceSplitSettlement355thPolicyInput,
+            evaluate_marketplace_split_settlement_355th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_marketplace_split_settlement_355th_policy(
+            MarketplaceSplitSettlement355thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"],
+            "marketplace_split_settlement_355th_sandbox_200",
+        )
+
+        fbo = evaluate_marketplace_split_settlement_355th_policy(
+            MarketplaceSplitSettlement355thPolicyInput(
+                split_ledger_cent_drift_or_unlicensed_fbo_commingling=True
+            )
+        )
+        self.assertEqual(fbo["status_code"], 422)
+        self.assertEqual(
+            fbo["decision"],
+            "SPLIT_LEDGER_CENT_CONSERVATION_DRIFT_OR_UNLICENSED_FBO_COMMINGLING_BREACH",
+        )
+
+        vpod = evaluate_marketplace_split_settlement_355th_policy(
+            MarketplaceSplitSettlement355thPolicyInput(
+                pre_vpod_payout_release_or_missing_rolling_reserve=True
+            )
+        )
+        self.assertEqual(vpod["status_code"], 403)
+        self.assertEqual(
+            vpod["decision"],
+            "PRE_VPOD_PAYOUT_RELEASE_OR_MISSING_ROLLING_RESERVE_VETO",
+        )
+
+        claw = evaluate_marketplace_split_settlement_355th_policy(
+            MarketplaceSplitSettlement355thPolicyInput(
+                unreversed_seller_transfer_on_refund_or_unbacked_deficit=True
+            )
+        )
+        self.assertEqual(claw["status_code"], 451)
+        self.assertEqual(
+            claw["decision"],
+            "UNREVERSED_SELLER_TRANSFER_ON_REFUND_OR_UNCOLLATERALIZED_DEFICIT_BREACH",
+        )
+
+        optim = evaluate_marketplace_split_settlement_355th_policy(
+            MarketplaceSplitSettlement355thPolicyInput(
+                quarterly_seller_exit_scam_refund_subsidy_and_cent_drift_pool_usd=550000.0,
+                hamilton_fbo_vpod_7d_escrow_and_3tier_clawback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 236500.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313500.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("marketplace_split_settlement_355th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "marketplace-split-settlement-355th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

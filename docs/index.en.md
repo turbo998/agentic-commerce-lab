@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`580` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`581` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (50 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (70 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (215 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (216 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (129 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (52 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (64 guides)](#tax-fx-privacy-disputes)
@@ -154,7 +154,7 @@
 | 70 | **🏆 Agent Payment & Checkout 5-Protocol Selection Playbook (`Stripe Agent Toolkit SPT` vs. `Visa Intelligent Commerce VIC` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Single-Use JIT VCN` · 🏆 570th Bilingual SA Guide & 70th Pillar-2 Payment Guide Dual Major Milestone!), Zero-Raw-`PAN` + `1-Seller-1-Scoped-Child-Token` (`Seller_MID + Cap + 900s TTL`) Partitioning, Initial `W3C FIDO2 SPC` `CIT` Binding + `15-Digit Trace ID` Unattended `3 AM MIT` Chaining (`0%` `3DS2` Deadlock) & `MCC` `0%/+15%` Capture Corridors + `<5s ISO 8583 0420` VCN Residual Float Sweeps (`-43%` Cost) FAQ** | [English](agent-payment-checkout-five-rails-spt-vic-mastercard-paypal-vcn-570th-guide-faq.en.md) · [中文](agent-payment-checkout-five-rails-spt-vic-mastercard-paypal-vcn-570th-guide-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (215 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (216 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -375,6 +375,7 @@
 | 213 | **🏆 Creator & Affiliate Marketing Sourcing, Anti-Poaching Attribution & Return-Window Escrow Agent (`impact.com` vs. `Partnerize / CJ` vs. `GRIN / CreatorIQ` vs. `TikTok Shop Affiliate` · 🏆 1,445th Deterministic Unit Test Major Milestone!), Server-Side `IAB Stand-Down` Anti-Poaching + Exclusive Code Binding, Audience `SIVT <= 15%` Entropy + `Anti-TM+` + `FTC 16 CFR Part 255 #ad` Gates & `vPOD + 30d` Return-Window Escrow on Net Merchandise Value (`-43%` Cost) FAQ** | [English](creator-affiliate-marketing-impact-partnerize-grin-anti-poaching-escrow-1445th-test-faq.en.md) · [中文](creator-affiliate-marketing-impact-partnerize-grin-anti-poaching-escrow-1445th-test-faq.md) |
 | 214 | **🛍️ E-Commerce Personalized AI Shopping Stylist, Cross-Category `Shop-the-Look` Bundling & Cart Conversion Agent (`Shopify Storefront MCP + Sidekick` vs. `Constructor.io` vs. `Salesforce Agentforce for Retail` vs. `Azure AI Foundry + Azure AI Search`), Pre-Retrieval Shopper `Size ATP >= 2` + `<=2 DC` Co-Location Locks (`0%` Sold-Out Bounce), Deterministic `PIM` Socket/Voltage/Ingredient Compatibility Graphs & `>=18%` Net-Margin Promo Fillers + 1-Tap Atomic `cartLinesAdd` (`-43%` Cost) FAQ** | [English](ecommerce-ai-shopping-stylist-cross-category-bundle-shopify-constructor-agentforce-r454-faq.en.md) · [中文](ecommerce-ai-shopping-stylist-cross-category-bundle-shopify-constructor-agentforce-r454-faq.md) |
 | 215 | **🏆 OTA & Corporate Travel Planning, Price-Drop Re-Shopping & Flight `IRROPs` Rebooking Agent (`Amadeus NDC / Nevio` vs. `Sabre Mosaic / GDS` vs. `Navan / TravelPerk` vs. `SAP Concur Travel` · 🏆 Round 455 & 215th Pillar-3 Guide Dual Major Milestone!), Atomic `Hold-Before-Cancel` Re-Shopping + `EMD-A` Re-Association (`>=$25` Net Floor), `ATPCO Cat-33 INVOL` Anti-`ADM` Waiver Pinning + Hotel Late-Arrival `PMS` Holds & `FEFO` Corporate `UET` Credit Auto-Redemption + `<=2` `PNR` Hold Caps (`-43%` Cost) FAQ** | [English](ota-travel-planning-ndc-price-drop-rebooking-irrops-round455-faq.en.md) · [中文](ota-travel-planning-ndc-price-drop-rebooking-irrops-round455-faq.md) |
+| 216 | **🏆 Multi-Merchant Marketplace Split Settlement, `ZIP+4 vPOD` Delivery Escrow, Rolling Reserves & 3-Tier Clawback Agent (`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet` · 🏆 905th SVG & 355th Sandbox Dual Major Milestone!), `Hamilton` Largest-Remainder Integer-Cent Conservation + Licensed `PSP FBO` Custody (`0` Cent Drift), Destination `ZIP+4 vPOD + 7d` Escrow (`90%` Release) + `10%–20%` Rolling Reserves & Atomic `reverse_transfer` + `Pending -> Reserve -> Bank ACH` Clawback Waterfalls (`-43%` Cost) FAQ** | [English](marketplace-split-settlement-vpod-escrow-clawback-905th-svg-355th-sandbox-faq.en.md) · [中文](marketplace-split-settlement-vpod-escrow-clawback-905th-svg-355th-sandbox-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (129 Guides)
