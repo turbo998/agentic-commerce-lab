@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg931" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr931" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh931" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg931)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh931)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr931)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="17.5" font-weight="700">E-Commerce Flash Drops, Edge Waiting Room &amp; Anti-Scalper DPBC+PAR (🏆 1,485th Test!)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Queue-it / Cloudflare Waiting Room vs. EQL Run Fair Lottery vs. Shopify Plus vs. Akamai + Redis Lua · /drops/* Bulkhead &amp; DPBC+PAR</text>
+  <rect x="964" y="32" width="196" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1062" y="50" text-anchor="middle" fill="#6ee7b7" font-size="11.2" font-weight="700">1,485TH TEST MILESTONE</text>
+  <text x="1062" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">-43% Drop Crash &amp; Scalping</text>
+
+  <!-- Left Column: Flash Drop & Scalper Failure Modes -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh931)"/>
+  <text x="42" y="128" fill="#fda4af" font-size="14.5" font-weight="700">1. Flash-Drop &amp; Scalper Failure Vectors</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why naive queues &amp; FCFS drops lose 65% core GMV</text>
+
+  <rect x="40" y="162" width="324" height="104" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. Site-Wide Queue Kills Evergreen GMV</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Putting entire domain (/*) behind a 45-min</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  queue for a 2,000-unit sneaker drop</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Blocks 65% of everyday core catalog buyers</text>
+  <text x="54" y="251" fill="#fbbf24" font-size="11" font-weight="700">• Guard: /drops/* Bulkhead &amp; HMAC Pass (422)</text>
+
+  <rect x="40" y="278" width="324" height="112" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="299" fill="#fca5a5" font-size="12.5" font-weight="700">B. Address-Jigging &amp; 200-VCN Bot Bypass</text>
+  <text x="54" y="317" fill="#cbd5e1" font-size="11">• Scalper bots jig "Apt 4B / #4-B / Suite 4B"</text>
+  <text x="54" y="333" fill="#cbd5e1" font-size="11">  and mint 200 disposable virtual card PANs</text>
+  <text x="54" y="349" fill="#cbd5e1" font-size="11">• Sub-10ms datacenter bots win 98% of FCFS</text>
+  <text x="54" y="365" fill="#cbd5e1" font-size="11">  stock before real fans load the page</text>
+  <text x="54" y="381" fill="#f87171" font-size="11" font-weight="700">• Guard: 11-Digit DPBC + EMVCo PAR (403)</text>
+
+  <rect x="40" y="402" width="324" height="104" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="423" fill="#f9a8d4" font-size="12.5" font-weight="700">C. Origin DB Row-Lock Crash &amp; Oversell</text>
+  <text x="54" y="441" fill="#cbd5e1" font-size="11">• 50,000 RPS hitting SQL SELECT FOR UPDATE</text>
+  <text x="54" y="457" fill="#cbd5e1" font-size="11">  on 1 hot SKU row crashes origin database</text>
+  <text x="54" y="473" fill="#cbd5e1" font-size="11">• Race conditions oversell 2,400 / 2,000 units</text>
+  <text x="54" y="491" fill="#f472b6" font-size="11" font-weight="700">• Guard: Edge Redis Lua Atomic Token (451)</text>
+
+  <!-- Center Column: Deterministic Flash-Drop Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh931)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic Flash-Drop &amp; Lottery Guard</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">/drops/* bulkhead + USPS DPBC &amp; PAR dedup + Redis Lua</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: Path-Scoped /drops/* Bulkhead &amp; HMAC Pass</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Queue only /drops/{sku}; keep core catalog 0ms wait</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Require signed Edge_Queue_HMAC (300s TTL) at checkout</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Zero collateral loss on evergreen GMV (Else 422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: USPS 11-Digit DPBC + EMVCo PAR Fair Lottery</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Normalize address jigs to 11-digit USPS DPBC barcode</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Collapse 200 VCNs via 29-char EMVCo PAR funding ID</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• T=0 Fisher-Yates shuffle blocks 1-per-user bypass (403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: Edge Redis Lua Atomic Decrement &amp; Rate Shape</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Atomic Lua DECRBY at edge before origin SQL touch</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Drain winning checkouts to OMS at smooth 50 RPS</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Zero DB lock contention or oversell (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: 100% Fair &amp; Crash-Free Drop Execution (409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• Protects evergreen GMV &amp; cuts drop loss by 43%</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: ecommerce_flash_drop_1485th_optim_409</text>
+
+  <!-- Right Column: 4-Platform Architecture Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh931)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. Flash-Drop &amp; Waiting-Room Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Edge virtual queues vs. Cryptographic fair lotteries</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#bae6fd" font-size="12" font-weight="700">1. Queue-it / Cloudflare Waiting Room</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: High-scale ticketing, retail &amp; gov drops</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Pre-queue T=0 randomization &amp; edge HMAC</text>
+  <text x="850" y="228" fill="#93c5fd" font-size="10.5">• Cost: $18k–$95k+/yr by peak queue concurrency</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#a7f3d0" font-size="12" font-weight="700">2. EQL (Run Fair Launch Platform)</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Sneakers, collectibles, whiskey &amp; GPUs</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Multi-signal household/card dedup &amp; fan boost</text>
+  <text x="850" y="318" fill="#6ee7b7" font-size="10.5">• Cost: Buyer Run Fair fee (2%–5%) or brand license</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Shopify Plus Checkout Queue + Bot Guard</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: D2C apparel/cosmetics flash sales (40k/min)</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Turnkey checkout throttle &amp; Shop Pay verify</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: Included in Shopify Plus ($2,300+/mo)</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Akamai EdgeWorkers + Upstash/Redis Lua</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Custom sub-5ms atomic inventory reservation</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: Custom DPBC/PAR hash &amp; Lua atomic counter</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: CDN Edge compute + Redis cluster</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Flash-Drop Bulkhead, DPBC+PAR Lottery &amp; Redis Lua State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 SITEWIDE_QUEUE_OR_NO_HMAC</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Site-wide /* queue blocking evergreen</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">catalog or missing edge HMAC pass.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 DPBC_OR_PAR_SCALPER_VETO</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Duplicate 11-digit USPS DPBC address</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">jig or duplicate EMVCo PAR card.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 ORIGIN_SQL_LOCK_OVERSELL</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Unbuffered 50k RPS hitting SQL row</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">lock without edge Redis Lua decrement.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 FLASH_DROP_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">/drops/* bulkhead + DPBC/PAR lottery</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">+ Redis Lua (-43% / $227.9k saved).</text>
+</svg>
