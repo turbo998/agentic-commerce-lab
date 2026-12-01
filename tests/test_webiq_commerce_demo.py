@@ -39705,6 +39705,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_e2e_cart_fsm_erp_saga_r459_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            E2eCartFsmErpSagaR459PolicyInput,
+            evaluate_e2e_cart_fsm_erp_saga_r459_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_e2e_cart_fsm_erp_saga_r459_policy(
+            E2eCartFsmErpSagaR459PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "e2e_cart_fsm_erp_saga_r459_200"
+        )
+
+        fsm = evaluate_e2e_cart_fsm_erp_saga_r459_policy(
+            E2eCartFsmErpSagaR459PolicyInput(
+                cart_fsm_wakeup_checkout_hash_drift_or_expired_quote_ttl=True
+            )
+        )
+        self.assertEqual(fsm["status_code"], 422)
+        self.assertEqual(
+            fsm["decision"],
+            "CART_FSM_WAKEUP_CHECKOUT_HASH_DRIFT_OR_EXPIRED_QUOTE_TTL_BREACH",
+        )
+
+        hitl = evaluate_e2e_cart_fsm_erp_saga_r459_policy(
+            E2eCartFsmErpSagaR459PolicyInput(
+                in_chat_plaintext_yes_spoof_or_missing_fido2_sod_approval=True
+            )
+        )
+        self.assertEqual(hitl["status_code"], 403)
+        self.assertEqual(
+            hitl["decision"],
+            "IN_CHAT_PLAINTEXT_YES_SPOOF_OR_MISSING_FIDO2_SOD_APPROVAL_VETO",
+        )
+
+        saga = evaluate_e2e_cart_fsm_erp_saga_r459_policy(
+            E2eCartFsmErpSagaR459PolicyInput(
+                capture_before_erp_commit_or_blind_504_retry_duplicate=True
+            )
+        )
+        self.assertEqual(saga["status_code"], 451)
+        self.assertEqual(
+            saga["decision"],
+            "CAPTURE_BEFORE_ERP_COMMIT_OR_BLIND_504_RETRY_DUPLICATE_ORDER_BREACH",
+        )
+
+        optim = evaluate_e2e_cart_fsm_erp_saga_r459_policy(
+            E2eCartFsmErpSagaR459PolicyInput(
+                quarterly_wrong_buy_orphan_charge_and_504_duplicate_pool_usd=570000.0,
+                five_state_cart_fsm_fido2_sod_and_four_step_erp_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 245100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 324900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("e2e_cart_fsm_erp_saga_r459_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "e2e-cart-fsm-hitl-erp-saga-r459-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
