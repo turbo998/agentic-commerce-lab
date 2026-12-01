@@ -40913,6 +40913,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_cdp_identity_gpc_920th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailCdpIdentityGpc920thPolicyInput,
+            evaluate_retail_cdp_identity_gpc_920th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_retail_cdp_identity_gpc_920th_policy(
+            RetailCdpIdentityGpc920thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "retail_cdp_identity_gpc_920th_200"
+        )
+
+        idg = evaluate_retail_cdp_identity_gpc_920th_policy(
+            RetailCdpIdentityGpc920thPolicyInput(
+                shared_device_frankenstein_profile_merge_across_auth_users=True
+            )
+        )
+        self.assertEqual(idg["status_code"], 422)
+        self.assertEqual(
+            idg["decision"],
+            "FRANKENSTEIN_SHARED_DEVICE_PROFILE_MERGE_BREACH",
+        )
+
+        sup = evaluate_retail_cdp_identity_gpc_920th_policy(
+            RetailCdpIdentityGpc920thPolicyInput(
+                stale_24h_post_purchase_ad_sync_or_pos_cart_coupon_leak=True
+            )
+        )
+        self.assertEqual(sup["status_code"], 403)
+        self.assertEqual(
+            sup["decision"],
+            "STALE_POST_PURCHASE_AD_SUPPRESSION_OR_OMNICHANNEL_COUPON_LEAK_VETO",
+        )
+
+        gpc = evaluate_retail_cdp_identity_gpc_920th_policy(
+            RetailCdpIdentityGpc920thPolicyInput(
+                server_capi_sec_gpc_or_tcf_v22_consent_bypass=True
+            )
+        )
+        self.assertEqual(gpc["status_code"], 451)
+        self.assertEqual(
+            gpc["decision"],
+            "SERVER_CAPI_SEC_GPC_OR_TCF_V22_CONSENT_BYPASS_BREACH",
+        )
+
+        optim = evaluate_retail_cdp_identity_gpc_920th_policy(
+            RetailCdpIdentityGpc920thPolicyInput(
+                quarterly_stale_ad_waste_coupon_leak_and_gpc_penalty_pool_usd=510000.0,
+                disjoint_auth_id_sub60s_ad_suppress_and_sec_gpc_gate_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_cdp_identity_gpc_920th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-cdp-identity-gpc-920th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
