@@ -51615,6 +51615,82 @@ def evaluate_sales_tax_vat_nexus_70th_p6_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bRetailVendorOtifRound480PolicyInput:
+    quarterly_otif_fine_shortage_deduction_and_coop_billback_pool_usd: float = 520000.0
+    missing_edi856_as2_mdn_or_gs1_128_barcode_grade_breach: bool = False
+    unchallenged_false_otif_or_shortage_edi812_deduction: bool = False
+    unverified_coop_mdf_pop_or_asc606_contra_revenue_breach: bool = False
+    pre_ship_as2_mdn_edi214_pod_dispute_and_asc606_coop_ready: bool = False
+
+
+def evaluate_b2b_retail_vendor_otif_round480_policy(
+    policy_input: B2bRetailVendorOtifRound480PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_otif_fine_shortage_deduction_and_coop_billback_pool_usd
+        ),
+    )
+    if policy_input.unverified_coop_mdf_pop_or_asc606_contra_revenue_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNVERIFIED_COOP_MDF_POP_OR_ASC606_CONTRA_REVENUE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unchallenged_false_otif_or_shortage_edi812_deduction:
+        return {
+            "status_code": 403,
+            "decision": "UNCHALLENGED_FALSE_OTIF_OR_SHORTAGE_EDI812_DEDUCTION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.missing_edi856_as2_mdn_or_gs1_128_barcode_grade_breach:
+        return {
+            "status_code": 422,
+            "decision": "MISSING_EDI856_AS2_MDN_OR_GS1_128_BARCODE_GRADE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pre_ship_as2_mdn_edi214_pod_dispute_and_asc606_coop_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PRE_SHIP_AS2_MDN_EDI214_POD_DISPUTE_AND_ASC606_COOP_CONFIRM",
+            "mandate_token": "b2b_retail_vendor_otif_round480_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_RETAIL_VENDOR_OTIF_AND_EDI812_AUTHORIZED",
+        "mandate_token": "b2b_retail_vendor_otif_round480_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -70014,6 +70090,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_retail_vendor_otif_round480_guard = {
+        "authorized_200": evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput()
+        ),
+        "missing_as2_mdn_or_barcode_422": evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput(
+                missing_edi856_as2_mdn_or_gs1_128_barcode_grade_breach=True
+            )
+        ),
+        "unchallenged_false_otif_or_shortage_403": evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput(
+                unchallenged_false_otif_or_shortage_edi812_deduction=True
+            )
+        ),
+        "unverified_coop_pop_or_asc606_451": evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput(
+                unverified_coop_mdf_pop_or_asc606_contra_revenue_breach=True
+            )
+        ),
+        "as2_mdn_edi214_pod_coop_round480_409": evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput(
+                pre_ship_as2_mdn_edi214_pod_dispute_and_asc606_coop_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -70622,6 +70724,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "retail_cdp_identity_gpc_920th_guard": retail_cdp_identity_gpc_920th_guard,
         "otel_pci_redaction_gdpr_1475th_guard": otel_pci_redaction_gdpr_1475th_guard,
         "sales_tax_vat_nexus_70th_p6_guard": sales_tax_vat_nexus_70th_p6_guard,
+        "b2b_retail_vendor_otif_round480_guard": b2b_retail_vendor_otif_round480_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -101276,6 +101379,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="tax70p6-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ROOFTOP_ZIP4_PTC_WAYFAIR_RADAR_AND_800MS_EDGE_FALLBACK_CONFIRM · Mandate: sales_tax_vat_nexus_70th_p6_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-retail-vendor-otif-round480-sandbox" style="margin-top:12px;border-color:#3b82f6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 B2B 大型商超供应商合规 (Retail Vendor OTIF)、EDI 812 自动扣款抗辩与 Co-Op 营销基金核销 (SupplyPike / SPS vs. HighRadius vs. SAP S/4HANA vs. TrueCommerce) 沙盒（🏆 第 480 轮研究重大里程碑！）</div>
+            <div class="finops-sub">Round 480 (🏆 Round 480 Major Milestone! · #599 · SVG #923 · Sandbox #373 · Test #1,477) · 出厂道闸强锁 EDI 856 AS2 MDN 加密回执与产线 GS1-128 条码 ISO 15416 Grade B+ 视觉检测防每箱 $25 罚单 (HTTP 422) + 自动关联 EDI 214 卡车准时到门 GPS 与满额签名 BOL/POD 抗辩商超月台拥堵甩锅的 3% OTIF 罚款与短装误扣 (HTTP 403) + 强验 Co-Op 促销 POS 扫码实绩 POP 并按 FASB ASC 606 冲减营业收入 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="otf480-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度商超月台拥堵甩锅 3% OTIF 罚款、漏扫短装 EDI 812 扣款、条码罚单与无凭证 Co-Op 强扣风险池 ($)
+            <input type="number" id="otf480-gross-input" value="520000" min="10000" step="5000" oninput="recalcB2bRetailVendorOtifRound480Sandbox()" />
+          </label>
+          <label>出厂前 EDI 856 AS2 MDN 签名回执锁 (提前 &gt;=60m) 与 GS1-128 条码 Grade B+ 视觉检测门禁
+            <select id="otf480-asn-select" onchange="recalcB2bRetailVendorOtifRound480Sandbox()">
+              <option value="pass">收妥商超 AS2 MDN 加密回执且 GS1-128 条码 &gt;=Grade B (3.0) 并存证整托称重照后才放行出厂 (合规)</option>
+              <option value="block_422">未收到 EDI 856 AS2 MDN 即放行货车或热敏打印断针致条码无法扫描被罚 $25/箱 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>EDI 214 承运商到门电子围栏免责证明与四单合一 (AS2 MDN + POD + 毛重照) 自动抗辩门禁
+            <select id="otf480-dsp-select" onchange="recalcB2bRetailVendorOtifRound480Sandbox()">
+              <option value="pass">卡车准时到门 GPS 与满额签名 POD 自动拼装提交 Retail Link / Vendor Central 追回 84%+ 误扣 (安全)</option>
+              <option value="block_403">商超自身月台排队 6h 甩锅供应商扣 3% OTIF 或漏扫托盘扣短装费，财务却不申诉直接核销 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>联合营销基金 (Co-Op / MDF) 实绩凭证 (POS Scan-Down POP) 与 FASB ASC 606 冲减收入门禁
+            <select id="otf480-cop-select" onchange="recalcB2bRetailVendorOtifRound480Sandbox()">
+              <option value="pass">强制核验 POS 促销扫码销量流水 POP，且上架/陈列补贴严格按 ASC 606 冲减主营收入 (合规)</option>
+              <option value="block_451">商超无任何投放实绩强扣 $50k Co-Op 费用，或财务将上架费错记为销售费用违反 ASC 606 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>出厂 AS2 MDN 锁 + 四单合一自动抗辩 + ASC 606 核销状态机
+            <select id="otf480-opt-select" onchange="recalcB2bRetailVendorOtifRound480Sandbox()">
+              <option value="enabled" selected>启用 AS2 MDN 出库锁 + EDI 214/POD 自动申诉 + Co-Op 审计 (-43% 商超罚单与短装损耗 / HTTP 409)</option>
+              <option value="disabled">传统人工抽查申诉与小额 (&lt;$500) 直接核销基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度 OTIF 罚单、短装与 Co-Op 误扣池</div>
+            <div class="finops-kpi-val" id="otf480-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净商超合规与核销成本</div>
+            <div class="finops-kpi-val" id="otf480-net-kpi">$296,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省罚单与自动申诉追回货款</div>
+            <div class="finops-kpi-val" id="otf480-savings-kpi" style="color:#6ee7b7;">$223,600</div>
+          </div>
+        </div>
+        <div id="otf480-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PRE_SHIP_AS2_MDN_EDI214_POD_DISPUTE_AND_ASC606_COOP_CONFIRM · Mandate: b2b_retail_vendor_otif_round480_optim_409
         </div>
       </div>
 
@@ -140663,6 +140822,79 @@ function recalcSalesTaxVatNexus70thP6Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SALES_TAX_VAT_AND_NEXUS_AUTHORIZED · Mandate: sales_tax_vat_nexus_70th_p6_200';
+}}
+
+function recalcB2bRetailVendorOtifRound480Sandbox() {{
+  const grossInput = document.getElementById('otf480-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const asnGate = document.getElementById('otf480-asn-select').value;
+  const dspGate = document.getElementById('otf480-dsp-select').value;
+  const copGate = document.getElementById('otf480-cop-select').value;
+  const optMode = document.getElementById('otf480-opt-select').value;
+
+  const grossKpi = document.getElementById('otf480-gross-kpi');
+  const netKpi = document.getElementById('otf480-net-kpi');
+  const savingsKpi = document.getElementById('otf480-savings-kpi');
+  const statusKpi = document.getElementById('otf480-status-kpi');
+  const banner = document.getElementById('otf480-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (copGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 UNVERIFIED_COOP_MDF_POP_OR_ASC606_CONTRA_REVENUE_BREACH · Mandate: null';
+    return;
+  }}
+  if (dspGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNCHALLENGED_FALSE_OTIF_OR_SHORTAGE_EDI812_DEDUCTION_VETO · Mandate: null';
+    return;
+  }}
+  if (asnGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 MISSING_EDI856_AS2_MDN_OR_GS1_128_BARCODE_GRADE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PRE_SHIP_AS2_MDN_EDI214_POD_DISPUTE_AND_ASC606_COOP_CONFIRM · Mandate: b2b_retail_vendor_otif_round480_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_RETAIL_VENDOR_OTIF_AND_EDI812_AUTHORIZED · Mandate: b2b_retail_vendor_otif_round480_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

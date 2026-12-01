@@ -41114,6 +41114,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_retail_vendor_otif_round480_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRetailVendorOtifRound480PolicyInput,
+            evaluate_b2b_retail_vendor_otif_round480_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_retail_vendor_otif_round480_200"
+        )
+
+        asn = evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput(
+                missing_edi856_as2_mdn_or_gs1_128_barcode_grade_breach=True
+            )
+        )
+        self.assertEqual(asn["status_code"], 422)
+        self.assertEqual(
+            asn["decision"],
+            "MISSING_EDI856_AS2_MDN_OR_GS1_128_BARCODE_GRADE_BREACH",
+        )
+
+        dsp = evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput(
+                unchallenged_false_otif_or_shortage_edi812_deduction=True
+            )
+        )
+        self.assertEqual(dsp["status_code"], 403)
+        self.assertEqual(
+            dsp["decision"],
+            "UNCHALLENGED_FALSE_OTIF_OR_SHORTAGE_EDI812_DEDUCTION_VETO",
+        )
+
+        cop = evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput(
+                unverified_coop_mdf_pop_or_asc606_contra_revenue_breach=True
+            )
+        )
+        self.assertEqual(cop["status_code"], 451)
+        self.assertEqual(
+            cop["decision"],
+            "UNVERIFIED_COOP_MDF_POP_OR_ASC606_CONTRA_REVENUE_BREACH",
+        )
+
+        optim = evaluate_b2b_retail_vendor_otif_round480_policy(
+            B2bRetailVendorOtifRound480PolicyInput(
+                quarterly_otif_fine_shortage_deduction_and_coop_billback_pool_usd=520000.0,
+                pre_ship_as2_mdn_edi214_pod_dispute_and_asc606_coop_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_retail_vendor_otif_round480_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-retail-vendor-otif-round480-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
