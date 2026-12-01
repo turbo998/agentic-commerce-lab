@@ -2,12 +2,12 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`569` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`570` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (46 guides)](#platform-grounding)
-- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (69 guides)](#payments-mandates)
+- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (70 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (213 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (127 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (51 guides)](#saas-finops-micropayments)
@@ -72,7 +72,7 @@
 | 46 | **🏆 Enterprise Agentic Commerce Full-Stack Master Architecture & Platform / Payment / Grounding Selection Playbook (`Web IQ / Sonar / Exa` → `Cart FSM & checkout_hash` → `Stripe SPT / Visa VIC / MC / PayPal / VCN` → `Copilot Studio / Foundry LangGraph / Agentforce / Shopify + SAP Saga` · 🏆 Historic Round 450 Major Milestone!), Two-Stage `85/15 Web IQ` `14-Digit GTIN + Size ATP` Proof (`0%` Wrong-Buy Rate), Out-of-Band `FIDO2 SPC + Entra OBO` `1-Seller-1-Token` Rails & 4-Step Cross-`ERP` Idempotent `Saga` (`-43%` Cost) FAQ** | [English](enterprise-agentic-commerce-master-selection-playbook-round450-milestone-faq.en.md) · [中文](enterprise-agentic-commerce-master-selection-playbook-round450-milestone-faq.md) |
 
 <a id="payments-mandates"></a>
-## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (69 Guides)
+## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (70 Guides)
 
 > Covers Google AP2, Stripe SPT, Visa VIC / TAP, Mastercard Agent Pay, PayPal, UCP/ACP interoperability, decoupled 3DS2, FIDO2/Passkey hardware binding, and payload-hash idempotency.
 
@@ -147,6 +147,7 @@
 | 67 | **🏆 Agent Payment & Checkout Rails 5-Way Deep-Dive Selection (`Stripe Agent Toolkit SPT` vs. `Visa Intelligent Commerce VIC` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Enterprise Single-Use JIT VCN` · 🏆 Round 415 Major Milestone!), Per-Seller Child-Token Partitioning & `2PC` Conservation, `CIT-to-MIT` `15-Digit Trace ID` + `FIDO2` Chaining & 5-Rail Waterfall Routing (`-43%` Cost) FAQ** | [English](agent-payment-rails-five-way-stripe-spt-visa-vic-mastercard-paypal-vcn-selection-faq.en.md) · [中文](agent-payment-rails-five-way-stripe-spt-visa-vic-mastercard-paypal-vcn-selection-faq.md) |
 | 68 | **💳 Agent Payment & Checkout 5-Protocol Selection & Settlement Guide (`Stripe Agent Toolkit SPT` vs. `Visa Intelligent Commerce VIC` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Single-Use JIT VCN`), `1-Seller-1-Token` Partitioning, `CIT-to-MIT` `15-Digit Trace ID` Chaining & `MCC`-Tiered Over-Capture Drift Corridors (`0% / +2% / +15%`) with `<5s` VCN Float Sweep (`-43%` Cost) FAQ** | [English](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-drift-corridor-selection-faq.en.md) · [中文](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-drift-corridor-selection-faq.md) |
 | 69 | **🏆 E-Commerce `BNPL` (`Klarna / Affirm / Afterpay`) & Installment Checkout Orchestration (`Stripe Payment Element` vs. `Adyen BNPL` vs. `Shop Pay Installments` vs. `PayPal Pay Later` · 🏆 880th SVG & 330th Sandbox Dual Major Milestone!), Post-`MDR` Net Margin Floors (`>= 15%`) + Anti-Bracketing `$0-Down` Vetoes, Isolated `A2UI WebView` `TILA/FCRA` Borrower Handover & Carrier `First-Scan` 14d Autopay Snooze + `Tail-First` Re-Amortization (`-43%` Cost) FAQ** | [English](ecommerce-bnpl-installment-klarna-affirm-afterpay-mdr-margin-webview-330th-sandbox-faq.en.md) · [中文](ecommerce-bnpl-installment-klarna-affirm-afterpay-mdr-margin-webview-330th-sandbox-faq.md) |
+| 70 | **🏆 Agent Payment & Checkout 5-Protocol Selection Playbook (`Stripe Agent Toolkit SPT` vs. `Visa Intelligent Commerce VIC` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Single-Use JIT VCN` · 🏆 570th Bilingual SA Guide & 70th Pillar-2 Payment Guide Dual Major Milestone!), Zero-Raw-`PAN` + `1-Seller-1-Scoped-Child-Token` (`Seller_MID + Cap + 900s TTL`) Partitioning, Initial `W3C FIDO2 SPC` `CIT` Binding + `15-Digit Trace ID` Unattended `3 AM MIT` Chaining (`0%` `3DS2` Deadlock) & `MCC` `0%/+15%` Capture Corridors + `<5s ISO 8583 0420` VCN Residual Float Sweeps (`-43%` Cost) FAQ** | [English](agent-payment-checkout-five-rails-spt-vic-mastercard-paypal-vcn-570th-guide-faq.en.md) · [中文](agent-payment-checkout-five-rails-spt-vic-mastercard-paypal-vcn-570th-guide-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
 ## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (213 Guides)

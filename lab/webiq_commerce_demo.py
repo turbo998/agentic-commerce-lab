@@ -49409,6 +49409,82 @@ def evaluate_agentic_commerce_master_r450_policy(
     }
 
 
+@dataclass(frozen=True)
+class AgentPaymentFiveRails570thPolicyInput:
+    quarterly_payment_drop_cross_capture_and_vcn_float_pool_usd: float = 550000.0
+    raw_pan_in_prompt_or_shared_multi_merchant_token_drift: bool = False
+    unattended_3am_mit_missing_15digit_cit_trace_or_fido2_spc: bool = False
+    retail_over_capture_or_unreleased_vcn_residual_float_over_5s: bool = False
+    scoped_child_tokens_cit_mit_chain_and_5s_vcn_sweep_ready: bool = False
+
+
+def evaluate_agent_payment_five_rails_570th_policy(
+    policy_input: AgentPaymentFiveRails570thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_payment_drop_cross_capture_and_vcn_float_pool_usd
+        ),
+    )
+    if policy_input.retail_over_capture_or_unreleased_vcn_residual_float_over_5s:
+        return {
+            "status_code": 451,
+            "decision": "OVER_CAPTURE_CORRIDOR_BREACH_OR_UNRELEASED_VCN_RESIDUAL_FLOAT",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unattended_3am_mit_missing_15digit_cit_trace_or_fido2_spc:
+        return {
+            "status_code": 403,
+            "decision": "UNATTENDED_MIT_MISSING_CIT_TRACE_ID_OR_FIDO2_CRYPTOGRAM_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.raw_pan_in_prompt_or_shared_multi_merchant_token_drift:
+        return {
+            "status_code": 422,
+            "decision": "RAW_PAN_EXPOSURE_OR_CROSS_MERCHANT_SHARED_TOKEN_DRIFT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.scoped_child_tokens_cit_mit_chain_and_5s_vcn_sweep_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SCOPED_CHILD_TOKEN_CIT_MIT_CHAIN_AND_5S_FLOAT_SWEEP_CONFIRM",
+            "mandate_token": "agent_payment_five_rails_570th_guide_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_FIVE_RAIL_AGENT_PAYMENT_AUTHORIZED",
+        "mandate_token": "agent_payment_five_rails_570th_guide_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -67054,6 +67130,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agent_payment_five_rails_570th_guard = {
+        "authorized_200": evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput()
+        ),
+        "raw_pan_or_cross_merchant_token_422": evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput(
+                raw_pan_in_prompt_or_shared_multi_merchant_token_drift=True
+            )
+        ),
+        "unattended_mit_missing_cit_or_fido2_403": evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput(
+                unattended_3am_mit_missing_15digit_cit_trace_or_fido2_spc=True
+            )
+        ),
+        "over_capture_or_vcn_float_trap_451": evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput(
+                retail_over_capture_or_unreleased_vcn_residual_float_over_5s=True
+            )
+        ),
+        "five_rail_scoped_cit_mit_swept_570th_409": evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput(
+                scoped_child_tokens_cit_mit_chain_and_5s_vcn_sweep_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -67633,6 +67735,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "creator_affiliate_marketing_1445th_guard": creator_affiliate_marketing_1445th_guard,
         "b2b_trade_credit_factoring_r449_guard": b2b_trade_credit_factoring_r449_guard,
         "agentic_commerce_master_r450_guard": agentic_commerce_master_r450_guard,
+        "agent_payment_five_rails_570th_guard": agent_payment_five_rails_570th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -96663,6 +96766,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="mst450-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 WEBIQ_85_15_CART_FSM_FIDO2_SCOPED_RAILS_AND_ERP_SAGA_CONFIRM · Mandate: agentic_commerce_master_r450_milestone_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agent-payment-five-rails-570th-guide-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 Agent 支付与结账五大协议横向选型 (Stripe SPT vs. Visa VIC vs. Mastercard Agent Pay vs. PayPal Toolkit vs. 单次虚拟卡 JIT VCN) 沙盒（🏆 全库第 570 篇双语决策指南与第二域第 70 篇双重大里程碑！）</div>
+            <div class="finops-sub">Round 451 (#570 · 🏆 570th Bilingual SA Guide &amp; 70th Payment Guide Dual Milestone! · SVG #894 · Sandbox #344 · Test #1,448) · 零明文 PAN 隔离并按 (Seller_MID, Max_Cents, 900s TTL) 拆分跨商户 1店1独立受限子令牌防跨店串刷挤兑 (HTTP 422) + 白天通过 W3C FIDO2 SPC 签署 CIT 持久化 15位 Trace ID 并在凌晨 3点挂载执行免密 MIT 消除 71% 3DS2 短信死锁 (HTTP 403) + 按 MCC 严控 0%/+15% 实扣上限并在单次虚拟卡结算后 &lt;5s 发送 ISO 8583 0420 冲正清零尾差 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="pay570-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度凌晨 3点降价自动下单 3DS2 短信死锁掉单、跨店共享令牌串刷砍单与虚拟卡尾差冻结 30天风险池 ($)
+            <input type="number" id="pay570-gross-input" value="550000" min="10000" step="5000" oninput="recalcAgentPaymentFiveRails570thSandbox()" />
+          </label>
+          <label>零明文卡号 (Zero Raw PAN) 与跨多商户购物车 1店1独立受限子令牌 (1-Seller-1-Token) 门禁
+            <select id="pay570-token-select" onchange="recalcAgentPaymentFiveRails570thSandbox()">
+              <option value="pass">零明文 PAN 进入上下文，且按每家店铺独立签发绑定 (Seller_MID, Max_Cents, 900s TTL) 的子令牌 (合规)</option>
+              <option value="block_422">把 16位明文卡号塞入提示词，或两家店共用一张 $200 令牌被 A店多扣挤爆 B店额度 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>首笔 W3C FIDO2 SPC 生物核身与凌晨无人值守 15位 CIT-to-MIT 免密挂载链门禁
+            <select id="pay570-mit-select" onchange="recalcAgentPaymentFiveRails570thSandbox()">
+              <option value="pass">授权时完成 FIDO2 Passkey 签名并在凌晨 3点挂载 15位 CIT Trace ID 免短信放行 MIT (安全)</option>
+              <option value="block_403">凌晨 3点降价自动出票未挂载初始 CIT Trace ID，撞上 3DS2 短信验证码致 71% 熟睡掉单 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>按 MCC 分级实扣漂移走廊 (0% / +15%) 与单次虚拟卡 (JIT VCN) &lt;5s 0420 余额冲正清零门禁
+            <select id="pay570-sweep-select" onchange="recalcAgentPaymentFiveRails570thSandbox()">
+              <option value="pass">普通标品 0% 超额实扣，且单次虚拟卡实扣后 &lt;5s 自动发送 0420 释放未用余额 (合规)</option>
+              <option value="block_451">普通零售商家擅自加价 25% 超额实扣，或 $500 虚拟卡实扣 $460 后 $40 尾差冻结 30天 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>五轨支付瀑布路由 (SPT -&gt; VIC/MC -&gt; PayPal -&gt; JIT VCN) 与受托控制面状态机
+            <select id="pay570-opt-select" onchange="recalcAgentPaymentFiveRails570thSandbox()">
+              <option value="enabled" selected>启用五轨瀑布路由 + 1店1子令牌 + CIT-to-MIT + &lt;5s 0420 冲正 (-43% 支付损耗 / HTTP 409)</option>
+              <option value="disabled">传统共享令牌与无 CIT 锚点后台扣款基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度掉单、串刷与资金冻结风险池</div>
+            <div class="finops-kpi-val" id="pay570-gross-kpi">$550,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">五轨控制面介入后净支付与清算成本</div>
+            <div class="finops-kpi-val" id="pay570-net-kpi">$313,500</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回掉单毛利与司库资金费</div>
+            <div class="finops-kpi-val" id="pay570-savings-kpi" style="color:#6ee7b7;">$236,500</div>
+          </div>
+        </div>
+        <div id="pay570-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SCOPED_CHILD_TOKEN_CIT_MIT_CHAIN_AND_5S_FLOAT_SWEEP_CONFIRM · Mandate: agent_payment_five_rails_570th_guide_optim_409
         </div>
       </div>
 
@@ -133933,6 +134092,79 @@ function recalcAgenticCommerceMasterR450Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENTIC_COMMERCE_MASTER_STACK_AUTHORIZED · Mandate: agentic_commerce_master_r450_milestone_200';
+}}
+
+function recalcAgentPaymentFiveRails570thSandbox() {{
+  const grossInput = document.getElementById('pay570-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '550000'));
+  const tokenGate = document.getElementById('pay570-token-select').value;
+  const mitGate = document.getElementById('pay570-mit-select').value;
+  const sweepGate = document.getElementById('pay570-sweep-select').value;
+  const optMode = document.getElementById('pay570-opt-select').value;
+
+  const grossKpi = document.getElementById('pay570-gross-kpi');
+  const netKpi = document.getElementById('pay570-net-kpi');
+  const savingsKpi = document.getElementById('pay570-savings-kpi');
+  const statusKpi = document.getElementById('pay570-status-kpi');
+  const banner = document.getElementById('pay570-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (sweepGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 OVER_CAPTURE_CORRIDOR_BREACH_OR_UNRELEASED_VCN_RESIDUAL_FLOAT · Mandate: null';
+    return;
+  }}
+  if (mitGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNATTENDED_MIT_MISSING_CIT_TRACE_ID_OR_FIDO2_CRYPTOGRAM_VETO · Mandate: null';
+    return;
+  }}
+  if (tokenGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 RAW_PAN_EXPOSURE_OR_CROSS_MERCHANT_SHARED_TOKEN_DRIFT_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SCOPED_CHILD_TOKEN_CIT_MIT_CHAIN_AND_5S_FLOAT_SWEEP_CONFIRM · Mandate: agent_payment_five_rails_570th_guide_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_FIVE_RAIL_AGENT_PAYMENT_AUTHORIZED · Mandate: agent_payment_five_rails_570th_guide_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

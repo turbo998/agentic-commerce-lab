@@ -39168,6 +39168,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_payment_five_rails_570th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentPaymentFiveRails570thPolicyInput,
+            evaluate_agent_payment_five_rails_570th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "agent_payment_five_rails_570th_guide_200"
+        )
+
+        token = evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput(
+                raw_pan_in_prompt_or_shared_multi_merchant_token_drift=True
+            )
+        )
+        self.assertEqual(token["status_code"], 422)
+        self.assertEqual(
+            token["decision"],
+            "RAW_PAN_EXPOSURE_OR_CROSS_MERCHANT_SHARED_TOKEN_DRIFT_BREACH",
+        )
+
+        mit = evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput(
+                unattended_3am_mit_missing_15digit_cit_trace_or_fido2_spc=True
+            )
+        )
+        self.assertEqual(mit["status_code"], 403)
+        self.assertEqual(
+            mit["decision"],
+            "UNATTENDED_MIT_MISSING_CIT_TRACE_ID_OR_FIDO2_CRYPTOGRAM_VETO",
+        )
+
+        sweep = evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput(
+                retail_over_capture_or_unreleased_vcn_residual_float_over_5s=True
+            )
+        )
+        self.assertEqual(sweep["status_code"], 451)
+        self.assertEqual(
+            sweep["decision"],
+            "OVER_CAPTURE_CORRIDOR_BREACH_OR_UNRELEASED_VCN_RESIDUAL_FLOAT",
+        )
+
+        optim = evaluate_agent_payment_five_rails_570th_policy(
+            AgentPaymentFiveRails570thPolicyInput(
+                quarterly_payment_drop_cross_capture_and_vcn_float_pool_usd=550000.0,
+                scoped_child_tokens_cit_mit_chain_and_5s_vcn_sweep_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 236500.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313500.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_payment_five_rails_570th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-payment-five-rails-570th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
