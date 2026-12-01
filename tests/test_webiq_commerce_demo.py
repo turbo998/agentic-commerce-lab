@@ -40846,6 +40846,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_multi_currency_fx_treasury_595th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MultiCurrencyFxTreasury595thPolicyInput,
+            evaluate_multi_currency_fx_treasury_595th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "multi_currency_fx_treasury_595th_200"
+        )
+
+        lfl = evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput(
+                forced_double_fx_conversion_or_iso4217_exponent_mismatch=True
+            )
+        )
+        self.assertEqual(lfl["status_code"], 422)
+        self.assertEqual(
+            lfl["decision"],
+            "FORCED_DOUBLE_FX_CONVERSION_OR_ISO4217_EXPONENT_BREACH",
+        )
+
+        lck = evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput(
+                expired_fx_quote_collar_or_spot_rate_rma_refund_arbitrage=True
+            )
+        )
+        self.assertEqual(lck["status_code"], 403)
+        self.assertEqual(
+            lck["decision"],
+            "EXPIRED_FX_QUOTE_COLLAR_OR_RETURN_FX_ARBITRAGE_VETO",
+        )
+
+        cbp = evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput(
+                undisclosed_cbpr2_dcc_spread_or_missing_iso20022_purpose_code=True
+            )
+        )
+        self.assertEqual(cbp["status_code"], 451)
+        self.assertEqual(
+            cbp["decision"],
+            "EU_CBPR2_DCC_MARKUP_OR_MISSING_ISO20022_PURPOSE_BREACH",
+        )
+
+        optim = evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput(
+                quarterly_double_fx_bleed_iso4217_bug_and_rma_arbitrage_pool_usd=530000.0,
+                like_for_like_iban_300s_lockfx_and_original_capture_rma_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("multi_currency_fx_treasury_595th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "multi-currency-fx-treasury-595th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

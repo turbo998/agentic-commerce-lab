@@ -51311,6 +51311,82 @@ def evaluate_b2b_sales_commission_icm_round475_policy(
     }
 
 
+@dataclass(frozen=True)
+class MultiCurrencyFxTreasury595thPolicyInput:
+    quarterly_double_fx_bleed_iso4217_bug_and_rma_arbitrage_pool_usd: float = 530000.0
+    forced_double_fx_conversion_or_iso4217_exponent_mismatch: bool = False
+    expired_fx_quote_collar_or_spot_rate_rma_refund_arbitrage: bool = False
+    undisclosed_cbpr2_dcc_spread_or_missing_iso20022_purpose_code: bool = False
+    like_for_like_iban_300s_lockfx_and_original_capture_rma_ready: bool = False
+
+
+def evaluate_multi_currency_fx_treasury_595th_policy(
+    policy_input: MultiCurrencyFxTreasury595thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_double_fx_bleed_iso4217_bug_and_rma_arbitrage_pool_usd
+        ),
+    )
+    if policy_input.undisclosed_cbpr2_dcc_spread_or_missing_iso20022_purpose_code:
+        return {
+            "status_code": 451,
+            "decision": "EU_CBPR2_DCC_MARKUP_OR_MISSING_ISO20022_PURPOSE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.expired_fx_quote_collar_or_spot_rate_rma_refund_arbitrage:
+        return {
+            "status_code": 403,
+            "decision": "EXPIRED_FX_QUOTE_COLLAR_OR_RETURN_FX_ARBITRAGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.forced_double_fx_conversion_or_iso4217_exponent_mismatch:
+        return {
+            "status_code": 422,
+            "decision": "FORCED_DOUBLE_FX_CONVERSION_OR_ISO4217_EXPONENT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.like_for_like_iban_300s_lockfx_and_original_capture_rma_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "LIKE_FOR_LIKE_IBAN_300S_LOCKFX_AND_ORIGINAL_CAPTURE_RMA_CONFIRM",
+            "mandate_token": "multi_currency_fx_treasury_595th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_MULTI_CURRENCY_FX_TREASURY_AUTHORIZED",
+        "mandate_token": "multi_currency_fx_treasury_595th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -69606,6 +69682,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    multi_currency_fx_treasury_595th_guard = {
+        "authorized_200": evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput()
+        ),
+        "double_fx_or_iso4217_exponent_422": evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput(
+                forced_double_fx_conversion_or_iso4217_exponent_mismatch=True
+            )
+        ),
+        "expired_fx_or_return_arbitrage_403": evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput(
+                expired_fx_quote_collar_or_spot_rate_rma_refund_arbitrage=True
+            )
+        ),
+        "cbpr2_dcc_or_iso20022_purpose_451": evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput(
+                undisclosed_cbpr2_dcc_spread_or_missing_iso20022_purpose_code=True
+            )
+        ),
+        "like_for_like_lockfx_rma_595th_409": evaluate_multi_currency_fx_treasury_595th_policy(
+            MultiCurrencyFxTreasury595thPolicyInput(
+                like_for_like_iban_300s_lockfx_and_original_capture_rma_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -70210,6 +70312,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "saas_procurement_harvest_1470th_guard": saas_procurement_harvest_1470th_guard,
         "b2b_saas_pls_domain_rollup_guard": b2b_saas_pls_domain_rollup_guard,
         "b2b_sales_commission_icm_round475_guard": b2b_sales_commission_icm_round475_guard,
+        "multi_currency_fx_treasury_595th_guard": multi_currency_fx_treasury_595th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -100640,6 +100743,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="icm475-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SPLIT_50_50_CASH_VESTING_90D_CLAWBACK_AND_ASC340_40_LEDGER_CONFIRM · Mandate: b2b_sales_commission_icm_round475_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="multi-currency-fx-treasury-595th-sandbox" style="margin-top:12px;border-color:#0ea5e9;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 跨境多币种实时锁汇 (LockFX Quote Collar)、原币种同名入账 (Like-for-Like) 与退货防套汇 (Airwallex / Wise vs. Adyen vs. Stripe vs. JPM Kinexys) 沙盒（🏆 全库第 595 篇双语决策指南重大里程碑！）</div>
+            <div class="finops-sub">Round 476 (🏆 595th Bilingual SA Guide Major Milestone! · SVG #919 · Sandbox #369 · Test #1,473) · 原币种同名账户入账 (Like-for-Like = 0% FX) 消灭 4.5% 往返双重换汇并强制校验 ISO 4217 小数位指数表防 JPY/KRW 百倍错扣 (HTTP 422) + 300s/24h LockFX 锁汇令牌 (±60 bps 走廊) 与退货强制锚定原捕获汇率防套利 (HTTP 403) + 欧盟 CBPR2 第 3a 条汇率加点披露 (&lt;=150 bps) 与新兴市场 ISO 20022 用途码强校验 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="fx595-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度收外币强转 USD 再换回外币 4.5% 双重汇损、JPY/KRW 零小数位百倍错扣与跨期退货套汇风险池 ($)
+            <input type="number" id="fx595-gross-input" value="530000" min="10000" step="5000" oninput="recalcMultiCurrencyFxTreasury595thSandbox()" />
+          </label>
+          <label>原币种同名结算账户池 (Like-for-Like IBAN) 与 ISO 4217 小数位指数表 (0/2/3 位) 门禁
+            <select id="fx595-lfl-select" onchange="recalcMultiCurrencyFxTreasury595thSandbox()">
+              <option value="pass">EUR/GBP/JPY 直接入同名原币池免换汇费，且严按 ISO 4217 指数 (JPY=0, USD=2, KWD=3) 传参 (合规)</option>
+              <option value="block_422">收英镑强转美元再买英镑付退货亏 4.5%，或把 ¥15,000 日元乘以 100 错扣成 ¥1,500,000 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>LockFX 锁汇令牌 (300s/24h TTL + ±60 bps 波动走廊) 与售后退货历史捕获汇率锚定门禁
+            <select id="fx595-lck-select" onchange="recalcMultiCurrencyFxTreasury595thSandbox()">
+              <option value="pass">结账绑定有效 LockFX 锁汇 ID，且退货退款 100% 锚定原交易捕获汇率或原币种直退 (安全)</option>
+              <option value="block_403">未锁汇报价在汇率跳变 3.8% 后仍原价捕获穿底，或买家趁汇率波动 6% 按当日即期汇率退货套汇 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>欧盟 EU CBPR2 Art. 3a 央行基准汇率加点披露 (&lt;=150 bps) 与新兴市场 ISO 20022 用途码门禁
+            <select id="fx595-cbp-select" onchange="recalcMultiCurrencyFxTreasury595thSandbox()">
+              <option value="pass">透明披露相较 ECB 基准汇率加点 (&lt;=150 bps)，且跨境电汇绑定 ISO 20022 用途码与发票哈希 (合规)</option>
+              <option value="block_451">收银台暗加 6% 诱导性 DCC 汇差违反欧盟 CBPR2，或向 BRL/INR/CNY 汇款缺失法定用途码遭冻结 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>Like-for-Like 原币池 + LockFX 锁汇 + 原汇率退货状态机
+            <select id="fx595-opt-select" onchange="recalcMultiCurrencyFxTreasury595thSandbox()">
+              <option value="enabled" selected>启用原币同名入账 + LockFX 锁汇 + 历史汇率退货 (-43% 双重汇损与套汇损耗 / HTTP 409)</option>
+              <option value="disabled">传统单一 USD 账户双向强制换汇与即期汇率退货基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度双重汇损、错扣与退货套汇风险池</div>
+            <div class="finops-kpi-val" id="fx595-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净跨境换汇与清算成本</div>
+            <div class="finops-kpi-val" id="fx595-net-kpi">$302,100</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省双重汇差与反套汇收益</div>
+            <div class="finops-kpi-val" id="fx595-savings-kpi" style="color:#6ee7b7;">$227,900</div>
+          </div>
+        </div>
+        <div id="fx595-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 LIKE_FOR_LIKE_IBAN_300S_LOCKFX_AND_ORIGINAL_CAPTURE_RMA_CONFIRM · Mandate: multi_currency_fx_treasury_595th_optim_409
         </div>
       </div>
 
@@ -139735,6 +139894,79 @@ function recalcB2bSalesCommissionIcmRound475Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_SALES_COMMISSION_ICM_AUTHORIZED · Mandate: b2b_sales_commission_icm_round475_200';
+}}
+
+function recalcMultiCurrencyFxTreasury595thSandbox() {{
+  const grossInput = document.getElementById('fx595-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const lflGate = document.getElementById('fx595-lfl-select').value;
+  const lckGate = document.getElementById('fx595-lck-select').value;
+  const cbpGate = document.getElementById('fx595-cbp-select').value;
+  const optMode = document.getElementById('fx595-opt-select').value;
+
+  const grossKpi = document.getElementById('fx595-gross-kpi');
+  const netKpi = document.getElementById('fx595-net-kpi');
+  const savingsKpi = document.getElementById('fx595-savings-kpi');
+  const statusKpi = document.getElementById('fx595-status-kpi');
+  const banner = document.getElementById('fx595-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (cbpGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 EU_CBPR2_DCC_MARKUP_OR_MISSING_ISO20022_PURPOSE_BREACH · Mandate: null';
+    return;
+  }}
+  if (lckGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 EXPIRED_FX_QUOTE_COLLAR_OR_RETURN_FX_ARBITRAGE_VETO · Mandate: null';
+    return;
+  }}
+  if (lflGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FORCED_DOUBLE_FX_CONVERSION_OR_ISO4217_EXPONENT_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 LIKE_FOR_LIKE_IBAN_300S_LOCKFX_AND_ORIGINAL_CAPTURE_RMA_CONFIRM · Mandate: multi_currency_fx_treasury_595th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_MULTI_CURRENCY_FX_TREASURY_AUTHORIZED · Mandate: multi_currency_fx_treasury_595th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
