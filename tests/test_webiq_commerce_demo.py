@@ -41449,6 +41449,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_tail_spend_round485_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bTailSpendRound485PolicyInput,
+            evaluate_b2b_tail_spend_round485_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_tail_spend_round485_policy(
+            B2bTailSpendRound485PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_tail_spend_round485_200"
+        )
+
+        cat = evaluate_b2b_tail_spend_round485_policy(
+            B2bTailSpendRound485PolicyInput(
+                maverick_free_text_spot_buy_bypassing_contract_catalog=True
+            )
+        )
+        self.assertEqual(cat["status_code"], 422)
+        self.assertEqual(
+            cat["decision"],
+            "MAVERICK_OFF_CATALOG_SPOT_BUY_BYPASS_BREACH",
+        )
+
+        smf = evaluate_b2b_tail_spend_round485_policy(
+            B2bTailSpendRound485PolicyInput(
+                rolling_14d_split_po_smurfing_or_shared_ubo_cover_bids=True
+            )
+        )
+        self.assertEqual(smf["status_code"], 403)
+        self.assertEqual(
+            smf["decision"],
+            "SPLIT_ORDER_SMURFING_OR_COLLUSIVE_COVER_BID_VETO",
+        )
+
+        vcn = evaluate_b2b_tail_spend_round485_policy(
+            B2bTailSpendRound485PolicyInput(
+                one_time_tail_vendor_permanent_sap_lfa1_master_bloat=True
+            )
+        )
+        self.assertEqual(vcn["status_code"], 451)
+        self.assertEqual(
+            vcn["decision"],
+            "ONE_TIME_TAIL_VENDOR_ERP_MASTER_BLOAT_BREACH",
+        )
+
+        optim = evaluate_b2b_tail_spend_round485_policy(
+            B2bTailSpendRound485PolicyInput(
+                quarterly_maverick_overpay_split_po_smurfing_and_vendor_bloat_pool_usd=470000.0,
+                catalog_redirect_14d_anti_smurf_and_single_creditor_vcn_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 272600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_tail_spend_round485_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-tail-spend-round485-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
