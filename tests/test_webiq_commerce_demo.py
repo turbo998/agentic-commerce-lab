@@ -40645,6 +40645,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_procurement_harvest_1470th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasProcurementHarvest1470thPolicyInput,
+            evaluate_saas_procurement_harvest_1470th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "saas_procurement_harvest_1470th_200"
+        )
+
+        har = evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput(
+                unharvested_60d_idle_viewer_seats_or_shadow_it_duplicate=True
+            )
+        )
+        self.assertEqual(har["status_code"], 422)
+        self.assertEqual(
+            har["decision"],
+            "UNHARVESTED_IDLE_SEATS_OR_SHADOW_IT_DUPLICATE_BREACH",
+        )
+
+        not_v = evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput(
+                missed_t95d_non_renewal_notice_or_uncapped_uplift=True
+            )
+        )
+        self.assertEqual(not_v["status_code"], 403)
+        self.assertEqual(
+            Io_decision := not_v["decision"],
+            "MISSED_T90D_RENEWAL_NOTICE_OR_UNCAPPED_UPLIFT_VETO",
+        )
+
+        scim = evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput(
+                orphaned_scim_asset_revoke_or_unredacted_nda_benchmark_leak=True
+            )
+        )
+        self.assertEqual(scim["status_code"], 451)
+        self.assertEqual(
+            scim["decision"],
+            "ORPHANED_SCIM_ASSET_REVOKE_OR_NDA_BENCHMARK_LEAK_BREACH",
+        )
+
+        optim = evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput(
+                quarterly_saas_shelfware_shadow_it_and_auto_renew_uplift_pool_usd=510000.0,
+                login_write_seat_harvest_t95d_notice_and_safe_scim_p25_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 214200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 295800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_procurement_harvest_1470th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-procurement-harvest-1470th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

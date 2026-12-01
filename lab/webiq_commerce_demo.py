@@ -51083,6 +51083,82 @@ def evaluate_retail_media_rmn_iroas_915th_policy(
     }
 
 
+@dataclass(frozen=True)
+class SaasProcurementHarvest1470thPolicyInput:
+    quarterly_saas_shelfware_shadow_it_and_auto_renew_uplift_pool_usd: float = 510000.0
+    unharvested_60d_idle_viewer_seats_or_shadow_it_duplicate: bool = False
+    missed_t95d_non_renewal_notice_or_uncapped_uplift: bool = False
+    orphaned_scim_asset_revoke_or_unredacted_nda_benchmark_leak: bool = False
+    login_write_seat_harvest_t95d_notice_and_safe_scim_p25_ready: bool = False
+
+
+def evaluate_saas_procurement_harvest_1470th_policy(
+    policy_input: SaasProcurementHarvest1470thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_saas_shelfware_shadow_it_and_auto_renew_uplift_pool_usd
+        ),
+    )
+    if policy_input.orphaned_scim_asset_revoke_or_unredacted_nda_benchmark_leak:
+        return {
+            "status_code": 451,
+            "decision": "ORPHANED_SCIM_ASSET_REVOKE_OR_NDA_BENCHMARK_LEAK_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.missed_t95d_non_renewal_notice_or_uncapped_uplift:
+        return {
+            "status_code": 403,
+            "decision": "MISSED_T90D_RENEWAL_NOTICE_OR_UNCAPPED_UPLIFT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unharvested_60d_idle_viewer_seats_or_shadow_it_duplicate:
+        return {
+            "status_code": 422,
+            "decision": "UNHARVESTED_IDLE_SEATS_OR_SHADOW_IT_DUPLICATE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.login_write_seat_harvest_t95d_notice_and_safe_scim_p25_ready:
+        savings = round(gross_pool * 0.42, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "LOGIN_WRITE_SEAT_HARVEST_T95D_NOTICE_AND_SAFE_SCIM_P25_CONFIRM",
+            "mandate_token": "saas_procurement_harvest_1470th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SAAS_PROCUREMENT_AND_LICENSE_HARVEST_AUTHORIZED",
+        "mandate_token": "saas_procurement_harvest_1470th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -69300,6 +69376,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    saas_procurement_harvest_1470th_guard = {
+        "authorized_200": evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput()
+        ),
+        "unharvested_shelfware_or_shadow_it_422": evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput(
+                unharvested_60d_idle_viewer_seats_or_shadow_it_duplicate=True
+            )
+        ),
+        "missed_t95d_notice_or_uncapped_uplift_403": evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput(
+                missed_t95d_non_renewal_notice_or_uncapped_uplift=True
+            )
+        ),
+        "orphaned_scim_or_nda_leak_451": evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput(
+                orphaned_scim_asset_revoke_or_unredacted_nda_benchmark_leak=True
+            )
+        ),
+        "seat_harvest_t95d_safe_scim_1470th_409": evaluate_saas_procurement_harvest_1470th_policy(
+            SaasProcurementHarvest1470thPolicyInput(
+                login_write_seat_harvest_t95d_notice_and_safe_scim_p25_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -69901,6 +70003,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "bnpl_b2b_trade_credit_round470_guard": bnpl_b2b_trade_credit_round470_guard,
         "retail_dynamic_pricing_map_590th_guard": retail_dynamic_pricing_map_590th_guard,
         "retail_media_rmn_iroas_915th_guard": retail_media_rmn_iroas_915th_guard,
+        "saas_procurement_harvest_1470th_guard": saas_procurement_harvest_1470th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -100163,6 +100266,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rmn915-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 REGIONAL_ATP_BUYBOX_LOCK_HOLDOUT_IROAS_AND_FTC_DSA_BADGE_CONFIRM · Mandate: retail_media_rmn_iroas_915th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="saas-procurement-harvest-1470th-sandbox" style="margin-top:12px;border-color:#14b8a6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 SaaS 采购寻源、闲置席位自动回收 (Zero-Login Seat Harvesting) 与续约锁价谈判 (Zylo / Productiv vs. Vendr / Tropic vs. ServiceNow SAM vs. Okta SCIM) 沙盒（🏆 全库第 1,470 项确定性单元测试重大里程碑！）</div>
+            <div class="finops-sub">Round 473 (#592 · 🏆 1,470th Deterministic Unit Test Major Milestone! · SVG #916 · Sandbox #366) · 结合 SSO 登录与应用内写操作遥测回收 &gt;60d 零登录席位并将只读用户降级为免费 Viewer 同时归并商务卡影子 IT (HTTP 422) + 到期前 T-95d 自动发出保护性暂停自动续约通知函并锁死年度涨幅 &lt;=5% (HTTP 403) + Safe-SCIM 先过户看板/云盘资产再销号与引用脱敏 P25/P50 价格基准 (HTTP 451) + 净省 42% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="sam1470-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度 38% 僵尸/只读席位盲目续费、部门商务卡重复购买影子 IT 与错过 T-60d 通知期被强涨 12% 风险池 ($)
+            <input type="number" id="sam1470-gross-input" value="510000" min="10000" step="5000" oninput="recalcSaasProcurementHarvest1470thSandbox()" />
+          </label>
+          <label>SSO 登录 × 应用内编辑 (Write Event) 60 天席位精算降级与商务卡影子 IT 归并门禁
+            <select id="sam1470-har-select" onchange="recalcSaasProcurementHarvest1470thSandbox()">
+              <option value="pass">回收 60d 零登录席位、将零编辑席位降为免费 Viewer，且拦截已签 ELA 软件的部门卡私买 (合规)</option>
+              <option value="block_422">包含 340 个休眠/只读席位却按 1,000 全功能席位原价续签，或 14 个部门用商务卡重复买同款 SaaS (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>T-95d 保护性暂停自动续约通知函 (破除 T-60d/90d 霸王锁) 与年度续约涨幅上限 (&lt;=5%) 门禁
+            <select id="sam1470-not-select" onchange="recalcSaasProcurementHarvest1470thSandbox()">
+              <option value="pass">T-95d 已自动发出书面保留调整权通知，且合同锁死续约涨幅 &lt;= min(CPI, 5%) 与减量保折扣 (安全)</option>
+              <option value="block_403">错过到期前 60 天书面通知期被厂商按原全额席位 + 12% 霸王涨幅强制自动续期 1 年 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>Safe-SCIM 看板/云盘资产所有权预先过户、服务账号豁免与脱敏 P25/P50 价格基准门禁
+            <select id="sam1470-scim-select" onchange="recalcSaasProcurementHarvest1470thSandbox()">
+              <option value="pass">豁免 Bot 账号、7 天 Slack 确认并将看板/云盘过户给管理员后再回收，且仅引用脱敏 P25 基准 (合规)</option>
+              <option value="block_451">未转移生产看板/Webhook 所有权直接 SCIM 删号导致业务中断，或外发未脱敏友商 NDA 合同 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>60d 写操作精算 + T-95d 通知锁 + Safe-SCIM P25 谈判状态机
+            <select id="sam1470-opt-select" onchange="recalcSaasProcurementHarvest1470thSandbox()">
+              <option value="enabled" selected>启用 60d 席位精算 + T-95d 保护通知 + Safe-SCIM P25 (-42% 僵尸席位与续约溢价 / HTTP 409)</option>
+              <option value="disabled">传统到期前 30 天原样盲目自动续费基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度僵尸席位、影子 IT 与续约涨价池</div>
+            <div class="finops-kpi-val" id="sam1470-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净 SaaS 采购与续约成本</div>
+            <div class="finops-kpi-val" id="sam1470-net-kpi">$295,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省闲置回收与锁价砍价收益</div>
+            <div class="finops-kpi-val" id="sam1470-savings-kpi" style="color:#6ee7b7;">$214,200</div>
+          </div>
+        </div>
+        <div id="sam1470-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 LOGIN_WRITE_SEAT_HARVEST_T95D_NOTICE_AND_SAFE_SCIM_P25_CONFIRM · Mandate: saas_procurement_harvest_1470th_optim_409
         </div>
       </div>
 
@@ -139039,6 +139198,79 @@ function recalcRetailMediaRmnIroas915thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_MEDIA_RMN_AND_IROAS_AUTHORIZED · Mandate: retail_media_rmn_iroas_915th_200';
+}}
+
+function recalcSaasProcurementHarvest1470thSandbox() {{
+  const grossInput = document.getElementById('sam1470-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const harGate = document.getElementById('sam1470-har-select').value;
+  const notGate = document.getElementById('sam1470-not-select').value;
+  const scimGate = document.getElementById('sam1470-scim-select').value;
+  const optMode = document.getElementById('sam1470-opt-select').value;
+
+  const grossKpi = document.getElementById('sam1470-gross-kpi');
+  const netKpi = document.getElementById('sam1470-net-kpi');
+  const savingsKpi = document.getElementById('sam1470-savings-kpi');
+  const statusKpi = document.getElementById('sam1470-status-kpi');
+  const banner = document.getElementById('sam1470-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (scimGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 ORPHANED_SCIM_ASSET_REVOKE_OR_NDA_BENCHMARK_LEAK_BREACH · Mandate: null';
+    return;
+  }}
+  if (notGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 MISSED_T90D_RENEWAL_NOTICE_OR_UNCAPPED_UPLIFT_VETO · Mandate: null';
+    return;
+  }}
+  if (harGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNHARVESTED_IDLE_SEATS_OR_SHADOW_IT_DUPLICATE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.42);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 LOGIN_WRITE_SEAT_HARVEST_T95D_NOTICE_AND_SAFE_SCIM_P25_CONFIRM · Mandate: saas_procurement_harvest_1470th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SAAS_PROCUREMENT_AND_LICENSE_HARVEST_AUTHORIZED · Mandate: saas_procurement_harvest_1470th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
