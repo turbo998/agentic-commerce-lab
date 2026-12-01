@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`576` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`577` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -10,7 +10,7 @@
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (70 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (215 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (128 guides)](#b2b-procurement-erp)
-- [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (51 guides)](#saas-finops-micropayments)
+- [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (52 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (64 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
@@ -511,7 +511,7 @@
 | 128 | **🏆 Enterprise B2B `RFQ` Sourcing, `Landed-TCO` Bid Leveling & Contract Redlining (`MSA / SOW`) Copilot (`SAP Ariba + Icertis` vs. `Coupa + Ironclad AI` vs. `Zip + Fairmarkit` vs. `Microsoft Copilot Studio + Dynamics 365 SCM` · 🏆 575th Bilingual SA Guide Major Milestone!), `NPV Landed TCO` (`EXW->DDP + 10-Digit HTS + WACC`) Normalization + `D&B UBO` Anti-Collusion Graphs, Server-Side `Golden_SHA256 AST Token Diffs` + GC Playbook Enum Locks (`3x Cap / <=3% CPI`) & Atomic `CLM -> SAP ME11 PIR` Price-Master Sync + `70/30` Dual-Source Awards (`-43%` Cost) FAQ** | [English](b2b-rfq-sourcing-bid-leveling-contract-redline-575th-guide-faq.en.md) · [中文](b2b-rfq-sourcing-bid-leveling-contract-redline-575th-guide-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
-## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (51 Guides)
+## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (52 Guides)
 
 > Covers enterprise SaaS seat governance, UUIDv7 usage metering watermarks, FTC Click-to-Cancel & retention guardrails, HTTP 402 (x402 / Stripe MPP Tempo) micropayments, and LLM token FinOps routing.
 
@@ -568,6 +568,7 @@
 | 49 | **🏆 Subscription SaaS Customer Renewal Retention (`Churn Deflection`), Causal Uplift Marketing & Smart Dunning Agent (`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Braze + Klaviyo` · 🏆 865th SVG & 315th Sandbox Dual Milestone!), Anti-`Sleeping-Dog` Uplift Gating, `Pause-First` + `365d` Coupon Cooldowns, `FTC 16 CFR 464` 2-Step Symmetry & `VAU` 7-Day Silent Payday Dunning (`-43%` Cost) FAQ** | [English](saas-subscription-churn-retention-smart-dunning-chargebee-churnkey-gainsight-braze-ftc-selection-faq.en.md) · [中文](saas-subscription-churn-retention-smart-dunning-chargebee-churnkey-gainsight-braze-ftc-selection-faq.md) |
 | 50 | **🏆 AI-Native SaaS Usage Metering, Prepaid Credit Wallet (`FEFO`) & `HTTP 402` Machine Micropayments (`x402 / Stripe MPP Tempo`) Agent (`Orb` vs. `Metronome` vs. `Stripe Billing Meters + MPP` vs. `Lago` · 🏆 Historic 550th Bilingual SA Guide & 50th Pillar-5 Guide Dual Milestone!), `UUIDv7` Watermarks + `HTTP 200`-Only Billing, `FEFO` Credit Waterfalls + `<=2/24h` `Auto-Top-Up` Breakers & `200-Call ($0.07)` `LCM` Whole-Cent Alignment (`-43%` Cost) FAQ** | [English](saas-usage-metering-prepaid-credits-orb-metronome-stripe-mpp-x402-550th-guide-selection-faq.en.md) · [中文](saas-usage-metering-prepaid-credits-orb-metronome-stripe-mpp-x402-550th-guide-selection-faq.md) |
 | 51 | **🏆 Enterprise B2B SaaS Customer Success (`CSM`) Expansion, Exact-Second `Co-Termed Proration` & `SSO` Seat `True-Up` Agent (`Stripe Billing v2 + Gainsight` vs. `Zuora + Totango` vs. `Chargebee + ChurnZero` vs. `Zylo / Productiv` · 🏆 890th SVG & 340th Sandbox Dual Major Milestone!), Active `P1/Sev-1` Incident + 14d Cooldown Upsell Vetoes, Legacy `Grandfathered Rate` Locks + Exact-Second `Co-Term` Proration & 90-Day Inactive `SCIM` Re-Harvesting + `1:1 Seat-to-AI-Credit` `100% NRR` Swaps (`-43%` Cost) FAQ** | [English](b2b-saas-csm-expansion-coterm-proration-seat-trueup-340th-sandbox-faq.en.md) · [中文](b2b-saas-csm-expansion-coterm-proration-seat-trueup-340th-sandbox-faq.md) |
+| 52 | **🏆 Subscription SaaS Customer Renewal Retention (`Cancel-Flow Deflection`), Causal Uplift Marketing & Smart Dunning Agent (`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Braze + Klaviyo` · 🏆 1,455th Deterministic Unit Test Major Milestone!), Causal Uplift `Sleeping-Dog` Suppression + `Pause-First` + `365d` Save-Coupon Cooldowns, US `FTC Click-to-Cancel (16 CFR Part 464)` 2-Step Symmetry (`<=1` Save Modal) & `T-5d Visa VAU / MC ABU` Pre-Sync + `Cat-1` Zero-Retry + `7d` Silent Payday Retries (`-43%` Cost) FAQ** | [English](saas-churn-retention-cancel-deflection-smart-dunning-1455th-test-faq.en.md) · [中文](saas-churn-retention-cancel-deflection-smart-dunning-1455th-test-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
 ## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (64 Guides)

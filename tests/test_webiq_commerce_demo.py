@@ -39638,6 +39638,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_churn_retention_1455th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasChurnRetention1455thPolicyInput,
+            evaluate_saas_churn_retention_1455th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_saas_churn_retention_1455th_policy(
+            SaasChurnRetention1455thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "saas_churn_retention_1455th_test_200"
+        )
+
+        uplift = evaluate_saas_churn_retention_1455th_policy(
+            SaasChurnRetention1455thPolicyInput(
+                sleeping_dog_wakeup_email_or_save_coupon_under_365d_cooldown=True
+            )
+        )
+        self.assertEqual(uplift["status_code"], 422)
+        self.assertEqual(
+            uplift["decision"],
+            "SLEEPING_DOG_RENEWAL_WAKEUP_OR_SAVE_COUPON_COOLDOWN_BREACH",
+        )
+
+        ftc = evaluate_saas_churn_retention_1455th_policy(
+            SaasChurnRetention1455thPolicyInput(
+                ftc_click_to_cancel_dark_pattern_or_multi_modal_obstacle=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 403)
+        self.assertEqual(
+            ftc["decision"],
+            "FTC_CLICK_TO_CANCEL_DARK_PATTERN_OR_MULTI_MODAL_OBSTACLE_VETO",
+        )
+
+        dun = evaluate_saas_churn_retention_1455th_policy(
+            SaasChurnRetention1455thPolicyInput(
+                cat1_hard_decline_excessive_retry_or_missing_t5_vau_sync=True
+            )
+        )
+        self.assertEqual(dun["status_code"], 451)
+        self.assertEqual(
+            dun["decision"],
+            "HARD_DECLINE_EXCESSIVE_RETRY_FINE_OR_MISSING_VAU_PRE_SYNC_BREACH",
+        )
+
+        optim = evaluate_saas_churn_retention_1455th_policy(
+            SaasChurnRetention1455thPolicyInput(
+                quarterly_voluntary_involuntary_churn_and_ftc_penalty_pool_usd=520000.0,
+                causal_uplift_ftc_2step_and_silent_payday_dunning_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_churn_retention_1455th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-churn-retention-dunning-1455th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
