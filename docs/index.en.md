@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`597` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`598` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (220 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (132 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (55 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (69 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (70 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -586,7 +586,7 @@
 | 55 | **🏆 Enterprise B2B Sales Commission (`ICM / SPM`), `50/50 Cash-Collected` Split Vesting, `90-Day` Churn Clawback & `FASB ASC 340-40` Amortization Agent (`Salesforce Spiff` vs. `CaptivateIQ` vs. `Xactly Incent` vs. `QuotaPath` · 🏆 Round 475 & 55th Pillar-5 Guide Dual Major Milestone!), `50% Booking / 50% ERP Cash-Collected` Split Vesting + Margin-Aligned Discount Decelerators, `<=18% ACV` Multi-Role Overlay Caps + Automated `90-Day` Churn Clawbacks & Contract-Level `ASC 340-40` `36–60m` Daily Amortization + Immediate Churn Impairment (`-42%` Cost) FAQ** | [English](b2b-sales-commission-icm-spiff-captivateiq-xactly-round475-faq.en.md) · [中文](b2b-sales-commission-icm-spiff-captivateiq-xactly-round475-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (69 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (70 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -661,6 +661,7 @@
 | 67 | **🏆 Cross-Border Multi-Currency `LockFX` Quote Collar, `Like-for-Like` Local Settlement & Return FX-Arbitrage Shield Agent (`Airwallex / Wise Platform` vs. `Adyen Multi-Currency` vs. `Stripe Adaptive Pricing` vs. `J.P. Morgan Kinexys` · 🏆 595th Bilingual SA Decision Guide Major Milestone!), `Like-for-Like` Native Currency IBANs (`0%` Double-FX) + Table-Driven `ISO 4217` `0/2/3` Exponent Scaling, `300s LockFX` Collars (`±60 bps`) + Historical-Capture-Rate RMA Refunds & `EU CBPR2 Art. 3a` ECB Spread Disclosures + `ISO 20022 Purpose Codes` (`-43%` Cost) FAQ** | [English](cross-border-multi-currency-fx-lock-treasury-595th-guide-faq.en.md) · [中文](cross-border-multi-currency-fx-lock-treasury-595th-guide-faq.md) |
 | 68 | **🏆 Retail & SaaS Customer Data Platform (`CDP`), Anti-Frankenstein Identity Resolution, Sub-`60s` Ad Suppression & Server-Side `Sec-GPC / TCF v2.2` Consent Gate Agent (`Twilio Segment + Hightouch` vs. `mParticle` vs. `Tealium` vs. `Dynamics 365 CI` · 🏆 920th SVG & 370th Sandbox Dual Major Milestone!), Disjoint `Auth_User_ID` Graphs + Kiosk Session Isolation, `<60s` Streaming `Order_Completed` Ad Suppression + Pre-Send POS Cart-Coupon Lookups & Server-Side `CAPI` `W3C Sec-GPC: 1 / IAB TCF v2.2` `SHA-256 PII` Firewalls (`-43%` Cost) FAQ** | [English](retail-cdp-identity-resolution-ad-suppression-gpc-920th-svg-faq.en.md) · [中文](retail-cdp-identity-resolution-ad-suppression-gpc-920th-svg-faq.md) |
 | 69 | **🏆 Commercial AI Agent OpenTelemetry (`OTel GenAI`) Observability, `PCI-DSS v4.0.1` Edge Redaction & `GDPR Art. 17` Crypto-Shredding Agent (`Azure AI Foundry + Purview` vs. `LangSmith + Presidio` vs. `Arize Phoenix / Datadog` vs. `Skyflow / Evervault` · 🏆 1,475th Deterministic Unit Test Major Milestone!), Pre-Model `<5ms` Edge `Luhn + Presidio` `PAN/CVV` Vaulting (`SAQ-A`), OTel Collector Tail-Based Sampling (`5%` Browse / `100%` Financial & Errors) & Per-Subject `KEK` Envelope Encryption for `<1s` `GDPR Art. 17` Crypto-Shredding on `7-Year WORM` Tax Ledgers (`-43%` Cost) FAQ** | [English](commercial-agent-otel-observability-pci-redaction-gdpr-1475th-test-faq.en.md) · [中文](commercial-agent-otel-observability-pci-redaction-gdpr-1475th-test-faq.md) |
+| 70 | **🏆 Real-Time Commercial Sales Tax & `VAT / GST` Determination Engine, `Wayfair` Economic Nexus Radar & `800ms` Checkout Fallback Agent (`Avalara AvaTax` vs. `Anrok` vs. `Vertex O Series` vs. `Stripe Tax` · 🏆 70th Pillar-6 Guide Major Milestone!), Unbundled Line-Item `PTC (SW052000)` + Rooftop `ZIP+4 / Lat-Long` Geocoding, Rolling 12m `Wayfair ($100k/200-Tx)` `80%` Nexus Radar + `Ship-To State` `MTC` Exemption Locks & `800ms` Signed Edge `ZIP+4` Fallback + Original-Invoice-Date RMA Tax Pinning (`-43%` Cost) FAQ** | [English](sales-tax-vat-engine-avalara-vertex-stripe-anrok-70th-pillar6-faq.en.md) · [中文](sales-tax-vat-engine-avalara-vertex-stripe-anrok-70th-pillar6-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)

@@ -41047,6 +41047,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_sales_tax_vat_nexus_70th_p6_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SalesTaxVatNexus70thP6PolicyInput,
+            evaluate_sales_tax_vat_nexus_70th_p6_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_sales_tax_vat_nexus_70th_p6_policy(
+            SalesTaxVatNexus70thP6PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "sales_tax_vat_nexus_70th_p6_200"
+        )
+
+        ptc = evaluate_sales_tax_vat_nexus_70th_p6_policy(
+            SalesTaxVatNexus70thP6PolicyInput(
+                missing_granular_ptc_or_coarse_zip5_district_boundary=True
+            )
+        )
+        self.assertEqual(ptc["status_code"], 422)
+        self.assertEqual(
+            ptc["decision"],
+            "MISSING_GRANULAR_PTC_OR_COARSE_ZIP5_BOUNDARY_BREACH",
+        )
+
+        nex = evaluate_sales_tax_vat_nexus_70th_p6_policy(
+            SalesTaxVatNexus70thP6PolicyInput(
+                unregistered_wayfair_nexus_or_invalid_shipto_exemption_cert=True
+            )
+        )
+        self.assertEqual(nex["status_code"], 403)
+        self.assertEqual(
+            nex["decision"],
+            "UNREGISTERED_WAYFAIR_NEXUS_OR_INVALID_SHIPTO_EXEMPTION_VETO",
+        )
+
+        fll = evaluate_sales_tax_vat_nexus_70th_p6_policy(
+            SalesTaxVatNexus70thP6PolicyInput(
+                unbounded_800ms_tax_api_timeout_or_rma_tax_date_drift=True
+            )
+        )
+        self.assertEqual(fll["status_code"], 451)
+        self.assertEqual(
+            fll["decision"],
+            "TAX_API_TIMEOUT_CRASH_OR_RMA_TAX_DATE_DRIFT_BREACH",
+        )
+
+        optim = evaluate_sales_tax_vat_nexus_70th_p6_policy(
+            SalesTaxVatNexus70thP6PolicyInput(
+                quarterly_back_tax_penalty_invalid_cert_and_timeout_drop_pool_usd=480000.0,
+                rooftop_zip4_ptc_wayfair_radar_and_800ms_edge_fallback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("sales_tax_vat_nexus_70th_p6_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "sales-tax-vat-nexus-70th-p6-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
