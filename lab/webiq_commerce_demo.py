@@ -51235,6 +51235,82 @@ def evaluate_b2b_saas_pls_domain_rollup_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bSalesCommissionIcmRound475PolicyInput:
+    quarterly_bad_debt_commission_discount_bleed_and_clawback_pool_usd: float = 500000.0
+    unpaid_invoice_full_payout_or_missing_discount_decelerator: bool = False
+    overlay_split_cap_exceeded_or_missing_90d_churn_clawback: bool = False
+    asc340_40_multiyear_capitalization_or_churn_impairment_breach: bool = False
+    split_50_50_cash_vesting_90d_clawback_and_asc340_40_ledger_ready: bool = False
+
+
+def evaluate_b2b_sales_commission_icm_round475_policy(
+    policy_input: B2bSalesCommissionIcmRound475PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_bad_debt_commission_discount_bleed_and_clawback_pool_usd
+        ),
+    )
+    if policy_input.asc340_40_multiyear_capitalization_or_churn_impairment_breach:
+        return {
+            "status_code": 451,
+            "decision": "ASC340_40_CAPITALIZATION_OR_CHURN_IMPAIRMENT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.overlay_split_cap_exceeded_or_missing_90d_churn_clawback:
+        return {
+            "status_code": 403,
+            "decision": "OVERLAY_SPLIT_CAP_EXCEEDED_OR_MISSING_90D_CLAWBACK_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unpaid_invoice_full_payout_or_missing_discount_decelerator:
+        return {
+            "status_code": 422,
+            "decision": "UNPAID_INVOICE_FULL_PAYOUT_OR_DISCOUNT_DECELERATOR_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.split_50_50_cash_vesting_90d_clawback_and_asc340_40_ledger_ready:
+        savings = round(gross_pool * 0.42, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SPLIT_50_50_CASH_VESTING_90D_CLAWBACK_AND_ASC340_40_LEDGER_CONFIRM",
+            "mandate_token": "b2b_sales_commission_icm_round475_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SALES_COMMISSION_ICM_AUTHORIZED",
+        "mandate_token": "b2b_sales_commission_icm_round475_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -69504,6 +69580,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_sales_commission_icm_round475_guard = {
+        "authorized_200": evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput()
+        ),
+        "unpaid_invoice_or_decelerator_422": evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput(
+                unpaid_invoice_full_payout_or_missing_discount_decelerator=True
+            )
+        ),
+        "overlay_cap_or_missing_clawback_403": evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput(
+                overlay_split_cap_exceeded_or_missing_90d_churn_clawback=True
+            )
+        ),
+        "asc340_40_or_churn_impairment_451": evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput(
+                asc340_40_multiyear_capitalization_or_churn_impairment_breach=True
+            )
+        ),
+        "cash_vesting_clawback_asc340_round475_409": evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput(
+                split_50_50_cash_vesting_90d_clawback_and_asc340_40_ledger_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -70107,6 +70209,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "retail_media_rmn_iroas_915th_guard": retail_media_rmn_iroas_915th_guard,
         "saas_procurement_harvest_1470th_guard": saas_procurement_harvest_1470th_guard,
         "b2b_saas_pls_domain_rollup_guard": b2b_saas_pls_domain_rollup_guard,
+        "b2b_sales_commission_icm_round475_guard": b2b_sales_commission_icm_round475_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -100481,6 +100584,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="pls474-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ATOMIC_CHILD_PRORATION_DUNS_DEAL_SHIELD_AND_PARENT_CHILD_ACL_CONFIRM · Mandate: b2b_saas_pls_domain_rollup_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-sales-commission-icm-round475-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 销售佣金核算 (ICM / SPM)、50/50 实收回款解锁与 FASB ASC 340-40 摊销 (Salesforce Spiff vs. CaptivateIQ vs. Xactly vs. QuotaPath) 沙盒（🏆 第 475 轮研究与第五域第 55 篇双重大里程碑！）</div>
+            <div class="finops-sub">Round 475 (🏆 Round 475 &amp; 55th Pillar-5 Guide Dual Major Milestone! · #594 · SVG #918 · Sandbox #368 · Test #1,472) · 50% 签约解锁 + 50% 绑定 ERP 实收回款 (PAID_IN_FULL) 解锁并执行超额打折提成反向减速器 (HTTP 422) + 主销售/售前/渠道/CSM 全角色叠加总提成封顶 &lt;=18% ACV 与 90 天内退订自动负向扣回 Clawback (HTTP 403) + FASB ASC 340-40 新签 36–60 个月按天直线资本化摊销与客户流失当期即时全额减值 (HTTP 451) + 净省 42% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="icm475-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度未回款坏账订单提前发满全额提成、打 6 折穿底仍领高额加速奖、多角色叠加超发与 90 天退订漏扣回风险池 ($)
+            <input type="number" id="icm475-gross-input" value="500000" min="10000" step="5000" oninput="recalcB2bSalesCommissionIcmRound475Sandbox()" />
+          </label>
+          <label>50% 签约 / 50% ERP 实收回款分期解锁与折扣-提成反向减速器 (Discount Decelerator) 门禁
+            <select id="icm475-csh-select" onchange="recalcB2bSalesCommissionIcmRound475Sandbox()">
+              <option value="pass">签约发 50%、ERP 实收全款发后 50%，且超 15% 标准折扣每 +1% 折扣自动扣减 2% 提成率 (合规)</option>
+              <option value="block_422">客户分文未付且打 38% 巨额折扣，销售却在 CRM 签单次月领走 100% 全额加速提成 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>多角色合签总佣金池上限 (&lt;=18% ACV) 与 90 天内退订/退款自动扣回 (Clawback) 门禁
+            <select id="icm475-clw-select" onchange="recalcB2bSalesCommissionIcmRound475Sandbox()">
+              <option value="pass">AE+SE+Partner+CSM 合计总提成 &lt;=18% ACV，且 90 天内退订自动挂入下期薪资负向扣回 (安全)</option>
+              <option value="block_403">四角色叠加领奖致单笔提成突破 28% ACV，或客户第 60 天退款退订却未追回已发奖金 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>FASB ASC 340-40 / IFRS 15 合同级按天资本化摊销 (36–60m) 与客户流失即时减值门禁
+            <select id="icm475-asc-select" onchange="recalcB2bSalesCommissionIcmRound475Sandbox()">
+              <option value="pass">新签增量佣金按 36–60m 受益期按日直线摊销、续约按 12m 摊销，且流失当月全额减值核销 (合规)</option>
+              <option value="block_451">将多年期获客佣金一次性费用化扭曲当期利润，或客户早已流失却仍挂在资产负债表未减值 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>50/50 回款锁 + 折扣减速器 + 90d Clawback + ASC 340-40 状态机
+            <select id="icm475-opt-select" onchange="recalcB2bSalesCommissionIcmRound475Sandbox()">
+              <option value="enabled" selected>启用 50/50 实收解锁 + 折扣减速器 + 90d 自动扣回 (-42% 佣金超发与坏账损耗 / HTTP 409)</option>
+              <option value="disabled">传统 Excel 签单即发全额提成且无自动扣回基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度坏账发奖、折扣失控与漏扣回池</div>
+            <div class="finops-kpi-val" id="icm475-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净销售激励与核算成本</div>
+            <div class="finops-kpi-val" id="icm475-net-kpi">$290,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省坏账提成与折扣保护收益</div>
+            <div class="finops-kpi-val" id="icm475-savings-kpi" style="color:#6ee7b7;">$210,000</div>
+          </div>
+        </div>
+        <div id="icm475-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SPLIT_50_50_CASH_VESTING_90D_CLAWBACK_AND_ASC340_40_LEDGER_CONFIRM · Mandate: b2b_sales_commission_icm_round475_optim_409
         </div>
       </div>
 
@@ -139503,6 +139662,79 @@ function recalcB2bSaasPlsDomainRollupSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_SAAS_PLS_DOMAIN_ROLLUP_AUTHORIZED · Mandate: b2b_saas_pls_domain_rollup_200';
+}}
+
+function recalcB2bSalesCommissionIcmRound475Sandbox() {{
+  const grossInput = document.getElementById('icm475-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const cshGate = document.getElementById('icm475-csh-select').value;
+  const clwGate = document.getElementById('icm475-clw-select').value;
+  const ascGate = document.getElementById('icm475-asc-select').value;
+  const optMode = document.getElementById('icm475-opt-select').value;
+
+  const grossKpi = document.getElementById('icm475-gross-kpi');
+  const netKpi = document.getElementById('icm475-net-kpi');
+  const savingsKpi = document.getElementById('icm475-savings-kpi');
+  const statusKpi = document.getElementById('icm475-status-kpi');
+  const banner = document.getElementById('icm475-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (ascGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 ASC340_40_CAPITALIZATION_OR_CHURN_IMPAIRMENT_BREACH · Mandate: null';
+    return;
+  }}
+  if (clwGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 OVERLAY_SPLIT_CAP_EXCEEDED_OR_MISSING_90D_CLAWBACK_VETO · Mandate: null';
+    return;
+  }}
+  if (cshGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNPAID_INVOICE_FULL_PAYOUT_OR_DISCOUNT_DECELERATOR_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.42);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SPLIT_50_50_CASH_VESTING_90D_CLAWBACK_AND_ASC340_40_LEDGER_CONFIRM · Mandate: b2b_sales_commission_icm_round475_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SALES_COMMISSION_ICM_AUTHORIZED · Mandate: b2b_sales_commission_icm_round475_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

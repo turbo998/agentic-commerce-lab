@@ -40779,6 +40779,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_sales_commission_icm_round475_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bSalesCommissionIcmRound475PolicyInput,
+            evaluate_b2b_sales_commission_icm_round475_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_sales_commission_icm_round475_200"
+        )
+
+        csh = evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput(
+                unpaid_invoice_full_payout_or_missing_discount_decelerator=True
+            )
+        )
+        self.assertEqual(csh["status_code"], 422)
+        self.assertEqual(
+            csh["decision"],
+            "UNPAID_INVOICE_FULL_PAYOUT_OR_DISCOUNT_DECELERATOR_BREACH",
+        )
+
+        clw = evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput(
+                overlay_split_cap_exceeded_or_missing_90d_churn_clawback=True
+            )
+        )
+        self.assertEqual(clw["status_code"], 403)
+        self.assertEqual(
+            clw["decision"],
+            "OVERLAY_SPLIT_CAP_EXCEEDED_OR_MISSING_90D_CLAWBACK_VETO",
+        )
+
+        asc = evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput(
+                asc340_40_multiyear_capitalization_or_churn_impairment_breach=True
+            )
+        )
+        self.assertEqual(asc["status_code"], 451)
+        self.assertEqual(
+            asc["decision"],
+            "ASC340_40_CAPITALIZATION_OR_CHURN_IMPAIRMENT_BREACH",
+        )
+
+        optim = evaluate_b2b_sales_commission_icm_round475_policy(
+            B2bSalesCommissionIcmRound475PolicyInput(
+                quarterly_bad_debt_commission_discount_bleed_and_clawback_pool_usd=500000.0,
+                split_50_50_cash_vesting_90d_clawback_and_asc340_40_ledger_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_sales_commission_icm_round475_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-sales-commission-icm-round475-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

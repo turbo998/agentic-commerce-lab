@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg918" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr918" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="sh918" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg918)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh918)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr918)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="17.5" font-weight="700">B2B Sales Commission (ICM), Cash-Collected Vesting &amp; ASC 340-40 (🏆 Round 475 &amp; 55th Pillar-5!)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Salesforce Spiff vs. CaptivateIQ vs. Xactly Incent vs. Varicent · 50/50 Cash Vesting, 90d Churn Clawback &amp; ASC 340-40 Amortization</text>
+  <rect x="960" y="32" width="200" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1060" y="50" text-anchor="middle" fill="#6ee7b7" font-size="11.2" font-weight="700">ROUND 475 · PILLAR 5 #55</text>
+  <text x="1060" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">-42% Commission Overpayment</text>
+
+  <!-- Left Column: Sales Commission & ICM Failure Modes -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh918)"/>
+  <text x="42" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">1. Sales Commission Leakage Vectors</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why naive CRM Closed-Won payouts bleed cash</text>
+
+  <rect x="40" y="162" width="324" height="104" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. 100% Payout on Unpaid &amp; Deep-Discount Deals</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Paying $24k commission at Closed-Won before</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  ERP collects $0 on a defaulting Net-60 buyer</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Paying full accelerator on 40% discounted deal</text>
+  <text x="54" y="251" fill="#fbbf24" font-size="11" font-weight="700">• Guard: 50/50 Cash Vesting + Decelerator (422)</text>
+
+  <rect x="40" y="278" width="324" height="112" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="299" fill="#fca5a5" font-size="12.5" font-weight="700">B. Overlay Double-Crediting &amp; Unclawed Churn</text>
+  <text x="54" y="317" fill="#cbd5e1" font-size="11">• AE + SE + Channel + CSM all claim full commission</text>
+  <text x="54" y="333" fill="#cbd5e1" font-size="11">  driving deal payout to 28% of ACV</text>
+  <text x="54" y="349" fill="#cbd5e1" font-size="11">• Buyer cancels at Day 45 under refund clause</text>
+  <text x="54" y="365" fill="#cbd5e1" font-size="11">  with zero automated payroll clawback offset</text>
+  <text x="54" y="381" fill="#f87171" font-size="11" font-weight="700">• Guard: &lt;=18% Split Cap &amp; 90d Clawback (403)</text>
+
+  <rect x="40" y="402" width="324" height="104" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="423" fill="#f9a8d4" font-size="12.5" font-weight="700">C. FASB ASC 340-40 Amortization Misstatement</text>
+  <text x="54" y="441" fill="#cbd5e1" font-size="11">• Expensing multi-year CAC 100% upfront instead</text>
+  <text x="54" y="457" fill="#cbd5e1" font-size="11">  of capitalizing over 36–60m benefit period</text>
+  <text x="54" y="473" fill="#cbd5e1" font-size="11">• Failing to impair deferred asset upon churn</text>
+  <text x="54" y="491" fill="#f472b6" font-size="11" font-weight="700">• Guard: ASC 340-40 Sub-Ledger Gate (451)</text>
+
+  <!-- Center Column: Deterministic ICM & ASC 340-40 Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh918)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic ICM &amp; ASC 340-40 Control Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">50/50 ERP cash release + 90d clawback + 36m amortization</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: 50/50 Cash-Collected Vesting &amp; Decelerator</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Release 50% at Booking; lock 50% until ERP Cash Paid</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Apply Discount Decelerator (0.5x–0.8x) if Disc &gt; 20%</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Zero payout on uncollected bad-debt deals (422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: Multi-Role Split Cap &amp; 90-Day Churn Clawback</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Cap total AE+SE+Partner+CSM payout at &lt;= 18% of ACV</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Auto-post negative clawback offset if churn &lt;= 90 days</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• Block overlay double-dipping &amp; refund leakage (403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: FASB ASC 340-40 Capitalization &amp; Impairment</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Capitalize New-Logo CAC over 36–60m; Renewals over 12m</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Auto-impair unamortized asset balance on customer churn</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• 100% Big-4 audit-ready daily GL schedules (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Margin-Aligned ICM Execution (409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• Eliminates -42% bad-debt payout &amp; discount bleed</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: b2b_sales_commission_icm_round475_optim_409</text>
+
+  <!-- Right Column: 4-Platform Architecture Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh918)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. Sales Commission (ICM / SPM) Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Matching sales org complexity &amp; ERP/CRM stack</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#bae6fd" font-size="12" font-weight="700">1. Salesforce Spiff (Native CRM Commission)</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: Salesforce-centric B2B SaaS (50–1,000 reps)</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Real-time quote commission preview &amp; ASC 340</text>
+  <text x="850" y="228" fill="#93c5fd" font-size="10.5">• Cost: $45–$75/payee/mo ($30k–$120k/yr)</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#a7f3d0" font-size="12" font-weight="700">2. CaptivateIQ (Flexible SmartGrid ICM)</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Consumption/usage + hybrid SaaS comp plans</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Snowflake usage ingestion &amp; rapid modeling</text>
+  <text x="850" y="318" fill="#6ee7b7" font-size="10.5">• Cost: $40–$70/payee/mo + base platform fee</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Xactly Incent &amp; Varicent (Global Enterprise)</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: 1,000–50,000+ global multi-currency sellers</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Complex territory hierarchy &amp; SOX controls</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: $80k–$300k+/yr enterprise contract</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. QuotaPath + Stripe / HubSpot / Rippling</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: High-velocity mid-market (15–200 reps)</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: Native Stripe invoice-paid trigger &amp; clawback</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: $30–$45/payee/mo transparent pricing</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Sales Commission Vesting, Clawback &amp; ASC 340-40 State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 UNPAID_OR_DISC_BREACH</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">100% booking payout without ERP cash</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">collection or missing decelerator.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 OVERLAY_OR_CLAWBACK_VETO</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Overlay splits exceed 18% ACV cap or</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">missing 90-day churn clawback offset.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 ASC340_40_BREACH</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Upfront expensing of multi-year CAC</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">or un-impaired churned contract asset.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 ICM_VESTING_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">50/50 cash vesting + 90d clawback +</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">ASC 340-40 ledger (-42% / $210k saved).</text>
+</svg>
