@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`584` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`585` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（50 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（70 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（216 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（129 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（130 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（53 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（66 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -378,7 +378,7 @@
 | 216 | **🏆 多商户电商平台分账清结算（`Marketplace Split Settlement`）、妥投滚动保证金托管（`vPOD Escrow & Rolling Reserve`）与退货逆向扣回（`Clawback Waterfall`）Agent 选型对比（`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet` · 🏆 第 905 张 SVG 架构图与第 355 个交互式策略沙盒双重大里程碑！）、`Hamilton` 最大余数 64位整数美分守恒（`0` 尾差）与持牌 `PSP FBO` 隔离托管防无证二清、强制核验买家目的邮编 `ZIP+4 vPOD` 妥投满 7 天才释放 `90%` 货款并留存 `10%–20%` 滚动保证金防假运单卷款跑路及售后退款原子级 `reverse_transfer` 与“待结算→保证金→对公银行 `ACH`”三级追偿净省 43% Agent 架构选型 FAQ** | [中文](marketplace-split-settlement-vpod-escrow-clawback-905th-svg-355th-sandbox-faq.md) · [English](marketplace-split-settlement-vpod-escrow-clawback-905th-svg-355th-sandbox-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（129 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（130 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -513,6 +513,7 @@
 | 127 | **💳 企业 B2B 贸易赊销账期核保（`Net-30 / Net-60 Trade Credit`）、防冒名名企骗货（`Anti-Impersonation KYB`）与无追索权保理（`Non-Recourse Factoring`）Agent 选型对比（`Balance / Hokodo / Mondu` vs. `Resolve / TreviPay` vs. `Allianz Trade / Coface` vs. `Stripe Invoicing + Middesk`）、强验官方唯一主域名与对公网银并将赊销收货地址锁定在邓白氏 `D&B` 注册仓库月台防高仿域名骗货、实时累加 `(已开票 AR + 已发未开票 + 在途 PO)` 全口径敞口并对逾期 `>15d` 自动停供/在途拦截及发票 `SHA-256` 全局留置权防双押与凭签名 `eBOL/POD` 执行 `T+1` 无追索权放款净省 43% Agent 架构选型 FAQ** | [中文](b2b-trade-credit-net30-underwriting-non-recourse-factoring-balance-hokodo-r449-faq.md) · [English](b2b-trade-credit-net30-underwriting-non-recourse-factoring-balance-hokodo-r449-faq.en.md) |
 | 128 | **🏆 企业 B2B 采购寻源询价（`RFQ`）、供应商比价对齐（`Bid Leveling`）与合同条款初审（`Contract Redlining`）Copilot 选型对比（`SAP Ariba Sourcing + Icertis` vs. `Coupa + Ironclad AI` vs. `Zip Intake-to-Procure + Fairmarkit` vs. `Microsoft Copilot Studio + Dynamics 365 SCM` · 🏆 全库第 575 篇双语决策指南重大里程碑！）、强制 `Incoterms (EXW->DDP) + 10位 HTS 关税 + 账期 WACC` 到厂净现值全成本归一并穿透 `D&B UBO` 拦截关联空壳围标、不信 Word 修订标记在服务端对 `Golden_SHA256` 做全文逐词 `AST Diff` 并锁死 `GC` 枚举库/`3x Super-Cap`/`<=3%` 续约顶及双签合同阶梯价原子直写 `SAP ME11 PIR` 与 `70/30` 双源分包净省 43% Agent 架构选型 FAQ** | [中文](b2b-rfq-sourcing-bid-leveling-contract-redline-575th-guide-faq.md) · [English](b2b-rfq-sourcing-bid-leveling-contract-redline-575th-guide-faq.en.md) |
 | 129 | **🏆 企业 B2B 应付账款（`AP`）行项目三单匹配（`PO == GRN == Invoice`）、计量单位（`UoM`）换算防 12 倍错付、防 `BEC` 发票篡改收款银行账号与 `2/10 Net 30` 动态现金折扣 Agent 选型对比（`Coupa Pay + SAP S/4HANA` vs. `SAP Ariba + Taulia` vs. `Tipalti + NetSuite` vs. `Stampli / Medius + Azure AI Document Intelligence` · 🏆 第 460 轮研究重大里程碑！）、强制按 `SAP MARM` 折算为最小基本单位 `Base-UoM (EA)` 并锁死 `MIGO 101` 净合格入库上限防 12倍箱/件错付、发票处理流对供应商银行主数据 `VMF` 100% 物理只读隔离并按去零五元组拦截跨渠道重复发票及 `<4h` 极速过账抢捕 `2/10 Net 30`（`36.7% APR`）早付折扣与零折扣单锁死 `D-1` 放款净省 43% Agent 架构选型 FAQ** | [中文](b2b-ap-three-way-match-uom-bec-dynamic-discounting-round460-faq.md) · [English](b2b-ap-three-way-match-uom-bec-dynamic-discounting-round460-faq.en.md) |
+| 130 | **🏆 企业 B2B 配置定价报价（`CPQ`）、商务审单台（`Deal Desk Pocket-Margin Waterfall`）与订单转现金（`Quote-to-Cash`）Copilot 选型对比（`Salesforce Revenue Cloud` vs. `Conga CPQ` vs. `PROS Smart CPQ` vs. `DealHub + Stripe Billing` · 🏆 全库第 585 篇双语决策指南与第四域第 130 篇双重大里程碑！）、席位砍量或年限缩短强制自动回退重算阶梯单价并对 `>$50k` 企业单强制绑定 `>=15% ACV` 实施服务包、扣减专用云/GPU算力/渠道返点/赠送积分/账期 `WACC` 后强验全要素口袋毛利 `>=28%` 并锁死随时无责退订条款及多年爬坡合同（`Ramp Deal`）分段计费时间轴自动编译净省 43% Agent 架构选型 FAQ** | [中文](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-dealhub-585th-guide-faq.md) · [English](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-dealhub-585th-guide-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（53 篇）
