@@ -2,7 +2,7 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`583` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`584` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
@@ -10,7 +10,7 @@
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（70 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（216 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（129 篇）](#b2b-procurement-erp)
-- [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（52 篇）](#saas-finops-micropayments)
+- [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（53 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（66 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
 - [八、深度架构专题与行业趋势研究（`docs/research/`）](#deep-dive-research)
@@ -515,7 +515,7 @@
 | 129 | **🏆 企业 B2B 应付账款（`AP`）行项目三单匹配（`PO == GRN == Invoice`）、计量单位（`UoM`）换算防 12 倍错付、防 `BEC` 发票篡改收款银行账号与 `2/10 Net 30` 动态现金折扣 Agent 选型对比（`Coupa Pay + SAP S/4HANA` vs. `SAP Ariba + Taulia` vs. `Tipalti + NetSuite` vs. `Stampli / Medius + Azure AI Document Intelligence` · 🏆 第 460 轮研究重大里程碑！）、强制按 `SAP MARM` 折算为最小基本单位 `Base-UoM (EA)` 并锁死 `MIGO 101` 净合格入库上限防 12倍箱/件错付、发票处理流对供应商银行主数据 `VMF` 100% 物理只读隔离并按去零五元组拦截跨渠道重复发票及 `<4h` 极速过账抢捕 `2/10 Net 30`（`36.7% APR`）早付折扣与零折扣单锁死 `D-1` 放款净省 43% Agent 架构选型 FAQ** | [中文](b2b-ap-three-way-match-uom-bec-dynamic-discounting-round460-faq.md) · [English](b2b-ap-three-way-match-uom-bec-dynamic-discounting-round460-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
-## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（52 篇）
+## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（53 篇）
 
 > 涵盖企业 SaaS 席位与影子 IT 治理、高频 Token/API 用量水位线幂等计费、FTC 一键退订（Click-to-Cancel）与挽留护栏、HTTP 402（x402 / Stripe MPP Tempo）亚美分流式微支付及推理 FinOps 成本路由。
 
@@ -573,6 +573,7 @@
 | 50 | **🏆 AI 原生 SaaS 用量计费（`Usage Metering`）、预付积分钱包（`Prepaid Credit Wallet FEFO`）与 `HTTP 402` 机器微支付（`x402 / Stripe MPP Tempo`）选型对比（`Orb` vs. `Metronome` vs. `Stripe Billing Meters + MPP` vs. `Lago` · 🏆 历史性全库第 550 篇双语决策指南与第五域第 50 篇双重大里程碑！）、强制 `UUIDv7` 精确一次水位线去重且仅对 `HTTP 200` 成功响应计费、预付积分池最短到期优先（`FEFO`）消耗与 `Auto-Top-Up <=2次/24h` 死循环熔断及 `<$5` 微支付切流 `x402/MPP` 与 `200次 ($0.07)` 整美分步长对齐净省 43% Agent 架构选型 FAQ** | [中文](saas-usage-metering-prepaid-credits-orb-metronome-stripe-mpp-x402-550th-guide-selection-faq.md) · [English](saas-usage-metering-prepaid-credits-orb-metronome-stripe-mpp-x402-550th-guide-selection-faq.en.md) |
 | 51 | **🏆 企业 B2B SaaS 客户成功（`CSM`）智能增购（`Seat Expansion`）、统一到期日折算（`Co-Termed Proration`）与僵尸席位治理（`Seat True-Up`）Agent 选型对比（`Stripe Billing v2 + Gainsight` vs. `Zuora + Totango` vs. `Chargebee + ChurnZero` vs. `Zylo / Productiv` · 🏆 第 890 张 SVG 与第 340 个策略沙盒双重大里程碑！）、客户存在未结 `P1/Sev-1` 严重故障或处于 `14d` 恢复期时 100% 物理熔断增购推销、期中加购严格隔离保护存量老席位元老折扣（`Grandfathered Rate`）并按秒定点数对齐主合同到期日（`Co-Term`）及优先通过 `SCIM` 回收 `90d` 零登录僵尸席位并在续约前将闲置席位额 `1:1` 置换为 AI 算力积分保 `100% NRR` 净省 43% Agent 架构选型 FAQ** | [中文](b2b-saas-csm-expansion-coterm-proration-seat-trueup-340th-sandbox-faq.md) · [English](b2b-saas-csm-expansion-coterm-proration-seat-trueup-340th-sandbox-faq.en.md) |
 | 52 | **🏆 订阅制 SaaS 客户续费挽留（`Cancel-Flow Deflection`）、因果增益智能营销编排与自动催收重试（`Smart Dunning`）Agent 选型对比（`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Braze + Klaviyo` · 🏆 全库第 1,455 项确定性单元测试重大里程碑！）、因果增益四象限 100% 静默保护休眠自动续费客（`Sleeping Dogs`）并优先导流 `60d` 暂停与锁死 `365天` 挽留券冷却、严守美国 `FTC Click-to-Cancel (16 CFR Part 464)` 两步对等退订与最多 `1屏` 挽留卡及扣前 `T-5d Visa VAU / MC ABU` 自动换卡、`Cat-1` 硬拒付零重试与 `7天` 静默发薪日重扣净省 43% Agent 架构选型 FAQ** | [中文](saas-churn-retention-cancel-deflection-smart-dunning-1455th-test-faq.md) · [English](saas-churn-retention-cancel-deflection-smart-dunning-1455th-test-faq.en.md) |
+| 53 | **🏆 AI 原生 SaaS 按量计费（`Usage-Based Metering`）、预付积分池（`Prepaid Credit Wallet FEFO`）与 `HTTP 402` 机器微支付（`x402 / Stripe MPP Tempo`）Agent 选型对比（`Orb` vs. `Metronome` vs. `Stripe Billing Meters + MPP` vs. `Lago` · 🏆 第 465 轮研究重大里程碑！）、强制 `UUIDv7` 精确一次水位线去重且仅对 `HTTP 200` 完整流计费、多批次预付积分按最短到期优先（`FEFO`）核销并将 `Auto-Top-Up` 硬锁 `<=2次/24h` 防死循环刷爆 `$20k` 及 `<$5` 微支付禁走信用卡切流 `x402/MPP` 与 `200次 ($0.07)` `LCM` 整美分步长对齐净省 43% Agent 架构选型 FAQ** | [中文](saas-usage-metering-prepaid-credits-orb-metronome-stripe-mpp-x402-round465-faq.md) · [English](saas-usage-metering-prepaid-credits-orb-metronome-stripe-mpp-x402-round465-faq.en.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
 ## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（66 篇）
