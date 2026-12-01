@@ -41248,6 +41248,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_voice_commerce_ccaas_925th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            VoiceCommerceCcaas925thPolicyInput,
+            evaluate_voice_commerce_ccaas_925th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_voice_commerce_ccaas_925th_policy(
+            VoiceCommerceCcaas925thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "voice_commerce_ccaas_925th_200"
+        )
+
+        pci = evaluate_voice_commerce_ccaas_925th_policy(
+            VoiceCommerceCcaas925thPolicyInput(
+                spoken_pan_cvv_in_audio_recording_or_stt_transcript=True
+            )
+        )
+        self.assertEqual(pci["status_code"], 422)
+        self.assertEqual(
+            pci["decision"],
+            "SPOKEN_PAN_CVV_IN_AUDIO_OR_STT_CDE_BREACH",
+        )
+
+        vad = evaluate_voice_commerce_ccaas_925th_policy(
+            VoiceCommerceCcaas925thPolicyInput(
+                vad_barge_in_unaborted_commit_or_voice_clone_bypass=True
+            )
+        )
+        self.assertEqual(vad["status_code"], 403)
+        self.assertEqual(
+            vad["decision"],
+            "VAD_BARGE_IN_UNABORTED_COMMIT_OR_VOICE_CLONE_BYPASS_VETO",
+        )
+
+        tcp = evaluate_voice_commerce_ccaas_925th_policy(
+            VoiceCommerceCcaas925thPolicyInput(
+                tcpa_fcc_ai_voice_consent_or_quiet_hours_breach=True
+            )
+        )
+        self.assertEqual(tcp["status_code"], 451)
+        self.assertEqual(
+            tcp["decision"],
+            "TCPA_FCC_AI_VOICE_CONSENT_OR_QUIET_HOURS_BREACH",
+        )
+
+        optim = evaluate_voice_commerce_ccaas_925th_policy(
+            VoiceCommerceCcaas925thPolicyInput(
+                quarterly_voice_pci_bargein_mischarge_and_tcpa_pool_usd=490000.0,
+                sip_dtmf_paylink_2s_vad_buffer_and_tcpa_gate_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("voice_commerce_ccaas_925th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "voice-commerce-ccaas-925th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
