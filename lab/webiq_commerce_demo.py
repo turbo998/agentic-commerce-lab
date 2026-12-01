@@ -50777,6 +50777,82 @@ def evaluate_corporate_spend_vcn_1465th_policy(
     }
 
 
+@dataclass(frozen=True)
+class RetailLoyaltyCouponStackingPolicyInput:
+    quarterly_coupon_stacking_point_arbitrage_and_liability_pool_usd: float = 560000.0
+    coupon_stacking_exclusivity_or_sku_cogs_floor_breach: bool = False
+    unmatured_escrow_point_burn_or_concurrent_double_spend: bool = False
+    ifrs15_deferred_liability_cap_or_goodwill_quota_breach: bool = False
+    exclusivity_dag_pending_escrow_and_net_refund_clawback_ready: bool = False
+
+
+def evaluate_retail_loyalty_coupon_stacking_policy(
+    policy_input: RetailLoyaltyCouponStackingPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_coupon_stacking_point_arbitrage_and_liability_pool_usd
+        ),
+    )
+    if policy_input.ifrs15_deferred_liability_cap_or_goodwill_quota_breach:
+        return {
+            "status_code": 451,
+            "decision": "IFRS15_DEFERRED_LIABILITY_CAP_OR_GOODWILL_QUOTA_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unmatured_escrow_point_burn_or_concurrent_double_spend:
+        return {
+            "status_code": 403,
+            "decision": "PENDING_ESCROW_VIOLATION_OR_CONCURRENT_DOUBLE_SPEND_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.coupon_stacking_exclusivity_or_sku_cogs_floor_breach:
+        return {
+            "status_code": 422,
+            "decision": "STACKING_EXCLUSIVITY_OR_SKU_COGS_FLOOR_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.exclusivity_dag_pending_escrow_and_net_refund_clawback_ready:
+        savings = round(gross_pool * 0.42, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "EXCLUSIVITY_DAG_PENDING_ESCROW_AND_NET_REFUND_CLAWBACK_CONFIRM",
+            "mandate_token": "retail_loyalty_coupon_stacking_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RETAIL_LOYALTY_AND_COUPON_STACKING_AUTHORIZED",
+        "mandate_token": "retail_loyalty_coupon_stacking_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -68890,6 +68966,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    retail_loyalty_coupon_stacking_guard = {
+        "authorized_200": evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput()
+        ),
+        "stacking_exclusivity_or_cogs_floor_422": evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput(
+                coupon_stacking_exclusivity_or_sku_cogs_floor_breach=True
+            )
+        ),
+        "pending_escrow_burn_or_double_spend_403": evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput(
+                unmatured_escrow_point_burn_or_concurrent_double_spend=True
+            )
+        ),
+        "ifrs15_liability_cap_or_goodwill_451": evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput(
+                ifrs15_deferred_liability_cap_or_goodwill_quota_breach=True
+            )
+        ),
+        "exclusivity_dag_escrow_clawback_409": evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput(
+                exclusivity_dag_pending_escrow_and_net_refund_clawback_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -69487,6 +69589,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_cpq_deal_desk_585th_guard": b2b_cpq_deal_desk_585th_guard,
         "omnichannel_dom_bopis_360th_guard": omnichannel_dom_bopis_360th_guard,
         "corporate_spend_vcn_1465th_guard": corporate_spend_vcn_1465th_guard,
+        "retail_loyalty_coupon_stacking_guard": retail_loyalty_coupon_stacking_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -99525,6 +99628,62 @@ def render_webiq_live_demo_html(
         </div>
         <div id="vcn1465-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 FIRST_SWIPE_MID_PIN_CROSS_RAIL_DEDUP_AND_FOLIO_SPLIT_CONFIRM · Mandate: corporate_spend_vcn_1465th_test_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="retail-loyalty-coupon-stacking-sandbox" style="margin-top:12px;border-color:#f43f5e;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🎟️ 零售会员积分账本 (Loyalty Ledger)、促销神券防叠加击穿与积分防套现 (Talon.One vs. Antavo / Eagle Eye vs. Salesforce Loyalty vs. SessionM + TigerBeetle) 沙盒</div>
+            <div class="finops-sub">Round 469 (#588 · SVG #912 · Sandbox #362 · Test #1,466) · 优惠券互斥组 DAG 与单品分摊后净价 &gt;= Unit_COGS * 1.08 毛利保护线 (HTTP 422) + 购物赠分强制进入 PENDING_ESCROW 退货锁定期与退货逆向扣减已用积分现金等价物防套现及悲观锁防并发双花 (HTTP 403) + IFRS 15 / ASC 606 递延收入负债池硬上限与客服 90d 补偿限额 (HTTP 451) + 净省 42% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="loy469-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-controls">
+          <label>季度神券连环叠加穿底、买赠积分秒兑礼品卡再退货套现、并发双花与客服超发积分风险池 ($)
+            <input type="number" id="loy469-gross-input" value="560000" min="10000" step="5000" oninput="recalcRetailLoyaltyCouponStackingSandbox()" />
+          </label>
+          <label>促销互斥组有向图 (Exclusivity Group DAG) 与行项目分摊后单品 COGS * 1.08 毛利底线门禁
+            <select id="loy469-cog-select" onchange="recalcRetailLoyaltyCouponStackingSandbox()">
+              <option value="pass">严格执行槽位互斥且行项目分摊后 SKU 净价 &gt;= Unit_COGS * 1.08，员工码硬隔离 (合规)</option>
+              <option value="block_422">插件将 25% 大促码 + 20% VIP 折 + $30 拉新券 + 员工码叠加在 18% 毛利商品上致每单倒贴 $74 (触发 HTTP 422)</option>
+            </select>
+          </label>
+          <label>购物赠分退货期冻结托管 (PENDING_ESCROW)、退货扣减已用积分现金与防并发双花门禁
+            <select id="loy469-esc-select" onchange="recalcRetailLoyaltyCouponStackingSandbox()">
+              <option value="pass">赠分冻结至签收+退货期满，退货自动从现金退款扣回已用积分价值，且序列号锁死并发兑换 (安全)</option>
+              <option value="block_403">买 $500 赠 $500 积分秒兑礼品卡后退货套取全额现金，或 10 线程并发请求双花同一笔积分 (触发 HTTP 403)</option>
+            </select>
+          </label>
+          <label>IFRS 15 / ASC 606 递延收入合同负债池上限与客服 Agent 单客 90 天补偿配额门禁
+            <select id="loy469-ifr-select" onchange="recalcRetailLoyaltyCouponStackingSandbox()">
+              <option value="pass">活动预冻结 IFRS 15 负债池，客服单客 90d 赔付 &lt;=$50 且补偿分严禁兑礼品卡 (合规)</option>
+              <option value="block_451">客服或促活 Agent 超发无预算背书积分击穿 IFRS 15 递延收入负债上限，或跨联盟汇率倒挂挤兑 (触发 HTTP 451)</option>
+            </select>
+          </label>
+          <label>互斥组 DAG + 退货期托管锁 + 退货净额冲销状态机
+            <select id="loy469-opt-select" onchange="recalcRetailLoyaltyCouponStackingSandbox()">
+              <option value="enabled" selected>启用互斥组 DAG + PENDING_ESCROW 锁 + 退货净额冲销 (-42% 促销穿底与套现损耗 / HTTP 409)</option>
+              <option value="disabled">传统顺序累减券码与付款即入可用积分基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpis">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度神券穿底与积分套现风险池</div>
+            <div class="finops-kpi-val" id="loy469-gross-kpi">$560,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净促销与积分运行成本</div>
+            <div class="finops-kpi-val" id="loy469-net-kpi">$324,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省毛利穿底与防套现收益</div>
+            <div class="finops-kpi-val" id="loy469-savings-kpi" style="color:#6ee7b7;">$235,200</div>
+          </div>
+        </div>
+        <div id="loy469-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 EXCLUSIVITY_DAG_PENDING_ESCROW_AND_NET_REFUND_CLAWBACK_CONFIRM · Mandate: retail_loyalty_coupon_stacking_optim_409
         </div>
       </div>
 
@@ -138109,6 +138268,79 @@ function recalcCorporateSpendVcn1465thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CORPORATE_VCN_AND_EXPENSE_AUDIT_AUTHORIZED · Mandate: corporate_spend_vcn_1465th_test_200';
+}}
+
+function recalcRetailLoyaltyCouponStackingSandbox() {{
+  const grossInput = document.getElementById('loy469-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '560000'));
+  const cogGate = document.getElementById('loy469-cog-select').value;
+  const escGate = document.getElementById('loy469-esc-select').value;
+  const ifrGate = document.getElementById('loy469-ifr-select').value;
+  const optMode = document.getElementById('loy469-opt-select').value;
+
+  const grossKpi = document.getElementById('loy469-gross-kpi');
+  const netKpi = document.getElementById('loy469-net-kpi');
+  const savingsKpi = document.getElementById('loy469-savings-kpi');
+  const statusKpi = document.getElementById('loy469-status-kpi');
+  const banner = document.getElementById('loy469-decision-banner');
+
+  grossKpi.textContent = '$' + gross.toLocaleString('en-US');
+
+  if (ifrGate === 'block_451') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 451 IFRS15_DEFERRED_LIABILITY_CAP_OR_GOODWILL_QUOTA_BREACH · Mandate: null';
+    return;
+  }}
+  if (escGate === 'block_403') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 PENDING_ESCROW_VIOLATION_OR_CONCURRENT_DOUBLE_SPEND_VETO · Mandate: null';
+    return;
+  }}
+  if (cogGate === 'block_422') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + gross.toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STACKING_EXCLUSIVITY_OR_SKU_COGS_FLOOR_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.42);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 EXCLUSIVITY_DAG_PENDING_ESCROW_AND_NET_REFUND_CLAWBACK_CONFIRM · Mandate: retail_loyalty_coupon_stacking_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + gross.toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RETAIL_LOYALTY_AND_COUPON_STACKING_AUTHORIZED · Mandate: retail_loyalty_coupon_stacking_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

@@ -40377,6 +40377,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_loyalty_coupon_stacking_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailLoyaltyCouponStackingPolicyInput,
+            evaluate_retail_loyalty_coupon_stacking_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "retail_loyalty_coupon_stacking_200"
+        )
+
+        cog = evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput(
+                coupon_stacking_exclusivity_or_sku_cogs_floor_breach=True
+            )
+        )
+        self.assertEqual(cog["status_code"], 422)
+        self.assertEqual(
+            cog["decision"],
+            "STACKING_EXCLUSIVITY_OR_SKU_COGS_FLOOR_BREACH",
+        )
+
+        esc = evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput(
+                unmatured_escrow_point_burn_or_concurrent_double_spend=True
+            )
+        )
+        self.assertEqual(esc["status_code"], 403)
+        self.assertEqual(
+            esc["decision"],
+            "PENDING_ESCROW_VIOLATION_OR_CONCURRENT_DOUBLE_SPEND_VETO",
+        )
+
+        ifr = evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput(
+                ifrs15_deferred_liability_cap_or_goodwill_quota_breach=True
+            )
+        )
+        self.assertEqual(ifr["status_code"], 451)
+        self.assertEqual(
+            ifr["decision"],
+            "IFRS15_DEFERRED_LIABILITY_CAP_OR_GOODWILL_QUOTA_BREACH",
+        )
+
+        optim = evaluate_retail_loyalty_coupon_stacking_policy(
+            RetailLoyaltyCouponStackingPolicyInput(
+                quarterly_coupon_stacking_point_arbitrage_and_liability_pool_usd=560000.0,
+                exclusivity_dag_pending_escrow_and_net_refund_clawback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 235200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 324800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_loyalty_coupon_stacking_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-loyalty-coupon-stacking-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

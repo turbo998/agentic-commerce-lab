@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg912" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr912" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh912" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg912)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh912)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr912)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="18.5" font-weight="700">Retail Loyalty Points, Coupon Stacking &amp; Anti-Arbitrage Agent (#588 · SVG #912 · Sandbox #362)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Talon.One vs. Antavo / Eagle Eye vs. Salesforce Loyalty vs. SessionM / TigerBeetle · Exclusivity DAG, Pending Escrow &amp; IFRS 15 Liability</text>
+  <rect x="978" y="32" width="182" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1069" y="50" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="700">SVG #912 · TEST #1,466</text>
+  <text x="1069" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">-42% Promo Margin Bleed</text>
+
+  <!-- Left Column: Coupon Stacking & Point Arbitrage Threats -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh912)"/>
+  <text x="42" y="128" fill="#fda4af" font-size="14.5" font-weight="700">1. Coupon Stacking &amp; Point Arbitrage Risks</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why naive promo &amp; loyalty agents bleed margin</text>
+
+  <rect x="40" y="162" width="324" height="104" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. Coupon Stacking Below COGS Floor</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Browser extension stacks 25% Sitewide + 20%</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  VIP Tier + $30 Referral + Employee Code</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• $200 SKU (COGS $164) sold for $90 (-$74 loss)</text>
+  <text x="54" y="251" fill="#fbbf24" font-size="11" font-weight="700">• Guard: Exclusivity DAG &amp; Net &gt;= COGS*1.08 (422)</text>
+
+  <rect x="40" y="278" width="324" height="112" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="299" fill="#fca5a5" font-size="12.5" font-weight="700">B. Bonus-Point Burn &amp; Cash-Refund Loop</text>
+  <text x="54" y="317" fill="#cbd5e1" font-size="11">• Buy $500 item -&gt; earn 50k bonus pts ($500)</text>
+  <text x="54" y="333" fill="#cbd5e1" font-size="11">• Instantly burn 50k pts on gift card / partner</text>
+  <text x="54" y="349" fill="#cbd5e1" font-size="11">• Return $500 item for full card refund + 10-tab</text>
+  <text x="54" y="365" fill="#cbd5e1" font-size="11">  concurrent GraphQL /redeem double-spend race</text>
+  <text x="54" y="381" fill="#f87171" font-size="11" font-weight="700">• Guard: Pending Escrow + Refund Clawback (403)</text>
+
+  <rect x="40" y="402" width="324" height="104" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="423" fill="#f9a8d4" font-size="12.5" font-weight="700">C. IFRS 15 Liability &amp; Coalition Cap Breach</text>
+  <text x="54" y="441" fill="#cbd5e1" font-size="11">• Agent grants uncapped goodwill/promo points</text>
+  <text x="54" y="457" fill="#cbd5e1" font-size="11">• Unfunded IFRS 15 deferred revenue explodes</text>
+  <text x="54" y="473" fill="#cbd5e1" font-size="11">• Partner mileage conversion exceeds monthly cap</text>
+  <text x="54" y="491" fill="#f472b6" font-size="11" font-weight="700">• Guard: IFRS 15 Contract Liability Gate (451)</text>
+
+  <!-- Center Column: Deterministic Loyalty & Promo Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh912)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Promo Margin &amp; Double-Entry Point Guard</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">Exclusivity DAG + Escrow state machine + Refund offset</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: Coupon Exclusivity DAG &amp; SKU COGS Floor</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Partition promos into Mutually Exclusive Stack Groups</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Allocate cart-level discount pro-rata across line items</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Require SKU_Net_Price &gt;= Unit_COGS * 1.08 (Else 422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: Double-Entry Point Escrow &amp; Refund Clawback</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Earned points enter PENDING_ESCROW until Return_Window</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Atomic serial lock blocks concurrent /redeem races</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• If order returned after burn: Cash_Refund -= Burned_Val</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: IFRS 15 / ASC 606 Deferred Liability Ledger</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Liability = Points_Issued * CPP * (1 - Breakage_Rate)</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Goodwill agent grant capped at $25 / 2,500 pts per 90d</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Hard-stop campaign when liability pool hits 100% (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Margin-Protected Promo &amp; Point Execution (409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• Eliminates -42% coupon-stacking &amp; point-refund losses</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: retail_loyalty_coupon_stacking_optim_409</text>
+
+  <!-- Right Column: 4-Platform Architecture Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh912)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. Loyalty &amp; Promo Engine Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Matching retail channel &amp; TPS to rule engine</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#bae6fd" font-size="12" font-weight="700">1. Talon.One Promotion &amp; Loyalty API</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: D2C, e-commerce &amp; marketplaces (&lt;30ms)</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Stacking exclusivity &amp; SKU margin rules</text>
+  <text x="850" y="228" fill="#93c5fd" font-size="10.5">• Cost: $24k–$95k+/yr (API call / GMV tiers)</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#a7f3d0" font-size="12" font-weight="700">2. Antavo / Eagle Eye AIR (POS &amp; Grocery)</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Omnichannel store POS, grocery &amp; C-stores</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Sub-50ms basket adjudication &amp; coalitions</text>
+  <text x="850" y="318" fill="#6ee7b7" font-size="10.5">• Cost: $45k–$160k+/yr enterprise license</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Salesforce Loyalty Management</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Airlines, hospitality &amp; B2B partner rebates</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Native Service/Marketing Cloud + Tier SLA</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: $60k–$200k+/yr CRM add-on</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. SessionM (Mastercard) + TigerBeetle Ledger</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: 50M+ member QSR &amp; Card-Linked Offers</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: 100k+ TPS double-entry ACID point ledger</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: $80k–$250k+/yr + OSS TigerBeetle core</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Promo Stacking, Point Escrow &amp; Refund Clawback State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 STACKING_COGS_BREACH</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Coupon stacking violates exclusivity</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">DAG or drops SKU below COGS * 1.08.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 POINT_ARBITRAGE_VETO</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Unmatured escrow point burn, refund</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">cash loop, or concurrent double-spend.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 IFRS15_LIABILITY_BREACH</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Point issuance exceeds IFRS 15 deferred</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">revenue cap or partner burn quota.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 LOYALTY_MARGIN_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">Exclusivity DAG + Pending Escrow +</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">Refund Offset (-42% / $235.2k saved).</text>
+</svg>
