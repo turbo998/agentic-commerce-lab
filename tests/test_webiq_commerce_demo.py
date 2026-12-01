@@ -41516,6 +41516,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_open_banking_a2a_vrp_605th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OpenBankingA2aVrp605thPolicyInput,
+            evaluate_open_banking_a2a_vrp_605th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_open_banking_a2a_vrp_605th_policy(
+            OpenBankingA2aVrp605thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "open_banking_a2a_vrp_605th_200"
+        )
+
+        bal = evaluate_open_banking_a2a_vrp_605th_policy(
+            OpenBankingA2aVrp605thPolicyInput(
+                unverified_bank_balance_nsf_or_ship_before_pacs002_acsc=True
+            )
+        )
+        self.assertEqual(bal["status_code"], 422)
+        self.assertEqual(
+            bal["decision"],
+            "UNVERIFIED_BANK_BALANCE_NSF_OR_SHIP_BEFORE_PACS002_BREACH",
+        )
+
+        cop = evaluate_open_banking_a2a_vrp_605th_policy(
+            OpenBankingA2aVrp605thPolicyInput(
+                payee_cop_name_mismatch_or_uncapped_vrp_mandate=True
+            )
+        )
+        self.assertEqual(cop["status_code"], 403)
+        self.assertEqual(
+            cop["decision"],
+            "PAYEE_COP_NAME_MISMATCH_OR_UNCAPPED_VRP_MANDATE_VETO",
+        )
+
+        web = evaluate_open_banking_a2a_vrp_605th_policy(
+            OpenBankingA2aVrp605thPolicyInput(
+                missing_fapi2_bank_oauth_nacha_web_or_invalid_rtp_routing=True
+            )
+        )
+        self.assertEqual(web["status_code"], 451)
+        self.assertEqual(
+            web["decision"],
+            "MISSING_FAPI2_BANK_OAUTH_NACHA_WEB_OR_INVALID_RTP_ROUTING_BREACH",
+        )
+
+        optim = evaluate_open_banking_a2a_vrp_605th_policy(
+            OpenBankingA2aVrp605thPolicyInput(
+                quarterly_card_mdr_ach_r01_bounce_and_app_scam_pool_usd=500000.0,
+                live_balance_pacs002_cop_verify_and_fapi2_vrp_caps_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("open_banking_a2a_vrp_605th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "open-banking-a2a-vrp-605th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
