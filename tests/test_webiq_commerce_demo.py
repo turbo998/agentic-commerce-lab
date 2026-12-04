@@ -44146,6 +44146,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_flash_drop_round525_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceFlashDropRound525PolicyInput,
+            evaluate_ecommerce_flash_drop_round525_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "ecommerce_flash_drop_r525_200",
+        )
+
+        que = evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput(
+                sitewide_queue_collateral_or_unsigned_direct_api_bypass_breach=True
+            )
+        )
+        self.assertEqual(que["status_code"], 422)
+        self.assertEqual(
+            que["decision"],
+            "SITEWIDE_QUEUE_COLLATERAL_OR_UNSIGNED_DIRECT_API_BYPASS_BREACH",
+        )
+
+        par = evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput(
+                jigged_address_usps_dpbc_or_burner_vcn_emvco_par_duplicate=True
+            )
+        )
+        self.assertEqual(par["status_code"], 403)
+        self.assertEqual(
+            par["decision"],
+            "JIGGED_ADDRESS_USPS_DPBC_OR_BURNER_VCN_EMVCO_PAR_DUPLICATE_VETO",
+        )
+
+        lua = evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput(
+                unbuffered_sql_row_lock_crash_or_non_atomic_oversell_breach=True
+            )
+        )
+        self.assertEqual(lua["status_code"], 451)
+        self.assertEqual(
+            lua["decision"],
+            "UNBUFFERED_SQL_ROW_LOCK_CRASH_OR_NON_ATOMIC_OVERSELL_BREACH",
+        )
+
+        optim = evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput(
+                quarterly_sitewide_queue_loss_scalper_hoard_and_oversell_pool_usd=510000.0,
+                drops_bulkhead_hmac_dpbc_par_dedup_and_redis_lua_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 224400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_flash_drop_round525_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-flash-drop-round525-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

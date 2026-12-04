@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`643` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`644` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (58 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (75 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (231 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (232 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (142 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (60 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (77 guides)](#tax-fx-privacy-disputes)
@@ -167,7 +167,7 @@
 | 75 | **🏆 Open-Banking Account-to-Account (`A2A / Pay-by-Bank`), `FedNow / SEPA Instant` Real-Time Clearing & `FAPI 2.0 VRP` Mandate Agent (`Plaid Transfer + Signal` vs. `Stripe Pay-by-Bank` vs. `Adyen / Trustly` vs. `GoCardless / Tink` · 🏆 965th SVG, 415th Sandbox & 75th Pillar-2 Guide Triple Major Milestone!), Pre-Dispatch `ISO 20022 pacs.002 (ACSC)` Finality or Live Open-Banking Balance (`>=1.05x`) Locks (`0%` `R01` NSF Bounce), Clearinghouse `Confirmation of Payee (CoP / VoP)` Legal-Name Match + `FAPI 2.0 VRP` Dual Caps & App-to-App Bank-Biometric `FAPI 2.0 OAuth` (`Nacha WEB` + `60d Reg E R10` Shield) (`-43%` MDR & Return Loss) FAQ** | [English](open-banking-a2a-fednow-sepa-vrp-965th-svg-faq.en.md) · [中文](open-banking-a2a-fednow-sepa-vrp-965th-svg-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (231 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (232 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -404,6 +404,7 @@
 | 229 | **🏆 Retail Media Network (`RMN`) Sponsored-Product Ad Bidding, Closed-Loop Causal `iROAS` Attribution & Inventory-Aware Suppression Agent (`Criteo Commerce Max` vs. `CitrusAd / Kevel` vs. `PromoteIQ (Microsoft)` vs. `Pacvue + Amazon AMC` · 🏆 630th Bilingual SA Decision Guide Major Milestone!), `<5s` Regional `ZIP ATP` & `Buy-Box` Auto-Pause + `Target_ROAS >= 1.15 / Margin_Pct` Floors, 10% Ghost-Ad Randomized Holdout `iROAS >= 1.8x` + Pre-Billing `MRC SIVT` Bot Scrubbing & Top-3 Semantic Relevance (`>=0.72`) + Signed `FTC / EU DSA Art. 26` `[Sponsored]` Disclosures (`-43%` Waste) FAQ** | [English](retail-media-network-rmn-sponsored-ads-iroas-630th-guide-faq.en.md) · [中文](retail-media-network-rmn-sponsored-ads-iroas-630th-guide-faq.md) |
 | 230 | **🏆 Grocery, QSR & Instant-Delivery Catch-Weight Pre-Auth (`+15% Buffer`), `GTIN` Allergen/Dietary Substitution & Cold-Chain `KDS` Dispatch Agent (`Instacart Carrot Platform` vs. `Uber Direct / DoorDash Drive` vs. `Toast / Olo` vs. `RELEX + Stripe` · 🏆 960th SVG, 410th Sandbox & 230th Pillar-3 Guide Triple Major Milestone!), `MCC 5411` `+15%` Catch-Weight Pre-Auth + `GS1 DataBar (AI 3103)` Exact-Gram Scale Capture + `<5s 0420` Release, `FDA FALCPA` 9-Allergen & Dietary Bitmask Locks + Unapproved Substitution Price Caps & Courier `GPS ETA <= Prep + 3m` `KDS` Fire-Delay + 3-Temp Tote Segregation (`-43%` Spoilage & Loss) FAQ** | [English](grocery-qsr-catch-weight-allergen-substitution-kds-960th-svg-faq.en.md) · [中文](grocery-qsr-catch-weight-allergen-substitution-kds-960th-svg-faq.md) |
 | 231 | **🏆 Recommerce, Electronics Trade-In (`IMEI GSMA + MDM/FMI Lock`), Graded Instant-Credit Collateral Hold & `EU ESPR Digital Product Passport (DPP)` Agent (`Trove / Archive` vs. `Assurant / Phobio` vs. `Loop Exchange + Stripe` vs. `Aura Blockchain + Salesforce` · 🏆 640th Bilingual SA Decision Guide Major Milestone!), Pre-Quote 15-Digit `IMEI` 4-Registry Verification (`GSMA + Find-My/FRP + Enterprise MDM + Carrier EIP Lien`), `21-Day` Card Collateral Mandates + Automated Depot Grade-Delta Clawbacks & Cryptographic `EU ESPR DPP` Provenance + Signed `NIST SP 800-88 Rev. 1` Data-Wipe Certificates (`-44%` Loss) FAQ** | [English](recommerce-trade-in-imei-fmi-clawback-dpp-640th-guide-faq.en.md) · [中文](recommerce-trade-in-imei-fmi-clawback-dpp-640th-guide-faq.md) |
+| 232 | **🏆 E-Commerce Limited-Edition Flash Drops, `/drops/*` Edge Waiting-Room Bulkhead, `T=0` Fair Lottery & Anti-Scalper `USPS DPBC + EMVCo PAR` Agent (`Queue-it / Cloudflare` vs. `EQL Run Fair` vs. `Shopify Plus` vs. `Akamai + Redis Lua` · 🏆 Round 525 Major Milestone!), Path-Scoped `/drops/*` Edge Bulkheads (`0ms` Evergreen Latency) + `T=0 Fisher-Yates` Shuffle & Signed Edge `HMAC` Passes, `USPS CASS 11-Digit DPBC` Address Canonicalization + `29-Char EMVCo PAR` Burner-VCN Unmasking & Single-Threaded Edge `Redis Lua` Atomic Decrements + `<=50 RPS` Origin Drain (`-44%` Loss) FAQ** | [English](ecommerce-flash-drop-waiting-room-eql-dpbc-par-round525-faq.en.md) · [中文](ecommerce-flash-drop-waiting-room-eql-dpbc-par-round525-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (142 Guides)

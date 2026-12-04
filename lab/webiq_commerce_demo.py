@@ -53833,6 +53833,82 @@ class B2bTailSpendRound524PolicyInput:
     mpn_catalog_redirect_14d_anti_smurfing_and_zero_lfa1_vcn_ready: bool = False
 
 
+@dataclass(frozen=True)
+class EcommerceFlashDropRound525PolicyInput:
+    quarterly_sitewide_queue_loss_scalper_hoard_and_oversell_pool_usd: float = 510000.0
+    sitewide_queue_collateral_or_unsigned_direct_api_bypass_breach: bool = False
+    jigged_address_usps_dpbc_or_burner_vcn_emvco_par_duplicate: bool = False
+    unbuffered_sql_row_lock_crash_or_non_atomic_oversell_breach: bool = False
+    drops_bulkhead_hmac_dpbc_par_dedup_and_redis_lua_ready: bool = False
+
+
+def evaluate_ecommerce_flash_drop_round525_policy(
+    policy_input: EcommerceFlashDropRound525PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_sitewide_queue_loss_scalper_hoard_and_oversell_pool_usd
+        ),
+    )
+    if policy_input.unbuffered_sql_row_lock_crash_or_non_atomic_oversell_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNBUFFERED_SQL_ROW_LOCK_CRASH_OR_NON_ATOMIC_OVERSELL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.jigged_address_usps_dpbc_or_burner_vcn_emvco_par_duplicate:
+        return {
+            "status_code": 403,
+            "decision": "JIGGED_ADDRESS_USPS_DPBC_OR_BURNER_VCN_EMVCO_PAR_DUPLICATE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sitewide_queue_collateral_or_unsigned_direct_api_bypass_breach:
+        return {
+            "status_code": 422,
+            "decision": "SITEWIDE_QUEUE_COLLATERAL_OR_UNSIGNED_DIRECT_API_BYPASS_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.drops_bulkhead_hmac_dpbc_par_dedup_and_redis_lua_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DROPS_BULKHEAD_HMAC_DPBC_PAR_DEDUP_AND_REDIS_LUA_CONFIRM",
+            "mandate_token": "ecommerce_flash_drop_r525_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_ECOMMERCE_FLASH_DROP_AUTHORIZED",
+        "mandate_token": "ecommerce_flash_drop_r525_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_b2b_tail_spend_round524_policy(
     policy_input: B2bTailSpendRound524PolicyInput,
 ) -> dict[str, Any]:
@@ -74608,6 +74684,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ecommerce_flash_drop_round525_guard = {
+        "authorized_200": evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput()
+        ),
+        "sitewide_queue_or_no_hmac_422": evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput(
+                sitewide_queue_collateral_or_unsigned_direct_api_bypass_breach=True
+            )
+        ),
+        "dpbc_jig_or_burner_par_403": evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput(
+                jigged_address_usps_dpbc_or_burner_vcn_emvco_par_duplicate=True
+            )
+        ),
+        "direct_sql_lock_or_oversell_451": evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput(
+                unbuffered_sql_row_lock_crash_or_non_atomic_oversell_breach=True
+            )
+        ),
+        "ecommerce_flash_drop_r525_409": evaluate_ecommerce_flash_drop_round525_policy(
+            EcommerceFlashDropRound525PolicyInput(
+                drops_bulkhead_hmac_dpbc_par_dedup_and_redis_lua_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -75261,6 +75363,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "open_banking_a2a_965th_svg_guard": open_banking_a2a_965th_svg_guard,
         "model_routing_1520th_test_guard": model_routing_1520th_test_guard,
         "b2b_tail_spend_round524_guard": b2b_tail_spend_round524_guard,
+        "ecommerce_flash_drop_round525_guard": ecommerce_flash_drop_round525_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -108615,6 +108718,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="tls524-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 MPN_CATALOG_REDIRECT_14D_ANTI_SMURFING_AND_ZERO_LFA1_VCN_CONFIRM · Mandate: b2b_tail_spend_r524_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ecommerce-flash-drop-round525-sandbox" style="margin-top:12px;border-color:#ec4899;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售电商限量尖货秒杀 (Flash Drops)、/drops/* 边缘舱壁与 DPBC+PAR 反黄牛选型沙盒 (Queue-it / Cloudflare vs. EQL Run Fair vs. Shopify Plus vs. Akamai + Redis Lua · 🏆 第 525 轮重大里程碑！)</div>
+            <div class="finops-sub">针对全站一刀切排队误伤 85% 常青款日常生意、黄牛把同一地址改写成 50种格式配 50张虚拟卡包圆尖货、以及 10万并发打崩数据库行锁超卖 3倍，执行 /drops/* 路径舱壁 + HMAC 验签 (HTTP 422)、USPS 11位 DPBC + 29位 PAR 去重 (HTTP 403) 与 Redis Lua 原子扣库 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="drp525-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度全站排队误伤常青款流失 GMV、黄牛脚本改写地址与虚拟卡群包圆限量尖货、以及数据库行锁雪崩超卖赔付道歉券与手续费风险池 (USD)</span>
+            <input type="number" id="drp525-gross-input" value="510000" min="0" step="10000" oninput="recalcEcommerceFlashDropRound525Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. /drops/* 路径级排队室舱壁隔离与边缘 HMAC 通行证验签门禁</span>
+            <select id="drp525-que-select" onchange="recalcEcommerceFlashDropRound525Sandbox()">
+              <option value="enforced" selected>强制：仅对 /drops/* 排队 (常青款 0ms) + 源站强验边缘 HMAC 签名</option>
+              <option value="breach">阻断：全站排队把日常买袜子顾客挡在门外或被脚本绕过前端直调 API (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. USPS 11位 DPBC 投递点归一与 29位 EMVCo PAR 虚拟卡穿透门禁</span>
+            <select id="drp525-par-select" onchange="recalcEcommerceFlashDropRound525Sandbox()">
+              <option value="enforced" selected>强制：还原改写地址为 11位 DPBC + 穿透虚拟子卡共享 29位 PAR 锁 1人1件</option>
+              <option value="breach">否决：黄牛将同地址改写 50种拼写配 50张虚拟卡抢走 50台限量主机 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 边缘 Redis Lua 单线程原子扣库存与 &lt;=50 RPS 源站削峰门禁</span>
+            <select id="drp525-lua-select" onchange="recalcEcommerceFlashDropRound525Sandbox()">
+              <option value="enforced" selected>强制：Redis Lua 单线程原子发号 (1..1000) + &lt;=50 RPS 平滑异步落库</option>
+              <option value="breach">拦截：10万请求直击 SQL 行锁导致数据库崩溃或 1000件超卖成 2800单 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 边缘虚拟排队室、公平抽签与内存原子库存协同模式</span>
+            <select id="drp525-opt-select" onchange="recalcEcommerceFlashDropRound525Sandbox()">
+              <option value="enabled" selected>开启：/drops/* 舱壁 + DPBC/PAR 去重 + Redis Lua 扣库 (-44% 净损)</option>
+              <option value="baseline">关闭：传统全站限流、字符串地址判重与数据库直扣基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理常青款误伤、黄牛包圆与超卖敞口</div>
+            <div class="finops-kpi-val" id="drp525-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净尖货发售与防爬成本</div>
+            <div class="finops-kpi-val" id="drp525-net-kpi">$285,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省保常青款、零黄牛与零超卖</div>
+            <div class="finops-kpi-val" id="drp525-savings-kpi" style="color:#6ee7b7;">$224,400</div>
+          </div>
+        </div>
+        <div id="drp525-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DROPS_BULKHEAD_HMAC_DPBC_PAR_DEDUP_AND_REDIS_LUA_CONFIRM · Mandate: ecommerce_flash_drop_r525_optim_409
         </div>
       </div>
 
@@ -151287,6 +151451,79 @@ function recalcB2bTailSpendRound524Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_TAIL_SPEND_SPOT_BUY_AUTHORIZED · Mandate: b2b_tail_spend_r524_200';
+}}
+
+function recalcEcommerceFlashDropRound525Sandbox() {{
+  const grossInput = document.getElementById('drp525-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const queGate = document.getElementById('drp525-que-select').value;
+  const parGate = document.getElementById('drp525-par-select').value;
+  const luaGate = document.getElementById('drp525-lua-select').value;
+  const optMode = document.getElementById('drp525-opt-select').value;
+
+  const grossKpi = document.getElementById('drp525-gross-kpi');
+  const netKpi = document.getElementById('drp525-net-kpi');
+  const savingsKpi = document.getElementById('drp525-savings-kpi');
+  const statusKpi = document.getElementById('drp525-status-kpi');
+  const banner = document.getElementById('drp525-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (luaGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNBUFFERED_SQL_ROW_LOCK_CRASH_OR_NON_ATOMIC_OVERSELL_BREACH · Mandate: null';
+    return;
+  }}
+  if (parGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 JIGGED_ADDRESS_USPS_DPBC_OR_BURNER_VCN_EMVCO_PAR_DUPLICATE_VETO · Mandate: null';
+    return;
+  }}
+  if (queGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SITEWIDE_QUEUE_COLLATERAL_OR_UNSIGNED_DIRECT_API_BYPASS_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DROPS_BULKHEAD_HMAC_DPBC_PAR_DEDUP_AND_REDIS_LUA_CONFIRM · Mandate: ecommerce_flash_drop_r525_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_FLASH_DROP_AUTHORIZED · Mandate: ecommerce_flash_drop_r525_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
