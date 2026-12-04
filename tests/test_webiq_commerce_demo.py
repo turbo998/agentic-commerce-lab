@@ -44214,6 +44214,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_cdp_gpc_645th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailCdpGpc645thGuidePolicyInput,
+            evaluate_retail_cdp_gpc_645th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "retail_cdp_gpc_645th_200",
+        )
+
+        idg = evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput(
+                frankenstein_profile_merge_across_disjoint_auth_ids_breach=True
+            )
+        )
+        self.assertEqual(idg["status_code"], 422)
+        self.assertEqual(
+            idg["decision"],
+            "FRANKENSTEIN_PROFILE_MERGE_ACROSS_DISJOINT_AUTH_IDS_BREACH",
+        )
+
+        sup = evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput(
+                post_purchase_retargeting_waste_or_pos_abandoned_coupon=True
+            )
+        )
+        self.assertEqual(sup["status_code"], 403)
+        self.assertEqual(
+            sup["decision"],
+            "POST_PURCHASE_RETARGETING_WASTE_OR_POS_ABANDONED_COUPON_VETO",
+        )
+
+        gpc = evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput(
+                server_side_capi_bypassing_sec_gpc_or_tcf_opt_out_breach=True
+            )
+        )
+        self.assertEqual(gpc["status_code"], 451)
+        self.assertEqual(
+            gpc["decision"],
+            "SERVER_SIDE_CAPI_BYPASSING_SEC_GPC_OR_TCF_OPT_OUT_BREACH",
+        )
+
+        optim = evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput(
+                quarterly_frankenstein_merge_ad_waste_and_sec_gpc_fine_pool_usd=480000.0,
+                disjoint_auth_id_mutex_sub60s_ad_suppress_and_sec_gpc_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_cdp_gpc_645th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-cdp-gpc-645th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

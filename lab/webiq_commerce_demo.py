@@ -53842,6 +53842,82 @@ class EcommerceFlashDropRound525PolicyInput:
     drops_bulkhead_hmac_dpbc_par_dedup_and_redis_lua_ready: bool = False
 
 
+@dataclass(frozen=True)
+class RetailCdpGpc645thGuidePolicyInput:
+    quarterly_frankenstein_merge_ad_waste_and_sec_gpc_fine_pool_usd: float = 480000.0
+    frankenstein_profile_merge_across_disjoint_auth_ids_breach: bool = False
+    post_purchase_retargeting_waste_or_pos_abandoned_coupon: bool = False
+    server_side_capi_bypassing_sec_gpc_or_tcf_opt_out_breach: bool = False
+    disjoint_auth_id_mutex_sub60s_ad_suppress_and_sec_gpc_ready: bool = False
+
+
+def evaluate_retail_cdp_gpc_645th_guide_policy(
+    policy_input: RetailCdpGpc645thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_frankenstein_merge_ad_waste_and_sec_gpc_fine_pool_usd
+        ),
+    )
+    if policy_input.server_side_capi_bypassing_sec_gpc_or_tcf_opt_out_breach:
+        return {
+            "status_code": 451,
+            "decision": "SERVER_SIDE_CAPI_BYPASSING_SEC_GPC_OR_TCF_OPT_OUT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.post_purchase_retargeting_waste_or_pos_abandoned_coupon:
+        return {
+            "status_code": 403,
+            "decision": "POST_PURCHASE_RETARGETING_WASTE_OR_POS_ABANDONED_COUPON_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.frankenstein_profile_merge_across_disjoint_auth_ids_breach:
+        return {
+            "status_code": 422,
+            "decision": "FRANKENSTEIN_PROFILE_MERGE_ACROSS_DISJOINT_AUTH_IDS_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.disjoint_auth_id_mutex_sub60s_ad_suppress_and_sec_gpc_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DISJOINT_AUTH_ID_MUTEX_SUB60S_AD_SUPPRESS_AND_SEC_GPC_CONFIRM",
+            "mandate_token": "retail_cdp_gpc_645th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RETAIL_CDP_IDENTITY_GPC_AUTHORIZED",
+        "mandate_token": "retail_cdp_gpc_645th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_ecommerce_flash_drop_round525_policy(
     policy_input: EcommerceFlashDropRound525PolicyInput,
 ) -> dict[str, Any]:
@@ -74710,6 +74786,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    retail_cdp_gpc_645th_guide_guard = {
+        "authorized_200": evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput()
+        ),
+        "frankenstein_profile_merge_422": evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput(
+                frankenstein_profile_merge_across_disjoint_auth_ids_breach=True
+            )
+        ),
+        "stale_ad_or_pos_coupon_403": evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput(
+                post_purchase_retargeting_waste_or_pos_abandoned_coupon=True
+            )
+        ),
+        "server_capi_sec_gpc_bypass_451": evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput(
+                server_side_capi_bypassing_sec_gpc_or_tcf_opt_out_breach=True
+            )
+        ),
+        "retail_cdp_gpc_645th_409": evaluate_retail_cdp_gpc_645th_guide_policy(
+            RetailCdpGpc645thGuidePolicyInput(
+                disjoint_auth_id_mutex_sub60s_ad_suppress_and_sec_gpc_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -75364,6 +75466,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "model_routing_1520th_test_guard": model_routing_1520th_test_guard,
         "b2b_tail_spend_round524_guard": b2b_tail_spend_round524_guard,
         "ecommerce_flash_drop_round525_guard": ecommerce_flash_drop_round525_guard,
+        "retail_cdp_gpc_645th_guide_guard": retail_cdp_gpc_645th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -108779,6 +108882,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="drp525-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 DROPS_BULKHEAD_HMAC_DPBC_PAR_DEDUP_AND_REDIS_LUA_CONFIRM · Mandate: ecommerce_flash_drop_r525_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="retail-cdp-gpc-645th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售与 SaaS 客户数据平台 (CDP)、防缝合怪身份归一、&lt;60s 购后停投与 Sec-GPC 选型沙盒 (Twilio Segment + Hightouch vs. mParticle vs. Tealium vs. Dynamics 365 CI · 🏆 全库第 645 篇双语决策指南重大里程碑！)</div>
+            <div class="finops-sub">针对门店公共 iPad 把 40个顾客缝合成同一档案泄露隐私、买完 $300 风衣后继续烧钱投 7天重定向广告、在门店正价买完却收到线上 85折弃购券引发退差价、以及服务端 CAPI 绕过 Sec-GPC: 1 偷传 PII，执行 Auth_ID 互斥锁 (HTTP 422)、&lt;60s 停投与 POS 核查 (HTTP 403) 及 Sec-GPC 防火墙 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="cdp645-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度门店公共设备合并出缝合怪档案泄露隐私、向已购客继续投同款广告、向门店正价客误发线上弃购券退差价与服务端 CAPI 违反 Sec-GPC 罚金风险池 (USD)</span>
+            <input type="number" id="cdp645-gross-input" value="480000" min="0" step="10000" oninput="recalcRetailCdpGpc645thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 实名主键 (Auth_User_ID) 硬互斥与门店公共设备隔离门禁</span>
+            <select id="cdp645-idg-select" onchange="recalcRetailCdpGpc645thGuideSandbox()">
+              <option value="enforced" selected>强制：单档案最多绑定 1个 Auth_User_ID + 自动隔离门店公共 iPad/共享 IP</option>
+              <option value="breach">阻断：通过共享 device_id 把 40个顾客缝合成 1个档案互相看地址 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. &lt;60s 流式购后广告剔除与发弃购券前门店 POS 反查门禁</span>
+            <select id="cdp645-sup-select" onchange="recalcRetailCdpGpc645thGuideSandbox()">
+              <option value="enforced" selected>强制：付款 &lt;60s 剔除重定向广告包 + 发线上打折券前先查门店 POS 未购</option>
+              <option value="breach">否决：买完还追着投 7天广告或刚在门店正价买完就发线上 85折券 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 服务端 CAPI 强制遵守 W3C Sec-GPC: 1 与 TCF v2.2 防火墙门禁</span>
+            <select id="cdp645-gpc-select" onchange="recalcRetailCdpGpc645thGuideSandbox()">
+              <option value="enforced" selected>强制：边缘捕获 Sec-GPC: 1 贯穿事件流，在服务端 CAPI 出口物理剥离 PII</option>
+              <option value="breach">拦截：浏览器已开 Sec-GPC: 1 拒售数据，后端 CAPI 仍偷传加密手机号 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 全渠道确定性身份图谱与实时隐私受众激活协同模式</span>
+            <select id="cdp645-opt-select" onchange="recalcRetailCdpGpc645thGuideSandbox()">
+              <option value="enabled" selected>开启：Auth_ID 互斥 + &lt;60s 秒级停投 + Sec-GPC 防火墙 (-43% 净损)</option>
+              <option value="baseline">关闭：传统模糊设备合并与 T+1 批处理受众同步基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理档案串号、无效广告与隐私罚金敞口</div>
+            <div class="finops-kpi-val" id="cdp645-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净受众激活与合规治理成本</div>
+            <div class="finops-kpi-val" id="cdp645-net-kpi">$273,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零串号、停无效广告与免重罚</div>
+            <div class="finops-kpi-val" id="cdp645-savings-kpi" style="color:#6ee7b7;">$206,400</div>
+          </div>
+        </div>
+        <div id="cdp645-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DISJOINT_AUTH_ID_MUTEX_SUB60S_AD_SUPPRESS_AND_SEC_GPC_CONFIRM · Mandate: retail_cdp_gpc_645th_optim_409
         </div>
       </div>
 
@@ -151524,6 +151688,79 @@ function recalcEcommerceFlashDropRound525Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_FLASH_DROP_AUTHORIZED · Mandate: ecommerce_flash_drop_r525_200';
+}}
+
+function recalcRetailCdpGpc645thGuideSandbox() {{
+  const grossInput = document.getElementById('cdp645-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const idgGate = document.getElementById('cdp645-idg-select').value;
+  const supGate = document.getElementById('cdp645-sup-select').value;
+  const gpcGate = document.getElementById('cdp645-gpc-select').value;
+  const optMode = document.getElementById('cdp645-opt-select').value;
+
+  const grossKpi = document.getElementById('cdp645-gross-kpi');
+  const netKpi = document.getElementById('cdp645-net-kpi');
+  const savingsKpi = document.getElementById('cdp645-savings-kpi');
+  const statusKpi = document.getElementById('cdp645-status-kpi');
+  const banner = document.getElementById('cdp645-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (gpcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SERVER_SIDE_CAPI_BYPASSING_SEC_GPC_OR_TCF_OPT_OUT_BREACH · Mandate: null';
+    return;
+  }}
+  if (supGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 POST_PURCHASE_RETARGETING_WASTE_OR_POS_ABANDONED_COUPON_VETO · Mandate: null';
+    return;
+  }}
+  if (idgGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FRANKENSTEIN_PROFILE_MERGE_ACROSS_DISJOINT_AUTH_IDS_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DISJOINT_AUTH_ID_MUTEX_SUB60S_AD_SUPPRESS_AND_SEC_GPC_CONFIRM · Mandate: retail_cdp_gpc_645th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RETAIL_CDP_IDENTITY_GPC_AUTHORIZED · Mandate: retail_cdp_gpc_645th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

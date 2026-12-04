@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`644` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`645` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (232 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (142 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (60 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (77 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (78 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -625,7 +625,7 @@
 | 60 | **🏆 Commercial Agent Model Routing (`SLM vs. Frontier LLM`), Tenant-Scoped Semantic Caching & Token FinOps Circuit-Breaker Agent (`Azure AI Foundry Model Router` vs. `AWS Bedrock Intelligent Prompt Routing` vs. `Portkey / LiteLLM + Redis` vs. `Cloudflare AI Gateway` · 🏆 1,520th Unit Test & 60th Pillar-5 Guide Dual Major Milestone!), 4-Tier Complexity & Risk Funnel (`15% Cache -> 80% Fast SLM -> 5% Frontier LLM`), Partitioned Semantic Cache Keys (`Tenant_Tier + Locale + Catalog_Price_Epoch`) & Per-Session Dollar Caps (`$0.25/$1.50`) + `3-Strike` Tool-Loop Breakers (`-44%` Token Spend) FAQ** | [English](commercial-agent-model-routing-slm-finops-cache-1520th-test-faq.en.md) · [中文](commercial-agent-model-routing-slm-finops-cache-1520th-test-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (77 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (78 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -708,6 +708,7 @@
 | 75 | **🏆 Cross-Border Multi-Currency Treasury, Locked-FX Quote Collars (`±150 bps`) & Refund-at-Original-FX-Rate Agent (`Airwallex / Stripe Adaptive Pricing` vs. `Adyen Multi-Currency` vs. `Wise Platform / Currencycloud` vs. `Kyriba + J.P. Morgan Kinexys` · 🏆 75th Pillar-6 Guide Major Milestone!), Like-for-Like Multi-Currency `vIBAN` Settlement (`EUR->EUR, GBP->GBP, JPY->JPY`) + `±150 bps` Quote Collars (`0%` Double-FX Bleed), Pinned `Original_Auth_FX_Rate_ID` Cross-Border RMA Refunds & Anti-Predatory `DCC` (`<=100 bps`) + `ISO 20022` Multilateral `AR-vs-AP` Netting (`-43%` Slippage) FAQ** | [English](cross-border-multi-currency-fx-treasury-airwallex-adyen-75th-p6-faq.en.md) · [中文](cross-border-multi-currency-fx-treasury-airwallex-adyen-75th-p6-faq.md) |
 | 76 | **🏆 Commercial Agent Observability (`OpenTelemetry GenAI`), Pre-Export `PCI-DSS v4.0.1` `PAN/CVV` Redaction & `GDPR Art. 17` Crypto-Shredding Agent (`Arize Phoenix / Langfuse` vs. `Datadog LLM Observability` vs. `Azure AI Foundry Tracing` vs. `Braintrust + Skyflow` · 🏆 635th Bilingual SA Decision Guide Major Milestone!), Pre-Model & Pre-Export `<5ms` Edge `Luhn + Presidio` `PAN/CVV` Tokenization (`PCI SAQ-A`), Per-Subject `KEK` Envelope Encryption for `<1s` `GDPR Art. 17` Crypto-Shredding on `7-Year WORM` Tax Ledgers & `OTel Collector` Tail-Based Sampling (`5%` Browse / `100%` Financial & Errors) (`-43%` Cost) FAQ** | [English](commercial-agent-otel-observability-pci-gdpr-635th-guide-faq.en.md) · [中文](commercial-agent-otel-observability-pci-gdpr-635th-guide-faq.md) |
 | 77 | **🧾 Real-Time Commercial Sales Tax & `VAT / GST` Determination Engine, `Wayfair` Economic Nexus Radar (`80%` Alert) & `800ms` Signed Edge Checkout Fallback Agent (`Avalara AvaTax` vs. `Anrok` vs. `Vertex O Series` vs. `Stripe Tax` · #638), Unbundled Line-Item `PTC` (`SW052000 / FR020100`) + `USPS CASS` 9-Digit `ZIP+4` Rooftop Geocoding, Rolling 12m `80%` `Wayfair + HRIS` Nexus Radar + `Ship-To State` Exemption Certificate Verification & `800ms` Signed Edge `(ZIP+4 × PTC)` Fallback + Pinned `Original_Invoice_Tax_Date` RMA Refunds (`-43%` Penalty & Timeout Loss) FAQ** | [English](sales-tax-vat-engine-avalara-anrok-vertex-stripe-round519-faq.en.md) · [中文](sales-tax-vat-engine-avalara-anrok-vertex-stripe-round519-faq.md) |
+| 78 | **🏆 Retail & SaaS Customer Data Platform (`CDP`), Anti-Frankenstein Identity Resolution, `<60s` Post-Purchase Ad Suppression & Server-Side `Sec-GPC / TCF v2.2` Consent Gate Agent (`Twilio Segment + Hightouch` vs. `mParticle` vs. `Tealium` vs. `Dynamics 365 CI` · 🏆 645th Bilingual SA Decision Guide Major Milestone!), Disjoint `Auth_User_ID` Cardinality Mutexes (`Max 1 Auth_ID / Profile`) + Kiosk Isolation, `<60s` Streaming `Order_Completed` Ad Suppression + Pre-Send `POS` Purchase Checks & Server-Side `CAPI` `W3C Sec-GPC: 1 / IAB TCF v2.2` `SHA-256 PII` Firewalls (`-43%` Waste & Fine Loss) FAQ** | [English](retail-cdp-identity-ad-suppression-gpc-645th-guide-faq.en.md) · [中文](retail-cdp-identity-ad-suppression-gpc-645th-guide-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)
