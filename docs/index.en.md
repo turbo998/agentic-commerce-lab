@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`638` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`639` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (58 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (74 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (230 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (140 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (141 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (59 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (77 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -404,7 +404,7 @@
 | 230 | **🏆 Grocery, QSR & Instant-Delivery Catch-Weight Pre-Auth (`+15% Buffer`), `GTIN` Allergen/Dietary Substitution & Cold-Chain `KDS` Dispatch Agent (`Instacart Carrot Platform` vs. `Uber Direct / DoorDash Drive` vs. `Toast / Olo` vs. `RELEX + Stripe` · 🏆 960th SVG, 410th Sandbox & 230th Pillar-3 Guide Triple Major Milestone!), `MCC 5411` `+15%` Catch-Weight Pre-Auth + `GS1 DataBar (AI 3103)` Exact-Gram Scale Capture + `<5s 0420` Release, `FDA FALCPA` 9-Allergen & Dietary Bitmask Locks + Unapproved Substitution Price Caps & Courier `GPS ETA <= Prep + 3m` `KDS` Fire-Delay + 3-Temp Tote Segregation (`-43%` Spoilage & Loss) FAQ** | [English](grocery-qsr-catch-weight-allergen-substitution-kds-960th-svg-faq.en.md) · [中文](grocery-qsr-catch-weight-allergen-substitution-kds-960th-svg-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (140 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (141 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -550,6 +550,7 @@
 | 138 | **🏆 Enterprise B2B `CPQ` (Configure-Price-Quote), Deal Desk Pocket-Margin Waterfall & `Quote-to-Cash` Copilot (`Salesforce Revenue Cloud` vs. `Conga CPQ` vs. `PROS Smart CPQ` vs. `DealHub + Stripe Billing` · 🏆 945th SVG & 395th Sandbox Dual Major Milestone!), Automatic Volume-Tier Down-Step Re-Rating + Mandatory `PS >= 15% ACV` Locks, 5-Layer `Pocket Margin >= 28%` Waterfalls + Anti-Walkaway `ASC 606` Riders & Dated Multi-Year `Ramp` Phase Compilation + `Quote_Hash` Envelope Revocation (`-43%` Cost) FAQ** | [English](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-945th-svg-faq.en.md) · [中文](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-945th-svg-faq.md) |
 | 139 | **🏆 Corporate Virtual Cards (`JIT VCN`), Spend Control & AI `T&E` Expense Audit Agent (`Ramp / Brex` vs. `Airbase / Coupa Pay` vs. `SAP Concur + AppZen` vs. `Stripe Issuing + Navan` · 🏆 1,505th Deterministic Unit Test Major Milestone!), Pre-Swipe `ERP` Budget Encumbrance + `<100ms ISO 8583` First-Swipe `Acquirer_MID` Pinning & `24h` Velocity Caps, Cross-Rail (`Card vs. Cash`) 5-Tuple Deduplication + `AIGC` Fake-Receipt Forensics / `CMS NPI` Checks & Hotel Folio Personal Carve-Outs + `48h` `IRS >$75` Auto-Freeze (`-43%` Leakage) FAQ** | [English](corporate-spend-virtual-card-expense-audit-ramp-brex-1505th-test-faq.en.md) · [中文](corporate-spend-virtual-card-expense-audit-ramp-brex-1505th-test-faq.md) |
 | 140 | **🏆 Enterprise SaaS Procurement, Zero-Login Seat Harvesting (`License Reclamation`) & Renewal Rate-Cap Negotiation Copilot (`Zylo / Productiv` vs. `Vendr / Tropic` vs. `ServiceNow SAM` vs. `Okta SCIM + Coupa` · 🏆 955th SVG, 405th Sandbox & 140th Pillar-4 Guide Triple Major Milestone!), 3-Source Shadow-IT Deduplication (`AP + Card MCC 5734 + SSO`) + Automated `T - 120d` Conditional Non-Renewal Notices, In-App Write-Event `45-Day` `SCIM` Reclamation + `Pro -> Viewer` Down-Stepping & `<= max(CPI, 5%)` Renewal Uplift Caps + `Vendr P50` Price Benchmarks (`-43%` Waste) FAQ** | [English](saas-procurement-license-harvesting-zylo-vendr-955th-svg-faq.en.md) · [中文](saas-procurement-license-harvesting-zylo-vendr-955th-svg-faq.md) |
+| 141 | **🏆 B2B Retail Vendor Compliance (`OTIF >= 98%`), `GS1-128 / EDI 856 ASN` Verification & Automated `EDI 812` Shortage Chargeback Dispute Agent (`SPS Commerce + SupplyPike` vs. `SAP Business Network` vs. `iTradeNetwork` vs. `project44 + DualEntry` · 🏆 Round 520 Major Milestone!), Pre-Gate `EDI 856 ASN -> 997 ACK` Hardware Interlocks + `20-Digit GS1-128 SSCC` & `MABD` Window Pacing, Origin Pallet Scale-Weight (`±0.5%`) + Signed `eBOL / POD` 1-Click `EDI 812` Dispute Submission (`84%` Win Rate) & Zero Silent `AR` Write-Offs (`>$100`) + Promotional `Deal_Sheet_ID` Deduplication (`-43%` Loss) FAQ** | [English](b2b-retail-vendor-otif-edi856-edi812-supplypike-round520-faq.en.md) · [中文](b2b-retail-vendor-otif-edi856-edi812-supplypike-round520-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (59 Guides)

@@ -43806,6 +43806,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_retail_otif_round520_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRetailOtifRound520PolicyInput,
+            evaluate_b2b_retail_otif_round520_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_retail_otif_round520_policy(
+            B2bRetailOtifRound520PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_retail_otif_r520_200",
+        )
+
+        asn = evaluate_b2b_retail_otif_round520_policy(
+            B2bRetailOtifRound520PolicyInput(
+                late_edi856_asn_or_outside_mabd_delivery_window_breach=True
+            )
+        )
+        self.assertEqual(asn["status_code"], 422)
+        self.assertEqual(
+            asn["decision"],
+            "LATE_EDI856_ASN_OR_OUTSIDE_MABD_DELIVERY_WINDOW_BREACH",
+        )
+
+        dsp = evaluate_b2b_retail_otif_round520_policy(
+            B2bRetailOtifRound520PolicyInput(
+                uncontested_edi812_shortage_or_missing_ebol_weight_proof=True
+            )
+        )
+        self.assertEqual(dsp["status_code"], 403)
+        self.assertEqual(
+            dsp["decision"],
+            "UNCONTESTED_EDI812_SHORTAGE_OR_MISSING_EBOL_WEIGHT_PROOF_VETO",
+        )
+
+        cop = evaluate_b2b_retail_otif_round520_policy(
+            B2bRetailOtifRound520PolicyInput(
+                silent_ar_shortage_writeoff_or_duplicate_coop_deduction_breach=True
+            )
+        )
+        self.assertEqual(cop["status_code"], 451)
+        self.assertEqual(
+            cop["decision"],
+            "SILENT_AR_SHORTAGE_WRITEOFF_OR_DUPLICATE_COOP_DEDUCTION_BREACH",
+        )
+
+        optim = evaluate_b2b_retail_otif_round520_policy(
+            B2bRetailOtifRound520PolicyInput(
+                quarterly_otif_fine_uncontested_edi812_and_silent_writeoff_pool_usd=510000.0,
+                pre_gate_856_ack_ebol_weight_dispute_and_deal_lock_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_retail_otif_round520_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-retail-otif-round520-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
