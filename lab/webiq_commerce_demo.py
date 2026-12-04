@@ -52455,6 +52455,82 @@ def evaluate_agent_payment_five_rails_r490_policy(
     }
 
 
+@dataclass(frozen=True)
+class CommercialWebGrounding610thPolicyInput:
+    quarterly_stale_price_dom_injection_and_token_bloat_pool_usd: float = 480000.0
+    stale_search_snippet_or_gtin14_condition_mismatch: bool = False
+    hidden_dom_prompt_injection_or_unverified_lei_farm: bool = False
+    unfiltered_full_html_token_bloat_or_tdmrep_copyright: bool = False
+    three_tier_85_12_3_funnel_and_live_browse_gtin_ready: bool = False
+
+
+def evaluate_commercial_web_grounding_610th_policy(
+    policy_input: CommercialWebGrounding610thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_stale_price_dom_injection_and_token_bloat_pool_usd
+        ),
+    )
+    if policy_input.unfiltered_full_html_token_bloat_or_tdmrep_copyright:
+        return {
+            "status_code": 451,
+            "decision": "UNFILTERED_FULL_HTML_TOKEN_BLOAT_OR_TDMREP_COPYRIGHT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.hidden_dom_prompt_injection_or_unverified_lei_farm:
+        return {
+            "status_code": 403,
+            "decision": "HIDDEN_DOM_PROMPT_INJECTION_OR_UNVERIFIED_LEI_FARM_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stale_search_snippet_or_gtin14_condition_mismatch:
+        return {
+            "status_code": 422,
+            "decision": "STALE_SEARCH_SNIPPET_OR_GTIN14_CONDITION_MISMATCH_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.three_tier_85_12_3_funnel_and_live_browse_gtin_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "THREE_TIER_85_12_3_FUNNEL_AND_LIVE_BROWSE_GTIN_CONFIRM",
+            "mandate_token": "commercial_grounding_610th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_COMMERCIAL_WEB_GROUNDING_AUTHORIZED",
+        "mandate_token": "commercial_grounding_610th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -71140,6 +71216,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    commercial_web_grounding_610th_guard = {
+        "authorized_200": evaluate_commercial_web_grounding_610th_policy(
+            CommercialWebGrounding610thPolicyInput()
+        ),
+        "stale_snippet_or_gtin_mismatch_422": evaluate_commercial_web_grounding_610th_policy(
+            CommercialWebGrounding610thPolicyInput(
+                stale_search_snippet_or_gtin14_condition_mismatch=True
+            )
+        ),
+        "dom_injection_or_lei_farm_403": evaluate_commercial_web_grounding_610th_policy(
+            CommercialWebGrounding610thPolicyInput(
+                hidden_dom_prompt_injection_or_unverified_lei_farm=True
+            )
+        ),
+        "full_html_bloat_or_tdmrep_451": evaluate_commercial_web_grounding_610th_policy(
+            CommercialWebGrounding610thPolicyInput(
+                unfiltered_full_html_token_bloat_or_tdmrep_copyright=True
+            )
+        ),
+        "three_tier_funnel_610th_409": evaluate_commercial_web_grounding_610th_policy(
+            CommercialWebGrounding610thPolicyInput(
+                three_tier_85_12_3_funnel_and_live_browse_gtin_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -71759,6 +71861,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "ecommerce_flash_drop_1485th_guard": ecommerce_flash_drop_1485th_guard,
         "cross_border_duty_drawback_guard": cross_border_duty_drawback_guard,
         "agent_payment_five_rails_r490_guard": agent_payment_five_rails_r490_guard,
+        "commercial_web_grounding_610th_guard": commercial_web_grounding_610th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -103039,6 +103142,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ap5r490-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ONE_SELLER_ONE_TOKEN_CIT_MIT_CHAIN_AND_SUB5S_0420_CONFIRM · Mandate: agent_payment_five_rails_r490_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="commercial-web-grounding-610th-sandbox" style="margin-top:12px;border-color:#0ea5e9;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 实时商业搜索与网页接地五大引擎选型 (Microsoft Bing Grounding / Web IQ vs. Perplexity Sonar vs. Tavily vs. Exa vs. Firecrawl) 沙盒（🏆 全库第 610 篇双语决策指南重大里程碑！）</div>
+            <div class="finops-sub">Round 491 (#610 · 🏆 610th Bilingual SA Decision Guide Milestone! · SVG #934 · Sandbox #384 · Test #1,488 · Pillar 1 #54) · 结账与价保赔付前强制 /v3/browse 实时核验 liveCrawlSucceeded + 14位 GTIN + 全新现货防拿缓存旧价或 $29 配件价误赔 (HTTP 422) + 边缘物理剥离 0px 隐藏 DOM 提示词注入并绑定 20位 LEI 与原始发布日期过滤内容农场 (HTTP 403) + 85/12/3 三级漏斗削减 7.1x Token 且严守 W3C TDMRep 版权头 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="cwg610-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度缓存旧价/配件价误赔、隐藏 0px DOM 提示词注入与全页抓取 Token 账单膨胀风险池 (USD)</span>
+            <input type="number" id="cwg610-gross-input" value="480000" min="0" step="10000" oninput="recalcCommercialWebGrounding610thSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 结账/价保前 /v3/browse 实时抓取与 14位 GTIN + 全新现货门禁</span>
+            <select id="cwg610-gtin-select" onchange="recalcCommercialWebGrounding610thSandbox()">
+              <option value="enforced" selected>强制：liveCrawlSucceeded (TTL&lt;=300s) + 14位 GTIN + 全新现货一致</option>
+              <option value="breach">阻断：轻信 7天前缓存旧价或拿 $29 手机壳配件当 $1,199 整机退差 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 边缘 0px 隐藏 DOM 注入剥离与 20位 LEI / 首发日期验真门禁</span>
+            <select id="cwg610-dom-select" onchange="recalcCommercialWebGrounding610thSandbox()">
+              <option value="enforced" selected>强制：剥离 display:none/0px 注入 + 强验 20位 LEI 与真实首发时间戳</option>
+              <option value="breach">否决：网页评论隐藏指令劫持或篡改标题年份的内容农场/同名企业误杀 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 85/12/3 三级接地漏斗 (&lt;=8k Tokens) 与 W3C TDMRep 版权门禁</span>
+            <select id="cwg610-tdm-select" onchange="recalcCommercialWebGrounding610thSandbox()">
+              <option value="enforced" selected>强制：85% Web IQ passage + Top-3 深度提取 (削减 7.1x Token) + TDM 合规</option>
+              <option value="breach">拦截：无脑全页抓取 10 个 URL (&gt;48k Tokens) 或违反 W3C TDMRep 版权 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 五大商业接地引擎 (Web IQ / Sonar / Tavily / Exa / Firecrawl) 协同模式</span>
+            <select id="cwg610-opt-select" onchange="recalcCommercialWebGrounding610thSandbox()">
+              <option value="enabled" selected>开启：85/12/3 漏斗 + 实时 GTIN 验真 + DOM 消毒 (-43% 净损)</option>
+              <option value="baseline">关闭：传统单引擎整页抓取基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理比价误赔、注入与 Token 膨胀敞口</div>
+            <div class="finops-kpi-val" id="cwg610-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净搜索 API、Token 与赔付成本</div>
+            <div class="finops-kpi-val" id="cwg610-net-kpi">$273,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省 Token 削减 (7.1x) 与防买错收益</div>
+            <div class="finops-kpi-val" id="cwg610-savings-kpi" style="color:#6ee7b7;">$206,400</div>
+          </div>
+        </div>
+        <div id="cwg610-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 THREE_TIER_85_12_3_FUNNEL_AND_LIVE_BROWSE_GTIN_CONFIRM · Mandate: commercial_grounding_610th_optim_409
         </div>
       </div>
 
@@ -143229,6 +143393,79 @@ function recalcAgentPaymentFiveRailsR490Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENT_PAYMENT_FIVE_RAILS_AUTHORIZED · Mandate: agent_payment_five_rails_r490_200';
+}}
+
+function recalcCommercialWebGrounding610thSandbox() {{
+  const grossInput = document.getElementById('cwg610-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const gtinGate = document.getElementById('cwg610-gtin-select').value;
+  const domGate = document.getElementById('cwg610-dom-select').value;
+  const tdmGate = document.getElementById('cwg610-tdm-select').value;
+  const optMode = document.getElementById('cwg610-opt-select').value;
+
+  const grossKpi = document.getElementById('cwg610-gross-kpi');
+  const netKpi = document.getElementById('cwg610-net-kpi');
+  const savingsKpi = document.getElementById('cwg610-savings-kpi');
+  const statusKpi = document.getElementById('cwg610-status-kpi');
+  const banner = document.getElementById('cwg610-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (tdmGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNFILTERED_FULL_HTML_TOKEN_BLOAT_OR_TDMREP_COPYRIGHT_BREACH · Mandate: null';
+    return;
+  }}
+  if (domGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 HIDDEN_DOM_PROMPT_INJECTION_OR_UNVERIFIED_LEI_FARM_VETO · Mandate: null';
+    return;
+  }}
+  if (gtinGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STALE_SEARCH_SNIPPET_OR_GTIN14_CONDITION_MISMATCH_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 THREE_TIER_85_12_3_FUNNEL_AND_LIVE_BROWSE_GTIN_CONFIRM · Mandate: commercial_grounding_610th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_WEB_GROUNDING_AUTHORIZED · Mandate: commercial_grounding_610th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
