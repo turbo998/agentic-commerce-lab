@@ -42856,6 +42856,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_bnpl_trade_credit_625th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            BnplTradeCredit625thPolicyInput,
+            evaluate_bnpl_trade_credit_625th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_bnpl_trade_credit_625th_policy(
+            BnplTradeCredit625thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "bnpl_trade_credit_625th_200"
+        )
+
+        mgn = evaluate_bnpl_trade_credit_625th_policy(
+            BnplTradeCredit625thPolicyInput(
+                post_bnpl_margin_below_15pct_or_size_bracketing_0down=True
+            )
+        )
+        self.assertEqual(mgn["status_code"], 422)
+        self.assertEqual(
+            mgn["decision"],
+            "POST_BNPL_MARGIN_BELOW_15PCT_OR_SIZE_BRACKETING_0DOWN_BREACH",
+        )
+
+        kyb = evaluate_bnpl_trade_credit_625th_policy(
+            BnplTradeCredit625thPolicyInput(
+                headless_tila_scraping_or_unverified_dnb_dock_address=True
+            )
+        )
+        self.assertEqual(kyb["status_code"], 403)
+        self.assertEqual(
+            kyb["decision"],
+            "HEADLESS_TILA_SCRAPING_OR_UNVERIFIED_DNB_DOCK_ADDRESS_VETO",
+        )
+
+        rma = evaluate_bnpl_trade_credit_625th_policy(
+            BnplTradeCredit625thPolicyInput(
+                unreduced_loan_principal_partial_rma_or_missing_14d_snooze=True
+            )
+        )
+        self.assertEqual(rma["status_code"], 451)
+        self.assertEqual(
+            rma["decision"],
+            "UNREDUCED_LOAN_PRINCIPAL_PARTIAL_RMA_OR_MISSING_14D_SNOOZE_BREACH",
+        )
+
+        optim = evaluate_bnpl_trade_credit_625th_policy(
+            BnplTradeCredit625thPolicyInput(
+                quarterly_mdr_wipeout_bracketing_and_principal_cashout_pool_usd=480000.0,
+                post_mdr_margin_a2ui_dnb_and_principal_first_rma_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("bnpl_trade_credit_625th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "bnpl-trade-credit-625th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
