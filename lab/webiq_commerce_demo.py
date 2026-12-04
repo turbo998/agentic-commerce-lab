@@ -53680,6 +53680,82 @@ class OmnichannelDom400thSandboxPolicyInput:
     backroom_rfid_buffer_capture_on_pickup_and_max2_splits_ready: bool = False
 
 
+@dataclass(frozen=True)
+class CorporateSpendVcn1505thTestPolicyInput:
+    quarterly_off_merchant_swipe_double_dip_and_folio_leakage_pool_usd: float = 470000.0
+    unpinned_first_swipe_acquirer_mid_or_24h_split_swipe_breach: bool = False
+    cross_rail_card_vs_cash_double_dip_or_aigc_receipt: bool = False
+    unsplit_hotel_folio_personal_incidentals_or_missing_irs75: bool = False
+    first_swipe_mid_pin_5tuple_dedup_and_folio_carveout_ready: bool = False
+
+
+def evaluate_corporate_spend_vcn_1505th_test_policy(
+    policy_input: CorporateSpendVcn1505thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_off_merchant_swipe_double_dip_and_folio_leakage_pool_usd
+        ),
+    )
+    if policy_input.unsplit_hotel_folio_personal_incidentals_or_missing_irs75:
+        return {
+            "status_code": 451,
+            "decision": "UNSPLIT_HOTEL_FOLIO_PERSONAL_INCIDENTALS_OR_MISSING_IRS75_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cross_rail_card_vs_cash_double_dip_or_aigc_receipt:
+        return {
+            "status_code": 403,
+            "decision": "CROSS_RAIL_CARD_VS_CASH_DOUBLE_DIP_OR_AIGC_RECEIPT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unpinned_first_swipe_acquirer_mid_or_24h_split_swipe_breach:
+        return {
+            "status_code": 422,
+            "decision": "UNPINNED_FIRST_SWIPE_ACQUIRER_MID_OR_24H_SPLIT_SWIPE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.first_swipe_mid_pin_5tuple_dedup_and_folio_carveout_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FIRST_SWIPE_MID_PIN_5TUPLE_DEDUP_AND_FOLIO_CARVEOUT_CONFIRM",
+            "mandate_token": "corporate_spend_vcn_1505th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_CORPORATE_SPEND_VCN_EXPENSE_AUTHORIZED",
+        "mandate_token": "corporate_spend_vcn_1505th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_omnichannel_dom_400th_sandbox_policy(
     policy_input: OmnichannelDom400thSandboxPolicyInput,
 ) -> dict[str, Any]:
@@ -72874,6 +72950,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    corporate_spend_vcn_1505th_test_guard = {
+        "authorized_200": evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput()
+        ),
+        "unpinned_mid_or_split_swipe_422": evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput(
+                unpinned_first_swipe_acquirer_mid_or_24h_split_swipe_breach=True
+            )
+        ),
+        "double_dip_or_aigc_receipt_403": evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput(
+                cross_rail_card_vs_cash_double_dip_or_aigc_receipt=True
+            )
+        ),
+        "unsplit_folio_or_missing_irs75_451": evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput(
+                unsplit_hotel_folio_personal_incidentals_or_missing_irs75=True
+            )
+        ),
+        "corporate_spend_vcn_1505th_409": evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput(
+                first_swipe_mid_pin_5tuple_dedup_and_folio_carveout_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -73510,6 +73612,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_mor_sor_r505_guard": cross_border_mor_sor_r505_guard,
         "bnpl_trade_credit_625th_guard": bnpl_trade_credit_625th_guard,
         "omnichannel_dom_400th_sandbox_guard": omnichannel_dom_400th_sandbox_guard,
+        "corporate_spend_vcn_1505th_test_guard": corporate_spend_vcn_1505th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -105827,6 +105930,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="dom400-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 BACKROOM_RFID_BUFFER_CAPTURE_ON_PICKUP_AND_MAX2_SPLITS_CONFIRM · Mandate: omnichannel_dom_400th_sandbox_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="corporate-spend-vcn-1505th-test-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业预算虚拟卡 (JIT VCN) 与差旅费用报销智能审计 (T&amp;E Audit) 选型沙盒 (Ramp / Brex vs. Airbase / Coupa Pay vs. SAP Concur + AppZen vs. Stripe Issuing + Navan · 🏆 全库第 1,505 项单元测试重大里程碑！)</div>
+            <div class="finops-sub">针对虚拟卡跨店私刷与连刷 3笔绕限额、刷公司卡又拿纸质小票走现金报销一单两报、AIGC 伪造假小票与酒店水单夹带迷你吧/SPA 私人消费，执行 &lt;100ms 首刷锁 MID (HTTP 422)、跨轨五元组查重 (HTTP 403) 与水单剥离/48h 冻卡 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="vcn1505-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度虚拟卡跨商户盗刷、连刷拆单绕过审批、“刷公司卡+纸质小票报现金”一单两报、AIGC 假票与酒店水单夹带私人酒水风险池 (USD)</span>
+            <input type="number" id="vcn1505-gross-input" value="470000" min="0" step="10000" oninput="recalcCorporateSpendVcn1505thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. &lt;100ms ISO 8583 首刷自动钉死 Acquirer_MID 与 24h 防拆单门禁</span>
+            <select id="vcn1505-mid-select" onchange="recalcCorporateSpendVcn1505thTestSandbox()">
+              <option value="enforced" selected>强制：制卡预占 ERP 预算 + 首刷钉死唯一 Acquirer_MID + 24h 滚动限额</option>
+              <option value="breach">阻断：云服务专用卡被拿去刷奢侈品或 10m 内连拆 3笔 $900 绕限额 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. “公司卡 vs. 现金报销”五元组跨轨查重与 AIGC 假小票鉴伪门禁</span>
+            <select id="vcn1505-dup-select" onchange="recalcCorporateSpendVcn1505thTestSandbox()">
+              <option value="enforced" selected>强制：全公司跨员工五元组碰撞去重 + AIGC 频域鉴伪 + 医生 NPI 核验</option>
+              <option value="breach">否决：吃饭刷公司卡又拿纸质小票报销现金或提交 AI 生成假小票 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 酒店退房水单私人酒水/SPA 自动剥离与 48h 缺 &gt;$75 凭证冻卡门禁</span>
+            <select id="vcn1505-fol-select" onchange="recalcCorporateSpendVcn1505thTestSandbox()">
+              <option value="enforced" selected>强制：水单逐行剥离迷你吧/SPA 转个人扣款 + 逾 48h 缺 &gt;$75 水单冻卡</option>
+              <option value="breach">拦截：$1,400 酒店刷卡单夹带 $320 私人香槟按摩或长期不交水单 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 企业可编程虚拟卡与差旅报销实时审计协同模式</span>
+            <select id="vcn1505-opt-select" onchange="recalcCorporateSpendVcn1505thTestSandbox()">
+              <option value="enabled" selected>开启：&lt;100ms 锁 MID + 跨轨五元组去重 + 水单剥离 (-43% 净损)</option>
+              <option value="baseline">关闭：传统粗粒度 MCC 实体卡与事后人工抽检基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理盗刷、一单两报与水单敞口</div>
+            <div class="finops-kpi-val" id="vcn1505-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净费控与合规审计成本</div>
+            <div class="finops-kpi-val" id="vcn1505-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零一单两报、防私刷与税务合规</div>
+            <div class="finops-kpi-val" id="vcn1505-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="vcn1505-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FIRST_SWIPE_MID_PIN_5TUPLE_DEDUP_AND_FOLIO_CARVEOUT_CONFIRM · Mandate: corporate_spend_vcn_1505th_optim_409
         </div>
       </div>
 
@@ -147258,6 +147422,79 @@ function recalcOmnichannelDom400thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OMNICHANNEL_DOM_BOPIS_AUTHORIZED · Mandate: omnichannel_dom_400th_sandbox_200';
+}}
+
+function recalcCorporateSpendVcn1505thTestSandbox() {{
+  const grossInput = document.getElementById('vcn1505-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const midGate = document.getElementById('vcn1505-mid-select').value;
+  const dupGate = document.getElementById('vcn1505-dup-select').value;
+  const folGate = document.getElementById('vcn1505-fol-select').value;
+  const optMode = document.getElementById('vcn1505-opt-select').value;
+
+  const grossKpi = document.getElementById('vcn1505-gross-kpi');
+  const netKpi = document.getElementById('vcn1505-net-kpi');
+  const savingsKpi = document.getElementById('vcn1505-savings-kpi');
+  const statusKpi = document.getElementById('vcn1505-status-kpi');
+  const banner = document.getElementById('vcn1505-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (folGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNSPLIT_HOTEL_FOLIO_PERSONAL_INCIDENTALS_OR_MISSING_IRS75_BREACH · Mandate: null';
+    return;
+  }}
+  if (dupGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 CROSS_RAIL_CARD_VS_CASH_DOUBLE_DIP_OR_AIGC_RECEIPT_VETO · Mandate: null';
+    return;
+  }}
+  if (midGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNPINNED_FIRST_SWIPE_ACQUIRER_MID_OR_24H_SPLIT_SWIPE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FIRST_SWIPE_MID_PIN_5TUPLE_DEDUP_AND_FOLIO_CARVEOUT_CONFIRM · Mandate: corporate_spend_vcn_1505th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_CORPORATE_SPEND_VCN_EXPENSE_AUTHORIZED · Mandate: corporate_spend_vcn_1505th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

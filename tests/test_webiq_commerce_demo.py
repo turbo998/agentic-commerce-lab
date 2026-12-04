@@ -42990,6 +42990,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_corporate_spend_vcn_1505th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CorporateSpendVcn1505thTestPolicyInput,
+            evaluate_corporate_spend_vcn_1505th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "corporate_spend_vcn_1505th_200",
+        )
+
+        mid = evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput(
+                unpinned_first_swipe_acquirer_mid_or_24h_split_swipe_breach=True
+            )
+        )
+        self.assertEqual(mid["status_code"], 422)
+        self.assertEqual(
+            mid["decision"],
+            "UNPINNED_FIRST_SWIPE_ACQUIRER_MID_OR_24H_SPLIT_SWIPE_BREACH",
+        )
+
+        dup = evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput(
+                cross_rail_card_vs_cash_double_dip_or_aigc_receipt=True
+            )
+        )
+        self.assertEqual(dup["status_code"], 403)
+        self.assertEqual(
+            dup["decision"],
+            "CROSS_RAIL_CARD_VS_CASH_DOUBLE_DIP_OR_AIGC_RECEIPT_VETO",
+        )
+
+        fol = evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput(
+                unsplit_hotel_folio_personal_incidentals_or_missing_irs75=True
+            )
+        )
+        self.assertEqual(fol["status_code"], 451)
+        self.assertEqual(
+            fol["decision"],
+            "UNSPLIT_HOTEL_FOLIO_PERSONAL_INCIDENTALS_OR_MISSING_IRS75_BREACH",
+        )
+
+        optim = evaluate_corporate_spend_vcn_1505th_test_policy(
+            CorporateSpendVcn1505thTestPolicyInput(
+                quarterly_off_merchant_swipe_double_dip_and_folio_leakage_pool_usd=470000.0,
+                first_swipe_mid_pin_5tuple_dedup_and_folio_carveout_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("corporate_spend_vcn_1505th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "corporate-spend-vcn-1505th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
