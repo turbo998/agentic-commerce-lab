@@ -2,11 +2,11 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`610` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`611` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
-- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（54 篇）](#platform-grounding)
+- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（55 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（73 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（222 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（135 篇）](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（54 篇）
+## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（55 篇）
 
 > 面向企业架构师的平台底座选型（Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify）、搜索接地（Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl）、目录同步屏障、A2UI 渲染隔离与可信 Bot 鉴权。
 
@@ -78,6 +78,7 @@
 | 52 | **🏆 语音商业智能体与智能呼叫中心收单（`Voice Commerce & AI CCaaS`）、`SIP RFC 4733 DTMF` 边缘按键音脱敏、`VAD Barge-In` 打断回滚与防 AI 克隆声纹盗刷 Agent 选型对比（`Dynamics 365 Contact Center` vs. `Genesys + Sycurio` vs. `Amazon Connect` vs. `Twilio Voice + Pay` · 🏆 全库第 925 张 SVG 与第 375 个策略沙盒双重大里程碑！）、`SIP` 边缘拦截按键音或推送手机 `Apple Pay` 短链严禁口播卡号/CVV 进录音与 `STT`、写操作挂载 `2,000ms` 播报缓冲窗一旦检测到 `VAD Barge-In` 人声打断秒撤在途扣款并防 3s 声纹克隆及外呼严守 `FCC/TCPA` 书面同意与接听方 `08:00–21:00` 时区锁净省 43% Agent 架构选型 FAQ** | [中文](voice-commerce-ccaas-pci-dtmf-bargein-deepfake-925th-svg-faq.md) · [English](voice-commerce-ccaas-pci-dtmf-bargein-deepfake-925th-svg-faq.en.md) |
 | 53 | **🏆 电商防爬反欺诈与可信智能体边缘身份认证（`Trusted Agent Identity`）、`RFC 9421` 密码学报文签名与 `Visa TAP` 双车道分流选型对比（`Cloudflare Web Bot Auth` vs. `Visa Trusted Agent Protocol` vs. `Akamai / DataDome` vs. `OAuth2 DPoP` · 🏆 全库第 1,480 项确定性单元测试重大里程碑！）、废除 `User-Agent/IP` 白名单强制 `CDN` 边缘 `<2ms` 校验 `RFC 9421 (Ed25519)` 公钥目录并对验签通过 Agent 免除图形验证码、强制签名覆盖 `RFC 9530 Content-Digest (SHA-256)` 与 `<=300s Nonce` 防改包重放及边缘双车道分流（泛爬只读缓存 / 持 `Visa TAP` 真实买家证明直通源站结账专道）净省 43% Agent 架构选型 FAQ** | [中文](trusted-agent-identity-rfc9421-visa-tap-cloudflare-1480th-test-faq.md) · [English](trusted-agent-identity-rfc9421-visa-tap-cloudflare-1480th-test-faq.en.md) |
 | 54 | **🏆 实时商业搜索与网页接地（`Web Grounding`）五大引擎横向选型对比实战指南（`Microsoft Bing Grounding / Web IQ` vs. `Perplexity Sonar API` vs. `Tavily` vs. `Exa` vs. `Firecrawl / Browser-Use` · 🏆 全库第 610 篇双语决策指南重大里程碑！）、结账与价保赔付前强制调用 `/v3/browse` 实时核验 `liveCrawlSucceeded + 14位 GTIN + 全新现货` 防拿 7天缓存旧价或 `$29` 手机壳配件价误赔、边缘物理剥离 `0px` 隐藏 `DOM` 提示词注入并绑定 `20位 LEI` 与原始发布日期过滤内容农场及 `85/12/3` 三级检索漏斗削减 `7.1x` Token 与严守 `W3C TDMRep` 版权声明净省 43% Agent 架构选型 FAQ** | [中文](commercial-web-grounding-five-engines-webiq-sonar-tavily-exa-firecrawl-610th-guide-faq.md) · [English](commercial-web-grounding-five-engines-webiq-sonar-tavily-exa-firecrawl-610th-guide-faq.en.md) |
+| 55 | **🏆 商业 Agent 构建路径与四大平台横向选型对比实战指南（`Microsoft Copilot Studio + Dynamics 365` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 全库第 935 张 SVG 与第 385 个策略沙盒双重大里程碑！）、全面废除连接器静态共享管理员密钥强制全链路透传 `Entra ID OBO` 用户令牌与 `Power Platform DLP` 严守 `RLS`、“前店后厂”架构将跨系统扣款/锁库/写 `SAP` 操作经 `MCP` 卸载至 `Foundry LangGraph` 持久化 `Outbox Saga` 防 `504` 脏写及公网匿名流量前置边缘语义缓存与 `Foundry Phi-4 SLM` 拦截 `80%` 闲聊净省 43% Agent 架构选型 FAQ** | [中文](commercial-agent-platform-build-path-copilot-studio-foundry-935th-svg-faq.md) · [English](commercial-agent-platform-build-path-copilot-studio-foundry-935th-svg-faq.en.md) |
 
 <a id="payments-mandates"></a>
 ## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（73 篇）
