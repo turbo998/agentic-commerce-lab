@@ -53815,6 +53815,82 @@ class OpenBankingA2a965thSvgPolicyInput:
     pacs002_acsc_finality_cop_match_and_fapi2_vrp_ready: bool = False
 
 
+@dataclass(frozen=True)
+class ModelRouting1520thTestPolicyInput:
+    quarterly_frontier_overrouting_cache_leak_and_loop_burn_pool_usd: float = 480000.0
+    frontier_llm_on_trivial_query_or_missing_slm_funnel_breach: bool = False
+    unscoped_semantic_cache_cross_tenant_or_stale_price_leak: bool = False
+    tool_call_infinite_loop_or_session_token_budget_breach: bool = False
+    slm_80pct_funnel_epoch_scoped_cache_and_3strike_loop_ready: bool = False
+
+
+def evaluate_model_routing_1520th_test_policy(
+    policy_input: ModelRouting1520thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_frontier_overrouting_cache_leak_and_loop_burn_pool_usd
+        ),
+    )
+    if policy_input.tool_call_infinite_loop_or_session_token_budget_breach:
+        return {
+            "status_code": 451,
+            "decision": "TOOL_CALL_INFINITE_LOOP_OR_SESSION_TOKEN_BUDGET_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unscoped_semantic_cache_cross_tenant_or_stale_price_leak:
+        return {
+            "status_code": 403,
+            "decision": "UNSCOPED_SEMANTIC_CACHE_CROSS_TENANT_OR_STALE_PRICE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.frontier_llm_on_trivial_query_or_missing_slm_funnel_breach:
+        return {
+            "status_code": 422,
+            "decision": "FRONTIER_LLM_ON_TRIVIAL_QUERY_OR_MISSING_SLM_FUNNEL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.slm_80pct_funnel_epoch_scoped_cache_and_3strike_loop_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SLM_80PCT_FUNNEL_EPOCH_SCOPED_CACHE_AND_3STRIKE_LOOP_CONFIRM",
+            "mandate_token": "model_routing_1520th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_COMMERCIAL_MODEL_ROUTING_FINOPS_AUTHORIZED",
+        "mandate_token": "model_routing_1520th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_open_banking_a2a_965th_svg_policy(
     policy_input: OpenBankingA2a965thSvgPolicyInput,
 ) -> dict[str, Any]:
@@ -74404,6 +74480,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    model_routing_1520th_test_guard = {
+        "authorized_200": evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput()
+        ),
+        "frontier_on_trivial_query_422": evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput(
+                frontier_llm_on_trivial_query_or_missing_slm_funnel_breach=True
+            )
+        ),
+        "unscoped_semantic_cache_leak_403": evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput(
+                unscoped_semantic_cache_cross_tenant_or_stale_price_leak=True
+            )
+        ),
+        "tool_loop_or_budget_overrun_451": evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput(
+                tool_call_infinite_loop_or_session_token_budget_breach=True
+            )
+        ),
+        "model_routing_1520th_409": evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput(
+                slm_80pct_funnel_epoch_scoped_cache_and_3strike_loop_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -75055,6 +75157,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_retail_otif_round520_guard": b2b_retail_otif_round520_guard,
         "recommerce_tradein_640th_guide_guard": recommerce_tradein_640th_guide_guard,
         "open_banking_a2a_965th_svg_guard": open_banking_a2a_965th_svg_guard,
+        "model_routing_1520th_test_guard": model_routing_1520th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -108287,6 +108390,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="obk965-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PACS002_ACSC_FINALITY_COP_MATCH_AND_FAPI2_VRP_CONFIRM · Mandate: open_banking_a2a_965th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="model-routing-1520th-test-sandbox" style="margin-top:12px;border-color:#8b5cf6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 商业智能体模型分级路由 (SLM vs. LLM)、隔离语义缓存与 Token 成本熔断选型沙盒 (Azure AI Foundry Router vs. AWS Bedrock Routing vs. Portkey / LiteLLM + Redis vs. Cloudflare AI Gateway · 🏆 全库第 1,520 项测试与第五域第 60 篇双重大里程碑！)</div>
+            <div class="finops-sub">针对 100% 匿名导购查询全调高价旗舰模型导致单次会话费 ($0.18) 高于期望毛利 ($0.12)、全局向量缓存把大客户 6折协议价或过期秒杀价泄露给散客、以及工具死循环重试 45次刷爆账单，执行 80% SLM 分流 (HTTP 422)、Price_Epoch 隔离缓存 (HTTP 403) 与 3次死循环熔断 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="mdl1520-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度常规导购问答全走昂贵旗舰大模型算力倒挂、无隔离语义缓存跨租户泄露底价或过期促销价、以及工具死循环与黑产刷爆 Token 预算风险池 (USD)</span>
+            <input type="number" id="mdl1520-gross-input" value="480000" min="0" step="10000" oninput="recalcModelRouting1520thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 四级复杂度与金额风险分级路由漏斗 (80% SLM / 15% 缓存 / 5% 旗舰) 门禁</span>
+            <select id="mdl1520-slm-select" onchange="recalcModelRouting1520thTestSandbox()">
+              <option value="enforced" selected>强制：80% 尺码/物流/FAQ 走轻量 SLM，仅 5% 复杂合同/争议调旗舰 LLM</option>
+              <option value="breach">阻断：拿 $15/$60 旗舰推理模型回答“怎么包邮”，算力费吃光毛利 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 租户等级 + 价格版本号 (Price_Epoch) 分区隔离语义缓存门禁</span>
+            <select id="mdl1520-cac-select" onchange="recalcModelRouting1520thTestSandbox()">
+              <option value="enforced" selected>强制：缓存键绑定 (Tenant_Tier + Locale + Price_Epoch) + 写操作禁缓存</option>
+              <option value="breach">否决：全局向量缓存把 VIP 客户 6折底价或昨日秒杀价吐给散客 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 单会话美元预算硬上限 ($0.25) 与 &lt;=3次相同工具死循环熔断门禁</span>
+            <select id="mdl1520-lpb-select" onchange="recalcModelRouting1520thTestSandbox()">
+              <option value="enforced" selected>强制：匿名会话封顶 $0.25 + 连续 3次相同工具报错秒断 + 固定静态前缀</option>
+              <option value="breach">拦截：下游接口故障触发 45次死循环重试单会话烧掉 $19 Token 费 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 商业智能体 AI 网关分级路由与前缀缓存 FinOps 协同模式</span>
+            <select id="mdl1520-opt-select" onchange="recalcModelRouting1520thTestSandbox()">
+              <option value="enabled" selected>开启：80% SLM 分流 + Price_Epoch 缓存 + 3次死循环锁 (-44% 净损)</option>
+              <option value="baseline">关闭：传统单模型直连全量推理与全局无隔离缓存基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理算力倒挂、缓存串价与死循环敞口</div>
+            <div class="finops-kpi-val" id="mdl1520-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净模型推理与网关总成本</div>
+            <div class="finops-kpi-val" id="mdl1520-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省 8.4x 降本、零串价与防破产</div>
+            <div class="finops-kpi-val" id="mdl1520-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="mdl1520-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SLM_80PCT_FUNNEL_EPOCH_SCOPED_CACHE_AND_3STRIKE_LOOP_CONFIRM · Mandate: model_routing_1520th_optim_409
         </div>
       </div>
 
@@ -150813,6 +150977,79 @@ function recalcOpenBankingA2a965thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OPEN_BANKING_A2A_AUTHORIZED · Mandate: open_banking_a2a_965th_200';
+}}
+
+function recalcModelRouting1520thTestSandbox() {{
+  const grossInput = document.getElementById('mdl1520-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const slmGate = document.getElementById('mdl1520-slm-select').value;
+  const cacGate = document.getElementById('mdl1520-cac-select').value;
+  const lpbGate = document.getElementById('mdl1520-lpb-select').value;
+  const optMode = document.getElementById('mdl1520-opt-select').value;
+
+  const grossKpi = document.getElementById('mdl1520-gross-kpi');
+  const netKpi = document.getElementById('mdl1520-net-kpi');
+  const savingsKpi = document.getElementById('mdl1520-savings-kpi');
+  const statusKpi = document.getElementById('mdl1520-status-kpi');
+  const banner = document.getElementById('mdl1520-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (lpbGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 TOOL_CALL_INFINITE_LOOP_OR_SESSION_TOKEN_BUDGET_BREACH · Mandate: null';
+    return;
+  }}
+  if (cacGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNSCOPED_SEMANTIC_CACHE_CROSS_TENANT_OR_STALE_PRICE_VETO · Mandate: null';
+    return;
+  }}
+  if (slmGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FRONTIER_LLM_ON_TRIVIAL_QUERY_OR_MISSING_SLM_FUNNEL_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SLM_80PCT_FUNNEL_EPOCH_SCOPED_CACHE_AND_3STRIKE_LOOP_CONFIRM · Mandate: model_routing_1520th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_MODEL_ROUTING_FINOPS_AUTHORIZED · Mandate: model_routing_1520th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

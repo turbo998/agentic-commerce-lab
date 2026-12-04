@@ -44010,6 +44010,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_model_routing_1520th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ModelRouting1520thTestPolicyInput,
+            evaluate_model_routing_1520th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "model_routing_1520th_200",
+        )
+
+        slm = evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput(
+                frontier_llm_on_trivial_query_or_missing_slm_funnel_breach=True
+            )
+        )
+        self.assertEqual(slm["status_code"], 422)
+        self.assertEqual(
+            slm["decision"],
+            "FRONTIER_LLM_ON_TRIVIAL_QUERY_OR_MISSING_SLM_FUNNEL_BREACH",
+        )
+
+        cac = evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput(
+                unscoped_semantic_cache_cross_tenant_or_stale_price_leak=True
+            )
+        )
+        self.assertEqual(cac["status_code"], 403)
+        self.assertEqual(
+            cac["decision"],
+            "UNSCOPED_SEMANTIC_CACHE_CROSS_TENANT_OR_STALE_PRICE_VETO",
+        )
+
+        lpb = evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput(
+                tool_call_infinite_loop_or_session_token_budget_breach=True
+            )
+        )
+        self.assertEqual(lpb["status_code"], 451)
+        self.assertEqual(
+            lpb["decision"],
+            "TOOL_CALL_INFINITE_LOOP_OR_SESSION_TOKEN_BUDGET_BREACH",
+        )
+
+        optim = evaluate_model_routing_1520th_test_policy(
+            ModelRouting1520thTestPolicyInput(
+                quarterly_frontier_overrouting_cache_leak_and_loop_burn_pool_usd=480000.0,
+                slm_80pct_funnel_epoch_scoped_cache_and_3strike_loop_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("model_routing_1520th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "model-routing-1520th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
