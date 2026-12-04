@@ -42052,6 +42052,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_ai_shopping_stylist_r494_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceAiShoppingStylistR494PolicyInput,
+            evaluate_ecommerce_ai_shopping_stylist_r494_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ecommerce_ai_shopping_stylist_r494_policy(
+            EcommerceAiShoppingStylistR494PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "ai_shopping_stylist_r494_200"
+        )
+
+        atp = evaluate_ecommerce_ai_shopping_stylist_r494_policy(
+            EcommerceAiShoppingStylistR494PolicyInput(
+                shopper_size_atp_shortfall_or_excessive_split_dc=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "SHOPPER_SIZE_ATP_SHORTFALL_OR_EXCESSIVE_SPLIT_DC_BREACH",
+        )
+
+        pim = evaluate_ecommerce_ai_shopping_stylist_r494_policy(
+            EcommerceAiShoppingStylistR494PolicyInput(
+                pim_technical_socket_or_ingredient_compatibility_violation=True
+            )
+        )
+        self.assertEqual(pim["status_code"], 403)
+        self.assertEqual(
+            pim["decision"],
+            "PIM_TECHNICAL_SOCKET_OR_INGREDIENT_COMPATIBILITY_VETO",
+        )
+
+        mgn = evaluate_ecommerce_ai_shopping_stylist_r494_policy(
+            EcommerceAiShoppingStylistR494PolicyInput(
+                negative_net_margin_promo_filler_or_missing_1tap_cart=True
+            )
+        )
+        self.assertEqual(mgn["status_code"], 451)
+        self.assertEqual(
+            mgn["decision"],
+            "NEGATIVE_NET_MARGIN_PROMO_FILLER_OR_MISSING_1TAP_CART_BREACH",
+        )
+
+        optim = evaluate_ecommerce_ai_shopping_stylist_r494_policy(
+            EcommerceAiShoppingStylistR494PolicyInput(
+                quarterly_size_bounce_incompatible_rma_and_margin_bleed_pool_usd=470000.0,
+                pre_rank_size_atp_pim_graph_and_1tap_cartlinesadd_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_ai_shopping_stylist_r494_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-ai-shopping-stylist-r494-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

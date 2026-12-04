@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg937" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr937" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh937" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg937)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh937)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr937)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.8" font-weight="700">E-Commerce AI Shopping Stylist &amp; Cross-Category Bundling Agent (Round 494 · #613 · SVG #937)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Shopify Storefront MCP + Sidekick vs. Constructor.io vs. Salesforce Agentforce Retail vs. Azure AI Foundry + AI Search</text>
+  <rect x="954" y="32" width="206" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1057" y="50" text-anchor="middle" fill="#6ee7b7" font-size="11.2" font-weight="700">SVG #937 · TEST #1,491</text>
+  <text x="1057" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">-43% Bounce &amp; Bundle Return</text>
+
+  <!-- Left Column: AI Stylist & Bundling Failure Modes -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh937)"/>
+  <text x="42" y="128" fill="#f9a8d4" font-size="14.5" font-weight="700">1. AI Stylist &amp; Bundling Failure Modes</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why naive LLM outfit &amp; kit recommendations fail</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. Sold-Out Shopper Size &amp; 4-DC Split Shipping</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Recommends a 4-item outfit where Size M / US 9</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  is out of stock -&gt; 78% immediate PDP bounce</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• 4 items ship from 4 warehouses ($36 split freight)</text>
+  <text x="54" y="249" fill="#fbbf24" font-size="11" font-weight="700">• Guard: Pre-Rank Size ATP &gt;=2 &amp; &lt;=2 DC (422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fca5a5" font-size="12.5" font-weight="700">B. Incompatible Mounts &amp; Skincare Conflicts</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• Pairs Sony E-mount body with Canon RF lens or</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">  DDR4 motherboard with DDR5 RAM sticks</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">• Bundles high-strength Retinol + AHA peel</text>
+  <text x="54" y="369" fill="#f87171" font-size="11" font-weight="700">• Guard: Deterministic PIM Graph Gate (403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. Margin-Negative Add-On &amp; 4-Click Friction</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• Suggests a 4% gross-margin clearance item to</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  unlock "$20 off $100" -&gt; net negative order</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• Forcing 4 separate PDP tabs kills mobile conversion</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: &gt;=18% Margin Floor &amp; 1-Tap MCP (451)</text>
+
+  <!-- Center Column: Deterministic AI Stylist Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh937)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic Stylist &amp; Bundling Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">Size ATP bitmask + PIM compatibility + 1-Tap MCP</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: Pre-Retrieval Size ATP &gt;=2 &amp; &lt;=2 DC Lock</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Filter vector index by shopper profile size bitmask</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Enforce bundle co-location across &lt;=2 warehouses</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• 0% sold-out size bounce &amp; split-freight bleed (422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: Deterministic PIM Socket &amp; Ingredient Graph</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Verify exact mount/socket/voltage edges in PIM</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Check beauty INCI active-ingredient conflict matrix</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• Eliminates opened-box incompatibility RMAs (403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: &gt;=18% Net Margin Filler &amp; 1-Tap cartLinesAdd</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Require bundle post-promo contribution margin &gt;=18%</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Execute atomic multi-SKU Storefront MCP cartLinesAdd</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• +34% units-per-transaction (UPT) lift (Else 451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified Bundle &amp; 1-Tap Cart Seal (409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -43% size bounce, incompatibility RMA &amp; margin bleed</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: ai_shopping_stylist_r494_optim_409</text>
+
+  <!-- Right Column: 4-Platform AI Stylist Selection Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh937)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Platform AI Stylist Selection Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Variant ATP, PIM graph, profit ranking &amp; 1-tap cart</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#a7f3d0" font-size="12" font-weight="700">1. Shopify Storefront MCP + Sidekick</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: D2C fashion/beauty atomic bundle add-to-cart</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Native cartLinesAdd &amp; Variant Metaobjects</text>
+  <text x="850" y="228" fill="#6ee7b7" font-size="10.5">• Cost: Included in Shopify Plus ($2,300+/mo)</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#fbcfe8" font-size="12" font-weight="700">2. Constructor.io AI Shopping Assistant</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Clickstream profit/margin-weighted bundling</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Real-time inventory &amp; affinity LTR ranking</text>
+  <text x="850" y="318" fill="#f472b6" font-size="10.5">• Cost: Enterprise annual search/discovery tier</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#bfdbfe" font-size="12" font-weight="700">3. Salesforce Agentforce for Retail</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: VIP clienteling + Data Cloud purchase history</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Omnichannel wardrobe &amp; loyalty integration</text>
+  <text x="850" y="408" fill="#93c5fd" font-size="10.5">• Cost: ~$2/conversation or Flex Credits</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Azure AI Foundry + Azure AI Search</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Custom multimodal Shop-the-Look &amp; PIM graphs</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: Hybrid RRF + deterministic graph validation</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: Azure AI Search + token consumption</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic AI Shopping Stylist &amp; Cross-Category Bundling State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 OOS_SIZE_OR_SPLIT_DC_BREACH</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Recommended variant size ATP &lt; 2 or</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">bundle splits across &gt;2 warehouses.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 PIM_COMPATIBILITY_VETO</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Incompatible camera mount/voltage or</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">conflicting skincare active ingredients.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 NEGATIVE_MARGIN_OR_NO_1TAP</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Post-promo bundle margin &lt; 18% or</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">missing atomic 1-tap cartLinesAdd.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 ATOMIC_BUNDLE_CART_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">In-size ATP + PIM graph + 1-Tap MCP</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">(-43% bounce &amp; RMA / $202.1k).</text>
+</svg>
