@@ -43874,6 +43874,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_recommerce_tradein_640th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RecommerceTradein640thGuidePolicyInput,
+            evaluate_recommerce_tradein_640th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "recommerce_tradein_640th_200",
+        )
+
+        imi = evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput(
+                stolen_gsma_imei_or_active_fmip_mdm_eip_lock_breach=True
+            )
+        )
+        self.assertEqual(imi["status_code"], 422)
+        self.assertEqual(
+            imi["decision"],
+            "STOLEN_GSMA_IMEI_OR_ACTIVE_FMIP_MDM_EIP_LOCK_BREACH",
+        )
+
+        clw = evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput(
+                uncollateralized_instant_tradein_or_unrecovered_grade_delta=True
+            )
+        )
+        self.assertEqual(clw["status_code"], 403)
+        self.assertEqual(
+            clw["decision"],
+            "UNCOLLATERALIZED_INSTANT_TRADEIN_OR_UNRECOVERED_GRADE_DELTA_VETO",
+        )
+
+        dpp = evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput(
+                missing_eu_espr_dpp_provenance_or_unsigned_nist800_88_wipe=True
+            )
+        )
+        self.assertEqual(dpp["status_code"], 451)
+        self.assertEqual(
+            dpp["decision"],
+            "MISSING_EU_ESPR_DPP_PROVENANCE_OR_UNSIGNED_NIST800_88_WIPE_BREACH",
+        )
+
+        optim = evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput(
+                quarterly_bricked_imei_grade_fraud_and_unwiped_dpp_pool_usd=480000.0,
+                live_imei_fmip_gate_collateral_clawback_and_nist_dpp_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("recommerce_tradein_640th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "recommerce-tradein-640th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

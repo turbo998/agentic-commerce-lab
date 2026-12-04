@@ -53797,6 +53797,82 @@ class B2bRetailOtifRound520PolicyInput:
     pre_gate_856_ack_ebol_weight_dispute_and_deal_lock_ready: bool = False
 
 
+@dataclass(frozen=True)
+class RecommerceTradein640thGuidePolicyInput:
+    quarterly_bricked_imei_grade_fraud_and_unwiped_dpp_pool_usd: float = 480000.0
+    stolen_gsma_imei_or_active_fmip_mdm_eip_lock_breach: bool = False
+    uncollateralized_instant_tradein_or_unrecovered_grade_delta: bool = False
+    missing_eu_espr_dpp_provenance_or_unsigned_nist800_88_wipe: bool = False
+    live_imei_fmip_gate_collateral_clawback_and_nist_dpp_ready: bool = False
+
+
+def evaluate_recommerce_tradein_640th_guide_policy(
+    policy_input: RecommerceTradein640thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_bricked_imei_grade_fraud_and_unwiped_dpp_pool_usd
+        ),
+    )
+    if policy_input.missing_eu_espr_dpp_provenance_or_unsigned_nist800_88_wipe:
+        return {
+            "status_code": 451,
+            "decision": "MISSING_EU_ESPR_DPP_PROVENANCE_OR_UNSIGNED_NIST800_88_WIPE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.uncollateralized_instant_tradein_or_unrecovered_grade_delta:
+        return {
+            "status_code": 403,
+            "decision": "UNCOLLATERALIZED_INSTANT_TRADEIN_OR_UNRECOVERED_GRADE_DELTA_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stolen_gsma_imei_or_active_fmip_mdm_eip_lock_breach:
+        return {
+            "status_code": 422,
+            "decision": "STOLEN_GSMA_IMEI_OR_ACTIVE_FMIP_MDM_EIP_LOCK_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.live_imei_fmip_gate_collateral_clawback_and_nist_dpp_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "LIVE_IMEI_FMIP_GATE_COLLATERAL_CLAWBACK_AND_NIST_DPP_CONFIRM",
+            "mandate_token": "recommerce_tradein_640th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RECOMMERCE_TRADEIN_DPP_AUTHORIZED",
+        "mandate_token": "recommerce_tradein_640th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_b2b_retail_otif_round520_policy(
     policy_input: B2bRetailOtifRound520PolicyInput,
 ) -> dict[str, Any]:
@@ -74200,6 +74276,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    recommerce_tradein_640th_guide_guard = {
+        "authorized_200": evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput()
+        ),
+        "stolen_imei_or_fmip_lock_422": evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput(
+                stolen_gsma_imei_or_active_fmip_mdm_eip_lock_breach=True
+            )
+        ),
+        "uncollateralized_grade_diff_403": evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput(
+                uncollateralized_instant_tradein_or_unrecovered_grade_delta=True
+            )
+        ),
+        "missing_eu_dpp_or_nist_wipe_451": evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput(
+                missing_eu_espr_dpp_provenance_or_unsigned_nist800_88_wipe=True
+            )
+        ),
+        "recommerce_tradein_640th_409": evaluate_recommerce_tradein_640th_guide_policy(
+            RecommerceTradein640thGuidePolicyInput(
+                live_imei_fmip_gate_collateral_clawback_and_nist_dpp_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -74849,6 +74951,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "sales_commission_1515th_test_guard": sales_commission_1515th_test_guard,
         "sales_tax_vat_round519_guard": sales_tax_vat_round519_guard,
         "b2b_retail_otif_round520_guard": b2b_retail_otif_round520_guard,
+        "recommerce_tradein_640th_guide_guard": recommerce_tradein_640th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -107959,6 +108062,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="otf520-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PRE_GATE_856_ACK_EBOL_WEIGHT_DISPUTE_AND_DEAL_LOCK_CONFIRM · Mandate: b2b_retail_otif_r520_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="recommerce-tradein-640th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 二手循环电商 (Recommerce)、以旧换新 IMEI 激活锁核验、担保追差与欧盟 DPP 选型沙盒 (Trove / Archive vs. Assurant / Phobio vs. Loop Exchange + Stripe vs. Aura Blockchain + Salesforce · 🏆 全库第 640 篇双语决策指南重大里程碑！)</div>
+            <div class="finops-sub">针对买家拿未关 Find-My/MDM 激活锁或运营商欠费机骗取 $600 即时抵扣、自评完美 A级却寄来碎屏 D级机拒不补差、以及二手手机未做 NIST 800-88 擦除泄露隐私，执行 IMEI 四联查 (HTTP 422)、担保令牌补扣差价 (HTTP 403) 与 EU DPP/NIST 证书锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="rec640-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度收进 iCloud/MDM 激活锁或运营商欠费砖头机、享即时抵扣后寄来破损机或逾期不寄坏账、以及收进假货或漏做 NIST 数据擦除风险池 (USD)</span>
+            <input type="number" id="rec640-gross-input" value="480000" min="0" step="10000" oninput="recalcRecommerceTradein640thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 报价前 15位 IMEI 四联查 (GSMA + Find-My/MDM + 运营商欠费) 门禁</span>
+            <select id="rec640-imi-select" onchange="recalcRecommerceTradein640thGuideSandbox()">
+              <option value="enforced" selected>强制：实时核验 GSMA Clean + Find-My=OFF + MDM=OFF + 运营商无欠费</option>
+              <option value="breach">阻断：回收未退 iCloud 激活锁、被盗挂失机或未还清合约欠费砖头机 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 即时抵扣 21天信用卡担保令牌与到仓定级差额自动追偿门禁</span>
+            <select id="rec640-clw-select" onchange="recalcRecommerceTradein640thGuideSandbox()">
+              <option value="enforced" selected>强制：强绑 $600 担保 SetupIntent + 按实测成色自动补扣降级差额</option>
+              <option value="breach">否决：无担保发放 $600 抵扣，买家寄来 $150 碎屏机或拒不寄回旧机 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 欧盟 ESPR DPP 数字产品护照验真与 NIST 800-88 擦除证书门禁</span>
+            <select id="rec640-dpp-select" onchange="recalcRecommerceTradein640thGuideSandbox()">
+              <option value="enforced" selected>强制：核验原厂 NFC/DPP 购买哈希 + 强签 NIST SP 800-88 擦除证书才上架</option>
+              <option value="breach">拦截：无溯源收进高仿假冲锋衣或未做认证擦除直接转卖二手手机 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 循环电商 IMEI 实时验机、支付担保追差与数字护照协同模式</span>
+            <select id="rec640-opt-select" onchange="recalcRecommerceTradein640thGuideSandbox()">
+              <option value="enabled" selected>开启：IMEI 四联查 + 担保追差 + DPP/NIST 证书锁 (-44% 净损)</option>
+              <option value="baseline">关闭：传统自填问卷盲信估价与无担保先享补贴基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理砖头机、成色欺诈与漏擦除敞口</div>
+            <div class="finops-kpi-val" id="rec640-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净换新整备与追偿总成本</div>
+            <div class="finops-kpi-val" id="rec640-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零砖头机、100% 追差与保隐私</div>
+            <div class="finops-kpi-val" id="rec640-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="rec640-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 LIVE_IMEI_FMIP_GATE_COLLATERAL_CLAWBACK_AND_NIST_DPP_CONFIRM · Mandate: recommerce_tradein_640th_optim_409
         </div>
       </div>
 
@@ -150339,6 +150503,79 @@ function recalcB2bRetailOtifRound520Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_RETAIL_VENDOR_OTIF_AUTHORIZED · Mandate: b2b_retail_otif_r520_200';
+}}
+
+function recalcRecommerceTradein640thGuideSandbox() {{
+  const grossInput = document.getElementById('rec640-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const imiGate = document.getElementById('rec640-imi-select').value;
+  const clwGate = document.getElementById('rec640-clw-select').value;
+  const dppGate = document.getElementById('rec640-dpp-select').value;
+  const optMode = document.getElementById('rec640-opt-select').value;
+
+  const grossKpi = document.getElementById('rec640-gross-kpi');
+  const netKpi = document.getElementById('rec640-net-kpi');
+  const savingsKpi = document.getElementById('rec640-savings-kpi');
+  const statusKpi = document.getElementById('rec640-status-kpi');
+  const banner = document.getElementById('rec640-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (dppGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 MISSING_EU_ESPR_DPP_PROVENANCE_OR_UNSIGNED_NIST800_88_WIPE_BREACH · Mandate: null';
+    return;
+  }}
+  if (clwGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNCOLLATERALIZED_INSTANT_TRADEIN_OR_UNRECOVERED_GRADE_DELTA_VETO · Mandate: null';
+    return;
+  }}
+  if (imiGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STOLEN_GSMA_IMEI_OR_ACTIVE_FMIP_MDM_EIP_LOCK_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 LIVE_IMEI_FMIP_GATE_COLLATERAL_CLAWBACK_AND_NIST_DPP_CONFIRM · Mandate: recommerce_tradein_640th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RECOMMERCE_TRADEIN_DPP_AUTHORIZED · Mandate: recommerce_tradein_640th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

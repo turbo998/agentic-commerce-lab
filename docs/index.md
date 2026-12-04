@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`639` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`640` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（58 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（74 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（230 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（231 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（141 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（59 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（77 篇）](#tax-fx-privacy-disputes)
@@ -166,7 +166,7 @@
 | 74 | **🏆 电商先买后付（`BNPL: Affirm / Klarna / Afterpay`）与企业采购账期授信（`B2B Trade-Credit Net-Terms: Balance / Slope / Hokodo`）结账编排 Agent 选型对比（`Affirm / Klarna` vs. `Balance / Slope / Hokodo` vs. `Stripe BNPL Orchestrator` vs. `Adyen` · 🏆 全库第 625 篇双语决策指南重大里程碑！）、扣减 `BNPL MDR` 后净毛利 `>=15%` 才开放商户贴息 `0% APR` 否则自动切买家付息或 `ACH` 并对同款 `>=3` 尺码盲买屏蔽 `$0` 首付、严禁无头爬虫代填 `CFPB Reg Z / TILA` 贷款协议强制宿主 `A2UI WebView` 交接且 B2B `Net-30` 收货地址硬锁在邓白氏 `D&B` 注册仓库及部分退货强制优先冲减未还贷款本金（`/adjust_principal`）与在途暂停代扣 `14天` 净省 43% Agent 架构选型 FAQ** | [中文](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-625th-guide-faq.md) · [English](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-625th-guide-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（230 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（231 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -402,6 +402,7 @@
 | 228 | **🏆 零售动态调价（`Dynamic Repricing`）、竞品实时比价接地（`Web IQ Price-Match Grounding`）与品牌最低广告限价（`MAP`）护栏 Agent 选型对比（`Competera / PROS` vs. `Intelligence Node / Prisync + Web IQ` vs. `Feedvisor` vs. `Shopify Plus` · 🏆 第 510 轮研究重大里程碑！）、竞品报价四要素过滤（`14位 GTIN + 授权 1P + 实时有货 + 含运费到手价`）并锁死 `New_Price >= max(COGS * 1.12, Brand_MAP)` 与单日降幅 `<=8%`、买贵退差零截图信任强制服务端 `Microsoft Web IQ` 实时验真并按券后实付净额算差价及欧盟 `EU Omnibus Art. 6a` 30 天滚动最低价划线原价账本净省 43% Agent 架构选型 FAQ** | [中文](retail-dynamic-pricing-map-guard-webiq-price-match-round510-faq.md) · [English](retail-dynamic-pricing-map-guard-webiq-price-match-round510-faq.en.md) |
 | 229 | **🏆 零售媒体网络（`Retail Media Network, RMN`）商品广告智能竞价、闭环真实增量归因（`Causal iROAS`）与缺货/丢购物车秒级停投 Agent 选型对比（`Criteo Commerce Max` vs. `CitrusAd / Kevel` vs. `PromoteIQ (Microsoft)` vs. `Pacvue + Amazon AMC` · 🏆 全库第 630 篇双语决策指南重大里程碑！）、区域邮编实时现货 `ZIP ATP > 0` 与 `Buy-Box` 自营归属 `<5s` 自动停投并锁死单品保本 `Target_ROAS >= 1.15 / Margin_Pct`、10% 幽灵广告对照组实时考核因果增量 `iROAS >= 1.8x` 防自然排名第 1 自我蚕食与 `MRC SIVT` 比价爬虫点击免单及搜索首屏相关度 `>=0.72` 与 `FTC / EU DSA Art. 26` `[Sponsored]` 强制披露签名净省 43% Agent 架构选型 FAQ** | [中文](retail-media-network-rmn-sponsored-ads-iroas-630th-guide-faq.md) · [English](retail-media-network-rmn-sponsored-ads-iroas-630th-guide-faq.en.md) |
 | 230 | **🏆 生鲜商超与连锁餐饮即时零售（`Grocery & QSR Instant Delivery`）称重商品浮动预授权（`Catch-Weight +15% Pre-Auth`）、过敏原安全替品（`FALCPA Allergen Substitution`）与后厨骑手到店点火（`KDS ETA Sync`）Agent 选型对比（`Instacart Carrot Platform` vs. `Uber Direct / DoorDash Drive` vs. `Toast / Olo` vs. `RELEX + Stripe` · 🏆 全库第 960 张 SVG、第 410 个策略沙盒与第三域第 230 篇三重大里程碑！）、非标称重商品（`MCC 5411`）预授权上浮 `+15%` 并强扫电子秤 `GS1 AI 3103` 克重条码实扣与 `<5s 0420` 余额秒退、缺货替品硬校验 `FDA FALCPA` 九大过敏原与清真饮食位图零冲突且未确认替品升档不加价及骑手 `GPS ETA <= 制作时长 + 3分钟` 延迟触发后厨 `KDS` 与三温区分袋净省 43% Agent 架构选型 FAQ** | [中文](grocery-qsr-catch-weight-allergen-substitution-kds-960th-svg-faq.md) · [English](grocery-qsr-catch-weight-allergen-substitution-kds-960th-svg-faq.en.md) |
+| 231 | **🏆 二手循环电商（`Recommerce`）、3C 以旧换新激活锁核验（`IMEI GSMA / Find-My / MDM`）、即时抵扣担保追偿（`Grade Clawback`）与欧盟数字产品护照（`EU ESPR DPP`）Agent 选型对比（`Trove / Archive` vs. `Assurant / Phobio` vs. `Loop Exchange + Stripe` vs. `Aura Blockchain + Salesforce` · 🏆 全库第 640 篇双语决策指南重大里程碑！）、报价前实时核验 15位 `IMEI` 四联状态（`GSMA 黑名单 + Find-My/FRP + 企业 MDM + 运营商 EIP 分期欠费`）拒收锁死砖头机、结账即时抵扣强绑 `21天` 信用卡担保追偿令牌按实测成色补扣降档差额及核验欧盟 `ESPR DPP` 数字护照与 `NIST SP 800-88 Rev. 1` 数据擦除证书净省 44% Agent 架构选型 FAQ** | [中文](recommerce-trade-in-imei-fmi-clawback-dpp-640th-guide-faq.md) · [English](recommerce-trade-in-imei-fmi-clawback-dpp-640th-guide-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（141 篇）
