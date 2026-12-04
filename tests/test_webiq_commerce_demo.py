@@ -44078,6 +44078,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_tail_spend_round524_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bTailSpendRound524PolicyInput,
+            evaluate_b2b_tail_spend_round524_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_tail_spend_round524_policy(
+            B2bTailSpendRound524PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_tail_spend_r524_200",
+        )
+
+        cat = evaluate_b2b_tail_spend_round524_policy(
+            B2bTailSpendRound524PolicyInput(
+                off_catalog_maverick_buy_when_contract_sku_available_breach=True
+            )
+        )
+        self.assertEqual(cat["status_code"], 422)
+        self.assertEqual(
+            cat["decision"],
+            "OFF_CATALOG_MAVERICK_BUY_WHEN_CONTRACT_SKU_AVAILABLE_BREACH",
+        )
+
+        smf = evaluate_b2b_tail_spend_round524_policy(
+            B2bTailSpendRound524PolicyInput(
+                smurfing_14d_split_po_or_collusive_same_ubo_bids=True
+            )
+        )
+        self.assertEqual(smf["status_code"], 403)
+        self.assertEqual(
+            smf["decision"],
+            "SMURFING_14D_SPLIT_PO_OR_COLLUSIVE_SAME_UBO_BIDS_VETO",
+        )
+
+        lfa = evaluate_b2b_tail_spend_round524_policy(
+            B2bTailSpendRound524PolicyInput(
+                one_time_tail_vendor_sap_lfa1_master_bloat_breach=True
+            )
+        )
+        self.assertEqual(lfa["status_code"], 451)
+        self.assertEqual(
+            lfa["decision"],
+            "ONE_TIME_TAIL_VENDOR_SAP_LFA1_MASTER_BLOAT_BREACH",
+        )
+
+        optim = evaluate_b2b_tail_spend_round524_policy(
+            B2bTailSpendRound524PolicyInput(
+                quarterly_maverick_off_catalog_smurfing_and_lfa1_bloat_pool_usd=490000.0,
+                mpn_catalog_redirect_14d_anti_smurfing_and_zero_lfa1_vcn_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 205800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 284200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_tail_spend_round524_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-tail-spend-round524-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
