@@ -43738,6 +43738,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_sales_tax_vat_round519_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SalesTaxVatRound519PolicyInput,
+            evaluate_sales_tax_vat_round519_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_sales_tax_vat_round519_policy(
+            SalesTaxVatRound519PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "sales_tax_vat_r519_200",
+        )
+
+        ptc = evaluate_sales_tax_vat_round519_policy(
+            SalesTaxVatRound519PolicyInput(
+                coarse_5digit_zip_or_bundled_missing_ptc_tax_code_breach=True
+            )
+        )
+        self.assertEqual(ptc["status_code"], 422)
+        self.assertEqual(
+            ptc["decision"],
+            "COARSE_5DIGIT_ZIP_OR_BUNDLED_MISSING_PTC_TAX_CODE_BREACH",
+        )
+
+        nex = evaluate_sales_tax_vat_round519_policy(
+            SalesTaxVatRound519PolicyInput(
+                unregistered_wayfair_nexus_or_ship_to_exemption_mismatch=True
+            )
+        )
+        self.assertEqual(nex["status_code"], 403)
+        self.assertEqual(
+            nex["decision"],
+            "UNREGISTERED_WAYFAIR_NEXUS_OR_SHIP_TO_EXEMPTION_MISMATCH_VETO",
+        )
+
+        flb = evaluate_sales_tax_vat_round519_policy(
+            SalesTaxVatRound519PolicyInput(
+                tax_api_timeout_without_edge_fallback_or_wrong_rma_tax_date=True
+            )
+        )
+        self.assertEqual(flb["status_code"], 451)
+        self.assertEqual(
+            flb["decision"],
+            "TAX_API_TIMEOUT_WITHOUT_EDGE_FALLBACK_OR_WRONG_RMA_TAX_DATE_BREACH",
+        )
+
+        optim = evaluate_sales_tax_vat_round519_policy(
+            SalesTaxVatRound519PolicyInput(
+                quarterly_zip5_tax_error_wayfair_fine_and_timeout_pool_usd=470000.0,
+                rooftop_zip4_ptc_wayfair_radar_and_800ms_edge_fallback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("sales_tax_vat_round519_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "sales-tax-vat-round519-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
