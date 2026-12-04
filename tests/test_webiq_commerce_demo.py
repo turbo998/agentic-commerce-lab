@@ -43466,6 +43466,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_site_search_round515_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceSiteSearchRound515PolicyInput,
+            evaluate_ecommerce_site_search_round515_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_site_search_round515_policy(
+            EcommerceSiteSearchRound515PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "ecommerce_site_search_r515_200",
+        )
+
+        ast = evaluate_ecommerce_site_search_round515_policy(
+            EcommerceSiteSearchRound515PolicyInput(
+                vector_negation_inversion_or_exact_mpn_drift_breach=True
+            )
+        )
+        self.assertEqual(ast["status_code"], 422)
+        self.assertEqual(
+            ast["decision"],
+            "VECTOR_NEGATION_INVERSION_OR_EXACT_MPN_DRIFT_BREACH",
+        )
+
+        siz = evaluate_ecommerce_site_search_round515_policy(
+            EcommerceSiteSearchRound515PolicyInput(
+                broken_core_size_curve_hero_slot_ranking=True
+            )
+        )
+        self.assertEqual(siz["status_code"], 403)
+        self.assertEqual(
+            siz["decision"],
+            "BROKEN_CORE_SIZE_CURVE_HERO_SLOT_RANKING_VETO",
+        )
+
+        ltr = evaluate_ecommerce_site_search_round515_policy(
+            EcommerceSiteSearchRound515PolicyInput(
+                high_return_rate_negative_net_profit_ltr_boost_breach=True
+            )
+        )
+        self.assertEqual(ltr["status_code"], 451)
+        self.assertEqual(
+            ltr["decision"],
+            "HIGH_RETURN_RATE_NEGATIVE_NET_PROFIT_LTR_BOOST_BREACH",
+        )
+
+        optim = evaluate_ecommerce_site_search_round515_policy(
+            EcommerceSiteSearchRound515PolicyInput(
+                quarterly_negation_misfire_broken_size_bounce_and_return_ltr_pool_usd=510000.0,
+                ast_negation_filter_core_size_curve_and_net_profit_ltr_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_site_search_round515_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-site-search-round515-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
