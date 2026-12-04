@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`623` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`624` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (225 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (138 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (57 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (73 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (74 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -608,7 +608,7 @@
 | 57 | **⚡ AI-Native SaaS Usage-Based Metering, Prepaid Credit Wallet (`FEFO`) & `HTTP 402` Machine Micropayments (`x402 / Stripe MPP Tempo`) Agent (`Orb` vs. `Metronome` vs. `Stripe Billing Meters + MPP` vs. `Lago` · #623), `UUIDv7` 24h Watermark Dedup + `HTTP 200 OK + EOS` Billing, `FEFO` Credit Waterfalls + `<=2/24h` `Auto-Top-Up` Velocity Breakers & Sub-`$5` `HTTP 402 (x402 / MPP Tempo)` Routing + `200-Call ($0.07) LCM` Whole-Cent Alignment (`-43%` Cost) FAQ** | [English](saas-usage-metering-prepaid-credits-orb-metronome-x402-r504-faq.en.md) · [中文](saas-usage-metering-prepaid-credits-orb-metronome-x402-r504-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (73 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (74 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -687,6 +687,7 @@
 | 71 | **🌍 Cross-Border Reverse Logistics, In-Country `3PL` Restocking & US CBP `99%` Duty Drawback (`19 U.S.C. § 1313`) Agent (`ZigZag / Global-e` vs. `Loop + Passport` vs. `Charter Brokerage / Flexport` vs. `Narvar + DHL`), `NRV` Triage + In-Country `3PL` Local Resale (`$0` Cross-Border Air Freight on Low-Value Returns), FIFO `CBP Form 7501 -> AES ITN -> CBP Form 7551` `99%` Tariff Recovery & Mandatory `HTS 9801.00.10 / EU RGR Art. 203` Return Manifests (`0%` Double Customs Duty, `-43%` Cost) FAQ** | [English](cross-border-reverse-logistics-3pl-duty-drawback-loop-zigzag-faq.en.md) · [中文](cross-border-reverse-logistics-3pl-duty-drawback-loop-zigzag-faq.md) |
 | 72 | **🏆 Cross-Border Multilingual Customer Service, Pre-Shipment `WMS Pick-Lock` Address/Cancel Mutex & `RMA` Returns Automation Agent (`Gorgias AI Agent` vs. `Zendesk AI + Loop Returns` vs. `Intercom Fin + Narvar` vs. `Salesforce Agentforce Service Cloud` · 🏆 940th SVG & 390th Sandbox Dual Major Milestone!), Synchronous `3PL WMS_HOLD_CONFIRMED` Pre-Ship Mutex + `In-Transit` Refund Blocks (`0%` Double-Ship Loss), Automated Carrier Hub `±15%` Weight + `ZIP+4` Anti-`FTID` Gates + `<=1/365d` `Keep-It` Caps & Dual-Ledger `115%` Bonus Exchange Isolation (`-43%` Cost) FAQ** | [English](cross-border-multilingual-cs-rma-wms-picklock-940th-svg-faq.en.md) · [中文](cross-border-multilingual-cs-rma-wms-picklock-940th-svg-faq.md) |
 | 73 | **🏆 E-Commerce & Financial Payment Chargeback Representment, `Visa Compelling Evidence 3.0 (CE 3.0)` Historical Footprint Matching & Pre-Dispute (`Verifi RDR / Mastercard Ethoca`) Agent (`Chargeflow / Justt` vs. `Signifyd / Riskified` vs. `Stripe Radar + RDR` vs. `Adyen RevenueProtect` · 🏆 Historic 1,500th Deterministic Unit Test Major Milestone!), `<100ms` `RDR/Ethoca` `OMS` Refund Mutex Locks (`0%` `200%` Double Refund), Automated `120–365d` 2-Order `2-of-4` (`IP/Device_ID + Address/Account`) `Visa CE 3.0` Compilers (`86.4%` Win Rate) & `Net-EV >= $10` Floors + `0.70%` (`70 bps`) `Visa VAMP` Relief Valves (`-43%` Cost) FAQ** | [English](ecommerce-chargeback-visa-ce30-rdr-ethoca-1500th-test-faq.en.md) · [中文](ecommerce-chargeback-visa-ce30-rdr-ethoca-1500th-test-faq.md) |
+| 74 | **🏆 Cross-Border E-Commerce & Global SaaS Merchant of Record (`MoR`: `Global-e / Zonos` & `Paddle / FastSpring`) vs. Direct Local Acquiring & Tax Engine (`SoR`: `Stripe / Adyen + Avalara / Anrok`) Hybrid Routing Agent (🏆 Round 505 Major Milestone!), `10-Digit HTSUS/TARIC + CoO` Guaranteed `DDP` Locks (`0%` Doorstep `DDU` Refusal), Post-Discount Net-Paid `EU IOSS H7` Manifests + `EU VAT Art. 24b` `2-of-3` Location Quorums & Hybrid `Core >=$2.5M / B2B >=$2.5k -> SoR` vs. `180-Country Tail -> MoR` Routing (`-43%` Cost) FAQ** | [English](cross-border-mor-vs-sor-global-e-paddle-stripe-round505-faq.en.md) · [中文](cross-border-mor-vs-sor-global-e-paddle-stripe-round505-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)
