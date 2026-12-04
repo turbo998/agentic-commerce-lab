@@ -53806,6 +53806,82 @@ class RecommerceTradein640thGuidePolicyInput:
     live_imei_fmip_gate_collateral_clawback_and_nist_dpp_ready: bool = False
 
 
+@dataclass(frozen=True)
+class OpenBankingA2a965thSvgPolicyInput:
+    quarterly_card_mdr_r01_nsf_bounce_and_r10_clawback_pool_usd: float = 500000.0
+    unverified_live_bank_balance_or_missing_pacs002_acsc_finality: bool = False
+    cop_payee_name_mismatch_or_vrp_sweep_cap_breach: bool = False
+    legacy_screen_scraping_or_unprotected_reg_e_r10_exposure: bool = False
+    pacs002_acsc_finality_cop_match_and_fapi2_vrp_ready: bool = False
+
+
+def evaluate_open_banking_a2a_965th_svg_policy(
+    policy_input: OpenBankingA2a965thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_card_mdr_r01_nsf_bounce_and_r10_clawback_pool_usd
+        ),
+    )
+    if policy_input.legacy_screen_scraping_or_unprotected_reg_e_r10_exposure:
+        return {
+            "status_code": 451,
+            "decision": "LEGACY_SCREEN_SCRAPING_OR_UNPROTECTED_REG_E_R10_EXPOSURE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cop_payee_name_mismatch_or_vrp_sweep_cap_breach:
+        return {
+            "status_code": 403,
+            "decision": "COP_PAYEE_NAME_MISMATCH_OR_VRP_SWEEP_CAP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unverified_live_bank_balance_or_missing_pacs002_acsc_finality:
+        return {
+            "status_code": 422,
+            "decision": "UNVERIFIED_LIVE_BANK_BALANCE_OR_MISSING_PACS002_ACSC_FINALITY_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pacs002_acsc_finality_cop_match_and_fapi2_vrp_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PACS002_ACSC_FINALITY_COP_MATCH_AND_FAPI2_VRP_CONFIRM",
+            "mandate_token": "open_banking_a2a_965th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_OPEN_BANKING_A2A_AUTHORIZED",
+        "mandate_token": "open_banking_a2a_965th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_recommerce_tradein_640th_guide_policy(
     policy_input: RecommerceTradein640thGuidePolicyInput,
 ) -> dict[str, Any]:
@@ -74302,6 +74378,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    open_banking_a2a_965th_svg_guard = {
+        "authorized_200": evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput()
+        ),
+        "unverified_balance_or_r01_422": evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput(
+                unverified_live_bank_balance_or_missing_pacs002_acsc_finality=True
+            )
+        ),
+        "cop_mismatch_or_vrp_cap_403": evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput(
+                cop_payee_name_mismatch_or_vrp_sweep_cap_breach=True
+            )
+        ),
+        "screen_scrape_or_r10_451": evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput(
+                legacy_screen_scraping_or_unprotected_reg_e_r10_exposure=True
+            )
+        ),
+        "open_banking_a2a_965th_409": evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput(
+                pacs002_acsc_finality_cop_match_and_fapi2_vrp_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -74952,6 +75054,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "sales_tax_vat_round519_guard": sales_tax_vat_round519_guard,
         "b2b_retail_otif_round520_guard": b2b_retail_otif_round520_guard,
         "recommerce_tradein_640th_guide_guard": recommerce_tradein_640th_guide_guard,
+        "open_banking_a2a_965th_svg_guard": open_banking_a2a_965th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -108123,6 +108226,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rec640-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 LIVE_IMEI_FMIP_GATE_COLLATERAL_CLAWBACK_AND_NIST_DPP_CONFIRM · Mandate: recommerce_tradein_640th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="open-banking-a2a-965th-svg-sandbox" style="margin-top:12px;border-color:#06b6d4;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 开放银行账户对账户直连 (Open-Banking A2A / Pay-by-Bank)、FedNow/SEPA Instant 与 FAPI 2.0 VRP 选型沙盒 (Plaid Transfer + Signal vs. Stripe Pay-by-Bank vs. Adyen / Trustly vs. GoCardless / Tink · 🏆 全库第 965 张 SVG 与第 415 个沙盒三重大里程碑！)</div>
+            <div class="finops-sub">针对大额订单白交 2.9% 信用卡手续费、用 $12 空账户走 T+3 ACH 骗走 $8,500 货物后触发 R01 退票、未核对 CoP 户名遭诈骗、以及收货 45天后滥用 Reg E R10 撤回扣款，执行 pacs.002/余额 &gt;=1.05x 锁 (HTTP 422)、CoP/VRP 双上限 (HTTP 403) 与 FAPI 2.0 生物验权 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="obk965-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度高客单价订单全走 2.9% 信用卡高额 MDR、异步 ACH 空头支票发货后 R01 退票骗货、未验户名 APP 诈骗与 60天 Reg E R10 恶退风险池 (USD)</span>
+            <input type="number" id="obk965-gross-input" value="500000" min="0" step="10000" oninput="recalcOpenBankingA2a965thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 发货前 pacs.002 (ACSC) 实时终局或开放银行余额 &gt;= 1.05x 门禁</span>
+            <select id="obk965-bal-select" onchange="recalcOpenBankingA2a965thSvgSandbox()">
+              <option value="enforced" selected>强制：收妥 FedNow/SEPA pacs.002 终局或实时可用余额 &gt;=1.05x 才发货</option>
+              <option value="breach">阻断：账户仅 $12 走 T+3 ACH 第1天发货，第4天收到 R01 退票 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 清算所 CoP 法定收款户名精确匹配与 FAPI 2.0 VRP 双上限门禁</span>
+            <select id="obk965-cop-select" onchange="recalcOpenBankingA2a965thSvgSandbox()">
+              <option value="enforced" selected>强制：校验 IBAN 法定户名 100% 匹配 + 银行端锁死 VRP 单笔/月度双上限</option>
+              <option value="breach">否决：未验 CoP 向冒名账号打款或无上限 VRP 抽干客户存款 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 手机银行原生生物识别 FAPI 2.0 OAuth 与防 60d Reg E R10 门禁</span>
+            <select id="obk965-r10-select" onchange="recalcOpenBankingA2a965thSvgSandbox()">
+              <option value="enforced" selected>强制：App-to-App 手机银行生物 OAuth + 实名户主比对满足 Nacha WEB</option>
+              <option value="breach">拦截：违规使用网银密码爬虫或手输账号被买家 45天后以 R10 撤回 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 开放银行实时清算轨与 AI 退票风控协同模式</span>
+            <select id="obk965-opt-select" onchange="recalcOpenBankingA2a965thSvgSandbox()">
+              <option value="enabled" selected>开启：pacs.002 终局 + CoP/VRP 限额 + FAPI 2.0 生物验权 (-43% 净损)</option>
+              <option value="baseline">关闭：传统高费率信用卡或盲发 T+3 ACH 基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理高额 MDR、R01 空头与 R10 恶退敞口</div>
+            <div class="finops-kpi-val" id="obk965-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净 A2A 手续费与风控成本</div>
+            <div class="finops-kpi-val" id="obk965-net-kpi">$285,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省免 2.9% 卡费、零空头与防 R10</div>
+            <div class="finops-kpi-val" id="obk965-savings-kpi" style="color:#6ee7b7;">$215,000</div>
+          </div>
+        </div>
+        <div id="obk965-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PACS002_ACSC_FINALITY_COP_MATCH_AND_FAPI2_VRP_CONFIRM · Mandate: open_banking_a2a_965th_optim_409
         </div>
       </div>
 
@@ -150576,6 +150740,79 @@ function recalcRecommerceTradein640thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RECOMMERCE_TRADEIN_DPP_AUTHORIZED · Mandate: recommerce_tradein_640th_200';
+}}
+
+function recalcOpenBankingA2a965thSvgSandbox() {{
+  const grossInput = document.getElementById('obk965-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const balGate = document.getElementById('obk965-bal-select').value;
+  const copGate = document.getElementById('obk965-cop-select').value;
+  const r10Gate = document.getElementById('obk965-r10-select').value;
+  const optMode = document.getElementById('obk965-opt-select').value;
+
+  const grossKpi = document.getElementById('obk965-gross-kpi');
+  const netKpi = document.getElementById('obk965-net-kpi');
+  const savingsKpi = document.getElementById('obk965-savings-kpi');
+  const statusKpi = document.getElementById('obk965-status-kpi');
+  const banner = document.getElementById('obk965-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (r10Gate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 LEGACY_SCREEN_SCRAPING_OR_UNPROTECTED_REG_E_R10_EXPOSURE_BREACH · Mandate: null';
+    return;
+  }}
+  if (copGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 COP_PAYEE_NAME_MISMATCH_OR_VRP_SWEEP_CAP_BREACH · Mandate: null';
+    return;
+  }}
+  if (balGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNVERIFIED_LIVE_BANK_BALANCE_OR_MISSING_PACS002_ACSC_FINALITY_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PACS002_ACSC_FINALITY_COP_MATCH_AND_FAPI2_VRP_CONFIRM · Mandate: open_banking_a2a_965th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_OPEN_BANKING_A2A_AUTHORIZED · Mandate: open_banking_a2a_965th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

@@ -43942,6 +43942,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_open_banking_a2a_965th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OpenBankingA2a965thSvgPolicyInput,
+            evaluate_open_banking_a2a_965th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "open_banking_a2a_965th_200",
+        )
+
+        bal = evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput(
+                unverified_live_bank_balance_or_missing_pacs002_acsc_finality=True
+            )
+        )
+        self.assertEqual(bal["status_code"], 422)
+        self.assertEqual(
+            bal["decision"],
+            "UNVERIFIED_LIVE_BANK_BALANCE_OR_MISSING_PACS002_ACSC_FINALITY_BREACH",
+        )
+
+        cop = evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput(
+                cop_payee_name_mismatch_or_vrp_sweep_cap_breach=True
+            )
+        )
+        self.assertEqual(cop["status_code"], 403)
+        self.assertEqual(
+            cop["decision"],
+            "COP_PAYEE_NAME_MISMATCH_OR_VRP_SWEEP_CAP_BREACH",
+        )
+
+        r10 = evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput(
+                legacy_screen_scraping_or_unprotected_reg_e_r10_exposure=True
+            )
+        )
+        self.assertEqual(r10["status_code"], 451)
+        self.assertEqual(
+            r10["decision"],
+            "LEGACY_SCREEN_SCRAPING_OR_UNPROTECTED_REG_E_R10_EXPOSURE_BREACH",
+        )
+
+        optim = evaluate_open_banking_a2a_965th_svg_policy(
+            OpenBankingA2a965thSvgPolicyInput(
+                quarterly_card_mdr_r01_nsf_bounce_and_r10_clawback_pool_usd=500000.0,
+                pacs002_acsc_finality_cop_match_and_fapi2_vrp_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("open_banking_a2a_965th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "open-banking-a2a-965th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
