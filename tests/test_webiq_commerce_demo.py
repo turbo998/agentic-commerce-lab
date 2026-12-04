@@ -42119,6 +42119,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ota_ndc_rebooking_r495_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OtaNdcRebookingR495PolicyInput,
+            evaluate_ota_ndc_rebooking_r495_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_ota_ndc_rebooking_r495_policy(
+            OtaNdcRebookingR495PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "ota_ndc_rebooking_r495_200"
+        )
+
+        hbc = evaluate_ota_ndc_rebooking_r495_policy(
+            OtaNdcRebookingR495PolicyInput(
+                cancel_before_hold_or_sub25_net_reshop_savings=True
+            )
+        )
+        self.assertEqual(hbc["status_code"], 422)
+        self.assertEqual(
+            hbc["decision"],
+            "CANCEL_BEFORE_HOLD_OR_SUB25_NET_RESHOP_SAVINGS_BREACH",
+        )
+
+        inv = evaluate_ota_ndc_rebooking_r495_policy(
+            OtaNdcRebookingR495PolicyInput(
+                missing_atpco_cat33_invol_waiver_or_hotel_pms_late_hold=True
+            )
+        )
+        self.assertEqual(inv["status_code"], 403)
+        self.assertEqual(
+            inv["decision"],
+            "MISSING_ATPCO_CAT33_INVOL_WAIVER_OR_HOTEL_PMS_LATE_HOLD_VETO",
+        )
+
+        uet = evaluate_ota_ndc_rebooking_r495_policy(
+            OtaNdcRebookingR495PolicyInput(
+                unapplied_expiring_uet_credit_or_gds_pnr_churning=True
+            )
+        )
+        self.assertEqual(uet["status_code"], 451)
+        self.assertEqual(
+            uet["decision"],
+            "UNAPPLIED_EXPIRING_UET_CREDIT_OR_GDS_PNR_CHURNING_BREACH",
+        )
+
+        optim = evaluate_ota_ndc_rebooking_r495_policy(
+            OtaNdcRebookingR495PolicyInput(
+                quarterly_cancel_before_hold_adm_and_uet_expiry_pool_usd=500000.0,
+                hold_before_cancel_cat33_invol_and_fefo_uet_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ota_ndc_rebooking_r495_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ota-ndc-rebooking-r495-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
