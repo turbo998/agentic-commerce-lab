@@ -41784,6 +41784,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_payment_five_rails_r490_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentPaymentFiveRailsR490PolicyInput,
+            evaluate_agent_payment_five_rails_r490_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_agent_payment_five_rails_r490_policy(
+            AgentPaymentFiveRailsR490PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "agent_payment_five_rails_r490_200"
+        )
+
+        pan = evaluate_agent_payment_five_rails_r490_policy(
+            AgentPaymentFiveRailsR490PolicyInput(
+                raw_pan_exposure_or_unscoped_multi_seller_token=True
+            )
+        )
+        self.assertEqual(pan["status_code"], 403)
+        self.assertEqual(
+            pan["decision"],
+            "RAW_PAN_EXPOSURE_OR_UNSCOPED_MULTI_SELLER_TOKEN_VETO",
+        )
+
+        mit = evaluate_agent_payment_five_rails_r490_policy(
+            AgentPaymentFiveRailsR490PolicyInput(
+                unlinked_unattended_mit_3ds2_deadlock=True
+            )
+        )
+        self.assertEqual(mit["status_code"], 422)
+        self.assertEqual(
+            mit["decision"],
+            "UNLINKED_UNATTENDED_MIT_3DS2_DEADLOCK_BREACH",
+        )
+
+        mcc = evaluate_agent_payment_five_rails_r490_policy(
+            AgentPaymentFiveRailsR490PolicyInput(
+                mcc_over_capture_drift_or_unswept_vcn_float=True
+            )
+        )
+        self.assertEqual(mcc["status_code"], 451)
+        self.assertEqual(
+            mcc["decision"],
+            "MCC_OVER_CAPTURE_DRIFT_OR_UNSWEPT_VCN_FLOAT_BREACH",
+        )
+
+        optim = evaluate_agent_payment_five_rails_r490_policy(
+            AgentPaymentFiveRailsR490PolicyInput(
+                quarterly_raw_pan_mit_deadlock_and_mcc_drift_pool_usd=520000.0,
+                one_seller_one_token_cit_mit_chain_and_sub5s_0420_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_payment_five_rails_r490_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-payment-five-rails-r490-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
