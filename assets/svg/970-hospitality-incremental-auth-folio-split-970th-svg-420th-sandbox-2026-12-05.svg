@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg970" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr970" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh970" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg970)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh970)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr970)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.2" font-weight="700">Hospitality &amp; Car-Rental Incremental Auth, &lt;5s 0420 &amp; Dual Folio (🏆 970th SVG &amp; 420th Sandbox · #646)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Adyen + Oracle OPERA Cloud vs. Mews PMS + Stripe vs. FreedomPay / Shift4 vs. Sertifi / Canary · TID &amp; Visa 13.5</text>
+  <rect x="932" y="32" width="228" height="40" rx="8" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="1046" y="50" text-anchor="middle" fill="#fde68a" font-size="10.8" font-weight="700">970TH SVG · 420TH SANDBOX</text>
+  <text x="1046" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">Test #1,524 · -43% Folio Loss</text>
+
+  <!-- Left Column: Hospitality & Rental Payment Traps -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh970)"/>
+  <text x="42" y="128" fill="#fde68a" font-size="14.5" font-weight="700">1. Hotel &amp; Car-Rental Folio Traps</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why unchained holds &amp; single-window OTA folios fail</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. Double Hold &amp; 30-Day Frozen Deposit</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Guest extends stay; PMS creates a 2nd new</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  $900 auth instead of chaining original TID</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Unused $500 deposit stays frozen 30 days</text>
+  <text x="54" y="249" fill="#fbbf24" font-size="11" font-weight="700">• Guard: TID Incremental &amp; &lt;5s 0420 (422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fca5a5" font-size="12.5" font-weight="700">B. OTA VCC Decline on Room-Service Charge</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• Expedia/Booking VCC is locked to exact</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">  $820 Room+Tax; adding $65 minibar causes</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">  entire $885 checkout capture to decline!</text>
+  <text x="54" y="369" fill="#f87171" font-size="11" font-weight="700">• Guard: Dual-Window Folio A/B Split (403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. Delayed Smoking/Damage Chargeback (13.5)</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• Charging $250 smoking or scratch fee 3 days</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  after checkout without separate guest sign</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• 100% automatic loss under Visa Reason 13.5</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: Signed Damage Consent Gate (451)</text>
+
+  <!-- Center Column: Deterministic Hospitality Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh970)"/>
+  <text x="418" y="128" fill="#fde68a" font-size="14.5" font-weight="700">2. Deterministic Hospitality Folio Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">15d TID incremental + Dual folio + Visa 13.5 lock</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: 15-Digit TID Incremental Auth &amp; &lt;5s 0420</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Chain stay extensions to original 15-digit TID</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Send ISO 8583 0420 partial reversal &lt;5s at checkout</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Zero double-hold limit exhaustion (422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: Dual-Window Folio Split (OTA VCC vs. Guest)</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Pin Window A (OTA VCC) strictly to Room + Tax</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Route dining/minibar/parking to Window B (Guest)</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• 100% OTA VCC settlement success (HTTP 403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: Visa 13.5 Post-Checkout Damage Consent Gate</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Block unilateral post-checkout penalty charges</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Require separate signed itemized consent / claim</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Zero Visa 13.5 / MC 4853 chargebacks (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified Hospitality Folio Seal (HTTP 409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -43% OTA VCC declines &amp; post-checkout disputes</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: hospitality_folio_970th_svg_optim_409</text>
+
+  <!-- Right Column: 4-Platform Hospitality Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh970)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Platform Hospitality Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">PMS folio routing, incremental auth &amp; digital auth</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#a7f3d0" font-size="12" font-weight="700">1. Adyen Hospitality + Oracle OPERA Cloud</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: Global luxury hotel chains &amp; resorts</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Native OPI incremental auth + 0420</text>
+  <text x="850" y="228" fill="#6ee7b7" font-size="10.5">• Cost: Interchange++ + OPERA Cloud per-room fee</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#bfdbfe" font-size="12" font-weight="700">2. Mews PMS + Stripe Terminal / Incremental</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Modern automated check-in &amp; split folios</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Auto-detects OTA VCC &amp; splits Window B</text>
+  <text x="850" y="318" fill="#93c5fd" font-size="10.5">• Cost: Per-bed PMS tier + embedded payment MDR</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. FreedomPay / Shift4 (Resort &amp; F&amp;B POS)</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Multi-property resort room-charge sync</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: P2PE token sharing across hotel &amp; restaurant</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: Gateway transaction fee + merchant processing</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Sertifi / Canary Technologies</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Digital credit-card auth &amp; group folios</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths:Eliminates paper/PDF fax credit auths</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: Per-property monthly SaaS subscription</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Hospitality Incremental Auth, Dual-Window Folio &amp; Visa 13.5 State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 UNCHAINED_HOLD_OR_NO_0420</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Duplicate standalone pre-auth hold or</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">missing &lt;5s 0420 deposit release.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 INCIDENTAL_ON_OTA_VCC_FOLIO</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Minibar/dining routed to Window A</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">(OTA Room+Tax single-use VCC).</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 UNSIGNED_POST_CHECKOUT_FINE</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Post-checkout smoking/damage charge</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">without separate signed consent (13.5).</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 HOSPITALITY_970TH_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">15d TID incremental + dual folio +</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">Visa 13.5 shield (-43% / $210.7k).</text>
+</svg>

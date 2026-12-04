@@ -53851,6 +53851,82 @@ class RetailCdpGpc645thGuidePolicyInput:
     disjoint_auth_id_mutex_sub60s_ad_suppress_and_sec_gpc_ready: bool = False
 
 
+@dataclass(frozen=True)
+class HospitalityFolio970thSvgPolicyInput:
+    quarterly_double_hold_ota_vcc_decline_and_visa135_loss_pool_usd: float = 490000.0
+    unchained_standalone_preauth_or_missing_sub5s_0420_release: bool = False
+    incidental_charge_routed_to_ota_vcc_room_folio: bool = False
+    unsigned_post_checkout_smoking_or_damage_penalty_charge: bool = False
+    tid_15d_incremental_dual_folio_and_visa135_consent_ready: bool = False
+
+
+def evaluate_hospitality_folio_970th_svg_policy(
+    policy_input: HospitalityFolio970thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_double_hold_ota_vcc_decline_and_visa135_loss_pool_usd
+        ),
+    )
+    if policy_input.unsigned_post_checkout_smoking_or_damage_penalty_charge:
+        return {
+            "status_code": 451,
+            "decision": "UNSIGNED_POST_CHECKOUT_SMOKING_OR_DAMAGE_PENALTY_CHARGE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.incidental_charge_routed_to_ota_vcc_room_folio:
+        return {
+            "status_code": 403,
+            "decision": "INCIDENTAL_CHARGE_ROUTED_TO_OTA_VCC_ROOM_FOLIO_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unchained_standalone_preauth_or_missing_sub5s_0420_release:
+        return {
+            "status_code": 422,
+            "decision": "UNCHAINED_STANDALONE_PREAUTH_OR_MISSING_SUB5S_0420_RELEASE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.tid_15d_incremental_dual_folio_and_visa135_consent_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "TID_15D_INCREMENTAL_DUAL_FOLIO_AND_VISA135_CONSENT_CONFIRM",
+            "mandate_token": "hospitality_folio_970th_svg_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_HOSPITALITY_INCREMENTAL_FOLIO_AUTHORIZED",
+        "mandate_token": "hospitality_folio_970th_svg_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_retail_cdp_gpc_645th_guide_policy(
     policy_input: RetailCdpGpc645thGuidePolicyInput,
 ) -> dict[str, Any]:
@@ -74812,6 +74888,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    hospitality_folio_970th_svg_guard = {
+        "authorized_200": evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput()
+        ),
+        "unchained_hold_or_no_0420_422": evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput(
+                unchained_standalone_preauth_or_missing_sub5s_0420_release=True
+            )
+        ),
+        "incidental_on_ota_vcc_folio_403": evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput(
+                incidental_charge_routed_to_ota_vcc_room_folio=True
+            )
+        ),
+        "unsigned_post_checkout_fine_451": evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput(
+                unsigned_post_checkout_smoking_or_damage_penalty_charge=True
+            )
+        ),
+        "hospitality_folio_970th_svg_409": evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput(
+                tid_15d_incremental_dual_folio_and_visa135_consent_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -75467,6 +75569,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_tail_spend_round524_guard": b2b_tail_spend_round524_guard,
         "ecommerce_flash_drop_round525_guard": ecommerce_flash_drop_round525_guard,
         "retail_cdp_gpc_645th_guide_guard": retail_cdp_gpc_645th_guide_guard,
+        "hospitality_folio_970th_svg_guard": hospitality_folio_970th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -108943,6 +109046,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cdp645-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 DISJOINT_AUTH_ID_MUTEX_SUB60S_AD_SUPPRESS_AND_SEC_GPC_CONFIRM · Mandate: retail_cdp_gpc_645th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="hospitality-folio-970th-svg-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 酒店酒旅与租车增量预授权 (15d TID Incremental Auth)、&lt;5s 押金解冻与双水单分流选型沙盒 (Adyen + Oracle OPERA Cloud vs. Mews PMS + Stripe vs. FreedomPay / Shift4 vs. Sertifi / Canary · 🏆 历史性全库第 970 张 SVG 与第 420 个沙盒双重大里程碑！)</div>
+            <div class="finops-sub">针对续住未挂载原 15位 TID 重复新刷冻结双倍额度 30天、把 $65 迷你吧红酒混入携程/Expedia 房费虚拟卡 (OTA VCC) 导致整单 $885 请款拒付、以及离店后无二次签字强扣吸烟罚款在 Visa 13.5 中 100% 败诉，执行 TID 增量链 + &lt;5s 0420 (HTTP 422)、A/B 双水单隔离 (HTTP 403) 与战损电子签 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="hsp970-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度无关联二次预授权双倍锁死客卡赔偿、OTA 虚拟卡混入客房餐饮杂费超限拒付漏收、以及离店后单方面强扣吸烟/刮蹭费触发 Visa 13.5 败诉风险池 (USD)</span>
+            <input type="number" id="hsp970-gross-input" value="490000" min="0" step="10000" oninput="recalcHospitalityFolio970thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 15位 TID 链式增量预授权与退房 &lt;5s ISO 8583 0420 解冻门禁</span>
+            <select id="hsp970-tid-select" onchange="recalcHospitalityFolio970thSvgSandbox()">
+              <option value="enforced" selected>强制：续住挂载入住原 15位 TID 增量追加 + 退房 &lt;5s 发送 0420 释放余额</option>
+              <option value="breach">阻断：脱离原 TID 重复新刷 $900 冻结双倍额度或退房不解冻押金 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. Window A (OTA 虚拟卡仅房费税费) 与 Window B (个人卡杂费) 分流门禁</span>
+            <select id="hsp970-fol-select" onchange="recalcHospitalityFolio970thSvgSandbox()">
+              <option value="enforced" selected>强制：OTA VCC 物理锁死仅收房费+税，餐饮/迷你吧自动路由至个人卡窗口</option>
+              <option value="breach">否决：把 $65 迷你吧红酒并入 $820 定额 OTA 虚拟卡导致整单拒付 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 离店后吸烟/战损费 Visa 13.5 住客独立二次签字门禁</span>
+            <select id="hsp970-v13-select" onchange="recalcHospitalityFolio970thSvgSandbox()">
+              <option value="enforced" selected>强制：离店后罚款必拿住客独立电子签字确认令牌或走保险理赔</option>
+              <option value="breach">拦截：退房 3天后无独立签字直接强扣 $250 吸烟/刮蹭费 100% 败诉 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 酒旅 PMS 增量预授权链与双窗口水单自动清分协同模式</span>
+            <select id="hsp970-opt-select" onchange="recalcHospitalityFolio970thSvgSandbox()">
+              <option value="enabled" selected>开启：15d TID 增量 + &lt;5s 0420 秒退 + A/B 双水单隔离 (-43% 净损)</option>
+              <option value="baseline">关闭：传统单窗口混刷与自然过期解冻基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理双倍冻卡、OTA 拒付与 13.5 败诉敞口</div>
+            <div class="finops-kpi-val" id="hsp970-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净水单收单与争议处理成本</div>
+            <div class="finops-kpi-val" id="hsp970-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零冻卡客诉、100% 虚拟卡收款</div>
+            <div class="finops-kpi-val" id="hsp970-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="hsp970-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 TID_15D_INCREMENTAL_DUAL_FOLIO_AND_VISA135_CONSENT_CONFIRM · Mandate: hospitality_folio_970th_svg_optim_409
         </div>
       </div>
 
@@ -151761,6 +151925,79 @@ function recalcRetailCdpGpc645thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_CDP_IDENTITY_GPC_AUTHORIZED · Mandate: retail_cdp_gpc_645th_200';
+}}
+
+function recalcHospitalityFolio970thSvgSandbox() {{
+  const grossInput = document.getElementById('hsp970-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const tidGate = document.getElementById('hsp970-tid-select').value;
+  const folGate = document.getElementById('hsp970-fol-select').value;
+  const v13Gate = document.getElementById('hsp970-v13-select').value;
+  const optMode = document.getElementById('hsp970-opt-select').value;
+
+  const grossKpi = document.getElementById('hsp970-gross-kpi');
+  const netKpi = document.getElementById('hsp970-net-kpi');
+  const savingsKpi = document.getElementById('hsp970-savings-kpi');
+  const statusKpi = document.getElementById('hsp970-status-kpi');
+  const banner = document.getElementById('hsp970-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (v13Gate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNSIGNED_POST_CHECKOUT_SMOKING_OR_DAMAGE_PENALTY_CHARGE_BREACH · Mandate: null';
+    return;
+  }}
+  if (folGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 INCIDENTAL_CHARGE_ROUTED_TO_OTA_VCC_ROOM_FOLIO_VETO · Mandate: null';
+    return;
+  }}
+  if (tidGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNCHAINED_STANDALONE_PREAUTH_OR_MISSING_SUB5S_0420_RELEASE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 TID_15D_INCREMENTAL_DUAL_FOLIO_AND_VISA135_CONSENT_CONFIRM · Mandate: hospitality_folio_970th_svg_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_HOSPITALITY_INCREMENTAL_FOLIO_AUTHORIZED · Mandate: hospitality_folio_970th_svg_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

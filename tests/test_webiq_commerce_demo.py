@@ -44282,6 +44282,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_hospitality_folio_970th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            HospitalityFolio970thSvgPolicyInput,
+            evaluate_hospitality_folio_970th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "hospitality_folio_970th_svg_200",
+        )
+
+        tid = evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput(
+                unchained_standalone_preauth_or_missing_sub5s_0420_release=True
+            )
+        )
+        self.assertEqual(tid["status_code"], 422)
+        self.assertEqual(
+            tid["decision"],
+            "UNCHAINED_STANDALONE_PREAUTH_OR_MISSING_SUB5S_0420_RELEASE_BREACH",
+        )
+
+        fol = evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput(
+                incidental_charge_routed_to_ota_vcc_room_folio=True
+            )
+        )
+        self.assertEqual(fol["status_code"], 403)
+        self.assertEqual(
+            fol["decision"],
+            "INCIDENTAL_CHARGE_ROUTED_TO_OTA_VCC_ROOM_FOLIO_VETO",
+        )
+
+        v13 = evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput(
+                unsigned_post_checkout_smoking_or_damage_penalty_charge=True
+            )
+        )
+        self.assertEqual(v13["status_code"], 451)
+        self.assertEqual(
+            v13["decision"],
+            "UNSIGNED_POST_CHECKOUT_SMOKING_OR_DAMAGE_PENALTY_CHARGE_BREACH",
+        )
+
+        optim = evaluate_hospitality_folio_970th_svg_policy(
+            HospitalityFolio970thSvgPolicyInput(
+                quarterly_double_hold_ota_vcc_decline_and_visa135_loss_pool_usd=490000.0,
+                tid_15d_incremental_dual_folio_and_visa135_consent_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("hospitality_folio_970th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "hospitality-folio-970th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
