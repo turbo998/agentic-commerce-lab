@@ -43398,6 +43398,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_fx_75th_p6_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderFx75thP6PolicyInput,
+            evaluate_cross_border_fx_75th_p6_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_fx_75th_p6_policy(
+            CrossBorderFx75thP6PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cross_border_fx_75th_p6_200",
+        )
+
+        lfl = evaluate_cross_border_fx_75th_p6_policy(
+            CrossBorderFx75thP6PolicyInput(
+                forced_double_fx_conversion_or_expired_quote_collar_breach=True
+            )
+        )
+        self.assertEqual(lfl["status_code"], 422)
+        self.assertEqual(
+            lfl["decision"],
+            "FORCED_DOUBLE_FX_CONVERSION_OR_EXPIRED_QUOTE_COLLAR_BREACH",
+        )
+
+        rma = evaluate_cross_border_fx_75th_p6_policy(
+            CrossBorderFx75thP6PolicyInput(
+                unpinned_spot_rate_refund_fx_arbitrage=True
+            )
+        )
+        self.assertEqual(rma["status_code"], 403)
+        self.assertEqual(
+            rma["decision"],
+            "UNPINNED_SPOT_RATE_REFUND_FX_ARBITRAGE_VETO",
+        )
+
+        net = evaluate_cross_border_fx_75th_p6_policy(
+            CrossBorderFx75thP6PolicyInput(
+                predatory_dcc_markup_or_unnetted_gross_fx_sweep_breach=True
+            )
+        )
+        self.assertEqual(net["status_code"], 451)
+        self.assertEqual(
+            net["decision"],
+            "PREDATORY_DCC_MARKUP_OR_UNNETTED_GROSS_FX_SWEEP_BREACH",
+        )
+
+        optim = evaluate_cross_border_fx_75th_p6_policy(
+            CrossBorderFx75thP6PolicyInput(
+                quarterly_double_fx_spread_spot_refund_and_unnetted_wire_pool_usd=490000.0,
+                like_for_like_viban_pinned_refund_fx_and_netting_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_fx_75th_p6_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-fx-75th-p6-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
