@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`617` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`618` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (56 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (73 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (224 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (136 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (137 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (56 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (72 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -395,7 +395,7 @@
 | 224 | **🏆 OTA Flight & Hotel Travel Planning, Price-Drop Re-Shopping & `IRROPs` Automated Rebooking Agent (`Amadeus NDC / Nevio` vs. `Sabre Mosaic / GDS` vs. `Navan / TravelPerk` vs. `SAP Concur Travel` · 🏆 Round 495 Major Milestone!), Atomic `Hold-Before-Cancel` Re-Shopping + `EMD-A` Re-Association (`>=$25` Net Floor), `ATPCO Cat-33 INVOL` Anti-`ADM` Waiver Pinning + Hotel Late-Arrival `PMS` Holds & `FEFO` Corporate `UET` Credit Auto-Redemption + `<=2` `PNR` Hold Caps (`-43%` Cost) FAQ** | [English](ota-travel-planning-ndc-reshop-irrops-round495-faq.en.md) · [中文](ota-travel-planning-ndc-reshop-irrops-round495-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (136 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (137 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -537,6 +537,7 @@
 | 134 | **Enterprise B2B Services (`SOW`), Deliverable Milestone Escrow (`SAP SES`), Scope-Creep Change-Order Lock & Global Contractor Tax (`1099-NEC / W-8BEN / 24% Backup Withholding`) Agent (`SAP Fieldglass / Coupa VMS` vs. `Deel / Remote` vs. `Beeline / VNDLY` vs. `Stripe Connect` · #603), Services 3-Way Match (`PO == Signed SAP SES + Deliverable Hash == Invoice`) + `T&M` `NTE` Hour Caps, Ring-Fenced Milestone Budgets + Signed `Change-Order` Locks + `AB5/IR35` `365d` Tenure Guards & Pre-Payout `IRS TIN Matching (W-9) / W-8BEN` + `24%/30%` Backup Withholding Escrow (`-42%` Cost) FAQ** | [English](b2b-sow-services-milestone-escrow-fieldglass-deel-1099-w8ben-faq.en.md) · [中文](b2b-sow-services-milestone-escrow-fieldglass-deel-1099-w8ben-faq.md) |
 | 135 | **🏆 Enterprise B2B Tail-Spend & Spot-Buy Automation, `14-Day` Anti-Smurfing Split-PO Guard, Contract Catalog Redirect & Single-Creditor `JIT VCN` Agent (`Fairmarkit + Zip` vs. `Amazon Business PunchOut` vs. `Coupa / Ariba Spot Buy` vs. `Globality` · 🏆 Round 485 & 135th Pillar-4 Guide Dual Major Milestone!), Pre-RFQ `GTIN-14 / MPN` Master-Catalog Collision & Auto-Redirect (`>=10%` Savings), Rolling `14-Day` `(Cost_Center × DUNS_Parent × UNSPSC)` Anti-Smurfing Rollup + Disjoint `UBO/IBAN` 3-Bid Checks & Zero-`SAP-LFA1` `1-Creditor / Single-Use JIT VCN` Settlement (`-42%` Cost) FAQ** | [English](b2b-tail-spend-spot-buy-anti-smurfing-fairmarkit-zip-round485-faq.en.md) · [中文](b2b-tail-spend-spot-buy-anti-smurfing-fairmarkit-zip-round485-faq.md) |
 | 136 | **🏆 Enterprise B2B `RFQ` Sourcing, `Landed-TCO` Supplier Bid Leveling & `MSA / DPA` Contract Redlining Copilot (`SAP Ariba + Icertis` vs. `Coupa + Ironclad AI` vs. `Zip + Fairmarkit` vs. `Microsoft Copilot Studio + Dynamics 365 SCM` · 🏆 615th Bilingual SA Decision Guide Major Milestone!), `NPV Landed-TCO` (`EXW->DDP + 10-Digit HTS + WACC`) Normalization + `D&B UBO` Anti-Collusion Graphs, Server-Side `Golden_SHA256 AST Token Diffs` + `GC` Playbook Enum Locks (`3x Super-Cap / ZDR`) & Atomic `CLM -> SAP ME11 PIR` Price-Master Sync + `<=min(CPI,3%)` Renewal Caps + `70/30` Dual-Source Awards (`-43%` Cost) FAQ** | [English](b2b-rfq-sourcing-bid-leveling-clm-redline-615th-guide-faq.en.md) · [中文](b2b-rfq-sourcing-bid-leveling-clm-redline-615th-guide-faq.md) |
+| 137 | **🏦 Enterprise B2B Accounts Payable (`AP`) Line-Item 3-Way Match (`PO == GRN == Invoice`), `Base-UoM` Conversion, Anti-`BEC` Bank Shield & `2/10 Net 30` Dynamic Discounting Agent (`Coupa Pay + SAP S/4HANA` vs. `SAP Ariba + Taulia` vs. `Tipalti + NetSuite` vs. `Stampli / Medius + Azure AI Document Intelligence` · #618), `SAP MARM Base-UoM (EA)` Normalization + `MIGO 101 - MIGO 122` Net-Accepted Caps (`0%` `12x` Pack-Size Overpay), Read-Only `SAP LFBK VMF` Bank Master Isolation + Stripped 5-Tuple Dedup & `<4h STP` `2/10 Net 30` (`36.7% APR`) Capture + `Due_Date - 1d` Float Locks (`-43%` Cost) FAQ** | [English](b2b-ap-three-way-match-uom-bec-dynamic-discount-r499-faq.en.md) · [中文](b2b-ap-three-way-match-uom-bec-dynamic-discount-r499-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (56 Guides)

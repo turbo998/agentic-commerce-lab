@@ -42387,6 +42387,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_ap_3way_match_r499_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bAp3WayMatchR499PolicyInput,
+            evaluate_b2b_ap_3way_match_r499_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "b2b_ap_3way_match_r499_200"
+        )
+
+        uom = evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput(
+                uom_conversion_mismatch_or_unadjusted_migo122_grn=True
+            )
+        )
+        self.assertEqual(uom["status_code"], 422)
+        self.assertEqual(
+            uom["decision"],
+            "UOM_CONVERSION_MISMATCH_OR_UNADJUSTED_MIGO122_GRN_BREACH",
+        )
+
+        bec = evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput(
+                invoice_bec_iban_mutation_or_normalized_5tuple_duplicate=True
+            )
+        )
+        self.assertEqual(bec["status_code"], 403)
+        self.assertEqual(
+            bec["decision"],
+            "INVOICE_BEC_IBAN_MUTATION_OR_NORMALIZED_5TUPLE_DUPLICATE_VETO",
+        )
+
+        stp = evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput(
+                missed_2_10_net_30_discount_or_premature_zero_discount_payout=True
+            )
+        )
+        self.assertEqual(stp["status_code"], 451)
+        self.assertEqual(
+            stp["decision"],
+            "MISSED_2_10_NET_30_DISCOUNT_OR_PREMATURE_ZERO_DISCOUNT_PAYOUT_BREACH",
+        )
+
+        optim = evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput(
+                quarterly_uom_overpay_bec_hijack_and_missed_discount_pool_usd=530000.0,
+                sap_marm_base_uom_read_only_vmf_and_sub4h_stp_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_ap_3way_match_r499_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-ap-3way-match-r499-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

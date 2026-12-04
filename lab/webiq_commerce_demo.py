@@ -53063,6 +53063,82 @@ def evaluate_saas_retention_dunning_1495th_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bAp3WayMatchR499PolicyInput:
+    quarterly_uom_overpay_bec_hijack_and_missed_discount_pool_usd: float = 530000.0
+    uom_conversion_mismatch_or_unadjusted_migo122_grn: bool = False
+    invoice_bec_iban_mutation_or_normalized_5tuple_duplicate: bool = False
+    missed_2_10_net_30_discount_or_premature_zero_discount_payout: bool = False
+    sap_marm_base_uom_read_only_vmf_and_sub4h_stp_ready: bool = False
+
+
+def evaluate_b2b_ap_3way_match_r499_policy(
+    policy_input: B2bAp3WayMatchR499PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_uom_overpay_bec_hijack_and_missed_discount_pool_usd
+        ),
+    )
+    if policy_input.missed_2_10_net_30_discount_or_premature_zero_discount_payout:
+        return {
+            "status_code": 451,
+            "decision": "MISSED_2_10_NET_30_DISCOUNT_OR_PREMATURE_ZERO_DISCOUNT_PAYOUT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.invoice_bec_iban_mutation_or_normalized_5tuple_duplicate:
+        return {
+            "status_code": 403,
+            "decision": "INVOICE_BEC_IBAN_MUTATION_OR_NORMALIZED_5TUPLE_DUPLICATE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.uom_conversion_mismatch_or_unadjusted_migo122_grn:
+        return {
+            "status_code": 422,
+            "decision": "UOM_CONVERSION_MISMATCH_OR_UNADJUSTED_MIGO122_GRN_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sap_marm_base_uom_read_only_vmf_and_sub4h_stp_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SAP_MARM_BASE_UOM_READ_ONLY_VMF_AND_SUB4H_STP_CONFIRM",
+            "mandate_token": "b2b_ap_3way_match_r499_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_AP_3WAY_MATCH_AUTHORIZED",
+        "mandate_token": "b2b_ap_3way_match_r499_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -71956,6 +72032,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_ap_3way_match_r499_guard = {
+        "authorized_200": evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput()
+        ),
+        "uom_mismatch_or_short_grn_422": evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput(
+                uom_conversion_mismatch_or_unadjusted_migo122_grn=True
+            )
+        ),
+        "bec_iban_or_duplicate_403": evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput(
+                invoice_bec_iban_mutation_or_normalized_5tuple_duplicate=True
+            )
+        ),
+        "missed_discount_or_early_pay_451": evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput(
+                missed_2_10_net_30_discount_or_premature_zero_discount_payout=True
+            )
+        ),
+        "ap_3way_discount_r499_409": evaluate_b2b_ap_3way_match_r499_policy(
+            B2bAp3WayMatchR499PolicyInput(
+                sap_marm_base_uom_read_only_vmf_and_sub4h_stp_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -72583,6 +72685,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_rfq_clm_615th_guard": b2b_rfq_clm_615th_guard,
         "cross_border_cs_rma_940th_svg_guard": cross_border_cs_rma_940th_svg_guard,
         "saas_retention_dunning_1495th_guard": saas_retention_dunning_1495th_guard,
+        "b2b_ap_3way_match_r499_guard": b2b_ap_3way_match_r499_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -104351,6 +104454,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ret1495-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CAUSAL_UPLIFT_PAUSE_FIRST_FTC464_AND_SILENT_PAYDAY_CONFIRM · Mandate: saas_retention_dunning_1495th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-ap-3way-match-r499-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏦 企业 B2B 应付账款 (AP) 行项目三单匹配 (PO==GRN==Invoice)、防 BEC 银行账号劫持与 2/10 Net 30 动态贴现 (Coupa Pay + SAP vs. Ariba + Taulia vs. Tipalti vs. Stampli/Medius) 沙盒（第 618 篇）</div>
+            <div class="finops-sub">Round 499 (#618 · SVG #942 · Sandbox #392 · Test #1,496 · Pillar 4 #137) · 强制按 SAP MARM 折算为最小基本单位 Base-UoM (EA) 并锁死 MIGO 101 - MIGO 122 净合格入库上限防 12倍箱/件错付 (HTTP 422) + 发票 OCR 流对供应商银行主数据 LFBK 100% 物理只读隔离并按去零五元组拦截跨渠道重复发票 (HTTP 403) + &lt;4h STP 极速过账抢捕 2/10 Net 30 (36.7% APR) 早付折扣与零折扣单锁死 D-1 放款 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="ap3w499-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度箱/件单位错算 12倍多付、BEC 发票篡改收款 IBAN 诈骗、去零重复报销与错失 2/10 Net 30 早付折扣风险池 (USD)</span>
+            <input type="number" id="ap3w499-gross-input" value="530000" min="0" step="10000" oninput="recalcB2bAp3WayMatchR499Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. SAP MARM 最小基本单位 (Base-UoM: EA) 与净合格入库 (MIGO 101-122) 门禁</span>
+            <select id="ap3w499-uom-select" onchange="recalcB2bAp3WayMatchR499Sandbox()">
+              <option value="enforced" selected>强制：统一折算为最小单件 EA 且开票量 &lt;= MIGO 101 扣除 122 退货净值</option>
+              <option value="breach">阻断：未换算把 100 箱当 100 件多付 12倍或为 20 件质检拒收品买单 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 供应商银行主数据 (SAP LFBK) 物理只读锁与去零五元组查重门禁</span>
+            <select id="ap3w499-bec-select" onchange="recalcB2bAp3WayMatchR499Sandbox()">
+              <option value="enforced" selected>强制：发票流对银行 IBAN 0写权限 + 剥离 INV-00892 前导零跨轨去重</option>
+              <option value="breach">否决：被黑客 PDF 发票篡改收款 IBAN 骗走电汇或 EDI/PDF 双重付款 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. &lt;4h STP 抢捕 2/10 Net 30 (36.7% APR) 与零折扣单 D-1 司库排期门禁</span>
+            <select id="ap3w499-stp-select" onchange="recalcB2bAp3WayMatchR499Sandbox()">
+              <option value="enforced" selected>强制：早付折扣单 &lt;4h 极速过账享 2% 减免 + 0%折扣单锁死到期前 1天放款</option>
+              <option value="breach">拦截：审批拖延 14天错失 36.7% 年化早付折扣或第 1天付掉 Net-60 账单 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 企业 B2B 应付账款三单匹配与司库套利模式</span>
+            <select id="ap3w499-opt-select" onchange="recalcB2bAp3WayMatchR499Sandbox()">
+              <option value="enabled" selected>开启：Base-UoM 匹配 + 只读 VMF + &lt;4h STP 早付 (-43% 净损)</option>
+              <option value="baseline">关闭：传统人工核对 PDF 与无排期付款基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理单位错付、BEC 诈骗与丢折敞口</div>
+            <div class="finops-kpi-val" id="ap3w499-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净应付账款与司库结算成本</div>
+            <div class="finops-kpi-val" id="ap3w499-net-kpi">$302,100</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零错付、防 BEC 与 36.7% APR 套利</div>
+            <div class="finops-kpi-val" id="ap3w499-savings-kpi" style="color:#6ee7b7;">$227,900</div>
+          </div>
+        </div>
+        <div id="ap3w499-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SAP_MARM_BASE_UOM_READ_ONLY_VMF_AND_SUB4H_STP_CONFIRM · Mandate: b2b_ap_3way_match_r499_optim_409
         </div>
       </div>
 
@@ -145125,6 +145289,79 @@ function recalcSaasRetentionDunning1495thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SAAS_RETENTION_DUNNING_AUTHORIZED · Mandate: saas_retention_dunning_1495th_200';
+}}
+
+function recalcB2bAp3WayMatchR499Sandbox() {{
+  const grossInput = document.getElementById('ap3w499-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const uomGate = document.getElementById('ap3w499-uom-select').value;
+  const becGate = document.getElementById('ap3w499-bec-select').value;
+  const stpGate = document.getElementById('ap3w499-stp-select').value;
+  const optMode = document.getElementById('ap3w499-opt-select').value;
+
+  const grossKpi = document.getElementById('ap3w499-gross-kpi');
+  const netKpi = document.getElementById('ap3w499-net-kpi');
+  const savingsKpi = document.getElementById('ap3w499-savings-kpi');
+  const statusKpi = document.getElementById('ap3w499-status-kpi');
+  const banner = document.getElementById('ap3w499-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (stpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 MISSED_2_10_NET_30_DISCOUNT_OR_PREMATURE_ZERO_DISCOUNT_PAYOUT_BREACH · Mandate: null';
+    return;
+  }}
+  if (becGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 INVOICE_BEC_IBAN_MUTATION_OR_NORMALIZED_5TUPLE_DUPLICATE_VETO · Mandate: null';
+    return;
+  }}
+  if (uomGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UOM_CONVERSION_MISMATCH_OR_UNADJUSTED_MIGO122_GRN_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SAP_MARM_BASE_UOM_READ_ONLY_VMF_AND_SUB4H_STP_CONFIRM · Mandate: b2b_ap_3way_match_r499_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_AP_3WAY_MATCH_AUTHORIZED · Mandate: b2b_ap_3way_match_r499_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
