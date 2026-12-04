@@ -15,7 +15,7 @@
 >    * 过去酒店发现某小网站破价，必须自己花钱真下一单（Test Booking）拿到确认号才能查出是哪家批发商漏出来的货，费时又费钱！
 >    * **架构师降维打击方案**：在 **Sabre SynXis CRS** 向不同 B2B 批发商下发净价时，自动注入 **唯一分位尾数水印**（例如批发商 A 净价为 `$120.07`，批发商 B 为 `$120.13`，批发商 C 为 `$120.19`）。当 **Lighthouse / Fornova / Web IQ** 在公网抓取到违规裸卖低价时，只需反推其固定加点比例后的尾数特征，**0 成本、1 秒钟即可 100% 锁定违规串货的源头批发商**，立即触发 **`HTTP 403 BEDBANK_WHOLESALE_UNBUNDLED_RATE_UNDERCUT_BLOCKED`** 自动切断该批发商在 CRS 的拉房配额！
 > 2. **防散客盗用 500 强协议码与防黄牛倒卖积分房（HTTP 422 门禁）**：
->    * **把“前台尴尬查工牌”前移到“线上预订瞬间”**：凡使用企业协议码（`Corporate Negotiated Rate`）在非 TMC（非 Concur/Navan 官方接口）渠道预订时，结账页强制要求输入对应的 **`@apple.com / @microsoft.com` 企业邮箱接收 6 位一次性验证码（OTP）**；
+>    * **把“前台尴尬查工牌”前移到“线上预订瞬间”**：凡使用企业协议码（`Corporate Negotiated Rate`）在非 TMC（非 Concur/Navan 官方接口）渠道预订时，结账页强制要求输入对应的 **`@contoso.com / @fabrikam.com` 企业邮箱接收 6 位一次性验证码（OTP）**；
 >    * **积分房同住人防房贩锁**：针对常旅客积分兑换房晚（Redemption Stay），若预订后频繁修改“同住人姓名”或会员本人在异地未产生同行交通轨迹，系统触发 **`HTTP 422 UNAUTHORIZED_CORP_CODE_OR_BROKER_POINTS_RESALE_BLOCKED`**，要求会员本人持身份证原件到前台方可办理入住！
 > 3. **`BRG` 买贵必赔五维防碰瓷门禁（HTTP 451）+ 官网直订免 `18%` 佣金转化（HTTP 409）**：
 >    * 审核 `BRG` 索赔时，Agent 严格校验 `房型、日期、含早份数、免费取消截止时间、含 Resort Fee 税后总额` 五维完全一致，拦截拿“不可退无早裸价房”碰瓷“可退含早房”的套利请求（`HTTP 451`）；
