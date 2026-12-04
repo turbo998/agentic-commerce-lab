@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`614` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`615` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（56 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（73 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（224 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（135 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（136 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（55 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（71 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -395,7 +395,7 @@
 | 224 | **🏆 OTA 机酒差旅智能规划、自动比价降价重订与航变延误（`IRROPs`）自动改签 Agent 选型对比（`Amadeus NDC / Nevio` vs. `Sabre Mosaic / GDS` vs. `Navan / TravelPerk` vs. `SAP Concur Travel` · 🏆 第 495 轮研究重大里程碑！）、降价重订强制 `Hold-Before-Cancel` 先锁妥新位并重挂 `EMD-A` 选座再退原票且核验净省 `>=$25`、非自愿航变强制绑定 `ATPCO Cat-33 INVOL` 豁免码防 `$250 ADM` 罚单并向目的地酒店 `PMS` 自动推送晚到保房防半夜 `No-Show` 及企业退票积分池（`UET FEFO`）强制优先抵扣与单行程 `PNR` 占座 `<=2次` 净省 43% Agent 架构选型 FAQ** | [中文](ota-travel-planning-ndc-reshop-irrops-round495-faq.md) · [English](ota-travel-planning-ndc-reshop-irrops-round495-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（135 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（136 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -536,6 +536,7 @@
 | 133 | **🏆 B2B 大型商超供应商合规（`Retail Vendor OTIF`）、`EDI 812` 自动扣款申诉与联合营销基金（`Co-Op / MDF`）核销 Agent 选型对比（`SupplyPike (SPS Commerce)` vs. `HighRadius` vs. `SAP S/4HANA` vs. `TrueCommerce` · 🏆 第 480 轮研究重大里程碑！）、出厂道闸强制校验 `EDI 856 AS2 MDN` 加密回执与产线 `GS1-128` 条码 `ISO 15416 Grade B+` 视觉检测防 `$25/箱` 罚单、自动关联 `EDI 214` 卡车准时到门 GPS 与满额签名 `BOL/POD` 抗辩商超月台拥堵甩锅的 `3% OTIF` 罚款与短装误扣及强验 `Co-Op` 促销 `POS Scan-Down POP` 实绩并按 `FASB ASC 606` 冲减营业收入净省 43% Agent 架构选型 FAQ** | [中文](b2b-retail-vendor-otif-edi812-dispute-coop-mdf-round480-faq.md) · [English](b2b-retail-vendor-otif-edi812-dispute-coop-mdf-round480-faq.en.md) |
 | 134 | **企业 B2B 服务外包采购（`SOW`）、里程碑验收托管（`SAP SES Escrow`）、防范围蔓延变更单（`Change Order Lock`）与全球自由职业者税务预提（`1099-NEC / W-8BEN`）Agent 选型对比（`SAP Fieldglass / Coupa VMS` vs. `Deel / Remote` vs. `Beeline / VNDLY` vs. `Stripe Connect` · 第 603 篇双语指南）、强制服务三单匹配（`PO == Signed SAP SES + 交付物 CI/UAT 哈希 == Invoice`）与 `T&M` 工时 `NTE` 封顶锁、范围外需求强制绑定双签变更单（`CO`）与 `AB5/IR35` 满 `365天` 任期熔断转 `EOR` 及首笔放款前实时核验 `IRS TIN Matching (W-9)` 或有效 `W-8BEN` 否则强制代扣 `24%/30%` 预提税净省 42% Agent 架构选型 FAQ** | [中文](b2b-sow-services-milestone-escrow-fieldglass-deel-1099-w8ben-faq.md) · [English](b2b-sow-services-milestone-escrow-fieldglass-deel-1099-w8ben-faq.en.md) |
 | 135 | **🏆 企业 B2B 长尾零星采购（`Tail-Spend & Spot-Buy`）、防拆单逃避审批（`14-Day Anti-Smurfing Rollup`）、年框目录强制导流与单债权人虚拟卡结算 Agent 选型对比（`Fairmarkit + Zip` vs. `Amazon Business PunchOut` vs. `Coupa / Ariba Spot Buy` vs. `Globality` · 🏆 第 485 轮研究与第四域第 135 篇双重大里程碑！）、自由文本请购单前置碰撞 `PunchOut` 年框目录若省 `>=10%` 强制自动导流阻断高价野采、滚动 14 天按 `(部门 × 供应商母公司 DUNS × 品类 UNSPSC)` 累计防把 `$28.5k` 拆成 3 笔 `$9.5k` 逃避 VP 审批并穿透 `UBO` 防围标及 `<=$10k` 一次性供应商禁入 `SAP LFA1` 统一走单债权人/单次 `JIT VCN` 结算净省 42% Agent 架构选型 FAQ** | [中文](b2b-tail-spend-spot-buy-anti-smurfing-fairmarkit-zip-round485-faq.md) · [English](b2b-tail-spend-spot-buy-anti-smurfing-fairmarkit-zip-round485-faq.en.md) |
+| 136 | **🏆 企业 B2B 采购寻源询价（`RFQ`）、供应商全成本比价对齐（`Landed-TCO Bid Leveling`）与合同条款初审（`MSA / DPA Redlining`）Copilot 选型对比（`SAP Ariba + Icertis` vs. `Coupa + Ironclad AI` vs. `Zip + Fairmarkit` vs. `Microsoft Copilot Studio + Dynamics 365 SCM` · 🏆 全库第 615 篇双语决策指南重大里程碑！）、强制 `EXW->DDP + 10位 HTS 关税 + 账期 WACC` 到厂净现值全成本归一并穿透 `D&B UBO` 拦截关联围标、不信 Word 修订标记在服务端对 `Golden_SHA256` 做全文逐词 `AST Diff` 并锁死 `GC` 枚举库/`3x Super-Cap`/`ZDR` 及双签合同阶梯价原子直写 `SAP ME11 PIR`、续约涨幅 `<=min(CPI,3%)` 与 `70/30` 双源授标净省 43% Agent 架构选型 FAQ** | [中文](b2b-rfq-sourcing-bid-leveling-clm-redline-615th-guide-faq.md) · [English](b2b-rfq-sourcing-bid-leveling-clm-redline-615th-guide-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（55 篇）
