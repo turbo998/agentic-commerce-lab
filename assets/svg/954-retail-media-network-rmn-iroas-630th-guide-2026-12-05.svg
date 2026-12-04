@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg954" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr954" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh954" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg954)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh954)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr954)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.8" font-weight="700">Retail Media Network (RMN) Ad Bidding, Causal iROAS &amp; Stock Guard (🏆 630th Guide · #630 · SVG #954)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Criteo Commerce Max vs. CitrusAd / Kevel vs. PromoteIQ (Microsoft) vs. Pacvue + Amazon AMC · Ghost-Ad iROAS</text>
+  <rect x="944" y="32" width="216" height="40" rx="8" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="1052" y="50" text-anchor="middle" fill="#93c5fd" font-size="11.2" font-weight="700">630TH GUIDE · SVG #954</text>
+  <text x="1052" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">-43% Ad Waste &amp; Cannibal</text>
+
+  <!-- Left Column: RMN Ad Bidding Failure Modes -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh954)"/>
+  <text x="42" y="128" fill="#93c5fd" font-size="14.5" font-weight="700">1. RMN Ad Waste &amp; Attribution Traps</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why naive ROAS bidding burns brand trade budgets</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. Bidding on OOS ZIPs &amp; Lost Buy-Box SKUs</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Paying $4.20 CPC when SKU is out-of-stock in</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  buyer's ZIP or 3P reseller owns the Buy-Box</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• High CPC on low-margin SKUs yields net loss</text>
+  <text x="54" y="249" fill="#fbbf24" font-size="11" font-weight="700">• Guard: &lt;5s ZIP ATP/Buy-Box &amp; Margin (422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fca5a5" font-size="12.5" font-weight="700">B. Organic Cannibalization &amp; Bot Click Drain</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• Paying for Sponsored Slot #1 when brand already</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">  ranks Organic #1 (reported ROAS=8x, iROAS=0.3x!)</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">• Competitor price-scraper bots click paid ads</text>
+  <text x="54" y="369" fill="#f87171" font-size="11" font-weight="700">• Guard: Ghost-Ad iROAS &gt;= 1.8x &amp; SIVT (403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. Irrelevant Ad Stuffing &amp; Missing DSA Label</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• Stuffing dog-food ads on "baby formula" search</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  destroys shopper trust and organic conversion</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• Missing FTC / EU DSA Art. 26 [Sponsored] badge</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: Relevance &gt;=0.72 &amp; DSA Badge (451)</text>
+
+  <!-- Center Column: Deterministic RMN Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh954)"/>
+  <text x="418" y="128" fill="#93c5fd" font-size="14.5" font-weight="700">2. Deterministic RMN &amp; iROAS Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">&lt;5s ZIP ATP/Buy-Box lock + Ghost-Ad iROAS + SIVT</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: &lt;5s ZIP ATP, Buy-Box &amp; Break-Even ROAS Floor</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Auto-pause bid in &lt;5s if ZIP ATP == 0 or Buy-Box lost</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Require Target_ROAS &gt;= 1.15 / SKU_Net_Margin_Pct</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Zero ad spend on OOS or unowned Buy-Box (422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: Ghost-Ad Holdout iROAS &gt;= 1.8x &amp; SIVT Filter</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Suppress bid when Organic Rank #1 &amp; iROAS &lt; 1.8x</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Strip MRC SIVT scraper/bot clicks before billing</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• 100% causal incremental lift verification (403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: Semantic Relevance &gt;=0.72 &amp; FTC/DSA Badge</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Enforce query-SKU relevance &gt;= 0.72 for Top-3 slots</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Sign FTC / EU DSA Art. 26 [Sponsored] disclosure</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Zero search-experience degradation (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified RMN iROAS Seal (HTTP 409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -43% wasted CPC &amp; organic cannibalization bleed</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: retail_media_rmn_630th_optim_409</text>
+
+  <!-- Right Column: 4-Platform RMN Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh954)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Platform RMN Selection Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">On-site auction latency, AMC clean-room &amp; Buy-Box</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#a7f3d0" font-size="12" font-weight="700">1. Criteo Commerce Max (Demand &amp; Supply)</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: Cross-retailer SKU-level closed-loop</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Digital shelf OOS/Buy-Box auto-pause</text>
+  <text x="850" y="228" fill="#6ee7b7" font-size="10.5">• Cost: % of media spend / DSP platform fee</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#bfdbfe" font-size="12" font-weight="700">2. CitrusAd / Kevel (Retailer Ad Server)</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Building a retailer's own &lt;20ms RMN</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Store-level grocery ZIP inventory sync</text>
+  <text x="850" y="318" fill="#93c5fd" font-size="10.5">• Cost: Ad-serving API request tier + rev share</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. PromoteIQ (Microsoft Retail Media)</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Organic-relevance-preserving auctions</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Co-op trade-fund &amp; Azure clean rooms</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: Enterprise rev-share with host retailer</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Pacvue + Amazon Marketing Cloud (AMC)</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Amazon/Walmart dayparting &amp; NTB lift</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: New-to-Brand (NTB) SQL clean-room</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: SaaS tier + % of managed ad spend</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Retail Media Network (RMN), Causal iROAS &amp; Stock Suppression State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 OOS_ZIP_OR_LOST_BUY_BOX</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Ad bid active while ZIP ATP == 0, Buy-Box</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">lost, or below break-even margin ROAS.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 LOW_IROAS_OR_SIVT_BOT_CLICK</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Ghost-ad causal iROAS &lt; 1.8x (organic</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">cannibalization) or SIVT bot clicks.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 LOW_RELEVANCE_OR_NO_DSA</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Query relevance &lt; 0.72 in Top-3 or</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">missing FTC / EU DSA [Sponsored] tag.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 RMN_IROAS_630TH_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">&lt;5s ZIP ATP/Buy-Box + iROAS &gt;= 1.8x +</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">DSA disclosure (-43% / $223.6k).</text>
+</svg>

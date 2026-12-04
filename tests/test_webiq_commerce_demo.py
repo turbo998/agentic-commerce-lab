@@ -43194,6 +43194,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_media_rmn_630th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailMediaRmn630thGuidePolicyInput,
+            evaluate_retail_media_rmn_630th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_media_rmn_630th_guide_policy(
+            RetailMediaRmn630thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "retail_media_rmn_630th_200",
+        )
+
+        atp = evaluate_retail_media_rmn_630th_guide_policy(
+            RetailMediaRmn630thGuidePolicyInput(
+                out_of_stock_zip_or_lost_buy_box_or_below_margin_roas_breach=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "OUT_OF_STOCK_ZIP_OR_LOST_BUY_BOX_OR_BELOW_MARGIN_ROAS_BREACH",
+        )
+
+        iro = evaluate_retail_media_rmn_630th_guide_policy(
+            RetailMediaRmn630thGuidePolicyInput(
+                cannibalized_organic_low_iroas_or_sivt_bot_click=True
+            )
+        )
+        self.assertEqual(iro["status_code"], 403)
+        self.assertEqual(
+            iro["decision"],
+            "CANNIBALIZED_ORGANIC_LOW_IROAS_OR_SIVT_BOT_CLICK_VETO",
+        )
+
+        dsa = evaluate_retail_media_rmn_630th_guide_policy(
+            RetailMediaRmn630thGuidePolicyInput(
+                low_semantic_relevance_ad_stuffing_or_missing_dsa_badge=True
+            )
+        )
+        self.assertEqual(dsa["status_code"], 451)
+        self.assertEqual(
+            dsa["decision"],
+            "LOW_SEMANTIC_RELEVANCE_AD_STUFFING_OR_MISSING_DSA_BADGE_BREACH",
+        )
+
+        optim = evaluate_retail_media_rmn_630th_guide_policy(
+            RetailMediaRmn630thGuidePolicyInput(
+                quarterly_oos_buybox_ad_waste_cannibalization_and_bot_pool_usd=520000.0,
+                sub_5s_zip_buybox_lock_ghost_ad_iroas_and_dsa_badge_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_media_rmn_630th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-media-rmn-630th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
