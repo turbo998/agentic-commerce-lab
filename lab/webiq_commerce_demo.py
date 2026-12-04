@@ -53716,6 +53716,82 @@ class RetailMediaRmn630thGuidePolicyInput:
     sub_5s_zip_buybox_lock_ghost_ad_iroas_and_dsa_badge_ready: bool = False
 
 
+@dataclass(frozen=True)
+class SaasProcurement955thSvgPolicyInput:
+    quarterly_shadow_it_idle_seat_and_renewal_uplift_pool_usd: float = 530000.0
+    shadow_it_duplicate_subscription_or_missed_90d_opt_out_breach: bool = False
+    unharvested_45d_idle_seats_or_unexecuted_viewer_downstep: bool = False
+    uncapped_renewal_price_uplift_or_above_p50_benchmark_breach: bool = False
+    t120d_opt_out_45d_scim_harvest_and_5pct_uplift_cap_ready: bool = False
+
+
+def evaluate_saas_procurement_955th_svg_policy(
+    policy_input: SaasProcurement955thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_shadow_it_idle_seat_and_renewal_uplift_pool_usd
+        ),
+    )
+    if policy_input.uncapped_renewal_price_uplift_or_above_p50_benchmark_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNCAPPED_RENEWAL_PRICE_UPLIFT_OR_ABOVE_P50_BENCHMARK_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unharvested_45d_idle_seats_or_unexecuted_viewer_downstep:
+        return {
+            "status_code": 403,
+            "decision": "UNHARVESTED_45D_IDLE_SEATS_OR_UNEXECUTED_VIEWER_DOWNSTEP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.shadow_it_duplicate_subscription_or_missed_90d_opt_out_breach:
+        return {
+            "status_code": 422,
+            "decision": "SHADOW_IT_DUPLICATE_SUBSCRIPTION_OR_MISSED_90D_OPT_OUT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.t120d_opt_out_45d_scim_harvest_and_5pct_uplift_cap_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "T120D_OPT_OUT_45D_SCIM_HARVEST_AND_5PCT_UPLIFT_CAP_CONFIRM",
+            "mandate_token": "saas_procurement_955th_svg_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SAAS_PROCUREMENT_SAM_AUTHORIZED",
+        "mandate_token": "saas_procurement_955th_svg_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_retail_media_rmn_630th_guide_policy(
     policy_input: RetailMediaRmn630thGuidePolicyInput,
 ) -> dict[str, Any]:
@@ -73282,6 +73358,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    saas_procurement_955th_svg_guard = {
+        "authorized_200": evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput()
+        ),
+        "shadow_it_or_missed_90d_422": evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput(
+                shadow_it_duplicate_subscription_or_missed_90d_opt_out_breach=True
+            )
+        ),
+        "unharvested_45d_idle_seats_403": evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput(
+                unharvested_45d_idle_seats_or_unexecuted_viewer_downstep=True
+            )
+        ),
+        "uncapped_uplift_or_above_p50_451": evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput(
+                uncapped_renewal_price_uplift_or_above_p50_benchmark_breach=True
+            )
+        ),
+        "saas_procurement_955th_svg_409": evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput(
+                t120d_opt_out_45d_scim_harvest_and_5pct_uplift_cap_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -73922,6 +74024,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "retail_loyalty_promo_round509_guard": retail_loyalty_promo_round509_guard,
         "retail_dynamic_pricing_round510_guard": retail_dynamic_pricing_round510_guard,
         "retail_media_rmn_630th_guide_guard": retail_media_rmn_630th_guide_guard,
+        "saas_procurement_955th_svg_guard": saas_procurement_955th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -106483,6 +106586,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rmn630-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SUB_5S_ZIP_BUYBOX_LOCK_GHOST_AD_IROAS_AND_DSA_BADGE_CONFIRM · Mandate: retail_media_rmn_630th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="saas-procurement-955th-svg-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 SaaS 采购治理、僵尸席位自动回收 (License Harvesting) 与续约砍价选型沙盒 (Zylo / Productiv vs. Vendr / Tropic vs. ServiceNow SAM vs. Okta SCIM + Coupa · 🏆 全库第 955 张 SVG 与第 405 个沙盒三重大里程碑！)</div>
+            <div class="finops-sub">针对多部门刷卡重复买同款 SaaS、错过提前 90天通知期被迫自动续期 1年、34% 员工 45天零编辑仍续全价 Pro 席位与续约暴涨 18%，执行影子 IT 合单 + T-120d 退订锁 (HTTP 422)、45d SCIM 回收降级 (HTTP 403) 与 &lt;=5% 涨幅上限/P50 对标 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="sam955-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度跨部门重复购买影子 SaaS、错过 90天退订通知期被动续签、为 45天零编辑闲置席位白交年费与续约被超额提价风险池 (USD)</span>
+            <input type="number" id="sam955-gross-input" value="530000" min="0" step="10000" oninput="recalcSaasProcurement955thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 三源影子 IT 合并 (AP + 商务卡 + SSO) 与 T-120d 预防性不续约通知门禁</span>
+            <select id="sam955-optout-select" onchange="recalcSaasProcurement955thSvgSandbox()">
+              <option value="enforced" selected>强制：合并多部门重复订阅 + 到期前 120天自动发送条件性不续约通知</option>
+              <option value="breach">阻断：5个部门各自刷卡买全价版或错过 90天通知期被强锁 1年 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 应用内深度遥测 45天闲置 SCIM 自动回收与只读降级 Viewer 门禁</span>
+            <select id="sam955-harv-select" onchange="recalcSaasProcurement955thSvgSandbox()">
+              <option value="enforced" selected>强制：回收 &gt;=45天零登录席位 + 将零编辑看客自动降为 $0 Viewer</option>
+              <option value="breach">否决：未清理 340个僵尸/只读席位直接按原 1,000席全额续约 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 续约涨幅硬上限 (&lt;=5%)、剔除减席位惩罚与 Vendr P50 底价对标门禁</span>
+            <select id="sam955-cap-select" onchange="recalcSaasProcurement955thSvgSandbox()">
+              <option value="enforced" selected>强制：锁死续约涨幅 &lt;= max(CPI, 5%) + 减席位保折 + 锚定市场 P50 底价</option>
+              <option value="breach">拦截：供应商续约涨价 18% 或因缩减席位取消历史阶梯折扣 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 企业 SaaS 深度遥测治理与外部真实合同基准库协同模式</span>
+            <select id="sam955-opt-select" onchange="recalcSaasProcurement955thSvgSandbox()">
+              <option value="enabled" selected>开启：T-120d 退订锁 + 45d SCIM 回收 + &lt;=5% 涨幅封顶 (-43% 净损)</option>
+              <option value="baseline">关闭：传统到期前两周被动原额续签基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理影子 IT、僵尸席位与涨价敞口</div>
+            <div class="finops-kpi-val" id="sam955-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净精益 SaaS 续约总成本</div>
+            <div class="finops-kpi-val" id="sam955-net-kpi">$302,100</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零僵尸席位、防霸王续期与压价</div>
+            <div class="finops-kpi-val" id="sam955-savings-kpi" style="color:#6ee7b7;">$227,900</div>
+          </div>
+        </div>
+        <div id="sam955-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 T120D_OPT_OUT_45D_SCIM_HARVEST_AND_5PCT_UPLIFT_CAP_CONFIRM · Mandate: saas_procurement_955th_svg_optim_409
         </div>
       </div>
 
@@ -148206,6 +148370,79 @@ function recalcRetailMediaRmn630thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_MEDIA_RMN_AUTHORIZED · Mandate: retail_media_rmn_630th_200';
+}}
+
+function recalcSaasProcurement955thSvgSandbox() {{
+  const grossInput = document.getElementById('sam955-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const optoutGate = document.getElementById('sam955-optout-select').value;
+  const harvGate = document.getElementById('sam955-harv-select').value;
+  const capGate = document.getElementById('sam955-cap-select').value;
+  const optMode = document.getElementById('sam955-opt-select').value;
+
+  const grossKpi = document.getElementById('sam955-gross-kpi');
+  const netKpi = document.getElementById('sam955-net-kpi');
+  const savingsKpi = document.getElementById('sam955-savings-kpi');
+  const statusKpi = document.getElementById('sam955-status-kpi');
+  const banner = document.getElementById('sam955-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (capGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNCAPPED_RENEWAL_PRICE_UPLIFT_OR_ABOVE_P50_BENCHMARK_BREACH · Mandate: null';
+    return;
+  }}
+  if (harvGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNHARVESTED_45D_IDLE_SEATS_OR_UNEXECUTED_VIEWER_DOWNSTEP_VETO · Mandate: null';
+    return;
+  }}
+  if (optoutGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SHADOW_IT_DUPLICATE_SUBSCRIPTION_OR_MISSED_90D_OPT_OUT_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 T120D_OPT_OUT_45D_SCIM_HARVEST_AND_5PCT_UPLIFT_CAP_CONFIRM · Mandate: saas_procurement_955th_svg_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SAAS_PROCUREMENT_SAM_AUTHORIZED · Mandate: saas_procurement_955th_svg_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

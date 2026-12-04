@@ -43262,6 +43262,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_procurement_955th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasProcurement955thSvgPolicyInput,
+            evaluate_saas_procurement_955th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "saas_procurement_955th_svg_200",
+        )
+
+        optout = evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput(
+                shadow_it_duplicate_subscription_or_missed_90d_opt_out_breach=True
+            )
+        )
+        self.assertEqual(optout["status_code"], 422)
+        self.assertEqual(
+            optout["decision"],
+            "SHADOW_IT_DUPLICATE_SUBSCRIPTION_OR_MISSED_90D_OPT_OUT_BREACH",
+        )
+
+        harv = evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput(
+                unharvested_45d_idle_seats_or_unexecuted_viewer_downstep=True
+            )
+        )
+        self.assertEqual(harv["status_code"], 403)
+        self.assertEqual(
+            harv["decision"],
+            "UNHARVESTED_45D_IDLE_SEATS_OR_UNEXECUTED_VIEWER_DOWNSTEP_VETO",
+        )
+
+        cap = evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput(
+                uncapped_renewal_price_uplift_or_above_p50_benchmark_breach=True
+            )
+        )
+        self.assertEqual(cap["status_code"], 451)
+        self.assertEqual(
+            cap["decision"],
+            "UNCAPPED_RENEWAL_PRICE_UPLIFT_OR_ABOVE_P50_BENCHMARK_BREACH",
+        )
+
+        optim = evaluate_saas_procurement_955th_svg_policy(
+            SaasProcurement955thSvgPolicyInput(
+                quarterly_shadow_it_idle_seat_and_renewal_uplift_pool_usd=530000.0,
+                t120d_opt_out_45d_scim_harvest_and_5pct_uplift_cap_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_procurement_955th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-procurement-955th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
