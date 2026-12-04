@@ -42521,6 +42521,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_marketplace_split_620th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MarketplaceSplit620thPolicyInput,
+            evaluate_marketplace_split_620th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_marketplace_split_620th_policy(
+            MarketplaceSplit620thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "marketplace_split_620th_200"
+        )
+
+        ham = evaluate_marketplace_split_620th_policy(
+            MarketplaceSplit620thPolicyInput(
+                float_rounding_cent_drift_or_unlicensed_fbo_custody=True
+            )
+        )
+        self.assertEqual(ham["status_code"], 422)
+        self.assertEqual(
+            ham["decision"],
+            "FLOAT_ROUNDING_CENT_DRIFT_OR_UNLICENSED_FBO_CUSTODY_BREACH",
+        )
+
+        pod = evaluate_marketplace_split_620th_policy(
+            MarketplaceSplit620thPolicyInput(
+                pre_vpod_payout_release_or_missing_rolling_reserve=True
+            )
+        )
+        self.assertEqual(pod["status_code"], 403)
+        self.assertEqual(
+            pod["decision"],
+            "PRE_VPOD_PAYOUT_RELEASE_OR_MISSING_ROLLING_RESERVE_VETO",
+        )
+
+        clw = evaluate_marketplace_split_620th_policy(
+            MarketplaceSplit620thPolicyInput(
+                unreversed_seller_transfer_or_uncollateralized_clawback=True
+            )
+        )
+        self.assertEqual(clw["status_code"], 451)
+        self.assertEqual(
+            clw["decision"],
+            "UNREVERSED_SELLER_TRANSFER_OR_UNCOLLATERALIZED_CLAWBACK_BREACH",
+        )
+
+        optim = evaluate_marketplace_split_620th_policy(
+            MarketplaceSplit620thPolicyInput(
+                quarterly_cent_drift_fake_pod_and_unreversed_clawback_pool_usd=510000.0,
+                hamilton_cents_zip4_vpod_escrow_and_3tier_clawback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("marketplace_split_620th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "marketplace-split-620th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
