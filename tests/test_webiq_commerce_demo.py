@@ -42253,6 +42253,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_cs_rma_940th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderCsRma940thSvgPolicyInput,
+            evaluate_cross_border_cs_rma_940th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_cross_border_cs_rma_940th_svg_policy(
+            CrossBorderCsRma940thSvgPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "cross_border_cs_rma_940th_200"
+        )
+
+        wms = evaluate_cross_border_cs_rma_940th_svg_policy(
+            CrossBorderCsRma940thSvgPolicyInput(
+                unlocked_3pl_wms_pick_race_or_in_transit_cash_refund=True
+            )
+        )
+        self.assertEqual(wms["status_code"], 422)
+        self.assertEqual(
+            wms["decision"],
+            "UNLOCKED_3PL_WMS_PICK_RACE_OR_IN_TRANSIT_CASH_REFUND_BREACH",
+        )
+
+        wgt = evaluate_cross_border_cs_rma_940th_svg_policy(
+            CrossBorderCsRma940thSvgPolicyInput(
+                carrier_hub_weight_drift_ftid_or_keep_it_velocity_abuse=True
+            )
+        )
+        self.assertEqual(wgt["status_code"], 403)
+        self.assertEqual(
+            wgt["decision"],
+            "CARRIER_HUB_WEIGHT_DRIFT_FTID_OR_KEEP_IT_VELOCITY_VETO",
+        )
+
+        led = evaluate_cross_border_cs_rma_940th_svg_policy(
+            CrossBorderCsRma940thSvgPolicyInput(
+                bonus_exchange_credit_fiat_cashout_arbitrage=True
+            )
+        )
+        self.assertEqual(led["status_code"], 451)
+        self.assertEqual(
+            led["decision"],
+            "BONUS_EXCHANGE_CREDIT_FIAT_CASHOUT_ARBITRAGE_BREACH",
+        )
+
+        optim = evaluate_cross_border_cs_rma_940th_svg_policy(
+            CrossBorderCsRma940thSvgPolicyInput(
+                quarterly_wms_pick_race_ftid_and_bonus_cashout_pool_usd=490000.0,
+                sync_wms_hold_hub_scale_gate_and_dual_ledger_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_cs_rma_940th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-cs-rma-940th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg940" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr940" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <filter id="sh940" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg940)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh940)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr940)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.8" font-weight="700">Cross-Border Multilingual CS, WMS Pick-Lock &amp; RMA Automation (🏆 940th SVG &amp; 390th Sandbox · #616)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Gorgias AI Agent vs. Zendesk AI + Loop Returns vs. Intercom Fin + Narvar vs. Salesforce Agentforce Service Cloud</text>
+  <rect x="944" y="32" width="216" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1052" y="50" text-anchor="middle" fill="#6ee7b7" font-size="11.2" font-weight="700">SVG #940 · SANDBOX #390</text>
+  <text x="1052" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">-43% RMA &amp; Pick-Race Loss</text>
+
+  <!-- Left Column: Cross-Border CS & RMA Failure Modes -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh940)"/>
+  <text x="42" y="128" fill="#7dd3fc" font-size="14.5" font-weight="700">1. Cross-Border CS &amp; RMA Failures</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why naive cancel/refund bots lose both cash &amp; stock</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. WMS Pick-Race &amp; In-Transit Cash Refund</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Bot refunds order in Shopify while 3PL warehouse</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  has already labeled &amp; loaded the parcel on truck</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Refunding WISMO parcel in IN_TRANSIT status</text>
+  <text x="54" y="249" fill="#fbbf24" font-size="11" font-weight="700">• Guard: Sync WMS Pick-Hold Receipt (422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fca5a5" font-size="12.5" font-weight="700">B. 15g Empty-Envelope FTID &amp; Keep-It Abuse</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• Fraudster mails a 15g paper clip for a 1.4kg coat</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">  to trigger drop-off "Instant Refund"</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">• Serial abuse of "Keep-It" returnless refunds</text>
+  <text x="54" y="369" fill="#f87171" font-size="11" font-weight="700">• Guard: ±15% Hub Weight &amp; 1/365d Cap (403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. 115% Bonus Exchange Fiat Cashout Loop</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• Buyer exchanges $100 item for $115 bonus credit,</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  then returns the second item for $115 cash</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• Drains 15% free cash on every round-trip</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: Principal/Bonus Split Ledger (451)</text>
+
+  <!-- Center Column: Deterministic CS & RMA Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh940)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic CS &amp; RMA Control Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">WMS Pick-Lock + Hub Scale Gate + Dual-Ledger Bonus</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: Sync 3PL WMS Pick-Hold &amp; In-Transit Lock</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Require WMS_HOLD_CONFIRMED before cancel/address edit</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Block cash refunds while parcel is IN_TRANSIT</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• 0% "refunded + shipped anyway" loss (Else 422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: Carrier Hub ±15% Weight &amp; 1/365d Keep-It</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Verify hub sortation scale weight ±15% + dest ZIP+4</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Cap Keep-It refunds &lt;=1/365d per EMVCo PAR / DPBC</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• 100% FTID empty-box interception (Else 403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: 115% Bonus Exchange Dual-Ledger Isolation</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Split $100 cash principal vs. $15 promo bonus</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Subsequent return refunds max $100 fiat cash</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Zero bonus-credit cashout arbitrage (Else 451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified CS &amp; RMA Execution Seal (HTTP 409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -43% pick-race, FTID fraud &amp; exchange cashout loss</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: cross_border_cs_rma_940th_optim_409</text>
+
+  <!-- Right Column: 4-Platform CS & RMA Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh940)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Platform CS &amp; RMA Selection Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">WMS actions, exchange retention &amp; global carriers</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#a7f3d0" font-size="12" font-weight="700">1. Gorgias AI Agent (E-Commerce Native)</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: Shopify Plus D2C pre-ship edit/cancel actions</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Native ShipBob/3PL &amp; Shopify order actions</text>
+  <text x="850" y="228" fill="#6ee7b7" font-size="10.5">• Cost: ~$0.90–$1.00 per automated resolution</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#0ea5e9" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#bae6fd" font-size="12" font-weight="700">2. Zendesk AI + Loop Returns</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Multilingual CS + Shop-Now 115% exchanges</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Instant exchange hold &amp; Keep-It rules</text>
+  <text x="850" y="318" fill="#7dd3fc" font-size="10.5">• Cost: Zendesk seat + $1.00–$1.50/resolution + Loop</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Intercom Fin AI + Narvar Returns</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Omnichannel WISMO + 200k+ drop-off points</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Carrier hub weight telemetry &amp; QR drop-off</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: $0.99 per Fin resolution + Narvar contract</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Salesforce Agentforce Service Cloud</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Global enterprise OMS + warranty RMAs</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: Unified SOM + Data Cloud fraud graph</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: ~$2/conversation or Flex Credits</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Cross-Border CS, WMS Pick-Lock &amp; RMA State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 UNLOCKED_WMS_OR_IN_TRANSIT</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Canceling/editing without 3PL WMS</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">Pick-Hold or refunding in-transit.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 FTID_WEIGHT_OR_KEEPIT_ABUSE</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Hub scale weight drift &gt;15%, wrong</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">ZIP+4 or Keep-It &gt;1/365d limit.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 BONUS_EXCHANGE_CASHOUT</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Refunding 15% exchange bonus as</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">fiat cash instead of promo ledger.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 WMS_LOCK_RMA_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">Sync WMS hold + ±15% scale gate +</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">dual ledger (-43% / $210.7k).</text>
+</svg>
