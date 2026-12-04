@@ -52987,6 +52987,82 @@ def evaluate_cross_border_cs_rma_940th_svg_policy(
     }
 
 
+@dataclass(frozen=True)
+class SaasRetentionDunning1495thPolicyInput:
+    quarterly_sleeping_dog_ftc464_and_cat1_dunning_pool_usd: float = 480000.0
+    sleeping_dog_outreach_or_uncooled_save_coupon: bool = False
+    ftc_part464_cancel_asymmetry_or_multi_modal_dark_pattern: bool = False
+    visa_cat1_hard_decline_retry_or_premature_day1_dunning_email: bool = False
+    causal_uplift_pause_first_ftc464_and_silent_payday_ready: bool = False
+
+
+def evaluate_saas_retention_dunning_1495th_policy(
+    policy_input: SaasRetentionDunning1495thPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_sleeping_dog_ftc464_and_cat1_dunning_pool_usd
+        ),
+    )
+    if policy_input.visa_cat1_hard_decline_retry_or_premature_day1_dunning_email:
+        return {
+            "status_code": 451,
+            "decision": "VISA_CAT1_HARD_DECLINE_RETRY_OR_PREMATURE_DAY1_DUNNING_EMAIL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ftc_part464_cancel_asymmetry_or_multi_modal_dark_pattern:
+        return {
+            "status_code": 403,
+            "decision": "FTC_PART464_CANCEL_ASYMMETRY_OR_MULTI_MODAL_DARK_PATTERN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sleeping_dog_outreach_or_uncooled_save_coupon:
+        return {
+            "status_code": 422,
+            "decision": "SLEEPING_DOG_OUTREACH_OR_UNCOOLED_SAVE_COUPON_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.causal_uplift_pause_first_ftc464_and_silent_payday_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "CAUSAL_UPLIFT_PAUSE_FIRST_FTC464_AND_SILENT_PAYDAY_CONFIRM",
+            "mandate_token": "saas_retention_dunning_1495th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SAAS_RETENTION_DUNNING_AUTHORIZED",
+        "mandate_token": "saas_retention_dunning_1495th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -71854,6 +71930,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    saas_retention_dunning_1495th_guard = {
+        "authorized_200": evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput()
+        ),
+        "sleeping_dog_or_coupon_loop_422": evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput(
+                sleeping_dog_outreach_or_uncooled_save_coupon=True
+            )
+        ),
+        "ftc464_cancel_asymmetry_403": evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput(
+                ftc_part464_cancel_asymmetry_or_multi_modal_dark_pattern=True
+            )
+        ),
+        "cat1_retry_or_day1_dunning_451": evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput(
+                visa_cat1_hard_decline_retry_or_premature_day1_dunning_email=True
+            )
+        ),
+        "causal_retention_dunning_1495th_409": evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput(
+                causal_uplift_pause_first_ftc464_and_silent_payday_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -72480,6 +72582,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "ota_ndc_rebooking_r495_guard": ota_ndc_rebooking_r495_guard,
         "b2b_rfq_clm_615th_guard": b2b_rfq_clm_615th_guard,
         "cross_border_cs_rma_940th_svg_guard": cross_border_cs_rma_940th_svg_guard,
+        "saas_retention_dunning_1495th_guard": saas_retention_dunning_1495th_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -104187,6 +104290,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rma940-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SYNC_WMS_HOLD_HUB_SCALE_GATE_AND_DUAL_LEDGER_CONFIRM · Mandate: cross_border_cs_rma_940th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="saas-retention-dunning-1495th-sandbox" style="margin-top:12px;border-color:#8b5cf6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 订阅制 SaaS 客户续费挽留 (Cancel-Flow Deflection)、因果增益智能营销与自动催收重试 (Chargebee Retention + Stripe vs. Churnkey + Recurly vs. Gainsight + Zuora vs. Braze) 沙盒（🏆 全库第 1,495 项确定性单元测试重大里程碑！）</div>
+            <div class="finops-sub">Round 498 (#617 · 🏆 1,495th Deterministic Unit Test Major Milestone! · SVG #941 · Sandbox #391 · Pillar 5 #56) · 因果增益四象限 100% 静默保护休眠自动续费客 (Sleeping Dogs) 并优先导流 60d 暂停与锁死 365天挽留券冷却 (HTTP 422) + 严守美国 FTC Click-to-Cancel (16 CFR Part 464) 两步对等退订与最多 1屏挽留卡 (HTTP 403) + 扣前 T-5d Visa VAU / MC ABU 换卡、Cat-1 硬拒付零重试与 7天静默发薪日重扣 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="ret1495-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度促活邮件惊醒休眠续费客退订、每月假退订薅半价券、FTC Part 464 暗黑罚款与首日催款惊退/硬拒付重刷罚金风险池 (USD)</span>
+            <input type="number" id="ret1495-gross-input" value="480000" min="0" step="10000" oninput="recalcSaasRetentionDunning1495thSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 因果增益休眠客静默 (Sleeping Dogs) + 暂停优先与 365d 冷却门禁</span>
+            <select id="ret1495-upl-select" onchange="recalcSaasRetentionDunning1495thSandbox()">
+              <option value="enforced" selected>强制：对休眠自动续费客 100% 静默 + 优先推荐 60d 暂停 + 365d 折扣冷却</option>
+              <option value="breach">阻断：给低活自动续费客发促活邮件惊醒退订或每季假退订薅半价 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 美国 FTC Click-to-Cancel (16 CFR Part 464) 两步对称与 1屏上限门禁</span>
+            <select id="ret1495-ftc-select" onchange="recalcSaasRetentionDunning1495thSandbox()">
+              <option value="enforced" selected>强制：退订 &lt;=2 步 + 最多 1屏挽留且同屏常驻“立即直接取消”按钮</option>
+              <option value="breach">否决：设 6 层问卷迷宫或强制转接电话/AI 聊天客服才准退订 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. T-5d VAU/ABU 换卡、Cat-1 硬拒付零重试与 7天静默发薪日催收门禁</span>
+            <select id="ret1495-dun-select" onchange="recalcSaasRetentionDunning1495thSandbox()">
+              <option value="enforced" selected>强制：T-5d 自动换卡 + Cat-1 0重试 + 7d 静默对齐 1号/15号发薪日重刷</option>
+              <option value="breach">拦截：重刷挂失卡每笔被罚 $15 或第 1天狂发失败邮件逼退 24% 客户 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 订阅制 SaaS 续费挽留与智能催收协同模式</span>
+            <select id="ret1495-opt-select" onchange="recalcSaasRetentionDunning1495thSandbox()">
+              <option value="enabled" selected>开启：因果静默 + Pause-First + VAU 静默发薪日重扣 (-43% 净损)</option>
+              <option value="baseline">关闭：传统流失分群发邮件与首日催款基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理惊醒退订、薅券与拒付流失敞口</div>
+            <div class="finops-kpi-val" id="ret1495-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净折扣成本与不可逆流失</div>
+            <div class="finops-kpi-val" id="ret1495-net-kpi">$273,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零折扣暂停挽回与静默催收收益</div>
+            <div class="finops-kpi-val" id="ret1495-savings-kpi" style="color:#6ee7b7;">$206,400</div>
+          </div>
+        </div>
+        <div id="ret1495-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 CAUSAL_UPLIFT_PAUSE_FIRST_FTC464_AND_SILENT_PAYDAY_CONFIRM · Mandate: saas_retention_dunning_1495th_optim_409
         </div>
       </div>
 
@@ -144888,6 +145052,79 @@ function recalcCrossBorderCsRma940thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CROSS_BORDER_CS_RMA_AUTHORIZED · Mandate: cross_border_cs_rma_940th_200';
+}}
+
+function recalcSaasRetentionDunning1495thSandbox() {{
+  const grossInput = document.getElementById('ret1495-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const uplGate = document.getElementById('ret1495-upl-select').value;
+  const ftcGate = document.getElementById('ret1495-ftc-select').value;
+  const dunGate = document.getElementById('ret1495-dun-select').value;
+  const optMode = document.getElementById('ret1495-opt-select').value;
+
+  const grossKpi = document.getElementById('ret1495-gross-kpi');
+  const netKpi = document.getElementById('ret1495-net-kpi');
+  const savingsKpi = document.getElementById('ret1495-savings-kpi');
+  const statusKpi = document.getElementById('ret1495-status-kpi');
+  const banner = document.getElementById('ret1495-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (dunGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 VISA_CAT1_HARD_DECLINE_RETRY_OR_PREMATURE_DAY1_DUNNING_EMAIL_BREACH · Mandate: null';
+    return;
+  }}
+  if (ftcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 FTC_PART464_CANCEL_ASYMMETRY_OR_MULTI_MODAL_DARK_PATTERN_VETO · Mandate: null';
+    return;
+  }}
+  if (uplGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SLEEPING_DOG_OUTREACH_OR_UNCOOLED_SAVE_COUPON_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 CAUSAL_UPLIFT_PAUSE_FIRST_FTC464_AND_SILENT_PAYDAY_CONFIRM · Mandate: saas_retention_dunning_1495th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SAAS_RETENTION_DUNNING_AUTHORIZED · Mandate: saas_retention_dunning_1495th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

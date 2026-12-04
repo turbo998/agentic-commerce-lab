@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg941" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr941" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="sh941" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg941)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh941)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr941)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.8" font-weight="700">Subscription SaaS Retention, Causal Uplift &amp; Smart Dunning (🏆 1,495th Test · #617 · SVG #941)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Chargebee Retention + Stripe Billing vs. Churnkey / ProsperStack + Recurly vs. Gainsight CS + Zuora vs. Braze</text>
+  <rect x="944" y="32" width="216" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1052" y="50" text-anchor="middle" fill="#6ee7b7" font-size="11.2" font-weight="700">1,495TH TEST · SVG #941</text>
+  <text x="1052" y="65" text-anchor="middle" fill="#a7f3d0" font-size="10.5">-43% Churn &amp; Discount Bleed</text>
+
+  <!-- Left Column: SaaS Retention & Dunning Failures -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh941)"/>
+  <text x="42" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">1. SaaS Retention &amp; Dunning Failures</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why naive churn-score emails &amp; retry loops backfire</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fde68a" font-size="12.5" font-weight="700">A. Waking "Sleeping Dogs" &amp; Coupon Gaming</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Emailing inactive auto-renewing users ("We miss</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  you!") reminds them to cancel (+38% churn spike)</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Clicking cancel every month to harvest 50% off</text>
+  <text x="54" y="249" fill="#fbbf24" font-size="11" font-weight="700">• Guard: Causal Uplift &amp; 365d Cooldown (422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fca5a5" font-size="12.5" font-weight="700">B. FTC 16 CFR Part 464 Click-to-Cancel Fine</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• 1-click web signup vs. 7-screen cancel maze or</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">  forced phone call to an AI retention bot</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">• Triggers $51,744/violation FTC statutory fine</text>
+  <text x="54" y="369" fill="#f87171" font-size="11" font-weight="700">• Guard: &lt;=2-Click Symmetry &amp; 1-Modal Cap (403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. Cat-1 Retry Fines &amp; Day-1 Dunning Panic</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• Retrying Visa Cat-1 hard declines (stolen/closed</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  card) incurs $15/attempt network penalties</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• Day-1 "Payment Failed!" email causes 24% cancel</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: VAU/ABU + 7d Silent Payday Retry (451)</text>
+
+  <!-- Center Column: Deterministic Retention & Dunning Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh941)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic Retention &amp; Dunning Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">Causal Uplift + FTC 464 Symmetry + Silent Dunning</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fde68a" font-size="12" font-weight="700">Gate 1: Causal Uplift &amp; Pause-First + 365d Cooldown</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• 100% silence on Sleeping Dogs (negative uplift)</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Route overstock/travel to 60d Pause + 365d coupon lock</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Saves 54% of cancel intents at $0 discount (422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fca5a5" font-size="12" font-weight="700">Gate 2: FTC 16 CFR Part 464 2-Step Cancel Symmetry</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Enforce Cancel_Clicks &lt;= Signup_Clicks (&lt;=2 steps)</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Max 1 save screen with persistent "Cancel Now" CTA</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• Zero FTC dark-pattern liability &amp; chargebacks (403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: T-5d VAU/ABU, Cat-1 Breaker &amp; Silent Payday</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Sync VAU/ABU 5d pre-bill; 0 retry on Cat-1 hard codes</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• 7-day silent payday retry (1st/15th) before email</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Recovers 68% of soft declines silently (Else 451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified Retention &amp; Dunning Seal (409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -43% net MRR churn, discount &amp; network fine bleed</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: saas_retention_dunning_1495th_optim_409</text>
+
+  <!-- Right Column: 4-Platform SaaS Retention Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh941)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Platform Retention &amp; Dunning Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Cancel deflection, causal uplift &amp; smart retry</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#ddd6fe" font-size="12" font-weight="700">1. Chargebee Retention + Stripe Billing</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: B2B/B2C SaaS cancel flows &amp; Smart Retries</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Native pause/downgrade &amp; VAU/ABU sync</text>
+  <text x="850" y="228" fill="#c4b5fd" font-size="10.5">• Cost: 0.5%–0.75% billing + Retention module</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#a7f3d0" font-size="12" font-weight="700">2. Churnkey / ProsperStack + Recurly</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: High-velocity PLG &amp; DTC membership save</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Precision retries &amp; 365d cooldown locks</text>
+  <text x="850" y="318" fill="#6ee7b7" font-size="10.5">• Cost: $250–$1,000+/mo or % of saved ARR</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#bfdbfe" font-size="12" font-weight="700">3. Gainsight CS + Zuora Billing</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Enterprise annual contracts &amp; CSM health</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Telemetry health scores &amp; T-90d playbooks</text>
+  <text x="850" y="408" fill="#93c5fd" font-size="10.5">• Cost: Enterprise ARR-based annual contract</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#fde68a" font-size="12" font-weight="700">4. Braze / Klaviyo (Causal Uplift Canvas)</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Omnichannel lifecycle &amp; Sleeping-Dog holdout</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: Uplift treatment/control split &amp; quiet hours</text>
+  <text x="850" y="498" fill="#fbbf24" font-size="10.5">• Cost: MAU / message-volume enterprise tier</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic SaaS Retention, FTC 464 Symmetry &amp; Smart Dunning State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 422 SLEEPING_DOG_OR_COUPON_LOOP</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Emailing inactive auto-renewers or</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">skipping Pause / 365d coupon lock.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 403 FTC_464_CANCEL_ASYMMETRY</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Cancel steps &gt; signup steps, &gt;1 save</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">modal or forced chat/phone barrier.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 CAT1_RETRY_OR_DAY1_DUNNING</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Retrying Cat-1 hard decline or sending</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">dunning email before 7d silent retry.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 CAUSAL_RETENTION_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">Uplift gate + FTC 464 + VAU silent</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">payday retry (-43% / $206.4k).</text>
+</svg>

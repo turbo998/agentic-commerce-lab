@@ -42320,6 +42320,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_retention_dunning_1495th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasRetentionDunning1495thPolicyInput,
+            evaluate_saas_retention_dunning_1495th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "saas_retention_dunning_1495th_200"
+        )
+
+        upl = evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput(
+                sleeping_dog_outreach_or_uncooled_save_coupon=True
+            )
+        )
+        self.assertEqual(upl["status_code"], 422)
+        self.assertEqual(
+            upl["decision"],
+            "SLEEPING_DOG_OUTREACH_OR_UNCOOLED_SAVE_COUPON_BREACH",
+        )
+
+        ftc = evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput(
+                ftc_part464_cancel_asymmetry_or_multi_modal_dark_pattern=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 403)
+        self.assertEqual(
+            ftc["decision"],
+            "FTC_PART464_CANCEL_ASYMMETRY_OR_MULTI_MODAL_DARK_PATTERN_VETO",
+        )
+
+        dun = evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput(
+                visa_cat1_hard_decline_retry_or_premature_day1_dunning_email=True
+            )
+        )
+        self.assertEqual(dun["status_code"], 451)
+        self.assertEqual(
+            dun["decision"],
+            "VISA_CAT1_HARD_DECLINE_RETRY_OR_PREMATURE_DAY1_DUNNING_EMAIL_BREACH",
+        )
+
+        optim = evaluate_saas_retention_dunning_1495th_policy(
+            SaasRetentionDunning1495thPolicyInput(
+                quarterly_sleeping_dog_ftc464_and_cat1_dunning_pool_usd=480000.0,
+                causal_uplift_pause_first_ftc464_and_silent_payday_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_retention_dunning_1495th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-retention-dunning-1495th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
