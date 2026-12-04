@@ -53725,6 +53725,82 @@ class SaasProcurement955thSvgPolicyInput:
     t120d_opt_out_45d_scim_harvest_and_5pct_uplift_cap_ready: bool = False
 
 
+@dataclass(frozen=True)
+class B2bSaasPls1510thTestPolicyInput:
+    quarterly_double_billing_freemail_cac_and_commission_poach_pool_usd: float = 470000.0
+    freemail_pql_noise_or_unclustered_domain_pqa_breach: bool = False
+    active_self_serve_card_double_billing_or_uncredited_proration: bool = False
+    self_serve_arr_commission_poaching_or_unverified_dns_txt_claim: bool = False
+    duns_pqa_rollup_atomic_card_proration_and_dns_txt_ready: bool = False
+
+
+def evaluate_b2b_saas_pls_1510th_test_policy(
+    policy_input: B2bSaasPls1510thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_double_billing_freemail_cac_and_commission_poach_pool_usd
+        ),
+    )
+    if policy_input.self_serve_arr_commission_poaching_or_unverified_dns_txt_claim:
+        return {
+            "status_code": 451,
+            "decision": "SELF_SERVE_ARR_COMMISSION_POACHING_OR_UNVERIFIED_DNS_TXT_CLAIM_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.active_self_serve_card_double_billing_or_uncredited_proration:
+        return {
+            "status_code": 403,
+            "decision": "ACTIVE_SELF_SERVE_CARD_DOUBLE_BILLING_OR_UNCREDITED_PRORATION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.freemail_pql_noise_or_unclustered_domain_pqa_breach:
+        return {
+            "status_code": 422,
+            "decision": "FREEMAIL_PQL_NOISE_OR_UNCLUSTERED_DOMAIN_PQA_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.duns_pqa_rollup_atomic_card_proration_and_dns_txt_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DUNS_PQA_ROLLUP_ATOMIC_CARD_PRORATION_AND_DNS_TXT_CONFIRM",
+            "mandate_token": "b2b_saas_pls_1510th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SAAS_PLS_CUTOVER_AUTHORIZED",
+        "mandate_token": "b2b_saas_pls_1510th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_saas_procurement_955th_svg_policy(
     policy_input: SaasProcurement955thSvgPolicyInput,
 ) -> dict[str, Any]:
@@ -73384,6 +73460,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_saas_pls_1510th_test_guard = {
+        "authorized_200": evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput()
+        ),
+        "freemail_or_unclustered_pqa_422": evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput(
+                freemail_pql_noise_or_unclustered_domain_pqa_breach=True
+            )
+        ),
+        "card_and_po_double_billing_403": evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput(
+                active_self_serve_card_double_billing_or_uncredited_proration=True
+            )
+        ),
+        "commission_poach_or_no_dns_txt_451": evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput(
+                self_serve_arr_commission_poaching_or_unverified_dns_txt_claim=True
+            )
+        ),
+        "b2b_saas_pls_1510th_409": evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput(
+                duns_pqa_rollup_atomic_card_proration_and_dns_txt_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -74025,6 +74127,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "retail_dynamic_pricing_round510_guard": retail_dynamic_pricing_round510_guard,
         "retail_media_rmn_630th_guide_guard": retail_media_rmn_630th_guide_guard,
         "saas_procurement_955th_svg_guard": saas_procurement_955th_svg_guard,
+        "b2b_saas_pls_1510th_test_guard": b2b_saas_pls_1510th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -106647,6 +106750,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="sam955-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 T120D_OPT_OUT_45D_SCIM_HARVEST_AND_5PCT_UPLIFT_CAP_CONFIRM · Mandate: saas_procurement_955th_svg_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-saas-pls-1510th-test-sandbox" style="margin-top:12px;border-color:#8b5cf6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 B2B SaaS 产品驱动销售 (PLS)、企业域名聚合 PQA 与自助转对公按秒折算选型沙盒 (Pocus / Common Room vs. Stripe Billing + Salesforce vs. Zuora vs. WorkOS + Chargebee · 🏆 全库第 1,510 项单元测试重大里程碑！)</div>
+            <div class="finops-sub">针对大客户 6个散装信用卡空间未聚合漏跟、签完企业对公年框后底层员工信用卡仍继续月月自动扣款双倍收费、以及销售侵占存量自助 ARR 骗新签提成，执行 DUNS 域名聚合 (HTTP 422)、原子停卡按秒折算抵扣 (HTTP 403) 与净增 ARR 佣金锁/DNS TXT 验权 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="pls1510-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度签对公合同后漏关员工信用卡引发双倍扣费拒付、免费邮箱噪音浪费高薪 AE 成本与存量自助 ARR 被虚报新签佣金风险池 (USD)</span>
+            <input type="number" id="pls1510-gross-input" value="470000" min="0" step="10000" oninput="recalcB2bSaasPls1510thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 公共邮箱过滤与母公司 DUNS 跨工作区 PQA 聚合门禁</span>
+            <select id="pls1510-pqa-select" onchange="recalcB2bSaasPls1510thTestSandbox()">
+              <option value="enforced" selected>强制：剔除 gmail/edu 散户 + 按母公司 DUNS 聚合 &gt;=3空间/&gt;=15人 PQA</option>
+              <option value="breach">阻断：把免费邮箱学生派给大客户 AE 或漏掉同集团 6个散装空间 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 对公生效瞬间原子关停子空间信用卡与按秒折算抵扣门禁</span>
+            <select id="pls1510-cut-select" onchange="recalcB2bSaasPls1510thTestSandbox()">
+              <option value="enforced" selected>强制：原子停扣同域全部员工信用卡 + 剩余预付秒数直抵首期对公发票</option>
+              <option value="breach">否决：已收 $120k 企业对公款，但底下 6张员工信用卡仍在月月扣费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 存量自助基线剔除（仅按净增 ARR 发提成）与 DNS TXT 认领门禁</span>
+            <select id="pls1510-roe-select" onchange="recalcB2bSaasPls1510thTestSandbox()">
+              <option value="enforced" selected>强制：仅对 Net-New 扩展 ARR 计提佣金 + 强验 DNS TXT 才合并企业 SAML</option>
+              <option value="breach">拦截：销售直接把 $80k 存量自助流水改挂自己名下骗提成或无验权并账 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. B2B SaaS 数仓 PQA 引擎与混合计费按秒折算协同模式</span>
+            <select id="pls1510-opt-select" onchange="recalcB2bSaasPls1510thTestSandbox()">
+              <option value="enabled" selected>开启：DUNS PQA 聚合 + 原子停卡折算 + 净增佣金锁 (-44% 净损)</option>
+              <option value="baseline">关闭：传统单空间割裂建档与人工手动关停信用卡基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理双倍扣费、散户噪音与骗佣敞口</div>
+            <div class="finops-kpi-val" id="pls1510-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净销售转化与账单迁移成本</div>
+            <div class="finops-kpi-val" id="pls1510-net-kpi">$263,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零双倍扣费、提效 CAC 与防骗佣</div>
+            <div class="finops-kpi-val" id="pls1510-savings-kpi" style="color:#6ee7b7;">$206,800</div>
+          </div>
+        </div>
+        <div id="pls1510-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DUNS_PQA_ROLLUP_ATOMIC_CARD_PRORATION_AND_DNS_TXT_CONFIRM · Mandate: b2b_saas_pls_1510th_optim_409
         </div>
       </div>
 
@@ -148443,6 +148607,79 @@ function recalcSaasProcurement955thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SAAS_PROCUREMENT_SAM_AUTHORIZED · Mandate: saas_procurement_955th_svg_200';
+}}
+
+function recalcB2bSaasPls1510thTestSandbox() {{
+  const grossInput = document.getElementById('pls1510-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const pqaGate = document.getElementById('pls1510-pqa-select').value;
+  const cutGate = document.getElementById('pls1510-cut-select').value;
+  const roeGate = document.getElementById('pls1510-roe-select').value;
+  const optMode = document.getElementById('pls1510-opt-select').value;
+
+  const grossKpi = document.getElementById('pls1510-gross-kpi');
+  const netKpi = document.getElementById('pls1510-net-kpi');
+  const savingsKpi = document.getElementById('pls1510-savings-kpi');
+  const statusKpi = document.getElementById('pls1510-status-kpi');
+  const banner = document.getElementById('pls1510-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (roeGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SELF_SERVE_ARR_COMMISSION_POACHING_OR_UNVERIFIED_DNS_TXT_CLAIM_BREACH · Mandate: null';
+    return;
+  }}
+  if (cutGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ACTIVE_SELF_SERVE_CARD_DOUBLE_BILLING_OR_UNCREDITED_PRORATION_VETO · Mandate: null';
+    return;
+  }}
+  if (pqaGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FREEMAIL_PQL_NOISE_OR_UNCLUSTERED_DOMAIN_PQA_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DUNS_PQA_ROLLUP_ATOMIC_CARD_PRORATION_AND_DNS_TXT_CONFIRM · Mandate: b2b_saas_pls_1510th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SAAS_PLS_CUTOVER_AUTHORIZED · Mandate: b2b_saas_pls_1510th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

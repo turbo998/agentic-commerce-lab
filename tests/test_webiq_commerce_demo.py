@@ -43330,6 +43330,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_saas_pls_1510th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bSaasPls1510thTestPolicyInput,
+            evaluate_b2b_saas_pls_1510th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_saas_pls_1510th_200",
+        )
+
+        pqa = evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput(
+                freemail_pql_noise_or_unclustered_domain_pqa_breach=True
+            )
+        )
+        self.assertEqual(pqa["status_code"], 422)
+        self.assertEqual(
+            pqa["decision"],
+            "FREEMAIL_PQL_NOISE_OR_UNCLUSTERED_DOMAIN_PQA_BREACH",
+        )
+
+        cut = evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput(
+                active_self_serve_card_double_billing_or_uncredited_proration=True
+            )
+        )
+        self.assertEqual(cut["status_code"], 403)
+        self.assertEqual(
+            cut["decision"],
+            "ACTIVE_SELF_SERVE_CARD_DOUBLE_BILLING_OR_UNCREDITED_PRORATION_VETO",
+        )
+
+        roe = evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput(
+                self_serve_arr_commission_poaching_or_unverified_dns_txt_claim=True
+            )
+        )
+        self.assertEqual(roe["status_code"], 451)
+        self.assertEqual(
+            roe["decision"],
+            "SELF_SERVE_ARR_COMMISSION_POACHING_OR_UNVERIFIED_DNS_TXT_CLAIM_BREACH",
+        )
+
+        optim = evaluate_b2b_saas_pls_1510th_test_policy(
+            B2bSaasPls1510thTestPolicyInput(
+                quarterly_double_billing_freemail_cac_and_commission_poach_pool_usd=470000.0,
+                duns_pqa_rollup_atomic_card_proration_and_dns_txt_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 263200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_saas_pls_1510th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-saas-pls-1510th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
