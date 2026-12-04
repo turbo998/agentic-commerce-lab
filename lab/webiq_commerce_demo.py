@@ -53139,6 +53139,82 @@ def evaluate_b2b_ap_3way_match_r499_policy(
     }
 
 
+@dataclass(frozen=True)
+class MasterRound500FullstackPolicyInput:
+    quarterly_cross_plane_wrong_buy_pan_mit_and_erp_504_pool_usd: float = 800000.0
+    stale_grounding_or_cart_checkout_hash_drift: bool = False
+    raw_pan_plain_yes_or_unlinked_mit_3ds2_deadlock: bool = False
+    blind_erp_504_retry_or_unrouted_public_obo_breach: bool = False
+    six_plane_webiq_cart_fsm_five_rail_and_erp_saga_ready: bool = False
+
+
+def evaluate_master_round500_fullstack_policy(
+    policy_input: MasterRound500FullstackPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_cross_plane_wrong_buy_pan_mit_and_erp_504_pool_usd
+        ),
+    )
+    if policy_input.blind_erp_504_retry_or_unrouted_public_obo_breach:
+        return {
+            "status_code": 451,
+            "decision": "BLIND_ERP_504_RETRY_OR_UNROUTED_PUBLIC_OBO_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.raw_pan_plain_yes_or_unlinked_mit_3ds2_deadlock:
+        return {
+            "status_code": 403,
+            "decision": "RAW_PAN_PLAIN_YES_OR_UNLINKED_MIT_3DS2_DEADLOCK_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stale_grounding_or_cart_checkout_hash_drift:
+        return {
+            "status_code": 422,
+            "decision": "STALE_GROUNDING_OR_CART_CHECKOUT_HASH_DRIFT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.six_plane_webiq_cart_fsm_five_rail_and_erp_saga_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SIX_PLANE_WEBIQ_CART_FSM_FIVE_RAIL_AND_ERP_SAGA_CONFIRM",
+            "mandate_token": "master_round500_fullstack_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_MASTER_ROUND500_FULLSTACK_AUTHORIZED",
+        "mandate_token": "master_round500_fullstack_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -72058,6 +72134,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    master_round500_fullstack_guard = {
+        "authorized_200": evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput()
+        ),
+        "stale_grounding_or_hash_drift_422": evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput(
+                stale_grounding_or_cart_checkout_hash_drift=True
+            )
+        ),
+        "raw_pan_or_unlinked_mit_403": evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput(
+                raw_pan_plain_yes_or_unlinked_mit_3ds2_deadlock=True
+            )
+        ),
+        "blind_504_or_no_obo_451": evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput(
+                blind_erp_504_retry_or_unrouted_public_obo_breach=True
+            )
+        ),
+        "round500_fullstack_seal_409": evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput(
+                six_plane_webiq_cart_fsm_five_rail_and_erp_saga_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -72686,6 +72788,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_cs_rma_940th_svg_guard": cross_border_cs_rma_940th_svg_guard,
         "saas_retention_dunning_1495th_guard": saas_retention_dunning_1495th_guard,
         "b2b_ap_3way_match_r499_guard": b2b_ap_3way_match_r499_guard,
+        "master_round500_fullstack_guard": master_round500_fullstack_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -104515,6 +104618,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ap3w499-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SAP_MARM_BASE_UOM_READ_ONLY_VMF_AND_SUB4H_STP_CONFIRM · Mandate: b2b_ap_3way_match_r499_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="master-round500-fullstack-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 历史性第 500 轮企业智能体商业全栈参考架构与跨平台选型总纲 (Web IQ -&gt; 5-State Cart FSM -&gt; 5 Payment Rails -&gt; Foundry LangGraph + SAP Saga) 沙盒（🏆 历史性第 500 轮重大里程碑！）</div>
+            <div class="finops-sub">Round 500 (#619 · 🏆 Historic Round 500 Nightly Research Major Milestone! · SVG #943 · Sandbox #393 · Test #1,497 · Pillar 1 #57) · 85/12/3 双阶商业接地与结账前 /v3/browse 强验 14位 GTIN + 尺码 ATP 配合五态 Cart FSM (checkout_hash) 终结 54% 买错率 (HTTP 422) + 零明文 PAN 飞地 + 1店1受限子令牌 + 带外 W3C FIDO2 SPC 与 15位 CIT-to-MIT Trace 链 (HTTP 403) + 全链路透传 Entra ID OBO + Phi-4 SLM 80% 分流 + 四步跨 ERP 补偿 Saga (Simulate-&gt;Hold-&gt;回读 BSTKD-&gt;Capture / &lt;5s 0420) (HTTP 451) + 全栈净省 44% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="r500-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度跨平面未治理买错退货、Token 膨胀、多店串刷、凌晨 3DS2 死锁与 ERP 504 双倍发货综合风险池 (USD)</span>
+            <input type="number" id="r500-gross-input" value="800000" min="0" step="10000" oninput="recalcMasterRound500FullstackSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. Plane 2/3：85/12/3 实时 Web IQ 接地与五态 Cart FSM (checkout_hash) 门禁</span>
+            <select id="r500-gnd-select" onchange="recalcMasterRound500FullstackSandbox()">
+              <option value="enforced" selected>强制：/v3/browse 验 14位 GTIN + 剥离 0px DOM + 唤醒重验 checkout_hash</option>
+              <option value="breach">阻断：轻信缓存旧价、54% 缺货静默乱替或审批唤醒后价格跳变 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. Plane 4：零明文 PAN、1店1受限子令牌与 FIDO2 CIT-to-MIT 链门禁</span>
+            <select id="r500-pay-select" onchange="recalcMasterRound500FullstackSandbox()">
+              <option value="enforced" selected>强制：飞地注入 1店1子令牌 + 带外 FIDO2/SOD + 15位 CIT Trace ID 免密链</option>
+              <option value="breach">否决：明文 PAN 入模、多店共用令牌、纯文本 YES 或凌晨 3DS2 死锁 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. Plane 1/5/6：Entra OBO、Phi-4 SLM 分流与四步跨 ERP Saga 门禁</span>
+            <select id="r500-erp-select" onchange="recalcMasterRound500FullstackSandbox()">
+              <option value="enforced" selected>强制：Entra OBO RLS + SLM 拦 80% 闲聊 + 504 先回读 BSTKD 再落库</option>
+              <option value="breach">拦截：静态管理员密钥越权、公网烧穿会话包或 504 盲目重发双车货 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 第 500 轮六平面确定性受托控制架构总开关</span>
+            <select id="r500-opt-select" onchange="recalcMasterRound500FullstackSandbox()">
+              <option value="enabled" selected>开启：Round 500 六平面全栈受托控制面 (-44% 全栈 TCO)</option>
+              <option value="baseline">关闭：传统三层无状态 Web Agent 基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理跨平面资损、拒付与 Token 敞口</div>
+            <div class="finops-kpi-val" id="r500-gross-kpi">$800,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">六平面控制面介入后全栈净运营成本</div>
+            <div class="finops-kpi-val" id="r500-net-kpi">$448,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度全栈综合净省 (44% 跨层协同增益)</div>
+            <div class="finops-kpi-val" id="r500-savings-kpi" style="color:#6ee7b7;">$352,000</div>
+          </div>
+        </div>
+        <div id="r500-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SIX_PLANE_WEBIQ_CART_FSM_FIVE_RAIL_AND_ERP_SAGA_CONFIRM · Mandate: master_round500_fullstack_optim_409
         </div>
       </div>
 
@@ -145362,6 +145526,79 @@ function recalcB2bAp3WayMatchR499Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_AP_3WAY_MATCH_AUTHORIZED · Mandate: b2b_ap_3way_match_r499_200';
+}}
+
+function recalcMasterRound500FullstackSandbox() {{
+  const grossInput = document.getElementById('r500-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '800000'));
+  const gndGate = document.getElementById('r500-gnd-select').value;
+  const payGate = document.getElementById('r500-pay-select').value;
+  const erpGate = document.getElementById('r500-erp-select').value;
+  const optMode = document.getElementById('r500-opt-select').value;
+
+  const grossKpi = document.getElementById('r500-gross-kpi');
+  const netKpi = document.getElementById('r500-net-kpi');
+  const savingsKpi = document.getElementById('r500-savings-kpi');
+  const statusKpi = document.getElementById('r500-status-kpi');
+  const banner = document.getElementById('r500-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (erpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 BLIND_ERP_504_RETRY_OR_UNROUTED_PUBLIC_OBO_BREACH · Mandate: null';
+    return;
+  }}
+  if (payGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 RAW_PAN_PLAIN_YES_OR_UNLINKED_MIT_3DS2_DEADLOCK_VETO · Mandate: null';
+    return;
+  }}
+  if (gndGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STALE_GROUNDING_OR_CART_CHECKOUT_HASH_DRIFT_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SIX_PLANE_WEBIQ_CART_FSM_FIVE_RAIL_AND_ERP_SAGA_CONFIRM · Mandate: master_round500_fullstack_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_MASTER_ROUND500_FULLSTACK_AUTHORIZED · Mandate: master_round500_fullstack_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

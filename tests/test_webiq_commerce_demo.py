@@ -42454,6 +42454,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_master_round500_fullstack_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MasterRound500FullstackPolicyInput,
+            evaluate_master_round500_fullstack_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "master_round500_fullstack_200"
+        )
+
+        gnd = evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput(
+                stale_grounding_or_cart_checkout_hash_drift=True
+            )
+        )
+        self.assertEqual(gnd["status_code"], 422)
+        self.assertEqual(
+            gnd["decision"],
+            "STALE_GROUNDING_OR_CART_CHECKOUT_HASH_DRIFT_BREACH",
+        )
+
+        pay = evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput(
+                raw_pan_plain_yes_or_unlinked_mit_3ds2_deadlock=True
+            )
+        )
+        self.assertEqual(pay["status_code"], 403)
+        self.assertEqual(
+            pay["decision"],
+            "RAW_PAN_PLAIN_YES_OR_UNLINKED_MIT_3DS2_DEADLOCK_VETO",
+        )
+
+        erp = evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput(
+                blind_erp_504_retry_or_unrouted_public_obo_breach=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "BLIND_ERP_504_RETRY_OR_UNROUTED_PUBLIC_OBO_BREACH",
+        )
+
+        optim = evaluate_master_round500_fullstack_policy(
+            MasterRound500FullstackPolicyInput(
+                quarterly_cross_plane_wrong_buy_pan_mit_and_erp_504_pool_usd=800000.0,
+                six_plane_webiq_cart_fsm_five_rail_and_erp_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 352000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 448000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("master_round500_fullstack_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "master-round500-fullstack-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
