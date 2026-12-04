@@ -41985,6 +41985,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_e2e_cart_fsm_erp_saga_1490th_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            E2eCartFsmErpSaga1490thPolicyInput,
+            evaluate_e2e_cart_fsm_erp_saga_1490th_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_e2e_cart_fsm_erp_saga_1490th_policy(
+            E2eCartFsmErpSaga1490thPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "e2e_cart_fsm_erp_saga_1490th_200"
+        )
+
+        hsh = evaluate_e2e_cart_fsm_erp_saga_1490th_policy(
+            E2eCartFsmErpSaga1490thPolicyInput(
+                cart_checkout_hash_mismatch_or_silent_sku_substitution=True
+            )
+        )
+        self.assertEqual(hsh["status_code"], 422)
+        self.assertEqual(
+            hsh["decision"],
+            "CART_CHECKOUT_HASH_MISMATCH_OR_SILENT_SKU_SUBSTITUTION_BREACH",
+        )
+
+        hitl = evaluate_e2e_cart_fsm_erp_saga_1490th_policy(
+            E2eCartFsmErpSaga1490thPolicyInput(
+                in_chat_plaintext_yes_or_missing_fido2_sod_signature=True
+            )
+        )
+        self.assertEqual(hitl["status_code"], 403)
+        self.assertEqual(
+            hitl["decision"],
+            "IN_CHAT_PLAINTEXT_YES_OR_MISSING_FIDO2_SOD_SIGNATURE_VETO",
+        )
+
+        erp = evaluate_e2e_cart_fsm_erp_saga_1490th_policy(
+            E2eCartFsmErpSaga1490thPolicyInput(
+                blind_erp_504_retry_duplicate_order_or_pre_erp_capture=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "BLIND_ERP_504_RETRY_DUPLICATE_ORDER_OR_PRE_ERP_CAPTURE_BREACH",
+        )
+
+        optim = evaluate_e2e_cart_fsm_erp_saga_1490th_policy(
+            E2eCartFsmErpSaga1490thPolicyInput(
+                quarterly_wrong_sku_plaintext_yes_and_504_duplicate_pool_usd=540000.0,
+                five_state_cart_fsm_fido2_sod_and_4step_erp_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 232200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 307800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("e2e_cart_fsm_erp_saga_1490th_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "e2e-cart-fsm-erp-saga-1490th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

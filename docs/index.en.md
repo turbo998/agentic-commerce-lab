@@ -2,11 +2,11 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`611` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`612` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
-- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (55 guides)](#platform-grounding)
+- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (56 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (73 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (222 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (135 guides)](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (55 Guides)
+## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (56 Guides)
 
 > Platform selection (Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify), real-time search grounding (Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl), catalog feed barriers, A2UI isolation, and Web Bot Auth vs WAF governance.
 
@@ -79,6 +79,7 @@
 | 53 | **🏆 E-Commerce Trusted Agent Identity, `RFC 9421` Web Bot Auth & `Visa TAP` Dual-Lane Edge Governance Agent (`Cloudflare Web Bot Auth` vs. `Visa Trusted Agent Protocol (TAP)` vs. `Akamai / DataDome` vs. `OAuth2 DPoP` · 🏆 1,480th Deterministic Unit Test Major Milestone!), `<2ms` CDN Edge `RFC 9421 (Ed25519)` `.well-known` JWKS Verification (`0%` False CAPTCHA Blocks), Mandatory `RFC 9530 Content-Digest (SHA-256)` + `<=300s Nonce` Anti-Replay & Dual-Lane Edge Routing (`CDN Cache` for Crawlers vs. `Origin Checkout VIP` for `Visa TAP` Buyer-Attested Agents) (`-43%` Cost) FAQ** | [English](trusted-agent-identity-rfc9421-visa-tap-cloudflare-1480th-test-faq.en.md) · [中文](trusted-agent-identity-rfc9421-visa-tap-cloudflare-1480th-test-faq.md) |
 | 54 | **🏆 Real-Time Commercial Search & Web Grounding 5-Engine Selection Playbook (`Microsoft Bing Grounding / Web IQ` vs. `Perplexity Sonar API` vs. `Tavily` vs. `Exa` vs. `Firecrawl / Browser-Use` · 🏆 610th Bilingual SA Decision Guide Major Milestone!), Pre-Commit `/v3/browse` `liveCrawlSucceeded + 14-Digit GTIN + NewCondition` Locks (`0%` `$29` Accessory Spoof), Pre-Context Edge `0px DOM` Sanitization + `20-Char LEI / datePublished` Authority Gates & `85/12/3` Token Funnels (`7.1x` Cut) + `W3C TDMRep` Compliance (`-43%` Cost) FAQ** | [English](commercial-web-grounding-five-engines-webiq-sonar-tavily-exa-firecrawl-610th-guide-faq.en.md) · [中文](commercial-web-grounding-five-engines-webiq-sonar-tavily-exa-firecrawl-610th-guide-faq.md) |
 | 55 | **🏆 Commercial Agent Build-Path & 4-Platform Orchestration Selection Playbook (`Microsoft Copilot Studio + Dynamics 365` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 935th SVG & 385th Sandbox Dual Major Milestone!), End-to-End `Entra ID OBO` `RLS` Propagation + `Power Platform DLP` Isolation, "Front-Store / Back-Factory" `MCP` Offload to Durable `Foundry LangGraph` Compensating `Sagas` (`0%` `HTTP 504` Dirty Write) & Edge `Semantic Cache + Foundry Phi-4 SLM` `80%` Public Traffic Deflection (`-43%` Cost) FAQ** | [English](commercial-agent-platform-build-path-copilot-studio-foundry-935th-svg-faq.en.md) · [中文](commercial-agent-platform-build-path-copilot-studio-foundry-935th-svg-faq.md) |
+| 56 | **🏆 End-to-End Commercial Agent Architecture: 5-State `Cart FSM & checkout_hash`, Out-of-Band Tiered `HITL (W3C FIDO2 SPC / Entra SOD)` & Cross-ERP (`Shopify Plus / Dynamics 365 / SAP S/4HANA / Salesforce`) Idempotent Order & Compensating `Saga` Selection (🏆 1,490th Deterministic Unit Test Major Milestone!), Resume-Time `SHA-256 checkout_hash + Quote TTL` Re-Verification (`0%` Wrong-Buy Rate), Ban on In-Chat Plaintext `"YES"` (`FIDO2 SPC + Entra SOD` Dual Control) & 4-Step `Simulate -> Pre-Auth -> BSTKD Read-Before-Retry -> Capture / <5s 0420` Sagas (`-43%` Cost) FAQ** | [English](e2e-cart-fsm-tiered-hitl-erp-saga-1490th-test-faq.en.md) · [中文](e2e-cart-fsm-tiered-hitl-erp-saga-1490th-test-faq.md) |
 
 <a id="payments-mandates"></a>
 ## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (73 Guides)
