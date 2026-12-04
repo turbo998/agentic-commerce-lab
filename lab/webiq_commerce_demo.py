@@ -53761,6 +53761,82 @@ class OtelPciGdpr635thGuidePolicyInput:
     sub_5ms_luhn_scrub_per_user_kek_shred_and_tail_sampler_ready: bool = False
 
 
+@dataclass(frozen=True)
+class GroceryQsr960thSvgPolicyInput:
+    quarterly_catch_weight_giveaway_allergen_sub_and_kds_spoilage_pool_usd: float = 500000.0
+    catch_weight_overflow_or_unverified_gs1_scale_barcode_breach: bool = False
+    allergen_dietary_violation_or_unapproved_sub_upcharge: bool = False
+    premature_kds_fire_or_mixed_temperature_tote_breach: bool = False
+    plus15_scale_auth_falcpa_sub_lock_and_kds_eta_sync_ready: bool = False
+
+
+def evaluate_grocery_qsr_960th_svg_policy(
+    policy_input: GroceryQsr960thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_catch_weight_giveaway_allergen_sub_and_kds_spoilage_pool_usd
+        ),
+    )
+    if policy_input.premature_kds_fire_or_mixed_temperature_tote_breach:
+        return {
+            "status_code": 451,
+            "decision": "PREMATURE_KDS_FIRE_OR_MIXED_TEMPERATURE_TOTE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.allergen_dietary_violation_or_unapproved_sub_upcharge:
+        return {
+            "status_code": 403,
+            "decision": "ALLERGEN_DIETARY_VIOLATION_OR_UNAPPROVED_SUB_UPCHARGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.catch_weight_overflow_or_unverified_gs1_scale_barcode_breach:
+        return {
+            "status_code": 422,
+            "decision": "CATCH_WEIGHT_OVERFLOW_OR_UNVERIFIED_GS1_SCALE_BARCODE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.plus15_scale_auth_falcpa_sub_lock_and_kds_eta_sync_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PLUS15_SCALE_AUTH_FALCPA_SUB_LOCK_AND_KDS_ETA_SYNC_CONFIRM",
+            "mandate_token": "grocery_qsr_960th_svg_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_GROCERY_QSR_CATCH_WEIGHT_AUTHORIZED",
+        "mandate_token": "grocery_qsr_960th_svg_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_otel_pci_gdpr_635th_guide_policy(
     policy_input: OtelPciGdpr635thGuidePolicyInput,
 ) -> dict[str, Any]:
@@ -73792,6 +73868,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    grocery_qsr_960th_svg_guard = {
+        "authorized_200": evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput()
+        ),
+        "catch_weight_overflow_or_no_gs1_422": evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput(
+                catch_weight_overflow_or_unverified_gs1_scale_barcode_breach=True
+            )
+        ),
+        "allergen_sub_or_price_hike_403": evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput(
+                allergen_dietary_violation_or_unapproved_sub_upcharge=True
+            )
+        ),
+        "premature_kds_or_mixed_temp_451": evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput(
+                premature_kds_fire_or_mixed_temperature_tote_breach=True
+            )
+        ),
+        "grocery_qsr_960th_svg_409": evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput(
+                plus15_scale_auth_falcpa_sub_lock_and_kds_eta_sync_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -74437,6 +74539,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_fx_75th_p6_guard": cross_border_fx_75th_p6_guard,
         "ecommerce_site_search_round515_guard": ecommerce_site_search_round515_guard,
         "otel_pci_gdpr_635th_guide_guard": otel_pci_gdpr_635th_guide_guard,
+        "grocery_qsr_960th_svg_guard": grocery_qsr_960th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -107303,6 +107406,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="otl635-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SUB_5MS_LUHN_SCRUB_PER_USER_KEK_SHRED_AND_TAIL_SAMPLER_CONFIRM · Mandate: otel_pci_gdpr_635th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="grocery-qsr-960th-svg-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 生鲜商超与餐饮即时零售称重预授权 (+15%)、过敏原安全替品与后厨 KDS 联动选型沙盒 (Instacart Carrot vs. Uber Direct / DoorDash Drive vs. Toast / Olo vs. RELEX + Stripe · 🏆 全库第 960 张 SVG 与第 410 个沙盒三重大里程碑！)</div>
+            <div class="finops-sub">针对鲜切牛排切多 120g 因精确预授权无法补扣白送损耗、AI 将缺货燕麦奶替换成杏仁奶触发坚果过敏或擅自加价、以及骑手距店 28分钟后厨提前做汉堡凉透退单，执行 +15% 称重预授权 + GS1 扫码 (HTTP 422)、FALCPA 过敏原锁 (HTTP 403) 与骑手 ETA KDS 点火 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="grc960-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度鲜肉水产称重切超无法补扣白送损耗、缺货乱换含过敏原或高价替品整单拒收、后厨过早制作凉透与冰淇淋冷热混装融化风险池 (USD)</span>
+            <input type="number" id="grc960-gross-input" value="500000" min="0" step="10000" oninput="recalcGroceryQsr960thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. MCC 5411 +15% 浮动预授权与电子秤 GS1 AI 3103 扫码实扣门禁</span>
+            <select id="grc960-wgt-select" onchange="recalcGroceryQsr960thSvgSandbox()">
+              <option value="enforced" selected>强制：称重品预授权 +15% + 强扫电子秤 GS1 克重码实扣 + &lt;5s 0420 退差</option>
+              <option value="breach">阻断：1kg 牛排实切 1.12kg 因无 +15% 缓冲白送 $3.60 或手输假重量 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. FDA FALCPA 九大过敏原与清真饮食位图互斥及替品不加价门禁</span>
+            <select id="grc960-alg-select" onchange="recalcGroceryQsr960thSvgSandbox()">
+              <option value="enforced" selected>强制：硬过滤九大过敏原/清真/纯素冲突 + 未确认高价替品按原价封顶</option>
+              <option value="breach">否决：给坚果过敏家庭替换杏仁奶或未经同意换大包装多扣买家 $4 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 骑手 GPS ETA &lt;= 制作时长 + 3分钟延迟点火与三温区分袋门禁</span>
+            <select id="grc960-kds-select" onchange="recalcGroceryQsr960thSvgSandbox()">
+              <option value="enforced" selected>强制：骑手距店 &lt;=Prep+3m 才触发 KDS 现炸 + 冷冻/冷藏/热食分袋扫码</option>
+              <option value="breach">拦截：骑手还在 28分钟外就炸好汉堡放凉或烤鸡与冰淇淋混装一袋 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 生鲜称重条码结算、过敏原知识图谱与实时骑手 KDS 协同模式</span>
+            <select id="grc960-opt-select" onchange="recalcGroceryQsr960thSvgSandbox()">
+              <option value="enabled" selected>开启：+15% 秤重实扣 + 过敏原锁 + 骑手 ETA 点火 (-43% 净损)</option>
+              <option value="baseline">关闭：传统标称定额预授权与付款即打单基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理称重白送、错替退单与凉透敞口</div>
+            <div class="finops-kpi-val" id="grc960-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净生鲜损耗与即时履约成本</div>
+            <div class="finops-kpi-val" id="grc960-net-kpi">$285,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零切多白送、防过敏与保热链</div>
+            <div class="finops-kpi-val" id="grc960-savings-kpi" style="color:#6ee7b7;">$215,000</div>
+          </div>
+        </div>
+        <div id="grc960-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PLUS15_SCALE_AUTH_FALCPA_SUB_LOCK_AND_KDS_ETA_SYNC_CONFIRM · Mandate: grocery_qsr_960th_svg_optim_409
         </div>
       </div>
 
@@ -149391,6 +149555,79 @@ function recalcOtelPciGdpr635thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OTEL_PCI_GDPR_OBSERVABILITY_AUTHORIZED · Mandate: otel_pci_gdpr_635th_200';
+}}
+
+function recalcGroceryQsr960thSvgSandbox() {{
+  const grossInput = document.getElementById('grc960-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const wgtGate = document.getElementById('grc960-wgt-select').value;
+  const algGate = document.getElementById('grc960-alg-select').value;
+  const kdsGate = document.getElementById('grc960-kds-select').value;
+  const optMode = document.getElementById('grc960-opt-select').value;
+
+  const grossKpi = document.getElementById('grc960-gross-kpi');
+  const netKpi = document.getElementById('grc960-net-kpi');
+  const savingsKpi = document.getElementById('grc960-savings-kpi');
+  const statusKpi = document.getElementById('grc960-status-kpi');
+  const banner = document.getElementById('grc960-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (kdsGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 PREMATURE_KDS_FIRE_OR_MIXED_TEMPERATURE_TOTE_BREACH · Mandate: null';
+    return;
+  }}
+  if (algGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ALLERGEN_DIETARY_VIOLATION_OR_UNAPPROVED_SUB_UPCHARGE_VETO · Mandate: null';
+    return;
+  }}
+  if (wgtGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 CATCH_WEIGHT_OVERFLOW_OR_UNVERIFIED_GS1_SCALE_BARCODE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PLUS15_SCALE_AUTH_FALCPA_SUB_LOCK_AND_KDS_ETA_SYNC_CONFIRM · Mandate: grocery_qsr_960th_svg_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_GROCERY_QSR_CATCH_WEIGHT_AUTHORIZED · Mandate: grocery_qsr_960th_svg_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

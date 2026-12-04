@@ -43602,6 +43602,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_grocery_qsr_960th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            GroceryQsr960thSvgPolicyInput,
+            evaluate_grocery_qsr_960th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "grocery_qsr_960th_svg_200",
+        )
+
+        wgt = evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput(
+                catch_weight_overflow_or_unverified_gs1_scale_barcode_breach=True
+            )
+        )
+        self.assertEqual(wgt["status_code"], 422)
+        self.assertEqual(
+            wgt["decision"],
+            "CATCH_WEIGHT_OVERFLOW_OR_UNVERIFIED_GS1_SCALE_BARCODE_BREACH",
+        )
+
+        alg = evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput(
+                allergen_dietary_violation_or_unapproved_sub_upcharge=True
+            )
+        )
+        self.assertEqual(alg["status_code"], 403)
+        self.assertEqual(
+            alg["decision"],
+            "ALLERGEN_DIETARY_VIOLATION_OR_UNAPPROVED_SUB_UPCHARGE_VETO",
+        )
+
+        kds = evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput(
+                premature_kds_fire_or_mixed_temperature_tote_breach=True
+            )
+        )
+        self.assertEqual(kds["status_code"], 451)
+        self.assertEqual(
+            kds["decision"],
+            "PREMATURE_KDS_FIRE_OR_MIXED_TEMPERATURE_TOTE_BREACH",
+        )
+
+        optim = evaluate_grocery_qsr_960th_svg_policy(
+            GroceryQsr960thSvgPolicyInput(
+                quarterly_catch_weight_giveaway_allergen_sub_and_kds_spoilage_pool_usd=500000.0,
+                plus15_scale_auth_falcpa_sub_lock_and_kds_eta_sync_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("grocery_qsr_960th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "grocery-qsr-960th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

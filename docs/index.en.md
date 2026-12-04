@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`635` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`636` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (58 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (74 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (229 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (230 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (140 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (58 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (76 guides)](#tax-fx-privacy-disputes)
@@ -166,7 +166,7 @@
 | 74 | **🏆 E-Commerce Checkout Buy-Now-Pay-Later (`BNPL`: `Affirm / Klarna / Afterpay`) & Enterprise B2B Trade-Credit Net-Terms (`Balance / Slope / Hokodo`) Orchestration Agent (`Affirm / Klarna` vs. `Balance / Slope / Hokodo` vs. `Stripe BNPL Orchestrator` vs. `Adyen` · 🏆 625th Bilingual SA Decision Guide Major Milestone!), Post-MDR Basket Contribution-Margin Floors (`>=15%`) + Anti-Bracketing `$0-Down` Vetoes, Isolated Host `A2UI WebView` `TILA/Reg Z` Borrower Handover + `D&B` Registered Warehouse Dock Locks & Unpaid-Principal-First Partial RMA Reduction (`/adjust_principal`) + `14d` Return-Scan Autopay Snooze (`-43%` Cost) FAQ** | [English](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-625th-guide-faq.en.md) · [中文](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-625th-guide-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (229 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (230 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -401,6 +401,7 @@
 | 227 | **🎁 Retail Loyalty Points Ledger, Promotional Coupon Stacking Shield & Anti-Arbitrage Agent (`Talon.One` vs. `Antavo / Eagle Eye AIR` vs. `Salesforce Loyalty Management` vs. `SessionM + TigerBeetle` · #628), 3-Bucket Exclusivity `DAG` + Per-SKU `Post_Promo_Net_Price >= Landed_COGS * 1.08` Floors & Campaign Budget Breakers, Return-Window `PENDING -> VESTED` Points Escrow + RMA Cash Refund Clawbacks & Checkout-Time Hamilton Line-Item Discount Proration + `ASC 606` Deferred Liability (`-44%` Bleed) FAQ** | [English](retail-loyalty-coupon-stacking-talon-one-antavo-tigerbeetle-round509-faq.en.md) · [中文](retail-loyalty-coupon-stacking-talon-one-antavo-tigerbeetle-round509-faq.md) |
 | 228 | **🏆 Retail Dynamic Repricing, Competitor Price-Match Grounding (`Microsoft Web IQ`) & Brand `MAP` (`Minimum Advertised Price`) Guardrail Agent (`Competera / PROS` vs. `Intelligence Node / Prisync + Web IQ` vs. `Feedvisor` vs. `Shopify Plus` · 🏆 Round 510 Major Milestone!), 4-Factor Competitor Offer Qualification (`GTIN-14 + 1P Authorized + In-Stock + Landed Price`) + `max(Landed_COGS * 1.12, Brand_MAP)` Floors, Zero-Screenshot-Trust Server-Side `Web IQ` Grounding + Net-Paid Delta Refunds & Immutable `EU Omnibus Art. 6a` 30-Day Lowest-Price Ledgers (`-43%` Loss) FAQ** | [English](retail-dynamic-pricing-map-guard-webiq-price-match-round510-faq.en.md) · [中文](retail-dynamic-pricing-map-guard-webiq-price-match-round510-faq.md) |
 | 229 | **🏆 Retail Media Network (`RMN`) Sponsored-Product Ad Bidding, Closed-Loop Causal `iROAS` Attribution & Inventory-Aware Suppression Agent (`Criteo Commerce Max` vs. `CitrusAd / Kevel` vs. `PromoteIQ (Microsoft)` vs. `Pacvue + Amazon AMC` · 🏆 630th Bilingual SA Decision Guide Major Milestone!), `<5s` Regional `ZIP ATP` & `Buy-Box` Auto-Pause + `Target_ROAS >= 1.15 / Margin_Pct` Floors, 10% Ghost-Ad Randomized Holdout `iROAS >= 1.8x` + Pre-Billing `MRC SIVT` Bot Scrubbing & Top-3 Semantic Relevance (`>=0.72`) + Signed `FTC / EU DSA Art. 26` `[Sponsored]` Disclosures (`-43%` Waste) FAQ** | [English](retail-media-network-rmn-sponsored-ads-iroas-630th-guide-faq.en.md) · [中文](retail-media-network-rmn-sponsored-ads-iroas-630th-guide-faq.md) |
+| 230 | **🏆 Grocery, QSR & Instant-Delivery Catch-Weight Pre-Auth (`+15% Buffer`), `GTIN` Allergen/Dietary Substitution & Cold-Chain `KDS` Dispatch Agent (`Instacart Carrot Platform` vs. `Uber Direct / DoorDash Drive` vs. `Toast / Olo` vs. `RELEX + Stripe` · 🏆 960th SVG, 410th Sandbox & 230th Pillar-3 Guide Triple Major Milestone!), `MCC 5411` `+15%` Catch-Weight Pre-Auth + `GS1 DataBar (AI 3103)` Exact-Gram Scale Capture + `<5s 0420` Release, `FDA FALCPA` 9-Allergen & Dietary Bitmask Locks + Unapproved Substitution Price Caps & Courier `GPS ETA <= Prep + 3m` `KDS` Fire-Delay + 3-Temp Tote Segregation (`-43%` Spoilage & Loss) FAQ** | [English](grocery-qsr-catch-weight-allergen-substitution-kds-960th-svg-faq.en.md) · [中文](grocery-qsr-catch-weight-allergen-substitution-kds-960th-svg-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (140 Guides)
