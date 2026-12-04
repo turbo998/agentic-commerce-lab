@@ -43670,6 +43670,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_sales_commission_1515th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SalesCommission1515thTestPolicyInput,
+            evaluate_sales_commission_1515th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "sales_commission_1515th_200",
+        )
+
+        vst = evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput(
+                uncollected_booking_100pct_payout_or_missing_discount_decel_breach=True
+            )
+        )
+        self.assertEqual(vst["status_code"], 422)
+        self.assertEqual(
+            vst["decision"],
+            "UNCOLLECTED_BOOKING_100PCT_PAYOUT_OR_MISSING_DISCOUNT_DECEL_BREACH",
+        )
+
+        cap = evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput(
+                multi_role_overlay_above_18pct_cap_or_unclawed_90d_churn=True
+            )
+        )
+        self.assertEqual(cap["status_code"], 403)
+        self.assertEqual(
+            cap["decision"],
+            "MULTI_ROLE_OVERLAY_ABOVE_18PCT_CAP_OR_UNCLAWED_90D_CHURN_VETO",
+        )
+
+        asc = evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput(
+                uncapitalized_asc340_40_or_missing_churn_impairment_breach=True
+            )
+        )
+        self.assertEqual(asc["status_code"], 451)
+        self.assertEqual(
+            asc["decision"],
+            "UNCAPITALIZED_ASC340_40_OR_MISSING_CHURN_IMPAIRMENT_BREACH",
+        )
+
+        optim = evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput(
+                quarterly_bad_debt_commission_overlay_stack_and_asc340_pool_usd=480000.0,
+                split_50_50_cash_vest_18pct_overlay_cap_and_asc340_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 201600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 278400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("sales_commission_1515th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "sales-commission-1515th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -53770,6 +53770,82 @@ class GroceryQsr960thSvgPolicyInput:
     plus15_scale_auth_falcpa_sub_lock_and_kds_eta_sync_ready: bool = False
 
 
+@dataclass(frozen=True)
+class SalesCommission1515thTestPolicyInput:
+    quarterly_bad_debt_commission_overlay_stack_and_asc340_pool_usd: float = 480000.0
+    uncollected_booking_100pct_payout_or_missing_discount_decel_breach: bool = False
+    multi_role_overlay_above_18pct_cap_or_unclawed_90d_churn: bool = False
+    uncapitalized_asc340_40_or_missing_churn_impairment_breach: bool = False
+    split_50_50_cash_vest_18pct_overlay_cap_and_asc340_ready: bool = False
+
+
+def evaluate_sales_commission_1515th_test_policy(
+    policy_input: SalesCommission1515thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_bad_debt_commission_overlay_stack_and_asc340_pool_usd
+        ),
+    )
+    if policy_input.uncapitalized_asc340_40_or_missing_churn_impairment_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNCAPITALIZED_ASC340_40_OR_MISSING_CHURN_IMPAIRMENT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.multi_role_overlay_above_18pct_cap_or_unclawed_90d_churn:
+        return {
+            "status_code": 403,
+            "decision": "MULTI_ROLE_OVERLAY_ABOVE_18PCT_CAP_OR_UNCLAWED_90D_CHURN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.uncollected_booking_100pct_payout_or_missing_discount_decel_breach:
+        return {
+            "status_code": 422,
+            "decision": "UNCOLLECTED_BOOKING_100PCT_PAYOUT_OR_MISSING_DISCOUNT_DECEL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.split_50_50_cash_vest_18pct_overlay_cap_and_asc340_ready:
+        savings = round(gross_pool * 0.42, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SPLIT_50_50_CASH_VEST_18PCT_OVERLAY_CAP_AND_ASC340_CONFIRM",
+            "mandate_token": "sales_commission_1515th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SALES_COMMISSION_ICM_AUTHORIZED",
+        "mandate_token": "sales_commission_1515th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_grocery_qsr_960th_svg_policy(
     policy_input: GroceryQsr960thSvgPolicyInput,
 ) -> dict[str, Any]:
@@ -73894,6 +73970,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    sales_commission_1515th_test_guard = {
+        "authorized_200": evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput()
+        ),
+        "unpaid_100pct_or_no_decel_422": evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput(
+                uncollected_booking_100pct_payout_or_missing_discount_decel_breach=True
+            )
+        ),
+        "overlay_over_18pct_or_churn_403": evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput(
+                multi_role_overlay_above_18pct_cap_or_unclawed_90d_churn=True
+            )
+        ),
+        "uncapitalized_asc340_451": evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput(
+                uncapitalized_asc340_40_or_missing_churn_impairment_breach=True
+            )
+        ),
+        "sales_commission_1515th_409": evaluate_sales_commission_1515th_test_policy(
+            SalesCommission1515thTestPolicyInput(
+                split_50_50_cash_vest_18pct_overlay_cap_and_asc340_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -74540,6 +74642,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "ecommerce_site_search_round515_guard": ecommerce_site_search_round515_guard,
         "otel_pci_gdpr_635th_guide_guard": otel_pci_gdpr_635th_guide_guard,
         "grocery_qsr_960th_svg_guard": grocery_qsr_960th_svg_guard,
+        "sales_commission_1515th_test_guard": sales_commission_1515th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -107467,6 +107570,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="grc960-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PLUS15_SCALE_AUTH_FALCPA_SUB_LOCK_AND_KDS_ETA_SYNC_CONFIRM · Mandate: grocery_qsr_960th_svg_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="sales-commission-1515th-test-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 销售佣金核算 (ICM)、50/50 实收回款解锁与 ASC 340-40 摊销选型沙盒 (Salesforce Spiff vs. CaptivateIQ vs. Xactly Incent vs. QuotaPath · 🏆 全库第 1,515 项单元测试重大里程碑！)</div>
+            <div class="finops-sub">针对销售季末打 45% 骨折价签坏账客户骗走 100% 提成、AE/SE/渠道/CSM 四角色叠加领走 34% ACV 佣金、以及手工 Excel 漏计 ASC 340-40 摊销，执行 50/50 实收回款解锁 + 折扣减速 (HTTP 422)、&lt;=18% 叠加封顶 + 90d 退订扣回 (HTTP 403) 与按日摊销 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="icm1515-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度未收到 ERP 货款即提前发放 100% 佣金沦为坏账、乱打折侵蚀毛利、多角色重复计提突破预算与 ASC 340-40 审计重述风险池 (USD)</span>
+            <input type="number" id="icm1515-gross-input" value="480000" min="0" step="10000" oninput="recalcSalesCommission1515thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 50% 签约 / 50% ERP 实收回款解锁与折扣减速器门禁</span>
+            <select id="icm1515-vst-select" onchange="recalcSalesCommission1515thTestSandbox()">
+              <option value="enforced" selected>强制：签约仅发 50% + ERP 实收全款才发尾款 + 折扣 &gt;20% 提成率减半</option>
+              <option value="breach">阻断：打 45% 骨折价签皮包公司当月领走 100% 提成后客户违约 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 多角色叠加总佣金 (&lt;=18% ACV) 封顶与 90天退订自动扣回门禁</span>
+            <select id="icm1515-cap-select" onchange="recalcSalesCommission1515thTestSandbox()">
+              <option value="enforced" selected>强制：AE+SE+渠道+CSM 总佣金 &lt;=18% ACV + 90天内退订自动负向扣回</option>
+              <option value="breach">否决：4个角色叠加领走 34% ACV 提成或客户第 60天退订不追回奖金 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. FASB ASC 340-40 合同级按日资本化摊销与流失减值门禁</span>
+            <select id="icm1515-asc-select" onchange="recalcSalesCommission1515thTestSandbox()">
+              <option value="enforced" selected>强制：增量佣金在 36-60个月按天直线摊销 + 客户流失当月冲销剩余资产</option>
+              <option value="breach">拦截：多年合同佣金当期一次性入账或客户退订后未冲销合同资产 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 企业销售激励管理 (ICM) 与 ERP 实收/总账摊销协同模式</span>
+            <select id="icm1515-opt-select" onchange="recalcSalesCommission1515thTestSandbox()">
+              <option value="enabled" selected>开启：50/50 实收解锁 + &lt;=18% 叠加封顶 + ASC 340-40 (-42% 净损)</option>
+              <option value="baseline">关闭：传统签约即发 100% 提成与手工 Excel 台账基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理坏账提成、骨折价与叠加超支敞口</div>
+            <div class="finops-kpi-val" id="icm1515-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净有效销售佣金与审计成本</div>
+            <div class="finops-kpi-val" id="icm1515-net-kpi">$278,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零坏账提成、保毛利与免重述</div>
+            <div class="finops-kpi-val" id="icm1515-savings-kpi" style="color:#6ee7b7;">$201,600</div>
+          </div>
+        </div>
+        <div id="icm1515-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SPLIT_50_50_CASH_VEST_18PCT_OVERLAY_CAP_AND_ASC340_CONFIRM · Mandate: sales_commission_1515th_optim_409
         </div>
       </div>
 
@@ -149628,6 +149792,79 @@ function recalcGroceryQsr960thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_GROCERY_QSR_CATCH_WEIGHT_AUTHORIZED · Mandate: grocery_qsr_960th_svg_200';
+}}
+
+function recalcSalesCommission1515thTestSandbox() {{
+  const grossInput = document.getElementById('icm1515-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const vstGate = document.getElementById('icm1515-vst-select').value;
+  const capGate = document.getElementById('icm1515-cap-select').value;
+  const ascGate = document.getElementById('icm1515-asc-select').value;
+  const optMode = document.getElementById('icm1515-opt-select').value;
+
+  const grossKpi = document.getElementById('icm1515-gross-kpi');
+  const netKpi = document.getElementById('icm1515-net-kpi');
+  const savingsKpi = document.getElementById('icm1515-savings-kpi');
+  const statusKpi = document.getElementById('icm1515-status-kpi');
+  const banner = document.getElementById('icm1515-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (ascGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNCAPITALIZED_ASC340_40_OR_MISSING_CHURN_IMPAIRMENT_BREACH · Mandate: null';
+    return;
+  }}
+  if (capGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 MULTI_ROLE_OVERLAY_ABOVE_18PCT_CAP_OR_UNCLAWED_90D_CHURN_VETO · Mandate: null';
+    return;
+  }}
+  if (vstGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNCOLLECTED_BOOKING_100PCT_PAYOUT_OR_MISSING_DISCOUNT_DECEL_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.42);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SPLIT_50_50_CASH_VEST_18PCT_OVERLAY_CAP_AND_ASC340_CONFIRM · Mandate: sales_commission_1515th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SALES_COMMISSION_ICM_AUTHORIZED · Mandate: sales_commission_1515th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

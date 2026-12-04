@@ -2,7 +2,7 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`636` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`637` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
@@ -10,7 +10,7 @@
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（74 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（230 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（140 篇）](#b2b-procurement-erp)
-- [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（58 篇）](#saas-finops-micropayments)
+- [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（59 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（76 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
 - [八、深度架构专题与行业趋势研究（`docs/research/`）](#deep-dive-research)
@@ -552,7 +552,7 @@
 | 140 | **🏆 企业 SaaS 采购治理、僵尸席位自动回收（`Zero-Login Seat Harvesting`）与续约涨幅封顶谈判 Copilot 选型对比（`Zylo / Productiv` vs. `Vendr / Tropic` vs. `ServiceNow SAM` vs. `Okta SCIM + Coupa` · 🏆 全库第 955 张 SVG、第 405 个策略沙盒与第四域第 140 篇三重大里程碑！）、打通 `ERP AP + 商务卡 MCC 5734 + SSO OAuth` 合并多部门重复订阅并在 `T-120天` 自动发出条件性不续约通知破除 `90天` 霸王锁、结合应用内编辑 API 自动回收 `>=45天` 零活跃席位并将只读看客降为 `$0 Viewer` 及锁死续约涨幅 `<= max(CPI, 5%)` 与对标 `Vendr P50` 真实成交底价净省 43% Agent 架构选型 FAQ** | [中文](saas-procurement-license-harvesting-zylo-vendr-955th-svg-faq.md) · [English](saas-procurement-license-harvesting-zylo-vendr-955th-svg-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
-## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（58 篇）
+## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（59 篇）
 
 > 涵盖企业 SaaS 席位与影子 IT 治理、高频 Token/API 用量水位线幂等计费、FTC 一键退订（Click-to-Cancel）与挽留护栏、HTTP 402（x402 / Stripe MPP Tempo）亚美分流式微支付及推理 FinOps 成本路由。
 
@@ -616,6 +616,7 @@
 | 56 | **🏆 订阅制 SaaS 客户续费挽留（`Cancel-Flow Deflection`）、因果增益（`Causal Uplift`）智能营销编排与自动催收重试（`Smart Dunning`）Agent 选型对比（`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Braze + Klaviyo` · 🏆 全库第 1,495 项确定性单元测试重大里程碑！）、因果增益四象限 100% 静默保护休眠自动续费客（`Sleeping Dogs`）并优先导流 `60d` 暂停与锁死 `365天` 挽留券冷却、严守美国 `FTC Click-to-Cancel (16 CFR Part 464)` 两步对等退订与最多 `1屏` 挽留卡及扣前 `T-5d Visa VAU / MC ABU` 自动换卡、`Cat-1` 硬拒付零重试与 `7天` 静默发薪日重扣净省 43% Agent 架构选型 FAQ** | [中文](saas-churn-retention-cancel-deflection-smart-dunning-1495th-test-faq.md) · [English](saas-churn-retention-cancel-deflection-smart-dunning-1495th-test-faq.en.md) |
 | 57 | **⚡ AI 原生 SaaS 按量计费（`Usage-Based Metering`）、预付积分池（`Prepaid Credit Wallet FEFO`）与 `HTTP 402` 机器微支付（`x402 / Stripe MPP Tempo`）Agent 选型对比（`Orb` vs. `Metronome` vs. `Stripe Billing Meters + MPP` vs. `Lago` · 第 623 篇双语指南）、强制 `UUIDv7` 24h 精确一次水位线去重且仅对 `HTTP 200 OK + EOS` 完整流计费、多批次预付积分按最短到期优先（`FEFO`）核销并将 `Auto-Top-Up` 硬锁 `<=2次/24h` 防死循环刷爆 `$20k` 及 `<$5` 微支付禁走信用卡切流 `x402/MPP` 与 `200次 ($0.07) LCM` 整美分步长对齐净省 43% Agent 架构选型 FAQ** | [中文](saas-usage-metering-prepaid-credits-orb-metronome-x402-r504-faq.md) · [English](saas-usage-metering-prepaid-credits-orb-metronome-x402-r504-faq.en.md) |
 | 58 | **🏆 B2B SaaS 产品驱动销售（`Product-Led Sales, PLS`）、企业域名聚合成单（`PQA Roll-Up`）与自助刷卡转企业对公（`Self-Serve-to-Enterprise Prorated Migration`）Agent 选型对比（`Pocus / Common Room` vs. `Stripe Billing + Salesforce` vs. `Zuora` vs. `WorkOS + Chargebee` · 🏆 全库第 1,510 项确定性单元测试重大里程碑！）、硬过滤免费公共邮箱并按母公司 `DUNS` 聚合跨部门散装工作区（`>=15人 / >=3空间`）生成企业级 `PQA`、对公合同生效瞬间原子级取消同域全部员工信用卡订阅并将剩余预付秒数直抵首期对公发票及销售佣金强制扣除存量自助 `ARR` 基线与 `DNS TXT` 域名验权净省 44% Agent 架构选型 FAQ** | [中文](b2b-saas-pls-pqa-domain-rollup-stripe-pocus-1510th-test-faq.md) · [English](b2b-saas-pls-pqa-domain-rollup-stripe-pocus-1510th-test-faq.en.md) |
+| 59 | **🏆 企业 B2B 销售佣金核算（`Sales Commission / ICM`）、`50% 签约 / 50% 实收回款` 分期解锁与 `FASB ASC 340-40` 获客成本摊销 Agent 选型对比（`Salesforce Spiff` vs. `CaptivateIQ` vs. `Xactly Incent` vs. `QuotaPath` · 🏆 全库第 1,515 项确定性单元测试重大里程碑！）、签约仅解锁 `50%` 且尾款 `50%` 强制绑定 `ERP` 发票全额实收回款并执行超额打折提成反向减速器、锁死单笔合同 `AE+SE+渠道+CSM` 全角色叠加总佣金上限 `<=18% Net ACV` 与 `90天` 退订自动负向扣回及合同级 `FASB ASC 340-40` 按日直线资本化摊销与客户流失即时减值冲销净省 42% Agent 架构选型 FAQ** | [中文](b2b-sales-commission-icm-spiff-captivateiq-1515th-test-faq.md) · [English](b2b-sales-commission-icm-spiff-captivateiq-1515th-test-faq.en.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
 ## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（76 篇）
