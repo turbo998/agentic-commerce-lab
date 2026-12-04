@@ -43058,6 +43058,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_loyalty_promo_round509_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailLoyaltyPromoRound509PolicyInput,
+            evaluate_retail_loyalty_promo_round509_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_loyalty_promo_round509_policy(
+            RetailLoyaltyPromoRound509PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "retail_loyalty_promo_r509_200",
+        )
+
+        cog = evaluate_retail_loyalty_promo_round509_policy(
+            RetailLoyaltyPromoRound509PolicyInput(
+                coupon_stacking_below_cogs_floor_or_campaign_cap_breach=True
+            )
+        )
+        self.assertEqual(cog["status_code"], 422)
+        self.assertEqual(
+            cog["decision"],
+            "COUPON_STACKING_BELOW_COGS_FLOOR_OR_CAMPAIGN_CAP_BREACH",
+        )
+
+        pts = evaluate_retail_loyalty_promo_round509_policy(
+            RetailLoyaltyPromoRound509PolicyInput(
+                unvested_points_cash_out_or_concurrent_double_spend=True
+            )
+        )
+        self.assertEqual(pts["status_code"], 403)
+        self.assertEqual(
+            pts["decision"],
+            "UNVESTED_POINTS_CASH_OUT_OR_CONCURRENT_DOUBLE_SPEND_VETO",
+        )
+
+        pro = evaluate_retail_loyalty_promo_round509_policy(
+            RetailLoyaltyPromoRound509PolicyInput(
+                unprorated_partial_return_coupon_arbitrage_or_asc606=True
+            )
+        )
+        self.assertEqual(pro["status_code"], 451)
+        self.assertEqual(
+            pro["decision"],
+            "UNPRORATED_PARTIAL_RETURN_COUPON_ARBITRAGE_OR_ASC606_BREACH",
+        )
+
+        optim = evaluate_retail_loyalty_promo_round509_policy(
+            RetailLoyaltyPromoRound509PolicyInput(
+                quarterly_coupon_glitch_points_cashout_and_return_arbitrage_pool_usd=490000.0,
+                exclusivity_cogs_floor_pending_points_and_line_proration_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 274400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_loyalty_promo_round509_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-loyalty-promo-round509-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
