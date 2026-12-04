@@ -53291,6 +53291,82 @@ def evaluate_marketplace_split_620th_policy(
     }
 
 
+@dataclass(frozen=True)
+class B2bCpqDealDesk945thSvgPolicyInput:
+    quarterly_tier_bait_pocket_margin_and_uncompiled_ramp_pool_usd: float = 550000.0
+    volume_tier_downstep_bypass_or_missing_mandatory_ps: bool = False
+    pocket_margin_below_28pct_or_asc606_walkaway_rider: bool = False
+    uncompiled_multi_year_ramp_phases_or_stale_quote_hash: bool = False
+    auto_tier_rerate_pocket_waterfall_and_ramp_phases_ready: bool = False
+
+
+def evaluate_b2b_cpq_deal_desk_945th_svg_policy(
+    policy_input: B2bCpqDealDesk945thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_tier_bait_pocket_margin_and_uncompiled_ramp_pool_usd
+        ),
+    )
+    if policy_input.uncompiled_multi_year_ramp_phases_or_stale_quote_hash:
+        return {
+            "status_code": 451,
+            "decision": "UNCOMPILED_MULTI_YEAR_RAMP_PHASES_OR_STALE_QUOTE_HASH_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pocket_margin_below_28pct_or_asc606_walkaway_rider:
+        return {
+            "status_code": 403,
+            "decision": "POCKET_MARGIN_BELOW_28PCT_OR_ASC606_WALKAWAY_RIDER_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.volume_tier_downstep_bypass_or_missing_mandatory_ps:
+        return {
+            "status_code": 422,
+            "decision": "VOLUME_TIER_DOWNSTEP_BYPASS_OR_MISSING_MANDATORY_PS_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.auto_tier_rerate_pocket_waterfall_and_ramp_phases_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "AUTO_TIER_RERATE_POCKET_WATERFALL_AND_RAMP_PHASES_CONFIRM",
+            "mandate_token": "b2b_cpq_deal_desk_945th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_CPQ_DEAL_DESK_AUTHORIZED",
+        "mandate_token": "b2b_cpq_deal_desk_945th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
     """Run all 12 deterministic Web IQ × Agentic Commerce scenarios and return sealed report data."""
     client = WebIQClient()
@@ -72262,6 +72338,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_cpq_deal_desk_945th_svg_guard = {
+        "authorized_200": evaluate_b2b_cpq_deal_desk_945th_svg_policy(
+            B2bCpqDealDesk945thSvgPolicyInput()
+        ),
+        "tier_bait_or_missing_ps_422": evaluate_b2b_cpq_deal_desk_945th_svg_policy(
+            B2bCpqDealDesk945thSvgPolicyInput(
+                volume_tier_downstep_bypass_or_missing_mandatory_ps=True
+            )
+        ),
+        "pocket_margin_or_walkaway_403": evaluate_b2b_cpq_deal_desk_945th_svg_policy(
+            B2bCpqDealDesk945thSvgPolicyInput(
+                pocket_margin_below_28pct_or_asc606_walkaway_rider=True
+            )
+        ),
+        "uncompiled_ramp_or_stale_hash_451": evaluate_b2b_cpq_deal_desk_945th_svg_policy(
+            B2bCpqDealDesk945thSvgPolicyInput(
+                uncompiled_multi_year_ramp_phases_or_stale_quote_hash=True
+            )
+        ),
+        "cpq_deal_desk_945th_409": evaluate_b2b_cpq_deal_desk_945th_svg_policy(
+            B2bCpqDealDesk945thSvgPolicyInput(
+                auto_tier_rerate_pocket_waterfall_and_ramp_phases_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -72892,6 +72994,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_ap_3way_match_r499_guard": b2b_ap_3way_match_r499_guard,
         "master_round500_fullstack_guard": master_round500_fullstack_guard,
         "marketplace_split_620th_guard": marketplace_split_620th_guard,
+        "b2b_cpq_deal_desk_945th_svg_guard": b2b_cpq_deal_desk_945th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -104843,6 +104946,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="mp620-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 HAMILTON_CENTS_ZIP4_VPOD_ESCROW_AND_3TIER_CLAWBACK_CONFIRM · Mandate: marketplace_split_620th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-cpq-deal-desk-945th-svg-sandbox" style="margin-top:12px;border-color:#3b82f6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 配置定价报价 (CPQ)、商务审单台 (Deal Desk) 口袋毛利瀑布与 Quote-to-Cash (Salesforce Revenue Cloud vs. Conga CPQ vs. PROS vs. DealHub + Stripe Billing) 沙盒（🏆 全库第 945 张 SVG 与第 395 个策略沙盒双重大里程碑！）</div>
+            <div class="finops-sub">Round 502 (#621 · 🏆 945th SVG &amp; 395th Sandbox Dual Milestone! · Test #1,499 · Pillar 4 #138) · 砍减席位/缩短年限强制自动清空手改特批价回退重算阶梯单价并对 &gt;$50k 企业单强绑 &gt;=15% ACV 实施服务包 (HTTP 422) + 扣减专用 GPU 算力/渠道返点/账期 WACC 后强验五层口袋净毛利 &gt;=28% 并拦截破坏 ASC 606 的随时无责解约条款 (HTTP 403) + 多年爬坡合同 (Ramp Deal) 赢单原子编译为带日期的 SubscriptionSchedule Phases 并秒级作废旧版待签信封 (HTTP 451) + 净省 43% (HTTP 409)</div>
+          </div>
+          <span class="finops-badge" id="cpq945-status-kpi">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度砍席位白嫖千人底价、算力赠金/返点侵蚀口袋毛利、私签随时解约冲回 ASC 606 与 3年 Ramp 漏涨价风险池 (USD)</span>
+            <input type="number" id="cpq945-gross-input" value="550000" min="0" step="10000" oninput="recalcB2bCpqDealDesk945thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 砍席位/缩年限自动回退阶梯单价与 &gt;$50k 必配 15% 实施包 (PS) 门禁</span>
+            <select id="cpq945-tier-select" onchange="recalcB2bCpqDealDesk945thSvgSandbox()">
+              <option value="enforced" selected>强制：数量/年限下调自动清空特批价重算档位 + &gt;$50k 必绑 15% PS</option>
+              <option value="breach">阻断：从 1,000席砍到 150席仍保留 45% 折扣或抹零必配实施包 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 五层全要素口袋净毛利 (&gt;=28%) 与禁私签随时无责解约 (ASC 606) 门禁</span>
+            <select id="cpq945-pkm-select" onchange="recalcB2bCpqDealDesk945thSvgSandbox()">
+              <option value="enforced" selected>强制：扣除 GPU 算力/返点/WACC 后口袋毛利 &gt;=28% + 严禁随时退订</option>
+              <option value="breach">否决：送算力/返点后真实口袋毛利跌至 9% 或附带 30天无责退订条款 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 多年爬坡合同 (Ramp Deal) 分期时间轴编译与旧版信封秒作废门禁</span>
+            <select id="cpq945-rmp-select" onchange="recalcB2bCpqDealDesk945thSvgSandbox()">
+              <option value="enforced" selected>强制：原子编译 Year 1/2/3 Phases 数组 + 改单秒级 Void 旧版 PDF</option>
+              <option value="breach">拦截：3年爬坡单只录首年 200席漏收第 2/3年或客户误签 v1 旧低价单 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 企业 B2B CPQ 与 Quote-to-Cash 协同模式</span>
+            <select id="cpq945-opt-select" onchange="recalcB2bCpqDealDesk945thSvgSandbox()">
+              <option value="enabled" selected>开启：自动回退重算 + 五层口袋毛利 + Ramp 编译 (-43% 净损)</option>
+              <option value="baseline">关闭：传统只看票面折扣率与手工建账基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理阶梯套利、毛利穿仓与漏涨价敞口</div>
+            <div class="finops-kpi-val" id="cpq945-gross-kpi">$550,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净折扣、渠道与履约成本</div>
+            <div class="finops-kpi-val" id="cpq945-net-kpi">$313,500</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省口袋毛利保护与 Ramp 自动增收</div>
+            <div class="finops-kpi-val" id="cpq945-savings-kpi" style="color:#6ee7b7;">$236,500</div>
+          </div>
+        </div>
+        <div id="cpq945-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 AUTO_TIER_RERATE_POCKET_WATERFALL_AND_RAMP_PHASES_CONFIRM · Mandate: b2b_cpq_deal_desk_945th_optim_409
         </div>
       </div>
 
@@ -145836,6 +146000,79 @@ function recalcMarketplaceSplit620thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_MARKETPLACE_SPLIT_SETTLEMENT_AUTHORIZED · Mandate: marketplace_split_620th_200';
+}}
+
+function recalcB2bCpqDealDesk945thSvgSandbox() {{
+  const grossInput = document.getElementById('cpq945-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '550000'));
+  const tierGate = document.getElementById('cpq945-tier-select').value;
+  const pkmGate = document.getElementById('cpq945-pkm-select').value;
+  const rmpGate = document.getElementById('cpq945-rmp-select').value;
+  const optMode = document.getElementById('cpq945-opt-select').value;
+
+  const grossKpi = document.getElementById('cpq945-gross-kpi');
+  const netKpi = document.getElementById('cpq945-net-kpi');
+  const savingsKpi = document.getElementById('cpq945-savings-kpi');
+  const statusKpi = document.getElementById('cpq945-status-kpi');
+  const banner = document.getElementById('cpq945-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (rmpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNCOMPILED_MULTI_YEAR_RAMP_PHASES_OR_STALE_QUOTE_HASH_BREACH · Mandate: null';
+    return;
+  }}
+  if (pkmGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 POCKET_MARGIN_BELOW_28PCT_OR_ASC606_WALKAWAY_RIDER_VETO · Mandate: null';
+    return;
+  }}
+  if (tierGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 VOLUME_TIER_DOWNSTEP_BYPASS_OR_MISSING_MANDATORY_PS_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 AUTO_TIER_RERATE_POCKET_WATERFALL_AND_RAMP_PHASES_CONFIRM · Mandate: b2b_cpq_deal_desk_945th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_CPQ_DEAL_DESK_AUTHORIZED · Mandate: b2b_cpq_deal_desk_945th_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
