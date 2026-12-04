@@ -42923,6 +42923,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_omnichannel_dom_400th_sandbox_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OmnichannelDom400thSandboxPolicyInput,
+            evaluate_omnichannel_dom_400th_sandbox_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_omnichannel_dom_400th_sandbox_policy(
+            OmnichannelDom400thSandboxPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "omnichannel_dom_400th_sandbox_200"
+        )
+
+        atp = evaluate_omnichannel_dom_400th_sandbox_policy(
+            OmnichannelDom400thSandboxPolicyInput(
+                unbuffered_open_sales_floor_stock_promised_as_bopis_atp=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "UNBUFFERED_OPEN_SALES_FLOOR_STOCK_PROMISED_AS_BOPIS_ATP_BREACH",
+        )
+
+        cap = evaluate_omnichannel_dom_400th_sandbox_policy(
+            OmnichannelDom400thSandboxPolicyInput(
+                pre_pickup_payment_capture_or_static_email_pickup_qr=True
+            )
+        )
+        self.assertEqual(cap["status_code"], 403)
+        self.assertEqual(
+            cap["decision"],
+            "PRE_PICKUP_PAYMENT_CAPTURE_OR_STATIC_EMAIL_PICKUP_QR_VETO",
+        )
+
+        spl = evaluate_omnichannel_dom_400th_sandbox_policy(
+            OmnichannelDom400thSandboxPolicyInput(
+                excessive_split_shipments_or_boris_store_commission_penalty=True
+            )
+        )
+        self.assertEqual(spl["status_code"], 451)
+        self.assertEqual(
+            spl["decision"],
+            "EXCESSIVE_SPLIT_SHIPMENTS_OR_BORIS_STORE_COMMISSION_PENALTY_BREACH",
+        )
+
+        optim = evaluate_omnichannel_dom_400th_sandbox_policy(
+            OmnichannelDom400thSandboxPolicyInput(
+                quarterly_short_pick_uncollected_mdr_and_split_bleed_pool_usd=510000.0,
+                backroom_rfid_buffer_capture_on_pickup_and_max2_splits_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("omnichannel_dom_400th_sandbox_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "omnichannel-dom-400th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
