@@ -43126,6 +43126,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_dynamic_pricing_round510_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailDynamicPricingRound510PolicyInput,
+            evaluate_retail_dynamic_pricing_round510_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "retail_dynamic_pricing_r510_200",
+        )
+
+        map_err = evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput(
+                map_floor_or_out_of_stock_competitor_bait_spiral_breach=True
+            )
+        )
+        self.assertEqual(map_err["status_code"], 422)
+        self.assertEqual(
+            map_err["decision"],
+            "MAP_FLOOR_OR_OUT_OF_STOCK_COMPETITOR_BAIT_SPIRAL_BREACH",
+        )
+
+        wiq = evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput(
+                client_screenshot_spoof_or_pre_coupon_gross_price_match=True
+            )
+        )
+        self.assertEqual(wiq["status_code"], 403)
+        self.assertEqual(
+            wiq["decision"],
+            "CLIENT_SCREENSHOT_SPOOF_OR_PRE_COUPON_GROSS_PRICE_MATCH_VETO",
+        )
+
+        omn = evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput(
+                eu_omnibus_30d_lowest_price_fake_strikethrough_breach=True
+            )
+        )
+        self.assertEqual(omn["status_code"], 451)
+        self.assertEqual(
+            omn["decision"],
+            "EU_OMNIBUS_30D_LOWEST_PRICE_FAKE_STRIKETHROUGH_BREACH",
+        )
+
+        optim = evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput(
+                quarterly_repricing_spiral_map_fine_and_screenshot_spoof_pool_usd=480000.0,
+                four_factor_map_floor_webiq_grounding_and_omnibus_ledger_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_dynamic_pricing_round510_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-dynamic-pricing-round510-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

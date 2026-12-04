@@ -53698,6 +53698,82 @@ class RetailLoyaltyPromoRound509PolicyInput:
     exclusivity_cogs_floor_pending_points_and_line_proration_ready: bool = False
 
 
+@dataclass(frozen=True)
+class RetailDynamicPricingRound510PolicyInput:
+    quarterly_repricing_spiral_map_fine_and_screenshot_spoof_pool_usd: float = 480000.0
+    map_floor_or_out_of_stock_competitor_bait_spiral_breach: bool = False
+    client_screenshot_spoof_or_pre_coupon_gross_price_match: bool = False
+    eu_omnibus_30d_lowest_price_fake_strikethrough_breach: bool = False
+    four_factor_map_floor_webiq_grounding_and_omnibus_ledger_ready: bool = False
+
+
+def evaluate_retail_dynamic_pricing_round510_policy(
+    policy_input: RetailDynamicPricingRound510PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_repricing_spiral_map_fine_and_screenshot_spoof_pool_usd
+        ),
+    )
+    if policy_input.eu_omnibus_30d_lowest_price_fake_strikethrough_breach:
+        return {
+            "status_code": 451,
+            "decision": "EU_OMNIBUS_30D_LOWEST_PRICE_FAKE_STRIKETHROUGH_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.client_screenshot_spoof_or_pre_coupon_gross_price_match:
+        return {
+            "status_code": 403,
+            "decision": "CLIENT_SCREENSHOT_SPOOF_OR_PRE_COUPON_GROSS_PRICE_MATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.map_floor_or_out_of_stock_competitor_bait_spiral_breach:
+        return {
+            "status_code": 422,
+            "decision": "MAP_FLOOR_OR_OUT_OF_STOCK_COMPETITOR_BAIT_SPIRAL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.four_factor_map_floor_webiq_grounding_and_omnibus_ledger_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FOUR_FACTOR_MAP_FLOOR_WEBIQ_GROUNDING_AND_OMNIBUS_LEDGER_CONFIRM",
+            "mandate_token": "retail_dynamic_pricing_r510_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RETAIL_DYNAMIC_PRICING_AUTHORIZED",
+        "mandate_token": "retail_dynamic_pricing_r510_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_retail_loyalty_promo_round509_policy(
     policy_input: RetailLoyaltyPromoRound509PolicyInput,
 ) -> dict[str, Any]:
@@ -73078,6 +73154,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    retail_dynamic_pricing_round510_guard = {
+        "authorized_200": evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput()
+        ),
+        "map_floor_or_oos_bait_422": evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput(
+                map_floor_or_out_of_stock_competitor_bait_spiral_breach=True
+            )
+        ),
+        "screenshot_spoof_or_gross_match_403": evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput(
+                client_screenshot_spoof_or_pre_coupon_gross_price_match=True
+            )
+        ),
+        "omnibus_30d_fake_anchor_451": evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput(
+                eu_omnibus_30d_lowest_price_fake_strikethrough_breach=True
+            )
+        ),
+        "retail_dynamic_pricing_r510_409": evaluate_retail_dynamic_pricing_round510_policy(
+            RetailDynamicPricingRound510PolicyInput(
+                four_factor_map_floor_webiq_grounding_and_omnibus_ledger_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -73716,6 +73818,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "omnichannel_dom_400th_sandbox_guard": omnichannel_dom_400th_sandbox_guard,
         "corporate_spend_vcn_1505th_test_guard": corporate_spend_vcn_1505th_test_guard,
         "retail_loyalty_promo_round509_guard": retail_loyalty_promo_round509_guard,
+        "retail_dynamic_pricing_round510_guard": retail_dynamic_pricing_round510_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -106155,6 +106258,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="loy509-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 EXCLUSIVITY_COGS_FLOOR_PENDING_POINTS_AND_LINE_PRORATION_CONFIRM · Mandate: retail_loyalty_promo_r509_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="retail-dynamic-pricing-round510-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售动态调价 (Dynamic Repricing)、Web IQ 比价退差与品牌 MAP 护栏选型沙盒 (Competera / PROS vs. Intelligence Node / Prisync + Web IQ vs. Feedvisor vs. Shopify Plus · 🏆 第 510 轮重大里程碑！)</div>
+            <div class="finops-sub">针对竞品断货钓鱼价诱发螺旋跟降穿仓、跌破品牌 MAP 遭断供 90天、买家 F12 篡改截图骗取买贵退差与先涨后降违反欧盟 Omnibus 法规，执行四要素现货过滤 + MAP 底线 (HTTP 422)、Web IQ 零截图核验 (HTTP 403) 与 30d 最低价划线账本 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="dyn510-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度盲目跟降竞品断货钓鱼价穿仓、跌破品牌 MAP 遭断供罚款、F12 篡改截图骗取买贵退差与欧盟 Omnibus 虚假划线价罚金风险池 (USD)</span>
+            <input type="number" id="dyn510-gross-input" value="480000" min="0" step="10000" oninput="recalcRetailDynamicPricingRound510Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 四要素有效竞品过滤与 max(COGS*1.12, Brand_MAP) 底线门禁</span>
+            <select id="dyn510-map-select" onchange="recalcRetailDynamicPricingRound510Sandbox()">
+              <option value="enforced" selected>强制：仅匹有货授权 1P 同 GTIN + 锁死 max(COGS*1.12, MAP) 与 &lt;=8% 日降幅</option>
+              <option value="breach">阻断：跟降竞品断货钓鱼价跌破进货成本或击穿品牌 MAP 协议 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 买贵退差零截图信任服务端 Web IQ 验真与券后净额退差门禁</span>
+            <select id="dyn510-wiq-select" onchange="recalcRetailDynamicPricingRound510Sandbox()">
+              <option value="enforced" selected>强制：拒信买家截图直连 Web IQ 验价 + 按券后实付净额扣减竞品到手价</option>
+              <option value="breach">否决：轻信买家 F12 篡改网页截图或未扣减优惠券多退差价 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 欧盟 EU Omnibus 30天滚动最低价划线原价锚定门禁</span>
+            <select id="dyn510-omn-select" onchange="recalcRetailDynamicPricingRound510Sandbox()">
+              <option value="enforced" selected>强制：大促划线原价 &lt;= 过去 30天最低公开成交价 + 4h 调价阻尼器</option>
+              <option value="breach">拦截：大促前先涨价 2天再打折虚标 5折违反 Omnibus Art. 6a (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 零售价格弹性引擎与 Microsoft Web IQ 实时比价协同模式</span>
+            <select id="dyn510-opt-select" onchange="recalcRetailDynamicPricingRound510Sandbox()">
+              <option value="enabled" selected>开启：四要素 MAP 底线 + Web IQ 零截图退差 + 30d 划线锁 (-43% 净损)</option>
+              <option value="baseline">关闭：传统无库存过滤爬虫跟降与人工看截图退差基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理恶性跟降、MAP 违约与假图敞口</div>
+            <div class="finops-kpi-val" id="dyn510-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净比价退差与合规成本</div>
+            <div class="finops-kpi-val" id="dyn510-net-kpi">$273,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省保毛利、零断供与防 F12 骗保</div>
+            <div class="finops-kpi-val" id="dyn510-savings-kpi" style="color:#6ee7b7;">$206,400</div>
+          </div>
+        </div>
+        <div id="dyn510-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FOUR_FACTOR_MAP_FLOOR_WEBIQ_GROUNDING_AND_OMNIBUS_LEDGER_CONFIRM · Mandate: retail_dynamic_pricing_r510_optim_409
         </div>
       </div>
 
@@ -147732,6 +147896,79 @@ function recalcRetailLoyaltyPromoRound509Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_LOYALTY_PROMO_AUTHORIZED · Mandate: retail_loyalty_promo_r509_200';
+}}
+
+function recalcRetailDynamicPricingRound510Sandbox() {{
+  const grossInput = document.getElementById('dyn510-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const mapGate = document.getElementById('dyn510-map-select').value;
+  const wiqGate = document.getElementById('dyn510-wiq-select').value;
+  const omnGate = document.getElementById('dyn510-omn-select').value;
+  const optMode = document.getElementById('dyn510-opt-select').value;
+
+  const grossKpi = document.getElementById('dyn510-gross-kpi');
+  const netKpi = document.getElementById('dyn510-net-kpi');
+  const savingsKpi = document.getElementById('dyn510-savings-kpi');
+  const statusKpi = document.getElementById('dyn510-status-kpi');
+  const banner = document.getElementById('dyn510-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (omnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 EU_OMNIBUS_30D_LOWEST_PRICE_FAKE_STRIKETHROUGH_BREACH · Mandate: null';
+    return;
+  }}
+  if (wiqGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 CLIENT_SCREENSHOT_SPOOF_OR_PRE_COUPON_GROSS_PRICE_MATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (mapGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 MAP_FLOOR_OR_OUT_OF_STOCK_COMPETITOR_BAIT_SPIRAL_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FOUR_FACTOR_MAP_FLOOR_WEBIQ_GROUNDING_AND_OMNIBUS_LEDGER_CONFIRM · Mandate: retail_dynamic_pricing_r510_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RETAIL_DYNAMIC_PRICING_AUTHORIZED · Mandate: retail_dynamic_pricing_r510_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{
