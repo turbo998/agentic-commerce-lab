@@ -42655,6 +42655,73 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_chargeback_ce30_1500th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ChargebackCe301500thTestPolicyInput,
+            evaluate_chargeback_ce30_1500th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        auth = evaluate_chargeback_ce30_1500th_test_policy(
+            ChargebackCe301500thTestPolicyInput()
+        )
+        self.assertEqual(auth["status_code"], 200)
+        self.assertEqual(
+            auth["mandate_token"], "chargeback_ce30_1500th_200"
+        )
+
+        rdr = evaluate_chargeback_ce30_1500th_test_policy(
+            ChargebackCe301500thTestPolicyInput(
+                unmutexed_rdr_ethoca_oms_double_refund=True
+            )
+        )
+        self.assertEqual(rdr["status_code"], 422)
+        self.assertEqual(
+            rdr["decision"],
+            "UNMUTEXED_RDR_ETHOCA_OMS_DOUBLE_REFUND_BREACH",
+        )
+
+        ce3 = evaluate_chargeback_ce30_1500th_test_policy(
+            ChargebackCe301500thTestPolicyInput(
+                unqualified_visa_ce30_two_prior_orders_2of4_footprint=True
+            )
+        )
+        self.assertEqual(ce3["status_code"], 403)
+        self.assertEqual(
+            ce3["decision"],
+            "UNQUALIFIED_VISA_CE30_TWO_PRIOR_ORDERS_2OF4_FOOTPRINT_VETO",
+        )
+
+        ev = evaluate_chargeback_ce30_1500th_test_policy(
+            ChargebackCe301500thTestPolicyInput(
+                negative_net_ev_representment_or_vamp_70bps_threshold=True
+            )
+        )
+        self.assertEqual(ev["status_code"], 451)
+        self.assertEqual(
+            ev["decision"],
+            "NEGATIVE_NET_EV_REPRESENTMENT_OR_VAMP_70BPS_THRESHOLD_BREACH",
+        )
+
+        optim = evaluate_chargeback_ce30_1500th_test_policy(
+            ChargebackCe301500thTestPolicyInput(
+                quarterly_double_refund_ce30_loss_and_vamp_penalty_pool_usd=500000.0,
+                sub100ms_rdr_mutex_ce30_2of4_and_vamp_relief_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("chargeback_ce30_1500th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "chargeback-ce30-1500th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
