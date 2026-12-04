@@ -43534,6 +43534,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_otel_pci_gdpr_635th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OtelPciGdpr635thGuidePolicyInput,
+            evaluate_otel_pci_gdpr_635th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_otel_pci_gdpr_635th_guide_policy(
+            OtelPciGdpr635thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "otel_pci_gdpr_635th_200",
+        )
+
+        pci = evaluate_otel_pci_gdpr_635th_guide_policy(
+            OtelPciGdpr635thGuidePolicyInput(
+                unredacted_luhn_pan_or_cvv_in_otel_span_breach=True
+            )
+        )
+        self.assertEqual(pci["status_code"], 422)
+        self.assertEqual(
+            pci["decision"],
+            "UNREDACTED_LUHN_PAN_OR_CVV_IN_OTEL_SPAN_BREACH",
+        )
+
+        kek = evaluate_otel_pci_gdpr_635th_guide_policy(
+            OtelPciGdpr635thGuidePolicyInput(
+                unencrypted_pii_in_worm_log_or_failed_kek_shred=True
+            )
+        )
+        self.assertEqual(kek["status_code"], 403)
+        self.assertEqual(
+            kek["decision"],
+            "UNENCRYPTED_PII_IN_WORM_LOG_OR_FAILED_KEK_SHRED_VETO",
+        )
+
+        smp = evaluate_otel_pci_gdpr_635th_guide_policy(
+            OtelPciGdpr635thGuidePolicyInput(
+                unbatched_100pct_browse_bloat_or_dropped_transaction_span=True
+            )
+        )
+        self.assertEqual(smp["status_code"], 451)
+        self.assertEqual(
+            smp["decision"],
+            "UNBATCHED_100PCT_BROWSE_BLOAT_OR_DROPPED_TRANSACTION_SPAN_BREACH",
+        )
+
+        optim = evaluate_otel_pci_gdpr_635th_guide_policy(
+            OtelPciGdpr635thGuidePolicyInput(
+                quarterly_pci_cde_scope_gdpr_fine_and_log_bloat_pool_usd=480000.0,
+                sub_5ms_luhn_scrub_per_user_kek_shred_and_tail_sampler_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("otel_pci_gdpr_635th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "otel-pci-gdpr-635th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
