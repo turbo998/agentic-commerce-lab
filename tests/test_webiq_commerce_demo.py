@@ -45030,6 +45030,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_marketplace_split_1535th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MarketplaceSplit1535thTestPolicyInput,
+            evaluate_marketplace_split_1535th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_marketplace_split_1535th_test_policy(
+            MarketplaceSplit1535thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "marketplace_split_1535th_200",
+        )
+
+        fbo = evaluate_marketplace_split_1535th_test_policy(
+            MarketplaceSplit1535thTestPolicyInput(
+                float_rounding_cent_drift_or_unlicensed_fbo_custody_breach=True
+            )
+        )
+        self.assertEqual(fbo["status_code"], 422)
+        self.assertEqual(
+            fbo["decision"],
+            "FLOAT_ROUNDING_CENT_DRIFT_OR_UNLICENSED_FBO_CUSTODY_BREACH",
+        )
+
+        pod = evaluate_marketplace_split_1535th_test_policy(
+            MarketplaceSplit1535thTestPolicyInput(
+                seller_payout_without_buyer_zip4_vpod_or_15pct_reserve_veto=True
+            )
+        )
+        self.assertEqual(pod["status_code"], 403)
+        self.assertEqual(
+            pod["decision"],
+            "SELLER_PAYOUT_WITHOUT_BUYER_ZIP4_VPOD_OR_15PCT_RESERVE_VETO",
+        )
+
+        clw = evaluate_marketplace_split_1535th_test_policy(
+            MarketplaceSplit1535thTestPolicyInput(
+                unreversed_seller_transfer_on_rma_or_missing_3tier_clawback=True
+            )
+        )
+        self.assertEqual(clw["status_code"], 451)
+        self.assertEqual(
+            clw["decision"],
+            "UNREVERSED_SELLER_TRANSFER_ON_RMA_OR_MISSING_3TIER_CLAWBACK",
+        )
+
+        optim = evaluate_marketplace_split_1535th_test_policy(
+            MarketplaceSplit1535thTestPolicyInput(
+                quarterly_fbo_fine_fake_vpod_bustout_and_unrecovered_rma_pool_usd=490000.0,
+                hamilton_64b_cents_zip4_vpod_escrow_and_3tier_clawback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("marketplace_split_1535th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "marketplace-split-1535th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
