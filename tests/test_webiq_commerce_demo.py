@@ -44486,6 +44486,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_platform_build_r530_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            PlatformBuildR530PolicyInput,
+            evaluate_platform_build_r530_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_platform_build_r530_policy(
+            PlatformBuildR530PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "platform_build_r530_200",
+        )
+
+        obo = evaluate_platform_build_r530_policy(
+            PlatformBuildR530PolicyInput(
+                static_shared_admin_key_bypassing_entra_obo_rls_veto=True
+            )
+        )
+        self.assertEqual(obo["status_code"], 403)
+        self.assertEqual(
+            obo["decision"],
+            "STATIC_SHARED_ADMIN_KEY_BYPASSING_ENTRA_OBO_RLS_VETO",
+        )
+
+        sag = evaluate_platform_build_r530_policy(
+            PlatformBuildR530PolicyInput(
+                stateless_lowcode_connector_cross_erp_dirty_write_breach=True
+            )
+        )
+        self.assertEqual(sag["status_code"], 422)
+        self.assertEqual(
+            sag["decision"],
+            "STATELESS_LOWCODE_CONNECTOR_CROSS_ERP_DIRTY_WRITE_BREACH",
+        )
+
+        slm = evaluate_platform_build_r530_policy(
+            PlatformBuildR530PolicyInput(
+                unfiltered_public_traffic_burning_per_message_license_pack=True
+            )
+        )
+        self.assertEqual(slm["status_code"], 451)
+        self.assertEqual(
+            slm["decision"],
+            "UNFILTERED_PUBLIC_TRAFFIC_BURNING_PER_MESSAGE_LICENSE_PACK",
+        )
+
+        optim = evaluate_platform_build_r530_policy(
+            PlatformBuildR530PolicyInput(
+                quarterly_rls_leak_504_dirty_write_and_credit_burn_pool_usd=490000.0,
+                entra_obo_mcp_langgraph_saga_and_80pct_slm_funnel_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("platform_build_r530_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "platform-build-r530-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
