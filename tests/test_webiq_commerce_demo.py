@@ -45166,6 +45166,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_chargeback_ce30_r540_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ChargebackCe30R540PolicyInput,
+            evaluate_chargeback_ce30_r540_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_chargeback_ce30_r540_policy(
+            ChargebackCe30R540PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "chargeback_ce30_r540_200",
+        )
+
+        rdr = evaluate_chargeback_ce30_r540_policy(
+            ChargebackCe30R540PolicyInput(
+                rdr_ethoca_oms_refund_race_condition_200pct_double_refund=True
+            )
+        )
+        self.assertEqual(rdr["status_code"], 422)
+        self.assertEqual(
+            rdr["decision"],
+            "RDR_ETHOCA_OMS_REFUND_RACE_CONDITION_200PCT_DOUBLE_REFUND",
+        )
+
+        ce3 = evaluate_chargeback_ce30_r540_policy(
+            ChargebackCe30R540PolicyInput(
+                invalid_visa_ce30_historical_footprint_missing_2of4_match_veto=True
+            )
+        )
+        self.assertEqual(ce3["status_code"], 403)
+        self.assertEqual(
+            ce3["decision"],
+            "INVALID_VISA_CE30_HISTORICAL_FOOTPRINT_MISSING_2OF4_MATCH_VETO",
+        )
+
+        evv = evaluate_chargeback_ce30_r540_policy(
+            ChargebackCe30R540PolicyInput(
+                negative_ev_representment_or_visa_vamp_70bps_threshold_breach=True
+            )
+        )
+        self.assertEqual(evv["status_code"], 451)
+        self.assertEqual(
+            evv["decision"],
+            "NEGATIVE_EV_REPRESENTMENT_OR_VISA_VAMP_70BPS_THRESHOLD_BREACH",
+        )
+
+        optim = evaluate_chargeback_ce30_r540_policy(
+            ChargebackCe30R540PolicyInput(
+                quarterly_double_refund_ce30_loss_and_vamp_penalty_pool_usd=480000.0,
+                sub100ms_rdr_lock_visa_ce30_compiler_and_vamp_valve_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("chargeback_ce30_r540_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "chargeback-ce30-r540-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

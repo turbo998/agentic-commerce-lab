@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`658` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`659` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (237 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (145 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (61 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (79 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (80 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -637,7 +637,7 @@
 | 61 | **🏆 Subscription SaaS Customer Renewal Retention (`Cancel-Flow Deflection`), Causal Uplift Orchestration & Smart Dunning Guide (`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Braze + Klaviyo` · 🏆 655th Bilingual SA Decision Guide Major Milestone!), Causal Uplift `Sleeping-Dog` Silence + `Pause-First` + `365d` Promo Cooldowns, US `FTC Click-to-Cancel (16 CFR Part 464)` `<=2-Click` Symmetry (`<=1` Save Modal) & `T-5d Visa VAU / MC ABU` Card Refresh + `Cat-1` Zero-Retry (`$0 MAC` Fine) + `7d` Silent Payday Retries (`-43%` Churn Loss) FAQ** | [English](saas-churn-retention-cancel-deflection-smart-dunning-655th-guide-faq.en.md) · [中文](saas-churn-retention-cancel-deflection-smart-dunning-655th-guide-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (79 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (80 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -722,6 +722,7 @@
 | 77 | **🧾 Real-Time Commercial Sales Tax & `VAT / GST` Determination Engine, `Wayfair` Economic Nexus Radar (`80%` Alert) & `800ms` Signed Edge Checkout Fallback Agent (`Avalara AvaTax` vs. `Anrok` vs. `Vertex O Series` vs. `Stripe Tax` · #638), Unbundled Line-Item `PTC` (`SW052000 / FR020100`) + `USPS CASS` 9-Digit `ZIP+4` Rooftop Geocoding, Rolling 12m `80%` `Wayfair + HRIS` Nexus Radar + `Ship-To State` Exemption Certificate Verification & `800ms` Signed Edge `(ZIP+4 × PTC)` Fallback + Pinned `Original_Invoice_Tax_Date` RMA Refunds (`-43%` Penalty & Timeout Loss) FAQ** | [English](sales-tax-vat-engine-avalara-anrok-vertex-stripe-round519-faq.en.md) · [中文](sales-tax-vat-engine-avalara-anrok-vertex-stripe-round519-faq.md) |
 | 78 | **🏆 Retail & SaaS Customer Data Platform (`CDP`), Anti-Frankenstein Identity Resolution, `<60s` Post-Purchase Ad Suppression & Server-Side `Sec-GPC / TCF v2.2` Consent Gate Agent (`Twilio Segment + Hightouch` vs. `mParticle` vs. `Tealium` vs. `Dynamics 365 CI` · 🏆 645th Bilingual SA Decision Guide Major Milestone!), Disjoint `Auth_User_ID` Cardinality Mutexes (`Max 1 Auth_ID / Profile`) + Kiosk Isolation, `<60s` Streaming `Order_Completed` Ad Suppression + Pre-Send `POS` Purchase Checks & Server-Side `CAPI` `W3C Sec-GPC: 1 / IAB TCF v2.2` `SHA-256 PII` Firewalls (`-43%` Waste & Fine Loss) FAQ** | [English](retail-cdp-identity-ad-suppression-gpc-645th-guide-faq.en.md) · [中文](retail-cdp-identity-ad-suppression-gpc-645th-guide-faq.md) |
 | 79 | **🏆 Cross-Border Multilingual Customer Service, Pre-Shipment `WMS Pick-Lock` & `RMA` Returns Automation Guide (`Gorgias AI Agent` vs. `Zendesk AI + Loop Returns` vs. `Intercom Fin + Narvar` vs. `Salesforce Agentforce Service Cloud` · 🏆 Round 535 Major Milestone!), Synchronous `3PL WMS HOLD_CONFIRMED` Pick-Lock Mutex + `IN_TRANSIT` Cash-Refund Bans (`0%` Shipped+Refunded Loss), Carrier Sort-Hub Scale-Weight (`±15% BOM`) + `9-Digit ZIP+4` Anti-`FTID` Gates + `<=1/365d Keep-It` Caps & Dual `Principal / 15% Bonus` Exchange Ledgers + Local-Country `3PL` Consolidation (`-43%` Bleed) FAQ** | [English](cross-border-multilingual-cs-rma-wms-picklock-round535-faq.en.md) · [中文](cross-border-multilingual-cs-rma-wms-picklock-round535-faq.md) |
+| 80 | **🏆 E-Commerce & Financial Payment Chargeback Representment, `Visa Compelling Evidence 3.0 (CE 3.0)` & Pre-Dispute (`Verifi RDR / Mastercard Ethoca`) Guide (`Chargeflow / Justt` vs. `Signifyd / Riskified` vs. `Stripe Radar + RDR` vs. `Adyen RevenueProtect` · 🏆 Round 540 & 80th Pillar-6 Guide Dual Major Milestone!), `<100ms` `RDR/Ethoca ↔ OMS` Refund Mutex Locks (`0%` `200%` Double Refund), Structured `120–365d` 2-Order `2-of-4` (`IP/Device_ID` Mandatory) `Visa CE 3.0` Compilers (`86.4%` Win Rate) & `Net-EV >= $10` Floors + `Visa VAMP 0.70% (70 bps)` Dynamic `RDR` Relief Valves (`-43%` Loss) FAQ** | [English](ecommerce-chargeback-visa-ce30-rdr-ethoca-round540-80th-p6-faq.en.md) · [中文](ecommerce-chargeback-visa-ce30-rdr-ethoca-round540-80th-p6-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)
