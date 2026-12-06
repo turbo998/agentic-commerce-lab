@@ -45778,6 +45778,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_procure_r549_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasProcureR549PolicyInput,
+            evaluate_saas_procure_r549_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_saas_procure_r549_policy(
+            SaasProcureR549PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "saas_procure_r549_200",
+        )
+
+        not_b = evaluate_saas_procure_r549_policy(
+            SaasProcureR549PolicyInput(
+                missed_t90d_non_renewal_notice_or_uncapped_price_uplift_breach=True
+            )
+        )
+        self.assertEqual(not_b["status_code"], 422)
+        self.assertEqual(
+            not_b["decision"],
+            "MISSED_T90D_NON_RENEWAL_NOTICE_OR_UNCAPPED_PRICE_UPLIFT_BREACH",
+        )
+
+        scm = evaluate_saas_procure_r549_policy(
+            SaasProcureR549PolicyInput(
+                unharvested_45d_zombie_seats_or_un_downgraded_viewer_veto=True
+            )
+        )
+        self.assertEqual(scm["status_code"], 403)
+        self.assertEqual(
+            scm["decision"],
+            "UNHARVESTED_45D_ZOMBIE_SEATS_OR_UN_DOWNGRADED_VIEWER_VETO",
+        )
+
+        shd = evaluate_saas_procure_r549_policy(
+            SaasProcureR549PolicyInput(
+                unvetted_shadow_ai_dpa_breach_or_duplicate_ela_tool_sprawl=True
+            )
+        )
+        self.assertEqual(shd["status_code"], 451)
+        self.assertEqual(
+            shd["decision"],
+            "UNVETTED_SHADOW_AI_DPA_BREACH_OR_DUPLICATE_ELA_TOOL_SPRAWL",
+        )
+
+        optim = evaluate_saas_procure_r549_policy(
+            SaasProcureR549PolicyInput(
+                quarterly_auto_renewal_hike_zombie_seat_and_shadow_ai_pool_usd=560000.0,
+                t120d_notice_lock_45d_scim_harvest_and_p50_benchmark_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 246400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_procure_r549_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-procure-r549-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
