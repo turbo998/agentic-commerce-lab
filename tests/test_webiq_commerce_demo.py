@@ -46050,6 +46050,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_otel_privacy_1550th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OtelPrivacy1550thTestPolicyInput,
+            evaluate_otel_privacy_1550th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_otel_privacy_1550th_test_policy(
+            OtelPrivacy1550thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "otel_privacy_1550th_200",
+        )
+
+        pci = evaluate_otel_privacy_1550th_test_policy(
+            OtelPrivacy1550thTestPolicyInput(
+                unredacted_pan_cvv_or_pii_in_otel_trace_span_breach=True
+            )
+        )
+        self.assertEqual(pci["status_code"], 422)
+        self.assertEqual(
+            pci["decision"],
+            "UNREDACTED_PAN_CVV_OR_PII_IN_OTEL_TRACE_SPAN_BREACH",
+        )
+
+        dek = evaluate_otel_privacy_1550th_test_policy(
+            OtelPrivacy1550thTestPolicyInput(
+                plaintext_pii_archive_without_kms_dek_crypto_shredding_veto=True
+            )
+        )
+        self.assertEqual(dek["status_code"], 403)
+        self.assertEqual(
+            dek["decision"],
+            "PLAINTEXT_PII_ARCHIVE_WITHOUT_KMS_DEK_CRYPTO_SHREDDING_VETO",
+        )
+
+        smp = evaluate_otel_privacy_1550th_test_policy(
+            OtelPrivacy1550thTestPolicyInput(
+                unsampled_full_rag_payload_trace_ingestion_cost_blowout=True
+            )
+        )
+        self.assertEqual(smp["status_code"], 451)
+        self.assertEqual(
+            smp["decision"],
+            "UNSAMPLED_FULL_RAG_PAYLOAD_TRACE_INGESTION_COST_BLOWOUT",
+        )
+
+        optim = evaluate_otel_privacy_1550th_test_policy(
+            OtelPrivacy1550thTestPolicyInput(
+                quarterly_pci_cde_scope_gdpr_erasure_fine_and_apm_ingest_pool_usd=520000.0,
+                sub5ms_luhn_scrub_kms_dek_shred_and_tail_sampling_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 228800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 291200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("otel_privacy_1550th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "otel-privacy-1550th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
