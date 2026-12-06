@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class InstantDelivery1560thTestPolicyInput:
+    quarterly_allergen_sub_scale_decline_and_aigc_dnr_fraud_pool_usd: float = 470000.0
+    allergen_dietary_substitution_breach_or_uncapped_free_upgrade: bool = False
+    missing_15pct_catch_weight_auth_buffer_or_45m_cold_chain_breach: bool = False
+    aigc_manipulated_spoiled_photo_or_verified_porch_vpod_dnr_abuse: bool = False
+    dietary_safe_15pct_sub_catch_weight_auth_and_c2pa_vpod_ready: bool = False
+
+
+def evaluate_instant_delivery_1560th_test_policy(
+    policy_input: InstantDelivery1560thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_allergen_sub_scale_decline_and_aigc_dnr_fraud_pool_usd
+        ),
+    )
+    if policy_input.aigc_manipulated_spoiled_photo_or_verified_porch_vpod_dnr_abuse:
+        return {
+            "status_code": 451,
+            "decision": "AIGC_MANIPULATED_SPOILED_PHOTO_OR_VERIFIED_PORCH_VPOD_DNR_ABUSE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.missing_15pct_catch_weight_auth_buffer_or_45m_cold_chain_breach:
+        return {
+            "status_code": 403,
+            "decision": "MISSING_15PCT_CATCH_WEIGHT_AUTH_BUFFER_OR_45M_COLD_CHAIN_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.allergen_dietary_substitution_breach_or_uncapped_free_upgrade:
+        return {
+            "status_code": 422,
+            "decision": "ALLERGEN_DIETARY_SUBSTITUTION_BREACH_OR_UNCAPPED_FREE_UPGRADE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.dietary_safe_15pct_sub_catch_weight_auth_and_c2pa_vpod_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DIETARY_SAFE_15PCT_SUB_CATCH_WEIGHT_AUTH_AND_C2PA_VPOD_CONFIRM",
+            "mandate_token": "instant_delivery_1560th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_INSTANT_GROCERY_DELIVERY_SUBSTITUTION_AUTHORIZED",
+        "mandate_token": "instant_delivery_1560th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class A2aBank1005thSvgPolicyInput:
     quarterly_card_mdr_bleed_ach_r01_r10_bounce_and_refund_fraud_pool_usd: float = 510000.0
     blind_ach_pull_insufficient_balance_or_unguaranteed_t0_ship_breach: bool = False
@@ -78484,6 +78560,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    instant_delivery_1560th_test_guard = {
+        "authorized_200": evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput()
+        ),
+        "allergen_or_uncapped_sub_422": evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput(
+                allergen_dietary_substitution_breach_or_uncapped_free_upgrade=True
+            )
+        ),
+        "scale_overauth_or_cold_403": evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput(
+                missing_15pct_catch_weight_auth_buffer_or_45m_cold_chain_breach=True
+            )
+        ),
+        "aigc_photo_or_fake_dnr_451": evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput(
+                aigc_manipulated_spoiled_photo_or_verified_porch_vpod_dnr_abuse=True
+            )
+        ),
+        "instant_delivery_1560th_test_409": evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput(
+                dietary_safe_15pct_sub_catch_weight_auth_and_c2pa_vpod_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -79175,6 +79277,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "scf_discount_r560_guard": scf_discount_r560_guard,
         "punchout_680th_guide_guard": punchout_680th_guide_guard,
         "a2a_bank_1005th_svg_guard": a2a_bank_1005th_svg_guard,
+        "instant_delivery_1560th_test_guard": instant_delivery_1560th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -114847,6 +114950,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="a2a1005-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 FEDNOW_SEPA_RFP_120PCT_BALANCE_LOCK_AND_T4_REFUND_HOLD_CONFIRM · Mandate: a2a_bank_1005th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="instant-delivery-1560th-test-sandbox" style="margin-top:12px;border-color:#8b5cf6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售与生鲜即时配送 (Quick Commerce)、无敏拣货替品与反 AIGC 假图骗赔选型沙盒 (Instacart Storefront Pro vs. Uber Direct / DoorDash Drive vs. Bringg / Nash vs. Walmart GoLocal · 🏆 全库第 1,560 项确定性单元测试重大里程碑！)</div>
+            <div class="finops-sub">针对拣货把无花生果酱错替为纯花生酱或用 $42 和牛免费替 $8 牛排、水产实称超预估价 $4 扣款失败或骑手多平台绕路 75m 化水、以及买家拿 AI 修图给草莓加霉斑骗仅退款，执行无敏 &lt;=15% 替品锁 (HTTP 422)、+15% 称重锁 (HTTP 403) 与 C2PA 实时相机验真 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="qcm1560-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度拣货错替过敏原索赔与无上限高价免费替品亏毛利、非标生鲜称重超预授权扣款失败与冷链超时化水、以及买家上传 AIGC 假腐烂图与假 DNR 骗退风险池 (USD)</span>
+            <input type="number" id="qcm1560-gross-input" value="470000" min="0" step="10000" oninput="recalcInstantDelivery1560thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 过敏原/清真/纯素食刚性交集与免费升级价差封顶 (&lt;=15%) 门禁</span>
+            <select id="qcm1560-sub-select" onchange="recalcInstantDelivery1560thTestSandbox()">
+              <option value="enforced" selected>强制：零新增过敏原/饮食冲突 + 锁免费升级溢价 &lt;=15% 与 180s 短信确认</option>
+              <option value="breach">阻断：拿花生酱替无敏果酱或拿 $42 和牛免费替 $8 牛排倒贴 $34 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 非标称重品 (+15% MCC 5411 预授权缓冲) 与冷链在途 (&lt;=45分钟) 门禁</span>
+            <select id="qcm1560-wgt-select" onchange="recalcInstantDelivery1560thTestSandbox()">
+              <option value="enforced" selected>强制：预授权上浮 +15% 按电子秤 GS1-128 实称扣款 + 锁冷链在途 &lt;=45m</option>
+              <option value="breach">否决：三文鱼实称多 $4 因无缓冲被拒付或骑手绕路 75m 冰淇淋化水 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 实时相机 C2PA 反 AIGC 假霉斑与骑手 &lt;=15米门廊历史底图比对门禁</span>
+            <select id="qcm1560-pod-select" onchange="recalcInstantDelivery1560thTestSandbox()">
+              <option value="enforced" selected>强制：禁相册上传强制实时相机 C2PA 验真 + 比对 &lt;=15m 门廊历史底图</option>
+              <option value="breach">拦截：采信 AI 修图合成的发霉草莓照或无视门口签收照自动全额秒退 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 店内智能拣配、多运力比价调度与防欺诈签收闭环协同模式</span>
+            <select id="qcm1560-opt-select" onchange="recalcInstantDelivery1560thTestSandbox()">
+              <option value="enabled" selected>开启：无敏 &lt;=15% 替品 + +15% 称重缓冲 + C2PA 门廊验真 (-43% 净损)</option>
+              <option value="baseline">关闭：传统人工随意抓替品、定额死板预授权与看图无脑秒退基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理错替亏损、称重失败与 AI 假图骗退敞口</div>
+            <div class="finops-kpi-val" id="qcm1560-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净即时拣配与高保真履约成本</div>
+            <div class="finops-kpi-val" id="qcm1560-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零食安事故、零称重拒付与零假图骗赔</div>
+            <div class="finops-kpi-val" id="qcm1560-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="qcm1560-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DIETARY_SAFE_15PCT_SUB_CATCH_WEIGHT_AUTH_AND_C2PA_VPOD_CONFIRM · Mandate: instant_delivery_1560th_optim_409
         </div>
       </div>
 
@@ -160220,6 +160384,79 @@ function recalcA2aBank1005thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_A2A_PAY_BY_BANK_SETTLEMENT_AUTHORIZED · Mandate: a2a_bank_1005th_200';
+}}
+
+function recalcInstantDelivery1560thTestSandbox() {{
+  const grossInput = document.getElementById('qcm1560-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const subGate = document.getElementById('qcm1560-sub-select').value;
+  const wgtGate = document.getElementById('qcm1560-wgt-select').value;
+  const podGate = document.getElementById('qcm1560-pod-select').value;
+  const optMode = document.getElementById('qcm1560-opt-select').value;
+
+  const grossKpi = document.getElementById('qcm1560-gross-kpi');
+  const netKpi = document.getElementById('qcm1560-net-kpi');
+  const savingsKpi = document.getElementById('qcm1560-savings-kpi');
+  const statusKpi = document.getElementById('qcm1560-status-kpi');
+  const banner = document.getElementById('qcm1560-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (podGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 AIGC_MANIPULATED_SPOILED_PHOTO_OR_VERIFIED_PORCH_VPOD_DNR_ABUSE · Mandate: null';
+    return;
+  }}
+  if (wgtGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 MISSING_15PCT_CATCH_WEIGHT_AUTH_BUFFER_OR_45M_COLD_CHAIN_BREACH · Mandate: null';
+    return;
+  }}
+  if (subGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 ALLERGEN_DIETARY_SUBSTITUTION_BREACH_OR_UNCAPPED_FREE_UPGRADE · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DIETARY_SAFE_15PCT_SUB_CATCH_WEIGHT_AUTH_AND_C2PA_VPOD_CONFIRM · Mandate: instant_delivery_1560th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_INSTANT_GROCERY_DELIVERY_SUBSTITUTION_AUTHORIZED · Mandate: instant_delivery_1560th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

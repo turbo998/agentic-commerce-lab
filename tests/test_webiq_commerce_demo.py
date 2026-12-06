@@ -46730,6 +46730,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_instant_delivery_1560th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            InstantDelivery1560thTestPolicyInput,
+            evaluate_instant_delivery_1560th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "instant_delivery_1560th_200",
+        )
+
+        sub = evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput(
+                allergen_dietary_substitution_breach_or_uncapped_free_upgrade=True
+            )
+        )
+        self.assertEqual(sub["status_code"], 422)
+        self.assertEqual(
+            sub["decision"],
+            "ALLERGEN_DIETARY_SUBSTITUTION_BREACH_OR_UNCAPPED_FREE_UPGRADE",
+        )
+
+        wgt = evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput(
+                missing_15pct_catch_weight_auth_buffer_or_45m_cold_chain_breach=True
+            )
+        )
+        self.assertEqual(wgt["status_code"], 403)
+        self.assertEqual(
+            wgt["decision"],
+            "MISSING_15PCT_CATCH_WEIGHT_AUTH_BUFFER_OR_45M_COLD_CHAIN_BREACH",
+        )
+
+        pod = evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput(
+                aigc_manipulated_spoiled_photo_or_verified_porch_vpod_dnr_abuse=True
+            )
+        )
+        self.assertEqual(pod["status_code"], 451)
+        self.assertEqual(
+            pod["decision"],
+            "AIGC_MANIPULATED_SPOILED_PHOTO_OR_VERIFIED_PORCH_VPOD_DNR_ABUSE",
+        )
+
+        optim = evaluate_instant_delivery_1560th_test_policy(
+            InstantDelivery1560thTestPolicyInput(
+                quarterly_allergen_sub_scale_decline_and_aigc_dnr_fraud_pool_usd=470000.0,
+                dietary_safe_15pct_sub_catch_weight_auth_and_c2pa_vpod_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("instant_delivery_1560th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "instant-delivery-1560th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
