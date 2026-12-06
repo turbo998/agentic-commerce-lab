@@ -45506,6 +45506,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_corporate_vcn_r545_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CorporateVcnR545PolicyInput,
+            evaluate_corporate_vcn_r545_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_corporate_vcn_r545_policy(
+            CorporateVcnR545PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "corporate_vcn_r545_200",
+        )
+
+        mid = evaluate_corporate_vcn_r545_policy(
+            CorporateVcnR545PolicyInput(
+                unpinned_acquirer_mid_or_24h_split_swipe_smurfing_breach=True
+            )
+        )
+        self.assertEqual(mid["status_code"], 422)
+        self.assertEqual(
+            mid["decision"],
+            "UNPINNED_ACQUIRER_MID_OR_24H_SPLIT_SWIPE_SMURFING_BREACH",
+        )
+
+        dip = evaluate_corporate_vcn_r545_policy(
+            CorporateVcnR545PolicyInput(
+                cross_rail_card_cash_double_dip_or_aigc_synthetic_receipt_veto=True
+            )
+        )
+        self.assertEqual(dip["status_code"], 403)
+        self.assertEqual(
+            dip["decision"],
+            "CROSS_RAIL_CARD_CASH_DOUBLE_DIP_OR_AIGC_SYNTHETIC_RECEIPT_VETO",
+        )
+
+        fol = evaluate_corporate_vcn_r545_policy(
+            CorporateVcnR545PolicyInput(
+                unitemized_hotel_folio_personal_spend_or_48h_irs75_freeze=True
+            )
+        )
+        self.assertEqual(fol["status_code"], 451)
+        self.assertEqual(
+            fol["decision"],
+            "UNITEMIZED_HOTEL_FOLIO_PERSONAL_SPEND_OR_48H_IRS75_FREEZE",
+        )
+
+        optim = evaluate_corporate_vcn_r545_policy(
+            CorporateVcnR545PolicyInput(
+                quarterly_vcn_misuse_double_dip_and_hotel_folio_leak_pool_usd=480000.0,
+                sub100ms_mid_pin_5tuple_dedup_and_folio_carveout_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("corporate_vcn_r545_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "corporate-vcn-r545-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

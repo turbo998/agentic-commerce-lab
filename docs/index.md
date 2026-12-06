@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`663` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`664` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（60 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（77 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（238 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（145 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（146 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（62 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（81 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -417,7 +417,7 @@
 | 238 | **🏬 全渠道零售分布式订单管理（`DOM`）、门店自提（`BOPIS / Curbside Pickup`）与门店前置仓发货（`Ship-from-Store, SFS`）Agent 选型对比（`Manhattan Active Omni` vs. `Fluent Commerce` vs. `Blue Yonder Luminate` vs. `Shopify POS + Narvar` · 第 544 轮研究 / 第 663 篇双语指南）、区分开放营业展厅（强制安全库存缓冲 `>=3件`）与封闭后仓 `UHF-RFID`（`缓冲=0`）将 `BOPIS` 砍单率从 `22%` 压至 `<0.8%`、严格执行到店核销才 `Capture`（5天未取自动发 `0420` 冲正免手续费）与 `30秒 TOTP` 动态码防跑腿盗领及 `SFS` 拆单锁死 `<=2包裹`（净毛利 `>=$5`）与 `BORIS` 线上退门店不扣店长业绩净省 43% Agent 架构选型 FAQ** | [中文](omnichannel-dom-bopis-ship-from-store-r544-faq.md) · [English](omnichannel-dom-bopis-ship-from-store-r544-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（145 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（146 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -568,6 +568,7 @@
 | 143 | **🤝 企业 B2B 采购寻源询价（`RFQ`）、供应商全成本比价对齐（`Landed-TCO Bid Leveling`）与合同条款初审（`MSA / DPA Redlining`）Copilot 选型对比（`SAP Ariba + Icertis` vs. `Coupa + Ironclad AI` vs. `Zip + Fairmarkit` vs. `Microsoft Copilot Studio + Dynamics 365 SCM` · 第 534 轮研究 / 第 653 篇双语指南）、强制将 `EXW/FOB/CIF` 统一折算为含 `10位 HTS` 关税/运费/账期 `WACC` 的 `DDP` 到厂净现值并穿透 `D&B UBO` 核验至少 3家无关联竞标商、服务端基于 `Golden_SHA256` 模板做全文 `AST Diff` 揪出静默删改并锁死 `3x Super-Cap` 与 `ZDR` 及签章完成瞬间原子级将阶梯单价回写 `SAP ME11 PIR` 与核心物料 `70/30` 双源授标净省 43% Agent 架构选型 FAQ** | [中文](b2b-rfq-sourcing-bid-leveling-clm-redline-r534-faq.md) · [English](b2b-rfq-sourcing-bid-leveling-clm-redline-r534-faq.en.md) |
 | 144 | **🏆 企业 B2B 应付账款（`AP`）行项目三单匹配（`PO == GRN == Invoice`）、计量单位（`Base-UoM`）换算防 12 倍错付、防 `BEC` 篡改收款银行账号与 `2/10 Net 30` 动态现金折扣 Agent 选型对比（`Coupa Pay + SAP S/4HANA` vs. `SAP Ariba + Taulia` vs. `Tipalti + NetSuite` vs. `Stampli / Medius + Azure AI Document Intelligence` · 🏆 全库第 980 张 SVG 与第 430 个策略沙盒双重大里程碑！）、行项目强制按 `SAP MARM` 换算为最小基本单位 `Base-UoM (EA)` 并锁死 `MIGO 101 - MIGO 122` 净合格入库上限、发票 OCR 流对供应商银行主数据 `SAP LFBK` 执行 `100%` 物理只读隔离并按去零五元组跨轨去重及 `<4h STP` 极速过账抢捕 `2/10 Net 30 (36.7% APR)` 早付现金折扣与零折扣单锁死 `Due_Date - 1d` 放款净省 43% Agent 架构选型 FAQ** | [中文](b2b-ap-three-way-match-uom-bec-discount-980th-svg-430th-sandbox-faq.md) · [English](b2b-ap-three-way-match-uom-bec-discount-980th-svg-430th-sandbox-faq.en.md) |
 | 145 | **🏆 企业 B2B 配置定价报价（`CPQ`）、商务审单台（`Deal Desk Pocket-Margin Waterfall`）与订单转现金（`Quote-to-Cash`）Copilot 选型对比（`Salesforce Revenue Cloud` vs. `Conga CPQ` vs. `PROS Smart CPQ` vs. `DealHub + Stripe Billing` · 🏆 第四域第 145 篇重大里程碑！）、修改采购数量或缩短合同年限强制自动清空手改特批价重算阶梯单价并对 `>$50k` 大单强绑 `>=15% ACV` 实施服务包、扣减专属 GPU 算力/渠道返点/账期 `WACC` 后强验五层口袋净毛利 `>=28%` 并拦截破坏 `ASC 606` 的随时无责解约条款及多年爬坡合同（`Ramp Deal`）赢单原子编译为带时间戳的 `SubscriptionSchedule Phases` 与秒级作废旧版待签信封净省 43% Agent 架构选型 FAQ** | [中文](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-145th-p4-faq.md) · [English](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-145th-p4-faq.en.md) |
+| 146 | **🏆 企业预算虚拟卡（`JIT Corporate Virtual Cards`）、采购费控与差旅费用报销智能审计（`T&E Expense Audit`）Agent 选型对比（`Ramp / Brex` vs. `Airbase / Coupa Pay` vs. `SAP Concur + AppZen` vs. `Stripe Issuing + Navan` · 🏆 第 545 轮研究重大里程碑！）、制卡预占 `ERP` 预算并在 `<100ms ISO 8583` 首刷自动钉死唯一收单商户 `DE 42 Acquirer_MID` 与 `24h` 防拆单累计上限、全公司跨“商务卡 vs. 个人现金”五元组去重拦截一单两报与 `AIGC` 假发票/医疗 `CMS NPI` 核查及酒店水单逐行剥离迷你吧/SPA 转个人扣款与 `>$75` 逾 `48h` 缺凭证自动冻卡净省 43% Agent 架构选型 FAQ** | [中文](corporate-spend-virtual-card-expense-audit-ramp-brex-round545-faq.md) · [English](corporate-spend-virtual-card-expense-audit-ramp-brex-round545-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（62 篇）
