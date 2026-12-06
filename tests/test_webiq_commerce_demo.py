@@ -44690,6 +44690,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ota_ndc_1530th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OtaNdc1530thTestPolicyInput,
+            evaluate_ota_ndc_1530th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ota_ndc_1530th_test_policy(
+            OtaNdc1530thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "ota_ndc_1530th_200",
+        )
+
+        hbc = evaluate_ota_ndc_1530th_test_policy(
+            OtaNdc1530thTestPolicyInput(
+                cancel_before_hold_strand_risk_or_orphaned_emda_breach=True
+            )
+        )
+        self.assertEqual(hbc["status_code"], 422)
+        self.assertEqual(
+            hbc["decision"],
+            "CANCEL_BEFORE_HOLD_STRAND_RISK_OR_ORPHANED_EMDA_BREACH",
+        )
+
+        inv = evaluate_ota_ndc_1530th_test_policy(
+            OtaNdc1530thTestPolicyInput(
+                missing_atpco_cat33_invol_waiver_or_hotel_pms_late_hold_veto=True
+            )
+        )
+        self.assertEqual(inv["status_code"], 403)
+        self.assertEqual(
+            inv["decision"],
+            "MISSING_ATPCO_CAT33_INVOL_WAIVER_OR_HOTEL_PMS_LATE_HOLD_VETO",
+        )
+
+        uet = evaluate_ota_ndc_1530th_test_policy(
+            OtaNdc1530thTestPolicyInput(
+                unused_uet_credit_bypassed_or_excessive_pnr_churning_breach=True
+            )
+        )
+        self.assertEqual(uet["status_code"], 451)
+        self.assertEqual(
+            uet["decision"],
+            "UNUSED_UET_CREDIT_BYPASSED_OR_EXCESSIVE_PNR_CHURNING_BREACH",
+        )
+
+        optim = evaluate_ota_ndc_1530th_test_policy(
+            OtaNdc1530thTestPolicyInput(
+                quarterly_strand_adm_fine_hotel_noshow_and_uet_expiry_pool_usd=500000.0,
+                hold_before_cancel_cat33_pms_sync_and_uet_fefo_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ota_ndc_1530th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ota-ndc-1530th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
