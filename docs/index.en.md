@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`690` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`691` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (63 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (80 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (247 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (150 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (151 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (65 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (85 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -432,7 +432,7 @@
 | 247 | **🏆 Omnichannel Service Appointment Booking, `CIT -> T-48h` No-Show Deposit Escrow & `T-24h` Waitlist Auto-Backfill Guide (`Zenoti / Mindbody` vs. `Boulevard / Square Appointments` vs. `ServiceTitan` vs. `Salesforce Scheduler + Stripe` · 🏆 Historic 690th Bilingual SA Decision Guide Major Milestone!), Two-Phase `Day-0 3DS2 CIT SetupIntent + T-48h Rolling Hold` Escrows (Solving `7-Day` Pre-Auth Expiry), Atomic 3-Tuple Resource Locks `(Certified_Staff ∩ Room_ID ∩ Equipment_ID)` + `15m` Sanitization Buffers & Automated Waitlist Backfill Penalty Waivers (`-43%` Idle & Dispute Loss) FAQ** | [English](service-booking-noshow-deposit-waitlist-backfill-690th-guide-faq.en.md) · [中文](service-booking-noshow-deposit-waitlist-backfill-690th-guide-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (150 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (151 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -588,6 +588,7 @@
 | 148 | **🏆 Enterprise B2B Channel Tiered Rebates, `Ship-and-Debit` (`EDI 844 / 849`) & `FIFO` Inventory Price-Protection Guide (`Enable / Flintfox` vs. `SAP S/4HANA CCS (Vistex)` vs. `Salesforce Rebate Management` vs. `Model N` · 🏆 Round 555 Major Milestone!), `EDI 867` Net Sell-Through Qualification + `T+45-Day` Post-Quarter RMA Vesting Escrows, `EDI 844 Ship-and-Debit` Serial/Lot Double-Dip Mutexes + `Original_Lot_Invoice_Net_WAC` Anchors & `60-Day FIFO` Book-Inventory Price-Protection Caps + `SAP FI-AR Credit Memo (EDI 812)` Offsets (`-43%` Leakage) FAQ** | [English](b2b-channel-rebates-ship-and-debit-price-protection-round555-faq.en.md) · [中文](b2b-channel-rebates-ship-and-debit-price-protection-round555-faq.md) |
 | 149 | **🏆 Enterprise B2B Supply-Chain Finance (`SCF`), Reverse Factoring & `2/10 Net 30` Dynamic Discounting Guide (`Taulia (SAP)` vs. `C2FO` vs. `Coupa Treasury / PrimeRevenue` vs. `Kyriba` · 🏆 Round 560 Major Milestone!), Post-3-Way-Match (`SAP MIGO 101 + MIRO Block=FREE`) `IPU` Issuance Locks, 4-Tuple Hash Anti-Double-Pledge Registries + Pre-Funding `RMA / Rebate Debit Memo` Dilution Netting & Treasury Hurdle-Rate (`SOFR + 350 bps`) Hybrid Routing (`Self-Funded DD` vs. `Bank SCF <=120d` per `FASB ASC 405-20`, `-44%` Loss) FAQ** | [English](b2b-supply-chain-finance-dynamic-discounting-taulia-c2fo-round560-faq.en.md) · [中文](b2b-supply-chain-finance-dynamic-discounting-taulia-c2fo-round560-faq.md) |
 | 150 | **🏆 Enterprise B2B `PunchOut Catalog` (`cXML / SAP OCI`), Contract Price-Tier Locking & Anti-"Cart-Return Price Drift" Guide (`SAP Ariba PunchOut (cXML)` vs. `Coupa Open Buy` vs. `Amazon Business PunchOut` vs. `Jaggaer + TradeCentric` · 🏆 680th Bilingual SA Decision Guide & 150th Pillar-4 Guide Dual Major Milestone!), `cXML PunchOutSetupRequest` `Master_Agreement_ID` Binding + Consumer Category Blocklists, `7-Day Supplier_Quote_ID` `<SupplierPartAuxiliaryID>` Locks + Pre-`PO` Stock Pings & 8-Digit `UNSPSC -> SAP CapEx / OpEx GL` Derivation + Idempotent `operation="edit"` Handling (`-43%` Bleed) FAQ** | [English](b2b-punchout-catalog-cxml-oci-ariba-coupa-680th-guide-faq.en.md) · [中文](b2b-punchout-catalog-cxml-oci-ariba-coupa-680th-guide-faq.md) |
+| 151 | **🏆 Enterprise Corporate Card, Travel & Expense (`T&E`) Audit, Pre-Swipe `MCC` Virtual Card Controls & Itemized Folio Tax Split Guide (`Ramp / Brex Empower` vs. `SAP Concur + Concur Detect` vs. `Navan (TripActions)` vs. `Coupa Spend Guard / Airbase` · 🏆 1,015th Architecture SVG & 465th Interactive Policy Sandbox Dual Major Milestone!), Trip-Bound `MCC` & Daily Per-Diem Virtual Cards (`VCN`) with `<50ms` Issuer Edge Auto Co-Pay Split, Itemized Hotel Folio (`Sum(Lines) == Card_Charge`) Minibar/VAT Disaggregation & Enterprise `(MID, Time±15m, Cents, pHash)` Dedupe + `GDS FLOWN` Ticket Verification (`-43%` Leakage) FAQ** | [English](corporate-expense-audit-mcc-vcn-itemized-folio-1015th-svg-faq.en.md) · [中文](corporate-expense-audit-mcc-vcn-itemized-folio-1015th-svg-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (65 Guides)

@@ -47342,6 +47342,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_corporate_expense_1015th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CorporateExpense1015thSvgPolicyInput,
+            evaluate_corporate_expense_1015th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_corporate_expense_1015th_svg_policy(
+            CorporateExpense1015thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "corp_expense_1015th_200",
+        )
+
+        vcn = evaluate_corporate_expense_1015th_svg_policy(
+            CorporateExpense1015thSvgPolicyInput(
+                out_of_policy_mcc_or_per_diem_swipe_without_preauth_vcn=True
+            )
+        )
+        self.assertEqual(vcn["status_code"], 422)
+        self.assertEqual(
+            vcn["decision"],
+            "OUT_OF_POLICY_MCC_OR_PER_DIEM_SWIPE_WITHOUT_PREAUTH_VCN",
+        )
+
+        fol = evaluate_corporate_expense_1015th_svg_policy(
+            CorporateExpense1015thSvgPolicyInput(
+                summary_slip_without_itemized_hotel_folio_alcohol_split_veto=True
+            )
+        )
+        self.assertEqual(fol["status_code"], 403)
+        self.assertEqual(
+            fol["decision"],
+            "SUMMARY_SLIP_WITHOUT_ITEMIZED_HOTEL_FOLIO_ALCOHOL_SPLIT_VETO",
+        )
+
+        dup = evaluate_corporate_expense_1015th_svg_policy(
+            CorporateExpense1015thSvgPolicyInput(
+                duplicate_receipt_phash_or_refunded_ticket_double_claim_breach=True
+            )
+        )
+        self.assertEqual(dup["status_code"], 451)
+        self.assertEqual(
+            dup["decision"],
+            "DUPLICATE_RECEIPT_PHASH_OR_REFUNDED_TICKET_DOUBLE_CLAIM_BREACH",
+        )
+
+        optim = evaluate_corporate_expense_1015th_svg_policy(
+            CorporateExpense1015thSvgPolicyInput(
+                quarterly_out_of_policy_swipe_unsplit_folio_and_duplicate_claim_pool_usd=490000.0,
+                pre_swipe_mcc_vcn_itemized_folio_split_and_phash_dedupe_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("corporate_expense_1015th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "corporate-expense-1015th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

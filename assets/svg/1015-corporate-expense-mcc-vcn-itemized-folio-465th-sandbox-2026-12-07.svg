@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1015" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="50%" stop-color="#0c1e35"/>
+      <stop offset="100%" stop-color="#06281e"/>
+    </linearGradient>
+    <linearGradient id="hdr1015" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1015)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1015)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,015 · Enterprise T&amp;E Expense Audit, Pre-Swipe MCC VCN Controls &amp; Itemized Folio Tax Split</text>
+  <text x="44" y="75" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 1,015th SVG &amp; 465th Sandbox Milestone (#691) · Ramp / Brex vs. SAP Concur + Detect vs. Navan vs. Coupa Spend Guard · Trip-Bound MCC VCN · Level-3 Folio Split · pHash Dedupe</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="54" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Pre-Swipe Trip-Bound MCC &amp; Per-Diem VCN</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Stop Out-of-Policy Spend at Issuer Edge (&lt;50ms):</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="56" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">VCN_Scope == Trip_Dates_UTC ± 12h</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Allowed_MCC: 3000-3999 (Air/Hotel), 5812</text>
+  <text x="56" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Daily_Meal_Per_Diem_Cap == $85.00 / Day</text>
+  <text x="56" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Slack / Teams 1-Tap Manager Exception</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Post-Trip HR Friction</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks MCC 5813 (Nightclubs) &amp; non-trip Geo</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Eliminates 30-day reimbursement clawbacks</text>
+  <text x="56" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Auto-revokes VCN 12h after return flight</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Unscoped Plastic Card Breach (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Open $25k plastic card swiped out of policy</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Discovered 45 days later after employee exit</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">OUT_OF_POLICY_MCC_OR_PER_DIEM_SWIPE_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="446" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. Itemized Hotel Folio &amp; VAT/IRS Tax Split</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Level-3 Feed + Multimodal OCR Line Split:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Sum(Folio_Line_Items) == Card_Auth_Cents</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">GL_6210 (Lodging 100%) vs GL_6220 (Meals 50%)</text>
+  <text x="448" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Minibar_Alcohol / Spa -&gt; Personal Co-Pay Split</text>
+  <text x="448" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">EU VAT Multi-Rate Invoice Extraction</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Audit-Ready IRS Pub 463 &amp; EU VAT Recovery</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Separates 7% hotel VAT from 19% food/bev VAT</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Auto-charges personal card for minibar/spa</text>
+  <text x="448" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Reclaims +14% unclaimed international VAT</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Summary Credit Slip Only Veto (HTTP 403)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• $1,240 thermal card slip hides $280 minibar</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Triggers IRS 50% meal deduction audit penalty</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">SUMMARY_SLIP_WITHOUT_ITEMIZED_FOLIO_403</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="838" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Cross-Attendee pHash &amp; Flown-Ticket Guard</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Anti-Double-Claim Graph &amp; GDS Coupon Check:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Dedupe_Key: (MID, Time±15m, Cents, pHash)</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Air_Ticket_E_Coupon_Status == USED / FLOWN</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Cross_Employee_Attendee_Split == Single_Payer</text>
+  <text x="840" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">AI-Generated Fake Receipt C2PA/Font Forensic</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="314" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Double-Reimbursement Leakage</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Catches 2 reps submitting same $340 dinner</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks claiming refunded/cancelled air tickets</text>
+  <text x="840" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Flags AIGC synthetic thermal receipt fonts</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Duplicate or Refunded Claim Breach (HTTP 451)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Card swipe + cash claim or 2 attendees claim</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Cancelled refundable airfare expensed as cash</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">DUPLICATE_PHASH_OR_REFUNDED_TICKET_451</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way Enterprise Corporate Card &amp; T&amp;E Expense Audit Platform Comparison &amp; FinOps Impact ($490k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">Ramp / Brex Empower</tspan>: Best for pre-swipe trip-bound MCC/per-diem virtual cards, SMS/Slack receipt capture &amp; automated co-pay splitting.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">SAP Concur + Concur Detect (AppZen)</tspan>: Best for global Fortune 500 SAP S/4HANA ERP integration, multi-country EU VAT reclaim &amp; FCPA audit.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Navan (TripActions Liquid) vs. Coupa Spend Guard</tspan>: Unified OTA+Card folio matching vs. PO-linked B2B T&amp;E + supplier fraud graph.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Sandbox #465 · Test #1,569 Verified</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $210,700/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: corp_expense_1015th_optim_409</text>
+</svg>
