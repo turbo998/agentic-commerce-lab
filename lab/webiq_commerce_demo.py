@@ -53977,6 +53977,82 @@ class ChargebackCe30R540PolicyInput:
     sub100ms_rdr_lock_visa_ce30_compiler_and_vamp_valve_ready: bool = False
 
 
+@dataclass(frozen=True)
+class SaasMetering660thGuidePolicyInput:
+    quarterly_duplicate_event_runaway_topup_and_card_mdr_pool_usd: float = 470000.0
+    duplicate_usage_event_or_aborted_504_stream_billing_breach: bool = False
+    non_fefo_credit_drawdown_or_runaway_auto_topup_loop_veto: bool = False
+    sub5_dollar_credit_card_mdr_bleed_or_subcent_rounding_drift: bool = False
+    uuidv7_eos_dedup_fefo_wallet_and_x402_200call_lcm_ready: bool = False
+
+
+def evaluate_saas_metering_660th_guide_policy(
+    policy_input: SaasMetering660thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_duplicate_event_runaway_topup_and_card_mdr_pool_usd
+        ),
+    )
+    if policy_input.sub5_dollar_credit_card_mdr_bleed_or_subcent_rounding_drift:
+        return {
+            "status_code": 451,
+            "decision": "SUB5_DOLLAR_CREDIT_CARD_MDR_BLEED_OR_SUBCENT_ROUNDING_DRIFT",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.non_fefo_credit_drawdown_or_runaway_auto_topup_loop_veto:
+        return {
+            "status_code": 403,
+            "decision": "NON_FEFO_CREDIT_DRAWDOWN_OR_RUNAWAY_AUTO_TOPUP_LOOP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.duplicate_usage_event_or_aborted_504_stream_billing_breach:
+        return {
+            "status_code": 422,
+            "decision": "DUPLICATE_USAGE_EVENT_OR_ABORTED_504_STREAM_BILLING_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.uuidv7_eos_dedup_fefo_wallet_and_x402_200call_lcm_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "UUIDV7_EOS_DEDUP_FEFO_WALLET_AND_X402_200CALL_LCM_CONFIRM",
+            "mandate_token": "saas_metering_660th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SAAS_USAGE_METERING_AND_X402_AUTHORIZED",
+        "mandate_token": "saas_metering_660th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_chargeback_ce30_r540_policy(
     policy_input: ChargebackCe30R540PolicyInput,
 ) -> dict[str, Any]:
@@ -76240,6 +76316,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    saas_metering_660th_guide_guard = {
+        "authorized_200": evaluate_saas_metering_660th_guide_policy(
+            SaasMetering660thGuidePolicyInput()
+        ),
+        "duplicate_event_or_504_bill_422": evaluate_saas_metering_660th_guide_policy(
+            SaasMetering660thGuidePolicyInput(
+                duplicate_usage_event_or_aborted_504_stream_billing_breach=True
+            )
+        ),
+        "lifo_credit_or_topup_loop_403": evaluate_saas_metering_660th_guide_policy(
+            SaasMetering660thGuidePolicyInput(
+                non_fefo_credit_drawdown_or_runaway_auto_topup_loop_veto=True
+            )
+        ),
+        "sub5_card_or_subcent_drift_451": evaluate_saas_metering_660th_guide_policy(
+            SaasMetering660thGuidePolicyInput(
+                sub5_dollar_credit_card_mdr_bleed_or_subcent_rounding_drift=True
+            )
+        ),
+        "saas_metering_660th_guide_409": evaluate_saas_metering_660th_guide_policy(
+            SaasMetering660thGuidePolicyInput(
+                uuidv7_eos_dedup_fefo_wallet_and_x402_200call_lcm_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -76909,6 +77011,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "marketplace_split_1535th_test_guard": marketplace_split_1535th_test_guard,
         "b2b_cpq_145th_p4_guard": b2b_cpq_145th_p4_guard,
         "chargeback_ce30_r540_guard": chargeback_ce30_r540_guard,
+        "saas_metering_660th_guide_guard": saas_metering_660th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -111239,6 +111342,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cbk540-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SUB100MS_RDR_LOCK_VISA_CE30_COMPILER_AND_VAMP_VALVE_CONFIRM · Mandate: chargeback_ce30_r540_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="saas-metering-660th-guide-sandbox" style="margin-top:12px;border-color:#06b6d4;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 AI 原生 SaaS 按量计费 (Usage Metering)、FEFO 预付积分池与 HTTP 402 微支付选型沙盒 (Orb vs. Metronome vs. Stripe Billing Meters + MPP Tempo vs. Lago · 🏆 全库第 660 篇双语决策指南重大里程碑！)</div>
+            <div class="finops-sub">针对 Kafka 重试把 40k Token 请求重复扣 3 次或 504 中断流照扣钱、先扣 1年期现金充值包而让 3天后到期赠金过期及死循环触发 40次自动充值 ($20k)、以及 $1 微支付走信用卡被扣 $0.33 手续费，执行 UUIDv7 + EOS (HTTP 422)、FEFO + &lt;=2次/24h 续充锁 (HTTP 403) 与 x402 200次 LCM (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="mtr660-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度消息队列重试多扣费与 504 中断流误收钱退款、未按 FEFO 核销导致赠金过期客诉与死循环自动续充刷爆 $20k、以及 &lt;$5 刷信用卡固定手续费倒挂风险池 (USD)</span>
+            <input type="number" id="mtr660-gross-input" value="470000" min="0" step="10000" oninput="recalcSaasMetering660thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. UUIDv7 24小时滑动水位线去重与 HTTP 200 + [DONE] EOS 门禁</span>
+            <select id="mtr660-eos-select" onchange="recalcSaasMetering660thGuideSandbox()">
+              <option value="enforced" selected>强制：24h UUIDv7 精确一次去重 + 仅对收妥 HTTP 200 与 EOS 完整流计费</option>
+              <option value="breach">阻断：队列重试重复计费 3 次或流输出 504 崩溃中途照收钱 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 多批次预付积分池最短到期优先 (FEFO) 与 Auto-Top-Up &lt;=2次/24h 门禁</span>
+            <select id="mtr660-fef-select" onchange="recalcSaasMetering660thGuideSandbox()">
+              <option value="enforced" selected>强制：优先扣减最快到期积分包 (FEFO) + 自动绑卡续充硬锁 &lt;=2次/24h</option>
+              <option value="breach">否决：先扣 1年期现金包放任赠金过期或死循环刷 40次 $500 续充 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. &lt;$5.00 机器微支付切流 HTTP 402 (x402/MPP) 与 200次 ($0.07) LCM 门禁</span>
+            <select id="mtr660-mpp-select" onchange="recalcSaasMetering660thGuideSandbox()">
+              <option value="enforced" selected>强制：&lt;$5 切流 x402 / Stripe MPP Tempo + 按 200次调用 ($0.07) 整美分清算</option>
+              <option value="breach">拦截：$1 账单刷信用卡倒赔 $0.33 手续费或 $0.00035 逐笔抹零 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 亚美分精确计量、FEFO 预付钱包与 HTTP 402 微支付协同模式</span>
+            <select id="mtr660-opt-select" onchange="recalcSaasMetering660thGuideSandbox()">
+              <option value="enabled" selected>开启：UUIDv7 EOS 去重 + FEFO 钱包 + x402 200次步长 (-43% 净损)</option>
+              <option value="baseline">关闭：传统无去重定时汇总与小额直刷信用卡基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理重试多扣、死循环刷卡与卡费倒挂敞口</div>
+            <div class="finops-kpi-val" id="mtr660-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净流式计量与微支付通道成本</div>
+            <div class="finops-kpi-val" id="mtr660-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零多扣、零刷爆卡与零 $0.30 卡费</div>
+            <div class="finops-kpi-val" id="mtr660-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="mtr660-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 UUIDV7_EOS_DEDUP_FEFO_WALLET_AND_X402_200CALL_LCM_CONFIRM · Mandate: saas_metering_660th_optim_409
         </div>
       </div>
 
@@ -155006,6 +155170,79 @@ function recalcChargebackCe30R540Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CHARGEBACK_CE30_REPRESENTMENT_AUTHORIZED · Mandate: chargeback_ce30_r540_200';
+}}
+
+function recalcSaasMetering660thGuideSandbox() {{
+  const grossInput = document.getElementById('mtr660-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const eosGate = document.getElementById('mtr660-eos-select').value;
+  const fefGate = document.getElementById('mtr660-fef-select').value;
+  const mppGate = document.getElementById('mtr660-mpp-select').value;
+  const optMode = document.getElementById('mtr660-opt-select').value;
+
+  const grossKpi = document.getElementById('mtr660-gross-kpi');
+  const netKpi = document.getElementById('mtr660-net-kpi');
+  const savingsKpi = document.getElementById('mtr660-savings-kpi');
+  const statusKpi = document.getElementById('mtr660-status-kpi');
+  const banner = document.getElementById('mtr660-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (mppGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SUB5_DOLLAR_CREDIT_CARD_MDR_BLEED_OR_SUBCENT_ROUNDING_DRIFT · Mandate: null';
+    return;
+  }}
+  if (fefGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 NON_FEFO_CREDIT_DRAWDOWN_OR_RUNAWAY_AUTO_TOPUP_LOOP_VETO · Mandate: null';
+    return;
+  }}
+  if (eosGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 DUPLICATE_USAGE_EVENT_OR_ABORTED_504_STREAM_BILLING_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 UUIDV7_EOS_DEDUP_FEFO_WALLET_AND_X402_200CALL_LCM_CONFIRM · Mandate: saas_metering_660th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SAAS_USAGE_METERING_AND_X402_AUTHORIZED · Mandate: saas_metering_660th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
