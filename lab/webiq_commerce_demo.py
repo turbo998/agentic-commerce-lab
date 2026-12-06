@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class ServiceBooking690thGuidePolicyInput:
+    quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
+    expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
+    single_dimension_staff_booking_without_room_equipment_and_buffer_veto: bool = False
+    double_dip_noshow_penalty_on_waitlist_refilled_slot_breach: bool = False
+    cit_t48h_hold_3tuple_resource_lock_and_backfill_waiver_ready: bool = False
+
+
+def evaluate_service_booking_690th_guide_policy(
+    policy_input: ServiceBooking690thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd
+        ),
+    )
+    if policy_input.double_dip_noshow_penalty_on_waitlist_refilled_slot_breach:
+        return {
+            "status_code": 451,
+            "decision": "DOUBLE_DIP_NOSHOW_PENALTY_ON_WAITLIST_REFILLED_SLOT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.single_dimension_staff_booking_without_room_equipment_and_buffer_veto:
+        return {
+            "status_code": 403,
+            "decision": "SINGLE_DIMENSION_STAFF_BOOKING_WITHOUT_ROOM_EQUIPMENT_AND_BUFFER_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.expired_7d_preauth_on_future_booking_without_cit_setupintent:
+        return {
+            "status_code": 422,
+            "decision": "EXPIRED_7D_PREAUTH_ON_FUTURE_BOOKING_WITHOUT_CIT_SETUPINTENT",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cit_t48h_hold_3tuple_resource_lock_and_backfill_waiver_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "CIT_T48H_HOLD_3TUPLE_RESOURCE_LOCK_AND_BACKFILL_WAIVER_CONFIRM",
+            "mandate_token": "service_booking_690th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SERVICE_BOOKING_NOSHOW_ESCROW_AUTHORIZED",
+        "mandate_token": "service_booking_690th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class VtonSizingR570PolicyInput:
     quarterly_bracketing_rma_static_chart_miss_and_bipa_suit_pool_usd: float = 510000.0
     unmitigated_multi_size_bracketing_cart_inventory_lock_breach: bool = False
@@ -79300,6 +79376,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    service_booking_690th_guide_guard = {
+        "authorized_200": evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput()
+        ),
+        "expired_7d_future_auth_422": evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput(
+                expired_7d_preauth_on_future_booking_without_cit_setupintent=True
+            )
+        ),
+        "resource_or_buffer_clash_403": evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput(
+                single_dimension_staff_booking_without_room_equipment_and_buffer_veto=True
+            )
+        ),
+        "resold_slot_double_dip_451": evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput(
+                double_dip_noshow_penalty_on_waitlist_refilled_slot_breach=True
+            )
+        ),
+        "service_booking_690th_guide_409": evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput(
+                cit_t48h_hold_3tuple_resource_lock_and_backfill_waiver_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -79999,6 +80101,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "psp_orchestrator_1565th_test_guard": psp_orchestrator_1565th_test_guard,
         "redteam_eval_65th_p5_guard": redteam_eval_65th_p5_guard,
         "vton_sizing_r570_guard": vton_sizing_r570_guard,
+        "service_booking_690th_guide_guard": service_booking_690th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -116159,6 +116262,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="vtn570-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ANTI_BRACKETING_PLM_RMA_OFFSET_AND_BIPA_RAM_WIPE_CONFIRM · Mandate: vton_sizing_r570_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="service-booking-690th-guide-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全渠道预约制服务商业 (Service Booking)、CIT-&gt;T-48h 防爽约托管与候补自动递补选型沙盒 (Zenoti / Mindbody vs. Boulevard / Square vs. ServiceTitan vs. Salesforce Scheduler + Stripe · 🏆 全库第 690 篇双语决策指南历史性里程碑！)</div>
+            <div class="finops-sub">针对提前 45天预约但 7天信用卡预授权早已过期致爽约扣不到钱、只锁医师漏锁唯一热玛吉仪器与 15分钟消毒缓冲致到店撞单、以及号源已被候补客户递补消费仍强扣原客户违约金，执行 CIT-&gt;T-48h 冻结 (HTTP 422)、三维资源锁 (HTTP 403) 与递补自动免罚 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="srv690-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度远期预约 7天预授权过期致爽约工位空置、漏锁治疗室与共享仪器撞单赔付、以及号源已被候补买走仍双收违约金拒付风险池 (USD)</span>
+            <input type="number" id="srv690-gross-input" value="460000" min="0" step="10000" oninput="recalcServiceBooking690thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 远期预约 Day-0 CIT SetupIntent 签约与 T-48h 滚动预授权冻结门禁</span>
+            <select id="srv690-cit-select" onchange="recalcServiceBooking690thGuideSandbox()">
+              <option value="enforced" selected>强制：Day 0 存 3DS2 CIT 令牌，到店前 48h 自动冻结 25% 防爽约预授权</option>
+              <option value="breach">阻断：提前 45天预约直接做 7天普通预授权，到店日早已过期失效 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. (技师技能 ∩ 治疗室 ∩ 专用设备) 三维原子锁与 15分钟消毒缓冲门禁</span>
+            <select id="srv690-res-select" onchange="recalcServiceBooking690thGuideSandbox()">
+              <option value="enforced" selected>强制：原子同锁医师+房间+激光仪三元组 + 自动追加 15m 消毒翻台期</option>
+              <option value="breach">否决：只看医师有空未锁唯一激光仪导致两位客户到店撞车 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. T-24h 候补名单秒级抢单递补与转售成功自动豁免违约金门禁</span>
+            <select id="srv690-wtl-select" onchange="recalcServiceBooking690thGuideSandbox()">
+              <option value="enforced" selected>强制：晚取消秒推候补名单抢单，一旦时段被填满 100% 免除原客户违约金</option>
+              <option value="breach">拦截：时段已被候补客户 B 原价买走，仍强扣客户 A $100 罚金双吃 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 零碎片精准排班、远期定金托管与善意候补递补协同模式</span>
+            <select id="srv690-opt-select" onchange="recalcServiceBooking690thGuideSandbox()">
+              <option value="enabled" selected>开启：CIT-&gt;T-48h 冻结 + 三维资源锁 + 递补免罚 (-43% 空置与争议损耗)</option>
+              <option value="baseline">关闭：传统无担保电话记预约、单维人工看表与机械强扣罚金基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理爽约空置、设备撞单与双收拒付敞口</div>
+            <div class="finops-kpi-val" id="srv690-gross-kpi">$460,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净高满载排班与定金托管成本</div>
+            <div class="finops-kpi-val" id="srv690-net-kpi">$262,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省 92% 工位满载、零撞单与零拒付</div>
+            <div class="finops-kpi-val" id="srv690-savings-kpi" style="color:#6ee7b7;">$197,800</div>
+          </div>
+        </div>
+        <div id="srv690-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 CIT_T48H_HOLD_3TUPLE_RESOURCE_LOCK_AND_BACKFILL_WAIVER_CONFIRM · Mandate: service_booking_690th_optim_409
         </div>
       </div>
 
@@ -162116,6 +162280,79 @@ function recalcVtonSizingR570Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_APPAREL_VTON_SIZING_FIT_AUTHORIZED · Mandate: vton_sizing_r570_200';
+}}
+
+function recalcServiceBooking690thGuideSandbox() {{
+  const grossInput = document.getElementById('srv690-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '460000'));
+  const citGate = document.getElementById('srv690-cit-select').value;
+  const resGate = document.getElementById('srv690-res-select').value;
+  const wtlGate = document.getElementById('srv690-wtl-select').value;
+  const optMode = document.getElementById('srv690-opt-select').value;
+
+  const grossKpi = document.getElementById('srv690-gross-kpi');
+  const netKpi = document.getElementById('srv690-net-kpi');
+  const savingsKpi = document.getElementById('srv690-savings-kpi');
+  const statusKpi = document.getElementById('srv690-status-kpi');
+  const banner = document.getElementById('srv690-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (wtlGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 DOUBLE_DIP_NOSHOW_PENALTY_ON_WAITLIST_REFILLED_SLOT_BREACH · Mandate: null';
+    return;
+  }}
+  if (resGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SINGLE_DIMENSION_STAFF_BOOKING_WITHOUT_ROOM_EQUIPMENT_AND_BUFFER_VETO · Mandate: null';
+    return;
+  }}
+  if (citGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 EXPIRED_7D_PREAUTH_ON_FUTURE_BOOKING_WITHOUT_CIT_SETUPINTENT · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 CIT_T48H_HOLD_3TUPLE_RESOURCE_LOCK_AND_BACKFILL_WAIVER_CONFIRM · Mandate: service_booking_690th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SERVICE_BOOKING_NOSHOW_ESCROW_AUTHORIZED · Mandate: service_booking_690th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

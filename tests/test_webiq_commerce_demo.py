@@ -47274,6 +47274,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_service_booking_690th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ServiceBooking690thGuidePolicyInput,
+            evaluate_service_booking_690th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "service_booking_690th_200",
+        )
+
+        cit = evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput(
+                expired_7d_preauth_on_future_booking_without_cit_setupintent=True
+            )
+        )
+        self.assertEqual(cit["status_code"], 422)
+        self.assertEqual(
+            cit["decision"],
+            "EXPIRED_7D_PREAUTH_ON_FUTURE_BOOKING_WITHOUT_CIT_SETUPINTENT",
+        )
+
+        res = evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput(
+                single_dimension_staff_booking_without_room_equipment_and_buffer_veto=True
+            )
+        )
+        self.assertEqual(res["status_code"], 403)
+        self.assertEqual(
+            res["decision"],
+            "SINGLE_DIMENSION_STAFF_BOOKING_WITHOUT_ROOM_EQUIPMENT_AND_BUFFER_VETO",
+        )
+
+        wtl = evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput(
+                double_dip_noshow_penalty_on_waitlist_refilled_slot_breach=True
+            )
+        )
+        self.assertEqual(wtl["status_code"], 451)
+        self.assertEqual(
+            wtl["decision"],
+            "DOUBLE_DIP_NOSHOW_PENALTY_ON_WAITLIST_REFILLED_SLOT_BREACH",
+        )
+
+        optim = evaluate_service_booking_690th_guide_policy(
+            ServiceBooking690thGuidePolicyInput(
+                quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd=460000.0,
+                cit_t48h_hold_3tuple_resource_lock_and_backfill_waiver_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 262200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("service_booking_690th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "service-booking-690th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
