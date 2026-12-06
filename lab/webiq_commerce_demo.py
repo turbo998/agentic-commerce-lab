@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class ProtocolStack1000thSvgPolicyInput:
+    quarterly_protocol_conflation_fraud_waf_block_and_rail_bleed_pool_usd: float = 600000.0
+    unsigned_rfc9421_tap_or_ungrounded_ucp_acp_cart_schema_breach: bool = False
+    unbound_ap2_mandate_digest_before_spt_vic_token_issuance_veto: bool = False
+    sub5_card_rail_mismatch_or_missing_4layer_ce30_evidence_bundle: bool = False
+    orthogonal_4layer_tap_ucp_ap2_spt_x402_stack_ready: bool = False
+
+
+def evaluate_protocol_stack_1000th_svg_policy(
+    policy_input: ProtocolStack1000thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_protocol_conflation_fraud_waf_block_and_rail_bleed_pool_usd
+        ),
+    )
+    if policy_input.sub5_card_rail_mismatch_or_missing_4layer_ce30_evidence_bundle:
+        return {
+            "status_code": 451,
+            "decision": "SUB5_CARD_RAIL_MISMATCH_OR_MISSING_4LAYER_CE30_EVIDENCE_BUNDLE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unbound_ap2_mandate_digest_before_spt_vic_token_issuance_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNBOUND_AP2_MANDATE_DIGEST_BEFORE_SPT_VIC_TOKEN_ISSUANCE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unsigned_rfc9421_tap_or_ungrounded_ucp_acp_cart_schema_breach:
+        return {
+            "status_code": 422,
+            "decision": "UNSIGNED_RFC9421_TAP_OR_UNGROUNDED_UCP_ACP_CART_SCHEMA_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.orthogonal_4layer_tap_ucp_ap2_spt_x402_stack_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ORTHOGONAL_4LAYER_TAP_UCP_AP2_SPT_X402_STACK_CONFIRM",
+            "mandate_token": "protocol_stack_1000th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AGENTIC_COMMERCE_4LAYER_PROTOCOL_STACK_AUTHORIZED",
+        "mandate_token": "protocol_stack_1000th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class CheckoutFraud675thGuidePolicyInput:
     quarterly_false_decline_insult_triangulation_and_void_policy_pool_usd: float = 540000.0
     triangulation_identity_mismatch_or_unlocked_carrier_reroute: bool = False
@@ -77872,6 +77948,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    protocol_stack_1000th_svg_guard = {
+        "authorized_200": evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput()
+        ),
+        "unsigned_tap_or_stale_ucp_422": evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput(
+                unsigned_rfc9421_tap_or_ungrounded_ucp_acp_cart_schema_breach=True
+            )
+        ),
+        "unbound_ap2_to_spt_403": evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput(
+                unbound_ap2_mandate_digest_before_spt_vic_token_issuance_veto=True
+            )
+        ),
+        "rail_mismatch_or_no_ce30_451": evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput(
+                sub5_card_rail_mismatch_or_missing_4layer_ce30_evidence_bundle=True
+            )
+        ),
+        "protocol_stack_1000th_svg_409": evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput(
+                orthogonal_4layer_tap_ucp_ap2_spt_x402_stack_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -78557,6 +78659,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "hotel_parity_r554_guard": hotel_parity_r554_guard,
         "channel_rebate_r555_guard": channel_rebate_r555_guard,
         "checkout_fraud_675th_guide_guard": checkout_fraud_675th_guide_guard,
+        "protocol_stack_1000th_svg_guard": protocol_stack_1000th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -113863,6 +113966,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="frd675-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ANTI_TRIANGULATION_GRAY_ZONE_RESCUE_AND_WMS_7D_LOCK_CONFIRM · Mandate: checkout_fraud_675th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="protocol-stack-1000th-svg-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业级智能体商业四层全栈协议协同选型沙盒 (L1 Visa TAP × L2 MCP + UCP/ACP × L3 Google AP2 × L4 Stripe SPT / VIC / VCN / x402 · 🏆 全库第 1,000 张架构 SVG 历史性千图大关与第 450 个策略沙盒双重大里程碑！)</div>
+            <div class="finops-sub">针对拿 MCP 直接传明文卡号且缺 RFC 9421 TAP 签名被 WAF 封杀、跳过 Google AP2 授权令直接由被提示词注入污染的 LLM 签发 SPT 令牌盗刷、以及 &lt;$5 API 调用错走信用卡轨与缺失 4层 CE 3.0 证据包，执行 TAP+UCP 锁 (HTTP 422)、AP2==UCP 哈希锁 (HTTP 403) 与四轨分流 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="stk1000-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度协议层混淆导致的 DOM 注入越权盗刷、缺 TAP 签名被 WAF 误杀、&lt;$5 微支付卡费倒挂与拒付败诉风险池 (USD)</span>
+            <input type="number" id="stk1000-gross-input" value="600000" min="0" step="10000" oninput="recalcProtocolStack1000thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. L1 边缘 Visa TAP (RFC 9421) 签名与 L2 MCP + UCP/ACP 购物车门禁</span>
+            <select id="stk1000-tap-select" onchange="recalcProtocolStack1000thSvgSandbox()">
+              <option value="enforced" selected>强制：RFC 9421 Ed25519 签名 + Web IQ 接地锁定 UCP/ACP checkout_hash</option>
+              <option value="breach">阻断：无签名裸调 MCP 被 WAF 封杀或拿过期搜索缓存价下单 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. L3 Google AP2 授权令 (SD-JWT+kb) 与 L2 购物车哈希硬绑定门禁</span>
+            <select id="stk1000-ap2-select" onchange="recalcProtocolStack1000thSvgSandbox()">
+              <option value="enforced" selected>强制：模型回路外强校 AP2.checkout_hash == UCP.checkout_hash 才发令牌</option>
+              <option value="breach">否决：跳过 AP2 直接由被 DOM 注入污染的 LLM 签发 $800 SPT (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. L4 四轨受限结算路由 (SPT/VIC/VCN/x402) 与 4层 CE 3.0 证据包门禁</span>
+            <select id="stk1000-ral-select" onchange="recalcProtocolStack1000thSvgSandbox()">
+              <option value="enforced" selected>强制：零售-&gt;SPT | 全网-&gt;VIC | B2B-&gt;VCN | &lt;$5-&gt;x402 + 封存 CE 3.0 链</option>
+              <option value="breach">拦截：$0.02 API 走 $0.30 信用卡轨或缺失跨 4层加密拒付证据链 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 四层正交协议解耦、哈希逐层锚定与多轨最优清算协同模式</span>
+            <select id="stk1000-opt-select" onchange="recalcProtocolStack1000thSvgSandbox()">
+              <option value="enabled" selected>开启：TAP + MCP/UCP + AP2 + SPT/x402 全栈协同 (-44% 综合损耗)</option>
+              <option value="baseline">关闭：传统单层脚本直连明文卡号与无授权令粗放调用基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理协议混淆盗刷、WAF 封杀与通道费倒挂敞口</div>
+            <div class="finops-kpi-val" id="stk1000-gross-kpi">$600,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">四层协议栈介入后净全栈安全清算与合规成本</div>
+            <div class="finops-kpi-val" id="stk1000-net-kpi">$336,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零注入盗刷、最优费率与不可抵赖存证</div>
+            <div class="finops-kpi-val" id="stk1000-savings-kpi" style="color:#6ee7b7;">$264,000</div>
+          </div>
+        </div>
+        <div id="stk1000-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ORTHOGONAL_4LAYER_TAP_UCP_AP2_SPT_X402_STACK_CONFIRM · Mandate: protocol_stack_1000th_optim_409
         </div>
       </div>
 
@@ -158798,6 +158962,79 @@ function recalcCheckoutFraud675thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_CHECKOUT_FRAUD_INDEMNITY_AUTHORIZED · Mandate: checkout_fraud_675th_200';
+}}
+
+function recalcProtocolStack1000thSvgSandbox() {{
+  const grossInput = document.getElementById('stk1000-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '600000'));
+  const tapGate = document.getElementById('stk1000-tap-select').value;
+  const ap2Gate = document.getElementById('stk1000-ap2-select').value;
+  const ralGate = document.getElementById('stk1000-ral-select').value;
+  const optMode = document.getElementById('stk1000-opt-select').value;
+
+  const grossKpi = document.getElementById('stk1000-gross-kpi');
+  const netKpi = document.getElementById('stk1000-net-kpi');
+  const savingsKpi = document.getElementById('stk1000-savings-kpi');
+  const statusKpi = document.getElementById('stk1000-status-kpi');
+  const banner = document.getElementById('stk1000-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (ralGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SUB5_CARD_RAIL_MISMATCH_OR_MISSING_4LAYER_CE30_EVIDENCE_BUNDLE · Mandate: null';
+    return;
+  }}
+  if (ap2Gate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNBOUND_AP2_MANDATE_DIGEST_BEFORE_SPT_VIC_TOKEN_ISSUANCE_VETO · Mandate: null';
+    return;
+  }}
+  if (tapGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNSIGNED_RFC9421_TAP_OR_UNGROUNDED_UCP_ACP_CART_SCHEMA_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ORTHOGONAL_4LAYER_TAP_UCP_AP2_SPT_X402_STACK_CONFIRM · Mandate: protocol_stack_1000th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AGENTIC_COMMERCE_4LAYER_PROTOCOL_STACK_AUTHORIZED · Mandate: protocol_stack_1000th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

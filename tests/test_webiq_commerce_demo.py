@@ -46322,6 +46322,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_protocol_stack_1000th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ProtocolStack1000thSvgPolicyInput,
+            evaluate_protocol_stack_1000th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "protocol_stack_1000th_200",
+        )
+
+        tap = evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput(
+                unsigned_rfc9421_tap_or_ungrounded_ucp_acp_cart_schema_breach=True
+            )
+        )
+        self.assertEqual(tap["status_code"], 422)
+        self.assertEqual(
+            tap["decision"],
+            "UNSIGNED_RFC9421_TAP_OR_UNGROUNDED_UCP_ACP_CART_SCHEMA_BREACH",
+        )
+
+        ap2 = evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput(
+                unbound_ap2_mandate_digest_before_spt_vic_token_issuance_veto=True
+            )
+        )
+        self.assertEqual(ap2["status_code"], 403)
+        self.assertEqual(
+            ap2["decision"],
+            "UNBOUND_AP2_MANDATE_DIGEST_BEFORE_SPT_VIC_TOKEN_ISSUANCE_VETO",
+        )
+
+        ral = evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput(
+                sub5_card_rail_mismatch_or_missing_4layer_ce30_evidence_bundle=True
+            )
+        )
+        self.assertEqual(ral["status_code"], 451)
+        self.assertEqual(
+            ral["decision"],
+            "SUB5_CARD_RAIL_MISMATCH_OR_MISSING_4LAYER_CE30_EVIDENCE_BUNDLE",
+        )
+
+        optim = evaluate_protocol_stack_1000th_svg_policy(
+            ProtocolStack1000thSvgPolicyInput(
+                quarterly_protocol_conflation_fraud_waf_block_and_rail_bleed_pool_usd=600000.0,
+                orthogonal_4layer_tap_ucp_ap2_spt_x402_stack_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 264000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 336000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("protocol_stack_1000th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "protocol-stack-1000th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
