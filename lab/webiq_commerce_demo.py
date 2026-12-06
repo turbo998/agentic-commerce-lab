@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class PspOrchestrator1565thTestPolicyInput:
+    quarterly_soft_decline_loss_504_double_bill_and_foreign_mid_pool_usd: float = 560000.0
+    psp_locked_token_silo_or_unvoided_504_timeout_cascade_double_charge: bool = False
+    iso8583_hard_or_mac_decline_blind_cascade_penalty_veto: bool = False
+    cross_border_mid_routing_tax_or_missed_us_pinless_debit_rail: bool = False
+    agnostic_nt_vault_soft_only_cascade_and_bin_local_mid_ready: bool = False
+
+
+def evaluate_psp_orchestrator_1565th_test_policy(
+    policy_input: PspOrchestrator1565thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_soft_decline_loss_504_double_bill_and_foreign_mid_pool_usd
+        ),
+    )
+    if policy_input.cross_border_mid_routing_tax_or_missed_us_pinless_debit_rail:
+        return {
+            "status_code": 451,
+            "decision": "CROSS_BORDER_MID_ROUTING_TAX_OR_MISSED_US_PINLESS_DEBIT_RAIL",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.iso8583_hard_or_mac_decline_blind_cascade_penalty_veto:
+        return {
+            "status_code": 403,
+            "decision": "ISO8583_HARD_OR_MAC_DECLINE_BLIND_CASCADE_PENALTY_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.psp_locked_token_silo_or_unvoided_504_timeout_cascade_double_charge:
+        return {
+            "status_code": 422,
+            "decision": "PSP_LOCKED_TOKEN_SILO_OR_UNVOIDED_504_TIMEOUT_CASCADE_DOUBLE_CHARGE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.agnostic_nt_vault_soft_only_cascade_and_bin_local_mid_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "AGNOSTIC_NT_VAULT_SOFT_ONLY_CASCADE_AND_BIN_LOCAL_MID_CONFIRM",
+            "mandate_token": "psp_orchestrator_1565th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_MULTI_PSP_PAYMENT_ORCHESTRATION_AUTHORIZED",
+        "mandate_token": "psp_orchestrator_1565th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class GlobalFreight1010thSvgPolicyInput:
     quarterly_paper_bl_demurrage_illegal_osra_dd_and_isf_fine_pool_usd: float = 570000.0
     paper_bl_port_hold_or_unverified_pdf_scan_title_release_breach: bool = False
@@ -78994,6 +79070,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    psp_orchestrator_1565th_test_guard = {
+        "authorized_200": evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput()
+        ),
+        "locked_vault_or_504_double_422": evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput(
+                psp_locked_token_silo_or_unvoided_504_timeout_cascade_double_charge=True
+            )
+        ),
+        "hard_decline_cascade_403": evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput(
+                iso8583_hard_or_mac_decline_blind_cascade_penalty_veto=True
+            )
+        ),
+        "foreign_mid_or_no_pinless_451": evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput(
+                cross_border_mid_routing_tax_or_missed_us_pinless_debit_rail=True
+            )
+        ),
+        "psp_orchestrator_1565th_test_409": evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput(
+                agnostic_nt_vault_soft_only_cascade_and_bin_local_mid_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -79690,6 +79792,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "a2ui_isolation_r565_guard": a2ui_isolation_r565_guard,
         "trade_in_685th_guide_guard": trade_in_685th_guide_guard,
         "global_freight_1010th_svg_guard": global_freight_1010th_svg_guard,
+        "psp_orchestrator_1565th_test_guard": psp_orchestrator_1565th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -115667,6 +115770,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="frt1010-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 DCSA_EBL_DVP_FMC_OSRA_DD_CLOCK_STOP_AND_T48H_ISF_CONFIRM · Mandate: global_freight_1010th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="psp-orchestrator-1565th-test-sandbox" style="margin-top:12px;border-color:#8b5cf6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 多收单行智能支付路由 (Multi-PSP Orchestration)、ISO 8583 软拒付级联与中立令牌金库选型沙盒 (Spreedly / Basis Theory vs. Primer / Gr4vy vs. Juspay Hyperswitch vs. Stripe + Adyen Direct · 🏆 全库第 1,565 项测试与第二域第 80 篇双重大里程碑！)</div>
+            <div class="finops-sub">针对客户绑卡锁死在单一 PSP 私有库无法切流、主通道报 HTTP 504 超时未发冲正直接切备通道导致双倍扣款、盲目把 43 被盗卡硬拒付切去备通道重刷被卡组织重罚、以及本地卡走海外 MID 多交 150bps 跨境费，执行中立金库+504 冲正锁 (HTTP 422)、仅限软拒付级联 (HTTP 403) 与 BIN 本地 MID 路由 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="psp1565-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度单一 PSP 宕机锁死与 HTTP 504 超时重刷双倍扣款拒付、盲目级联硬拒付被 Visa/MC 重罚、以及本地卡误走海外 MID 多交 150bps 跨境费风险池 (USD)</span>
+            <input type="number" id="psp1565-gross-input" value="560000" min="0" step="10000" oninput="recalcPspOrchestrator1565thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 中立 PCI 令牌金库 (EMVCo Network Token) 与 504 超时先冲正门禁</span>
+            <select id="psp1565-vlt-select" onchange="recalcPspOrchestrator1565thTestSandbox()">
+              <option value="enforced" selected>强制：中立金库签发通用 Network Token + 504 超时先发 Void 再级联备通道</option>
+              <option value="breach">阻断：私有令牌无法切流或 504 超时直接刷 PSP-2 致客户被扣两遍钱 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. ISO 8583 DE 39 仅限软拒付 (05/91/96) 毫秒级单次级联门禁</span>
+            <select id="psp1565-cas-select" onchange="recalcPspOrchestrator1565thTestSandbox()">
+              <option value="enforced" selected>强制：仅对 05/51/91/96 软拒付级联 PSP-2，遇 04/14/43 硬拒付立即终止</option>
+              <option value="breach">否决：把 43 被盗卡 / 14 空号硬拒付切去备通道重刷被罚 $45k (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 8位发卡行 BIN 本地收单实体 MID 对齐与美国免密借记网门禁</span>
+            <select id="psp1565-bin-select" onchange="recalcPspOrchestrator1565thTestSandbox()">
+              <option value="enforced" selected>强制：按 8位 BIN 路由至同国本地 MID + 美国借记卡走 Star/NYCE 免密网</option>
+              <option value="breach">拦截：法国/巴西本地卡发往美国 MID 白交 +150bps 跨境收单税 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 双活冠军挑战者分流、通用网络令牌与最优交换费协同模式</span>
+            <select id="psp1565-opt-select" onchange="recalcPspOrchestrator1565thTestSandbox()">
+              <option value="enabled" selected>开启：中立 NT 金库 + 软拒付级联 + BIN 本地 MID 路由 (-44% 净损耗)</option>
+              <option value="baseline">关闭：传统单一 PSP 绑定、粗暴全量重试与单一总部 MID 收单基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理软拒付流失、超时双扣与跨境费敞口</div>
+            <div class="finops-kpi-val" id="psp1565-gross-kpi">$560,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净高通过率本地收单与金库成本</div>
+            <div class="finops-kpi-val" id="psp1565-net-kpi">$313,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省挽回 +3.8% 授权、零双扣与省 120bps</div>
+            <div class="finops-kpi-val" id="psp1565-savings-kpi" style="color:#6ee7b7;">$246,400</div>
+          </div>
+        </div>
+        <div id="psp1565-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 AGNOSTIC_NT_VAULT_SOFT_ONLY_CASCADE_AND_BIN_LOCAL_MID_CONFIRM · Mandate: psp_orchestrator_1565th_optim_409
         </div>
       </div>
 
@@ -161405,6 +161569,79 @@ function recalcGlobalFreight1010thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_GLOBAL_FREIGHT_EBL_OSRA_AUDIT_AUTHORIZED · Mandate: global_freight_1010th_200';
+}}
+
+function recalcPspOrchestrator1565thTestSandbox() {{
+  const grossInput = document.getElementById('psp1565-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '560000'));
+  const vltGate = document.getElementById('psp1565-vlt-select').value;
+  const casGate = document.getElementById('psp1565-cas-select').value;
+  const binGate = document.getElementById('psp1565-bin-select').value;
+  const optMode = document.getElementById('psp1565-opt-select').value;
+
+  const grossKpi = document.getElementById('psp1565-gross-kpi');
+  const netKpi = document.getElementById('psp1565-net-kpi');
+  const savingsKpi = document.getElementById('psp1565-savings-kpi');
+  const statusKpi = document.getElementById('psp1565-status-kpi');
+  const banner = document.getElementById('psp1565-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (binGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 CROSS_BORDER_MID_ROUTING_TAX_OR_MISSED_US_PINLESS_DEBIT_RAIL · Mandate: null';
+    return;
+  }}
+  if (casGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ISO8583_HARD_OR_MAC_DECLINE_BLIND_CASCADE_PENALTY_VETO · Mandate: null';
+    return;
+  }}
+  if (vltGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PSP_LOCKED_TOKEN_SILO_OR_UNVOIDED_504_TIMEOUT_CASCADE_DOUBLE_CHARGE · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 AGNOSTIC_NT_VAULT_SOFT_ONLY_CASCADE_AND_BIN_LOCAL_MID_CONFIRM · Mandate: psp_orchestrator_1565th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_MULTI_PSP_PAYMENT_ORCHESTRATION_AUTHORIZED · Mandate: psp_orchestrator_1565th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

@@ -47070,6 +47070,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_psp_orchestrator_1565th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            PspOrchestrator1565thTestPolicyInput,
+            evaluate_psp_orchestrator_1565th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "psp_orchestrator_1565th_200",
+        )
+
+        vlt = evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput(
+                psp_locked_token_silo_or_unvoided_504_timeout_cascade_double_charge=True
+            )
+        )
+        self.assertEqual(vlt["status_code"], 422)
+        self.assertEqual(
+            vlt["decision"],
+            "PSP_LOCKED_TOKEN_SILO_OR_UNVOIDED_504_TIMEOUT_CASCADE_DOUBLE_CHARGE",
+        )
+
+        cas = evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput(
+                iso8583_hard_or_mac_decline_blind_cascade_penalty_veto=True
+            )
+        )
+        self.assertEqual(cas["status_code"], 403)
+        self.assertEqual(
+            cas["decision"],
+            "ISO8583_HARD_OR_MAC_DECLINE_BLIND_CASCADE_PENALTY_VETO",
+        )
+
+        bin_b = evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput(
+                cross_border_mid_routing_tax_or_missed_us_pinless_debit_rail=True
+            )
+        )
+        self.assertEqual(bin_b["status_code"], 451)
+        self.assertEqual(
+            bin_b["decision"],
+            "CROSS_BORDER_MID_ROUTING_TAX_OR_MISSED_US_PINLESS_DEBIT_RAIL",
+        )
+
+        optim = evaluate_psp_orchestrator_1565th_test_policy(
+            PspOrchestrator1565thTestPolicyInput(
+                quarterly_soft_decline_loss_504_double_bill_and_foreign_mid_pool_usd=560000.0,
+                agnostic_nt_vault_soft_only_cascade_and_bin_local_mid_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 246400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("psp_orchestrator_1565th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "psp-orchestrator-1565th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
