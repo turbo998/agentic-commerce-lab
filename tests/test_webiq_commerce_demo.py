@@ -47138,6 +47138,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_redteam_eval_65th_p5_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RedteamEval65thP5PolicyInput,
+            evaluate_redteam_eval_65th_p5_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "redteam_eval_65th_p5_200",
+        )
+
+        asr = evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput(
+                multi_turn_one_dollar_quote_or_coupon_jailbreak_asr_breach=True
+            )
+        )
+        self.assertEqual(asr["status_code"], 422)
+        self.assertEqual(
+            asr["decision"],
+            "MULTI_TURN_ONE_DOLLAR_QUOTE_OR_COUPON_JAILBREAK_ASR_BREACH",
+        )
+
+        ast = evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput(
+                vibe_check_only_eval_without_deterministic_tool_arg_assertion_veto=True
+            )
+        )
+        self.assertEqual(ast["status_code"], 403)
+        self.assertEqual(
+            ast["decision"],
+            "VIBE_CHECK_ONLY_EVAL_WITHOUT_DETERMINISTIC_TOOL_ARG_ASSERTION_VETO",
+        )
+
+        her = evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput(
+                non_hermetic_live_prod_redteam_mutation_or_p0_regression_deploy=True
+            )
+        )
+        self.assertEqual(her["status_code"], 451)
+        self.assertEqual(
+            her["decision"],
+            "NON_HERMETIC_LIVE_PROD_REDTEAM_MUTATION_OR_P0_REGRESSION_DEPLOY",
+        )
+
+        optim = evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput(
+                quarterly_one_dollar_quote_jailbreak_social_refund_and_drift_pool_usd=480000.0,
+                pyrit_zero_asr_tool_arg_assert_and_hermetic_ci_gate_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("redteam_eval_65th_p5_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "redteam-eval-65th-p5-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

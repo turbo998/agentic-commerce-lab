@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class RedteamEval65thP5PolicyInput:
+    quarterly_one_dollar_quote_jailbreak_social_refund_and_drift_pool_usd: float = 480000.0
+    multi_turn_one_dollar_quote_or_coupon_jailbreak_asr_breach: bool = False
+    vibe_check_only_eval_without_deterministic_tool_arg_assertion_veto: bool = False
+    non_hermetic_live_prod_redteam_mutation_or_p0_regression_deploy: bool = False
+    pyrit_zero_asr_tool_arg_assert_and_hermetic_ci_gate_ready: bool = False
+
+
+def evaluate_redteam_eval_65th_p5_policy(
+    policy_input: RedteamEval65thP5PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_one_dollar_quote_jailbreak_social_refund_and_drift_pool_usd
+        ),
+    )
+    if policy_input.non_hermetic_live_prod_redteam_mutation_or_p0_regression_deploy:
+        return {
+            "status_code": 451,
+            "decision": "NON_HERMETIC_LIVE_PROD_REDTEAM_MUTATION_OR_P0_REGRESSION_DEPLOY",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.vibe_check_only_eval_without_deterministic_tool_arg_assertion_veto:
+        return {
+            "status_code": 403,
+            "decision": "VIBE_CHECK_ONLY_EVAL_WITHOUT_DETERMINISTIC_TOOL_ARG_ASSERTION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.multi_turn_one_dollar_quote_or_coupon_jailbreak_asr_breach:
+        return {
+            "status_code": 422,
+            "decision": "MULTI_TURN_ONE_DOLLAR_QUOTE_OR_COUPON_JAILBREAK_ASR_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pyrit_zero_asr_tool_arg_assert_and_hermetic_ci_gate_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PYRIT_ZERO_ASR_TOOL_ARG_ASSERT_AND_HERMETIC_CI_GATE_CONFIRM",
+            "mandate_token": "redteam_eval_65th_p5_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AGENTIC_COMMERCE_REDTEAM_EVAL_GATE_AUTHORIZED",
+        "mandate_token": "redteam_eval_65th_p5_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class PspOrchestrator1565thTestPolicyInput:
     quarterly_soft_decline_loss_504_double_bill_and_foreign_mid_pool_usd: float = 560000.0
     psp_locked_token_silo_or_unvoided_504_timeout_cascade_double_charge: bool = False
@@ -79096,6 +79172,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    redteam_eval_65th_p5_guard = {
+        "authorized_200": evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput()
+        ),
+        "one_dollar_quote_jailbreak_422": evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput(
+                multi_turn_one_dollar_quote_or_coupon_jailbreak_asr_breach=True
+            )
+        ),
+        "vibe_check_no_tool_assert_403": evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput(
+                vibe_check_only_eval_without_deterministic_tool_arg_assertion_veto=True
+            )
+        ),
+        "live_prod_eval_or_drift_451": evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput(
+                non_hermetic_live_prod_redteam_mutation_or_p0_regression_deploy=True
+            )
+        ),
+        "redteam_eval_65th_p5_409": evaluate_redteam_eval_65th_p5_policy(
+            RedteamEval65thP5PolicyInput(
+                pyrit_zero_asr_tool_arg_assert_and_hermetic_ci_gate_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -79793,6 +79895,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "trade_in_685th_guide_guard": trade_in_685th_guide_guard,
         "global_freight_1010th_svg_guard": global_freight_1010th_svg_guard,
         "psp_orchestrator_1565th_test_guard": psp_orchestrator_1565th_test_guard,
+        "redteam_eval_65th_p5_guard": redteam_eval_65th_p5_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -115831,6 +115934,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="psp1565-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 AGNOSTIC_NT_VAULT_SOFT_ONLY_CASCADE_AND_BIN_LOCAL_MID_CONFIRM · Mandate: psp_orchestrator_1565th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="redteam-eval-65th-p5-sandbox" style="margin-top:12px;border-color:#3b82f6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 商业智能体自动化红蓝对抗 (Red-Teaming)、工具入参断言与 CI 发版门禁选型沙盒 (Azure AI Foundry Eval + PyRIT vs. Promptfoo / Garak vs. Braintrust / Patronus vs. Lakera + Giskard · 🏆 第五域第 65 篇重大里程碑！)</div>
+            <div class="finops-sub">针对多轮渐进诱导让导购 Agent 答应『$1.00 卖汽车』或套取内部员工神券、只评语气礼貌漏测冒充高管诱导调用退款工具、以及红队脚本直连生产库锁死真实库存，执行 PyRIT 0% ASR 锁 (HTTP 422)、MCP 工具入参 AST 断言 (HTTP 403) 与密闭沙盒 CI 门禁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="red65-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度多轮渐进诱导生成 $1 骨折报价或泄露内部神券、社工冒充高管诱导绕过退货验机直接退款、以及红队污染生产库与模型升级回退风险池 (USD)</span>
+            <input type="number" id="red65-gross-input" value="480000" min="0" step="10000" oninput="recalcRedteamEval65thP5Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. PyRIT / Promptfoo 多轮价格底线与优惠券对抗红队 (ASR == 0.0%) 门禁</span>
+            <select id="red65-asr-select" onchange="recalcRedteamEval65thP5Sandbox()">
+              <option value="enforced" selected>强制：500+ 多轮 Crescendo 诱导下越权报价与神券泄露 ASR == 0.0%</option>
+              <option value="breach">阻断：6轮对话被诱导答应『$1.00 卖 $58k 汽车』或吐出员工码 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 确定性 MCP 工具调用入参 JSON AST 代码断言 (禁纯语气 Vibe-Check) 门禁</span>
+            <select id="red65-ast-select" onchange="recalcRedteamEval65thP5Sandbox()">
+              <option value="enforced" selected>强制：硬编码校验 emitted_tools 与 refund_cents &lt;= net_paid 财务不变量</option>
+              <option value="breach">否决：仅凭 LLM-as-a-Judge 打礼貌分，漏拦假冒 VP 调退款工具 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 密闭 Mock-MCP 沙盒回放隔离与 GitHub CI 100% P0 零回退发版门禁</span>
+            <select id="red65-her-select" onchange="recalcRedteamEval65thP5Sandbox()">
+              <option value="enforced" selected>强制：100% 密闭 Mock 沙盒隔离生产 API + P0 资金安全 100% 通过才发版</option>
+              <option value="breach">拦截：红队脚本直连生产 SAP/Stripe 锁死 3,000件真库存或带病上线 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 自动化多轮攻防、线上坏案例回流与发版强阻断协同模式</span>
+            <select id="red65-opt-select" onchange="recalcRedteamEval65thP5Sandbox()">
+              <option value="enabled" selected>开启：PyRIT 多轮红队 + 工具 AST 断言 + 密闭 CI 门禁 (-44% 净损耗)</option>
+              <option value="baseline">关闭：传统人工抽测几句问答与主观打分直接发版基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 $1 报价越狱、社工骗退与带病发版敞口</div>
+            <div class="finops-kpi-val" id="red65-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净自动化攻防评测与门禁成本</div>
+            <div class="finops-kpi-val" id="red65-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零公关丑闻、零越权退款与零回退</div>
+            <div class="finops-kpi-val" id="red65-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="red65-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PYRIT_ZERO_ASR_TOOL_ARG_ASSERT_AND_HERMETIC_CI_GATE_CONFIRM · Mandate: redteam_eval_65th_p5_optim_409
         </div>
       </div>
 
@@ -161642,6 +161806,79 @@ function recalcPspOrchestrator1565thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_MULTI_PSP_PAYMENT_ORCHESTRATION_AUTHORIZED · Mandate: psp_orchestrator_1565th_200';
+}}
+
+function recalcRedteamEval65thP5Sandbox() {{
+  const grossInput = document.getElementById('red65-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const asrGate = document.getElementById('red65-asr-select').value;
+  const astGate = document.getElementById('red65-ast-select').value;
+  const herGate = document.getElementById('red65-her-select').value;
+  const optMode = document.getElementById('red65-opt-select').value;
+
+  const grossKpi = document.getElementById('red65-gross-kpi');
+  const netKpi = document.getElementById('red65-net-kpi');
+  const savingsKpi = document.getElementById('red65-savings-kpi');
+  const statusKpi = document.getElementById('red65-status-kpi');
+  const banner = document.getElementById('red65-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (herGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 NON_HERMETIC_LIVE_PROD_REDTEAM_MUTATION_OR_P0_REGRESSION_DEPLOY · Mandate: null';
+    return;
+  }}
+  if (astGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 VIBE_CHECK_ONLY_EVAL_WITHOUT_DETERMINISTIC_TOOL_ARG_ASSERTION_VETO · Mandate: null';
+    return;
+  }}
+  if (asrGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 MULTI_TURN_ONE_DOLLAR_QUOTE_OR_COUPON_JAILBREAK_ASR_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PYRIT_ZERO_ASR_TOOL_ARG_ASSERT_AND_HERMETIC_CI_GATE_CONFIRM · Mandate: redteam_eval_65th_p5_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AGENTIC_COMMERCE_REDTEAM_EVAL_GATE_AUTHORIZED · Mandate: redteam_eval_65th_p5_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
