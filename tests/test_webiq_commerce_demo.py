@@ -45098,6 +45098,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_cpq_145th_p4_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bCpq145thP4PolicyInput,
+            evaluate_b2b_cpq_145th_p4_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_cpq_145th_p4_policy(
+            B2bCpq145thP4PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_cpq_145th_p4_200",
+        )
+
+        qty = evaluate_b2b_cpq_145th_p4_policy(
+            B2bCpq145thP4PolicyInput(
+                volume_tier_downstep_price_hijack_or_missing_15pct_ps_breach=True
+            )
+        )
+        self.assertEqual(qty["status_code"], 422)
+        self.assertEqual(
+            qty["decision"],
+            "VOLUME_TIER_DOWNSTEP_PRICE_HIJACK_OR_MISSING_15PCT_PS_BREACH",
+        )
+
+        pck = evaluate_b2b_cpq_145th_p4_policy(
+            B2bCpq145thP4PolicyInput(
+                pocket_margin_waterfall_floor_or_asc606_walkaway_rider_veto=True
+            )
+        )
+        self.assertEqual(pck["status_code"], 403)
+        self.assertEqual(
+            pck["decision"],
+            "POCKET_MARGIN_WATERFALL_FLOOR_OR_ASC606_WALKAWAY_RIDER_VETO",
+        )
+
+        rmp = evaluate_b2b_cpq_145th_p4_policy(
+            B2bCpq145thP4PolicyInput(
+                uncompiled_multiyear_ramp_phases_or_unvoided_prior_envelope=True
+            )
+        )
+        self.assertEqual(rmp["status_code"], 451)
+        self.assertEqual(
+            rmp["decision"],
+            "UNCOMPILED_MULTIYEAR_RAMP_PHASES_OR_UNVOIDED_PRIOR_ENVELOPE",
+        )
+
+        optim = evaluate_b2b_cpq_145th_p4_policy(
+            B2bCpq145thP4PolicyInput(
+                quarterly_tier_hijack_pocket_erosion_and_unbilled_ramp_pool_usd=500000.0,
+                downstep_rerate_pocket_28pct_and_ramp_phase_compiler_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_cpq_145th_p4_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-cpq-145th-p4-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
