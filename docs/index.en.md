@@ -2,12 +2,12 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`661` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`662` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (60 guides)](#platform-grounding)
-- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (76 guides)](#payments-mandates)
+- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (77 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (237 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (145 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (62 guides)](#saas-finops-micropayments)
@@ -86,7 +86,7 @@
 | 60 | **🏆 Commercial Agent Build-Path & 4-Platform Selection Guide (`Microsoft Copilot Studio + Dynamics 365` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 Round 530 & 60th Pillar-1 Guide Dual Major Milestone!), End-to-End `Entra ID OBO` `RLS` Propagation + `Power Platform DLP` Isolation, "Front-Store / Back-Factory" `MCP` Offload to Durable `Foundry LangGraph` Compensating `Sagas` (`0%` `HTTP 504` Orphan Charge) & Edge `Semantic Cache + Foundry Phi-4 SLM` `80%` Public Traffic Deflection (`-43%` Cost) FAQ** | [English](commercial-agent-platform-build-path-copilot-studio-foundry-round530-faq.en.md) · [中文](commercial-agent-platform-build-path-copilot-studio-foundry-round530-faq.md) |
 
 <a id="payments-mandates"></a>
-## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (76 Guides)
+## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (77 Guides)
 
 > Covers Google AP2, Stripe SPT, Visa VIC / TAP, Mastercard Agent Pay, PayPal, UCP/ACP interoperability, decoupled 3DS2, FIDO2/Passkey hardware binding, and payload-hash idempotency.
 
@@ -168,6 +168,7 @@
 | 74 | **🏆 E-Commerce Checkout Buy-Now-Pay-Later (`BNPL`: `Affirm / Klarna / Afterpay`) & Enterprise B2B Trade-Credit Net-Terms (`Balance / Slope / Hokodo`) Orchestration Agent (`Affirm / Klarna` vs. `Balance / Slope / Hokodo` vs. `Stripe BNPL Orchestrator` vs. `Adyen` · 🏆 625th Bilingual SA Decision Guide Major Milestone!), Post-MDR Basket Contribution-Margin Floors (`>=15%`) + Anti-Bracketing `$0-Down` Vetoes, Isolated Host `A2UI WebView` `TILA/Reg Z` Borrower Handover + `D&B` Registered Warehouse Dock Locks & Unpaid-Principal-First Partial RMA Reduction (`/adjust_principal`) + `14d` Return-Scan Autopay Snooze (`-43%` Cost) FAQ** | [English](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-625th-guide-faq.en.md) · [中文](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-625th-guide-faq.md) |
 | 75 | **🏆 Open-Banking Account-to-Account (`A2A / Pay-by-Bank`), `FedNow / SEPA Instant` Real-Time Clearing & `FAPI 2.0 VRP` Mandate Agent (`Plaid Transfer + Signal` vs. `Stripe Pay-by-Bank` vs. `Adyen / Trustly` vs. `GoCardless / Tink` · 🏆 965th SVG, 415th Sandbox & 75th Pillar-2 Guide Triple Major Milestone!), Pre-Dispatch `ISO 20022 pacs.002 (ACSC)` Finality or Live Open-Banking Balance (`>=1.05x`) Locks (`0%` `R01` NSF Bounce), Clearinghouse `Confirmation of Payee (CoP / VoP)` Legal-Name Match + `FAPI 2.0 VRP` Dual Caps & App-to-App Bank-Biometric `FAPI 2.0 OAuth` (`Nacha WEB` + `60d Reg E R10` Shield) (`-43%` MDR & Return Loss) FAQ** | [English](open-banking-a2a-fednow-sepa-vrp-965th-svg-faq.en.md) · [中文](open-banking-a2a-fednow-sepa-vrp-965th-svg-faq.md) |
 | 76 | **💳 Agent Payment & Checkout 5-Protocol Selection & Split/Auth Guide (`Stripe Agent Toolkit (SPT)` vs. `Visa Intelligent Commerce (VIC)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Corporate JIT VCN` · Round 529 / Guide #648), Zero-`PAN` Enclave + `1-Seller-1-Scoped-Sub-Token` (`Seller_MID + Max_Cents + <=900s TTL`) Conservation, Daytime `W3C FIDO2 SPC` `CIT` + `15-Digit Network Trace ID` 03:00 AM Unattended `MIT` Chaining (`0%` `3DS2` Deadlock) & `MCC`-Tiered `0% / +15%` Capture Drift Corridors + `<5s ISO 8583 0420` VCN Balance Zeroing (`-43%` Cost) FAQ** | [English](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-r529-faq.en.md) · [中文](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-r529-faq.md) |
+| 77 | **🏆 E-Commerce Checkout Buy-Now-Pay-Later (`BNPL`: `Affirm / Klarna / Afterpay`) & Enterprise B2B Trade-Credit Net-Terms (`Balance / Slope / Hokodo`) Guide (`Affirm / Klarna` vs. `Balance / Slope / Hokodo` vs. `Stripe BNPL Orchestrator` vs. `Adyen` · 🏆 1,540th Deterministic Unit Test Major Milestone!), Post-`MDR` Basket Margin Floor (`>=15%`) + Anti-Bracketing `$0-Down` Veto (`>=3 Sizes`), Isolated Host `A2UI WebView` `CFPB Reg Z / TILA` Handover + `D&B` Registered Warehouse Dock Locks & Unpaid-Principal-First Partial RMA Reduction (`/adjust_principal`) + `14d` Return-Scan Autopay Snooze (`-43%` Loss) FAQ** | [English](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-1540th-test-faq.en.md) · [中文](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-1540th-test-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
 ## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (237 Guides)

@@ -45370,6 +45370,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_bnpl_trade_credit_1540th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            BnplTradeCredit1540thTestPolicyInput,
+            evaluate_bnpl_trade_credit_1540th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "bnpl_trade_credit_1540th_200",
+        )
+
+        mgn = evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput(
+                bnpl_mdr_margin_inversion_or_multi_size_bracketing_breach=True
+            )
+        )
+        self.assertEqual(mgn["status_code"], 422)
+        self.assertEqual(
+            mgn["decision"],
+            "BNPL_MDR_MARGIN_INVERSION_OR_MULTI_SIZE_BRACKETING_BREACH",
+        )
+
+        rgz = evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput(
+                headless_bot_tila_regz_signing_or_unverified_b2b_dock_veto=True
+            )
+        )
+        self.assertEqual(rgz["status_code"], 403)
+        self.assertEqual(
+            rgz["decision"],
+            "HEADLESS_BOT_TILA_REGZ_SIGNING_OR_UNVERIFIED_B2B_DOCK_VETO",
+        )
+
+        rma = evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput(
+                partial_rma_cash_overrefund_before_principal_or_missing_14d_snooze=True
+            )
+        )
+        self.assertEqual(rma["status_code"], 451)
+        self.assertEqual(
+            rma["decision"],
+            "PARTIAL_RMA_CASH_OVERREFUND_BEFORE_PRINCIPAL_OR_MISSING_14D_SNOOZE",
+        )
+
+        optim = evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput(
+                quarterly_mdr_erosion_b2b_dock_fraud_and_rma_overrefund_pool_usd=480000.0,
+                post_mdr_15pct_floor_a2ui_regz_and_principal_first_rma_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("bnpl_trade_credit_1540th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "bnpl-trade-credit-1540th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

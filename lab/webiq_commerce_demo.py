@@ -53995,6 +53995,82 @@ class CrossBorderMorSor985thSvgPolicyInput:
     guaranteed_10d_ddp_net_ioss_h7_and_hybrid_sor_mor_ready: bool = False
 
 
+@dataclass(frozen=True)
+class BnplTradeCredit1540thTestPolicyInput:
+    quarterly_mdr_erosion_b2b_dock_fraud_and_rma_overrefund_pool_usd: float = 480000.0
+    bnpl_mdr_margin_inversion_or_multi_size_bracketing_breach: bool = False
+    headless_bot_tila_regz_signing_or_unverified_b2b_dock_veto: bool = False
+    partial_rma_cash_overrefund_before_principal_or_missing_14d_snooze: bool = False
+    post_mdr_15pct_floor_a2ui_regz_and_principal_first_rma_ready: bool = False
+
+
+def evaluate_bnpl_trade_credit_1540th_test_policy(
+    policy_input: BnplTradeCredit1540thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_mdr_erosion_b2b_dock_fraud_and_rma_overrefund_pool_usd
+        ),
+    )
+    if policy_input.partial_rma_cash_overrefund_before_principal_or_missing_14d_snooze:
+        return {
+            "status_code": 451,
+            "decision": "PARTIAL_RMA_CASH_OVERREFUND_BEFORE_PRINCIPAL_OR_MISSING_14D_SNOOZE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.headless_bot_tila_regz_signing_or_unverified_b2b_dock_veto:
+        return {
+            "status_code": 403,
+            "decision": "HEADLESS_BOT_TILA_REGZ_SIGNING_OR_UNVERIFIED_B2B_DOCK_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.bnpl_mdr_margin_inversion_or_multi_size_bracketing_breach:
+        return {
+            "status_code": 422,
+            "decision": "BNPL_MDR_MARGIN_INVERSION_OR_MULTI_SIZE_BRACKETING_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.post_mdr_15pct_floor_a2ui_regz_and_principal_first_rma_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "POST_MDR_15PCT_FLOOR_A2UI_REGZ_AND_PRINCIPAL_FIRST_RMA_CONFIRM",
+            "mandate_token": "bnpl_trade_credit_1540th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_BNPL_AND_B2B_TRADE_CREDIT_AUTHORIZED",
+        "mandate_token": "bnpl_trade_credit_1540th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_cross_border_mor_sor_985th_svg_policy(
     policy_input: CrossBorderMorSor985thSvgPolicyInput,
 ) -> dict[str, Any]:
@@ -76444,6 +76520,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    bnpl_trade_credit_1540th_test_guard = {
+        "authorized_200": evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput()
+        ),
+        "mdr_erosion_or_bracketing_422": evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput(
+                bnpl_mdr_margin_inversion_or_multi_size_bracketing_breach=True
+            )
+        ),
+        "headless_regz_or_b2b_dock_403": evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput(
+                headless_bot_tila_regz_signing_or_unverified_b2b_dock_veto=True
+            )
+        ),
+        "cash_overrefund_or_no_snooze_451": evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput(
+                partial_rma_cash_overrefund_before_principal_or_missing_14d_snooze=True
+            )
+        ),
+        "bnpl_trade_credit_1540th_test_409": evaluate_bnpl_trade_credit_1540th_test_policy(
+            BnplTradeCredit1540thTestPolicyInput(
+                post_mdr_15pct_floor_a2ui_regz_and_principal_first_rma_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -77115,6 +77217,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "chargeback_ce30_r540_guard": chargeback_ce30_r540_guard,
         "saas_metering_660th_guide_guard": saas_metering_660th_guide_guard,
         "cross_border_mor_sor_985th_svg_guard": cross_border_mor_sor_985th_svg_guard,
+        "bnpl_trade_credit_1540th_test_guard": bnpl_trade_credit_1540th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -111567,6 +111670,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="mor985-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 GUARANTEED_10D_DDP_NET_IOSS_H7_AND_HYBRID_SOR_MOR_CONFIRM · Mandate: cross_border_mor_sor_985th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="bnpl-trade-credit-1540th-test-sandbox" style="margin-top:12px;border-color:#ec4899;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 电商先买后付 (BNPL: Affirm / Klarna / Afterpay) 与企业采购账期授信 (B2B Net-Terms: Balance / Slope / Hokodo) 选型沙盒 (🏆 全库第 1,540 项确定性单元测试重大里程碑！)</div>
+            <div class="finops-sub">针对 11% 毛利笔记本开启 6.5% MDR 商户贴息免息分期倒贴或 4尺码试穿党白嫖 $0 首付、无头爬虫代签 CFPB Reg Z 贷款协议失效与骗子把 B2B Net-30 货发往私人公寓、以及仅付 $100 首期却退走 $250 现金，执行扣 MDR 后 &gt;=15% 毛利锁 (HTTP 422)、A2UI Reg Z + D&amp;B 仓锁 (HTTP 403) 与未还本金优先冲减 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="bnp1540-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度低毛利商品开启 6% MDR 免息分期倒贴与多尺码 $0 首付试穿退货损耗、无头脚本代签 Reg Z 贷款违规与 B2B 冒名骗取 Net-30 赊销、以及分期部分退货多退现金风险池 (USD)</span>
+            <input type="number" id="bnp1540-gross-input" value="480000" min="0" step="10000" oninput="recalcBnplTradeCredit1540thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 扣除 BNPL MDR 后净毛利 &gt;=15% 底线与防多尺码试穿 (Bracketing) 门禁</span>
+            <select id="bnp1540-mgn-select" onchange="recalcBnplTradeCredit1540thTestSandbox()">
+              <option value="enforced" selected>强制：扣 MDR 后净毛利 &gt;=15% 才开贴息 0% APR + &gt;=3码屏蔽 $0 首付</option>
+              <option value="breach">阻断：11% 毛利电脑付 6.5% MDR 贴息倒赔或 4件同款衣服 $0 首付 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 宿主 A2UI WebView 借款人亲签 Reg Z 与 B2B D&amp;B 注册仓库地址门禁</span>
+            <select id="bnp1540-rgz-select" onchange="recalcBnplTradeCredit1540thTestSandbox()">
+              <option value="enforced" selected>强制：唤起 A2UI WebView 亲签贷款 + B2B Net-30 硬锁 D&amp;B 认证仓库</option>
+              <option value="breach">否决：无头爬虫代点同意 TILA/Reg Z 协议或 B2B 赊销寄往民宅 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 部分退货“未还贷款本金优先冲减 (/adjust_principal)”与 14天停扣门禁</span>
+            <select id="bnp1540-rma-select" onchange="recalcBnplTradeCredit1540thTestSandbox()">
+              <option value="enforced" selected>强制：先将 $300 未还本金冲减至 $50 ($0 退现) + 退货首扫暂停代扣 14天</option>
+              <option value="breach">拦截：仅付 $100 首期却退给买家 $250 现金或退货在途继续扣分期 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 毛利感知分期路由、B2B 无追索权保理与本金优先消减协同模式</span>
+            <select id="bnp1540-opt-select" onchange="recalcBnplTradeCredit1540thTestSandbox()">
+              <option value="enabled" selected>开启：扣 MDR &gt;=15% 毛利锁 + A2UI Reg Z + 优先消本 (-43% 净损)</option>
+              <option value="baseline">关闭：传统全站无差别免息贴息与原路退现金基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理贴息倒挂、冒名赊销与超退现金敞口</div>
+            <div class="finops-kpi-val" id="bnp1540-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净分期贴息与保理授信成本</div>
+            <div class="finops-kpi-val" id="bnp1540-net-kpi">$273,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零贴息倒赔、零骗货与零超退</div>
+            <div class="finops-kpi-val" id="bnp1540-savings-kpi" style="color:#6ee7b7;">$206,400</div>
+          </div>
+        </div>
+        <div id="bnp1540-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 POST_MDR_15PCT_FLOOR_A2UI_REGZ_AND_PRINCIPAL_FIRST_RMA_CONFIRM · Mandate: bnpl_trade_credit_1540th_optim_409
         </div>
       </div>
 
@@ -155480,6 +155644,79 @@ function recalcCrossBorderMorSor985thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CROSS_BORDER_MOR_SOR_ROUTING_AUTHORIZED · Mandate: cross_border_mor_sor_985th_200';
+}}
+
+function recalcBnplTradeCredit1540thTestSandbox() {{
+  const grossInput = document.getElementById('bnp1540-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const mgnGate = document.getElementById('bnp1540-mgn-select').value;
+  const rgzGate = document.getElementById('bnp1540-rgz-select').value;
+  const rmaGate = document.getElementById('bnp1540-rma-select').value;
+  const optMode = document.getElementById('bnp1540-opt-select').value;
+
+  const grossKpi = document.getElementById('bnp1540-gross-kpi');
+  const netKpi = document.getElementById('bnp1540-net-kpi');
+  const savingsKpi = document.getElementById('bnp1540-savings-kpi');
+  const statusKpi = document.getElementById('bnp1540-status-kpi');
+  const banner = document.getElementById('bnp1540-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (rmaGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 PARTIAL_RMA_CASH_OVERREFUND_BEFORE_PRINCIPAL_OR_MISSING_14D_SNOOZE · Mandate: null';
+    return;
+  }}
+  if (rgzGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 HEADLESS_BOT_TILA_REGZ_SIGNING_OR_UNVERIFIED_B2B_DOCK_VETO · Mandate: null';
+    return;
+  }}
+  if (mgnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 BNPL_MDR_MARGIN_INVERSION_OR_MULTI_SIZE_BRACKETING_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 POST_MDR_15PCT_FLOOR_A2UI_REGZ_AND_PRINCIPAL_FIRST_RMA_CONFIRM · Mandate: bnpl_trade_credit_1540th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_BNPL_AND_B2B_TRADE_CREDIT_AUTHORIZED · Mandate: bnpl_trade_credit_1540th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
