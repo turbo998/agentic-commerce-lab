@@ -45710,6 +45710,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_rmn_ads_1545th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RmnAds1545thTestPolicyInput,
+            evaluate_rmn_ads_1545th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_rmn_ads_1545th_test_policy(
+            RmnAds1545thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "rmn_ads_1545th_200",
+        )
+
+        box = evaluate_rmn_ads_1545th_test_policy(
+            RmnAds1545thTestPolicyInput(
+                lost_buy_box_or_regional_zip_oos_ad_spend_breach=True
+            )
+        )
+        self.assertEqual(box["status_code"], 422)
+        self.assertEqual(
+            box["decision"],
+            "LOST_BUY_BOX_OR_REGIONAL_ZIP_OOS_AD_SPEND_BREACH",
+        )
+
+        iroas = evaluate_rmn_ads_1545th_test_policy(
+            RmnAds1545thTestPolicyInput(
+                organic_rank1_self_cannibalization_or_unscrubbed_sivt_veto=True
+            )
+        )
+        self.assertEqual(iroas["status_code"], 403)
+        self.assertEqual(
+            iroas["decision"],
+            "ORGANIC_RANK1_SELF_CANNIBALIZATION_OR_UNSCRUBBED_SIVT_VETO",
+        )
+
+        rel = evaluate_rmn_ads_1545th_test_policy(
+            RmnAds1545thTestPolicyInput(
+                hero_slot_semantic_relevance_breach_or_missing_dsa_disclosure=True
+            )
+        )
+        self.assertEqual(rel["status_code"], 451)
+        self.assertEqual(
+            rel["decision"],
+            "HERO_SLOT_SEMANTIC_RELEVANCE_BREACH_OR_MISSING_DSA_DISCLOSURE",
+        )
+
+        optim = evaluate_rmn_ads_1545th_test_policy(
+            RmnAds1545thTestPolicyInput(
+                quarterly_lost_buybox_ad_burn_organic_cannibal_and_bot_click_pool_usd=480000.0,
+                sub5s_buybox_pause_ghost_ad_iroas_and_dsa_badge_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("rmn_ads_1545th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "rmn-ads-1545th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

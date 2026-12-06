@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`666` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`667` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (60 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (77 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (240 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (241 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (146 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (62 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (81 guides)](#tax-fx-privacy-disputes)
@@ -171,7 +171,7 @@
 | 77 | **🏆 E-Commerce Checkout Buy-Now-Pay-Later (`BNPL`: `Affirm / Klarna / Afterpay`) & Enterprise B2B Trade-Credit Net-Terms (`Balance / Slope / Hokodo`) Guide (`Affirm / Klarna` vs. `Balance / Slope / Hokodo` vs. `Stripe BNPL Orchestrator` vs. `Adyen` · 🏆 1,540th Deterministic Unit Test Major Milestone!), Post-`MDR` Basket Margin Floor (`>=15%`) + Anti-Bracketing `$0-Down` Veto (`>=3 Sizes`), Isolated Host `A2UI WebView` `CFPB Reg Z / TILA` Handover + `D&B` Registered Warehouse Dock Locks & Unpaid-Principal-First Partial RMA Reduction (`/adjust_principal`) + `14d` Return-Scan Autopay Snooze (`-43%` Loss) FAQ** | [English](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-1540th-test-faq.en.md) · [中文](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-1540th-test-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (240 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (241 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -417,6 +417,7 @@
 | 238 | **🏬 Omnichannel Retail Distributed Order Management (`DOM`), `BOPIS / Curbside Pickup` & `Ship-from-Store (SFS)` Guide (`Manhattan Active Omni` vs. `Fluent Commerce` vs. `Blue Yonder Luminate` vs. `Shopify POS + Narvar` · Round 544 / Guide #663), Zone-Segregated Safety Buffers (`Sales Floor >= 3` vs. `Locked UHF-RFID Backroom = 0`) (`<0.8%` Short-Pick), `Capture-on-Pickup` (`Day-5 0420` Void) + `30s TOTP` Anti-Mule Handovers & Profit-Aware `<=2` `SFS` Split Caps (`>=$5` Net Margin) + `BORIS` Store P&L Shields (`-43%` Bleed) FAQ** | [English](omnichannel-dom-bopis-ship-from-store-r544-faq.en.md) · [中文](omnichannel-dom-bopis-ship-from-store-r544-faq.md) |
 | 239 | **🏆 Retail Loyalty Points Ledger, Promotional Coupon Stacking Shield & Anti-Arbitrage Guide (`Talon.One` vs. `Antavo / Eagle Eye AIR` vs. `Salesforce Loyalty Management` vs. `SessionM + TigerBeetle` · 🏆 665th Bilingual SA Decision Guide Major Milestone!), 3-Bucket Exclusivity `DAG` + Per-SKU `Post_Promo_Net_Price >= Landed_COGS * 1.08` Floors & Campaign Budget Breakers, Return-Window `PENDING -> VESTED` Points Escrow + RMA Cash Refund Clawbacks & Checkout-Time `Hamilton` Line-Item Discount Proration + `ASC 606` Deferred Liability (`-44%` Bleed) FAQ** | [English](retail-loyalty-coupon-stacking-talon-one-antavo-665th-guide-faq.en.md) · [中文](retail-loyalty-coupon-stacking-talon-one-antavo-665th-guide-faq.md) |
 | 240 | **🏆 Retail Dynamic Repricing, Competitor Price-Match Grounding (`Microsoft Web IQ`) & Brand `MAP` Guardrail Guide (`Competera / PROS` vs. `Intelligence Node / Prisync + Web IQ` vs. `Feedvisor` vs. `Shopify Plus` · 🏆 990th SVG, 440th Sandbox & 240th Pillar-3 Guide Triple Major Milestone!), 4-Factor Competitor Offer Qualification (`GTIN-14 + Authorized 1P + In-Stock + Landed Price`) + `max(Landed_COGS * 1.12, Brand_MAP)` Floors, Zero-Screenshot-Trust Server-Side `Web IQ /v3/browse` Grounding + Post-Coupon `Net-Paid` Delta Refunds & Immutable `EU Omnibus Art. 6a` 30-Day Lowest-Price Ledgers (`<=8%` Daily Drop Cap, `-43%` Loss) FAQ** | [English](retail-dynamic-pricing-map-guard-webiq-990th-svg-440th-sandbox-faq.en.md) · [中文](retail-dynamic-pricing-map-guard-webiq-990th-svg-440th-sandbox-faq.md) |
+| 241 | **🏆 Retail Media Network (`RMN`) Sponsored-Product Ad Bidding, Closed-Loop Causal `iROAS` Attribution & Inventory-Aware Suppression Guide (`Criteo Commerce Max` vs. `CitrusAd / Kevel` vs. `PromoteIQ (Microsoft)` vs. `Pacvue + Amazon AMC` · 🏆 1,545th Deterministic Unit Test Major Milestone!), `<5s` Regional `ZIP ATP` & `Buy-Box` Auto-Pause + Margin-Aware Break-Even `Target_ROAS >= 1.15 / Margin_Pct`, 10% `Ghost-Ad` Holdout Causal `iROAS >= 1.8x` + Pre-Billing `MRC SIVT` Bot-Click Scrubbing & Top-3 Hero-Slot Semantic Relevance (`>= 0.72`) + Signed `FTC / EU DSA Art. 26` `[Sponsored]` Disclosures (`-43%` Ad Waste) FAQ** | [English](retail-media-network-rmn-sponsored-ads-iroas-1545th-test-faq.en.md) · [中文](retail-media-network-rmn-sponsored-ads-iroas-1545th-test-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (146 Guides)
