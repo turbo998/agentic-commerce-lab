@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg995" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr995" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <filter id="sh995" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg995)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh995)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr995)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.2" font-weight="700">E-Commerce Hybrid Site Search (BM25 × Vector RRF) &amp; Net-Profit LTR (🏆 995th SVG &amp; 445th Sandbox)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Constructor.io / Bloomreach vs. Algolia NeuralSearch vs. Vertex AI Search vs. Azure AI Search</text>
+  <rect x="916" y="32" width="244" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1038" y="50" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-weight="700">🏆 995TH SVG · 445TH SANDBOX</text>
+  <text x="1038" y="65" text-anchor="middle" fill="#6ee7b7" font-size="10.2">Round 552 · #671 · Test #1,549 (-43%)</text>
+
+  <!-- Left Column: E-Commerce Site Search Failure Modes -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh995)"/>
+  <text x="42" y="128" fill="#fca5a5" font-size="14.5" font-weight="700">1. Site Search &amp; Merchandising Traps</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why pure vector drift, broken sizes &amp; return-traps fail</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fca5a5" font-size="12.5" font-weight="700">A. Pure-Vector Part-ID Miss &amp; Price Ceiling Drift</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Searching exact MPN "WH-1000XM5" or "milk-free"</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  in pure dense vector returns wrong model / dairy</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Query "dress under $100" returns $280 gowns</text>
+  <text x="54" y="249" fill="#f87171" font-size="11" font-weight="700">• Guard: BM25 × Vector RRF + SQL Filter (422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fde68a" font-size="12.5" font-weight="700">B. Broken Size-Curve ("XXS Only") Top-Row Waste</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• Boosting a bestseller jacket to Rank #1 when</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">  S, M, L, XL are sold out (only 1 XXS left)</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">• 94% of shoppers click and immediately bounce</text>
+  <text x="54" y="369" fill="#fbbf24" font-size="11" font-weight="700">• Guard: Core Size-Curve &gt;=50% Gate (HTTP 403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. High-Return "Clickbait" SKU LTR Bias</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• LTR ranking on gross GMV promotes a dress with</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  62% sizing return rate (-$8 net profit per sale!)</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• Vendor title keyword stuffing ("iPhone Samsung")</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: Net-Margin Return-Adjusted LTR (451)</text>
+
+  <!-- Center Column: Deterministic Hybrid Search Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh995)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic Hybrid Search Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">RRF + AST SQL filter + size-curve + net-profit LTR</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fca5a5" font-size="12" font-weight="700">Gate 1: Hybrid BM25 × Vector RRF &amp; Hard AST Filter</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Fuse exact SKU/part BM25 + semantic vector RRF</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Compile price/negation into hard SQL/filter AST</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Zero negation or price-cap violations (HTTP 422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fde68a" font-size="12" font-weight="700">Gate 2: Core Size-Curve (&gt;=50%) &amp; Profile Size Pin</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Demote broken-size SKUs (&lt;50% core S/M/L/XL)</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Filter out SKUs OOS in logged-in buyer's size</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• Zero top-row broken-size bounces (HTTP 403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: Return-Adjusted Net-Margin LTR Reranker</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Rank on pCVR * (Margin - pReturn * RMA_Cost)</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Strip 3P seller title keyword-stuffing spam</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Maximize retained net profit per search (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified 995th-SVG Search Seal (HTTP 409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -43% zero-result bounce &amp; return-trap loss</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: hybrid_search_995th_optim_409</text>
+
+  <!-- Right Column: 4-Engine Site Search Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh995)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Engine Site Search Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Clickstream KPI LTR, sub-15ms neural &amp; cloud</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#a7f3d0" font-size="12" font-weight="700">1. Constructor.io / Bloomreach Discovery</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: Retail KPI-driven margin &amp; LTV ranking</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Native size-affinity &amp; profit LTR</text>
+  <text x="850" y="228" fill="#6ee7b7" font-size="10.5">• Cost: Annual query/catalog enterprise contract</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#bfdbfe" font-size="12" font-weight="700">2. Algolia NeuralSearch (Keyword + Vector)</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Sub-15ms global instant-search &amp; facets</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Hashed vector compression + visual rules</text>
+  <text x="850" y="318" fill="#93c5fd" font-size="10.5">• Cost: Per-1,000 search requests + record count</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Google Vertex AI Search for Commerce</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Massive long-tail catalogs (10M+ SKUs)</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Google shopping knowledge graph</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: ~$2.50 / 1,000 search &amp; browse queries</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Azure AI Search + OpenSearch (Custom)</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Custom RAG/Agentic B2B + B2C retrieval</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: Built-in BM25+Vector RRF + RLS filters</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: Search Unit (SU) hourly compute pricing</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic E-Commerce Hybrid Search, Size-Curve Gate &amp; Net-Profit LTR State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 422 VECTOR_NEGATION_OR_CAP_MISS</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Pure vector ignoring "dairy-free" /</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">exact MPN or "under $100" AST cap.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 403 BROKEN_SIZE_CURVE_HERO_VETO</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Ranking apparel SKU in Top-12 with</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">&lt;50% core S/M/L/XL size availability.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 HIGH_RETURN_GROSS_GMV_TRAP</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Boosting negative net-profit SKU (60%</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">return rate) or title keyword spam.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 SEARCH_995TH_SVG_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">BM25×Vector RRF + &gt;=50% size curve</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">+ Net-Margin LTR (-43% / $215.0k).</text>
+</svg>

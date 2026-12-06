@@ -45982,6 +45982,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_hybrid_search_995th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            HybridSearch995thSvgPolicyInput,
+            evaluate_hybrid_search_995th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_hybrid_search_995th_svg_policy(
+            HybridSearch995thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "hybrid_search_995th_200",
+        )
+
+        rrf = evaluate_hybrid_search_995th_svg_policy(
+            HybridSearch995thSvgPolicyInput(
+                pure_vector_negation_blindness_or_price_ceiling_filter_breach=True
+            )
+        )
+        self.assertEqual(rrf["status_code"], 422)
+        self.assertEqual(
+            rrf["decision"],
+            "PURE_VECTOR_NEGATION_BLINDNESS_OR_PRICE_CEILING_FILTER_BREACH",
+        )
+
+        siz = evaluate_hybrid_search_995th_svg_policy(
+            HybridSearch995thSvgPolicyInput(
+                broken_size_curve_hero_slot_pollution_veto=True
+            )
+        )
+        self.assertEqual(siz["status_code"], 403)
+        self.assertEqual(
+            siz["decision"],
+            "BROKEN_SIZE_CURVE_HERO_SLOT_POLLUTION_VETO",
+        )
+
+        ltr = evaluate_hybrid_search_995th_svg_policy(
+            HybridSearch995thSvgPolicyInput(
+                negative_net_margin_high_return_ltr_or_keyword_stuffing_trap=True
+            )
+        )
+        self.assertEqual(ltr["status_code"], 451)
+        self.assertEqual(
+            ltr["decision"],
+            "NEGATIVE_NET_MARGIN_HIGH_RETURN_LTR_OR_KEYWORD_STUFFING_TRAP",
+        )
+
+        optim = evaluate_hybrid_search_995th_svg_policy(
+            HybridSearch995thSvgPolicyInput(
+                quarterly_vector_miss_broken_size_bounce_and_return_trap_pool_usd=500000.0,
+                bm25_vector_rrf_50pct_size_curve_and_net_margin_ltr_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("hybrid_search_995th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "hybrid-search-995th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
