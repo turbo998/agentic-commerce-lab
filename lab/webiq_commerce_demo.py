@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class HotelParityR554PolicyInput:
+    quarterly_drip_resort_fee_midnight_walk_and_rebook_loss_pool_usd: float = 470000.0
+    ftc_part464_drip_resort_fee_omission_from_upfront_total: bool = False
+    missing_t48h_opera_pms_hcn_or_bedbank_rate_parity_undercut_veto: bool = False
+    cancel_before_new_hcn_lock_or_penalty_window_breach: bool = False
+    ftc464_all_in_t48h_opera_hcn_and_new_hcn_first_ready: bool = False
+
+
+def evaluate_hotel_parity_r554_policy(
+    policy_input: HotelParityR554PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_drip_resort_fee_midnight_walk_and_rebook_loss_pool_usd
+        ),
+    )
+    if policy_input.cancel_before_new_hcn_lock_or_penalty_window_breach:
+        return {
+            "status_code": 451,
+            "decision": "CANCEL_BEFORE_NEW_HCN_LOCK_OR_PENALTY_WINDOW_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.missing_t48h_opera_pms_hcn_or_bedbank_rate_parity_undercut_veto:
+        return {
+            "status_code": 403,
+            "decision": "MISSING_T48H_OPERA_PMS_HCN_OR_BEDBANK_RATE_PARITY_UNDERCUT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ftc_part464_drip_resort_fee_omission_from_upfront_total:
+        return {
+            "status_code": 422,
+            "decision": "FTC_PART464_DRIP_RESORT_FEE_OMISSION_FROM_UPFRONT_TOTAL",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ftc464_all_in_t48h_opera_hcn_and_new_hcn_first_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FTC464_ALL_IN_T48H_OPERA_HCN_AND_NEW_HCN_FIRST_CONFIRM",
+            "mandate_token": "hotel_parity_r554_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_OTA_HOTEL_ALL_IN_PARITY_HCN_AUTHORIZED",
+        "mandate_token": "hotel_parity_r554_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class OtelPrivacy1550thTestPolicyInput:
     quarterly_pci_cde_scope_gdpr_erasure_fine_and_apm_ingest_pool_usd: float = 520000.0
     unredacted_pan_cvv_or_pii_in_otel_trace_span_breach: bool = False
@@ -77566,6 +77642,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    hotel_parity_r554_guard = {
+        "authorized_200": evaluate_hotel_parity_r554_policy(
+            HotelParityR554PolicyInput()
+        ),
+        "ftc464_drip_resort_fee_422": evaluate_hotel_parity_r554_policy(
+            HotelParityR554PolicyInput(
+                ftc_part464_drip_resort_fee_omission_from_upfront_total=True
+            )
+        ),
+        "missing_hcn_or_undercut_403": evaluate_hotel_parity_r554_policy(
+            HotelParityR554PolicyInput(
+                missing_t48h_opera_pms_hcn_or_bedbank_rate_parity_undercut_veto=True
+            )
+        ),
+        "cancel_before_new_hcn_451": evaluate_hotel_parity_r554_policy(
+            HotelParityR554PolicyInput(
+                cancel_before_new_hcn_lock_or_penalty_window_breach=True
+            )
+        ),
+        "hotel_parity_r554_409": evaluate_hotel_parity_r554_policy(
+            HotelParityR554PolicyInput(
+                ftc464_all_in_t48h_opera_hcn_and_new_hcn_first_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -78248,6 +78350,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "fx_treasury_670th_guide_guard": fx_treasury_670th_guide_guard,
         "hybrid_search_995th_svg_guard": hybrid_search_995th_svg_guard,
         "otel_privacy_1550th_test_guard": otel_privacy_1550th_test_guard,
+        "hotel_parity_r554_guard": hotel_parity_r554_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -113371,6 +113474,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="otl1550-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SUB5MS_LUHN_SCRUB_KMS_DEK_SHRED_AND_TAIL_SAMPLING_CONFIRM · Mandate: otel_privacy_1550th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="hotel-parity-r554-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">OTA 与酒店直销定价、Web IQ 渠道倒挂巡检与 FTC 464 全包度假村费选型沙盒 (Expedia Rapid / Booking.com vs. DerbySoft / SiteMinder vs. IDeaS / Duetto + Web IQ vs. Oracle Opera PMS · Round 554 · #673)</div>
+            <div class="finops-sub">针对首屏标 $149 裸房价隐瞒 $55/晚强制度假村费违反美国 FTC Part 464、批发商盲盒房缺失 T-48h Opera PMS HCN 致半夜到店无房与公网破价倒挂、以及降价重订先退旧房导致踩空无房，执行 FTC 全包价锁 (HTTP 422)、T-48h HCN 锁 (HTTP 403) 与先锁新 HCN 原子重订 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="htl554-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度隐瞒 $55/晚强制度假村费触发 FTC 罚款与拒付、批发商无 Opera PMS HCN 致高管半夜到店无房赔付、以及降价重订先退旧房踩空风险池 (USD)</span>
+            <input type="number" id="htl554-gross-input" value="470000" min="0" step="10000" oninput="recalcHotelParityR554Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 美国 FTC 16 CFR Part 464 首屏全包总价 (含强制度假村费) 门禁</span>
+            <select id="htl554-ftc-select" onchange="recalcHotelParityR554Sandbox()">
+              <option value="enforced" selected>强制：首屏展示与比价排序 = Base + Mandatory Resort/Destination Fee</option>
+              <option value="breach">阻断：首屏标 $149 裸房价钓鱼、到店再强收 $55/晚度假村费 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 入住前 T-48h 酒店 Opera PMS HCN 真实确认号与 Web IQ 倒挂门禁</span>
+            <select id="htl554-hcn-select" onchange="recalcHotelParityR554Sandbox()">
+              <option value="enforced" selected>强制：T-48h 核验已回写 Opera PMS HCN + Web IQ 实时熔断批发商破价</option>
+              <option value="breach">否决：仅凭包房商内部流水号无 HCN 或批发商公网 78折破价倾销 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 降价自动重订『先锁新房 New_HCN、再退旧单』与 4小时缓冲门禁</span>
+            <select id="htl554-reb-select" onchange="recalcHotelParityR554Sandbox()">
+              <option value="enforced" selected>强制：距免费取消线 &gt;=4h + 先拿到 New_HCN 后才调用取消 Old_HCN</option>
+              <option value="breach">拦截：先退掉 $280 原订单再去抢 $230 特价房结果售罄露宿街头 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 全包价透明导购、直连 CRS 确认号与无损降价套利协同模式</span>
+            <select id="htl554-opt-select" onchange="recalcHotelParityR554Sandbox()">
+              <option value="enabled" selected>开启：FTC 464 全包价 + T-48h Opera HCN + 先新后旧重订 (-43% 损耗)</option>
+              <option value="baseline">关闭：传统裸房价排序、批发商盲盒发单与先退后订基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理度假村费争议、盲盒拒住与重订踩空敞口</div>
+            <div class="finops-kpi-val" id="htl554-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净透明全包预订与直连保房成本</div>
+            <div class="finops-kpi-val" id="htl554-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零隐藏杂费、100% 到店有房与安全省钱</div>
+            <div class="finops-kpi-val" id="htl554-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="htl554-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FTC464_ALL_IN_T48H_OPERA_HCN_AND_NEW_HCN_FIRST_CONFIRM · Mandate: hotel_parity_r554_optim_409
         </div>
       </div>
 
@@ -158087,6 +158251,79 @@ function recalcOtelPrivacy1550thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENTIC_OTEL_OBSERVABILITY_PRIVACY_AUTHORIZED · Mandate: otel_privacy_1550th_200';
+}}
+
+function recalcHotelParityR554Sandbox() {{
+  const grossInput = document.getElementById('htl554-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const ftcGate = document.getElementById('htl554-ftc-select').value;
+  const hcnGate = document.getElementById('htl554-hcn-select').value;
+  const rebGate = document.getElementById('htl554-reb-select').value;
+  const optMode = document.getElementById('htl554-opt-select').value;
+
+  const grossKpi = document.getElementById('htl554-gross-kpi');
+  const netKpi = document.getElementById('htl554-net-kpi');
+  const savingsKpi = document.getElementById('htl554-savings-kpi');
+  const statusKpi = document.getElementById('htl554-status-kpi');
+  const banner = document.getElementById('htl554-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (rebGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 CANCEL_BEFORE_NEW_HCN_LOCK_OR_PENALTY_WINDOW_BREACH · Mandate: null';
+    return;
+  }}
+  if (hcnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 MISSING_T48H_OPERA_PMS_HCN_OR_BEDBANK_RATE_PARITY_UNDERCUT_VETO · Mandate: null';
+    return;
+  }}
+  if (ftcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FTC_PART464_DRIP_RESORT_FEE_OMISSION_FROM_UPFRONT_TOTAL · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FTC464_ALL_IN_T48H_OPERA_HCN_AND_NEW_HCN_FIRST_CONFIRM · Mandate: hotel_parity_r554_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_OTA_HOTEL_ALL_IN_PARITY_HCN_AUTHORIZED · Mandate: hotel_parity_r554_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
