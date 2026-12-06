@@ -44758,6 +44758,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_rfq_clm_r534_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRfqClmR534PolicyInput,
+            evaluate_b2b_rfq_clm_r534_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_rfq_clm_r534_policy(
+            B2bRfqClmR534PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_rfq_clm_r534_200",
+        )
+
+        tco = evaluate_b2b_rfq_clm_r534_policy(
+            B2bRfqClmR534PolicyInput(
+                unleveled_incoterms_exw_vs_ddp_or_shared_ubo_bid_rigging=True
+            )
+        )
+        self.assertEqual(tco["status_code"], 422)
+        self.assertEqual(
+            tco["decision"],
+            "UNLEVELED_INCOTERMS_EXW_VS_DDP_OR_SHARED_UBO_BID_RIGGING",
+        )
+
+        ast = evaluate_b2b_rfq_clm_r534_policy(
+            B2bRfqClmR534PolicyInput(
+                untracked_silent_docx_edit_or_supercap_zdr_clause_deletion_veto=True
+            )
+        )
+        self.assertEqual(ast["status_code"], 403)
+        self.assertEqual(
+            ast["decision"],
+            "UNTRACKED_SILENT_DOCX_EDIT_OR_SUPERCAP_ZDR_CLAUSE_DELETION_VETO",
+        )
+
+        pir = evaluate_b2b_rfq_clm_r534_policy(
+            B2bRfqClmR534PolicyInput(
+                unsynced_contract_pir_to_sap_me11_or_100pct_single_source_risk=True
+            )
+        )
+        self.assertEqual(pir["status_code"], 451)
+        self.assertEqual(
+            pir["decision"],
+            "UNSYNCED_CONTRACT_PIR_TO_SAP_ME11_OR_100PCT_SINGLE_SOURCE_RISK",
+        )
+
+        optim = evaluate_b2b_rfq_clm_r534_policy(
+            B2bRfqClmR534PolicyInput(
+                quarterly_exw_tariff_ubo_rigging_stealth_redline_and_me11_leak_pool_usd=510000.0,
+                ddp_landed_tco_golden_ast_diff_and_sap_me11_sync_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_rfq_clm_r534_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-rfq-clm-r534-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
