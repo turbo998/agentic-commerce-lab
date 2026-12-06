@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`673` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`674` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（61 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（77 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（242 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（147 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（148 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（63 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（83 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -422,7 +422,7 @@
 | 242 | **OTA 与酒店直销智能定价、渠道价格倒挂巡检（`Web IQ Rate-Parity Grounding`）与全包度假村费合规披露（`FTC 16 CFR Part 464 Junk Fees Rule + Opera PMS HCN`）Agent 选型对比（`Expedia Partner Solutions / Booking.com` vs. `DerbySoft / SiteMinder` vs. `IDeaS / Duetto RMS + Web IQ` vs. `Oracle Opera Cloud PMS` · Round 554）、搜索首屏与排序强制执行 `US FTC 16 CFR Part 464` 全包总价（`Base + Mandatory Resort/Destination Fee`）防 `$149` 裸房价钓鱼、入住前 `T-48h` 强制回写校验酒店前台 `Oracle Opera PMS HCN` 真实确认号并利用 `Web IQ /v3/browse` 熔断批发商公网破价倒挂及降价重订执行“先锁 `New_HCN`、再退 `Old_HCN`”原子状态机净省 43% Agent 架构选型 FAQ** | [中文](ota-hotel-rate-parity-ftc-junk-fees-opera-pms-hcn-r554-faq.md) · [English](ota-hotel-rate-parity-ftc-junk-fees-opera-pms-hcn-r554-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（147 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（148 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -575,6 +575,7 @@
 | 145 | **🏆 企业 B2B 配置定价报价（`CPQ`）、商务审单台（`Deal Desk Pocket-Margin Waterfall`）与订单转现金（`Quote-to-Cash`）Copilot 选型对比（`Salesforce Revenue Cloud` vs. `Conga CPQ` vs. `PROS Smart CPQ` vs. `DealHub + Stripe Billing` · 🏆 第四域第 145 篇重大里程碑！）、修改采购数量或缩短合同年限强制自动清空手改特批价重算阶梯单价并对 `>$50k` 大单强绑 `>=15% ACV` 实施服务包、扣减专属 GPU 算力/渠道返点/账期 `WACC` 后强验五层口袋净毛利 `>=28%` 并拦截破坏 `ASC 606` 的随时无责解约条款及多年爬坡合同（`Ramp Deal`）赢单原子编译为带时间戳的 `SubscriptionSchedule Phases` 与秒级作废旧版待签信封净省 43% Agent 架构选型 FAQ** | [中文](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-145th-p4-faq.md) · [English](b2b-cpq-deal-desk-quote-to-cash-salesforce-conga-pros-145th-p4-faq.en.md) |
 | 146 | **🏆 企业预算虚拟卡（`JIT Corporate Virtual Cards`）、采购费控与差旅费用报销智能审计（`T&E Expense Audit`）Agent 选型对比（`Ramp / Brex` vs. `Airbase / Coupa Pay` vs. `SAP Concur + AppZen` vs. `Stripe Issuing + Navan` · 🏆 第 545 轮研究重大里程碑！）、制卡预占 `ERP` 预算并在 `<100ms ISO 8583` 首刷自动钉死唯一收单商户 `DE 42 Acquirer_MID` 与 `24h` 防拆单累计上限、全公司跨“商务卡 vs. 个人现金”五元组去重拦截一单两报与 `AIGC` 假发票/医疗 `CMS NPI` 核查及酒店水单逐行剥离迷你吧/SPA 转个人扣款与 `>$75` 逾 `48h` 缺凭证自动冻卡净省 43% Agent 架构选型 FAQ** | [中文](corporate-spend-virtual-card-expense-audit-ramp-brex-round545-faq.md) · [English](corporate-spend-virtual-card-expense-audit-ramp-brex-round545-faq.en.md) |
 | 147 | **企业 B2B SaaS 软件采购寻源、自动续约锁定期防暗扣（`Auto-Renewal Notice Lock`）与僵尸席位回收（`SCIM License Harvesting`）Agent 选型对比（`Vendr / Tropic` vs. `Zylo / Productiv` vs. `Zip + Coupa` vs. `ServiceNow SAM Pro` · Round 549）、`T-120d` 自动发送保护性不续约通知函并锁死续约涨幅 `<= min(CPI, 5%)` 与同体量企业 `P50` 单价基准、续约前 `T-95d` 基于 `Entra ID / Okta + SCIM` 强制回收 `>=45天` 零登录僵尸席位并将只读用户降级为免费 `Viewer` 及拦截无零留存 `AI DPA` 的 `MCC 5734` 影子 AI 刷卡与合并集团 `ELA` 重复软件净省 44% Agent 架构选型 FAQ** | [中文](enterprise-saas-procurement-renewal-lock-scim-harvest-r549-faq.md) · [English](enterprise-saas-procurement-renewal-lock-scim-harvest-r549-faq.en.md) |
+| 148 | **🏆 企业 B2B 分销渠道阶梯返利（`Volume Tiered Rebates`）、特价出货补差（`Ship-and-Debit EDI 844 / 849`）与库存跌价保护（`FIFO Price Protection`）Agent 选型对比（`Enable / Flintfox` vs. `SAP S/4HANA CCS (Vistex)` vs. `Salesforce Rebate Management` vs. `Model N` · 🏆 第 555 轮研究重大里程碑！）、阶梯返利强制以扣减退货后的 `EDI 867` 实销净额为基数并执行季末后 `45天` 退货冷静期托管防 12月30日压货冲档后退货、已申领 `EDI 844` 前端特价补差的序列号加物理互斥锁剔除出后端年终返利池并锚定原批次发票净价 `Lot_WAC` 及官降库存价保严锁 `60天 FIFO` 账面库存上限与 100% 走 `SAP FI-AR Credit Memo (EDI 812)` 冲抵货款净省 43% Agent 架构选型 FAQ** | [中文](b2b-channel-rebates-ship-and-debit-price-protection-round555-faq.md) · [English](b2b-channel-rebates-ship-and-debit-price-protection-round555-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（63 篇）

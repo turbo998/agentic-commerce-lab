@@ -46186,6 +46186,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_channel_rebate_r555_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ChannelRebateR555PolicyInput,
+            evaluate_channel_rebate_r555_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "channel_rebate_r555_200",
+        )
+
+        vst = evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput(
+                quarter_end_channel_stuffing_or_unvested_retro_rebate_breach=True
+            )
+        )
+        self.assertEqual(vst["status_code"], 422)
+        self.assertEqual(
+            vst["decision"],
+            "QUARTER_END_CHANNEL_STUFFING_OR_UNVESTED_RETRO_REBATE_BREACH",
+        )
+
+        deb = evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput(
+                ship_and_debit_backend_rebate_double_dip_or_msrp_claim_veto=True
+            )
+        )
+        self.assertEqual(deb["status_code"], 403)
+        self.assertEqual(
+            deb["decision"],
+            "SHIP_AND_DEBIT_BACKEND_REBATE_DOUBLE_DIP_OR_MSRP_CLAIM_VETO",
+        )
+
+        fif = evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput(
+                phantom_inventory_price_protection_overclaim_or_cash_wire_payout=True
+            )
+        )
+        self.assertEqual(fif["status_code"], 451)
+        self.assertEqual(
+            fif["decision"],
+            "PHANTOM_INVENTORY_PRICE_PROTECTION_OVERCLAIM_OR_CASH_WIRE_PAYOUT",
+        )
+
+        optim = evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput(
+                quarterly_stuffing_return_edi844_double_dip_and_phantom_stock_pool_usd=560000.0,
+                t45d_sell_through_edi844_mutex_and_60d_fifo_credit_memo_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 240800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 319200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("channel_rebate_r555_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "channel-rebate-r555-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

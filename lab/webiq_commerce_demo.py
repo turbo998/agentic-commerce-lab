@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class ChannelRebateR555PolicyInput:
+    quarterly_stuffing_return_edi844_double_dip_and_phantom_stock_pool_usd: float = 560000.0
+    quarter_end_channel_stuffing_or_unvested_retro_rebate_breach: bool = False
+    ship_and_debit_backend_rebate_double_dip_or_msrp_claim_veto: bool = False
+    phantom_inventory_price_protection_overclaim_or_cash_wire_payout: bool = False
+    t45d_sell_through_edi844_mutex_and_60d_fifo_credit_memo_ready: bool = False
+
+
+def evaluate_channel_rebate_r555_policy(
+    policy_input: ChannelRebateR555PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_stuffing_return_edi844_double_dip_and_phantom_stock_pool_usd
+        ),
+    )
+    if policy_input.phantom_inventory_price_protection_overclaim_or_cash_wire_payout:
+        return {
+            "status_code": 451,
+            "decision": "PHANTOM_INVENTORY_PRICE_PROTECTION_OVERCLAIM_OR_CASH_WIRE_PAYOUT",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ship_and_debit_backend_rebate_double_dip_or_msrp_claim_veto:
+        return {
+            "status_code": 403,
+            "decision": "SHIP_AND_DEBIT_BACKEND_REBATE_DOUBLE_DIP_OR_MSRP_CLAIM_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.quarter_end_channel_stuffing_or_unvested_retro_rebate_breach:
+        return {
+            "status_code": 422,
+            "decision": "QUARTER_END_CHANNEL_STUFFING_OR_UNVESTED_RETRO_REBATE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.t45d_sell_through_edi844_mutex_and_60d_fifo_credit_memo_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "T45D_SELL_THROUGH_EDI844_MUTEX_AND_60D_FIFO_CREDIT_MEMO_CONFIRM",
+            "mandate_token": "channel_rebate_r555_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_CHANNEL_REBATE_SHIP_DEBIT_AUTHORIZED",
+        "mandate_token": "channel_rebate_r555_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class HotelParityR554PolicyInput:
     quarterly_drip_resort_fee_midnight_walk_and_rebook_loss_pool_usd: float = 470000.0
     ftc_part464_drip_resort_fee_omission_from_upfront_total: bool = False
@@ -77668,6 +77744,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    channel_rebate_r555_guard = {
+        "authorized_200": evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput()
+        ),
+        "stuffing_or_unvested_422": evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput(
+                quarter_end_channel_stuffing_or_unvested_retro_rebate_breach=True
+            )
+        ),
+        "edi844_double_dip_or_msrp_403": evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput(
+                ship_and_debit_backend_rebate_double_dip_or_msrp_claim_veto=True
+            )
+        ),
+        "phantom_stock_or_cash_wire_451": evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput(
+                phantom_inventory_price_protection_overclaim_or_cash_wire_payout=True
+            )
+        ),
+        "channel_rebate_r555_409": evaluate_channel_rebate_r555_policy(
+            ChannelRebateR555PolicyInput(
+                t45d_sell_through_edi844_mutex_and_60d_fifo_credit_memo_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -78351,6 +78453,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "hybrid_search_995th_svg_guard": hybrid_search_995th_svg_guard,
         "otel_privacy_1550th_test_guard": otel_privacy_1550th_test_guard,
         "hotel_parity_r554_guard": hotel_parity_r554_guard,
+        "channel_rebate_r555_guard": channel_rebate_r555_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -113535,6 +113638,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="htl554-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 FTC464_ALL_IN_T48H_OPERA_HCN_AND_NEW_HCN_FIRST_CONFIRM · Mandate: hotel_parity_r554_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="channel-rebate-r555-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 分销渠道阶梯返利、特价出货补差 (Ship-and-Debit EDI 844) 与库存价保选型沙盒 (Enable / Flintfox vs. SAP S/4HANA CCS + Vistex vs. Salesforce Rebate Mgmt vs. Model N · 🏆 第 555 轮研究重大里程碑！)</div>
+            <div class="finops-sub">针对经销商 12月30日压货冲上 8% 全额追溯返利档后于 1月5日领钱退货、同一批货既领 EDI 844 前端特价补差又算进后端返利双吃、以及官降时虚报已售出的幽灵库存骗价保，执行 45d 实销托管 (HTTP 422)、EDI 844 序列号互斥 (HTTP 403) 与 60d FIFO 封顶 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="reb555-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度季末压货冲档领完返利后退货、EDI 844 特价补差与年终返利一鱼两吃且按 MSRP 虚算差价、以及官降时虚报幽灵库存骗价保风险池 (USD)</span>
+            <input type="number" id="reb555-gross-input" value="560000" min="0" step="10000" oninput="recalcChannelRebateR555Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. EDI 867 净实销核算与季末后 T+45d 退货冷静期托管门禁</span>
+            <select id="reb555-vst-select" onchange="recalcChannelRebateR555Sandbox()">
+              <option value="enforced" selected>强制：按 (Sell-In - RMA退货) 实销净额算档 + T+45d 归属后释放</option>
+              <option value="breach">阻断：12月30日压货 $1.2M 冲档、1月3日领走返利后于 1月5日全退货 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. Ship-and-Debit (EDI 844) 序列号前后端互斥与原批次发票价门禁</span>
+            <select id="reb555-deb-select" onchange="recalcChannelRebateR555Sandbox()">
+              <option value="enforced" selected>强制：已享 EDI 844 特价序列号剔除出年终返利池 + 锚定原批次 Lot WAC</option>
+              <option value="breach">否决：同一批芯片既领 $35 前端特价补差又算后端 8% 返利双吃 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 60天 FIFO 理论账面库存价保封顶与 AR Credit Memo (EDI 812) 门禁</span>
+            <select id="reb555-fif-select" onchange="recalcChannelRebateR555Sandbox()">
+              <option value="enforced" selected>强制：严锁 &lt;=(60d进货-实销) 账面库存上限 + 100% 走 Credit Memo 冲货款</option>
+              <option value="breach">拦截：把已卖掉的 2,800台谎称在库骗价保或直接电汇现金转账 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 分段边际阶梯、序列号级 EDI 844/867 台账与财务自动计提协同模式</span>
+            <select id="reb555-opt-select" onchange="recalcChannelRebateR555Sandbox()">
+              <option value="enabled" selected>开启：T+45d 实销托管 + EDI 844 互斥 + 60d FIFO 贷项单 (-43% 渗漏)</option>
+              <option value="baseline">关闭：传统期末开票毛额全额追溯与 Excel 手工审表发钱基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理冲量退货、前后端双吃与虚报库存敞口</div>
+            <div class="finops-kpi-val" id="reb555-gross-kpi">$560,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净真实实销返利与合规补差成本</div>
+            <div class="finops-kpi-val" id="reb555-net-kpi">$319,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零双吃套利、零幽灵价保与货款闭环</div>
+            <div class="finops-kpi-val" id="reb555-savings-kpi" style="color:#6ee7b7;">$240,800</div>
+          </div>
+        </div>
+        <div id="reb555-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 T45D_SELL_THROUGH_EDI844_MUTEX_AND_60D_FIFO_CREDIT_MEMO_CONFIRM · Mandate: channel_rebate_r555_optim_409
         </div>
       </div>
 
@@ -158324,6 +158488,79 @@ function recalcHotelParityR554Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OTA_HOTEL_ALL_IN_PARITY_HCN_AUTHORIZED · Mandate: hotel_parity_r554_200';
+}}
+
+function recalcChannelRebateR555Sandbox() {{
+  const grossInput = document.getElementById('reb555-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '560000'));
+  const vstGate = document.getElementById('reb555-vst-select').value;
+  const debGate = document.getElementById('reb555-deb-select').value;
+  const fifGate = document.getElementById('reb555-fif-select').value;
+  const optMode = document.getElementById('reb555-opt-select').value;
+
+  const grossKpi = document.getElementById('reb555-gross-kpi');
+  const netKpi = document.getElementById('reb555-net-kpi');
+  const savingsKpi = document.getElementById('reb555-savings-kpi');
+  const statusKpi = document.getElementById('reb555-status-kpi');
+  const banner = document.getElementById('reb555-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (fifGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 PHANTOM_INVENTORY_PRICE_PROTECTION_OVERCLAIM_OR_CASH_WIRE_PAYOUT · Mandate: null';
+    return;
+  }}
+  if (debGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SHIP_AND_DEBIT_BACKEND_REBATE_DOUBLE_DIP_OR_MSRP_CLAIM_VETO · Mandate: null';
+    return;
+  }}
+  if (vstGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 QUARTER_END_CHANNEL_STUFFING_OR_UNVESTED_RETRO_REBATE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 T45D_SELL_THROUGH_EDI844_MUTEX_AND_60D_FIFO_CREDIT_MEMO_CONFIRM · Mandate: channel_rebate_r555_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_CHANNEL_REBATE_SHIP_DEBIT_AUTHORIZED · Mandate: channel_rebate_r555_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
