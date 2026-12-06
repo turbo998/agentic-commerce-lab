@@ -46594,6 +46594,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_punchout_680th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            Punchout680thGuidePolicyInput,
+            evaluate_punchout_680th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "punchout_680th_200",
+        )
+
+        msa = evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput(
+                unbound_msa_contract_tier_msrp_leak_or_restricted_consumer_sku=True
+            )
+        )
+        self.assertEqual(msa["status_code"], 422)
+        self.assertEqual(
+            msa["decision"],
+            "UNBOUND_MSA_CONTRACT_TIER_MSRP_LEAK_OR_RESTRICTED_CONSUMER_SKU",
+        )
+
+        qte = evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput(
+                missing_7d_supplier_quote_id_or_pr_to_po_price_atp_drift_veto=True
+            )
+        )
+        self.assertEqual(qte["status_code"], 403)
+        self.assertEqual(
+            qte["decision"],
+            "MISSING_7D_SUPPLIER_QUOTE_ID_OR_PR_TO_PO_PRICE_ATP_DRIFT_VETO",
+        )
+
+        glc = evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput(
+                generic_dummy_unspsc_gl_miscode_or_unreleased_edit_session_hold=True
+            )
+        )
+        self.assertEqual(glc["status_code"], 451)
+        self.assertEqual(
+            glc["decision"],
+            "GENERIC_DUMMY_UNSPSC_GL_MISCODE_OR_UNRELEASED_EDIT_SESSION_HOLD",
+        )
+
+        optim = evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput(
+                quarterly_msrp_leak_pr_to_po_drift_and_gl_miscode_pool_usd=480000.0,
+                msa_tier_bind_7d_quote_lock_and_8digit_unspsc_gl_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("punchout_680th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "punchout-680th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class Punchout680thGuidePolicyInput:
+    quarterly_msrp_leak_pr_to_po_drift_and_gl_miscode_pool_usd: float = 480000.0
+    unbound_msa_contract_tier_msrp_leak_or_restricted_consumer_sku: bool = False
+    missing_7d_supplier_quote_id_or_pr_to_po_price_atp_drift_veto: bool = False
+    generic_dummy_unspsc_gl_miscode_or_unreleased_edit_session_hold: bool = False
+    msa_tier_bind_7d_quote_lock_and_8digit_unspsc_gl_ready: bool = False
+
+
+def evaluate_punchout_680th_guide_policy(
+    policy_input: Punchout680thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_msrp_leak_pr_to_po_drift_and_gl_miscode_pool_usd
+        ),
+    )
+    if policy_input.generic_dummy_unspsc_gl_miscode_or_unreleased_edit_session_hold:
+        return {
+            "status_code": 451,
+            "decision": "GENERIC_DUMMY_UNSPSC_GL_MISCODE_OR_UNRELEASED_EDIT_SESSION_HOLD",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.missing_7d_supplier_quote_id_or_pr_to_po_price_atp_drift_veto:
+        return {
+            "status_code": 403,
+            "decision": "MISSING_7D_SUPPLIER_QUOTE_ID_OR_PR_TO_PO_PRICE_ATP_DRIFT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unbound_msa_contract_tier_msrp_leak_or_restricted_consumer_sku:
+        return {
+            "status_code": 422,
+            "decision": "UNBOUND_MSA_CONTRACT_TIER_MSRP_LEAK_OR_RESTRICTED_CONSUMER_SKU",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.msa_tier_bind_7d_quote_lock_and_8digit_unspsc_gl_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "MSA_TIER_BIND_7D_QUOTE_LOCK_AND_8DIGIT_UNSPSC_GL_CONFIRM",
+            "mandate_token": "punchout_680th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_PUNCHOUT_CATALOG_CXML_OCI_AUTHORIZED",
+        "mandate_token": "punchout_680th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ScfDiscountR560PolicyInput:
     quarterly_premature_ipu_debit_dilution_and_debt_reclass_pool_usd: float = 550000.0
     pre_three_way_match_unapproved_invoice_ipu_issuance_breach: bool = False
@@ -78280,6 +78356,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    punchout_680th_guide_guard = {
+        "authorized_200": evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput()
+        ),
+        "msrp_leak_or_shadow_sku_422": evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput(
+                unbound_msa_contract_tier_msrp_leak_or_restricted_consumer_sku=True
+            )
+        ),
+        "missing_7d_quote_or_drift_403": evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput(
+                missing_7d_supplier_quote_id_or_pr_to_po_price_atp_drift_veto=True
+            )
+        ),
+        "dummy_unspsc_or_edit_leak_451": evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput(
+                generic_dummy_unspsc_gl_miscode_or_unreleased_edit_session_hold=True
+            )
+        ),
+        "punchout_680th_guide_409": evaluate_punchout_680th_guide_policy(
+            Punchout680thGuidePolicyInput(
+                msa_tier_bind_7d_quote_lock_and_8digit_unspsc_gl_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -78969,6 +79071,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "subscribe_save_1555th_test_guard": subscribe_save_1555th_test_guard,
         "sales_tax_r559_guard": sales_tax_r559_guard,
         "scf_discount_r560_guard": scf_discount_r560_guard,
+        "punchout_680th_guide_guard": punchout_680th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -114519,6 +114622,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="scf560-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 POST_MIRO_IPU_DEBIT_MEMO_NETTING_AND_HURDLE_APR_ROUTER_CONFIRM · Mandate: scf_discount_r560_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="punchout-680th-guide-sandbox" style="margin-top:12px;border-color:#3b82f6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 自助采购目录 (cXML / OCI PunchOut)、7天审批锁价与 UNSPSC 科目映射选型沙盒 (SAP Ariba PunchOut vs. Coupa Open Buy vs. Amazon Business PunchOut vs. Jaggaer + TradeCentric · 🏆 全库第 680 篇指南与第四域第 150 篇双重大里程碑！)</div>
+            <div class="finops-sub">针对 PunchOutSetup 漏传主协议号按公开零售价买贵 24% 并混买禁购游戏外设、PR 内部审批耗时 4天致下发 cXML PO 时因涨价断货被拒单、以及供应商回传 99999999 万能码致固定资产错入费用，执行 MSA 价层锁 (HTTP 422)、7d Quote_ID 锁 (HTTP 403) 与 8位 UNSPSC-&gt;GL (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="pnc680-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度漏绑协议价按零售原价买贵与目录外散乱采购、请购单审批期间商品涨价缺货被拒单返工、以及假 UNSPSC 编码致固定资产与费用错挂风险池 (USD)</span>
+            <input type="number" id="pnc680-gross-input" value="480000" min="0" step="10000" oninput="recalcPunchout680thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. cXML PunchOutSetupRequest 主协议号 (Master_Agreement_ID) 与品类黑白名单门禁</span>
+            <select id="pnc680-msa-select" onchange="recalcPunchout680thGuideSandbox()">
+              <option value="enforced" selected>强制：注入 ContractID 锁死协议价目表 + 物理隐藏禁购个人消费品</option>
+              <option value="breach">阻断：回传公开零售吊牌价 (+24% 溢价) 或混入个人游戏手柄 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 回传购物车 7天 Supplier_Quote_ID 锁价令牌与下 PO 前实时验存门禁</span>
+            <select id="pnc680-qte-select" onchange="recalcPunchout680thGuideSandbox()">
+              <option value="enforced" selected>强制：AuxiliaryID 内嵌 7d 锁价锁库单号 + 发 OrderRequest 前毫秒验存</option>
+              <option value="breach">否决：周一选品无锁价令牌，周五总监批完涨价 $180 遭拒单 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 8位真实 UNSPSC 商品编码自动推导 SAP CapEx/OpEx GL 科目与 Edit 门禁</span>
+            <select id="pnc680-glc-select" onchange="recalcPunchout680thGuideSandbox()">
+              <option value="enforced" selected>强制：校验 8位 Commodity 级 UNSPSC 自动推导 GL + 幂等处理 edit 会话</option>
+              <option value="breach">拦截：回传 99999999 万能码把 $15k 机柜错记文具或重复锁库 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 嵌入式联合目录检索、审批锁价桥与财务科目零人工干预协同模式</span>
+            <select id="pnc680-opt-select" onchange="recalcPunchout680thGuideSandbox()">
+              <option value="enabled" selected>开启：MSA 协议价锁 + 7d Quote_ID + 8位 UNSPSC-&gt;GL (-43% 采购损耗)</option>
+              <option value="baseline">关闭：传统无契约跳转选品、无锁价回传与手工挂总账科目基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理零售价买贵、审批涨价拒单与错账敞口</div>
+            <div class="finops-kpi-val" id="pnc680-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净合规协议采购与自动入账成本</div>
+            <div class="finops-kpi-val" id="pnc680-net-kpi">$273,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零目录外溢价、100% 成单与零调账</div>
+            <div class="finops-kpi-val" id="pnc680-savings-kpi" style="color:#6ee7b7;">$206,400</div>
+          </div>
+        </div>
+        <div id="pnc680-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 MSA_TIER_BIND_7D_QUOTE_LOCK_AND_8DIGIT_UNSPSC_GL_CONFIRM · Mandate: punchout_680th_optim_409
         </div>
       </div>
 
@@ -159746,6 +159910,79 @@ function recalcScfDiscountR560Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_SUPPLY_CHAIN_FINANCE_DISCOUNT_AUTHORIZED · Mandate: scf_discount_r560_200';
+}}
+
+function recalcPunchout680thGuideSandbox() {{
+  const grossInput = document.getElementById('pnc680-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const msaGate = document.getElementById('pnc680-msa-select').value;
+  const qteGate = document.getElementById('pnc680-qte-select').value;
+  const glcGate = document.getElementById('pnc680-glc-select').value;
+  const optMode = document.getElementById('pnc680-opt-select').value;
+
+  const grossKpi = document.getElementById('pnc680-gross-kpi');
+  const netKpi = document.getElementById('pnc680-net-kpi');
+  const savingsKpi = document.getElementById('pnc680-savings-kpi');
+  const statusKpi = document.getElementById('pnc680-status-kpi');
+  const banner = document.getElementById('pnc680-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (glcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 GENERIC_DUMMY_UNSPSC_GL_MISCODE_OR_UNRELEASED_EDIT_SESSION_HOLD · Mandate: null';
+    return;
+  }}
+  if (qteGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 MISSING_7D_SUPPLIER_QUOTE_ID_OR_PR_TO_PO_PRICE_ATP_DRIFT_VETO · Mandate: null';
+    return;
+  }}
+  if (msaGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNBOUND_MSA_CONTRACT_TIER_MSRP_LEAK_OR_RESTRICTED_CONSUMER_SKU · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 MSA_TIER_BIND_7D_QUOTE_LOCK_AND_8DIGIT_UNSPSC_GL_CONFIRM · Mandate: punchout_680th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_PUNCHOUT_CATALOG_CXML_OCI_AUTHORIZED · Mandate: punchout_680th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
