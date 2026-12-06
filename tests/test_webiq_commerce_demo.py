@@ -46458,6 +46458,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_sales_tax_r559_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SalesTaxR559PolicyInput,
+            evaluate_sales_tax_r559_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "sales_tax_r559_200",
+        )
+
+        zip_b = evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput(
+                five_digit_zip_approximation_or_missing_line_ptc_breach=True
+            )
+        )
+        self.assertEqual(zip_b["status_code"], 422)
+        self.assertEqual(
+            zip_b["decision"],
+            "FIVE_DIGIT_ZIP_APPROXIMATION_OR_MISSING_LINE_PTC_BREACH",
+        )
+
+        nex = evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput(
+                unregistered_wayfair_or_hris_employee_nexus_or_cert_mismatch_veto=True
+            )
+        )
+        self.assertEqual(nex["status_code"], 403)
+        self.assertEqual(
+            nex["decision"],
+            "UNREGISTERED_WAYFAIR_OR_HRIS_EMPLOYEE_NEXUS_OR_CERT_MISMATCH_VETO",
+        )
+
+        edg = evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput(
+                tax_api_timeout_zero_tax_leak_or_unpinned_refund_tax_date=True
+            )
+        )
+        self.assertEqual(edg["status_code"], 451)
+        self.assertEqual(
+            edg["decision"],
+            "TAX_API_TIMEOUT_ZERO_TAX_LEAK_OR_UNPINNED_REFUND_TAX_DATE",
+        )
+
+        optim = evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput(
+                quarterly_back_tax_audit_fine_zip5_error_and_timeout_leak_pool_usd=490000.0,
+                zip4_rooftop_ptc_80pct_nexus_radar_and_800ms_edge_fallback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("sales_tax_r559_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "sales-tax-r559-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

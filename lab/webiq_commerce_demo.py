@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class SalesTaxR559PolicyInput:
+    quarterly_back_tax_audit_fine_zip5_error_and_timeout_leak_pool_usd: float = 490000.0
+    five_digit_zip_approximation_or_missing_line_ptc_breach: bool = False
+    unregistered_wayfair_or_hris_employee_nexus_or_cert_mismatch_veto: bool = False
+    tax_api_timeout_zero_tax_leak_or_unpinned_refund_tax_date: bool = False
+    zip4_rooftop_ptc_80pct_nexus_radar_and_800ms_edge_fallback_ready: bool = False
+
+
+def evaluate_sales_tax_r559_policy(
+    policy_input: SalesTaxR559PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_back_tax_audit_fine_zip5_error_and_timeout_leak_pool_usd
+        ),
+    )
+    if policy_input.tax_api_timeout_zero_tax_leak_or_unpinned_refund_tax_date:
+        return {
+            "status_code": 451,
+            "decision": "TAX_API_TIMEOUT_ZERO_TAX_LEAK_OR_UNPINNED_REFUND_TAX_DATE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unregistered_wayfair_or_hris_employee_nexus_or_cert_mismatch_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNREGISTERED_WAYFAIR_OR_HRIS_EMPLOYEE_NEXUS_OR_CERT_MISMATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.five_digit_zip_approximation_or_missing_line_ptc_breach:
+        return {
+            "status_code": 422,
+            "decision": "FIVE_DIGIT_ZIP_APPROXIMATION_OR_MISSING_LINE_PTC_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.zip4_rooftop_ptc_80pct_nexus_radar_and_800ms_edge_fallback_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ZIP4_ROOFTOP_PTC_80PCT_NEXUS_RADAR_AND_800MS_EDGE_FALLBACK_CONFIRM",
+            "mandate_token": "sales_tax_r559_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_COMMERCIAL_SALES_TAX_VAT_ENGINE_AUTHORIZED",
+        "mandate_token": "sales_tax_r559_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class SubscribeSave1555thTestPolicyInput:
     quarterly_cycle1_hit_and_run_oos_mit_and_pantry_churn_pool_usd: float = 460000.0
     flat_deep_cycle1_discount_hit_and_run_arbitrage_breach: bool = False
@@ -78076,6 +78152,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    sales_tax_r559_guard = {
+        "authorized_200": evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput()
+        ),
+        "zip5_or_missing_ptc_422": evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput(
+                five_digit_zip_approximation_or_missing_line_ptc_breach=True
+            )
+        ),
+        "unregistered_nexus_or_cert_403": evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput(
+                unregistered_wayfair_or_hris_employee_nexus_or_cert_mismatch_veto=True
+            )
+        ),
+        "tax_timeout_or_refund_drift_451": evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput(
+                tax_api_timeout_zero_tax_leak_or_unpinned_refund_tax_date=True
+            )
+        ),
+        "sales_tax_r559_409": evaluate_sales_tax_r559_policy(
+            SalesTaxR559PolicyInput(
+                zip4_rooftop_ptc_80pct_nexus_radar_and_800ms_edge_fallback_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -78763,6 +78865,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "checkout_fraud_675th_guide_guard": checkout_fraud_675th_guide_guard,
         "protocol_stack_1000th_svg_guard": protocol_stack_1000th_svg_guard,
         "subscribe_save_1555th_test_guard": subscribe_save_1555th_test_guard,
+        "sales_tax_r559_guard": sales_tax_r559_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -114191,6 +114294,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="sub1555-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 STEPPED_DISCOUNT_CIT_LINKED_MIT_AND_T72H_SMS_SNOOZE_CONFIRM · Mandate: subscribe_save_1555th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="sales-tax-r559-sandbox" style="margin-top:12px;border-color:#06b6d4;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">实时商业计税引擎 (Sales Tax &amp; VAT)、Wayfair 联结雷达与 800ms 边缘容灾选型沙盒 (Avalara AvaTax vs. Anrok vs. Vertex O Series vs. Stripe Tax · Round 559 · #678)</div>
+            <div class="finops-sub">针对 5位邮编跨特别税区算错税率与未绑定行级 PTC 税目码多收得州 SaaS 税、新招远程员工触发 HRIS 物理联结未注册被追缴欠税罚金、以及大促计税 API 超时按 $0 漏税或卡死结账，执行 ZIP+4 PTC 锁 (HTTP 422)、80% 联结雷达 (HTTP 403) 与 800ms 边缘降级 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="tax559-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度 5位邮编与混合订单漏拆 PTC 算错税、漏报远程员工物理联结或跨州乱用免税证被追缴 35% 滞纳金、以及计税 API 超时漏税或弃单风险池 (USD)</span>
+            <input type="number" id="tax559-gross-input" value="490000" min="0" step="10000" oninput="recalcSalesTaxR559Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. USPS CASS 9位 ZIP+4 屋顶地理编码与逐行 PTC 税目码门禁</span>
+            <select id="tax559-zip-select" onchange="recalcSalesTaxR559Sandbox()">
+              <option value="enforced" selected>强制：解析至 9位 ZIP+4 特别税区 + 逐行绑定 PTC (如得州 SaaS 80% 税基)</option>
+              <option value="breach">阻断：仅查 5位邮编漏算市政特别税区或混合发票整单按 100% 计税 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. Wayfair ($100k/200笔) + HRIS 远程员工 80% 联结雷达与免税证门禁</span>
+            <select id="tax559-nex-select" onchange="recalcSalesTaxR559Sandbox()">
+              <option value="enforced" selected>强制：80% 阈值/新招远程员工自动触发注册 + 强校免税证州 == Ship_To</option>
+              <option value="breach">否决：触发员工物理联结未注册代扣或拿加州免税证发往纽约仓 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 800ms 计税超时切本地 HMAC 签名边缘矩阵与退货原发票日期门禁</span>
+            <select id="tax559-edg-select" onchange="recalcSalesTaxR559Sandbox()">
+              <option value="enforced" selected>强制：800ms 超时秒切本地签名 (ZIP+4×PTC) 矩阵 + 退货锁原发票计税日</option>
+              <option value="breach">拦截：云端 API 卡死 4s 致按 $0 漏税放行或次年退货按新税率多退 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 屋顶级实时算税、HRIS 双维联结监控与边缘高可用容灾协同模式</span>
+            <select id="tax559-opt-select" onchange="recalcSalesTaxR559Sandbox()">
+              <option value="enabled" selected>开启：ZIP+4×PTC + 80% 联结雷达 + 800ms 边缘降级 (-43% 合规损耗)</option>
+              <option value="baseline">关闭：传统 5位邮编静态表、手工记联结与无超时兜底基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理补税滞纳金、免税证失效与超时弃单敞口</div>
+            <div class="finops-kpi-val" id="tax559-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净自动化计税与高可用申报成本</div>
+            <div class="finops-kpi-val" id="tax559-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零稽查罚金、100% 结账可用与退税守恒</div>
+            <div class="finops-kpi-val" id="tax559-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="tax559-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ZIP4_ROOFTOP_PTC_80PCT_NEXUS_RADAR_AND_800MS_EDGE_FALLBACK_CONFIRM · Mandate: sales_tax_r559_optim_409
         </div>
       </div>
 
@@ -159272,6 +159436,79 @@ function recalcSubscribeSave1555thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_SUBSCRIBE_AND_SAVE_AUTHORIZED · Mandate: subscribe_save_1555th_200';
+}}
+
+function recalcSalesTaxR559Sandbox() {{
+  const grossInput = document.getElementById('tax559-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const zipGate = document.getElementById('tax559-zip-select').value;
+  const nexGate = document.getElementById('tax559-nex-select').value;
+  const edgGate = document.getElementById('tax559-edg-select').value;
+  const optMode = document.getElementById('tax559-opt-select').value;
+
+  const grossKpi = document.getElementById('tax559-gross-kpi');
+  const netKpi = document.getElementById('tax559-net-kpi');
+  const savingsKpi = document.getElementById('tax559-savings-kpi');
+  const statusKpi = document.getElementById('tax559-status-kpi');
+  const banner = document.getElementById('tax559-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (edgGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 TAX_API_TIMEOUT_ZERO_TAX_LEAK_OR_UNPINNED_REFUND_TAX_DATE · Mandate: null';
+    return;
+  }}
+  if (nexGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNREGISTERED_WAYFAIR_OR_HRIS_EMPLOYEE_NEXUS_OR_CERT_MISMATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (zipGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FIVE_DIGIT_ZIP_APPROXIMATION_OR_MISSING_LINE_PTC_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ZIP4_ROOFTOP_PTC_80PCT_NEXUS_RADAR_AND_800MS_EDGE_FALLBACK_CONFIRM · Mandate: sales_tax_r559_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_SALES_TAX_VAT_ENGINE_AUTHORIZED · Mandate: sales_tax_r559_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
