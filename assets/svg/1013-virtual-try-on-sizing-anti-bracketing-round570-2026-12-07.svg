@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg1013" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr1013" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="sh1013" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1013)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh1013)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr1013)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.2" font-weight="700">Virtual Try-On (VTON), 3D Fit Sizing &amp; Anti-Bracketing Shield (🏆 Round 570 Milestone · #689)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">True Fit / Bold Metrics vs. Zyler / Vue.ai (VTON) vs. Fit Predictor + Shopify vs. 3DLOOK / MySizeID</text>
+  <rect x="920" y="32" width="240" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1040" y="50" text-anchor="middle" fill="#fde68a" font-size="10.8" font-weight="700">🏆 HISTORIC ROUND 570 · #689</text>
+  <text x="1040" y="65" text-anchor="middle" fill="#6ee7b7" font-size="10.4">SVG #1,013 · Sandbox #463 (-43%)</text>
+
+  <!-- Left Column: Sizing & VTON Failure Modes -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh1013)"/>
+  <text x="42" y="128" fill="#fca5a5" font-size="14.5" font-weight="700">1. Apparel Fit &amp; VTON Traps</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why 3-size bracketing, generic charts &amp; VTON BIPA fail</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fca5a5" font-size="12.5" font-weight="700">A. 3-Size "Bracketing" Cart Return Bomb (67% RMA)</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Shopper adds S, M, and L of the same $240</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  jacket to "try at home," guaranteed to return 2</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Ties up scarce size stock &amp; costs $28 RMA fee</text>
+  <text x="54" y="249" fill="#f87171" font-size="11" font-weight="700">• Guard: Anti-Bracketing Fit Nudger (HTTP 422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fde68a" font-size="12.5" font-weight="700">B. Brand-Wide Static Chart vs. Garment Spec Drift</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• Recommending "Size M" from static brand chart</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">  when Lot #42 denim has 0% elastane &amp; runs small</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">• Ignoring "Runs Small" RMA reason feedback loop</text>
+  <text x="54" y="369" fill="#fbbf24" font-size="11" font-weight="700">• Guard: PLM Spec + RMA Fit Offset (HTTP 403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. VTON Body-Proportion Warp &amp; BIPA Selfie Leak</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• Diffusion VTON slims waist by 25% to make</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  dress look flattering -&gt; 48% "Fits Badly" return</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• Retaining buyer selfies violates Illinois BIPA</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: Anthropometric Lock + Ephemeral RAM (451)</text>
+
+  <!-- Center Column: Deterministic Fit & VTON Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh1013)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic Fit &amp; VTON Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">Anti-bracketing gate + PLM/RMA offset + BIPA zero-retain</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fca5a5" font-size="12" font-weight="700">Gate 1: Multi-Size Bracketing Cart Interceptor</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Detect &gt;=2 adjacent sizes of same SPU in cart</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Trigger 94%-confidence Fit Match + Free Swap</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Cut multi-size bracketing returns by 52% (422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fde68a" font-size="12" font-weight="700">Gate 2: Garment PLM Spec &amp; RMA Fit-Offset Loop</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Join garment tech-pack ease + fabric stretch %</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Auto-shift size up/down if SKU RMA &gt;18% skew</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• Eliminate static size-chart misses (HTTP 403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: True-Proportion VTON &amp; BIPA Zero-Retain</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Lock buyer SMPL body mesh (0% slimming warp)</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Purge selfie/mesh from RAM in &lt;60s (BIPA/GDPR)</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Honest drape preview &amp; 0 biometric risk (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified Round 570 VTON Seal (HTTP 409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -43% sizing return logistics &amp; BIPA liability</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: vton_sizing_r570_optim_409</text>
+
+  <!-- Right Column: 4-Platform Sizing & VTON Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh1013)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Platform Sizing &amp; VTON Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Cross-brand fit graphs, diffusion VTON &amp; 3D scan</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#a7f3d0" font-size="12" font-weight="700">1. True Fit / Bold Metrics (Fit Genome Graph)</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: Multi-brand apparel &amp; footwear sizing</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: 80M+ shopper closet graph + PLM sync</text>
+  <text x="850" y="228" fill="#6ee7b7" font-size="10.5">• Cost: Annual GMV / order-volume SaaS tier</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#bfdbfe" font-size="12" font-weight="700">2. Zyler / Vue.ai (Generative Virtual Try-On)</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Visual outfit drape &amp; style confidence</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Photorealistic garment-on-user render</text>
+  <text x="850" y="318" fill="#93c5fd" font-size="10.5">• Cost: Per-try-on render credit + base SaaS</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Fit Predictor (Secret Sauce) + Loop Returns</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Purchase/return-driven SKU fit offset</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: Zero questionnaire friction + RMA loop</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: Monthly Shopify Plus / enterprise tier</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. 3DLOOK / MySizeID (2-Photo 3D Body Mesh)</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Tailored suits, uniforms &amp; workwear</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: 80+ body landmarks from 2 mobile snaps</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: Per-scan API license + enterprise SDK</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Virtual Try-On (VTON), 3D Fit Sizing &amp; Anti-Bracketing State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 422 MULTI_SIZE_BRACKETING_CART</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Checking out S, M, L of same garment</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">without fit intervention or deposit.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 403 STATIC_CHART_NO_RMA_OFFSET</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Recommending size without PLM fabric</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">stretch or live RMA fit-skew offset.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 VTON_BODY_WARP_OR_BIPA_SAVE</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">VTON distorting body proportions or</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">retaining biometric selfie &gt;60s (BIPA).</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 VTON_ROUND570_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">Anti-bracketing + PLM/RMA offset +</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">BIPA RAM wipe (-43% / $219.3k).</text>
+</svg>

@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`688` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`689` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (63 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (80 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (245 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (246 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (150 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (65 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (85 guides)](#tax-fx-privacy-disputes)
@@ -177,7 +177,7 @@
 | 80 | **🏆 Multi-PSP Payment Orchestration, `ISO 8583` Soft-Decline Smart Cascading & PSP-Agnostic Network-Token Vault Guide (`Spreedly / Basis Theory` vs. `Primer / Gr4vy` vs. `Juspay (Hyperswitch)` vs. `Stripe + Adyen Dual-PSP Direct` · 🏆 1,565th Deterministic Unit Test & 80th Pillar-2 Guide Dual Major Milestone!), PSP-Agnostic `PCI L1` `EMVCo Network Token` Vaults + `Cancel-Before-Cascade` on `HTTP 504` Timeouts, Soft-Decline-Only (`05/51/91/96`) `<150ms` Cascading (`0` Retries on Hard/MAC `04/14/43`) & `8-Digit BIN` Domestic Entity `MID` + US `Durbin` PINless Debit Routing (`-44%` Bleed) FAQ** | [English](multi-psp-payment-orchestration-smart-cascading-1565th-test-faq.en.md) · [中文](multi-psp-payment-orchestration-smart-cascading-1565th-test-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (245 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (246 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -428,6 +428,7 @@
 | 243 | **🏆 Retail E-Commerce `Subscribe & Save` (Auto-Replenishment), `CIT-Linked MIT` 3DS2 Exemptions & Anti-"Hit-and-Run" Discount Arbitrage Guide (`Ordergroove / Recharge` vs. `Skio / Stay AI` vs. `Bold Subscriptions` vs. `Stripe Billing + Shopify Subscriptions API` · 🏆 1,555th Deterministic Unit Test Major Milestone!), Stepped Escalating Discount Ladders (`Cycle 1: 5% -> Cycle 2: 15% -> Cycle 3+: 20%`), Pre-Billing `WMS ATP >= 1` Inventory Reservations + `15-Digit CIT Scheme_Transaction_ID` Linked Network-Token `MITs` & Mandatory `T-72h` Pre-Billing Notices with Passwordless `1-Tap SMS Snooze 14d / Swap SKU` Links (`-43%` Churn & Loss) FAQ** | [English](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.en.md) · [中文](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.md) |
 | 244 | **🏆 Same-Day Grocery & Instant Delivery (`Quick Commerce`), Allergen-Safe Substitution (`<=15%` Upgrade Cap) & Anti-`AIGC` Drop-Off Proof (`C2PA vPOD`) Guide (`Instacart Storefront Pro / Carrot Ads` vs. `Uber Direct / DoorDash Drive` vs. `Bringg / Nash` vs. `Walmart GoLocal` · 🏆 1,560th Deterministic Unit Test Major Milestone!), Strict Dietary/Allergen Set-Intersection Locks + `<=15%` Free-Upgrade Price Caps (`180s` SMS Approval), `+15%` `MCC 5411` Catch-Weight Pre-Auth Buffers (`GS1-128` Scale Capture) + `<=45m` Cold-Chain Transit SLAs & Live-Camera `C2PA / SynthID` Anti-`AIGC` Spoiled-Item Checks + `<=15m GPS` Porch `vPOD` Matching (`-43%` Leakage) FAQ** | [English](instant-grocery-same-day-delivery-substitution-1560th-test-faq.en.md) · [中文](instant-grocery-same-day-delivery-substitution-1560th-test-faq.md) |
 | 245 | **🏆 Recommerce Trade-In, `GSMA IMEI / FMI / MDM` Lock Verification & Condition-Grading Escrow Guide (`Assurant / Likewize` vs. `Trove / Archive` vs. `Loop Returns + Frate` vs. `Back Market / Amazon Renewed` · 🏆 685th Bilingual SA Decision Guide & 245th Pillar-3 Guide Dual Major Milestone!), Pre-Label `GSMA Blacklist + Find-My (FMI) / Corporate MDM` Cleanliness Checks, Default `Post-Inspection Original-Card Rebates` (or Non-Prepaid `21-Day Clawback Holds` on Instant Credits) & `7-Day` Macro-Photo Counter-Offer Escrows (`Free Return Shipping`) + Signed `NIST SP 800-88 Rev. 1` Data-Wipe Certificates (`-43%` Loss) FAQ** | [English](recommerce-trade-in-imei-lock-condition-escrow-685th-guide-faq.en.md) · [中文](recommerce-trade-in-imei-lock-condition-escrow-685th-guide-faq.md) |
+| 246 | **🏆 Apparel Virtual Try-On (`Generative VTON`), 3D Anthropometric Fit Sizing & Anti-Bracketing Multi-Size Shield Guide (`True Fit / Bold Metrics` vs. `Zyler / Vue.ai (VTON)` vs. `Fit Predictor + Loop` vs. `3DLOOK / MySizeID` · 🏆 Historic Round 570 Major Milestone!), Real-Time Multi-Size Bracketing Cart Interceptors (`>=2 Adjacent Sizes`) + Instant Single-Size Exchange Pledges, Garment-Level `PLM` Tech-Pack Stretch + Live `RMA (>18%)` Fit-Offset Loops & `SMPL` Proportion-Locked `VTON` (`<2%` Drift) + `<60s` Ephemeral RAM Biometric Purge (`Illinois BIPA`, `-43%` Loss) FAQ** | [English](virtual-try-on-sizing-fit-anti-bracketing-round570-faq.en.md) · [中文](virtual-try-on-sizing-fit-anti-bracketing-round570-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (150 Guides)

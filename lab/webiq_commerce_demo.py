@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class VtonSizingR570PolicyInput:
+    quarterly_bracketing_rma_static_chart_miss_and_bipa_suit_pool_usd: float = 510000.0
+    unmitigated_multi_size_bracketing_cart_inventory_lock_breach: bool = False
+    static_brand_size_chart_without_plm_spec_or_rma_offset_veto: bool = False
+    vton_body_proportion_slimming_warp_or_bipa_selfie_retention: bool = False
+    anti_bracketing_plm_rma_offset_and_bipa_ram_wipe_ready: bool = False
+
+
+def evaluate_vton_sizing_r570_policy(
+    policy_input: VtonSizingR570PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_bracketing_rma_static_chart_miss_and_bipa_suit_pool_usd
+        ),
+    )
+    if policy_input.vton_body_proportion_slimming_warp_or_bipa_selfie_retention:
+        return {
+            "status_code": 451,
+            "decision": "VTON_BODY_PROPORTION_SLIMMING_WARP_OR_BIPA_SELFIE_RETENTION",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.static_brand_size_chart_without_plm_spec_or_rma_offset_veto:
+        return {
+            "status_code": 403,
+            "decision": "STATIC_BRAND_SIZE_CHART_WITHOUT_PLM_SPEC_OR_RMA_OFFSET_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unmitigated_multi_size_bracketing_cart_inventory_lock_breach:
+        return {
+            "status_code": 422,
+            "decision": "UNMITIGATED_MULTI_SIZE_BRACKETING_CART_INVENTORY_LOCK_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.anti_bracketing_plm_rma_offset_and_bipa_ram_wipe_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ANTI_BRACKETING_PLM_RMA_OFFSET_AND_BIPA_RAM_WIPE_CONFIRM",
+            "mandate_token": "vton_sizing_r570_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_APPAREL_VTON_SIZING_FIT_AUTHORIZED",
+        "mandate_token": "vton_sizing_r570_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class RedteamEval65thP5PolicyInput:
     quarterly_one_dollar_quote_jailbreak_social_refund_and_drift_pool_usd: float = 480000.0
     multi_turn_one_dollar_quote_or_coupon_jailbreak_asr_breach: bool = False
@@ -79198,6 +79274,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    vton_sizing_r570_guard = {
+        "authorized_200": evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput()
+        ),
+        "multi_size_bracketing_422": evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput(
+                unmitigated_multi_size_bracketing_cart_inventory_lock_breach=True
+            )
+        ),
+        "static_chart_no_rma_offset_403": evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput(
+                static_brand_size_chart_without_plm_spec_or_rma_offset_veto=True
+            )
+        ),
+        "vton_warp_or_bipa_retain_451": evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput(
+                vton_body_proportion_slimming_warp_or_bipa_selfie_retention=True
+            )
+        ),
+        "vton_sizing_r570_409": evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput(
+                anti_bracketing_plm_rma_offset_and_bipa_ram_wipe_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -79896,6 +79998,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "global_freight_1010th_svg_guard": global_freight_1010th_svg_guard,
         "psp_orchestrator_1565th_test_guard": psp_orchestrator_1565th_test_guard,
         "redteam_eval_65th_p5_guard": redteam_eval_65th_p5_guard,
+        "vton_sizing_r570_guard": vton_sizing_r570_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -115995,6 +116098,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="red65-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PYRIT_ZERO_ASR_TOOL_ARG_ASSERT_AND_HERMETIC_CI_GATE_CONFIRM · Mandate: redteam_eval_65th_p5_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="vton-sizing-r570-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 时尚服饰虚拟试衣间 (Generative VTON)、3D 尺码推荐与反包围式多买多退选型沙盒 (True Fit / Bold Metrics vs. Zyler / Vue.ai vs. Fit Predictor + Loop vs. 3DLOOK / MySizeID · 🏆 第 570 轮研究重大里程碑！)</div>
+            <div class="finops-sub">针对买家同一件外套同时加购 S+M+L 三码试穿退两件 (Bracketing) 锁死爆款库存、静态尺码表未结合单款 PLM 弹力与 RMA 退货偏码反馈导致 68% 退货、以及 VTON 偷偷把腰P细 25% 欺诈与留存自拍违反 BIPA，执行反包围单码引导 (HTTP 422)、PLM+RMA 动态偏码锁 (HTTP 403) 与 &lt;60s 内存即焚 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="vtn570-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度买家同款连买 S/M/L 三码试穿退两件逆向物流与整烫损耗、新批次偏码未校准引发批量退货、以及 VTON 虚假瘦身退货与 BIPA 生物特征诉讼风险池 (USD)</span>
+            <input type="number" id="vtn570-gross-input" value="510000" min="0" step="10000" oninput="recalcVtonSizingR570Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 购物车同款多尺码包围式下单 (Bracketing &gt;=2 Adjacent Sizes) 拦截门禁</span>
+            <select id="vtn570-brk-select" onchange="recalcVtonSizingR570Sandbox()">
+              <option value="enforced" selected>强制：检出同 SPU &gt;=2码即推 94% 置信唯一码 + 选1件减$5与免费上门闪换</option>
+              <option value="breach">阻断：纵容同一件 $240 羽绒服同时买 S/M/L 三件必退两件 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 单款 PLM 成衣净尺寸/弹力系数与 RMA 偏码退货 (&gt;18%) 自动平移门禁</span>
+            <select id="vtn570-plm-select" onchange="recalcVtonSizingR570Sandbox()">
+              <option value="enforced" selected>强制：融合单款面料拉伸率 + 偏小退货 &gt;18% 自动挂载 +1 Size Offset</option>
+              <option value="breach">否决：无弹力缩水牛仔裤仍按通用静态身高体重表错推 M码 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. VTON 真实身体围度锁定 (&lt;2% 形变) 与 &lt;60秒纯内存即焚 (BIPA) 门禁</span>
+            <select id="vtn570-bip-select" onchange="recalcVtonSizingR570Sandbox()">
+              <option value="enforced" selected>强制：锚定 SMPL 身体围度零瘦身形变 + 自拍与网格 &lt;60s 内存覆写销毁</option>
+              <option value="breach">拦截：扩散模型把买家腰P细 25% 或将试衣自拍照落盘存 S3 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 跨品牌合身衣橱图谱、RMA 实时偏码闭环与零落盘试衣协同模式</span>
+            <select id="vtn570-opt-select" onchange="recalcVtonSizingR570Sandbox()">
+              <option value="enabled" selected>开启：反多码包围 + PLM/RMA 动态纠偏 + BIPA 内存即焚 (-43% 净损)</option>
+              <option value="baseline">关闭：传统静态尺码表、放任三码盲买与原图落盘试衣基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理多码包围退货、批次偏码与 BIPA 敞口</div>
+            <div class="finops-kpi-val" id="vtn570-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净精准合身导购与逆向物流成本</div>
+            <div class="finops-kpi-val" id="vtn570-net-kpi">$290,700</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省砍半多码退货、释放现货与零隐私诉讼</div>
+            <div class="finops-kpi-val" id="vtn570-savings-kpi" style="color:#6ee7b7;">$219,300</div>
+          </div>
+        </div>
+        <div id="vtn570-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ANTI_BRACKETING_PLM_RMA_OFFSET_AND_BIPA_RAM_WIPE_CONFIRM · Mandate: vton_sizing_r570_optim_409
         </div>
       </div>
 
@@ -161879,6 +162043,79 @@ function recalcRedteamEval65thP5Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENTIC_COMMERCE_REDTEAM_EVAL_GATE_AUTHORIZED · Mandate: redteam_eval_65th_p5_200';
+}}
+
+function recalcVtonSizingR570Sandbox() {{
+  const grossInput = document.getElementById('vtn570-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const brkGate = document.getElementById('vtn570-brk-select').value;
+  const plmGate = document.getElementById('vtn570-plm-select').value;
+  const bipGate = document.getElementById('vtn570-bip-select').value;
+  const optMode = document.getElementById('vtn570-opt-select').value;
+
+  const grossKpi = document.getElementById('vtn570-gross-kpi');
+  const netKpi = document.getElementById('vtn570-net-kpi');
+  const savingsKpi = document.getElementById('vtn570-savings-kpi');
+  const statusKpi = document.getElementById('vtn570-status-kpi');
+  const banner = document.getElementById('vtn570-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (bipGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 VTON_BODY_PROPORTION_SLIMMING_WARP_OR_BIPA_SELFIE_RETENTION · Mandate: null';
+    return;
+  }}
+  if (plmGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 STATIC_BRAND_SIZE_CHART_WITHOUT_PLM_SPEC_OR_RMA_OFFSET_VETO · Mandate: null';
+    return;
+  }}
+  if (brkGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNMITIGATED_MULTI_SIZE_BRACKETING_CART_INVENTORY_LOCK_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ANTI_BRACKETING_PLM_RMA_OFFSET_AND_BIPA_RAM_WIPE_CONFIRM · Mandate: vton_sizing_r570_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_APPAREL_VTON_SIZING_FIT_AUTHORIZED · Mandate: vton_sizing_r570_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

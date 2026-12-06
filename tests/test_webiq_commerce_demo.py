@@ -47206,6 +47206,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_vton_sizing_r570_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            VtonSizingR570PolicyInput,
+            evaluate_vton_sizing_r570_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "vton_sizing_r570_200",
+        )
+
+        brk = evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput(
+                unmitigated_multi_size_bracketing_cart_inventory_lock_breach=True
+            )
+        )
+        self.assertEqual(brk["status_code"], 422)
+        self.assertEqual(
+            brk["decision"],
+            "UNMITIGATED_MULTI_SIZE_BRACKETING_CART_INVENTORY_LOCK_BREACH",
+        )
+
+        plm = evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput(
+                static_brand_size_chart_without_plm_spec_or_rma_offset_veto=True
+            )
+        )
+        self.assertEqual(plm["status_code"], 403)
+        self.assertEqual(
+            plm["decision"],
+            "STATIC_BRAND_SIZE_CHART_WITHOUT_PLM_SPEC_OR_RMA_OFFSET_VETO",
+        )
+
+        bip = evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput(
+                vton_body_proportion_slimming_warp_or_bipa_selfie_retention=True
+            )
+        )
+        self.assertEqual(bip["status_code"], 451)
+        self.assertEqual(
+            bip["decision"],
+            "VTON_BODY_PROPORTION_SLIMMING_WARP_OR_BIPA_SELFIE_RETENTION",
+        )
+
+        optim = evaluate_vton_sizing_r570_policy(
+            VtonSizingR570PolicyInput(
+                quarterly_bracketing_rma_static_chart_miss_and_bipa_suit_pool_usd=510000.0,
+                anti_bracketing_plm_rma_offset_and_bipa_ram_wipe_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("vton_sizing_r570_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "vton-sizing-r570-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
