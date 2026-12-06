@@ -44894,6 +44894,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_retention_655th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasRetention655thGuidePolicyInput,
+            evaluate_saas_retention_655th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_saas_retention_655th_guide_policy(
+            SaasRetention655thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "saas_retention_655th_200",
+        )
+
+        upl = evaluate_saas_retention_655th_guide_policy(
+            SaasRetention655thGuidePolicyInput(
+                sleeping_dog_wakeup_outreach_or_365d_promo_cooldown_breach=True
+            )
+        )
+        self.assertEqual(upl["status_code"], 422)
+        self.assertEqual(
+            upl["decision"],
+            "SLEEPING_DOG_WAKEUP_OUTREACH_OR_365D_PROMO_COOLDOWN_BREACH",
+        )
+
+        ftc = evaluate_saas_retention_655th_guide_policy(
+            SaasRetention655thGuidePolicyInput(
+                ftc_part464_asymmetric_cancel_maze_or_multi_offer_veto=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 403)
+        self.assertEqual(
+            ftc["decision"],
+            "FTC_PART464_ASYMMETRIC_CANCEL_MAZE_OR_MULTI_OFFER_VETO",
+        )
+
+        dun = evaluate_saas_retention_655th_guide_policy(
+            SaasRetention655thGuidePolicyInput(
+                cat1_hard_decline_retry_mac_fine_or_day1_dunning_nag_breach=True
+            )
+        )
+        self.assertEqual(dun["status_code"], 451)
+        self.assertEqual(
+            dun["decision"],
+            "CAT1_HARD_DECLINE_RETRY_MAC_FINE_OR_DAY1_DUNNING_NAG_BREACH",
+        )
+
+        optim = evaluate_saas_retention_655th_guide_policy(
+            SaasRetention655thGuidePolicyInput(
+                quarterly_sleeping_dog_churn_ftc_fine_and_mac_retry_pool_usd=470000.0,
+                causal_uplift_ftc_two_click_and_7d_silent_dunning_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_retention_655th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-retention-655th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

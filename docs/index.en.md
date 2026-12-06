@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`654` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`655` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -10,7 +10,7 @@
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (76 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (236 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (143 guides)](#b2b-procurement-erp)
-- [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (60 guides)](#saas-finops-micropayments)
+- [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (61 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (79 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
@@ -565,7 +565,7 @@
 | 143 | **🤝 Enterprise B2B `RFQ` Sourcing, `Landed-TCO` Supplier Bid Leveling & `MSA / DPA` Contract Redlining Copilot Guide (`SAP Ariba + Icertis` vs. `Coupa + Ironclad AI` vs. `Zip + Fairmarkit` vs. `Microsoft Copilot Studio + Dynamics 365 SCM` · Round 534 / Guide #653), `DDP Landed-TCO NPV` (`EXW->DDP + 10-Digit HTS + WACC`) Normalization + Disjoint `D&B UBO` Anti-Collusion Locks, Server-Side `Golden_SHA256 AST Diff` + `GC` Clause Library Enums (`>=3x Super-Cap + ZDR`) & Atomic Post-Signature `SAP ME11 PIR` Price-Scale Sync + `70/30` Dual-Source BOM Awards (`-43%` Loss) FAQ** | [English](b2b-rfq-sourcing-bid-leveling-clm-redline-r534-faq.en.md) · [中文](b2b-rfq-sourcing-bid-leveling-clm-redline-r534-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
-## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (60 Guides)
+## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (61 Guides)
 
 > Covers enterprise SaaS seat governance, UUIDv7 usage metering watermarks, FTC Click-to-Cancel & retention guardrails, HTTP 402 (x402 / Stripe MPP Tempo) micropayments, and LLM token FinOps routing.
 
@@ -631,6 +631,7 @@
 | 58 | **🏆 B2B SaaS Product-Led Sales (`PLS`), Corporate Domain-Clustered `PQA` Roll-Up & Self-Serve-to-Enterprise Prorated Migration Agent (`Pocus / Common Room` vs. `Stripe Billing + Salesforce` vs. `Zuora` vs. `WorkOS + Chargebee` · 🏆 1,510th Deterministic Unit Test Major Milestone!), Freemail Disqualification + `DUNS` Hierarchy Multi-Workspace `PQA` Roll-Up (`>=15 Users / >=3 Workspaces`), Atomic Child Credit-Card Cancellation at `MSA_Start_Timestamp` + Exact-Second Proration Credit Memos & Pre-Touch Self-Serve `ARR` Baseline Carve-Outs + `DNS TXT` Domain Verification (`-44%` Loss) FAQ** | [English](b2b-saas-pls-pqa-domain-rollup-stripe-pocus-1510th-test-faq.en.md) · [中文](b2b-saas-pls-pqa-domain-rollup-stripe-pocus-1510th-test-faq.md) |
 | 59 | **🏆 Enterprise B2B Sales Commission (`ICM / SPM`), `50/50 Cash-Collected` Split Vesting, `90-Day` Churn Clawback & `FASB ASC 340-40` Amortization Agent (`Salesforce Spiff` vs. `CaptivateIQ` vs. `Xactly Incent` vs. `QuotaPath` · 🏆 1,515th Deterministic Unit Test Major Milestone!), `50% Booking / 50% ERP Cash-Collected` Split Vesting + Margin-Aligned Discount Decelerators, `<=18% Net ACV` Multi-Role Overlay Caps + Automated `90-Day` Churn Clawbacks & Contract-Level `FASB ASC 340-40` Daily Straight-Line Capitalization + Immediate Churn Impairment (`-42%` Bleed) FAQ** | [English](b2b-sales-commission-icm-spiff-captivateiq-1515th-test-faq.en.md) · [中文](b2b-sales-commission-icm-spiff-captivateiq-1515th-test-faq.md) |
 | 60 | **🏆 Commercial Agent Model Routing (`SLM vs. Frontier LLM`), Tenant-Scoped Semantic Caching & Token FinOps Circuit-Breaker Agent (`Azure AI Foundry Model Router` vs. `AWS Bedrock Intelligent Prompt Routing` vs. `Portkey / LiteLLM + Redis` vs. `Cloudflare AI Gateway` · 🏆 1,520th Unit Test & 60th Pillar-5 Guide Dual Major Milestone!), 4-Tier Complexity & Risk Funnel (`15% Cache -> 80% Fast SLM -> 5% Frontier LLM`), Partitioned Semantic Cache Keys (`Tenant_Tier + Locale + Catalog_Price_Epoch`) & Per-Session Dollar Caps (`$0.25/$1.50`) + `3-Strike` Tool-Loop Breakers (`-44%` Token Spend) FAQ** | [English](commercial-agent-model-routing-slm-finops-cache-1520th-test-faq.en.md) · [中文](commercial-agent-model-routing-slm-finops-cache-1520th-test-faq.md) |
+| 61 | **🏆 Subscription SaaS Customer Renewal Retention (`Cancel-Flow Deflection`), Causal Uplift Orchestration & Smart Dunning Guide (`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Braze + Klaviyo` · 🏆 655th Bilingual SA Decision Guide Major Milestone!), Causal Uplift `Sleeping-Dog` Silence + `Pause-First` + `365d` Promo Cooldowns, US `FTC Click-to-Cancel (16 CFR Part 464)` `<=2-Click` Symmetry (`<=1` Save Modal) & `T-5d Visa VAU / MC ABU` Card Refresh + `Cat-1` Zero-Retry (`$0 MAC` Fine) + `7d` Silent Payday Retries (`-43%` Churn Loss) FAQ** | [English](saas-churn-retention-cancel-deflection-smart-dunning-655th-guide-faq.en.md) · [中文](saas-churn-retention-cancel-deflection-smart-dunning-655th-guide-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
 ## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (79 Guides)
