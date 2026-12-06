@@ -45302,6 +45302,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_mor_sor_985th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderMorSor985thSvgPolicyInput,
+            evaluate_cross_border_mor_sor_985th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_mor_sor_985th_svg_policy(
+            CrossBorderMorSor985thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cross_border_mor_sor_985th_200",
+        )
+
+        ddp = evaluate_cross_border_mor_sor_985th_svg_policy(
+            CrossBorderMorSor985thSvgPolicyInput(
+                unquoted_ddu_shipment_or_missing_10digit_hts_coo_ddp_breach=True
+            )
+        )
+        self.assertEqual(ddp["status_code"], 422)
+        self.assertEqual(
+            ddp["decision"],
+            "UNQUOTED_DDU_SHIPMENT_OR_MISSING_10DIGIT_HTS_COO_DDP_BREACH",
+        )
+
+        ios = evaluate_cross_border_mor_sor_985th_svg_policy(
+            CrossBorderMorSor985thSvgPolicyInput(
+                eu_ioss_h7_gross_price_declared_or_art24b_quorum_veto=True
+            )
+        )
+        self.assertEqual(ios["status_code"], 403)
+        self.assertEqual(
+            ios["decision"],
+            "EU_IOSS_H7_GROSS_PRICE_DECLARED_OR_ART24B_QUORUM_VETO",
+        )
+
+        rte = evaluate_cross_border_mor_sor_985th_svg_policy(
+            CrossBorderMorSor985thSvgPolicyInput(
+                core_market_overpaying_mor_fee_or_unregistered_tail_sor_breach=True
+            )
+        )
+        self.assertEqual(rte["status_code"], 451)
+        self.assertEqual(
+            rte["decision"],
+            "CORE_MARKET_OVERPAYING_MOR_FEE_OR_UNREGISTERED_TAIL_SOR_BREACH",
+        )
+
+        optim = evaluate_cross_border_mor_sor_985th_svg_policy(
+            CrossBorderMorSor985thSvgPolicyInput(
+                quarterly_ddu_refusal_ioss_double_vat_and_mor_overpay_pool_usd=510000.0,
+                guaranteed_10d_ddp_net_ioss_h7_and_hybrid_sor_mor_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_mor_sor_985th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-mor-sor-985th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

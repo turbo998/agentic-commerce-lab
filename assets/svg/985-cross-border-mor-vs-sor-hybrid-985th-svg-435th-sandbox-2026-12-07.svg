@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg985" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr985" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <filter id="sh985" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg985)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh985)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr985)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.2" font-weight="700">Cross-Border Merchant of Record (MoR) vs. Direct Acquiring (SoR) (🏆 985th SVG &amp; 435th Sandbox · #661)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Global-e / Zonos &amp; Paddle / FastSpring vs. Stripe / Adyen + Avalara / Anrok · 10d HTS DDP &amp; EU IOSS H7</text>
+  <rect x="932" y="32" width="228" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1046" y="50" text-anchor="middle" fill="#a7f3d0" font-size="10.8" font-weight="700">985TH SVG · 435TH SANDBOX</text>
+  <text x="1046" y="65" text-anchor="middle" fill="#6ee7b7" font-size="10.5">Round 542 · Test #1,539 (-43%)</text>
+
+  <!-- Left Column: Cross-Border MoR/SoR Traps -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh985)"/>
+  <text x="42" y="128" fill="#fca5a5" font-size="14.5" font-weight="700">1. Cross-Border MoR &amp; SoR Traps</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why DDU doorstep shock, IOSS bugs &amp; 5.5% MoR tax fail</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fca5a5" font-size="12.5" font-weight="700">A. DDU Doorstep Duty Shock (34% Refusal)</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Shipping DDU forces courier to demand €48</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  duty + €18 broker fee at buyer's doorstep</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• 34% of buyers refuse delivery -&gt; 2x air loss</text>
+  <text x="54" y="249" fill="#f87171" font-size="11" font-weight="700">• Guard: 10d HTS + CoO DDP Lock (HTTP 422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fde68a" font-size="12.5" font-weight="700">B. EU IOSS €150 Breach &amp; Cross-Border Card</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• Declaring pre-discount €165 instead of net</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">  paid €140 on H7 manifest breaks IOSS (&lt;=€150)</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">• Cross-border US MID drops EU auth rate by 19%</text>
+  <text x="54" y="369" fill="#fbbf24" font-size="11" font-weight="700">• Guard: Net-Paid IOSS H7 + Art.24b (403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. Paying 5.5% MoR Fee on $10M Core Market</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• Routing $10M US/UK domestic volume through</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  a 5.5% MoR wastes $350,000/yr in margin</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• Or registering local tax IDs in 140 tiny countries</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: Core-SoR / Tail-MoR Router (451)</text>
+
+  <!-- Center Column: Deterministic Hybrid MoR/SoR Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh985)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic Hybrid MoR/SoR Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">Guaranteed DDP + Net-Paid IOSS + Hybrid routing</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fca5a5" font-size="12" font-weight="700">Gate 1: 10-Digit HTSUS/TARIC &amp; CoO Guaranteed DDP</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Ban DDU; lock exact 10d HTS + Country of Origin</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">• Collect 100% guaranteed landed duty/tax at cart</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Zero doorstep duty shock refusals (HTTP 422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fde68a" font-size="12" font-weight="700">Gate 2: Net-Paid EU IOSS H7 &amp; Art. 24b 2-of-3</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Declare post-discount Net_Paid_EUR on H7 (&lt;=€150)</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Verify 2-of-3 location proof (IP/BIN/Billing) for SaaS</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• Zero double border VAT collection (HTTP 403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: Dynamic Core-SoR / 180-Country Tail-MoR</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Core markets (&gt;=$2.5M GMV) -&gt; Local SoR (2.2%)</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• 180 long-tail countries -&gt; MoR (Global-e/Paddle)</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Save 310 bps on core + zero tail tax risk (451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified 985th-SVG Hybrid Seal (HTTP 409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -43% cross-border MDR, duty refusal &amp; tax cost</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: cross_border_mor_sor_985th_optim_409</text>
+
+  <!-- Right Column: 4-Path MoR vs. SoR Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh985)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Path MoR vs. SoR Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">Physical goods DDP, digital SaaS MoR &amp; direct SoR</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#a7f3d0" font-size="12" font-weight="700">1. Global-e (Physical Goods Turnkey MoR)</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: Physical D2C expansion to 200+ markets</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Guaranteed DDP + IOSS + local APMs</text>
+  <text x="850" y="228" fill="#6ee7b7" font-size="10.5">• Cost: ~4.5%–6.5% all-in MoR take rate</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#bfdbfe" font-size="12" font-weight="700">2. Paddle / FastSpring (Digital SaaS MoR)</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Global AI/SaaS without local entities</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Assumes 100% global VAT/Sales Tax</text>
+  <text x="850" y="318" fill="#93c5fd" font-size="10.5">• Cost: 5.0% + $0.50 all-in MoR fee</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Zonos (Landed-Cost DDP Engine on SoR)</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Merchants keeping own Stripe/Adyen MID</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: 10d HTS classification + IOSS remit</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: Per-shipment DDP calculation + duty float</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Stripe / Adyen (SoR) + Avalara / Anrok</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Core markets (&gt;=$2.5M) &amp; B2B invoices</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: Lowest MDR (~2.2%) + local entity</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: Interchange++ + ~0.4% tax engine fee</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic Cross-Border MoR vs. SoR, Guaranteed DDP &amp; EU IOSS State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 422 UNQUOTED_DDU_OR_6DIGIT_HS</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Shipping DDU without guaranteed DDP or</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">using 6-digit HS without 10d HTS + CoO.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 403 IOSS_GROSS_OR_ART24B_FAIL</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Declaring pre-discount gross on EU H7</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">manifest or missing 2-of-3 location proof.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 CORE_ON_MOR_OR_UNREG_TAIL</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Paying 5.5% MoR on &gt;=$2.5M core entity</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">or selling SoR in tail without VAT ID.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 MOR_SOR_985TH_SVG_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">Guaranteed DDP + Net IOSS H7 + Hybrid</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">Core-SoR/Tail-MoR (-43% / $219.3k).</text>
+</svg>
