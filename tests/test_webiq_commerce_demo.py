@@ -46662,6 +46662,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_a2a_bank_1005th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            A2aBank1005thSvgPolicyInput,
+            evaluate_a2a_bank_1005th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_a2a_bank_1005th_svg_policy(
+            A2aBank1005thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "a2a_bank_1005th_200",
+        )
+
+        bal = evaluate_a2a_bank_1005th_svg_policy(
+            A2aBank1005thSvgPolicyInput(
+                blind_ach_pull_insufficient_balance_or_unguaranteed_t0_ship_breach=True
+            )
+        )
+        self.assertEqual(bal["status_code"], 422)
+        self.assertEqual(
+            bal["decision"],
+            "BLIND_ACH_PULL_INSUFFICIENT_BALANCE_OR_UNGUARANTEED_T0_SHIP_BREACH",
+        )
+
+        vop = evaluate_a2a_bank_1005th_svg_policy(
+            A2aBank1005thSvgPolicyInput(
+                credential_screen_scraping_or_missing_eu_vop_name_match_veto=True
+            )
+        )
+        self.assertEqual(vop["status_code"], 403)
+        self.assertEqual(
+            vop["decision"],
+            "CREDENTIAL_SCREEN_SCRAPING_OR_MISSING_EU_VOP_NAME_MATCH_VETO",
+        )
+
+        t4h = evaluate_a2a_bank_1005th_svg_policy(
+            A2aBank1005thSvgPolicyInput(
+                unsteered_high_ticket_card_bleed_or_pre_t4_ach_settlement_refund=True
+            )
+        )
+        self.assertEqual(t4h["status_code"], 451)
+        self.assertEqual(
+            t4h["decision"],
+            "UNSTEERED_HIGH_TICKET_CARD_BLEED_OR_PRE_T4_ACH_SETTLEMENT_REFUND",
+        )
+
+        optim = evaluate_a2a_bank_1005th_svg_policy(
+            A2aBank1005thSvgPolicyInput(
+                quarterly_card_mdr_bleed_ach_r01_r10_bounce_and_refund_fraud_pool_usd=510000.0,
+                fednow_sepa_rfp_120pct_balance_lock_and_t4_refund_hold_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 224400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("a2a_bank_1005th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "a2a-bank-1005th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

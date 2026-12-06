@@ -2,12 +2,12 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`680` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`681` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（62 篇）](#platform-grounding)
-- [二、智能体支付协议、加密授权令牌（Mandates）与强核身（78 篇）](#payments-mandates)
+- [二、智能体支付协议、加密授权令牌（Mandates）与强核身（79 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（243 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（150 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（63 篇）](#saas-finops-micropayments)
@@ -88,7 +88,7 @@
 | 62 | **🏆 企业级智能体商业全栈协议架构总览与选型对比：工具与目录层（`Anthropic MCP` + `Google UCP / OpenAI ACP`）× 意图与风控层（`Google AP2 Mandate` + `Visa TAP RFC 9421`）× 清结算支付层（`Stripe SPT` / `Visa VIC` / `Mastercard Agent Pay` / `x402`）端到端协同架构指南（🏆 全库第 1,000 张架构 SVG 历史性千图大关与第 450 个策略沙盒双重大里程碑！）、第 1&2 层强制 `IETF RFC 9421 Visa TAP` 边缘签名并通过 `Web IQ + MCP + UCP/ACP` 锁定含税购物车摘要 `checkout_hash`、第 3 层在模型提示词循环外离线强校 `AP2.checkout_hash == UCP.checkout_hash` 后方可申请支付令牌及第 4 层按场景精准分流至 `SPT / VIC / JIT VCN / x402` 并封存四层 `Visa CE 3.0` 不可抵赖证据包净省 44% Agent 架构选型 FAQ** | [中文](agent-commerce-full-stack-protocol-mcp-ucp-ap2-spt-1000th-svg-450th-sandbox-faq.md) · [English](agent-commerce-full-stack-protocol-mcp-ucp-ap2-spt-1000th-svg-450th-sandbox-faq.en.md) |
 
 <a id="payments-mandates"></a>
-## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（78 篇）
+## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（79 篇）
 
 > 涵盖 Google AP2、Stripe SPT、Visa VIC / TAP、Mastercard Agent Pay、PayPal、UCP/ACP 协议互操作、3DS2 无浏览器挑战、FIDO2/Passkey 硬件签名及幂等防重扣架构。
 
@@ -172,6 +172,7 @@
 | 76 | **💳 Agent 支付与结账五大协议横向选型与分账/强核身实战指南（`Stripe Agent Toolkit (SPT)` vs. `Visa Intelligent Commerce (VIC)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `企业预算单次虚拟卡 JIT VCN` · 第 529 轮研究 / 第 648 篇双语指南）、物理隔离 16位明文 `PAN` 并按 `(Seller_MID, Max_Cents, <=900s TTL)` 派生跨商户 `1店1受限子令牌` 防串刷挤兑、白天 `W3C FIDO2 SPC` 签署首笔 `CIT` 绑定 `15位 Network Trace ID` 并在凌晨 3点挂载执行免密 `MIT` 消除 `71%` `3DS2` 短信死锁及按 `MCC` 严控 `0% / +15%` 实扣漂移走廊与实扣后 `<5s ISO 8583 0420` 余额秒级清零净省 43% Agent 架构选型 FAQ** | [中文](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-r529-faq.md) · [English](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-r529-faq.en.md) |
 | 77 | **🏆 电商先买后付（`BNPL: Affirm / Klarna / Afterpay`）与企业采购账期授信（`B2B Trade-Credit Net-Terms: Balance / Slope / Hokodo`）结账编排 Agent 选型对比（`Affirm / Klarna` vs. `Balance / Slope / Hokodo` vs. `Stripe BNPL Orchestrator` vs. `Adyen` · 🏆 全库第 1,540 项确定性单元测试重大里程碑！）、扣除 `BNPL MDR` 后净贡献毛利 `>=15%` 才开放商户贴息 `0% APR` 否则切买家付息或 `A2A` 并对同款 `>=3` 尺码盲买屏蔽 `$0` 首付、严禁无头爬虫代签 `CFPB Reg Z / TILA` 协议强制宿主 `A2UI WebView` 亲签且 B2B `Net-30` 收货地址硬锁在 `D&B` 注册仓库及部分退货强制优先冲减未还贷款本金（`/adjust_principal`）与快递首扫暂停代扣 `14天` 净省 43% Agent 架构选型 FAQ** | [中文](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-1540th-test-faq.md) · [English](bnpl-b2b-trade-credit-checkout-affirm-klarna-balance-1540th-test-faq.en.md) |
 | 78 | **🏆 零售电商结账反欺诈、好客户误拒挽回（`False-Decline Insult Rescue`）与 `100%` 拒付包赔担保（`Chargeback Indemnity`）Agent 选型对比（`Signifyd / Riskified` vs. `Forter` vs. `Stripe Radar + Adaptive Acceptance` vs. `Adyen RevenueProtect` · 🏆 全库第 675 篇双语决策指南重大里程碑！）、跨网身份图谱交叉核验持卡人与收货人关联度识破 eBay 代下单三角诈骗并在电子面单强制下发 `Direct_Delivery_Only` 物理禁止在途改址截胡、`82%` 低风险熟客走 `$0.05` 原生风控免交保费仅将灰区拟拒单路由至 `Signifyd / Riskified` 做二阶 `100%` 包赔复活及 `WMS` 打包出库瞬间硬校验保单 `<=7天` 有效期与地址哈希未变净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-checkout-fraud-insult-rescue-675th-guide-faq.md) · [English](ecommerce-checkout-fraud-insult-rescue-675th-guide-faq.en.md) |
+| 79 | **🏆 账户对账户实时清算（`Account-to-Account Pay-by-Bank: FedNow / RTP / SEPA Instant / Pix`）、实时余额核验（`Plaid Signal / Tink`）与零拒付担保 Agent 选型对比（`Stripe Financial Connections + A2A` vs. `Adyen Open Banking / Trustly` vs. `Plaid Transfer + Signal` vs. `J.P. Morgan Kinexys / RTP` · 🏆 全库第 1,005 张架构 SVG 与第 455 个策略沙盒双重大里程碑！）、优先路由至 `ISO 20022 pain.013 RfP` 不可撤销实时推送轨（`FedNow/RTP/SEPA`）并在降级走 `ACH Pull` 时强制前置核验 `Available_Balance >= 1.2x` 或 `Trustly` 即时包赔才放行发货、全面废除屏幕爬密码强制 `FDX OAuth 2.0 / PSD2 App-to-App` 生物识别与欧盟 `VoP` 收款户名匹配及 `>=$1,500` 大单自动给 `1%` 返现引导切流 `A2A`（`$5` 封顶省 `190 bps`）与 `ACH` 未满 `T+4` 冻结退货提现净省 44% Agent 架构选型 FAQ** | [中文](a2a-pay-by-bank-fednow-sepa-plaid-1005th-svg-455th-sandbox-faq.md) · [English](a2a-pay-by-bank-fednow-sepa-plaid-1005th-svg-455th-sandbox-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
 ## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（243 篇）
