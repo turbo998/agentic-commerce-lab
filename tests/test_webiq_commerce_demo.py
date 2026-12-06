@@ -45438,6 +45438,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_omnichannel_dom_r544_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OmnichannelDomR544PolicyInput,
+            evaluate_omnichannel_dom_r544_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_omnichannel_dom_r544_policy(
+            OmnichannelDomR544PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "omnichannel_dom_r544_200",
+        )
+
+        atp = evaluate_omnichannel_dom_r544_policy(
+            OmnichannelDomR544PolicyInput(
+                unbuffered_open_sales_floor_last_unit_bopis_promise_breach=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "UNBUFFERED_OPEN_SALES_FLOOR_LAST_UNIT_BOPIS_PROMISE_BREACH",
+        )
+
+        pic = evaluate_omnichannel_dom_r544_policy(
+            OmnichannelDomR544PolicyInput(
+                upfront_bopis_capture_or_static_screenshot_qr_mule_veto=True
+            )
+        )
+        self.assertEqual(pic["status_code"], 403)
+        self.assertEqual(
+            pic["decision"],
+            "UPFRONT_BOPIS_CAPTURE_OR_STATIC_SCREENSHOT_QR_MULE_VETO",
+        )
+
+        sfs = evaluate_omnichannel_dom_r544_policy(
+            OmnichannelDomR544PolicyInput(
+                excessive_sfs_parcel_split_or_store_pnl_boris_penalty_breach=True
+            )
+        )
+        self.assertEqual(sfs["status_code"], 451)
+        self.assertEqual(
+            sfs["decision"],
+            "EXCESSIVE_SFS_PARCEL_SPLIT_OR_STORE_PNL_BORIS_PENALTY_BREACH",
+        )
+
+        optim = evaluate_omnichannel_dom_r544_policy(
+            OmnichannelDomR544PolicyInput(
+                quarterly_bopis_shortpick_uncollected_mdr_and_sfs_split_pool_usd=490000.0,
+                floor_buffer_3_totp_pickup_capture_and_2split_sfs_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("omnichannel_dom_r544_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "omnichannel-dom-r544-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
