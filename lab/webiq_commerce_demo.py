@@ -54022,6 +54022,82 @@ class CorporateVcnR545PolicyInput:
     sub100ms_mid_pin_5tuple_dedup_and_folio_carveout_ready: bool = False
 
 
+@dataclass(frozen=True)
+class RetailLoyalty665thGuidePolicyInput:
+    quarterly_sub_cogs_stack_points_cashout_and_filler_rma_pool_usd: float = 500000.0
+    sub_cogs_coupon_stacking_or_campaign_budget_breach: bool = False
+    unvested_points_redemption_or_unclawed_return_refund_veto: bool = False
+    unprorated_threshold_filler_return_arbitrage_or_asc606_breach: bool = False
+    cogs_108_floor_pending_points_escrow_and_hamilton_proration_ready: bool = False
+
+
+def evaluate_retail_loyalty_665th_guide_policy(
+    policy_input: RetailLoyalty665thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_sub_cogs_stack_points_cashout_and_filler_rma_pool_usd
+        ),
+    )
+    if policy_input.unprorated_threshold_filler_return_arbitrage_or_asc606_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNPRORATED_THRESHOLD_FILLER_RETURN_ARBITRAGE_OR_ASC606_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unvested_points_redemption_or_unclawed_return_refund_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNVESTED_POINTS_REDEMPTION_OR_UNCLAWED_RETURN_REFUND_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sub_cogs_coupon_stacking_or_campaign_budget_breach:
+        return {
+            "status_code": 422,
+            "decision": "SUB_COGS_COUPON_STACKING_OR_CAMPAIGN_BUDGET_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cogs_108_floor_pending_points_escrow_and_hamilton_proration_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "COGS_108_FLOOR_PENDING_POINTS_ESCROW_AND_HAMILTON_PRORATION_CONFIRM",
+            "mandate_token": "retail_loyalty_665th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RETAIL_LOYALTY_AND_PROMO_SHIELD_AUTHORIZED",
+        "mandate_token": "retail_loyalty_665th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_corporate_vcn_r545_policy(
     policy_input: CorporateVcnR545PolicyInput,
 ) -> dict[str, Any]:
@@ -76750,6 +76826,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    retail_loyalty_665th_guide_guard = {
+        "authorized_200": evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput()
+        ),
+        "sub_cogs_coupon_stack_422": evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput(
+                sub_cogs_coupon_stacking_or_campaign_budget_breach=True
+            )
+        ),
+        "unvested_points_cashout_403": evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput(
+                unvested_points_redemption_or_unclawed_return_refund_veto=True
+            )
+        ),
+        "unprorated_filler_rma_451": evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput(
+                unprorated_threshold_filler_return_arbitrage_or_asc606_breach=True
+            )
+        ),
+        "retail_loyalty_665th_guide_409": evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput(
+                cogs_108_floor_pending_points_escrow_and_hamilton_proration_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -77424,6 +77526,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "bnpl_trade_credit_1540th_test_guard": bnpl_trade_credit_1540th_test_guard,
         "omnichannel_dom_r544_guard": omnichannel_dom_r544_guard,
         "corporate_vcn_r545_guard": corporate_vcn_r545_guard,
+        "retail_loyalty_665th_guide_guard": retail_loyalty_665th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -112059,6 +112162,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="vcn545-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SUB100MS_MID_PIN_5TUPLE_DEDUP_AND_FOLIO_CARVEOUT_CONFIRM · Mandate: corporate_vcn_r545_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="retail-loyalty-665th-guide-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售会员积分账本 (Loyalty Points Ledger)、优惠券防穿仓与防凑单退货套利选型沙盒 (Talon.One vs. Antavo / Eagle Eye AIR vs. Salesforce Loyalty vs. SessionM + TigerBeetle · 🏆 全库第 665 篇双语决策指南重大里程碑！)</div>
+            <div class="finops-sub">针对多券叠加将 $100 商品 ($55 成本) 压至 $12 穿仓、买 $2,000 秒兑 $200 积分礼卡后全额退货套现、以及满 $200 减 $50 (买 $100+$100) 后单退凑单品求退 $100，执行 COGS*1.08 底线锁 (HTTP 422)、PENDING 积分托管 + 倒扣 (HTTP 403) 与 Hamilton 行分摊 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="loy665-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度神券叠加击穿进货成本被黄牛脚本扫货穿仓、下单秒发可用积分被兑换礼品卡后退货套现、以及满减凑单后单退凑单品白拿优惠风险池 (USD)</span>
+            <input type="number" id="loy665-gross-input" value="500000" min="0" step="10000" oninput="recalcRetailLoyalty665thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 三桶优惠券互斥矩阵与单品 Landed_COGS * 1.08 成本底线门禁</span>
+            <select id="loy665-cog-select" onchange="recalcRetailLoyalty665thGuideSandbox()">
+              <option value="enforced" selected>强制：三桶互斥 + 单品折后实付 &gt;= Landed_COGS * 1.08 + 总预算熔断</option>
+              <option value="breach">阻断：叠加 3张神券把 $55 成本商品压到 $12.50 亏本穿仓 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 退货期 PENDING_ESCROW 积分冻结与退货现金退款倒扣门禁</span>
+            <select id="loy665-pnt-select" onchange="recalcRetailLoyalty665thGuideSandbox()">
+              <option value="enforced" selected>强制：过退货期才解冻积分 + 若已花积分退货直接从现金退款倒扣</option>
+              <option value="breach">否决：付款秒发可用积分被兑走 $200 礼卡后全额退货白嫖 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 整单满减下单瞬间 Hamilton 行级分摊锁与 ASC 606 负债门禁</span>
+            <select id="loy665-pro-select" onchange="recalcRetailLoyalty665thGuideSandbox()">
+              <option value="enforced" selected>强制：下单即按 Hamilton 法锁死每行可退上限 ($75) + 计提递延负债</option>
+              <option value="breach">拦截：满 $200 减 $50 后单退 $100 凑单品仍按原价退 $100 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 复式积分账本、毛利底线护栏与行级折扣守恒协同模式</span>
+            <select id="loy665-opt-select" onchange="recalcRetailLoyalty665thGuideSandbox()">
+              <option value="enabled" selected>开启：COGS*1.08 底线 + PENDING 托管 + Hamilton 行分摊 (-44% 净损)</option>
+              <option value="baseline">关闭：传统无底线叠券、即时到账积分与原价退凑单品基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理神券穿仓、积分套现与凑单套利敞口</div>
+            <div class="finops-kpi-val" id="loy665-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净促销让利与积分兑换成本</div>
+            <div class="finops-kpi-val" id="loy665-net-kpi">$280,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零穿仓、零白嫖与零凑单套利</div>
+            <div class="finops-kpi-val" id="loy665-savings-kpi" style="color:#6ee7b7;">$220,000</div>
+          </div>
+        </div>
+        <div id="loy665-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 COGS_108_FLOOR_PENDING_POINTS_ESCROW_AND_HAMILTON_PRORATION_CONFIRM · Mandate: retail_loyalty_665th_optim_409
         </div>
       </div>
 
@@ -156191,6 +156355,79 @@ function recalcCorporateVcnR545Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CORPORATE_VCN_AND_EXPENSE_AUDIT_AUTHORIZED · Mandate: corporate_vcn_r545_200';
+}}
+
+function recalcRetailLoyalty665thGuideSandbox() {{
+  const grossInput = document.getElementById('loy665-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const cogGate = document.getElementById('loy665-cog-select').value;
+  const pntGate = document.getElementById('loy665-pnt-select').value;
+  const proGate = document.getElementById('loy665-pro-select').value;
+  const optMode = document.getElementById('loy665-opt-select').value;
+
+  const grossKpi = document.getElementById('loy665-gross-kpi');
+  const netKpi = document.getElementById('loy665-net-kpi');
+  const savingsKpi = document.getElementById('loy665-savings-kpi');
+  const statusKpi = document.getElementById('loy665-status-kpi');
+  const banner = document.getElementById('loy665-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (proGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNPRORATED_THRESHOLD_FILLER_RETURN_ARBITRAGE_OR_ASC606_BREACH · Mandate: null';
+    return;
+  }}
+  if (pntGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNVESTED_POINTS_REDEMPTION_OR_UNCLAWED_RETURN_REFUND_VETO · Mandate: null';
+    return;
+  }}
+  if (cogGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SUB_COGS_COUPON_STACKING_OR_CAMPAIGN_BUDGET_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 COGS_108_FLOOR_PENDING_POINTS_ESCROW_AND_HAMILTON_PRORATION_CONFIRM · Mandate: retail_loyalty_665th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RETAIL_LOYALTY_AND_PROMO_SHIELD_AUTHORIZED · Mandate: retail_loyalty_665th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

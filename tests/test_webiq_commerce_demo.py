@@ -45574,6 +45574,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_loyalty_665th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailLoyalty665thGuidePolicyInput,
+            evaluate_retail_loyalty_665th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "retail_loyalty_665th_200",
+        )
+
+        cog = evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput(
+                sub_cogs_coupon_stacking_or_campaign_budget_breach=True
+            )
+        )
+        self.assertEqual(cog["status_code"], 422)
+        self.assertEqual(
+            cog["decision"],
+            "SUB_COGS_COUPON_STACKING_OR_CAMPAIGN_BUDGET_BREACH",
+        )
+
+        pnt = evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput(
+                unvested_points_redemption_or_unclawed_return_refund_veto=True
+            )
+        )
+        self.assertEqual(pnt["status_code"], 403)
+        self.assertEqual(
+            pnt["decision"],
+            "UNVESTED_POINTS_REDEMPTION_OR_UNCLAWED_RETURN_REFUND_VETO",
+        )
+
+        pro = evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput(
+                unprorated_threshold_filler_return_arbitrage_or_asc606_breach=True
+            )
+        )
+        self.assertEqual(pro["status_code"], 451)
+        self.assertEqual(
+            pro["decision"],
+            "UNPRORATED_THRESHOLD_FILLER_RETURN_ARBITRAGE_OR_ASC606_BREACH",
+        )
+
+        optim = evaluate_retail_loyalty_665th_guide_policy(
+            RetailLoyalty665thGuidePolicyInput(
+                quarterly_sub_cogs_stack_points_cashout_and_filler_rma_pool_usd=500000.0,
+                cogs_108_floor_pending_points_escrow_and_hamilton_proration_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 220000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_loyalty_665th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-loyalty-665th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
