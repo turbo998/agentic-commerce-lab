@@ -45914,6 +45914,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_fx_treasury_670th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            FxTreasury670thGuidePolicyInput,
+            evaluate_fx_treasury_670th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_fx_treasury_670th_guide_policy(
+            FxTreasury670thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "fx_treasury_670th_200",
+        )
+
+        lfl = evaluate_fx_treasury_670th_guide_policy(
+            FxTreasury670thGuidePolicyInput(
+                forced_roundtrip_fx_conversion_or_iso4217_exponent_breach=True
+            )
+        )
+        self.assertEqual(lfl["status_code"], 422)
+        self.assertEqual(
+            lfl["decision"],
+            "FORCED_ROUNDTRIP_FX_CONVERSION_OR_ISO4217_EXPONENT_BREACH",
+        )
+
+        pin = evaluate_fx_treasury_670th_guide_policy(
+            FxTreasury670thGuidePolicyInput(
+                unpinned_refund_fx_rate_or_collar_slippage_veto=True
+            )
+        )
+        self.assertEqual(pin["status_code"], 403)
+        self.assertEqual(
+            pin["decision"],
+            "UNPINNED_REFUND_FX_RATE_OR_COLLAR_SLIPPAGE_VETO",
+        )
+
+        swp = evaluate_fx_treasury_670th_guide_policy(
+            FxTreasury670thGuidePolicyInput(
+                weekend_illiquid_fx_sweep_or_swift_short_pay_deduction=True
+            )
+        )
+        self.assertEqual(swp["status_code"], 451)
+        self.assertEqual(
+            swp["decision"],
+            "WEEKEND_ILLIQUID_FX_SWEEP_OR_SWIFT_SHORT_PAY_DEDUCTION",
+        )
+
+        optim = evaluate_fx_treasury_670th_guide_policy(
+            FxTreasury670thGuidePolicyInput(
+                quarterly_double_fx_spread_spot_refund_and_weekend_sweep_pool_usd=530000.0,
+                like_for_like_viban_pinned_refund_fx_and_ldn_ny_sweep_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("fx_treasury_670th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "fx-treasury-670th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
