@@ -44554,6 +44554,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_e2e_cart_saga_650th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            E2eCartSaga650thGuidePolicyInput,
+            evaluate_e2e_cart_saga_650th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_e2e_cart_saga_650th_guide_policy(
+            E2eCartSaga650thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "e2e_cart_saga_650th_200",
+        )
+
+        hsh = evaluate_e2e_cart_saga_650th_guide_policy(
+            E2eCartSaga650thGuidePolicyInput(
+                checkout_hash_mismatch_or_quote_ttl_expired_at_resume=True
+            )
+        )
+        self.assertEqual(hsh["status_code"], 422)
+        self.assertEqual(
+            hsh["decision"],
+            "CHECKOUT_HASH_MISMATCH_OR_QUOTE_TTL_EXPIRED_AT_RESUME",
+        )
+
+        hit = evaluate_e2e_cart_saga_650th_guide_policy(
+            E2eCartSaga650thGuidePolicyInput(
+                in_chat_plaintext_yes_or_entra_sod_self_approval_veto=True
+            )
+        )
+        self.assertEqual(hit["status_code"], 403)
+        self.assertEqual(
+            hit["decision"],
+            "IN_CHAT_PLAINTEXT_YES_OR_ENTRA_SOD_SELF_APPROVAL_VETO",
+        )
+
+        erp = evaluate_e2e_cart_saga_650th_guide_policy(
+            E2eCartSaga650thGuidePolicyInput(
+                blind_erp_post_retry_without_bstkd_read_or_missing_sub5s_0420=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "BLIND_ERP_POST_RETRY_WITHOUT_BSTKD_READ_OR_MISSING_SUB5S_0420",
+        )
+
+        optim = evaluate_e2e_cart_saga_650th_guide_policy(
+            E2eCartSaga650thGuidePolicyInput(
+                quarterly_wrong_buy_spoof_approval_and_erp_504_pool_usd=520000.0,
+                five_state_cart_fsm_fido2_hitl_and_4step_erp_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 228800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 291200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("e2e_cart_saga_650th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "e2e-cart-saga-650th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
