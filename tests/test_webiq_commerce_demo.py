@@ -46934,6 +46934,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_trade_in_685th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            TradeIn685thGuidePolicyInput,
+            evaluate_trade_in_685th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "trade_in_685th_200",
+        )
+
+        lck = evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput(
+                stolen_gsma_imei_or_active_fmi_mdm_lock_trade_in_breach=True
+            )
+        )
+        self.assertEqual(lck["status_code"], 422)
+        self.assertEqual(
+            lck["decision"],
+            "STOLEN_GSMA_IMEI_OR_ACTIVE_FMI_MDM_LOCK_TRADE_IN_BREACH",
+        )
+
+        hld = evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput(
+                unbacked_upfront_tradein_credit_on_prepaid_card_default_veto=True
+            )
+        )
+        self.assertEqual(hld["status_code"], 403)
+        self.assertEqual(
+            hld["decision"],
+            "UNBACKED_UPFRONT_TRADEIN_CREDIT_ON_PREPAID_CARD_DEFAULT_VETO",
+        )
+
+        wip = evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput(
+                forced_grade_downgrade_without_free_return_or_missing_nist80088_wipe=True
+            )
+        )
+        self.assertEqual(wip["status_code"], 451)
+        self.assertEqual(
+            wip["decision"],
+            "FORCED_GRADE_DOWNGRADE_WITHOUT_FREE_RETURN_OR_MISSING_NIST80088_WIPE",
+        )
+
+        optim = evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput(
+                quarterly_fmi_brick_unreturned_credit_and_lowball_dispute_pool_usd=490000.0,
+                gsma_fmi_clean_21d_clawback_hold_and_nist80088_wipe_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("trade_in_685th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "trade-in-685th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

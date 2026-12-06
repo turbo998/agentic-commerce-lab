@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`684` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`685` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（63 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（79 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（244 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（245 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（150 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（64 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（84 篇）](#tax-fx-privacy-disputes)
@@ -176,7 +176,7 @@
 | 79 | **🏆 账户对账户实时清算（`Account-to-Account Pay-by-Bank: FedNow / RTP / SEPA Instant / Pix`）、实时余额核验（`Plaid Signal / Tink`）与零拒付担保 Agent 选型对比（`Stripe Financial Connections + A2A` vs. `Adyen Open Banking / Trustly` vs. `Plaid Transfer + Signal` vs. `J.P. Morgan Kinexys / RTP` · 🏆 全库第 1,005 张架构 SVG 与第 455 个策略沙盒双重大里程碑！）、优先路由至 `ISO 20022 pain.013 RfP` 不可撤销实时推送轨（`FedNow/RTP/SEPA`）并在降级走 `ACH Pull` 时强制前置核验 `Available_Balance >= 1.2x` 或 `Trustly` 即时包赔才放行发货、全面废除屏幕爬密码强制 `FDX OAuth 2.0 / PSD2 App-to-App` 生物识别与欧盟 `VoP` 收款户名匹配及 `>=$1,500` 大单自动给 `1%` 返现引导切流 `A2A`（`$5` 封顶省 `190 bps`）与 `ACH` 未满 `T+4` 冻结退货提现净省 44% Agent 架构选型 FAQ** | [中文](a2a-pay-by-bank-fednow-sepa-plaid-1005th-svg-455th-sandbox-faq.md) · [English](a2a-pay-by-bank-fednow-sepa-plaid-1005th-svg-455th-sandbox-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（244 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（245 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -426,6 +426,7 @@
 | 242 | **OTA 与酒店直销智能定价、渠道价格倒挂巡检（`Web IQ Rate-Parity Grounding`）与全包度假村费合规披露（`FTC 16 CFR Part 464 Junk Fees Rule + Opera PMS HCN`）Agent 选型对比（`Expedia Partner Solutions / Booking.com` vs. `DerbySoft / SiteMinder` vs. `IDeaS / Duetto RMS + Web IQ` vs. `Oracle Opera Cloud PMS` · Round 554）、搜索首屏与排序强制执行 `US FTC 16 CFR Part 464` 全包总价（`Base + Mandatory Resort/Destination Fee`）防 `$149` 裸房价钓鱼、入住前 `T-48h` 强制回写校验酒店前台 `Oracle Opera PMS HCN` 真实确认号并利用 `Web IQ /v3/browse` 熔断批发商公网破价倒挂及降价重订执行“先锁 `New_HCN`、再退 `Old_HCN`”原子状态机净省 43% Agent 架构选型 FAQ** | [中文](ota-hotel-rate-parity-ftc-junk-fees-opera-pms-hcn-r554-faq.md) · [English](ota-hotel-rate-parity-ftc-junk-fees-opera-pms-hcn-r554-faq.en.md) |
 | 243 | **🏆 零售电商按期自动复购（`Subscribe & Save / Auto-Replenishment`）、发卡行存储凭据（`MIT 3DS2 Exemption`）与防“领完首单 8 折立刻退订（`First-Order Discount Hit-and-Run`）”Agent 选型对比（`Ordergroove / Recharge` vs. `Skio / Stay AI` vs. `Bold Subscriptions` vs. `Stripe Billing + Shopify Subscriptions API` · 🏆 全库第 1,555 项确定性单元测试重大里程碑！）、阶梯递增复购折扣（`第1期 5% -> 第2期 15% -> 第3期+ 20% Off`）终结首单骗折即跑、周期扣款前 `WMS ATP >= 1` 现货硬预占锁（缺货自动暂停推平替）并强透传首期 `15位 CIT Scheme_Transaction_ID` 与网络令牌及扣款前 `T-72h` 发送内嵌免密码一键 `顺延14天 / 换口味` 链接预告挽回 `48%` 囤货退订净省 43% Agent 架构选型 FAQ** | [中文](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.md) · [English](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.en.md) |
 | 244 | **🏆 零售与生鲜即时配送（`Same-Day Instant Delivery & Quick Commerce`）、前置仓原子拣货替品（`Substitution Margin Cap`）与防“照片篡改虚假未收到货（`Anti-AIGC DNR Drop-Off Proof`）”Agent 选型对比（`Instacart Storefront Pro / Carrot Ads` vs. `Uber Direct / DoorDash Drive` vs. `Bringg / Nash` vs. `Walmart GoLocal` · 🏆 全库第 1,560 项确定性单元测试重大里程碑！）、拣货替品强制执行过敏原/清真/纯素食刚性交集过滤并将免费升级价差封顶 `<=15%`（配 `180秒` 买家确认窗）、非标生鲜称重品（`Catch-Weight`）结账预授权自动上浮 `+15%` 按电子秤 `GS1-128` 实称条码扣款并锁冷链在途 `<=45分钟` 及售后强制实时相机 `C2PA / SynthID` 反 `AIGC` 修图验真与骑手 `<=15米 GPS` 门廊历史底图比对净省 43% Agent 架构选型 FAQ** | [中文](instant-grocery-same-day-delivery-substitution-1560th-test-faq.md) · [English](instant-grocery-same-day-delivery-substitution-1560th-test-faq.en.md) |
+| 245 | **🏆 汽车、大家电与高单价耐用品以旧换新（`Recommerce Trade-In & Certified Refurbished Grading`）、`IMEI / VIN` 脏机锁定核验与到仓成色降级重报价托管 Agent 选型对比（`Assurant / Likewize (3C Trade-In)` vs. `Trove / Archive` vs. `Loop Returns + Frate` vs. `Back Market / Amazon Renewed` · 🏆 全库第 685 篇双语决策指南与第三域第 245 篇双重大里程碑！）、打印回收运单前实时调用 `GSMA Blacklist + Apple FMI / 企业 MDM` 接口拦截被盗与带激活锁报废砖头机、默认执行验机合格后原路退差价（若开放下单即时立减则屏蔽预付卡并锁 `21天` 违约追回预授权）及到仓成色降级强制附微距照与 `7天` 免费包邮退回原机选择权并绑定 `NIST SP 800-88` 擦除证书净省 43% Agent 架构选型 FAQ** | [中文](recommerce-trade-in-imei-lock-condition-escrow-685th-guide-faq.md) · [English](recommerce-trade-in-imei-lock-condition-escrow-685th-guide-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（150 篇）

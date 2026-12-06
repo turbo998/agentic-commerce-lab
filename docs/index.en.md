@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`684` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`685` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (63 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (79 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (244 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (245 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (150 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (64 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (84 guides)](#tax-fx-privacy-disputes)
@@ -176,7 +176,7 @@
 | 79 | **🏆 Account-to-Account (`A2A`) Pay-by-Bank (`FedNow / RTP / SEPA Instant / Pix`), Real-Time Balance Signal (`Plaid Signal / Tink`) & Zero-Chargeback Indemnity Guide (`Stripe Financial Connections + A2A` vs. `Adyen Open Banking / Trustly` vs. `Plaid Transfer + Signal` vs. `J.P. Morgan Kinexys / RTP` · 🏆 1,005th Architecture SVG & 455th Interactive Policy Sandbox Dual Major Milestone!), Irrevocable `ISO 20022 pain.013 RfP` Instant Push Preference + `ACH Pull` `Available_Balance >= 1.20x` / `Trustly` Indemnity Gates, `FDX OAuth 2.0 / PSD2 App-to-App` Biometric Auth + `EU VoP` Name Matching & `>=$1,500` `1.0%` Instant-Rebate Steering + `T+4` `ACH` Refund Finality Locks (`-44%` Cost) FAQ** | [English](a2a-pay-by-bank-fednow-sepa-plaid-1005th-svg-455th-sandbox-faq.en.md) · [中文](a2a-pay-by-bank-fednow-sepa-plaid-1005th-svg-455th-sandbox-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (244 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (245 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -426,6 +426,7 @@
 | 242 | **OTA & Hotel Direct Pricing, Channel Rate-Parity Grounding (`Microsoft Web IQ`) & All-In Resort-Fee Disclosure (`FTC 16 CFR Part 464 + Opera PMS HCN`) Guide (`Expedia Partner Solutions / Booking.com` vs. `DerbySoft / SiteMinder` vs. `IDeaS / Duetto RMS + Web IQ` vs. `Oracle Opera Cloud PMS` · Round 554), Upfront All-In Total Price Display & Ranking (`Base + Mandatory Resort/Destination Fee`) per `US FTC 16 CFR Part 464`, Mandatory `T-48h Oracle Opera PMS HCN` Verification + Live `Web IQ /v3/browse` Wholesale Bedbank Parity Policing & Atomic `New-HCN-First` Price-Drop Re-Shopping (`>=4h` Cutoff Buffer, `-43%` Leakage) FAQ** | [English](ota-hotel-rate-parity-ftc-junk-fees-opera-pms-hcn-r554-faq.en.md) · [中文](ota-hotel-rate-parity-ftc-junk-fees-opera-pms-hcn-r554-faq.md) |
 | 243 | **🏆 Retail E-Commerce `Subscribe & Save` (Auto-Replenishment), `CIT-Linked MIT` 3DS2 Exemptions & Anti-"Hit-and-Run" Discount Arbitrage Guide (`Ordergroove / Recharge` vs. `Skio / Stay AI` vs. `Bold Subscriptions` vs. `Stripe Billing + Shopify Subscriptions API` · 🏆 1,555th Deterministic Unit Test Major Milestone!), Stepped Escalating Discount Ladders (`Cycle 1: 5% -> Cycle 2: 15% -> Cycle 3+: 20%`), Pre-Billing `WMS ATP >= 1` Inventory Reservations + `15-Digit CIT Scheme_Transaction_ID` Linked Network-Token `MITs` & Mandatory `T-72h` Pre-Billing Notices with Passwordless `1-Tap SMS Snooze 14d / Swap SKU` Links (`-43%` Churn & Loss) FAQ** | [English](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.en.md) · [中文](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.md) |
 | 244 | **🏆 Same-Day Grocery & Instant Delivery (`Quick Commerce`), Allergen-Safe Substitution (`<=15%` Upgrade Cap) & Anti-`AIGC` Drop-Off Proof (`C2PA vPOD`) Guide (`Instacart Storefront Pro / Carrot Ads` vs. `Uber Direct / DoorDash Drive` vs. `Bringg / Nash` vs. `Walmart GoLocal` · 🏆 1,560th Deterministic Unit Test Major Milestone!), Strict Dietary/Allergen Set-Intersection Locks + `<=15%` Free-Upgrade Price Caps (`180s` SMS Approval), `+15%` `MCC 5411` Catch-Weight Pre-Auth Buffers (`GS1-128` Scale Capture) + `<=45m` Cold-Chain Transit SLAs & Live-Camera `C2PA / SynthID` Anti-`AIGC` Spoiled-Item Checks + `<=15m GPS` Porch `vPOD` Matching (`-43%` Leakage) FAQ** | [English](instant-grocery-same-day-delivery-substitution-1560th-test-faq.en.md) · [中文](instant-grocery-same-day-delivery-substitution-1560th-test-faq.md) |
+| 245 | **🏆 Recommerce Trade-In, `GSMA IMEI / FMI / MDM` Lock Verification & Condition-Grading Escrow Guide (`Assurant / Likewize` vs. `Trove / Archive` vs. `Loop Returns + Frate` vs. `Back Market / Amazon Renewed` · 🏆 685th Bilingual SA Decision Guide & 245th Pillar-3 Guide Dual Major Milestone!), Pre-Label `GSMA Blacklist + Find-My (FMI) / Corporate MDM` Cleanliness Checks, Default `Post-Inspection Original-Card Rebates` (or Non-Prepaid `21-Day Clawback Holds` on Instant Credits) & `7-Day` Macro-Photo Counter-Offer Escrows (`Free Return Shipping`) + Signed `NIST SP 800-88 Rev. 1` Data-Wipe Certificates (`-43%` Loss) FAQ** | [English](recommerce-trade-in-imei-lock-condition-escrow-685th-guide-faq.en.md) · [中文](recommerce-trade-in-imei-lock-condition-escrow-685th-guide-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (150 Guides)

@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class TradeIn685thGuidePolicyInput:
+    quarterly_fmi_brick_unreturned_credit_and_lowball_dispute_pool_usd: float = 490000.0
+    stolen_gsma_imei_or_active_fmi_mdm_lock_trade_in_breach: bool = False
+    unbacked_upfront_tradein_credit_on_prepaid_card_default_veto: bool = False
+    forced_grade_downgrade_without_free_return_or_missing_nist80088_wipe: bool = False
+    gsma_fmi_clean_21d_clawback_hold_and_nist80088_wipe_ready: bool = False
+
+
+def evaluate_trade_in_685th_guide_policy(
+    policy_input: TradeIn685thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_fmi_brick_unreturned_credit_and_lowball_dispute_pool_usd
+        ),
+    )
+    if policy_input.forced_grade_downgrade_without_free_return_or_missing_nist80088_wipe:
+        return {
+            "status_code": 451,
+            "decision": "FORCED_GRADE_DOWNGRADE_WITHOUT_FREE_RETURN_OR_MISSING_NIST80088_WIPE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unbacked_upfront_tradein_credit_on_prepaid_card_default_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNBACKED_UPFRONT_TRADEIN_CREDIT_ON_PREPAID_CARD_DEFAULT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stolen_gsma_imei_or_active_fmi_mdm_lock_trade_in_breach:
+        return {
+            "status_code": 422,
+            "decision": "STOLEN_GSMA_IMEI_OR_ACTIVE_FMI_MDM_LOCK_TRADE_IN_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.gsma_fmi_clean_21d_clawback_hold_and_nist80088_wipe_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "GSMA_FMI_CLEAN_21D_CLAWBACK_HOLD_AND_NIST80088_WIPE_CONFIRM",
+            "mandate_token": "trade_in_685th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RECOMMERCE_TRADE_IN_GRADING_AUTHORIZED",
+        "mandate_token": "trade_in_685th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class A2uiIsolationR565PolicyInput:
     quarterly_dom_injection_hijack_ui_prose_spoof_and_exfil_pool_usd: float = 520000.0
     indirect_dom_prompt_injection_or_unspotlighted_3p_text_breach: bool = False
@@ -78790,6 +78866,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    trade_in_685th_guide_guard = {
+        "authorized_200": evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput()
+        ),
+        "stolen_imei_or_fmi_lock_422": evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput(
+                stolen_gsma_imei_or_active_fmi_mdm_lock_trade_in_breach=True
+            )
+        ),
+        "unbacked_upfront_credit_403": evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput(
+                unbacked_upfront_tradein_credit_on_prepaid_card_default_veto=True
+            )
+        ),
+        "forced_lowball_or_no_nist_451": evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput(
+                forced_grade_downgrade_without_free_return_or_missing_nist80088_wipe=True
+            )
+        ),
+        "trade_in_685th_guide_409": evaluate_trade_in_685th_guide_policy(
+            TradeIn685thGuidePolicyInput(
+                gsma_fmi_clean_21d_clawback_hold_and_nist80088_wipe_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -79484,6 +79586,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "instant_delivery_1560th_test_guard": instant_delivery_1560th_test_guard,
         "model_router_r564_guard": model_router_r564_guard,
         "a2ui_isolation_r565_guard": a2ui_isolation_r565_guard,
+        "trade_in_685th_guide_guard": trade_in_685th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -115339,6 +115442,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="aui565-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 EDGE_0PX_STRIP_HOST_BOUND_A2UI_AND_CSP_IMAGE_PROXY_CONFIRM · Mandate: a2ui_isolation_r565_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="trade-in-685th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 3C 与耐用品以旧换新 (Trade-In)、GSMA/FMI 查锁与成色重报价托管选型沙盒 (Assurant / Likewize vs. Trove / Archive vs. Loop + Frate vs. Back Market / Amazon Renewed · 🏆 全库第 685 篇指南与第三域第 245 篇双重大里程碑！)</div>
+            <div class="finops-sub">针对收回未退 iCloud FMI/企业 MDM 锁的报废砖头机、用空壳预付卡领走 $600 下单立减后失联不寄旧机、以及仓库暗箱压价『到手刀』不给免费退回或未执行 NIST 800-88 擦除泄露前机主相册，执行 GSMA/FMI 前置查锁 (HTTP 422)、后返/21d 冻结 (HTTP 403) 与 7d 免费退机+NIST (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="trd685-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度收回带 iCloud FMI / MDM 锁或盗抢黑名单废机、预付卡骗取前置立减后不寄旧机坏账、以及霸王到手刀投诉与未擦除前机主数据泄露风险池 (USD)</span>
+            <input type="number" id="trd685-gross-input" value="490000" min="0" step="10000" oninput="recalcTradeIn685thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 生成回收运单前 GSMA 黑名单与 Find My (FMI) / 企业 MDM 锁门禁</span>
+            <select id="trd685-lck-select" onchange="recalcTradeIn685thGuideSandbox()">
+              <option value="enforced" selected>强制：实时核验 GSMA 非被盗 + 无合约欠费 + FMI/MDM 激活锁已关闭</option>
+              <option value="breach">阻断：未查锁收回 420 台绑着 iCloud 激活锁的 $0 报废砖头机 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 验机后原路退差价 (Post-Inspection) 或非预付卡 21天追回冻结门禁</span>
+            <select id="trd685-hld-select" onchange="recalcTradeIn685thGuideSandbox()">
+              <option value="enforced" selected>强制：默认验机合格后秒退差价；若立减则屏蔽预付卡并锁 21d 预授权</option>
+              <option value="breach">否决：向虚拟预付卡直接发放 $600 立减，买家拿走新机不寄旧机 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 成色降级带微距照 7天免费退机选择权与 NIST SP 800-88 擦除门禁</span>
+            <select id="trd685-wip-select" onchange="recalcTradeIn685thGuideSandbox()">
+              <option value="enforced" selected>强制：降级附检测微距照与 7d 免费包邮退机权 + 强绑 NIST 800-88 证书</option>
+              <option value="breach">拦截：无证据硬砍到 $150 不退旧机或未擦除前机主通讯录即上架 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 全球残值保底买断、自动化光学分级与循环商业闭环协同模式</span>
+            <select id="trd685-opt-select" onchange="recalcTradeIn685thGuideSandbox()">
+              <option value="enabled" selected>开启：GSMA/FMI 查锁 + 21d 追回担保 + NIST 800-88 擦除 (-43% 净损)</option>
+              <option value="baseline">关闭：传统自勾选免验锁、无担保前置立减与人工粗放验机基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理带锁废机、骗折跑路与到手刀敞口</div>
+            <div class="finops-kpi-val" id="trd685-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净合规以旧换新与整备成本</div>
+            <div class="finops-kpi-val" id="trd685-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零砖头机、零立减坏账与零泄密</div>
+            <div class="finops-kpi-val" id="trd685-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="trd685-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 GSMA_FMI_CLEAN_21D_CLAWBACK_HOLD_AND_NIST80088_WIPE_CONFIRM · Mandate: trade_in_685th_optim_409
         </div>
       </div>
 
@@ -160931,6 +161095,79 @@ function recalcA2uiIsolationR565Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_DECLARATIVE_A2UI_CHECKOUT_ISOLATION_AUTHORIZED · Mandate: a2ui_isolation_r565_200';
+}}
+
+function recalcTradeIn685thGuideSandbox() {{
+  const grossInput = document.getElementById('trd685-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const lckGate = document.getElementById('trd685-lck-select').value;
+  const hldGate = document.getElementById('trd685-hld-select').value;
+  const wipGate = document.getElementById('trd685-wip-select').value;
+  const optMode = document.getElementById('trd685-opt-select').value;
+
+  const grossKpi = document.getElementById('trd685-gross-kpi');
+  const netKpi = document.getElementById('trd685-net-kpi');
+  const savingsKpi = document.getElementById('trd685-savings-kpi');
+  const statusKpi = document.getElementById('trd685-status-kpi');
+  const banner = document.getElementById('trd685-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (wipGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 FORCED_GRADE_DOWNGRADE_WITHOUT_FREE_RETURN_OR_MISSING_NIST80088_WIPE · Mandate: null';
+    return;
+  }}
+  if (hldGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNBACKED_UPFRONT_TRADEIN_CREDIT_ON_PREPAID_CARD_DEFAULT_VETO · Mandate: null';
+    return;
+  }}
+  if (lckGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STOLEN_GSMA_IMEI_OR_ACTIVE_FMI_MDM_LOCK_TRADE_IN_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 GSMA_FMI_CLEAN_21D_CLAWBACK_HOLD_AND_NIST80088_WIPE_CONFIRM · Mandate: trade_in_685th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RECOMMERCE_TRADE_IN_GRADING_AUTHORIZED · Mandate: trade_in_685th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
