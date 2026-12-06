@@ -45642,6 +45642,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_dynamic_pricing_990th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            DynamicPricing990thSvgPolicyInput,
+            evaluate_dynamic_pricing_990th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_dynamic_pricing_990th_svg_policy(
+            DynamicPricing990thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "dynamic_pricing_990th_svg_200",
+        )
+
+        map_b = evaluate_dynamic_pricing_990th_svg_policy(
+            DynamicPricing990thSvgPolicyInput(
+                brand_map_or_cogs_floor_breach_or_unauthorized_gray_match=True
+            )
+        )
+        self.assertEqual(map_b["status_code"], 422)
+        self.assertEqual(
+            map_b["decision"],
+            "BRAND_MAP_OR_COGS_FLOOR_BREACH_OR_UNAUTHORIZED_GRAY_MATCH",
+        )
+
+        wiq = evaluate_dynamic_pricing_990th_svg_policy(
+            DynamicPricing990thSvgPolicyInput(
+                client_screenshot_trust_without_webiq_or_pre_coupon_gross_delta_veto=True
+            )
+        )
+        self.assertEqual(wiq["status_code"], 403)
+        self.assertEqual(
+            wiq["decision"],
+            "CLIENT_SCREENSHOT_TRUST_WITHOUT_WEBIQ_OR_PRE_COUPON_GROSS_DELTA_VETO",
+        )
+
+        omn = evaluate_dynamic_pricing_990th_svg_policy(
+            DynamicPricing990thSvgPolicyInput(
+                eu_omnibus_30d_lowest_anchor_breach_or_daily_drop_spiral=True
+            )
+        )
+        self.assertEqual(omn["status_code"], 451)
+        self.assertEqual(
+            omn["decision"],
+            "EU_OMNIBUS_30D_LOWEST_ANCHOR_BREACH_OR_DAILY_DROP_SPIRAL",
+        )
+
+        optim = evaluate_dynamic_pricing_990th_svg_policy(
+            DynamicPricing990thSvgPolicyInput(
+                quarterly_map_breach_f12_screenshot_and_omnibus_fine_pool_usd=510000.0,
+                four_factor_map_floor_webiq_net_delta_and_30d_omnibus_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("dynamic_pricing_990th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "dynamic-pricing-990th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
