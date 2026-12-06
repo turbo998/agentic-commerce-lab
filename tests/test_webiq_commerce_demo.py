@@ -46254,6 +46254,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_checkout_fraud_675th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CheckoutFraud675thGuidePolicyInput,
+            evaluate_checkout_fraud_675th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "checkout_fraud_675th_200",
+        )
+
+        tri = evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput(
+                triangulation_identity_mismatch_or_unlocked_carrier_reroute=True
+            )
+        )
+        self.assertEqual(tri["status_code"], 422)
+        self.assertEqual(
+            tri["decision"],
+            "TRIANGULATION_IDENTITY_MISMATCH_OR_UNLOCKED_CARRIER_REROUTE",
+        )
+
+        res = evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput(
+                rigid_rule_vip_false_decline_or_unselective_full_traffic_indemnity_fee=True
+            )
+        )
+        self.assertEqual(res["status_code"], 403)
+        self.assertEqual(
+            res["decision"],
+            "RIGID_RULE_VIP_FALSE_DECLINE_OR_UNSELECTIVE_FULL_TRAFFIC_INDEMNITY_FEE",
+        )
+
+        wms = evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput(
+                expired_7d_guarantee_token_or_un_reunderwritten_address_edit_ship=True
+            )
+        )
+        self.assertEqual(wms["status_code"], 451)
+        self.assertEqual(
+            wms["decision"],
+            "EXPIRED_7D_GUARANTEE_TOKEN_OR_UN_REUNDERWRITTEN_ADDRESS_EDIT_SHIP",
+        )
+
+        optim = evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput(
+                quarterly_false_decline_insult_triangulation_and_void_policy_pool_usd=540000.0,
+                anti_triangulation_gray_zone_rescue_and_wms_7d_lock_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 232200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 307800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("checkout_fraud_675th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "checkout-fraud-675th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

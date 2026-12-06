@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class CheckoutFraud675thGuidePolicyInput:
+    quarterly_false_decline_insult_triangulation_and_void_policy_pool_usd: float = 540000.0
+    triangulation_identity_mismatch_or_unlocked_carrier_reroute: bool = False
+    rigid_rule_vip_false_decline_or_unselective_full_traffic_indemnity_fee: bool = False
+    expired_7d_guarantee_token_or_un_reunderwritten_address_edit_ship: bool = False
+    anti_triangulation_gray_zone_rescue_and_wms_7d_lock_ready: bool = False
+
+
+def evaluate_checkout_fraud_675th_guide_policy(
+    policy_input: CheckoutFraud675thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_false_decline_insult_triangulation_and_void_policy_pool_usd
+        ),
+    )
+    if policy_input.expired_7d_guarantee_token_or_un_reunderwritten_address_edit_ship:
+        return {
+            "status_code": 451,
+            "decision": "EXPIRED_7D_GUARANTEE_TOKEN_OR_UN_REUNDERWRITTEN_ADDRESS_EDIT_SHIP",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.rigid_rule_vip_false_decline_or_unselective_full_traffic_indemnity_fee:
+        return {
+            "status_code": 403,
+            "decision": "RIGID_RULE_VIP_FALSE_DECLINE_OR_UNSELECTIVE_FULL_TRAFFIC_INDEMNITY_FEE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.triangulation_identity_mismatch_or_unlocked_carrier_reroute:
+        return {
+            "status_code": 422,
+            "decision": "TRIANGULATION_IDENTITY_MISMATCH_OR_UNLOCKED_CARRIER_REROUTE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.anti_triangulation_gray_zone_rescue_and_wms_7d_lock_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ANTI_TRIANGULATION_GRAY_ZONE_RESCUE_AND_WMS_7D_LOCK_CONFIRM",
+            "mandate_token": "checkout_fraud_675th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_ECOMMERCE_CHECKOUT_FRAUD_INDEMNITY_AUTHORIZED",
+        "mandate_token": "checkout_fraud_675th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ChannelRebateR555PolicyInput:
     quarterly_stuffing_return_edi844_double_dip_and_phantom_stock_pool_usd: float = 560000.0
     quarter_end_channel_stuffing_or_unvested_retro_rebate_breach: bool = False
@@ -77770,6 +77846,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    checkout_fraud_675th_guide_guard = {
+        "authorized_200": evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput()
+        ),
+        "triangulation_or_reroute_422": evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput(
+                triangulation_identity_mismatch_or_unlocked_carrier_reroute=True
+            )
+        ),
+        "vip_false_decline_or_fee_403": evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput(
+                rigid_rule_vip_false_decline_or_unselective_full_traffic_indemnity_fee=True
+            )
+        ),
+        "voided_wms_guarantee_451": evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput(
+                expired_7d_guarantee_token_or_un_reunderwritten_address_edit_ship=True
+            )
+        ),
+        "checkout_fraud_675th_guide_409": evaluate_checkout_fraud_675th_guide_policy(
+            CheckoutFraud675thGuidePolicyInput(
+                anti_triangulation_gray_zone_rescue_and_wms_7d_lock_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -78454,6 +78556,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "otel_privacy_1550th_test_guard": otel_privacy_1550th_test_guard,
         "hotel_parity_r554_guard": hotel_parity_r554_guard,
         "channel_rebate_r555_guard": channel_rebate_r555_guard,
+        "checkout_fraud_675th_guide_guard": checkout_fraud_675th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -113699,6 +113802,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="reb555-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 T45D_SELL_THROUGH_EDI844_MUTEX_AND_60D_FIFO_CREDIT_MEMO_CONFIRM · Mandate: channel_rebate_r555_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="checkout-fraud-675th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售电商结账反欺诈、好客误拒挽回 (False-Decline Rescue) 与 100% 拒付包赔选型沙盒 (Signifyd / Riskified vs. Forter vs. Stripe Radar + Adaptive Acceptance vs. Adyen RevenueProtect · 🏆 全库第 675 篇双语决策指南重大里程碑！)</div>
+            <div class="finops-sub">针对 eBay 代下单三角诈骗与黑产在途改派地址截胡、僵化规则一刀切误拒异地送礼 VIP 好客流失 8倍毛利、以及客服后台改地址或超 7天发货导致保单作废拒赔，执行身份图谱 + 禁改址锁 (HTTP 422)、灰区二阶包赔复活 (HTTP 403) 与 WMS 7d 出库锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="frd675-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度误拒异地送礼 VIP 好客流失毛利、eBay 代下单三角诈骗与在途改址截胡、以及客服改地址或超 7天发货致保单作废拒赔风险池 (USD)</span>
+            <input type="number" id="frd675-gross-input" value="540000" min="0" step="10000" oninput="recalcCheckoutFraud675thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 跨网身份图谱反三角诈骗 (Triangulation) 与快递禁在途改址门禁</span>
+            <select id="frd675-tri-select" onchange="recalcCheckoutFraud675thGuideSandbox()">
+              <option value="enforced" selected>强制：核验持卡人-收货人身份图谱关联 + 面单硬锁 Direct-Delivery-Only</option>
+              <option value="breach">阻断：盗刷卡代发 eBay 真买家地址或包裹半路被电话改派截胡 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 熟客零保费直通与灰区拒单二阶 100% 包赔复活 (Second-Look) 门禁</span>
+            <select id="frd675-res-select" onchange="recalcCheckoutFraud675thGuideSandbox()">
+              <option value="enforced" selected>强制：82% 熟客走 $0.05 原生风控 + 仅灰区拒单送 Signifyd 包赔复活</option>
+              <option value="breach">否决：因 Bill!=Ship 硬拒 VIP 送礼单或对 $15 安全复购单全交保费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. WMS 打包出库 7天保单有效期锁与客服改地址自动重审门禁</span>
+            <select id="frd675-wms-select" onchange="recalcCheckoutFraud675thGuideSandbox()">
+              <option value="enforced" selected>强制：WMS 出库强校保单 &lt;=7d 且地址哈希未变，改地址强制 /re-underwrite</option>
+              <option value="breach">拦截：客服私改收货门牌号或拖到第 9天发货导致拒付时保险拒赔 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 全球身份图谱、选择性二阶承保与全链路出库锁协同模式</span>
+            <select id="frd675-opt-select" onchange="recalcCheckoutFraud675thGuideSandbox()">
+              <option value="enabled" selected>开启：反三角图谱 + 灰区包赔复活 + WMS 7d 保单锁 (-43% 总损耗)</option>
+              <option value="baseline">关闭：传统静态规则一刀切拦截与全量盲买拒付险基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理误拒好客、三角盗刷与脱保拒赔敞口</div>
+            <div class="finops-kpi-val" id="frd675-gross-kpi">$540,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净选择性承保与高转化风控成本</div>
+            <div class="finops-kpi-val" id="frd675-net-kpi">$307,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省挽回误拒好单、零截胡与 100% 理赔有效</div>
+            <div class="finops-kpi-val" id="frd675-savings-kpi" style="color:#6ee7b7;">$232,200</div>
+          </div>
+        </div>
+        <div id="frd675-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ANTI_TRIANGULATION_GRAY_ZONE_RESCUE_AND_WMS_7D_LOCK_CONFIRM · Mandate: checkout_fraud_675th_optim_409
         </div>
       </div>
 
@@ -158561,6 +158725,79 @@ function recalcChannelRebateR555Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_CHANNEL_REBATE_SHIP_DEBIT_AUTHORIZED · Mandate: channel_rebate_r555_200';
+}}
+
+function recalcCheckoutFraud675thGuideSandbox() {{
+  const grossInput = document.getElementById('frd675-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '540000'));
+  const triGate = document.getElementById('frd675-tri-select').value;
+  const resGate = document.getElementById('frd675-res-select').value;
+  const wmsGate = document.getElementById('frd675-wms-select').value;
+  const optMode = document.getElementById('frd675-opt-select').value;
+
+  const grossKpi = document.getElementById('frd675-gross-kpi');
+  const netKpi = document.getElementById('frd675-net-kpi');
+  const savingsKpi = document.getElementById('frd675-savings-kpi');
+  const statusKpi = document.getElementById('frd675-status-kpi');
+  const banner = document.getElementById('frd675-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (wmsGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 EXPIRED_7D_GUARANTEE_TOKEN_OR_UN_REUNDERWRITTEN_ADDRESS_EDIT_SHIP · Mandate: null';
+    return;
+  }}
+  if (resGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 RIGID_RULE_VIP_FALSE_DECLINE_OR_UNSELECTIVE_FULL_TRAFFIC_INDEMNITY_FEE · Mandate: null';
+    return;
+  }}
+  if (triGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 TRIANGULATION_IDENTITY_MISMATCH_OR_UNLOCKED_CARRIER_REROUTE · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ANTI_TRIANGULATION_GRAY_ZONE_RESCUE_AND_WMS_7D_LOCK_CONFIRM · Mandate: checkout_fraud_675th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_CHECKOUT_FRAUD_INDEMNITY_AUTHORIZED · Mandate: checkout_fraud_675th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
