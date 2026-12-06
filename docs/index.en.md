@@ -2,11 +2,11 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`683` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`684` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
-- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (62 guides)](#platform-grounding)
+- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (63 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (79 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (244 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (150 guides)](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (62 Guides)
+## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (63 Guides)
 
 > Platform selection (Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify), real-time search grounding (Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl), catalog feed barriers, A2UI isolation, and Web Bot Auth vs WAF governance.
 
@@ -86,6 +86,7 @@
 | 60 | **🏆 Commercial Agent Build-Path & 4-Platform Selection Guide (`Microsoft Copilot Studio + Dynamics 365` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 Round 530 & 60th Pillar-1 Guide Dual Major Milestone!), End-to-End `Entra ID OBO` `RLS` Propagation + `Power Platform DLP` Isolation, "Front-Store / Back-Factory" `MCP` Offload to Durable `Foundry LangGraph` Compensating `Sagas` (`0%` `HTTP 504` Orphan Charge) & Edge `Semantic Cache + Foundry Phi-4 SLM` `80%` Public Traffic Deflection (`-43%` Cost) FAQ** | [English](commercial-agent-platform-build-path-copilot-studio-foundry-round530-faq.en.md) · [中文](commercial-agent-platform-build-path-copilot-studio-foundry-round530-faq.md) |
 | 61 | **🏆 E-Commerce Hybrid Site Search (`Lexical BM25 × Vector RRF`), Zero-Result Query Rewriting & Return-Adjusted Net-Margin `LTR` Guide (`Constructor.io / Bloomreach` vs. `Algolia NeuralSearch` vs. `Google Vertex AI Search for Commerce` vs. `Azure AI Search + OpenSearch` · 🏆 995th Architecture SVG & 445th Interactive Sandbox Dual Major Milestone!), `BM25 × Vector RRF (k=60)` + Pre-Retrieval `Hard Filter AST` Compilation (`under $100`, `dairy-free`), Top-12 Core Size-Curve Availability (`>= 50%`) Gates + Buyer Size Pinning & Return-Adjusted Retained Net-Profit `LTR` (`Margin - pReturn * RMA_Cost`, `-43%` Loss) FAQ** | [English](ecommerce-hybrid-site-search-rrf-ltr-995th-svg-445th-sandbox-faq.en.md) · [中文](ecommerce-hybrid-site-search-rrf-ltr-995th-svg-445th-sandbox-faq.md) |
 | 62 | **🏆 Enterprise Agentic Commerce Full-Stack Protocol Architecture & Selection Guide: Tool & Catalog Layer (`Anthropic MCP` + `Google UCP / OpenAI ACP`) × Intent & Mandate Layer (`Google AP2` + `Visa TAP RFC 9421`) × Scoped Settlement Layer (`Stripe SPT` / `Visa VIC` / `Mastercard Agent Pay` / `x402`) (🏆 Historic 1,000th Architecture SVG & 450th Interactive Policy Sandbox Dual Major Milestone!), L1 `RFC 9421 Visa TAP` Edge Attestation + L2 `Web IQ + MCP + UCP/ACP` `checkout_hash` Locking, L3 Out-of-Loop `AP2.checkout_hash == UCP.checkout_hash` Verification & L4 Multi-Rail Routing (`SPT / VIC / JIT VCN / x402`) + Chained 4-Layer `Visa CE 3.0` Bundles (`-44%` Loss) FAQ** | [English](agent-commerce-full-stack-protocol-mcp-ucp-ap2-spt-1000th-svg-450th-sandbox-faq.en.md) · [中文](agent-commerce-full-stack-protocol-mcp-ucp-ap2-spt-1000th-svg-450th-sandbox-faq.md) |
+| 63 | **🏆 Commercial Agent Declarative UI Rendering (`Google UCP A2UI / WebMCP`), Indirect DOM Prompt-Injection Isolation & Dual-Channel Amount Verification Guide (`Shopify Checkout UI Extensions + Storefront MCP` vs. `Google UCP Declarative A2UI` vs. `Stripe Payment Element + Radar` vs. `Microsoft Copilot Studio Adaptive Cards` · 🏆 Round 565 Major Milestone!), Edge `0px / opacity:0` DOM Sanitization + `Spotlighting` Delimiters, Host-Bound Declarative `A2UI` Rendering (`UI_Displayed_Cents == Signed_Mandate_Cents` Outside LLM Prose) & Strict `CSP` Stateless Image Proxies + `EU DSA Art. 25` `default_checked=false` Locks (`-44%` Risk) FAQ** | [English](declarative-a2ui-webmcp-dom-injection-isolation-round565-faq.en.md) · [中文](declarative-a2ui-webmcp-dom-injection-isolation-round565-faq.md) |
 
 <a id="payments-mandates"></a>
 ## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (79 Guides)

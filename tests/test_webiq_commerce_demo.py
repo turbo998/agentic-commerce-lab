@@ -46866,6 +46866,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_a2ui_isolation_r565_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            A2uiIsolationR565PolicyInput,
+            evaluate_a2ui_isolation_r565_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_a2ui_isolation_r565_policy(
+            A2uiIsolationR565PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "a2ui_isolation_r565_200",
+        )
+
+        dom = evaluate_a2ui_isolation_r565_policy(
+            A2uiIsolationR565PolicyInput(
+                indirect_dom_prompt_injection_or_unspotlighted_3p_text_breach=True
+            )
+        )
+        self.assertEqual(dom["status_code"], 422)
+        self.assertEqual(
+            dom["decision"],
+            "INDIRECT_DOM_PROMPT_INJECTION_OR_UNSPOTLIGHTED_3P_TEXT_BREACH",
+        )
+
+        bnd = evaluate_a2ui_isolation_r565_policy(
+            A2uiIsolationR565PolicyInput(
+                llm_prose_checkout_render_or_ui_mandate_amount_mismatch_veto=True
+            )
+        )
+        self.assertEqual(bnd["status_code"], 403)
+        self.assertEqual(
+            bnd["decision"],
+            "LLM_PROSE_CHECKOUT_RENDER_OR_UI_MANDATE_AMOUNT_MISMATCH_VETO",
+        )
+
+        csp = evaluate_a2ui_isolation_r565_policy(
+            A2uiIsolationR565PolicyInput(
+                markdown_image_url_exfiltration_or_pre_checked_dark_pattern_addon=True
+            )
+        )
+        self.assertEqual(csp["status_code"], 451)
+        self.assertEqual(
+            csp["decision"],
+            "MARKDOWN_IMAGE_URL_EXFILTRATION_OR_PRE_CHECKED_DARK_PATTERN_ADDON",
+        )
+
+        optim = evaluate_a2ui_isolation_r565_policy(
+            A2uiIsolationR565PolicyInput(
+                quarterly_dom_injection_hijack_ui_prose_spoof_and_exfil_pool_usd=520000.0,
+                edge_0px_strip_host_bound_a2ui_and_csp_image_proxy_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 228800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 291200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("a2ui_isolation_r565_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "a2ui-isolation-r565-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
