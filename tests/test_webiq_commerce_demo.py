@@ -44418,6 +44418,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_payment_r529_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentPaymentR529PolicyInput,
+            evaluate_agent_payment_r529_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_payment_r529_policy(
+            AgentPaymentR529PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_payment_r529_200",
+        )
+
+        tok = evaluate_agent_payment_r529_policy(
+            AgentPaymentR529PolicyInput(
+                plaintext_pan_exposure_or_unscoped_multi_seller_token_veto=True
+            )
+        )
+        self.assertEqual(tok["status_code"], 403)
+        self.assertEqual(
+            tok["decision"],
+            "PLAINTEXT_PAN_EXPOSURE_OR_UNSCOPED_MULTI_SELLER_TOKEN_VETO",
+        )
+
+        mit = evaluate_agent_payment_r529_policy(
+            AgentPaymentR529PolicyInput(
+                unchained_unattended_mit_without_fido2_cit_trace_id_breach=True
+            )
+        )
+        self.assertEqual(mit["status_code"], 422)
+        self.assertEqual(
+            mit["decision"],
+            "UNCHAINED_UNATTENDED_MIT_WITHOUT_FIDO2_CIT_TRACE_ID_BREACH",
+        )
+
+        mcc = evaluate_agent_payment_r529_policy(
+            AgentPaymentR529PolicyInput(
+                mcc_capture_drift_breach_or_missing_sub5s_0420_vcn_zeroing=True
+            )
+        )
+        self.assertEqual(mcc["status_code"], 451)
+        self.assertEqual(
+            mcc["decision"],
+            "MCC_CAPTURE_DRIFT_BREACH_OR_MISSING_SUB5S_0420_VCN_ZEROING",
+        )
+
+        optim = evaluate_agent_payment_r529_policy(
+            AgentPaymentR529PolicyInput(
+                quarterly_shared_token_3ds2_deadlock_and_vcn_float_pool_usd=480000.0,
+                one_seller_one_token_cit_to_mit_and_sub5s_0420_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_payment_r529_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-payment-r529-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
