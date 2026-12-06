@@ -44622,6 +44622,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ai_stylist_975th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AiStylist975thSvgPolicyInput,
+            evaluate_ai_stylist_975th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "ai_stylist_975th_svg_200",
+        )
+
+        atp = evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput(
+                bundle_variant_size_stockout_or_excessive_dc_split_breach=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "BUNDLE_VARIANT_SIZE_STOCKOUT_OR_EXCESSIVE_DC_SPLIT_BREACH",
+        )
+
+        pim = evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput(
+                pim_physical_mount_incompatibility_or_skincare_inci_conflict_veto=True
+            )
+        )
+        self.assertEqual(pim["status_code"], 403)
+        self.assertEqual(
+            pim["decision"],
+            "PIM_PHYSICAL_MOUNT_INCOMPATIBILITY_OR_SKINCARE_INCI_CONFLICT_VETO",
+        )
+
+        mgn = evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput(
+                post_promo_bundle_margin_floor_breach_or_non_atomic_cart_add=True
+            )
+        )
+        self.assertEqual(mgn["status_code"], 451)
+        self.assertEqual(
+            mgn["decision"],
+            "POST_PROMO_BUNDLE_MARGIN_FLOOR_BREACH_OR_NON_ATOMIC_CART_ADD",
+        )
+
+        optim = evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput(
+                quarterly_out_of_size_split_freight_and_incompatible_return_pool_usd=460000.0,
+                size_atp_bitmask_pim_graph_and_one_tap_mcp_bundle_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 262200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ai_stylist_975th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ai-stylist-975th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

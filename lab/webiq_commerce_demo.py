@@ -53896,6 +53896,82 @@ class E2eCartSaga650thGuidePolicyInput:
     five_state_cart_fsm_fido2_hitl_and_4step_erp_saga_ready: bool = False
 
 
+@dataclass(frozen=True)
+class AiStylist975thSvgPolicyInput:
+    quarterly_out_of_size_split_freight_and_incompatible_return_pool_usd: float = 460000.0
+    bundle_variant_size_stockout_or_excessive_dc_split_breach: bool = False
+    pim_physical_mount_incompatibility_or_skincare_inci_conflict_veto: bool = False
+    post_promo_bundle_margin_floor_breach_or_non_atomic_cart_add: bool = False
+    size_atp_bitmask_pim_graph_and_one_tap_mcp_bundle_ready: bool = False
+
+
+def evaluate_ai_stylist_975th_svg_policy(
+    policy_input: AiStylist975thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_out_of_size_split_freight_and_incompatible_return_pool_usd
+        ),
+    )
+    if policy_input.post_promo_bundle_margin_floor_breach_or_non_atomic_cart_add:
+        return {
+            "status_code": 451,
+            "decision": "POST_PROMO_BUNDLE_MARGIN_FLOOR_BREACH_OR_NON_ATOMIC_CART_ADD",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pim_physical_mount_incompatibility_or_skincare_inci_conflict_veto:
+        return {
+            "status_code": 403,
+            "decision": "PIM_PHYSICAL_MOUNT_INCOMPATIBILITY_OR_SKINCARE_INCI_CONFLICT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.bundle_variant_size_stockout_or_excessive_dc_split_breach:
+        return {
+            "status_code": 422,
+            "decision": "BUNDLE_VARIANT_SIZE_STOCKOUT_OR_EXCESSIVE_DC_SPLIT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.size_atp_bitmask_pim_graph_and_one_tap_mcp_bundle_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SIZE_ATP_BITMASK_PIM_GRAPH_AND_ONE_TAP_MCP_BUNDLE_CONFIRM",
+            "mandate_token": "ai_stylist_975th_svg_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AI_SHOPPING_STYLIST_BUNDLE_AUTHORIZED",
+        "mandate_token": "ai_stylist_975th_svg_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
 def evaluate_e2e_cart_saga_650th_guide_policy(
     policy_input: E2eCartSaga650thGuidePolicyInput,
 ) -> dict[str, Any]:
@@ -75322,6 +75398,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ai_stylist_975th_svg_guard = {
+        "authorized_200": evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput()
+        ),
+        "soldout_size_or_4dc_split_422": evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput(
+                bundle_variant_size_stockout_or_excessive_dc_split_breach=True
+            )
+        ),
+        "incompatible_mount_or_inci_403": evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput(
+                pim_physical_mount_incompatibility_or_skincare_inci_conflict_veto=True
+            )
+        ),
+        "margin_floor_or_multi_tab_451": evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput(
+                post_promo_bundle_margin_floor_breach_or_non_atomic_cart_add=True
+            )
+        ),
+        "ai_stylist_975th_svg_409": evaluate_ai_stylist_975th_svg_policy(
+            AiStylist975thSvgPolicyInput(
+                size_atp_bitmask_pim_graph_and_one_tap_mcp_bundle_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -75982,6 +76084,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agent_payment_r529_guard": agent_payment_r529_guard,
         "platform_build_r530_guard": platform_build_r530_guard,
         "e2e_cart_saga_650th_guide_guard": e2e_cart_saga_650th_guide_guard,
+        "ai_stylist_975th_svg_guard": ai_stylist_975th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -109763,6 +109866,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="e2e650-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 FIVE_STATE_CART_FSM_FIDO2_HITL_AND_4STEP_ERP_SAGA_CONFIRM · Mandate: e2e_cart_saga_650th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ai-stylist-975th-svg-sandbox" style="margin-top:12px;border-color:#ec4899;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 电商个性化 AI 导购、跨品类成套搭配 (Shop-the-Look) 与购物车转化助手选型沙盒 (Shopify Storefront MCP + Sidekick vs. Constructor.io vs. Salesforce Agentforce vs. Azure AI Foundry + AI Search · 🏆 全库第 975 张 SVG 与第 425 个沙盒双重大里程碑！)</div>
+            <div class="finops-sub">针对推荐 4件套穿搭点进去发现买家 M码断货 (78% 跳出) 或跨 4 个仓库拆单烧掉 $36 运费、索尼机身错配佳能镜头或高浓 A醇+果酸引发退货、以及低毛利引流品凑满减倒贴与 4 个网页标签页跳转流失，执行买家尺码 ATP &gt;= 2 + &lt;=2仓锁 (HTTP 422)、PIM 兼容图谱 (HTTP 403) 与折后净毛利 &gt;=18% + MCP 一键加购 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="sty975-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度推荐断码尺码引发整套弃单、跨 4 仓拆单包邮运费侵蚀毛利、物理卡口/护肤成分不兼容拆封退货、以及低毛利凑单倒贴风险池 (USD)</span>
+            <input type="number" id="sty975-gross-input" value="460000" min="0" step="10000" oninput="recalcAiStylist975thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 召回前买家尺码位图过滤 (Variant_Size_ATP &gt;= 2) 与 &lt;=2 仓集拼门禁</span>
+            <select id="sty975-atp-select" onchange="recalcAiStylist975thSvgSandbox()">
+              <option value="enforced" selected>强制：按买家个人尺码过滤 ATP &gt;= 2 且整套搭配发货仓 &lt;= 2</option>
+              <option value="breach">阻断：推荐搭配中买家尺码断货或需从 4 个仓库拆单发货 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 确定性 PIM 物理接口兼容图谱与美妆 INCI 活性成分互斥门禁</span>
+            <select id="sty975-pim-select" onchange="recalcAiStylist975thSvgSandbox()">
+              <option value="enforced" selected>强制：通过 PIM 图谱核验卡口/插槽/尺寸兼容与护肤成分安全</option>
+              <option value="breach">否决：将 Sony E卡口机身搭 Canon RF镜头或高浓酸醇冲突 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 满减凑单折后整包净贡献毛利 &gt;=18% 与 Storefront MCP 原子加购门禁</span>
+            <select id="sty975-mgn-select" onchange="recalcAiStylist975thSvgSandbox()">
+              <option value="enforced" selected>强制：凑单折后净毛利 &gt;=18% + 对话内 MCP cartLinesAdd 一键加购</option>
+              <option value="breach">拦截：推荐 3% 毛利清仓品凑满减倒贴或跳 4 个页面手动加购 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 个性化成套穿搭推荐与一键原子加购转化协同模式</span>
+            <select id="sty975-opt-select" onchange="recalcAiStylist975thSvgSandbox()">
+              <option value="enabled" selected>开启：尺码位图 + PIM 兼容图谱 + MCP 一键加购 (-43% 净损)</option>
+              <option value="baseline">关闭：传统无尺码感知向量推荐与多页面手动加购基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理断码跳出、拆单运费与错配退货敞口</div>
+            <div class="finops-kpi-val" id="sty975-gross-kpi">$460,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净推荐履约与售后处理成本</div>
+            <div class="finops-kpi-val" id="sty975-net-kpi">$262,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零断码、零错配与高毛利连带</div>
+            <div class="finops-kpi-val" id="sty975-savings-kpi" style="color:#6ee7b7;">$197,800</div>
+          </div>
+        </div>
+        <div id="sty975-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SIZE_ATP_BITMASK_PIM_GRAPH_AND_ONE_TAP_MCP_BUNDLE_CONFIRM · Mandate: ai_stylist_975th_svg_optim_409
         </div>
       </div>
 
@@ -152946,6 +153110,79 @@ function recalcE2eCartSaga650thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_E2E_CART_FSM_AND_ERP_SAGA_AUTHORIZED · Mandate: e2e_cart_saga_650th_200';
+}}
+
+function recalcAiStylist975thSvgSandbox() {{
+  const grossInput = document.getElementById('sty975-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '460000'));
+  const atpGate = document.getElementById('sty975-atp-select').value;
+  const pimGate = document.getElementById('sty975-pim-select').value;
+  const mgnGate = document.getElementById('sty975-mgn-select').value;
+  const optMode = document.getElementById('sty975-opt-select').value;
+
+  const grossKpi = document.getElementById('sty975-gross-kpi');
+  const netKpi = document.getElementById('sty975-net-kpi');
+  const savingsKpi = document.getElementById('sty975-savings-kpi');
+  const statusKpi = document.getElementById('sty975-status-kpi');
+  const banner = document.getElementById('sty975-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (mgnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 POST_PROMO_BUNDLE_MARGIN_FLOOR_BREACH_OR_NON_ATOMIC_CART_ADD · Mandate: null';
+    return;
+  }}
+  if (pimGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 PIM_PHYSICAL_MOUNT_INCOMPATIBILITY_OR_SKINCARE_INCI_CONFLICT_VETO · Mandate: null';
+    return;
+  }}
+  if (atpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 BUNDLE_VARIANT_SIZE_STOCKOUT_OR_EXCESSIVE_DC_SPLIT_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SIZE_ATP_BITMASK_PIM_GRAPH_AND_ONE_TAP_MCP_BUNDLE_CONFIRM · Mandate: ai_stylist_975th_svg_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AI_SHOPPING_STYLIST_BUNDLE_AUTHORIZED · Mandate: ai_stylist_975th_svg_200';
 }}
 
 function recalcEnterpriseErpOrderSagaOutboxSandbox() {{

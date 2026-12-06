@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`650` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`651` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（60 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（76 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（234 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（235 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（142 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（60 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（78 篇）](#tax-fx-privacy-disputes)
@@ -170,7 +170,7 @@
 | 76 | **💳 Agent 支付与结账五大协议横向选型与分账/强核身实战指南（`Stripe Agent Toolkit (SPT)` vs. `Visa Intelligent Commerce (VIC)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `企业预算单次虚拟卡 JIT VCN` · 第 529 轮研究 / 第 648 篇双语指南）、物理隔离 16位明文 `PAN` 并按 `(Seller_MID, Max_Cents, <=900s TTL)` 派生跨商户 `1店1受限子令牌` 防串刷挤兑、白天 `W3C FIDO2 SPC` 签署首笔 `CIT` 绑定 `15位 Network Trace ID` 并在凌晨 3点挂载执行免密 `MIT` 消除 `71%` `3DS2` 短信死锁及按 `MCC` 严控 `0% / +15%` 实扣漂移走廊与实扣后 `<5s ISO 8583 0420` 余额秒级清零净省 43% Agent 架构选型 FAQ** | [中文](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-r529-faq.md) · [English](agent-payment-checkout-five-protocols-spt-vic-mastercard-paypal-vcn-r529-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（234 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（235 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -410,6 +410,7 @@
 | 232 | **🏆 零售电商限量尖货秒杀（`Flash Drops`）、`/drops/*` 路径级虚拟排队室舱壁隔离、防黄牛改址/虚拟卡绕限（`USPS DPBC + EMVCo PAR`）与边缘 `Redis Lua` 原子扣库 Agent 选型对比（`Queue-it / Cloudflare` vs. `EQL Run Fair` vs. `Shopify Plus` vs. `Akamai + Redis Lua` · 🏆 第 525 轮研究重大里程碑！）、仅对 `/drops/*` 路径开启虚拟排队室保常青款 `0ms` 访问并在 `T=0` 执行 `Fisher-Yates` 公平洗牌与源站 `HMAC` 验签、收货地址经 `USPS CASS` 归一为 `11位 DPBC` 投递点码并联合 `29位 EMVCo PAR` 穿透虚拟卡马甲锁死 `1人1件` 及边缘 `Redis Lua` 单线程原子预扣库存与 `<=50 RPS` 削峰落库净省 44% Agent 架构选型 FAQ** | [中文](ecommerce-flash-drop-waiting-room-eql-dpbc-par-round525-faq.md) · [English](ecommerce-flash-drop-waiting-room-eql-dpbc-par-round525-faq.en.md) |
 | 233 | **🏆 酒店酒旅与租车（`Hospitality & Car Rental`）增量预授权（`15-Digit TID Incremental Auth`）、离店押金 `<5s 0420` 秒级解冻与双水单分流（`Dual-Window Folio Split`）Agent 选型对比（`Adyen + Oracle OPERA Cloud` vs. `Mews PMS + Stripe` vs. `FreedomPay / Shift4` vs. `Sertifi / Canary` · 🏆 历史性全库第 970 张 SVG 与第 420 个策略沙盒双重大里程碑！）、在店续住与挂账追加强制绑定入住首笔 `15位 TID` 发起 `ISO 8583 0100` 增量预授权并在退房实扣后 `<5s` 发送 `0420` 释放剩余押金、按 `BIN` 自动识别 `OTA 虚拟卡 (VCC)` 物理隔离 `Window A (仅房费+税)` 与 `Window B (个人卡承接餐饮/迷你吧)` 及离店吸烟/战损费强制先拿住客独立二次签字确认满足 `Visa 13.5` 净省 43% Agent 架构选型 FAQ** | [中文](hospitality-incremental-auth-folio-split-970th-svg-420th-sandbox-faq.md) · [English](hospitality-incremental-auth-folio-split-970th-svg-420th-sandbox-faq.en.md) |
 | 234 | **🏆 历史性全库第 650 篇双语决策指南重大里程碑：端到端商业智能体架构设计——五态购物车状态机（`5-State Cart FSM & checkout_hash`）、带外分级人工确认（`Tiered HITL / W3C FIDO2 SPC`）与对接企业 `ERP / CRM`（`Shopify Plus` vs. `Dynamics 365` vs. `SAP S/4HANA` vs. `Salesforce`）幂等下单、防重扣款及异常补偿（`Saga`）指南（🏆 历史性第 650 篇双语决策指南里程碑！）、异步审批苏醒时刻重算并核验 `SHA-256 checkout_hash + Quote_TTL` 终结 `54%` 缺货乱买与等待期跳价、物理废除聊天框纯文本 `YES` 强制带外 `W3C FIDO2 SPC` 硬件签名与 `>$5k Entra ID SOD` 异人双签及“预模拟（`Simulate`）→预授权→先回读 `BSTKD` 再建单→实扣 / 失败 `<5s 0420` 冲正”四步跨系统 `Saga` 净省 44% Agent 架构选型 FAQ** | [中文](e2e-cart-fsm-tiered-hitl-erp-saga-650th-guide-faq.md) · [English](e2e-cart-fsm-tiered-hitl-erp-saga-650th-guide-faq.en.md) |
+| 235 | **🏆 电商个性化 AI 导购、跨品类穿搭/场景成套搭配（`Shop-the-Look & Cross-Category Bundling`）与购物车转化助手选型对比（`Shopify Storefront MCP + Sidekick` vs. `Constructor.io AI Shopping Assistant` vs. `Salesforce Agentforce for Retail` vs. `Azure AI Foundry + Azure AI Search` · 🏆 全库第 975 张 SVG 与第 425 个策略沙盒双重大里程碑！）、召回前强制按买家个人尺码位图过滤 `Variant_Size_ATP >= 2` 并锁死 `<=2` 个发货仓防 `78%` 断码跳出与拆单运费亏本、通过 `PIM` 物理接口（卡口/插槽/尺寸）与美妆 `INCI` 成分互斥图谱确定性校验防拆封退货及满减凑单锁死折后整包净毛利 `>=18%` 与 `Storefront MCP cartLinesAdd` 对话内一键多 SKU 原子加购净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-ai-shopping-stylist-bundle-975th-svg-425th-sandbox-faq.md) · [English](ecommerce-ai-shopping-stylist-bundle-975th-svg-425th-sandbox-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（142 篇）
