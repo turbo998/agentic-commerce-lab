@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`678` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`679` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (62 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (78 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (243 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (148 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (149 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (63 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (84 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -425,7 +425,7 @@
 | 243 | **🏆 Retail E-Commerce `Subscribe & Save` (Auto-Replenishment), `CIT-Linked MIT` 3DS2 Exemptions & Anti-"Hit-and-Run" Discount Arbitrage Guide (`Ordergroove / Recharge` vs. `Skio / Stay AI` vs. `Bold Subscriptions` vs. `Stripe Billing + Shopify Subscriptions API` · 🏆 1,555th Deterministic Unit Test Major Milestone!), Stepped Escalating Discount Ladders (`Cycle 1: 5% -> Cycle 2: 15% -> Cycle 3+: 20%`), Pre-Billing `WMS ATP >= 1` Inventory Reservations + `15-Digit CIT Scheme_Transaction_ID` Linked Network-Token `MITs` & Mandatory `T-72h` Pre-Billing Notices with Passwordless `1-Tap SMS Snooze 14d / Swap SKU` Links (`-43%` Churn & Loss) FAQ** | [English](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.en.md) · [中文](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (148 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (149 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -579,6 +579,7 @@
 | 146 | **🏆 Corporate Virtual Cards (`JIT VCN`), Spend Control & AI `T&E` Expense Audit Guide (`Ramp / Brex` vs. `Airbase / Coupa Pay` vs. `SAP Concur + AppZen` vs. `Stripe Issuing + Navan` · 🏆 Round 545 Major Milestone!), Pre-Swipe `ERP` Budget Encumbrance + `<100ms ISO 8583` First-Swipe `DE 42 Acquirer_MID` Pinning & `24h` Velocity Caps, Cross-Rail (`Card vs. Cash`) 5-Tuple Deduplication + `AIGC` Fake-Receipt Forensics / `CMS NPI` Screening & Itemized Hotel Folio Personal Carve-Outs + `48h` `IRS >$75` Auto-Freeze (`-43%` Leakage) FAQ** | [English](corporate-spend-virtual-card-expense-audit-ramp-brex-round545-faq.en.md) · [中文](corporate-spend-virtual-card-expense-audit-ramp-brex-round545-faq.md) |
 | 147 | **Enterprise B2B SaaS Procurement, Auto-Renewal Notice-Lock & `SCIM` Zombie-Seat Harvesting Guide (`Vendr / Tropic` vs. `Zylo / Productiv` vs. `Zip + Coupa` vs. `ServiceNow SAM Pro` · Round 549), Automated `T-120d` Protective Non-Renewal Notices + `<= min(CPI, 5%)` Uplift Caps & Peer `P50` Price Benchmarks, Pre-Renewal (`T-95d`) `45-Day` Zero-Login `SCIM` Seat Harvesting + `Creator -> Viewer` Right-Sizing & `MCC 5734` `Zero-Data-Retention AI DPA` Gates + Corporate `ELA` Deduplication (`-44%` Spend) FAQ** | [English](enterprise-saas-procurement-renewal-lock-scim-harvest-r549-faq.en.md) · [中文](enterprise-saas-procurement-renewal-lock-scim-harvest-r549-faq.md) |
 | 148 | **🏆 Enterprise B2B Channel Tiered Rebates, `Ship-and-Debit` (`EDI 844 / 849`) & `FIFO` Inventory Price-Protection Guide (`Enable / Flintfox` vs. `SAP S/4HANA CCS (Vistex)` vs. `Salesforce Rebate Management` vs. `Model N` · 🏆 Round 555 Major Milestone!), `EDI 867` Net Sell-Through Qualification + `T+45-Day` Post-Quarter RMA Vesting Escrows, `EDI 844 Ship-and-Debit` Serial/Lot Double-Dip Mutexes + `Original_Lot_Invoice_Net_WAC` Anchors & `60-Day FIFO` Book-Inventory Price-Protection Caps + `SAP FI-AR Credit Memo (EDI 812)` Offsets (`-43%` Leakage) FAQ** | [English](b2b-channel-rebates-ship-and-debit-price-protection-round555-faq.en.md) · [中文](b2b-channel-rebates-ship-and-debit-price-protection-round555-faq.md) |
+| 149 | **🏆 Enterprise B2B Supply-Chain Finance (`SCF`), Reverse Factoring & `2/10 Net 30` Dynamic Discounting Guide (`Taulia (SAP)` vs. `C2FO` vs. `Coupa Treasury / PrimeRevenue` vs. `Kyriba` · 🏆 Round 560 Major Milestone!), Post-3-Way-Match (`SAP MIGO 101 + MIRO Block=FREE`) `IPU` Issuance Locks, 4-Tuple Hash Anti-Double-Pledge Registries + Pre-Funding `RMA / Rebate Debit Memo` Dilution Netting & Treasury Hurdle-Rate (`SOFR + 350 bps`) Hybrid Routing (`Self-Funded DD` vs. `Bank SCF <=120d` per `FASB ASC 405-20`, `-44%` Loss) FAQ** | [English](b2b-supply-chain-finance-dynamic-discounting-taulia-c2fo-round560-faq.en.md) · [中文](b2b-supply-chain-finance-dynamic-discounting-taulia-c2fo-round560-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (63 Guides)

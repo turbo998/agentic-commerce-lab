@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%" style="background-color:#0f172a;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="bg1003" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="hdr1003" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="sh1003" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1003)"/>
+  <rect x="24" y="18" width="1152" height="68" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#sh1003)"/>
+  <rect x="24" y="18" width="1152" height="5" rx="2.5" fill="url(#hdr1003)"/>
+  <text x="44" y="48" fill="#f8fafc" font-size="16.2" font-weight="700">B2B Supply-Chain Finance (SCF), Reverse Factoring &amp; Dynamic Discounting (🏆 Round 560 · #679)</text>
+  <text x="44" y="72" fill="#94a3b8" font-size="12.5">Taulia (SAP) vs. C2FO vs. Coupa Treasury / PrimeRevenue vs. Kyriba Working Capital</text>
+  <rect x="924" y="32" width="236" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1042" y="50" text-anchor="middle" fill="#fde68a" font-size="10.8" font-weight="700">🏆 ROUND 560 MILESTONE · #679</text>
+  <text x="1042" y="65" text-anchor="middle" fill="#6ee7b7" font-size="10.4">SVG #1,003 · Sandbox #453 (-44%)</text>
+
+  <!-- Left Column: Supply-Chain Finance & Discounting Traps -->
+  <rect x="24" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh1003)"/>
+  <text x="42" y="128" fill="#fca5a5" font-size="14.5" font-weight="700">1. B2B SCF &amp; Discounting Traps</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="11.5">Why pre-match funding, double-pledging &amp; debt reclass fail</text>
+
+  <rect x="40" y="162" width="324" height="106" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="54" y="183" fill="#fca5a5" font-size="12.5" font-weight="700">A. Funding Unmatched / Disputed Invoices</text>
+  <text x="54" y="201" fill="#cbd5e1" font-size="11">• Early-paying or bank-factoring an invoice</text>
+  <text x="54" y="217" fill="#cbd5e1" font-size="11">  before SAP MIGO 101 GRN &amp; MIRO 3-way match</text>
+  <text x="54" y="233" fill="#cbd5e1" font-size="11">• Buyer locked into Irrevocable Payment (IPU)!</text>
+  <text x="54" y="249" fill="#f87171" font-size="11" font-weight="700">• Guard: Post-MIRO Approved-to-Pay Gate (422)</text>
+
+  <rect x="40" y="280" width="324" height="108" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="54" y="301" fill="#fde68a" font-size="12.5" font-weight="700">B. Double-Factoring Fraud &amp; Credit-Memo Dilution</text>
+  <text x="54" y="319" fill="#cbd5e1" font-size="11">• Supplier pledges same invoice ID to 2 banks</text>
+  <text x="54" y="335" fill="#cbd5e1" font-size="11">• Factoring 100% of invoice face value when</text>
+  <text x="54" y="351" fill="#cbd5e1" font-size="11">  supplier owes 15% RMA / rebate credit memos</text>
+  <text x="54" y="369" fill="#fbbf24" font-size="11" font-weight="700">• Guard: Hash Registry + 15% Dilution Hold (403)</text>
+
+  <rect x="40" y="400" width="324" height="106" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="54" y="421" fill="#f9a8d4" font-size="12.5" font-weight="700">C. Sub-Hurdle APR &amp; ASC 405-20 Debt Reclass</text>
+  <text x="54" y="439" fill="#cbd5e1" font-size="11">• Accepting a 3% APR early-pay bid when corporate</text>
+  <text x="54" y="455" fill="#cbd5e1" font-size="11">  treasury hurdle rate is SOFR + 350 bps (8.5%)</text>
+  <text x="54" y="471" fill="#cbd5e1" font-size="11">• Stretching SCF past 180d triggers debt reclass</text>
+  <text x="54" y="489" fill="#f472b6" font-size="11" font-weight="700">• Guard: APR &gt;= Hurdle + ASC 405-20 Lock (451)</text>
+
+  <!-- Center Column: Deterministic SCF & Discounting Control Plane -->
+  <rect x="398" y="100" width="404" height="420" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5" filter="url(#sh1003)"/>
+  <text x="418" y="128" fill="#6ee7b7" font-size="14.5" font-weight="700">2. Deterministic SCF &amp; Discounting Plane</text>
+  <text x="418" y="147" fill="#94a3b8" font-size="11.5">Post-MIRO IPU + dilution reserve + hurdle APR</text>
+
+  <rect x="416" y="162" width="368" height="78" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="430" y="182" fill="#fca5a5" font-size="12" font-weight="700">Gate 1: Post-3-Way-Match (MIRO) IPU Issuance Lock</text>
+  <text x="430" y="200" fill="#e2e8f0" font-size="11">• Issue Irrevocable Payment Undertaking (IPU) ONLY</text>
+  <text x="430" y="216" fill="#e2e8f0" font-size="11">  after PO == MIGO_101 == MIRO &amp; Block == Free</text>
+  <text x="430" y="232" fill="#6ee7b7" font-size="11" font-weight="600">• Zero unverified invoice early funding (HTTP 422)</text>
+
+  <rect x="416" y="252" width="368" height="86" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="430" y="272" fill="#fde68a" font-size="12" font-weight="700">Gate 2: Double-Pledge Hash Lock &amp; Dilution Reserve</text>
+  <text x="430" y="290" fill="#e2e8f0" font-size="11">• Lock unique (Tax_ID + Inv_No + Date + Amt) hash</text>
+  <text x="430" y="306" fill="#e2e8f0" font-size="11">• Deduct pending RMA/rebate debits + 10% holdback</text>
+  <text x="430" y="324" fill="#6ee7b7" font-size="11" font-weight="600">• Zero double-factoring &amp; dilution loss (HTTP 403)</text>
+
+  <rect x="416" y="350" width="368" height="78" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="430" y="370" fill="#bae6fd" font-size="12" font-weight="700">Gate 3: Sliding APR Hurdle &amp; ASC 405-20 Guard</text>
+  <text x="430" y="388" fill="#e2e8f0" font-size="11">• Route excess cash if APR &gt;= SOFR + 350 bps (8.5%)</text>
+  <text x="430" y="404" fill="#e2e8f0" font-size="11">• Else route to 3P bank SCF (&lt;=120d AP classification)</text>
+  <text x="430" y="420" fill="#6ee7b7" font-size="11" font-weight="600">• Risk-free yield + clean balance sheet (HTTP 451)</text>
+
+  <rect x="416" y="440" width="368" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="430" y="460" fill="#a7f3d0" font-size="12" font-weight="700">Gate 4: Verified Round 560 SCF Seal (HTTP 409)</text>
+  <text x="430" y="478" fill="#e2e8f0" font-size="11">• -44% missed discount yield &amp; dilution loss</text>
+  <text x="430" y="494" fill="#6ee7b7" font-size="11" font-weight="700">• Mandate: scf_discount_r560_optim_409</text>
+
+  <!-- Right Column: 4-Platform SCF & Discounting Matrix -->
+  <rect x="820" y="100" width="356" height="420" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.2" filter="url(#sh1003)"/>
+  <text x="838" y="128" fill="#c4b5fd" font-size="14.5" font-weight="700">3. 4-Platform SCF &amp; Discounting Matrix</text>
+  <text x="838" y="147" fill="#94a3b8" font-size="11.5">SAP native, dynamic bid marketplace, P2P &amp; TMS</text>
+
+  <rect x="836" y="162" width="324" height="80" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+  <text x="850" y="181" fill="#a7f3d0" font-size="12" font-weight="700">1. Taulia (SAP Working Capital Management)</text>
+  <text x="850" y="198" fill="#cbd5e1" font-size="10.8">• Best for: SAP S/4HANA native DD &amp; multi-bank SCF</text>
+  <text x="850" y="213" fill="#cbd5e1" font-size="10.8">• Strengths: Real-time FI-AP sync + credit memo net</text>
+  <text x="850" y="228" fill="#6ee7b7" font-size="10.5">• Cost: Share of captured discount / SCF spread</text>
+
+  <rect x="836" y="252" width="324" height="80" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="271" fill="#bfdbfe" font-size="12" font-weight="700">2. C2FO (Name-Your-Rate Clearinghouse)</text>
+  <text x="850" y="288" fill="#cbd5e1" font-size="10.8">• Best for: Auction-based supplier APR bidding</text>
+  <text x="850" y="303" fill="#cbd5e1" font-size="10.8">• Strengths: Massive supplier network + hurdle clearing</text>
+  <text x="850" y="318" fill="#93c5fd" font-size="10.5">• Cost: Success-based % of buyer discount yield</text>
+
+  <rect x="836" y="342" width="324" height="80" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="850" y="361" fill="#fde68a" font-size="12" font-weight="700">3. Coupa Pay / PrimeRevenue (Multi-Funder)</text>
+  <text x="850" y="378" fill="#cbd5e1" font-size="10.8">• Best for: Coupa P2P native early-pay &amp; 100+ banks</text>
+  <text x="850" y="393" fill="#cbd5e1" font-size="10.8">• Strengths: One-click invoice approval to early pay</text>
+  <text x="850" y="408" fill="#fbbf24" font-size="10.5">• Cost: Platform module + funder basis-point spread</text>
+
+  <rect x="836" y="432" width="324" height="76" rx="8" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="850" y="451" fill="#e9d5ff" font-size="12" font-weight="700">4. Kyriba Working Capital &amp; Supply Chain</text>
+  <text x="850" y="468" fill="#cbd5e1" font-size="10.8">• Best for: Treasury cash-forecast-driven switching</text>
+  <text x="850" y="483" fill="#cbd5e1" font-size="10.8">• Strengths: Auto-toggle Self-Funded DD vs. Bank SCF</text>
+  <text x="850" y="498" fill="#d8b4fe" font-size="10.5">• Cost: Enterprise TMS + SCF program subscription</text>
+
+  <!-- Bottom Bar: Deterministic HTTP Invariants -->
+  <rect x="24" y="534" width="1152" height="128" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="560" fill="#f8fafc" font-size="13.5" font-weight="700">Deterministic B2B Supply-Chain Finance, IPU Issuance &amp; Dynamic Discounting State Machine (lab/webiq_commerce_demo.py)</text>
+
+  <rect x="44" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="58" y="594" fill="#f87171" font-size="12" font-weight="700">HTTP 422 PRE_MATCH_IPU_ISSUANCE</text>
+  <text x="58" y="612" fill="#cbd5e1" font-size="10.8">Issuing Irrevocable Payment (IPU) before</text>
+  <text x="58" y="628" fill="#cbd5e1" font-size="10.8">SAP MIGO 101 &amp; MIRO 3-way match.</text>
+
+  <rect x="325" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="339" y="594" fill="#fbbf24" font-size="12" font-weight="700">HTTP 403 DOUBLE_PLEDGE_OR_DILUTION</text>
+  <text x="339" y="612" fill="#cbd5e1" font-size="10.8">Duplicate invoice hash pledge or</text>
+  <text x="339" y="628" fill="#cbd5e1" font-size="10.8">un-netted RMA/rebate debit memos.</text>
+
+  <rect x="606" y="574" width="265" height="74" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="620" y="594" fill="#f472b6" font-size="12" font-weight="700">HTTP 451 SUB_HURDLE_APR_OR_ASC405</text>
+  <text x="620" y="612" fill="#cbd5e1" font-size="10.8">Self-funding below treasury hurdle</text>
+  <text x="620" y="628" fill="#cbd5e1" font-size="10.8">APR or &gt;120d ASC 405-20 debt reclass.</text>
+
+  <rect x="887" y="574" width="271" height="74" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="901" y="594" fill="#6ee7b7" font-size="12" font-weight="700">HTTP 409 SCF_ROUND560_CONFIRM</text>
+  <text x="901" y="612" fill="#a7f3d0" font-size="10.8">Post-MIRO IPU + dilution net +</text>
+  <text x="901" y="628" fill="#a7f3d0" font-size="10.8">hurdle APR router (-44% / $242.0k).</text>
+</svg>

@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class ScfDiscountR560PolicyInput:
+    quarterly_premature_ipu_debit_dilution_and_debt_reclass_pool_usd: float = 550000.0
+    pre_three_way_match_unapproved_invoice_ipu_issuance_breach: bool = False
+    duplicate_invoice_pledge_or_unnetted_debit_memo_dilution_veto: bool = False
+    sub_hurdle_apr_self_funding_or_asc405_debt_reclass_tenor_breach: bool = False
+    post_miro_ipu_debit_memo_netting_and_hurdle_apr_router_ready: bool = False
+
+
+def evaluate_scf_discount_r560_policy(
+    policy_input: ScfDiscountR560PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_premature_ipu_debit_dilution_and_debt_reclass_pool_usd
+        ),
+    )
+    if policy_input.sub_hurdle_apr_self_funding_or_asc405_debt_reclass_tenor_breach:
+        return {
+            "status_code": 451,
+            "decision": "SUB_HURDLE_APR_SELF_FUNDING_OR_ASC405_DEBT_RECLASS_TENOR_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.duplicate_invoice_pledge_or_unnetted_debit_memo_dilution_veto:
+        return {
+            "status_code": 403,
+            "decision": "DUPLICATE_INVOICE_PLEDGE_OR_UNNETTED_DEBIT_MEMO_DILUTION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pre_three_way_match_unapproved_invoice_ipu_issuance_breach:
+        return {
+            "status_code": 422,
+            "decision": "PRE_THREE_WAY_MATCH_UNAPPROVED_INVOICE_IPU_ISSUANCE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.post_miro_ipu_debit_memo_netting_and_hurdle_apr_router_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "POST_MIRO_IPU_DEBIT_MEMO_NETTING_AND_HURDLE_APR_ROUTER_CONFIRM",
+            "mandate_token": "scf_discount_r560_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SUPPLY_CHAIN_FINANCE_DISCOUNT_AUTHORIZED",
+        "mandate_token": "scf_discount_r560_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class SalesTaxR559PolicyInput:
     quarterly_back_tax_audit_fine_zip5_error_and_timeout_leak_pool_usd: float = 490000.0
     five_digit_zip_approximation_or_missing_line_ptc_breach: bool = False
@@ -78178,6 +78254,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    scf_discount_r560_guard = {
+        "authorized_200": evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput()
+        ),
+        "pre_match_ipu_breach_422": evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput(
+                pre_three_way_match_unapproved_invoice_ipu_issuance_breach=True
+            )
+        ),
+        "double_pledge_or_dilution_403": evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput(
+                duplicate_invoice_pledge_or_unnetted_debit_memo_dilution_veto=True
+            )
+        ),
+        "sub_hurdle_or_asc405_451": evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput(
+                sub_hurdle_apr_self_funding_or_asc405_debt_reclass_tenor_breach=True
+            )
+        ),
+        "scf_discount_r560_409": evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput(
+                post_miro_ipu_debit_memo_netting_and_hurdle_apr_router_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -78866,6 +78968,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "protocol_stack_1000th_svg_guard": protocol_stack_1000th_svg_guard,
         "subscribe_save_1555th_test_guard": subscribe_save_1555th_test_guard,
         "sales_tax_r559_guard": sales_tax_r559_guard,
+        "scf_discount_r560_guard": scf_discount_r560_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -114355,6 +114458,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="tax559-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ZIP4_ROOFTOP_PTC_80PCT_NEXUS_RADAR_AND_800MS_EDGE_FALLBACK_CONFIRM · Mandate: sales_tax_r559_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="scf-discount-r560-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 供应链贸易融资 (SCF)、反向保理与动态早付贴现选型沙盒 (Taulia / SAP vs. C2FO vs. Coupa / PrimeRevenue vs. Kyriba · 🏆 第 560 轮研究重大里程碑！)</div>
+            <div class="finops-sub">针对未完成 SAP MIGO/MIRO 三单匹配即向银行签发不可撤销付款函 (IPU) 导致残次品无法拒付、一票双融或未扣 $75k 退货借项单按全额放款、以及低于资金门槛 APR 贴现或超 120d 触发 ASC 405-20 债务重分类，执行 Post-MIRO IPU 锁 (HTTP 422)、借项单轧差 (HTTP 403) 与门槛 APR 路由 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="scf560-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度三单匹配前盲签 IPU 被迫刚兑残次品、未扣减在途 RMA 退货借项单被全额提现或重复质押、以及低于资金成本贴现与 ASC 405-20 债务重分类风险池 (USD)</span>
+            <input type="number" id="scf560-gross-input" value="550000" min="0" step="10000" oninput="recalcScfDiscountR560Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. SAP MIGO 101 + MIRO 三单匹配放行后签发 IPU (Approved-to-Pay) 门禁</span>
+            <select id="scf560-ipu-select" onchange="recalcScfDiscountR560Sandbox()">
+              <option value="enforced" selected>强制：PO==GRN==MIRO 匹配且 ZLSPR 冻结解除后才签发不可撤销 IPU</option>
+              <option value="breach">阻断：刚上传 PDF 发票未验货即签 IPU 致 40% 残次品被迫全额兑付 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 四元组发票哈希防重质押与在途 RMA/返利借项单 (Debit Memo) 轧差门禁</span>
+            <select id="scf560-dil-select" onchange="recalcScfDiscountR560Sandbox()">
+              <option value="enforced" selected>强制：锁唯一发票指纹 + 先行扣减未结 RMA 借项单并留 10% 稀释缓冲</option>
+              <option value="breach">否决：一票双融跨行重复质押或未扣 $75k 退货赔款按 100% 放款 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 司库门槛收益率 (SOFR+350bps) 混合路由与 &lt;=120天 ASC 405-20 门禁</span>
+            <select id="scf560-apr-select" onchange="recalcScfDiscountR560Sandbox()">
+              <option value="enforced" selected>强制：APR&gt;=8.5% 走自有现金贴现，否则切银行 SCF 且锁总账期 &lt;=120d</option>
+              <option value="breach">拦截：拿 8.5% 资金去贴现 3.2% 报价或展期 210d 触发银行债务重分类 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 动态竞价早付、多银行反向保理与表内应付账款合规协同模式</span>
+            <select id="scf560-opt-select" onchange="recalcScfDiscountR560Sandbox()">
+              <option value="enabled" selected>开启：Post-MIRO IPU + 借项单轧差 + 门槛 APR 路由 (-44% 净损/增收)</option>
+              <option value="baseline">关闭：传统人工审表放款、固定静态贴现与粗放账期展期基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理盲签 IPU、借项稀释与低息错配敞口</div>
+            <div class="finops-kpi-val" id="scf560-gross-kpi">$550,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净营运资金成本与合规审计基准</div>
+            <div class="finops-kpi-val" id="scf560-net-kpi">$308,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省/增厚无风险早付收益与零坏账稀释</div>
+            <div class="finops-kpi-val" id="scf560-savings-kpi" style="color:#6ee7b7;">$242,000</div>
+          </div>
+        </div>
+        <div id="scf560-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 POST_MIRO_IPU_DEBIT_MEMO_NETTING_AND_HURDLE_APR_ROUTER_CONFIRM · Mandate: scf_discount_r560_optim_409
         </div>
       </div>
 
@@ -159509,6 +159673,79 @@ function recalcSalesTaxR559Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_SALES_TAX_VAT_ENGINE_AUTHORIZED · Mandate: sales_tax_r559_200';
+}}
+
+function recalcScfDiscountR560Sandbox() {{
+  const grossInput = document.getElementById('scf560-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '550000'));
+  const ipuGate = document.getElementById('scf560-ipu-select').value;
+  const dilGate = document.getElementById('scf560-dil-select').value;
+  const aprGate = document.getElementById('scf560-apr-select').value;
+  const optMode = document.getElementById('scf560-opt-select').value;
+
+  const grossKpi = document.getElementById('scf560-gross-kpi');
+  const netKpi = document.getElementById('scf560-net-kpi');
+  const savingsKpi = document.getElementById('scf560-savings-kpi');
+  const statusKpi = document.getElementById('scf560-status-kpi');
+  const banner = document.getElementById('scf560-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (aprGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SUB_HURDLE_APR_SELF_FUNDING_OR_ASC405_DEBT_RECLASS_TENOR_BREACH · Mandate: null';
+    return;
+  }}
+  if (dilGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 DUPLICATE_INVOICE_PLEDGE_OR_UNNETTED_DEBIT_MEMO_DILUTION_VETO · Mandate: null';
+    return;
+  }}
+  if (ipuGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PRE_THREE_WAY_MATCH_UNAPPROVED_INVOICE_IPU_ISSUANCE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 POST_MIRO_IPU_DEBIT_MEMO_NETTING_AND_HURDLE_APR_ROUTER_CONFIRM · Mandate: scf_discount_r560_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SUPPLY_CHAIN_FINANCE_DISCOUNT_AUTHORIZED · Mandate: scf_discount_r560_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

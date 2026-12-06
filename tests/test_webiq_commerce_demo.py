@@ -46526,6 +46526,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_scf_discount_r560_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ScfDiscountR560PolicyInput,
+            evaluate_scf_discount_r560_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "scf_discount_r560_200",
+        )
+
+        ipu = evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput(
+                pre_three_way_match_unapproved_invoice_ipu_issuance_breach=True
+            )
+        )
+        self.assertEqual(ipu["status_code"], 422)
+        self.assertEqual(
+            ipu["decision"],
+            "PRE_THREE_WAY_MATCH_UNAPPROVED_INVOICE_IPU_ISSUANCE_BREACH",
+        )
+
+        dil = evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput(
+                duplicate_invoice_pledge_or_unnetted_debit_memo_dilution_veto=True
+            )
+        )
+        self.assertEqual(dil["status_code"], 403)
+        self.assertEqual(
+            dil["decision"],
+            "DUPLICATE_INVOICE_PLEDGE_OR_UNNETTED_DEBIT_MEMO_DILUTION_VETO",
+        )
+
+        apr = evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput(
+                sub_hurdle_apr_self_funding_or_asc405_debt_reclass_tenor_breach=True
+            )
+        )
+        self.assertEqual(apr["status_code"], 451)
+        self.assertEqual(
+            apr["decision"],
+            "SUB_HURDLE_APR_SELF_FUNDING_OR_ASC405_DEBT_RECLASS_TENOR_BREACH",
+        )
+
+        optim = evaluate_scf_discount_r560_policy(
+            ScfDiscountR560PolicyInput(
+                quarterly_premature_ipu_debit_dilution_and_debt_reclass_pool_usd=550000.0,
+                post_miro_ipu_debit_memo_netting_and_hurdle_apr_router_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 242000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 308000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("scf_discount_r560_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "scf-discount-r560-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
