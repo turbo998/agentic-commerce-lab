@@ -46798,6 +46798,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_model_router_r564_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ModelRouterR564PolicyInput,
+            evaluate_model_router_r564_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "model_router_r564_200",
+        )
+
+        fnl = evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput(
+                unrouted_100pct_frontier_llm_on_trivial_commerce_query_breach=True
+            )
+        )
+        self.assertEqual(fnl["status_code"], 422)
+        self.assertEqual(
+            fnl["decision"],
+            "UNROUTED_100PCT_FRONTIER_LLM_ON_TRIVIAL_COMMERCE_QUERY_BREACH",
+        )
+
+        cch = evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput(
+                unpartitioned_semantic_cache_cross_tenant_or_stale_epoch_veto=True
+            )
+        )
+        self.assertEqual(cch["status_code"], 403)
+        self.assertEqual(
+            cch["decision"],
+            "UNPARTITIONED_SEMANTIC_CACHE_CROSS_TENANT_OR_STALE_EPOCH_VETO",
+        )
+
+        cap = evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput(
+                session_token_budget_blowout_or_infinite_mcp_tool_retry_loop=True
+            )
+        )
+        self.assertEqual(cap["status_code"], 451)
+        self.assertEqual(
+            cap["decision"],
+            "SESSION_TOKEN_BUDGET_BLOWOUT_OR_INFINITE_MCP_TOOL_RETRY_LOOP",
+        )
+
+        optim = evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput(
+                quarterly_frontier_token_waste_cache_price_leak_and_retry_loop_pool_usd=500000.0,
+                funnel_15_80_5_slm_price_epoch_cache_and_3strike_cap_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 220000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("model_router_r564_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "model-router-r564-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

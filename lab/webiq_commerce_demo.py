@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class ModelRouterR564PolicyInput:
+    quarterly_frontier_token_waste_cache_price_leak_and_retry_loop_pool_usd: float = 500000.0
+    unrouted_100pct_frontier_llm_on_trivial_commerce_query_breach: bool = False
+    unpartitioned_semantic_cache_cross_tenant_or_stale_epoch_veto: bool = False
+    session_token_budget_blowout_or_infinite_mcp_tool_retry_loop: bool = False
+    funnel_15_80_5_slm_price_epoch_cache_and_3strike_cap_ready: bool = False
+
+
+def evaluate_model_router_r564_policy(
+    policy_input: ModelRouterR564PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_frontier_token_waste_cache_price_leak_and_retry_loop_pool_usd
+        ),
+    )
+    if policy_input.session_token_budget_blowout_or_infinite_mcp_tool_retry_loop:
+        return {
+            "status_code": 451,
+            "decision": "SESSION_TOKEN_BUDGET_BLOWOUT_OR_INFINITE_MCP_TOOL_RETRY_LOOP",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unpartitioned_semantic_cache_cross_tenant_or_stale_epoch_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNPARTITIONED_SEMANTIC_CACHE_CROSS_TENANT_OR_STALE_EPOCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unrouted_100pct_frontier_llm_on_trivial_commerce_query_breach:
+        return {
+            "status_code": 422,
+            "decision": "UNROUTED_100PCT_FRONTIER_LLM_ON_TRIVIAL_COMMERCE_QUERY_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.funnel_15_80_5_slm_price_epoch_cache_and_3strike_cap_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FUNNEL_15_80_5_SLM_PRICE_EPOCH_CACHE_AND_3STRIKE_CAP_CONFIRM",
+            "mandate_token": "model_router_r564_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_COMMERCIAL_AGENT_MODEL_ROUTING_AUTHORIZED",
+        "mandate_token": "model_router_r564_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class InstantDelivery1560thTestPolicyInput:
     quarterly_allergen_sub_scale_decline_and_aigc_dnr_fraud_pool_usd: float = 470000.0
     allergen_dietary_substitution_breach_or_uncapped_free_upgrade: bool = False
@@ -78586,6 +78662,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    model_router_r564_guard = {
+        "authorized_200": evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput()
+        ),
+        "unrouted_frontier_llm_422": evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput(
+                unrouted_100pct_frontier_llm_on_trivial_commerce_query_breach=True
+            )
+        ),
+        "unpartitioned_cache_leak_403": evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput(
+                unpartitioned_semantic_cache_cross_tenant_or_stale_epoch_veto=True
+            )
+        ),
+        "retry_loop_or_budget_451": evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput(
+                session_token_budget_blowout_or_infinite_mcp_tool_retry_loop=True
+            )
+        ),
+        "model_router_r564_409": evaluate_model_router_r564_policy(
+            ModelRouterR564PolicyInput(
+                funnel_15_80_5_slm_price_epoch_cache_and_3strike_cap_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -79278,6 +79380,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "punchout_680th_guide_guard": punchout_680th_guide_guard,
         "a2a_bank_1005th_svg_guard": a2a_bank_1005th_svg_guard,
         "instant_delivery_1560th_test_guard": instant_delivery_1560th_test_guard,
+        "model_router_r564_guard": model_router_r564_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -115011,6 +115114,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="qcm1560-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 DIETARY_SAFE_15PCT_SUB_CATCH_WEIGHT_AUTH_AND_C2PA_VPOD_CONFIRM · Mandate: instant_delivery_1560th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="model-router-r564-sandbox" style="margin-top:12px;border-color:#06b6d4;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">商业智能体模型分级路由 (SLM vs. Frontier LLM)、Price-Epoch 隔离缓存与 Token 熔断选型沙盒 (Azure AI Foundry Model Router vs. AWS Bedrock Prompt Routing vs. Portkey / LiteLLM vs. Cloudflare · Round 564 · #683)</div>
+            <div class="finops-sub">针对 80% 简单查尺码/查物流问答全走 $15/1M 旗舰模型吃光商品毛利、全局语义缓存向普通散客泄露 VIP 6折协议底价或已结束的大促秒杀价、以及下游 ERP 报错触发 65次工具重试死循环，执行 15/80/5 漏斗 (HTTP 422)、Price_Epoch 隔离锁 (HTTP 403) 与 3次重试熔断 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="rtr564-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度全量简单查询直通旗舰大模型算力浪费、未分区语义缓存泄露 B2B 协议底价或过期促销价赔偿、以及下游报错触发工具无限重试死循环风险池 (USD)</span>
+            <input type="number" id="rtr564-gross-input" value="500000" min="0" step="10000" oninput="recalcModelRouterR564Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 四级复杂度与风险路由漏斗 (15% 缓存 -&gt; 80% SLM -&gt; 5% 旗舰 LLM) 门禁</span>
+            <select id="rtr564-fnl-select" onchange="recalcModelRouterR564Sandbox()">
+              <option value="enforced" selected>强制：80% 常规查询走极速 SLM ($0.12/1M)，仅 5% 复杂高风险升级 LLM</option>
+              <option value="breach">阻断：全站查物流/问尺码 100% 直通 $15/1M 旗舰模型吃光毛利 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 语义缓存三元组隔离键 (Tenant_Tier + Locale + Price_Epoch) 门禁</span>
+            <select id="rtr564-cch-select" onchange="recalcModelRouterR564Sandbox()">
+              <option value="enforced" selected>强制：向量缓存前置绑定客户价格等级与目录 Price_Epoch 版本号</option>
+              <option value="breach">否决：全局共享缓存把 VIP 6折底价或昨日过期秒杀价推给散客 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 单会话美元硬上限 ($0.25/$1.50) 与 3次相同工具报错熔断 (3-Strike) 门禁</span>
+            <select id="rtr564-cap-select" onchange="recalcModelRouterR564Sandbox()">
+              <option value="enforced" selected>强制：匿名 &lt;=$0.25 / 登录 &lt;=$1.50 硬封顶 + 工具连错 3次立即切断循环</option>
+              <option value="breach">拦截：ERP 报 400 触发 Agent 连续 65次重试烧掉 $42 Token 费 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 复杂度感知分流、PTU 弹性溢出与商业缓存隔离协同模式</span>
+            <select id="rtr564-opt-select" onchange="recalcModelRouterR564Sandbox()">
+              <option value="enabled" selected>开启：15/80/5 SLM 漏斗 + Price_Epoch 缓存 + 3-Strike 封顶 (-44% 成本)</option>
+              <option value="baseline">关闭：传统单一大模型直连、全局无隔离缓存与无预算上限基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理旗舰算力浪费、缓存串价与死循环敞口</div>
+            <div class="finops-kpi-val" id="rtr564-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净高吞吐 SLM 与安全缓存成本</div>
+            <div class="finops-kpi-val" id="rtr564-net-kpi">$280,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省单单推理 &lt;$0.04、零串价与零爆表</div>
+            <div class="finops-kpi-val" id="rtr564-savings-kpi" style="color:#6ee7b7;">$220,000</div>
+          </div>
+        </div>
+        <div id="rtr564-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FUNNEL_15_80_5_SLM_PRICE_EPOCH_CACHE_AND_3STRIKE_CAP_CONFIRM · Mandate: model_router_r564_optim_409
         </div>
       </div>
 
@@ -160457,6 +160621,79 @@ function recalcInstantDelivery1560thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_INSTANT_GROCERY_DELIVERY_SUBSTITUTION_AUTHORIZED · Mandate: instant_delivery_1560th_200';
+}}
+
+function recalcModelRouterR564Sandbox() {{
+  const grossInput = document.getElementById('rtr564-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const fnlGate = document.getElementById('rtr564-fnl-select').value;
+  const cchGate = document.getElementById('rtr564-cch-select').value;
+  const capGate = document.getElementById('rtr564-cap-select').value;
+  const optMode = document.getElementById('rtr564-opt-select').value;
+
+  const grossKpi = document.getElementById('rtr564-gross-kpi');
+  const netKpi = document.getElementById('rtr564-net-kpi');
+  const savingsKpi = document.getElementById('rtr564-savings-kpi');
+  const statusKpi = document.getElementById('rtr564-status-kpi');
+  const banner = document.getElementById('rtr564-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (capGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SESSION_TOKEN_BUDGET_BLOWOUT_OR_INFINITE_MCP_TOOL_RETRY_LOOP · Mandate: null';
+    return;
+  }}
+  if (cchGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNPARTITIONED_SEMANTIC_CACHE_CROSS_TENANT_OR_STALE_EPOCH_VETO · Mandate: null';
+    return;
+  }}
+  if (fnlGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNROUTED_100PCT_FRONTIER_LLM_ON_TRIVIAL_COMMERCE_QUERY_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FUNNEL_15_80_5_SLM_PRICE_EPOCH_CACHE_AND_3STRIKE_CAP_CONFIRM · Mandate: model_router_r564_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_AGENT_MODEL_ROUTING_AUTHORIZED · Mandate: model_router_r564_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
