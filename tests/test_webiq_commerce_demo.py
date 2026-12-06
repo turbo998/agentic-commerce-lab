@@ -45846,6 +45846,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_pls_round550_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bPlsRound550PolicyInput,
+            evaluate_b2b_pls_round550_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_pls_round550_200",
+        )
+
+        dom = evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput(
+                unmerged_domain_workspaces_or_multi_sdr_collision_spam=True
+            )
+        )
+        self.assertEqual(dom["status_code"], 422)
+        self.assertEqual(
+            dom["decision"],
+            "UNMERGED_DOMAIN_WORKSPACES_OR_MULTI_SDR_COLLISION_SPAM",
+        )
+
+        cut = evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput(
+                un_canceled_self_serve_cards_or_uncredited_proration_on_cutover=True
+            )
+        )
+        self.assertEqual(cut["status_code"], 403)
+        self.assertEqual(
+            cut["decision"],
+            "UN_CANCELED_SELF_SERVE_CARDS_OR_UNCREDITED_PRORATION_ON_CUTOVER",
+        )
+
+        grc = evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput(
+                mid_deal_hard_paywall_brick_or_baseline_plg_arr_commission_gaming=True
+            )
+        )
+        self.assertEqual(grc["status_code"], 451)
+        self.assertEqual(
+            grc["decision"],
+            "MID_DEAL_HARD_PAYWALL_BRICK_OR_BASELINE_PLG_ARR_COMMISSION_GAMING",
+        )
+
+        optim = evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput(
+                quarterly_double_billed_cards_sdr_spam_and_paywall_brick_pool_usd=490000.0,
+                duns_pqa_rollup_atomic_card_cutover_and_14d_grace_bridge_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_pls_round550_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-pls-round550-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

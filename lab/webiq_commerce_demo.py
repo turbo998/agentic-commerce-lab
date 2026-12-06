@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class B2bPlsRound550PolicyInput:
+    quarterly_double_billed_cards_sdr_spam_and_paywall_brick_pool_usd: float = 490000.0
+    unmerged_domain_workspaces_or_multi_sdr_collision_spam: bool = False
+    un_canceled_self_serve_cards_or_uncredited_proration_on_cutover: bool = False
+    mid_deal_hard_paywall_brick_or_baseline_plg_arr_commission_gaming: bool = False
+    duns_pqa_rollup_atomic_card_cutover_and_14d_grace_bridge_ready: bool = False
+
+
+def evaluate_b2b_pls_round550_policy(
+    policy_input: B2bPlsRound550PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_double_billed_cards_sdr_spam_and_paywall_brick_pool_usd
+        ),
+    )
+    if policy_input.mid_deal_hard_paywall_brick_or_baseline_plg_arr_commission_gaming:
+        return {
+            "status_code": 451,
+            "decision": "MID_DEAL_HARD_PAYWALL_BRICK_OR_BASELINE_PLG_ARR_COMMISSION_GAMING",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.un_canceled_self_serve_cards_or_uncredited_proration_on_cutover:
+        return {
+            "status_code": 403,
+            "decision": "UN_CANCELED_SELF_SERVE_CARDS_OR_UNCREDITED_PRORATION_ON_CUTOVER",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unmerged_domain_workspaces_or_multi_sdr_collision_spam:
+        return {
+            "status_code": 422,
+            "decision": "UNMERGED_DOMAIN_WORKSPACES_OR_MULTI_SDR_COLLISION_SPAM",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.duns_pqa_rollup_atomic_card_cutover_and_14d_grace_bridge_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DUNS_PQA_ROLLUP_ATOMIC_CARD_CUTOVER_AND_14D_GRACE_BRIDGE_CONFIRM",
+            "mandate_token": "b2b_pls_round550_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SAAS_PLS_ENTERPRISE_CUTOVER_AUTHORIZED",
+        "mandate_token": "b2b_pls_round550_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class SaasProcureR549PolicyInput:
     quarterly_auto_renewal_hike_zombie_seat_and_shadow_ai_pool_usd: float = 560000.0
     missed_t90d_non_renewal_notice_or_uncapped_price_uplift_breach: bool = False
@@ -77158,6 +77234,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_pls_round550_guard = {
+        "authorized_200": evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput()
+        ),
+        "unmerged_domain_or_sdr_spam_422": evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput(
+                unmerged_domain_workspaces_or_multi_sdr_collision_spam=True
+            )
+        ),
+        "double_billed_cards_cutover_403": evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput(
+                un_canceled_self_serve_cards_or_uncredited_proration_on_cutover=True
+            )
+        ),
+        "mid_deal_brick_or_comm_game_451": evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput(
+                mid_deal_hard_paywall_brick_or_baseline_plg_arr_commission_gaming=True
+            )
+        ),
+        "b2b_pls_round550_409": evaluate_b2b_pls_round550_policy(
+            B2bPlsRound550PolicyInput(
+                duns_pqa_rollup_atomic_card_cutover_and_14d_grace_bridge_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -77836,6 +77938,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "dynamic_pricing_990th_svg_guard": dynamic_pricing_990th_svg_guard,
         "rmn_ads_1545th_test_guard": rmn_ads_1545th_test_guard,
         "saas_procure_r549_guard": saas_procure_r549_guard,
+        "b2b_pls_round550_guard": b2b_pls_round550_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -112715,6 +112818,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="sas549-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 T120D_NOTICE_LOCK_45D_SCIM_HARVEST_AND_P50_BENCHMARK_CONFIRM · Mandate: saas_procure_r549_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-pls-round550-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 B2B SaaS 产品驱动销售 (PLS)、PQA 识别与自助信用卡升企业合同割接选型沙盒 (Pocus / Endgame vs. 6sense / Demandbase vs. HubSpot Breeze + Clay vs. Salesforce Agentforce SDR · 🏆 第 550 轮研究历史性大关里程碑！)</div>
+            <div class="finops-sub">针对同一集团 14 个部门散落刷卡被 5 名 SDR 撞单骚扰、签下 $120k 企业 Net-30 合同后未退订原有 Stripe 信用卡导致双重扣款、以及法务审合同期间自助配额满直接封禁生产 API，执行 DUNS 聚合锁 (HTTP 422)、原子退卡折算 (HTTP 403) 与 14天软豁免桥 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="pls550-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度散落工作区多 SDR 撞单流失、签企业对公年框后未注销 Stripe 子信用卡双重扣款拒付、以及谈单中途超额停机与存量 PLG ARR 骗提成风险池 (USD)</span>
+            <input type="number" id="pls550-gross-input" value="490000" min="0" step="10000" oninput="recalcB2bPlsRound550Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. D&amp;B DUNS 域名树散落工作区自动归并与唯一 Account_Owner 触达门禁</span>
+            <select id="pls550-dom-select" onchange="recalcB2bPlsRound550Sandbox()">
+              <option value="enforced" selected>强制：按 DUNS 聚合全部 @corp.com 工作区 + 锁唯一 AE 推 SSO/SCIM 升级</option>
+              <option value="breach">阻断：未归并 14 个子工作区致 5 名 SDR 同日冷邮件轰炸同一 VP (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 自助信用卡升企业合同 (Cutover) 原子退卡与剩余预付费冲抵首期发票门禁</span>
+            <select id="pls550-cut-select" onchange="recalcB2bPlsRound550Sandbox()">
+              <option value="enforced" selected>强制：无损合并工作区 + 立即终止 14 张 Stripe 信用卡 + 余额抵首张发票</option>
+              <option value="breach">否决：激活 $120k 对公合同后仍继续按月扣刷员工个人信用卡 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 在途企业大单 (CLM Redline) 14天软豁免桥与净增 ARR 销售佣金门禁</span>
+            <select id="pls550-grc-select" onchange="recalcB2bPlsRound550Sandbox()">
+              <option value="enforced" selected>强制：法务红线期免停机签发 14d 豁免桥 + 仅对 Net-New 净增 ARR 发提成</option>
+              <option value="breach">拦截：谈单关键期硬停机锁死生产 API 或拿存量刷卡流水算新签提成 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 数仓 PQA 购买信号、无缝账单割接与 PLG-to-SLG 混合漏斗协同模式</span>
+            <select id="pls550-opt-select" onchange="recalcB2bPlsRound550Sandbox()">
+              <option value="enabled" selected>开启：DUNS PQA 归并 + 原子退卡冲抵 + 14d 谈单豁免桥 (-43% 净损耗)</option>
+              <option value="baseline">关闭：传统单线索盲呼与人工手工关停信用卡订阅基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理双重扣款拒付、谈单停机与撞单敞口</div>
+            <div class="finops-kpi-val" id="pls550-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净企业割接与合理佣金成本</div>
+            <div class="finops-kpi-val" id="pls550-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零信用卡双扣、零停机跑单与精准激励</div>
+            <div class="finops-kpi-val" id="pls550-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="pls550-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DUNS_PQA_ROLLUP_ATOMIC_CARD_CUTOVER_AND_14D_GRACE_BRIDGE_CONFIRM · Mandate: b2b_pls_round550_optim_409
         </div>
       </div>
 
@@ -157139,6 +157303,79 @@ function recalcSaasProcureR549Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_ENTERPRISE_SAAS_PROCUREMENT_RENEWAL_AUTHORIZED · Mandate: saas_procure_r549_200';
+}}
+
+function recalcB2bPlsRound550Sandbox() {{
+  const grossInput = document.getElementById('pls550-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const domGate = document.getElementById('pls550-dom-select').value;
+  const cutGate = document.getElementById('pls550-cut-select').value;
+  const grcGate = document.getElementById('pls550-grc-select').value;
+  const optMode = document.getElementById('pls550-opt-select').value;
+
+  const grossKpi = document.getElementById('pls550-gross-kpi');
+  const netKpi = document.getElementById('pls550-net-kpi');
+  const savingsKpi = document.getElementById('pls550-savings-kpi');
+  const statusKpi = document.getElementById('pls550-status-kpi');
+  const banner = document.getElementById('pls550-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (grcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 MID_DEAL_HARD_PAYWALL_BRICK_OR_BASELINE_PLG_ARR_COMMISSION_GAMING · Mandate: null';
+    return;
+  }}
+  if (cutGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UN_CANCELED_SELF_SERVE_CARDS_OR_UNCREDITED_PRORATION_ON_CUTOVER · Mandate: null';
+    return;
+  }}
+  if (domGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNMERGED_DOMAIN_WORKSPACES_OR_MULTI_SDR_COLLISION_SPAM · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DUNS_PQA_ROLLUP_ATOMIC_CARD_CUTOVER_AND_14D_GRACE_BRIDGE_CONFIRM · Mandate: b2b_pls_round550_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SAAS_PLS_ENTERPRISE_CUTOVER_AUTHORIZED · Mandate: b2b_pls_round550_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
