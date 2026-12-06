@@ -47002,6 +47002,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_global_freight_1010th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            GlobalFreight1010thSvgPolicyInput,
+            evaluate_global_freight_1010th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "global_freight_1010th_200",
+        )
+
+        ebl = evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput(
+                paper_bl_port_hold_or_unverified_pdf_scan_title_release_breach=True
+            )
+        )
+        self.assertEqual(ebl["status_code"], 422)
+        self.assertEqual(
+            ebl["decision"],
+            "PAPER_BL_PORT_HOLD_OR_UNVERIFIED_PDF_SCAN_TITLE_RELEASE_BREACH",
+        )
+
+        osr = evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput(
+                illegal_fmc_osra_detention_demurrage_on_closed_terminal_slot_veto=True
+            )
+        )
+        self.assertEqual(osr["status_code"], 403)
+        self.assertEqual(
+            osr["decision"],
+            "ILLEGAL_FMC_OSRA_DETENTION_DEMURRAGE_ON_CLOSED_TERMINAL_SLOT_VETO",
+        )
+
+        isf = evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput(
+                uncontracted_gri_pss_surcharge_or_missing_t48h_cbp_isf10_filing=True
+            )
+        )
+        self.assertEqual(isf["status_code"], 451)
+        self.assertEqual(
+            isf["decision"],
+            "UNCONTRACTED_GRI_PSS_SURCHARGE_OR_MISSING_T48H_CBP_ISF10_FILING",
+        )
+
+        optim = evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput(
+                quarterly_paper_bl_demurrage_illegal_osra_dd_and_isf_fine_pool_usd=570000.0,
+                dcsa_ebl_dvp_fmc_osra_dd_clock_stop_and_t48h_isf_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 245100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 324900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("global_freight_1010th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "global-freight-1010th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

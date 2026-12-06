@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`685` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`686` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (245 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (150 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (64 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (84 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (85 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -659,7 +659,7 @@
 | 64 | **Commercial Agent Model Routing (`SLM vs. Frontier LLM`), `Price-Epoch` Partitioned Semantic Caching & Token FinOps Circuit-Breaker Guide (`Azure AI Foundry Model Router` vs. `AWS Bedrock Intelligent Prompt Routing` vs. `Portkey / LiteLLM + Redis` vs. `Cloudflare AI Gateway` · Round 564), 4-Tier Complexity & Risk Funnels (`15% Cache -> 80% Fast SLM -> 5% Frontier LLM`), Partitioned `(Tenant_Price_Tier + Locale + Catalog_Price_Epoch_ID)` Cache Keys & Hard Per-Session Dollar Caps (`$0.25/$1.50`) + `3-Strike` Tool-Retry Breakers (`-44%` Spend) FAQ** | [English](commercial-agent-model-routing-slm-price-epoch-cache-r564-faq.en.md) · [中文](commercial-agent-model-routing-slm-price-epoch-cache-r564-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (84 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (85 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -749,6 +749,7 @@
 | 82 | **🏆 Cross-Border Multi-Currency Treasury, `Like-for-Like vIBAN` Natural Netting & `±150 bps` FX Quote Collar Guide (`Airwallex / Wise Platform` vs. `Adyen Multi-Currency` vs. `Stripe Adaptive Pricing` vs. `Kyriba + J.P. Morgan Kinexys` · 🏆 670th Bilingual SA Decision Guide Major Milestone!), `Like-for-Like` Local `vIBAN` Settlement (`0 bps` Natural Netting) + `ISO 4217` Minor-Unit Exponent (`0 / 2 / 3`) Validation, Pinned `Original_Auth_FX_Rate_ID` Refunds + `120s LockFX` `±150 bps` Collars & Workday `13:00–16:00 UTC` London–NY Overlap Sweeps + `ISO 20022 ChrgBr=DEBT` Full-Value Wires (`-43%` FX Cost) FAQ** | [English](cross-border-fx-treasury-like-for-like-670th-guide-faq.en.md) · [中文](cross-border-fx-treasury-like-for-like-670th-guide-faq.md) |
 | 83 | **🏆 Commercial Agent Observability (`OpenTelemetry GenAI`), `PCI-DSS v4.0.1` Edge Redaction & `GDPR Art. 17` Crypto-Shredding Guide (`Langfuse / Arize Phoenix` vs. `LangSmith` vs. `Azure AI Foundry Tracing + Purview` vs. `Datadog LLM Observability + Skyflow` · 🏆 1,550th Deterministic Unit Test Major Milestone!), `<5ms` In-Memory Edge `Luhn` PAN & `CVV/PII` Vault Tokenization (`0%` `PCI CDE` Expansion), Per-Subject `KMS DEK (AES-256-GCM)` Envelope Encryption for `<1s` `GDPR Art. 17` Crypto-Shredding Preserving 7-Year `SOX` Ledgers & Risk-Aware `OTel` Tail Sampling (`100% Tx/Err` + `5% Read` with `doc_sha256`, `-44%` Cost) FAQ** | [English](commercial-agent-observability-otel-pci-redaction-gdpr-1550th-test-faq.en.md) · [中文](commercial-agent-observability-otel-pci-redaction-gdpr-1550th-test-faq.md) |
 | 84 | **Real-Time Commercial Sales Tax & `VAT` Determination Engine, `Wayfair` Economic Nexus Radar (`80%` Alert) & `800ms` Signed Edge Fallback Guide (`Avalara AvaTax` vs. `Anrok` vs. `Vertex O Series` vs. `Stripe Tax` · Round 559), `USPS CASS` 9-Digit `ZIP+4` Rooftop Geocoding + Unbundled Line-Item `PTC` (`SW052000` Texas `80%` SaaS Base), Rolling 12m `80%` `Wayfair + HRIS` Remote-Employee Nexus Radar + `Ship-To State` Exemption Certificate Locks & `800ms` Signed Edge `(ZIP+4 × PTC)` Failover + Pinned `Original_Invoice_Tax_Date` Refunds (`-43%` Loss) FAQ** | [English](sales-tax-vat-engine-wayfair-nexus-avalara-anrok-r559-faq.en.md) · [中文](sales-tax-vat-engine-wayfair-nexus-avalara-anrok-r559-faq.md) |
+| 85 | **🏆 Global Ocean/Air Freight Procurement, `MLETR eBL` Digital Bill-of-Lading Title Transfer & `US FMC OSRA` Detention/Demurrage (`D&D`) Audit Guide (`Flexport / Project44` vs. `CargoX / WaveBL (IG P&I eBL)` vs. `FourKites + Navisphere` vs. `SAP Transportation Management (TM)` · 🏆 1,010th Architecture SVG, 460th Interactive Sandbox & 85th Pillar-6 Guide Triple Major Milestone!), `IG P&I`-Approved `DCSA v3.0 MLETR eBL` Atomic `DvP` Title Endorsement, Automated `US FMC OSRA (46 CFR Part 541)` Zero-Appointment Terminal Slot Clock-Stop Filters & Mandatory `T-48h US CBP ISF 10+2` Vessel-Loading Locks + Indexed `EDI 210/310` Surcharge Audits (`-43%` Bleed) FAQ** | [English](global-freight-ebl-detention-demurrage-fmc-osra-1010th-svg-faq.en.md) · [中文](global-freight-ebl-detention-demurrage-fmc-osra-1010th-svg-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)

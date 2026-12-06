@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class GlobalFreight1010thSvgPolicyInput:
+    quarterly_paper_bl_demurrage_illegal_osra_dd_and_isf_fine_pool_usd: float = 570000.0
+    paper_bl_port_hold_or_unverified_pdf_scan_title_release_breach: bool = False
+    illegal_fmc_osra_detention_demurrage_on_closed_terminal_slot_veto: bool = False
+    uncontracted_gri_pss_surcharge_or_missing_t48h_cbp_isf10_filing: bool = False
+    dcsa_ebl_dvp_fmc_osra_dd_clock_stop_and_t48h_isf_ready: bool = False
+
+
+def evaluate_global_freight_1010th_svg_policy(
+    policy_input: GlobalFreight1010thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_paper_bl_demurrage_illegal_osra_dd_and_isf_fine_pool_usd
+        ),
+    )
+    if policy_input.uncontracted_gri_pss_surcharge_or_missing_t48h_cbp_isf10_filing:
+        return {
+            "status_code": 451,
+            "decision": "UNCONTRACTED_GRI_PSS_SURCHARGE_OR_MISSING_T48H_CBP_ISF10_FILING",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.illegal_fmc_osra_detention_demurrage_on_closed_terminal_slot_veto:
+        return {
+            "status_code": 403,
+            "decision": "ILLEGAL_FMC_OSRA_DETENTION_DEMURRAGE_ON_CLOSED_TERMINAL_SLOT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.paper_bl_port_hold_or_unverified_pdf_scan_title_release_breach:
+        return {
+            "status_code": 422,
+            "decision": "PAPER_BL_PORT_HOLD_OR_UNVERIFIED_PDF_SCAN_TITLE_RELEASE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.dcsa_ebl_dvp_fmc_osra_dd_clock_stop_and_t48h_isf_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DCSA_EBL_DVP_FMC_OSRA_DD_CLOCK_STOP_AND_T48H_ISF_CONFIRM",
+            "mandate_token": "global_freight_1010th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_GLOBAL_FREIGHT_EBL_OSRA_AUDIT_AUTHORIZED",
+        "mandate_token": "global_freight_1010th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class TradeIn685thGuidePolicyInput:
     quarterly_fmi_brick_unreturned_credit_and_lowball_dispute_pool_usd: float = 490000.0
     stolen_gsma_imei_or_active_fmi_mdm_lock_trade_in_breach: bool = False
@@ -78892,6 +78968,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    global_freight_1010th_svg_guard = {
+        "authorized_200": evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput()
+        ),
+        "paper_bl_or_pdf_scan_422": evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput(
+                paper_bl_port_hold_or_unverified_pdf_scan_title_release_breach=True
+            )
+        ),
+        "illegal_fmc_osra_dd_403": evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput(
+                illegal_fmc_osra_detention_demurrage_on_closed_terminal_slot_veto=True
+            )
+        ),
+        "uncontracted_gri_or_no_isf_451": evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput(
+                uncontracted_gri_pss_surcharge_or_missing_t48h_cbp_isf10_filing=True
+            )
+        ),
+        "global_freight_1010th_svg_409": evaluate_global_freight_1010th_svg_policy(
+            GlobalFreight1010thSvgPolicyInput(
+                dcsa_ebl_dvp_fmc_osra_dd_clock_stop_and_t48h_isf_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -79587,6 +79689,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "model_router_r564_guard": model_router_r564_guard,
         "a2ui_isolation_r565_guard": a2ui_isolation_r565_guard,
         "trade_in_685th_guide_guard": trade_in_685th_guide_guard,
+        "global_freight_1010th_svg_guard": global_freight_1010th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -115503,6 +115606,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="trd685-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 GSMA_FMI_CLEAN_21D_CLAWBACK_HOLD_AND_NIST80088_WIPE_CONFIRM · Mandate: trade_in_685th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="global-freight-1010th-svg-sandbox" style="margin-top:12px;border-color:#06b6d4;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 跨境海空运国际物流集采、DCSA eBL 电子提单交割与 FMC OSRA 滞箱滞港费审计选型沙盒 (Flexport / Project44 vs. CargoX / WaveBL vs. FourKites + Navisphere vs. SAP TM · 🏆 全库第 1,010 张 SVG、第 460 个沙盒与第六域第 85 篇三重大里程碑！)</div>
+            <div class="finops-sub">针对纸质海运提单卡在快递日亏 $350 压港费或轻信 PDF 扫描件放款被骗、码头连续 6天无还空箱预约号仍被船司强收 $18k 滞箱费、以及货代乱加合同外 GRI/PSS 附加费与漏报美国海关 ISF 10+2 罚 $5,000，执行 DCSA eBL 原子交割 (HTTP 422)、FMC OSRA 停表 (HTTP 403) 与 T-48h ISF 锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="frt1010-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度纸质提单延误压港费与假 PDF 扫描件骗货、码头无预约号期间被船公司违规收取 D&amp;D 滞箱费、以及合同外野生 GRI 附加费与漏报海关 ISF 10+2 罚款风险池 (USD)</span>
+            <input type="number" id="frt1010-gross-input" value="570000" min="0" step="10000" oninput="recalcGlobalFreight1010thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. DCSA v3.0 与 IG P&amp;I 认证电子提单 (MLETR eBL) 款单原子交割门禁</span>
+            <select id="frt1010-ebl-select" onchange="recalcGlobalFreight1010thSvgSandbox()">
+              <option value="enforced" selected>强制：接入 CargoX/WaveBL 认证 eBL 网络，付款瞬间原子背书换取 eDO</option>
+              <option value="breach">阻断：凭邮件 PDF 扫描件放款被骗或等纸质提单快递压港 5天 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 美国 FMC OSRA (46 CFR 541) 码头零预约号滞箱滞港费自动停表门禁</span>
+            <select id="frt1010-osr-select" onchange="recalcGlobalFreight1010thSvgSandbox()">
+              <option value="enforced" selected>强制：比对 eModal 码头快照自动剔除 Return_Slots==0 免责日 D&amp;D 费用</option>
+              <option value="breach">否决：码头连续 6天无还空箱号仍照单全付 $18,000 滞箱费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. EDI 210/310 长协燃油指数对账与起运港装船前 T-48h ISF 10+2 门禁</span>
+            <select id="frt1010-isf-select" onchange="recalcGlobalFreight1010thSvgSandbox()">
+              <option value="enforced" selected>强制：砍掉合同外野生 GRI/PSS + 装船前 48h 强锁 CBP ISF 10+2 回执号</option>
+              <option value="breach">拦截：账单私塞 $1,400 旺季费或漏报 ISF 被美国海关罚 $5,000/票 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 数字提单物权流转、港口闸口遥测存证与全球运费对账协同模式</span>
+            <select id="frt1010-opt-select" onchange="recalcGlobalFreight1010thSvgSandbox()">
+              <option value="enabled" selected>开启：DCSA eBL 原子交割 + FMC OSRA 停表 + T-48h ISF 锁 (-43% 成本)</option>
+              <option value="baseline">关闭：传统纸质快递寄提单、人工照付滞箱费与事后补报海关基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理压港费、违规滞箱费与海关罚款敞口</div>
+            <div class="finops-kpi-val" id="frt1010-gross-kpi">$570,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净国际海空运与电子单证成本</div>
+            <div class="finops-kpi-val" id="frt1010-net-kpi">$324,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省秒级提柜、100% 免责拒付与零罚单</div>
+            <div class="finops-kpi-val" id="frt1010-savings-kpi" style="color:#6ee7b7;">$245,100</div>
+          </div>
+        </div>
+        <div id="frt1010-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DCSA_EBL_DVP_FMC_OSRA_DD_CLOCK_STOP_AND_T48H_ISF_CONFIRM · Mandate: global_freight_1010th_optim_409
         </div>
       </div>
 
@@ -161168,6 +161332,79 @@ function recalcTradeIn685thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RECOMMERCE_TRADE_IN_GRADING_AUTHORIZED · Mandate: trade_in_685th_200';
+}}
+
+function recalcGlobalFreight1010thSvgSandbox() {{
+  const grossInput = document.getElementById('frt1010-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '570000'));
+  const eblGate = document.getElementById('frt1010-ebl-select').value;
+  const osrGate = document.getElementById('frt1010-osr-select').value;
+  const isfGate = document.getElementById('frt1010-isf-select').value;
+  const optMode = document.getElementById('frt1010-opt-select').value;
+
+  const grossKpi = document.getElementById('frt1010-gross-kpi');
+  const netKpi = document.getElementById('frt1010-net-kpi');
+  const savingsKpi = document.getElementById('frt1010-savings-kpi');
+  const statusKpi = document.getElementById('frt1010-status-kpi');
+  const banner = document.getElementById('frt1010-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (isfGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNCONTRACTED_GRI_PSS_SURCHARGE_OR_MISSING_T48H_CBP_ISF10_FILING · Mandate: null';
+    return;
+  }}
+  if (osrGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ILLEGAL_FMC_OSRA_DETENTION_DEMURRAGE_ON_CLOSED_TERMINAL_SLOT_VETO · Mandate: null';
+    return;
+  }}
+  if (eblGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PAPER_BL_PORT_HOLD_OR_UNVERIFIED_PDF_SCAN_TITLE_RELEASE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DCSA_EBL_DVP_FMC_OSRA_DD_CLOCK_STOP_AND_T48H_ISF_CONFIRM · Mandate: global_freight_1010th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_GLOBAL_FREIGHT_EBL_OSRA_AUDIT_AUTHORIZED · Mandate: global_freight_1010th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
