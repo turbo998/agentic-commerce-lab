@@ -44826,6 +44826,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_cs_rma_r535_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderCsRmaR535PolicyInput,
+            evaluate_cross_border_cs_rma_r535_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_cs_rma_r535_policy(
+            CrossBorderCsRmaR535PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cross_border_cs_rma_r535_200",
+        )
+
+        wms = evaluate_cross_border_cs_rma_r535_policy(
+            CrossBorderCsRmaR535PolicyInput(
+                unlocked_3pl_wms_cancel_or_in_transit_cash_refund_breach=True
+            )
+        )
+        self.assertEqual(wms["status_code"], 422)
+        self.assertEqual(
+            wms["decision"],
+            "UNLOCKED_3PL_WMS_CANCEL_OR_IN_TRANSIT_CASH_REFUND_BREACH",
+        )
+
+        wgt = evaluate_cross_border_cs_rma_r535_policy(
+            CrossBorderCsRmaR535PolicyInput(
+                carrier_hub_weight_mismatch_ftid_or_keep_it_quota_veto=True
+            )
+        )
+        self.assertEqual(wgt["status_code"], 403)
+        self.assertEqual(
+            wgt["decision"],
+            "CARRIER_HUB_WEIGHT_MISMATCH_FTID_OR_KEEP_IT_QUOTA_VETO",
+        )
+
+        bns = evaluate_cross_border_cs_rma_r535_policy(
+            CrossBorderCsRmaR535PolicyInput(
+                exchange_bonus_credit_cash_out_or_cross_border_air_return_bleed=True
+            )
+        )
+        self.assertEqual(bns["status_code"], 451)
+        self.assertEqual(
+            bns["decision"],
+            "EXCHANGE_BONUS_CREDIT_CASH_OUT_OR_CROSS_BORDER_AIR_RETURN_BLEED",
+        )
+
+        optim = evaluate_cross_border_cs_rma_r535_policy(
+            CrossBorderCsRmaR535PolicyInput(
+                quarterly_shipped_plus_refunded_ftid_empty_box_and_bonus_cashout_pool_usd=480000.0,
+                wms_pick_lock_hub_weight_zip4_and_dual_bonus_ledger_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_cs_rma_r535_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-cs-rma-r535-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,7 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`653` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`654` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
@@ -11,7 +11,7 @@
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（236 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（143 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（60 篇）](#saas-finops-micropayments)
-- [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（78 篇）](#tax-fx-privacy-disputes)
+- [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（79 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
 - [八、深度架构专题与行业趋势研究（`docs/research/`）](#deep-dive-research)
 
@@ -633,7 +633,7 @@
 | 60 | **🏆 商业智能体模型分级路由（`SLM vs. Frontier LLM`）、租户/价格版本隔离语义缓存与 Token 成本熔断（`FinOps`）Agent 选型对比（`Azure AI Foundry Model Router` vs. `AWS Bedrock Intelligent Prompt Routing` vs. `Portkey / LiteLLM + Redis` vs. `Cloudflare AI Gateway` · 🏆 全库第 1,520 项单元测试与第五域第 60 篇双重大里程碑！）、部署 `15% 隔离缓存 + 80% 轻量 SLM + 5% 旗舰推理模型` 四级复杂度与金额风险漏斗、语义缓存键强制绑定 `(Tenant_Tier + Locale + Catalog_Price_Epoch)` 杜绝跨客户泄露协议底价与过期促销价及锁死单会话预算上限（`$0.25/$1.50`）与 `<=3次` 相同工具调用死循环熔断净省 44% Agent 架构选型 FAQ** | [中文](commercial-agent-model-routing-slm-finops-cache-1520th-test-faq.md) · [English](commercial-agent-model-routing-slm-finops-cache-1520th-test-faq.en.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（78 篇）
+## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（79 篇）
 
 > 聚焦 Merchant of Record（MoR）选型、跨境 HS 编码完税价（DDP）与 VAT/Sales Tax 合规、实时锁汇与 ISO 20022 多币种净额轧差、PCI-DSS v4.0.1 / GDPR 加密粉碎，以及 Visa CE 3.0 / VAMP 友好欺诈抗辩证据链。
 
@@ -717,6 +717,7 @@
 | 76 | **🏆 商业智能体全链路可观测性（`OpenTelemetry GenAI`）、边缘 `<5ms PCI-DSS v4.0.1` 卡号脱敏与 `GDPR Art. 17` 密码学粉碎（`Crypto-Shredding`）Agent 选型对比（`Arize Phoenix / Langfuse` vs. `Datadog LLM Observability` vs. `Azure AI Foundry Tracing` vs. `Braintrust + Skyflow` · 🏆 全库第 635 篇双语决策指南重大里程碑！）、模型前与导出前 `<5ms` 边缘流式 `Luhn + Presidio` 剥离 13–19位明文 `PAN/CVV` 免除 `PCI CDE` 审计、对不可篡改 `WORM` 审计日志中的 `PII` 字段采用“一客一密钥（`Per-Subject KEK`）”信封加密实现 `<1s` 毁钥遗忘且保留 7 年税务金额及 `OTel Collector` 尾部采样（只读 `5%` / 交易与异常 `100%`）净省 43% Agent 架构选型 FAQ** | [中文](commercial-agent-otel-observability-pci-gdpr-635th-guide-faq.md) · [English](commercial-agent-otel-observability-pci-gdpr-635th-guide-faq.en.md) |
 | 77 | **🧾 实时商业计税引擎（`Sales Tax & VAT Determination`）、`Wayfair` 经济联结预警雷达与 `800ms` 边缘容灾降级 Agent 选型对比（`Avalara AvaTax` vs. `Anrok` vs. `Vertex O Series` vs. `Stripe Tax` · 第 638 篇双语指南）、订单行强制绑定解耦税目码（`PTC: SW052000 / FR020100`）并通过 `USPS CASS` 解析至 9位 `ZIP+4` 屋顶坐标精准执行得州 SaaS `80%` 税基与科罗拉多特别税区、滚动 12m `Wayfair ($100k/200笔)` 与 `HRIS` 远程员工居住州 `80%` 预警雷达并强校 B2B 免税证匹配 `Ship-To` 州及 `800ms` 计税超时秒切本地加密签名 `ZIP+4` 兜底表与退货锚定原发票日期净省 43% Agent 架构选型 FAQ** | [中文](sales-tax-vat-engine-avalara-anrok-vertex-stripe-round519-faq.md) · [English](sales-tax-vat-engine-avalara-anrok-vertex-stripe-round519-faq.en.md) |
 | 78 | **🏆 零售与 SaaS 客户数据平台（`CDP`）、防“缝合怪档案”确定性身份归一（`Anti-Frankenstein Identity Graph`）、`<60s` 购后广告秒级停投及服务端 `Sec-GPC / TCF v2.2` 隐私防火墙 Agent 选型对比（`Twilio Segment + Hightouch` vs. `mParticle` vs. `Tealium` vs. `Dynamics 365 CI` · 🏆 全库第 645 篇双语决策指南重大里程碑！）、身份图谱强制执行 `Max 1 Auth_User_ID per Profile` 硬互斥锁并隔离门店公共 Kiosk 设备防 40人缝合泄密、线上/门店 `POS` 付款 `<60s` 流式剔除重定向广告并熔断线上弃购打折券及服务端 `CAPI` 出口强绑 `W3C Sec-GPC: 1` 与 `TCF v2.2` 物理剥离 `SHA-256 PII` 净省 43% Agent 架构选型 FAQ** | [中文](retail-cdp-identity-ad-suppression-gpc-645th-guide-faq.md) · [English](retail-cdp-identity-ad-suppression-gpc-645th-guide-faq.en.md) |
+| 79 | **🏆 跨境电商多语种智能客服、发货前改址/撤单仓配互斥锁（`WMS Pick-Lock`）与退换货（`RMA`）售后自动化 Agent 选型对比（`Gorgias AI Agent` vs. `Zendesk AI + Loop Returns` vs. `Intercom Fin + Narvar` vs. `Salesforce Agentforce Service Cloud` · 🏆 第 535 轮研究重大里程碑！）、撤单改址强制先拿海外仓 `3PL WMS` 同步 `HOLD_CONFIRMED` 冻结回执并在包裹 `IN_TRANSIT` 在途期物理锁死现金退款、极速退款强验快递首分拣中心自动台秤克重偏差 `<=15%` 与目的仓 `9位 ZIP+4` 防 `15g` 空信封 `FTID` 骗退且 `Keep-It` 限 `1次/365d` 及 `115%` 换货红利金本金/赠金双账本隔离与目的国本地 `3PL` 集拼净省 43% Agent 架构选型 FAQ** | [中文](cross-border-multilingual-cs-rma-wms-picklock-round535-faq.md) · [English](cross-border-multilingual-cs-rma-wms-picklock-round535-faq.en.md) |
 
 <a id="architecture-blueprints"></a>
 ## 七、确定性领域架构蓝图（`docs/architecture/` · 21 份）
