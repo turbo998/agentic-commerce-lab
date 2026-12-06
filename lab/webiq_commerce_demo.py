@@ -54032,6 +54032,82 @@ class RetailLoyalty665thGuidePolicyInput:
 
 
 @dataclass(frozen=True)
+class SubscribeSave1555thTestPolicyInput:
+    quarterly_cycle1_hit_and_run_oos_mit_and_pantry_churn_pool_usd: float = 460000.0
+    flat_deep_cycle1_discount_hit_and_run_arbitrage_breach: bool = False
+    unlinked_cit_trace_mit_decline_or_oos_recurring_charge_veto: bool = False
+    missing_t72h_prebill_notice_or_no_1tap_sms_skip_snooze: bool = False
+    stepped_discount_cit_linked_mit_and_t72h_sms_snooze_ready: bool = False
+
+
+def evaluate_subscribe_save_1555th_test_policy(
+    policy_input: SubscribeSave1555thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_cycle1_hit_and_run_oos_mit_and_pantry_churn_pool_usd
+        ),
+    )
+    if policy_input.missing_t72h_prebill_notice_or_no_1tap_sms_skip_snooze:
+        return {
+            "status_code": 451,
+            "decision": "MISSING_T72H_PREBILL_NOTICE_OR_NO_1TAP_SMS_SKIP_SNOOZE",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unlinked_cit_trace_mit_decline_or_oos_recurring_charge_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNLINKED_CIT_TRACE_MIT_DECLINE_OR_OOS_RECURRING_CHARGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.flat_deep_cycle1_discount_hit_and_run_arbitrage_breach:
+        return {
+            "status_code": 422,
+            "decision": "FLAT_DEEP_CYCLE1_DISCOUNT_HIT_AND_RUN_ARBITRAGE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stepped_discount_cit_linked_mit_and_t72h_sms_snooze_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "STEPPED_DISCOUNT_CIT_LINKED_MIT_AND_T72H_SMS_SNOOZE_CONFIRM",
+            "mandate_token": "subscribe_save_1555th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RETAIL_SUBSCRIBE_AND_SAVE_AUTHORIZED",
+        "mandate_token": "subscribe_save_1555th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ProtocolStack1000thSvgPolicyInput:
     quarterly_protocol_conflation_fraud_waf_block_and_rail_bleed_pool_usd: float = 600000.0
     unsigned_rfc9421_tap_or_ungrounded_ucp_acp_cart_schema_breach: bool = False
@@ -77974,6 +78050,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    subscribe_save_1555th_test_guard = {
+        "authorized_200": evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput()
+        ),
+        "cycle1_hit_and_run_422": evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput(
+                flat_deep_cycle1_discount_hit_and_run_arbitrage_breach=True
+            )
+        ),
+        "unlinked_mit_or_oos_403": evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput(
+                unlinked_cit_trace_mit_decline_or_oos_recurring_charge_veto=True
+            )
+        ),
+        "missing_t72h_sms_snooze_451": evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput(
+                missing_t72h_prebill_notice_or_no_1tap_sms_skip_snooze=True
+            )
+        ),
+        "subscribe_save_1555th_test_409": evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput(
+                stepped_discount_cit_linked_mit_and_t72h_sms_snooze_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -78660,6 +78762,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "channel_rebate_r555_guard": channel_rebate_r555_guard,
         "checkout_fraud_675th_guide_guard": checkout_fraud_675th_guide_guard,
         "protocol_stack_1000th_svg_guard": protocol_stack_1000th_svg_guard,
+        "subscribe_save_1555th_test_guard": subscribe_save_1555th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -114027,6 +114130,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="stk1000-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ORTHOGONAL_4LAYER_TAP_UCP_AP2_SPT_X402_STACK_CONFIRM · Mandate: protocol_stack_1000th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="subscribe-save-1555th-test-sandbox" style="margin-top:12px;border-color:#8b5cf6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售电商按期自动复购 (Subscribe &amp; Save)、CIT 关联免密续扣与防首单骗折选型沙盒 (Ordergroove / Recharge vs. Skio / Stay AI vs. Bold Subscriptions vs. Stripe + Shopify Subscriptions · 🏆 全库第 1,555 项确定性单元测试重大里程碑！)</div>
+            <div class="finops-sub">针对羊毛党勾选『订阅立享75折』收货后第5分钟立刻退订、第2期自动扣款漏传 15位 CIT 追踪号被拒或仓库断货仍半夜空扣款、以及家里囤货没喝完无提醒被暗扣直接注销，执行阶梯递增折扣 (HTTP 422)、ATP+CIT 锁 (HTTP 403) 与 T-72h 免密顺延 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="sub1555-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度首单 25% 折扣被羊毛党买一次即跑、漏传 15位 CIT 追踪号触发 MIT 拒付或仓库断货空扣客诉、以及囤货过多无提醒被迫彻底退订风险池 (USD)</span>
+            <input type="number" id="sub1555-gross-input" value="460000" min="0" step="10000" oninput="recalcSubscribeSave1555thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 阶梯递增复购折扣 (5% -&gt; 15% -&gt; 20% Off) 防首单薅毛门禁</span>
+            <select id="sub1555-stp-select" onchange="recalcSubscribeSave1555thTestSandbox()">
+              <option value="enforced" selected>强制：第1期 5% -&gt; 第2期 15% -&gt; 第3期+ 20% (或首期大促锁2期履约)</option>
+              <option value="breach">阻断：无约束首期直接给 25% Off 致收货后 42% 立刻取消 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 扣款前 WMS ATP&gt;=1 现货锁与首期 15位 CIT Trace_ID 免密续扣门禁</span>
+            <select id="sub1555-mit-select" onchange="recalcSubscribeSave1555thTestSandbox()">
+              <option value="enforced" selected>强制：扣款前核验 ATP&gt;=1 (缺货推平替) + 透传 15位 CIT 号与网络令牌</option>
+              <option value="breach">否决：猫粮已断货仍半夜扣信用卡或漏传 CIT 号被 PSD2 拒付 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 扣款前 T-72h 预告通知与免密码短信一键顺延 14d / 换口味门禁</span>
+            <select id="sub1555-snz-select" onchange="recalcSubscribeSave1555thTestSandbox()">
+              <option value="enforced" selected>强制：T-72h 发送含 HMAC 免密一键『顺延14天 / 换口味』链接短信</option>
+              <option value="breach">拦截：无提前通知静默扣款致家里还有囤货的老客户愤怒退订 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 阶梯留存激励、现货感知计费与零摩擦短信顺延协同模式</span>
+            <select id="sub1555-opt-select" onchange="recalcSubscribeSave1555thTestSandbox()">
+              <option value="enabled" selected>开启：5-&gt;20% 阶梯 + ATP/CIT 续扣 + T-72h 一键顺延 (-43% 净损耗)</option>
+              <option value="baseline">关闭：传统首单平铺大额折扣与定时盲目硬扣款基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理首单骗折、缺货空扣与囤货退订敞口</div>
+            <div class="finops-kpi-val" id="sub1555-gross-kpi">$460,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净高留存实物复购与激励成本</div>
+            <div class="finops-kpi-val" id="sub1555-net-kpi">$262,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零首单薅毛、零空扣与挽回 48% 退订</div>
+            <div class="finops-kpi-val" id="sub1555-savings-kpi" style="color:#6ee7b7;">$197,800</div>
+          </div>
+        </div>
+        <div id="sub1555-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 STEPPED_DISCOUNT_CIT_LINKED_MIT_AND_T72H_SMS_SNOOZE_CONFIRM · Mandate: subscribe_save_1555th_optim_409
         </div>
       </div>
 
@@ -159035,6 +159199,79 @@ function recalcProtocolStack1000thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENTIC_COMMERCE_4LAYER_PROTOCOL_STACK_AUTHORIZED · Mandate: protocol_stack_1000th_200';
+}}
+
+function recalcSubscribeSave1555thTestSandbox() {{
+  const grossInput = document.getElementById('sub1555-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '460000'));
+  const stpGate = document.getElementById('sub1555-stp-select').value;
+  const mitGate = document.getElementById('sub1555-mit-select').value;
+  const snzGate = document.getElementById('sub1555-snz-select').value;
+  const optMode = document.getElementById('sub1555-opt-select').value;
+
+  const grossKpi = document.getElementById('sub1555-gross-kpi');
+  const netKpi = document.getElementById('sub1555-net-kpi');
+  const savingsKpi = document.getElementById('sub1555-savings-kpi');
+  const statusKpi = document.getElementById('sub1555-status-kpi');
+  const banner = document.getElementById('sub1555-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (snzGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 MISSING_T72H_PREBILL_NOTICE_OR_NO_1TAP_SMS_SKIP_SNOOZE · Mandate: null';
+    return;
+  }}
+  if (mitGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNLINKED_CIT_TRACE_MIT_DECLINE_OR_OOS_RECURRING_CHARGE_VETO · Mandate: null';
+    return;
+  }}
+  if (stpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FLAT_DEEP_CYCLE1_DISCOUNT_HIT_AND_RUN_ARBITRAGE_BREACH · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 STEPPED_DISCOUNT_CIT_LINKED_MIT_AND_T72H_SMS_SNOOZE_CONFIRM · Mandate: subscribe_save_1555th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RETAIL_SUBSCRIBE_AND_SAVE_AUTHORIZED · Mandate: subscribe_save_1555th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

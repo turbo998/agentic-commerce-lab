@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`676` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`677` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（62 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（78 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（242 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（243 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（148 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（63 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（83 篇）](#tax-fx-privacy-disputes)
@@ -174,7 +174,7 @@
 | 78 | **🏆 零售电商结账反欺诈、好客户误拒挽回（`False-Decline Insult Rescue`）与 `100%` 拒付包赔担保（`Chargeback Indemnity`）Agent 选型对比（`Signifyd / Riskified` vs. `Forter` vs. `Stripe Radar + Adaptive Acceptance` vs. `Adyen RevenueProtect` · 🏆 全库第 675 篇双语决策指南重大里程碑！）、跨网身份图谱交叉核验持卡人与收货人关联度识破 eBay 代下单三角诈骗并在电子面单强制下发 `Direct_Delivery_Only` 物理禁止在途改址截胡、`82%` 低风险熟客走 `$0.05` 原生风控免交保费仅将灰区拟拒单路由至 `Signifyd / Riskified` 做二阶 `100%` 包赔复活及 `WMS` 打包出库瞬间硬校验保单 `<=7天` 有效期与地址哈希未变净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-checkout-fraud-insult-rescue-675th-guide-faq.md) · [English](ecommerce-checkout-fraud-insult-rescue-675th-guide-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（242 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（243 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -422,6 +422,7 @@
 | 240 | **🏆 零售动态调价（`Dynamic Repricing`）、竞品实时比价接地（`Web IQ Price-Match Grounding`）与品牌最低广告限价（`MAP`）护栏 Agent 选型对比（`Competera / PROS` vs. `Intelligence Node / Prisync + Web IQ` vs. `Feedvisor` vs. `Shopify Plus` · 🏆 全库第 990 张 SVG、第 440 个策略沙盒与第三域第 240 篇三重大里程碑！）、竞品报价四要素过滤（`14位 GTIN + 授权 1P + 全新现货 + 含运费到手价`）并锁死 `New_Price >= max(Landed_COGS * 1.12, Brand_MAP)`、买贵退差零截图信任强制服务端 `Microsoft Web IQ /v3/browse` 实时重爬验真并按买家券后实付净额算差价及欧盟 `EU Omnibus Art. 6a` 30天滚动最低划线价账本与单日降幅 `<=8%` 净省 43% Agent 架构选型 FAQ** | [中文](retail-dynamic-pricing-map-guard-webiq-990th-svg-440th-sandbox-faq.md) · [English](retail-dynamic-pricing-map-guard-webiq-990th-svg-440th-sandbox-faq.en.md) |
 | 241 | **🏆 零售媒体网络（`Retail Media Network, RMN`）商品广告智能竞价、闭环真实增量归因（`Causal iROAS`）与缺货/丢购物车秒级停投 Agent 选型对比（`Criteo Commerce Max` vs. `CitrusAd / Kevel` vs. `PromoteIQ (Microsoft)` vs. `Pacvue + Amazon AMC` · 🏆 全库第 1,545 项确定性单元测试重大里程碑！）、黄金购物车（`Buy-Box`）丢失与区域邮编断货 `<5秒` 自动熔断停投并锁单品毛利保本 `Target_ROAS >= 1.15 / Margin_Pct`、基于 `10%` 幽灵广告随机对照组考核真实因果增量 `Causal iROAS >= 1.8x` 并出账前剔除 `MRC SIVT` 比价爬虫点击及搜索首屏前 3 位强制语义相关度 `>=0.72` 与 `FTC / EU DSA Art. 26` `[Sponsored]` 披露印章净省 43% Agent 架构选型 FAQ** | [中文](retail-media-network-rmn-sponsored-ads-iroas-1545th-test-faq.md) · [English](retail-media-network-rmn-sponsored-ads-iroas-1545th-test-faq.en.md) |
 | 242 | **OTA 与酒店直销智能定价、渠道价格倒挂巡检（`Web IQ Rate-Parity Grounding`）与全包度假村费合规披露（`FTC 16 CFR Part 464 Junk Fees Rule + Opera PMS HCN`）Agent 选型对比（`Expedia Partner Solutions / Booking.com` vs. `DerbySoft / SiteMinder` vs. `IDeaS / Duetto RMS + Web IQ` vs. `Oracle Opera Cloud PMS` · Round 554）、搜索首屏与排序强制执行 `US FTC 16 CFR Part 464` 全包总价（`Base + Mandatory Resort/Destination Fee`）防 `$149` 裸房价钓鱼、入住前 `T-48h` 强制回写校验酒店前台 `Oracle Opera PMS HCN` 真实确认号并利用 `Web IQ /v3/browse` 熔断批发商公网破价倒挂及降价重订执行“先锁 `New_HCN`、再退 `Old_HCN`”原子状态机净省 43% Agent 架构选型 FAQ** | [中文](ota-hotel-rate-parity-ftc-junk-fees-opera-pms-hcn-r554-faq.md) · [English](ota-hotel-rate-parity-ftc-junk-fees-opera-pms-hcn-r554-faq.en.md) |
+| 243 | **🏆 零售电商按期自动复购（`Subscribe & Save / Auto-Replenishment`）、发卡行存储凭据（`MIT 3DS2 Exemption`）与防“领完首单 8 折立刻退订（`First-Order Discount Hit-and-Run`）”Agent 选型对比（`Ordergroove / Recharge` vs. `Skio / Stay AI` vs. `Bold Subscriptions` vs. `Stripe Billing + Shopify Subscriptions API` · 🏆 全库第 1,555 项确定性单元测试重大里程碑！）、阶梯递增复购折扣（`第1期 5% -> 第2期 15% -> 第3期+ 20% Off`）终结首单骗折即跑、周期扣款前 `WMS ATP >= 1` 现货硬预占锁（缺货自动暂停推平替）并强透传首期 `15位 CIT Scheme_Transaction_ID` 与网络令牌及扣款前 `T-72h` 发送内嵌免密码一键 `顺延14天 / 换口味` 链接预告挽回 `48%` 囤货退订净省 43% Agent 架构选型 FAQ** | [中文](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.md) · [English](retail-subscribe-and-save-auto-replenishment-1555th-test-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（148 篇）

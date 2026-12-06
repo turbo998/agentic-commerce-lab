@@ -46390,6 +46390,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_subscribe_save_1555th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SubscribeSave1555thTestPolicyInput,
+            evaluate_subscribe_save_1555th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "subscribe_save_1555th_200",
+        )
+
+        stp = evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput(
+                flat_deep_cycle1_discount_hit_and_run_arbitrage_breach=True
+            )
+        )
+        self.assertEqual(stp["status_code"], 422)
+        self.assertEqual(
+            stp["decision"],
+            "FLAT_DEEP_CYCLE1_DISCOUNT_HIT_AND_RUN_ARBITRAGE_BREACH",
+        )
+
+        mit = evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput(
+                unlinked_cit_trace_mit_decline_or_oos_recurring_charge_veto=True
+            )
+        )
+        self.assertEqual(mit["status_code"], 403)
+        self.assertEqual(
+            mit["decision"],
+            "UNLINKED_CIT_TRACE_MIT_DECLINE_OR_OOS_RECURRING_CHARGE_VETO",
+        )
+
+        snz = evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput(
+                missing_t72h_prebill_notice_or_no_1tap_sms_skip_snooze=True
+            )
+        )
+        self.assertEqual(snz["status_code"], 451)
+        self.assertEqual(
+            snz["decision"],
+            "MISSING_T72H_PREBILL_NOTICE_OR_NO_1TAP_SMS_SKIP_SNOOZE",
+        )
+
+        optim = evaluate_subscribe_save_1555th_test_policy(
+            SubscribeSave1555thTestPolicyInput(
+                quarterly_cycle1_hit_and_run_oos_mit_and_pantry_churn_pool_usd=460000.0,
+                stepped_discount_cit_linked_mit_and_t72h_sms_snooze_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 262200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("subscribe_save_1555th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "subscribe-save-1555th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
