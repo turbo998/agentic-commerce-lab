@@ -48566,6 +48566,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_omnichannel_dom_bopis_round590_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OmnichannelDomBopisRound590PolicyInput,
+            evaluate_omnichannel_dom_bopis_round590_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "omnichannel_dom_round590_200",
+        )
+
+        atp = evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput(
+                store_phantom_atp_last_unit_shrinkage_oversale_veto=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "STORE_PHANTOM_ATP_LAST_UNIT_SHRINKAGE_OVERSALE_VETO",
+        )
+
+        spl = evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput(
+                unbounded_sfs_split_shipment_parcel_margin_bleed_veto=True
+            )
+        )
+        self.assertEqual(spl["status_code"], 403)
+        self.assertEqual(
+            spl["decision"],
+            "UNBOUNDED_SFS_SPLIT_SHIPMENT_PARCEL_MARGIN_BLEED_VETO",
+        )
+
+        hnd = evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput(
+                premature_bopis_capture_static_qr_hijack_or_expired_hold_breach=True
+            )
+        )
+        self.assertEqual(hnd["status_code"], 451)
+        self.assertEqual(
+            hnd["decision"],
+            "PREMATURE_BOPIS_CAPTURE_STATIC_QR_HIJACK_OR_EXPIRED_HOLD_BREACH",
+        )
+
+        optim = evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput(
+                quarterly_store_short_pick_split_freight_and_bopis_fraud_pool_usd=490000.0,
+                probabilistic_store_atp_milp_split_cap_and_totp_pickup_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("omnichannel_dom_bopis_round590_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "omnichannel-dom-bopis-round590-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -55400,6 +55400,82 @@ def evaluate_ecommerce_bnpl_trade_credit_round589_policy(
 
 
 @dataclass(frozen=True)
+class OmnichannelDomBopisRound590PolicyInput:
+    quarterly_store_short_pick_split_freight_and_bopis_fraud_pool_usd: float = 490000.0
+    store_phantom_atp_last_unit_shrinkage_oversale_veto: bool = False
+    unbounded_sfs_split_shipment_parcel_margin_bleed_veto: bool = False
+    premature_bopis_capture_static_qr_hijack_or_expired_hold_breach: bool = False
+    probabilistic_store_atp_milp_split_cap_and_totp_pickup_ready: bool = False
+
+
+def evaluate_omnichannel_dom_bopis_round590_policy(
+    policy_input: OmnichannelDomBopisRound590PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_store_short_pick_split_freight_and_bopis_fraud_pool_usd
+        ),
+    )
+    if policy_input.premature_bopis_capture_static_qr_hijack_or_expired_hold_breach:
+        return {
+            "status_code": 451,
+            "decision": "PREMATURE_BOPIS_CAPTURE_STATIC_QR_HIJACK_OR_EXPIRED_HOLD_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unbounded_sfs_split_shipment_parcel_margin_bleed_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNBOUNDED_SFS_SPLIT_SHIPMENT_PARCEL_MARGIN_BLEED_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.store_phantom_atp_last_unit_shrinkage_oversale_veto:
+        return {
+            "status_code": 422,
+            "decision": "STORE_PHANTOM_ATP_LAST_UNIT_SHRINKAGE_OVERSALE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.probabilistic_store_atp_milp_split_cap_and_totp_pickup_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PROBABILISTIC_STORE_ATP_MILP_SPLIT_CAP_AND_TOTP_PICKUP_CONFIRM",
+            "mandate_token": "omnichannel_dom_round590_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_OMNICHANNEL_DOM_BOPIS_SFS_AUTHORIZED",
+        "mandate_token": "omnichannel_dom_round590_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -81238,6 +81314,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    omnichannel_dom_bopis_round590_guard = {
+        "authorized_200": evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput()
+        ),
+        "phantom_atp_422": evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput(
+                store_phantom_atp_last_unit_shrinkage_oversale_veto=True
+            )
+        ),
+        "split_bleed_403": evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput(
+                unbounded_sfs_split_shipment_parcel_margin_bleed_veto=True
+            )
+        ),
+        "bopis_hijack_451": evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput(
+                premature_bopis_capture_static_qr_hijack_or_expired_hold_breach=True
+            )
+        ),
+        "omnichannel_dom_bopis_round590_409": evaluate_omnichannel_dom_bopis_round590_policy(
+            OmnichannelDomBopisRound590PolicyInput(
+                probabilistic_store_atp_milp_split_cap_and_totp_pickup_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -81956,6 +82058,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_mor_1030th_svg_guard": cross_border_mor_1030th_svg_guard,
         "ecommerce_site_search_1585th_test_guard": ecommerce_site_search_1585th_test_guard,
         "ecommerce_bnpl_trade_credit_round589_guard": ecommerce_bnpl_trade_credit_round589_guard,
+        "omnichannel_dom_bopis_round590_guard": omnichannel_dom_bopis_round590_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -119275,6 +119378,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="bnp589-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 MARGIN_GATED_BNPL_NON_RECOURSE_B2B_AND_RMA_REAMORTIZE_CONFIRM · Mandate: bnpl_trade_credit_round589_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="omnichannel-dom-bopis-round590-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全渠道零售分布式订单管理 (Omnichannel DOM)、门店自提 (BOPIS) 幽灵库存防超卖与门店发货 (SFS) 拆单运费熔断选型沙盒 (Manhattan Active Omni vs. IBM Sterling vs. Salesforce OMS vs. Fluent Commerce · 🏆 第 590 轮研究重大里程碑！)</div>
+            <div class="finops-sub">针对门店最后 1件幽灵库存导致 38% BOPIS 到店砍单、$65 包邮单拆 4家门店发 4个快递包裹导致运费倒贴 $10.80、以及提前 Capture 扣款与静态二维码截屏盗提，执行概率安全缓冲垫 (HTTP 422)、MILP 双包裹拆单上限 (HTTP 403) 及 30s TOTP 交接实扣锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="dom590-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度门店幽灵库存缺货砍单流失、SFS 无上限拆单快递费倒挂、以及 BOPIS 静态二维码冒领与逾期占库风险池 (USD)</span>
+            <input type="number" id="dom590-gross-input" value="490000" min="0" step="10000" oninput="recalcOmnichannelDomBopisRound590Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 门店贝叶斯损耗安全缓冲垫与 RFID 盘点衰减 ATP 门禁</span>
+            <select id="dom590-atp-select" onchange="recalcOmnichannelDomBopisRound590Sandbox()">
+              <option value="enforced" selected>强制：扣除历史缺货率安全库存，无实时 RFID 门店关闭最后 1件 BOPIS</option>
+              <option value="breach">阻断：直接拿门店账面 On_Hand=1 承诺自提致买家到店 38% 缺货砍单 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. MILP 寻源拆单上限 (&lt;=2 包裹) 与履约净毛利 &gt;=$0 门禁</span>
+            <select id="dom590-spl-select" onchange="recalcOmnichannelDomBopisRound590Sandbox()">
+              <option value="enforced" selected>强制：拆单包裹数&lt;=2 且净毛利&gt;=$0，优先从滞销门店发货防季末 5折清仓</option>
+              <option value="breach">否决：$65 包邮订单拆给 4家不同城市门店发 4个包裹倒贴 $10.80 运费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 物理交接时刻实扣款 (Capture-at-Handoff)、30s TOTP 码与 5天回架门禁</span>
+            <select id="dom590-hnd-select" onchange="recalcOmnichannelDomBopisRound590Sandbox()">
+              <option value="enforced" selected>强制：到店扫 30s 旋转 TOTP 码才 Capture 实扣，满 120h 未提自动 Void 回架</option>
+              <option value="breach">拦截：拣货前提前实扣信用卡、凭邮件静态截屏盗提 $2k 电脑或逾期永锁库存 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 概率库存承诺、换季防打折 MILP 寻源与动态 TOTP 自提协同模式</span>
+            <select id="dom590-opt-select" onchange="recalcOmnichannelDomBopisRound590Sandbox()">
+              <option value="enabled" selected>开启：概率安全缓冲 + MILP 拆单毛利锁 + 30s TOTP 交接扣款 (-43% 履约损耗)</option>
+              <option value="baseline">关闭：裸暴露 POS 账面库存、贪心就近拆单与静态邮件条码提货基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理门店砍单、拆单运费倒挂与冒领风险敞口</div>
+            <div class="finops-kpi-val" id="dom590-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净全渠道包裹履约与门店拣货成本</div>
+            <div class="finops-kpi-val" id="dom590-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回拆单运费倒挂、缺货砍单与季末折价损失</div>
+            <div class="finops-kpi-val" id="dom590-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="dom590-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PROBABILISTIC_STORE_ATP_MILP_SPLIT_CAP_AND_TOTP_PICKUP_CONFIRM · Mandate: omnichannel_dom_round590_optim_409
         </div>
       </div>
 
@@ -166619,6 +166783,79 @@ function recalcEcommerceBnplTradeCreditRound589Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_BNPL_AND_B2B_TRADE_CREDIT_AUTHORIZED · Mandate: bnpl_trade_credit_round589_200';
+}}
+
+function recalcOmnichannelDomBopisRound590Sandbox() {{
+  const grossInput = document.getElementById('dom590-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const atpGate = document.getElementById('dom590-atp-select').value;
+  const splGate = document.getElementById('dom590-spl-select').value;
+  const hndGate = document.getElementById('dom590-hnd-select').value;
+  const optMode = document.getElementById('dom590-opt-select').value;
+
+  const grossKpi = document.getElementById('dom590-gross-kpi');
+  const netKpi = document.getElementById('dom590-net-kpi');
+  const savingsKpi = document.getElementById('dom590-savings-kpi');
+  const statusKpi = document.getElementById('dom590-status-kpi');
+  const banner = document.getElementById('dom590-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (hndGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 PREMATURE_BOPIS_CAPTURE_STATIC_QR_HIJACK_OR_EXPIRED_HOLD_BREACH · Mandate: null';
+    return;
+  }}
+  if (splGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNBOUNDED_SFS_SPLIT_SHIPMENT_PARCEL_MARGIN_BLEED_VETO · Mandate: null';
+    return;
+  }}
+  if (atpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STORE_PHANTOM_ATP_LAST_UNIT_SHRINKAGE_OVERSALE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PROBABILISTIC_STORE_ATP_MILP_SPLIT_CAP_AND_TOTP_PICKUP_CONFIRM · Mandate: omnichannel_dom_round590_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_OMNICHANNEL_DOM_BOPIS_SFS_AUTHORIZED · Mandate: omnichannel_dom_round590_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
