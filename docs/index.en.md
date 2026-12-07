@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`704` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`705` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (65 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (81 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (250 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (251 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (154 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (67 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (87 guides)](#tax-fx-privacy-disputes)
@@ -180,7 +180,7 @@
 | 81 | **🏆 Agent Payment & Checkout 5-Protocol Selection & Tiered Human-in-the-Loop (`HITL`) Authorization Boundaries (`Stripe Agent Toolkit (SPT)` vs. `Visa Intelligent Commerce (VIC + TAP)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Corporate Virtual Cards (JIT VCN)` · 🏆 695th Bilingual SA Decision Guide Major Milestone!), Zero-Raw-`PAN` Enclaves + `1-Seller-1-Single-Use Scoped Tokens` (`Merchant_MID + Max_Cents + <=15m TTL`), 3-Tier `HITL` Boundaries (`<$50` Open Mandate / `$50-$500` Host `A2UI` / `>$500` Out-of-Band `W3C FIDO2 SPC` + `>$5k Entra SOD`) & Async Wake-Up `SHA-256 checkout_hash + Quote TTL` Re-Verification (`-43%` Loss) FAQ** | [English](agent-payment-checkout-protocols-hitl-tiered-mandate-695th-guide-faq.en.md) · [中文](agent-payment-checkout-protocols-hitl-tiered-mandate-695th-guide-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (250 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (251 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -436,6 +436,7 @@
 | 248 | **🏆 Retail E-Commerce Personalized AI Shopping Assistant & Cross-Category Outfit/Bundle Conversion Guide (`Shopify Sidekick + Storefront MCP & Functions` vs. `Amazon Rufus / Buy with Prime` vs. `Salesforce Agentforce for Retail` vs. `Azure AI Foundry + Constructor.io` · 🏆 Historic Round 575 Major Milestone!), Buyer-Size `ATP >= 2` Intersection + Deterministic Spec/Ingredient Compatibility Graphs + Single-DC Co-Location (`Split_DC <= 1`), Companion Cross-Subsidy + Edge Wasm `DiscountClass` Mutex (`Bundle_Net >= 1.15x COGS`) & Checkout `Hamilton Relative SSP` Line Proration + Partial-RMA Breakage Clawback (`Paid - Kept_MSRP`, `-43%` Loss) FAQ** | [English](ecommerce-ai-shopping-assistant-cross-category-bundle-conversion-r575-faq.en.md) · [中文](ecommerce-ai-shopping-assistant-cross-category-bundle-conversion-r575-faq.md) |
 | 249 | **🏆 OTA Flight & Hotel Smart Travel Planning, Automatic Price-Drop Re-Shopping (`Hold-Before-Cancel`) & `IRROPs` Cross-Domain Rebooking Guide (`Amadeus NDC / Nevio` vs. `Sabre Mosaic / GDS` vs. `Navan / TravelPerk` vs. `SAP Concur Travel` · 🏆 1,575th Deterministic Unit Test Major Milestone!), Atomic `Hold-Before-Cancel` Re-Shopping + `EMD-A` Ancillary Re-Association (`>=$25` Net Savings Floor), `ATPCO Cat-33 INVOL` Waiver Pinning + Hotel `Opera PMS` Guaranteed Late-Arrival Holds & `<=2` `PNR` Hold Anti-`ADM` Caps + Pre-Checkout `FEFO UET` Ticket-Credit Sweeps (`-43%` Loss) FAQ** | [English](ota-travel-planning-price-drop-rebooking-irrops-1575th-test-faq.en.md) · [中文](ota-travel-planning-price-drop-rebooking-irrops-1575th-test-faq.md) |
 | 250 | **🏆 End-to-End Commercial Agent Architecture: 5-State `Cart FSM`, Enterprise `ERP / CRM` (`Shopify Plus` vs. `Dynamics 365` vs. `SAP S/4HANA` vs. `Salesforce OMS`) Idempotent Order Placement, Anti-Double-Charge & Compensating `Saga` Guide (🏆 Historic Round 580 & 250th Pillar-3 Guide Dual Major Milestone!), 4-Step `Simulate -> Pre-Auth Hold -> ERP Commit -> Capture` Sequence (`0` Orphan Charges & `$0` Lost `3%` PSP Refund Fees), State-Derived `SHA-256` Idempotency Keys Mapped to `SAP BSTKD / D365 CustomerRef` with Mandatory `Read-Before-Retry` on `HTTP 504` Timeouts & Durable `Outbox` `<5s ISO 8583 0420` Reverse Compensation (`-43%` Loss) FAQ** | [English](e2e-cart-fsm-erp-crm-idempotent-order-saga-round580-faq.en.md) · [中文](e2e-cart-fsm-erp-crm-idempotent-order-saga-round580-faq.md) |
+| 251 | **🏆 Multi-Merchant Marketplace Split Settlement, `ZIP+4 vPOD` Delivery Escrow, Rolling Reserves & 3-Tier Clawback Waterfall Guide (`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet` · 🏆 705th Bilingual SA Decision Guide Major Milestone!), 64-Bit Integer-Cent Hamilton Largest-Remainder Conservation (`0` Cent Drift) + Licensed `PSP FBO` Custody, Buyer `9-Digit ZIP+4 vPOD + 7d` Escrow (`85%` Release / `15%` `90-Day` Reserve) & Atomic `reverse_transfer=true` + `Pending -> Reserve -> Seller Bank ACH` 3-Tier Clawback (`-43%` Loss) FAQ** | [English](marketplace-split-settlement-vpod-escrow-clawback-705th-guide-faq.en.md) · [中文](marketplace-split-settlement-vpod-escrow-clawback-705th-guide-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (154 Guides)

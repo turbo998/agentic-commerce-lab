@@ -48294,6 +48294,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_marketplace_split_705th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MarketplaceSplit705thGuidePolicyInput,
+            evaluate_marketplace_split_705th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_marketplace_split_705th_guide_policy(
+            MarketplaceSplit705thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "mkt_split_705th_200",
+        )
+
+        fbo = evaluate_marketplace_split_705th_guide_policy(
+            MarketplaceSplit705thGuidePolicyInput(
+                split_settlement_cent_drift_or_unlicensed_fbo_custody_veto=True
+            )
+        )
+        self.assertEqual(fbo["status_code"], 422)
+        self.assertEqual(
+            fbo["decision"],
+            "SPLIT_SETTLEMENT_CENT_DRIFT_OR_UNLICENSED_FBO_CUSTODY_VETO",
+        )
+
+        pod = evaluate_marketplace_split_705th_guide_policy(
+            MarketplaceSplit705thGuidePolicyInput(
+                pre_vpod_payout_release_or_missing_rolling_reserve_veto=True
+            )
+        )
+        self.assertEqual(pod["status_code"], 403)
+        self.assertEqual(
+            pod["decision"],
+            "PRE_VPOD_PAYOUT_RELEASE_OR_MISSING_ROLLING_RESERVE_VETO",
+        )
+
+        clw = evaluate_marketplace_split_705th_guide_policy(
+            MarketplaceSplit705thGuidePolicyInput(
+                unrecovered_seller_split_on_refund_or_missing_clawback_mandate_breach=True
+            )
+        )
+        self.assertEqual(clw["status_code"], 451)
+        self.assertEqual(
+            clw["decision"],
+            "UNRECOVERED_SELLER_SPLIT_ON_REFUND_OR_MISSING_CLAWBACK_MANDATE_BREACH",
+        )
+
+        optim = evaluate_marketplace_split_705th_guide_policy(
+            MarketplaceSplit705thGuidePolicyInput(
+                quarterly_cent_drift_fake_tracking_and_unrecovered_refund_pool_usd=490000.0,
+                hamilton_fbo_vpod_85_15_reserve_and_3tier_clawback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("marketplace_split_705th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "marketplace-split-705th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`704` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`705` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（65 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（81 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（250 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（251 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（154 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（67 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（87 篇）](#tax-fx-privacy-disputes)
@@ -180,7 +180,7 @@
 | 81 | **🏆 Agent 支付与结账五大协议横向选型对比及分级人工确认（`Tiered HITL`）授权边界设计（`Stripe Agent Toolkit (SPT)` vs. `Visa Intelligent Commerce (VIC + TAP)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `企业预算虚拟卡 (JIT Corporate VCN)` · 🏆 全库第 695 篇双语决策指南重大里程碑！）、全面隔离 16位明文 `PAN` 并签发绑定唯一 `Seller_MID + Max_Cents + <=15m TTL` 的单次受限令牌、废除聊天框纯文本 `YES` 实施三级风险 `HITL`（`<$50` 预签自动 / `$50-$500 A2UI` 卡片 / `>$500` 带外 `W3C FIDO2 SPC` 硬件签名与 `>$5k Entra SOD` 异人双签）及异步审批苏醒时刻重算并强校 `Wakeup_Checkout_Hash == Signed_Hash` 与 `Quote_TTL` 净省 43% Agent 架构选型 FAQ** | [中文](agent-payment-checkout-protocols-hitl-tiered-mandate-695th-guide-faq.md) · [English](agent-payment-checkout-protocols-hitl-tiered-mandate-695th-guide-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（250 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（251 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -436,6 +436,7 @@
 | 248 | **🏆 零售电商个性化 AI 导购与跨品类搭配转化助手（`AI Shopping Assistant & Cross-Category Bundle Conversion`）选型对比（`Shopify Sidekick + Storefront MCP & Functions` vs. `Amazon Rufus / Buy with Prime` vs. `Salesforce Agentforce for Retail` vs. `Azure AI Foundry + Constructor.io` · 🏆 第 575 轮夜间深度研究重大里程碑！）、推荐成套穿搭/数码套装前强制核验买方尺码全件现货 `ATP >= 2`、物理接口/成分禁忌知识图谱与同仓集拼（`Split_Warehouse <= 1`）、由高毛利配件交叉补贴主品并在边缘 Wasm 锁死套装折扣与外部折扣码互斥（`Bundle_Net >= 1.15x COGS`）及下单按 `Hamilton` 最大余数法分摊行项目并在拆包仅退主品时按 `实付总额 - 保留件独立原价` 倒扣防白嫖赠品净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-ai-shopping-assistant-cross-category-bundle-conversion-r575-faq.md) · [English](ecommerce-ai-shopping-assistant-cross-category-bundle-conversion-r575-faq.en.md) |
 | 249 | **🏆 OTA 机酒差旅智能规划、自动比价降价重订（`Price-Drop Auto Re-Shopping`）与航变延误（`IRROPs`）跨机酒联动改签 Agent 选型对比（`Amadeus NDC / Nevio` vs. `Sabre Mosaic / GDS` vs. `Navan / TravelPerk` vs. `SAP Concur Travel` · 🏆 全库第 1,575 项确定性单元测试重大里程碑！）、降价重订强制执行 `Hold-Before-Cancel` 先锁新单确认号、原子重挂付费选座/行李 `EMD-A` 且核验扣除罚金后净省 `>=$25`、非自愿航变（`Delay >= 3h`）强制注入 `ATPCO Cat-33 INVOL` 免费改签豁免码并向目的地酒店 `Opera PMS` 自动发送晚到保房指令防午夜 `No-Show` 砍房及单航段占座循环硬锁 `<=2次` 防 `$250 ADM` 罚单与出票前按 `FEFO` 强制冲抵企业 `UET` 退票积分池净省 43% Agent 架构选型 FAQ** | [中文](ota-travel-planning-price-drop-rebooking-irrops-1575th-test-faq.md) · [English](ota-travel-planning-price-drop-rebooking-irrops-1575th-test-faq.en.md) |
 | 250 | **🏆 端到端商业智能体架构设计：五态购物车状态机（`5-State Cart FSM`）、对接企业 `ERP / CRM / 电商后台`（`Shopify Plus` vs. `Dynamics 365` vs. `SAP S/4HANA` vs. `Salesforce OMS`）幂等下单、防重扣款与异常补偿（`Saga`）指南（🏆 第 580 轮夜间深度研究与第三域第 250 篇双重大里程碑！）、严格执行“预模拟（`Simulate`）→预授权冻结（`Hold`）→`ERP` 落库拿单号（`Commit`）→确认实扣（`Capture`）”四步铁律消灭单边扣款无头单与 `3%` 不可退手续费、由购物车状态派生确定性幂等键绑定 `SAP BSTKD / D365 CustomerRef` 并在遇 `HTTP 504` 超时强制先按 `BSTKD` 回读（`Read-Before-Retry`）防双倍发货及基于持久化 `Outbox` 在失败 `<5s` 内发送 `ISO 8583 0420` 冲正释放卡额度/库存/优惠券净省 43% Agent 架构选型 FAQ** | [中文](e2e-cart-fsm-erp-crm-idempotent-order-saga-round580-faq.md) · [English](e2e-cart-fsm-erp-crm-idempotent-order-saga-round580-faq.en.md) |
+| 251 | **🏆 多商户电商平台分账清结算（`Marketplace Split Settlement`）、妥投滚动保证金托管（`ZIP+4 vPOD Escrow & Rolling Reserve`）与退货逆向三级追偿（`3-Tier Clawback Waterfall`）Agent 选型对比（`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet` · 🏆 全库第 705 篇双语决策指南重大里程碑！）、64位整数美分汉密尔顿最大余数法（`0` 尾差）分摊与持牌 `PSP FBO` 备付金隔离存管防非法二清、核验承运商妥投匹配买方 `9位 ZIP+4` 且满 `7天` 才释放 `85%` 货款并留存 `15%` 90天滚动保证金防假单号跑路及买家退款原子绑定 `reverse_transfer=true` 与“在途款→15%保证金→卖家银行 `ACH Debit`”三级追偿净省 43% Agent 架构选型 FAQ** | [中文](marketplace-split-settlement-vpod-escrow-clawback-705th-guide-faq.md) · [English](marketplace-split-settlement-vpod-escrow-clawback-705th-guide-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（154 篇）

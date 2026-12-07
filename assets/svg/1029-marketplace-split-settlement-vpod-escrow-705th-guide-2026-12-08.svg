@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1029" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#0e213c"/>
+      <stop offset="100%" stop-color="#062920"/>
+    </linearGradient>
+    <linearGradient id="hdr1029" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1029)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1029)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,029 · Multi-Merchant Marketplace Split Settlement, vPOD Escrow &amp; 3-Tier Clawback</text>
+  <text x="44" y="75" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 705th Bilingual SA Decision Guide Milestone (#705 · Sandbox #479 · Test #1,583) · Stripe Connect vs. Adyen for Platforms vs. Mirakl Payout vs. PayPal Hyperwallet</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="54" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Hamilton Cent Conservation &amp; Licensed FBO</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Zero Penny Drift &amp; Zero Unlicensed Money-Tx:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="56" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Sum(Seller_Splits) + Platform_Fee == Total_Cents</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Allocate Remainder via Hamilton Largest-Remainder</text>
+  <text x="56" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Custody: Licensed PSP FBO Account (PSD2/MTL)</text>
+  <text x="56" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">64-Bit Integer Cents Only (Ban Float Math)</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">100% Ledger Balance &amp; Regulatory Immunity</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Splits $100.00 across 3 sellers ($33.34/$33.33/$33.33)</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Marketplace never touches raw seller funds in own bank</text>
+  <text x="56" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Eliminates PSD2 / FinCEN unlicensed MTL fines</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">1-Cent Rounding Drift or Corporate Bank Mix (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Float division loses 1 cent ($99.99 != $100.00)</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Co-mingles seller funds in platform operating bank</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">SPLIT_CENT_DRIFT_OR_UNLICENSED_CUSTODY_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="446" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. ZIP+4 vPOD + 7d Escrow &amp; 15% Rolling Reserve</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Stop Fake-Tracking Hit-and-Run Seller Payouts:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Release_Condition: Carrier_vPOD_ZIP9 == Buyer_ZIP9</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Post_Delivery_Inspection_Hold == +7 Days</text>
+  <text x="448" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Payout_Split: 85% Released / 15% 90d Reserve</text>
+  <text x="448" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">KYB Velocity Cap on New Sellers (&lt;90d Tenure)</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Seller Bust-Out &amp; Fake Tracking Loss</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks payout when tracking delivers to wrong address</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Holds 15% reserve to cover 90-day chargeback tail</text>
+  <text x="448" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Protects platform balance sheet from hit-and-run</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Payout on Label Print or Fake Tracking (HTTP 403)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Disburses 100% cash when seller prints shipping label</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Seller withdraws $80k &amp; vanishes before RMA window</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">PRE_VPOD_PAYOUT_OR_MISSING_RESERVE_403</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="838" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Atomic reverse_transfer &amp; 3-Tier Clawback</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Recover Seller Share on Buyer Refunds:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">Buyer_Refund -&gt; Atomic reverse_transfer=true</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Tier 1: Net Against Seller Pending_Escrow</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Tier 2: Draw From 15% Rolling_Reserve_Pool</text>
+  <text x="840" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Tier 3: Signed ACH / SEPA Direct Debit Mandate</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Platform-Subsidized Seller Refunds</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Recovers 85% seller payout share automatically</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Prevents negative seller balances stranded on platform</text>
+  <text x="840" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Proportional platform commission refund accounting</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Unrecovered Platform-Funded Refund (HTTP 451)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Refunds buyer $1,000 from platform master account</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Fails to claw back $850 already paid out to seller</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">UNRECOVERED_SELLER_SHARE_REFUND_LOSS_451</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way Multi-Merchant Marketplace Split Settlement Platform Matrix &amp; FinOps Impact ($490k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Stripe Connect (Separate Charges &amp; Transfers)</tspan>: Best for multi-seller cart splitting, delayed escrow transfers &amp; atomic `reverse_transfer`.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Adyen for Platforms vs. Mirakl Payout</tspan>: Global omnichannel retail marketplace sub-accounts vs. turnkey enterprise B2B/B2C marketplace catalog+payout.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">PayPal Hyperwallet</tspan>: Best for mass cross-border gig/creator/seller disbursements in 200+ markets via local rails.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">705th Guide Milestone · Sandbox #479</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $210,700/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: mkt_split_705th_optim_409</text>
+</svg>
