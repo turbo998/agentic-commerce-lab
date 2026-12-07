@@ -49994,6 +49994,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ota_hotel_bedbank_730th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OtaHotelBedbank730thGuidePolicyInput,
+            evaluate_ota_hotel_bedbank_730th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ota_hotel_bedbank_730th_guide_policy(
+            OtaHotelBedbank730thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "ota_bedbank_730_200",
+        )
+
+        par = evaluate_ota_hotel_bedbank_730th_guide_policy(
+            OtaHotelBedbank730thGuidePolicyInput(
+                bedbank_parity_leak_or_pms_walk_risk_veto=True
+            )
+        )
+        self.assertEqual(par["status_code"], 422)
+        self.assertEqual(
+            par["decision"],
+            "BEDBANK_PARITY_LEAK_OR_PMS_WALK_RISK_VETO",
+        )
+
+        vcc = evaluate_ota_hotel_bedbank_730th_guide_policy(
+            OtaHotelBedbank730thGuidePolicyInput(
+                vcc_incidental_overcharge_or_date_window_veto=True
+            )
+        )
+        self.assertEqual(vcc["status_code"], 403)
+        self.assertEqual(
+            vcc["decision"],
+            "VCC_INCIDENTAL_OVERCHARGE_OR_DATE_WINDOW_VETO",
+        )
+
+        ftc = evaluate_ota_hotel_bedbank_730th_guide_policy(
+            OtaHotelBedbank730thGuidePolicyInput(
+                ftc_resort_fee_drip_or_timezone_cancel_breach=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 451)
+        self.assertEqual(
+            ftc["decision"],
+            "FTC_RESORT_FEE_DRIP_OR_TIMEZONE_CANCEL_BREACH",
+        )
+
+        optim = evaluate_ota_hotel_bedbank_730th_guide_policy(
+            OtaHotelBedbank730thGuidePolicyInput(
+                quarterly_walk_relocation_vcc_overcharge_and_tz_cancel_pool_usd=460000.0,
+                giata_parity_single_use_vcc_and_relocation_escrow_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 257600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ota_hotel_bedbank_730th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ota-hotel-bedbank-730th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
