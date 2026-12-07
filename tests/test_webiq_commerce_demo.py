@@ -48022,6 +48022,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_ap_1025th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bAp1025thSvgPolicyInput,
+            evaluate_b2b_ap_1025th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_ap_1025th_svg_policy(
+            B2bAp1025thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_ap_1025th_200",
+        )
+
+        uom = evaluate_b2b_ap_1025th_svg_policy(
+            B2bAp1025thSvgPolicyInput(
+                base_uom_conversion_mismatch_or_unreceived_net_grn_overbill_veto=True
+            )
+        )
+        self.assertEqual(uom["status_code"], 422)
+        self.assertEqual(
+            uom["decision"],
+            "BASE_UOM_CONVERSION_MISMATCH_OR_UNRECEIVED_NET_GRN_OVERBILL_VETO",
+        )
+
+        bec = evaluate_b2b_ap_1025th_svg_policy(
+            B2bAp1025thSvgPolicyInput(
+                bec_remit_iban_mismatch_or_canonical_duplicate_invoice_breach=True
+            )
+        )
+        self.assertEqual(bec["status_code"], 451)
+        self.assertEqual(
+            bec["decision"],
+            "BEC_REMIT_IBAN_MISMATCH_OR_CANONICAL_DUPLICATE_INVOICE_BREACH",
+        )
+
+        dsc = evaluate_b2b_ap_1025th_svg_policy(
+            B2bAp1025thSvgPolicyInput(
+                missed_high_apr_early_pay_discount_or_premature_net_terms_float_loss_veto=True
+            )
+        )
+        self.assertEqual(dsc["status_code"], 403)
+        self.assertEqual(
+            dsc["decision"],
+            "MISSED_HIGH_APR_EARLY_PAY_DISCOUNT_OR_PREMATURE_NET_TERMS_FLOAT_LOSS_VETO",
+        )
+
+        optim = evaluate_b2b_ap_1025th_svg_policy(
+            B2bAp1025thSvgPolicyInput(
+                quarterly_uom_overpay_bec_hijack_and_missed_early_discount_pool_usd=500000.0,
+                marm_base_uom_readonly_lfbk_and_4h_stp_2_10_net_30_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_ap_1025th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-ap-1025th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

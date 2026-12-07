@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1025" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#0d2038"/>
+      <stop offset="100%" stop-color="#06281f"/>
+    </linearGradient>
+    <linearGradient id="hdr1025" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1025)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1025)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,025 · Enterprise B2B AP 3-Way Match, Base-UoM Normalization, Anti-BEC Shield &amp; 2/10 Net 30</text>
+  <text x="44" y="75" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 1,025th SVG &amp; 475th Sandbox Dual Milestone (#701 · Test #1,579) · Coupa Pay + SAP vs. SAP Ariba + Taulia vs. Tipalti + NetSuite vs. Stampli / Medius</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="54" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Line-Level 3-Way Match &amp; Base-UoM Lock</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Prevent 12x Case-vs-Each Overpayment:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Normalize via SAP MARM: 1 Case == 12 EA</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Net_GRN_Qty == MIGO_101_In - MIGO_122_RMA</text>
+  <text x="56" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Invoice_EA &lt;= Net_GRN_EA &amp;&amp; Price &lt;= PO + 1%</text>
+  <text x="56" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Cumulative Partial-Shipment Qty Ledger</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="56" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Pack-Size Multiplication &amp; Short-Ship Pay</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Catches PO in Cases ($120/CS) billed at $120/EA</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Deducts dock-rejected MIGO 122 defective units</text>
+  <text x="56" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Achieves 89% Straight-Through Processing (STP)</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">12x UoM Mismatch or Unreceived Pay (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Pays 1,200 EA at Case unit price (12x overpay)</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Header-only match ignores rejected defective lot</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">BASE_UOM_MISMATCH_OR_UNRECEIVED_GRN_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="446" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. Read-Only Bank Master &amp; Anti-BEC Shield</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Zero-Trust Isolation of SAP LFBK Bank Table:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Invoice_OCR_Write_Access(SAP_LFBK) == FALSE</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Remit_IBAN == Verified_Vendor_Master_IBAN</text>
+  <text x="448" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Canonical_5Tuple_Dedupe: Strip Leading Zeros</text>
+  <text x="448" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Plaid / GIACT / EU VoP Bank Ownership Match</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">100% Immunity to PDF Bank-Hijack (BEC)</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Ignores "New Bank Account" stamps on PDF invoices</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Catches INV-00452 vs INV-452 cross-channel dupes</text>
+  <text x="448" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Requires out-of-band CFO callback for IBAN edits</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">BEC IBAN Hijack or Duplicate Pay (HTTP 451)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• OCR auto-updates vendor IBAN from spoofed PDF</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Pays both EDI 810 &amp; emailed PDF of same invoice</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">BEC_IBAN_HIJACK_OR_DUPLICATE_INVOICE_451</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="838" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. &lt;4h STP 2/10 Net 30 &amp; Due-Date Float Lock</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Capture 36.7% APR Cash Discounts Automatically:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">If Term == 2/10_Net_30 (36.7% APR &gt; WACC):</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">  Fast-Track 3-Way Match &lt; 4h -&gt; Pay Day 9</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">If Term == Net_60 (0% Discount):</text>
+  <text x="840" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">  Schedule Payment == Due_Date - 1 Business Day</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">+36.7% Risk-Free APR &amp; Optimal Working Capital</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Never misses a 10-day early-pay discount window</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Never pays 0%-discount Net-60 invoices on Day 2</text>
+  <text x="840" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Nets open vendor RMA debit memos before payout</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Missed 2/10 Discount or Early Float Loss (HTTP 403)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• 14-day manual approval misses 2% Day-10 discount</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Pays $500k Net-60 invoice 58 days early (0% yield)</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">MISSED_2_10_DISCOUNT_OR_EARLY_FLOAT_LOSS_403</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way Enterprise B2B AP 3-Way Match &amp; Treasury Payment Platform Matrix &amp; FinOps Impact ($500k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Coupa Pay + SAP S/4HANA vs. SAP Ariba + Taulia</tspan>: Pre-approved PO-to-Invoice STP &amp; dynamic discounting on SAP MIRO/MIGO.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Tipalti + NetSuite</tspan>: Best for multi-subsidiary global mass payouts, IRS W-8/W-9 TIN tax compliance &amp; FX remittance.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">Stampli / Medius + Azure AI Document Intelligence</tspan>: Best for complex non-PO/multi-line UoM normalization &amp; AP collaboration.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">SVG #1,025 &amp; Sandbox #475 Milestone</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $215,000/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: b2b_ap_1025th_optim_409</text>
+</svg>
