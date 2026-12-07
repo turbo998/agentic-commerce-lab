@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1016" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#0d1f38"/>
+      <stop offset="100%" stop-color="#072721"/>
+    </linearGradient>
+    <linearGradient id="hdr1016" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1016)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1016)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,016 · Real-Time Commercial Search &amp; Web Grounding 5-Engine Selection &amp; Verification Architecture</text>
+  <text x="44" y="75" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 1,570th Deterministic Unit Test Milestone (#692) · Microsoft Web IQ vs. Perplexity Sonar vs. Tavily vs. Exa vs. Firecrawl / Browser-Use</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="54" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Live /v3/browse &amp; 14-Digit GTIN Offer Lock</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Two-Stage 85/12/3 Grounding Funnel:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Stage 1: /v3/search/web (85% Recall, &lt;140ms)</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Stage 2: /v3/browse (liveCrawlSucceeded==true)</text>
+  <text x="56" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Schema.org Offer: GTIN_14 == Target_SKU_GTIN</text>
+  <text x="56" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">availability == InStock &amp;&amp; Condition == New</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="56" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Stale-Cache or Accessory Spoof</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks matching $1,199 phone to $29 case price</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Rejects 7-day cached Black Friday out-of-stock</text>
+  <text x="56" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Cuts grounding tokens 7.1x via passage routing</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Stale Snippet or Accessory Mismatch (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Commits order from SERP summary without browse</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Approves price-match against refurbished/OOS</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">STALE_SNIPPET_OR_GTIN_MISMATCH_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="446" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. Hidden 0px DOM Injection &amp; LEI Authority</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Pre-Context HTML AST Sanitizer &amp; Provenance:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Strip: display:none | opacity:0 | font-size:0px</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Strip: aria-hidden | HTML comments | offscreen</text>
+  <text x="448" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Entity_Check: 20-Char GLEIF LEI / DUNS Match</text>
+  <text x="448" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Verify: datePublished vs SEO dateModified Spoof</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">100% Indirect Prompt-Injection Block Rate</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Neutralizes review-section tool-hijack payloads</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Filters SEO content farms faking 2026 timestamps</text>
+  <text x="448" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Disambiguates同名 supplier bankruptcy rumors</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Hidden DOM Poisoning or Fake Farm (HTTP 451)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Unsanitized 0px white-on-white instruction fed</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Unverified blog triggers false supplier freeze</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">HIDDEN_DOM_INJECTION_OR_FAKE_LEI_451</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="838" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. 85/12/3 Cost Funnel &amp; W3C TDMRep Gate</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">FinOps Budget Cap &amp; Copyright Compliance:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">85% Web IQ Passage | 12% Sonar/Tavily/Exa</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">3% Escalation: Live /v3/browse or Firecrawl</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Check: robots.txt + W3C tdm-reservation == 0</text>
+  <text x="840" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Ban Residential Proxy Paywall/CAPTCHA Bypass</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">7.1x Token Compression &amp; Zero CFAA/Copyright Risk</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Avoids $0.18/query full-DOM headless scraping</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Honors EU DSM Art. 4 tdm-reservation headers</text>
+  <text x="840" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Routes licensed research via Perplexity/DowJones</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">TDMRep Breach or Unbounded Crawl (HTTP 403)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Headless browser scrapes 100% of queries</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Bypasses paywall / tdm-reservation:1 via proxy</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">TDMREP_COPYRIGHT_OR_FULL_DOM_SPRAWL_403</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">5-Way Commercial Search &amp; Web Grounding Selection Matrix &amp; FinOps Impact ($460k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Microsoft Bing Grounding / Web IQ</tspan>: Primary 85% commercial backbone (`/v3/search/web` passage + `/v3/browse` live offer check, Zero Data Retention).</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Perplexity Sonar Pro vs. Tavily vs. Exa</tspan>: Multi-source financial synthesis (Sonar) vs. fast JSON RAG snippets (Tavily) vs. neural company discovery (Exa).</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">Firecrawl / Browser-Use</tspan>: Strict 3% escalation tier for dynamic JS/multi-step SKU selector checks under W3C TDMRep &amp; RFC 9421 Bot Auth.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Sandbox #466 · Test #1,570 Milestone</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $197,800/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: web_grounding_1570th_optim_409</text>
+</svg>

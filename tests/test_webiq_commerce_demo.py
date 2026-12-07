@@ -47410,6 +47410,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_commercial_search_grounding_1570th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialSearchGrounding1570thTestPolicyInput,
+            evaluate_commercial_search_grounding_1570th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_commercial_search_grounding_1570th_test_policy(
+            CommercialSearchGrounding1570thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "web_grounding_1570th_200",
+        )
+
+        gtin = evaluate_commercial_search_grounding_1570th_test_policy(
+            CommercialSearchGrounding1570thTestPolicyInput(
+                stale_search_snippet_or_accessory_gtin_mismatch_veto=True
+            )
+        )
+        self.assertEqual(gtin["status_code"], 422)
+        self.assertEqual(
+            gtin["decision"],
+            "STALE_SEARCH_SNIPPET_OR_ACCESSORY_GTIN_MISMATCH_VETO",
+        )
+
+        dom = evaluate_commercial_search_grounding_1570th_test_policy(
+            CommercialSearchGrounding1570thTestPolicyInput(
+                hidden_dom_prompt_injection_or_unverified_entity_lei_breach=True
+            )
+        )
+        self.assertEqual(dom["status_code"], 451)
+        self.assertEqual(
+            dom["decision"],
+            "HIDDEN_DOM_PROMPT_INJECTION_OR_UNVERIFIED_ENTITY_LEI_BREACH",
+        )
+
+        tdm = evaluate_commercial_search_grounding_1570th_test_policy(
+            CommercialSearchGrounding1570thTestPolicyInput(
+                tdmrep_copyright_or_unbounded_full_dom_scrape_veto=True
+            )
+        )
+        self.assertEqual(tdm["status_code"], 403)
+        self.assertEqual(
+            tdm["decision"],
+            "TDMREP_COPYRIGHT_OR_UNBOUNDED_FULL_DOM_SCRAPE_VETO",
+        )
+
+        optim = evaluate_commercial_search_grounding_1570th_test_policy(
+            CommercialSearchGrounding1570thTestPolicyInput(
+                quarterly_stale_price_match_dom_poisoning_and_full_dom_scrape_pool_usd=460000.0,
+                live_browse_gtin_lock_dom_ast_sanitizer_and_85_12_3_funnel_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 262200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("commercial_search_grounding_1570th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-search-grounding-1570th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
