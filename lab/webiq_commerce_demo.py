@@ -56084,6 +56084,82 @@ def evaluate_agent_declarative_a2ui_1595th_test_policy(
 
 
 @dataclass(frozen=True)
+class AgentCitToMitDunningRound599PolicyInput:
+    quarterly_3ds2_drop_off_expired_card_churn_and_retry_fine_pool_usd: float = 470000.0
+    unlinked_mit_missing_cit_trace_id_3ds2_deadlock_veto: bool = False
+    stale_pan_or_hard_decline_retry_penalty_storm_veto: bool = False
+    mit_amount_exceeds_cit_ceiling_or_missing_pre_debit_notice_breach: bool = False
+    cit_trace_chain_emvco_token_and_smart_dunning_ready: bool = False
+
+
+def evaluate_agent_cit_to_mit_dunning_round599_policy(
+    policy_input: AgentCitToMitDunningRound599PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_3ds2_drop_off_expired_card_churn_and_retry_fine_pool_usd
+        ),
+    )
+    if policy_input.mit_amount_exceeds_cit_ceiling_or_missing_pre_debit_notice_breach:
+        return {
+            "status_code": 451,
+            "decision": "MIT_AMOUNT_EXCEEDS_CIT_CEILING_OR_MISSING_PRE_DEBIT_NOTICE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stale_pan_or_hard_decline_retry_penalty_storm_veto:
+        return {
+            "status_code": 403,
+            "decision": "STALE_PAN_OR_HARD_DECLINE_RETRY_PENALTY_STORM_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unlinked_mit_missing_cit_trace_id_3ds2_deadlock_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNLINKED_MIT_MISSING_CIT_TRACE_ID_3DS2_DEADLOCK_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cit_trace_chain_emvco_token_and_smart_dunning_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "CIT_TRACE_CHAIN_EMVCO_TOKEN_AND_SMART_DUNNING_CONFIRM",
+            "mandate_token": "agent_mit_round599_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AGENT_CIT_TO_MIT_AND_DUNNING_AUTHORIZED",
+        "mandate_token": "agent_mit_round599_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -82156,6 +82232,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agent_cit_to_mit_dunning_round599_guard = {
+        "authorized_200": evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput()
+        ),
+        "unlinked_mit_422": evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput(
+                unlinked_mit_missing_cit_trace_id_3ds2_deadlock_veto=True
+            )
+        ),
+        "stale_pan_or_retry_403": evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput(
+                stale_pan_or_hard_decline_retry_penalty_storm_veto=True
+            )
+        ),
+        "over_ceiling_451": evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput(
+                mit_amount_exceeds_cit_ceiling_or_missing_pre_debit_notice_breach=True
+            )
+        ),
+        "agent_cit_to_mit_dunning_round599_409": evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput(
+                cit_trace_chain_emvco_token_and_smart_dunning_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -82883,6 +82985,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_tail_spend_spot_buy_715th_guide_guard": b2b_tail_spend_spot_buy_715th_guide_guard,
         "cross_border_treasury_1040th_svg_guard": cross_border_treasury_1040th_svg_guard,
         "agent_declarative_a2ui_1595th_test_guard": agent_declarative_a2ui_1595th_test_guard,
+        "agent_cit_to_mit_dunning_round599_guard": agent_cit_to_mit_dunning_round599_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -120751,6 +120854,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="aui1595-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 AST_DOM_PURIFIER_HOST_BOUND_A2UI_AND_CSP_LOCK_CONFIRM · Mandate: agent_a2ui_1595th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agent-cit-to-mit-dunning-round599-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 智能体无人值守订阅续费与自动补货 (CIT-to-MIT)、EMVCo 卡组网络令牌、3DS2 免挑战豁免与智能择日收款选型沙盒 (Stripe Billing + Network Tokens vs. Adyen RevenueAccelerate vs. Recurly/Butter vs. Visa VTS · 第 599 轮研究)</div>
+            <div class="finops-sub">针对凌晨 3点自动补货漏挂首次 CIT 的 15位卡组追踪号 (NTI) 被发卡行误弹 3DS2 死锁掉单、静态卡号过期流失与对挂失卡硬拒付盲目重试 20次触发 $0.15/次罚单、以及超授权上限静默扣款，执行 15位 NTI 证据链锁 (HTTP 422)、EMVCo 网络令牌与软硬拒付分流锁 (HTTP 403) 及 MIT 限额与解耦推送重签锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="mit599-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度凌晨自动补货与续费被 3DS2 挑战死锁掉单、实体卡到期换卡导致的被动流失、以及硬拒付盲目重试罚金与超限拒付风险池 (USD)</span>
+            <input type="number" id="mit599-gross-input" value="470000" min="0" step="10000" oninput="recalcAgentCitToMitDunningRound599Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 后台 MIT 标识与首次在场 CIT 15位卡组追踪号 (NTI) 证据链门禁</span>
+            <select id="mit599-nti-select" onchange="recalcAgentCitToMitDunningRound599Sandbox()">
+              <option value="enforced" selected>强制：标注 initiator=MIT 并挂载首次 3DS2/Passkey 核身的 15位 NTI 追踪号</option>
+              <option value="breach">阻断：凌晨 3点后台扣款漏传 15位 NTI 被欧洲/日本发卡行弹 3DS2 死锁 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. EMVCo 网络令牌自动换卡与硬拒付零重试 (Hard/Soft Decline) 门禁</span>
+            <select id="mit599-tok-select" onchange="recalcAgentCitToMitDunningRound599Sandbox()">
+              <option value="enforced" selected>强制：VTS/MDES 网络令牌自动换卡；硬拒付 0次重试，余额不足 &lt;=4次发薪日重试</option>
+              <option value="breach">否决：存静态过期 PAN 掉单或对 Stolen Card 硬拒付狂刷 20次被罚 $0.15/次 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. MIT 扣款上限护栏 (&lt;=CIT_Ceiling) 与 24h 异步手机解耦重签门禁</span>
+            <select id="mit599-cap-select" onchange="recalcAgentCitToMitDunningRound599Sandbox()">
+              <option value="enforced" selected>强制：校验 MIT_Cents &lt;= CIT_Ceiling，超限自动锁库 24h 推送手机指纹重签</option>
+              <option value="breach">拦截：用户签 $60 补货上限却因涨价静默刷走 $145 引发 Code 10.4 拒付 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. CIT-to-MIT 密码学锚定、网络令牌动态密文与发薪日催收模式</span>
+            <select id="mit599-opt-select" onchange="recalcAgentCitToMitDunningRound599Sandbox()">
+              <option value="enabled" selected>开启：15位 NTI 链 + EMVCo 网络令牌 + 发薪日精准重试 (-43% 被动流失与罚金)</option>
+              <option value="baseline">关闭：静态明文卡号、无 NTI 裸扣与固定间隔盲目轮询基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 3DS2 死锁掉单、过期换卡与重试罚金敞口</div>
+            <div class="finops-kpi-val" id="mit599-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净网络令牌收单与智能催收成本</div>
+            <div class="finops-kpi-val" id="mit599-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回被动流失订阅、自动补货与免罚金额</div>
+            <div class="finops-kpi-val" id="mit599-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="mit599-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 CIT_TRACE_CHAIN_EMVCO_TOKEN_AND_SMART_DUNNING_CONFIRM · Mandate: agent_mit_round599_optim_409
         </div>
       </div>
 
@@ -168752,6 +168916,79 @@ function recalcAgentDeclarativeA2ui1595thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENT_DECLARATIVE_A2UI_AUTHORIZED · Mandate: agent_a2ui_1595th_200';
+}}
+
+function recalcAgentCitToMitDunningRound599Sandbox() {{
+  const grossInput = document.getElementById('mit599-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const ntiGate = document.getElementById('mit599-nti-select').value;
+  const tokGate = document.getElementById('mit599-tok-select').value;
+  const capGate = document.getElementById('mit599-cap-select').value;
+  const optMode = document.getElementById('mit599-opt-select').value;
+
+  const grossKpi = document.getElementById('mit599-gross-kpi');
+  const netKpi = document.getElementById('mit599-net-kpi');
+  const savingsKpi = document.getElementById('mit599-savings-kpi');
+  const statusKpi = document.getElementById('mit599-status-kpi');
+  const banner = document.getElementById('mit599-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (capGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 MIT_AMOUNT_EXCEEDS_CIT_CEILING_OR_MISSING_PRE_DEBIT_NOTICE_BREACH · Mandate: null';
+    return;
+  }}
+  if (tokGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 STALE_PAN_OR_HARD_DECLINE_RETRY_PENALTY_STORM_VETO · Mandate: null';
+    return;
+  }}
+  if (ntiGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNLINKED_MIT_MISSING_CIT_TRACE_ID_3DS2_DEADLOCK_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 CIT_TRACE_CHAIN_EMVCO_TOKEN_AND_SMART_DUNNING_CONFIRM · Mandate: agent_mit_round599_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AGENT_CIT_TO_MIT_AND_DUNNING_AUTHORIZED · Mandate: agent_mit_round599_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

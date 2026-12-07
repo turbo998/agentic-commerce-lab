@@ -49178,6 +49178,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_cit_to_mit_dunning_round599_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentCitToMitDunningRound599PolicyInput,
+            evaluate_agent_cit_to_mit_dunning_round599_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_mit_round599_200",
+        )
+
+        nti = evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput(
+                unlinked_mit_missing_cit_trace_id_3ds2_deadlock_veto=True
+            )
+        )
+        self.assertEqual(nti["status_code"], 422)
+        self.assertEqual(
+            nti["decision"],
+            "UNLINKED_MIT_MISSING_CIT_TRACE_ID_3DS2_DEADLOCK_VETO",
+        )
+
+        tok = evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput(
+                stale_pan_or_hard_decline_retry_penalty_storm_veto=True
+            )
+        )
+        self.assertEqual(tok["status_code"], 403)
+        self.assertEqual(
+            tok["decision"],
+            "STALE_PAN_OR_HARD_DECLINE_RETRY_PENALTY_STORM_VETO",
+        )
+
+        cap = evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput(
+                mit_amount_exceeds_cit_ceiling_or_missing_pre_debit_notice_breach=True
+            )
+        )
+        self.assertEqual(cap["status_code"], 451)
+        self.assertEqual(
+            cap["decision"],
+            "MIT_AMOUNT_EXCEEDS_CIT_CEILING_OR_MISSING_PRE_DEBIT_NOTICE_BREACH",
+        )
+
+        optim = evaluate_agent_cit_to_mit_dunning_round599_policy(
+            AgentCitToMitDunningRound599PolicyInput(
+                quarterly_3ds2_drop_off_expired_card_churn_and_retry_fine_pool_usd=470000.0,
+                cit_trace_chain_emvco_token_and_smart_dunning_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_cit_to_mit_dunning_round599_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-cit-to-mit-dunning-round599-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

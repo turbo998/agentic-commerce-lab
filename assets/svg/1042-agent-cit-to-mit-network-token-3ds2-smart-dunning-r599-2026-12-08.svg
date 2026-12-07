@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1042" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b14"/>
+      <stop offset="50%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent1042" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1042)"/>
+  <rect x="24" y="20" width="1152" height="84" rx="14" fill="#0f172a" stroke="url(#accent1042)" stroke-width="2.5"/>
+  <text x="48" y="54" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="800">🏆 ROUND 599: AGENT CIT-TO-MIT AUTO-REPLENISHMENT, NETWORK TOKENS &amp; SMART DUNNING</text>
+  <text x="48" y="84" fill="#38bdf8" font-family="Consolas, monospace" font-size="13.5" font-weight="600">SVG #1,042 · Sandbox #492 · Test #1,596 · Guide #718 (Pillar 2 #84) · Stripe Network Tokens vs. Adyen RevenueAccelerate vs. Recurly/Butter</text>
+
+  <!-- Left Panel: 3 Fatal CIT-to-MIT & Recurring Dunning Traps -->
+  <rect x="24" y="122" width="368" height="430" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="24" y="122" width="368" height="38" rx="12" fill="#7f1d1d"/>
+  <text x="42" y="146" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">❌ 3 Fatal Agentic CIT-to-MIT &amp; Dunning Traps</text>
+
+  <rect x="40" y="174" width="336" height="112" rx="8" fill="#1f2937" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Unlinked MIT 3DS2 Soft-Decline Deadlock (HTTP 422)</text>
+  <text x="52" y="218" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• 03:00 AM background auto-replenish agent sends charge</text>
+  <text x="52" y="236" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  as CIT or omits initial 15-digit Visa/MC Trace_ID (NTI)</text>
+  <text x="52" y="254" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Issuer demands 3DS2 OTP while user is asleep -&gt; Fail!</text>
+  <text x="52" y="272" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">Gate: Mandatory MIT Flag + 15-Digit CIT Scheme_Trace_ID</text>
+
+  <rect x="40" y="298" width="336" height="112" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="52" y="320" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. Stale Vaulted PAN &amp; Retry Penalty Storm (HTTP 403)</text>
+  <text x="52" y="342" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Charging expired/reissued static 16-digit PANs causes</text>
+  <text x="52" y="360" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  9% involuntary churn; naive cron retries 20x on Hard</text>
+  <text x="52" y="378" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">  Decline (`Stolen Card / Closed`), triggering $0.15/try fine!</text>
+  <text x="52" y="396" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Gate: EMVCo Network Token + Hard/Soft Decline Classifier</text>
+
+  <rect x="40" y="422" width="336" height="114" rx="8" fill="#1f2937" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="52" y="444" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. Variable MIT Price Spike Without Notice (HTTP 451)</text>
+  <text x="52" y="466" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Auto-replenish agent charges $145 for coffee pods when</text>
+  <text x="52" y="484" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  user's CIT mandate capped at $60, or skips 7d pre-debit</text>
+  <text x="52" y="502" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">• Violates Visa Unscheduled Credential-on-File &amp; PSD2</text>
+  <text x="52" y="520" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Gate: MIT_Cents &lt;= CIT_Ceiling &amp; Decoupled Push Re-Auth</text>
+
+  <!-- Center Panel: Deterministic CIT-to-MIT & Smart Dunning Control Plane -->
+  <rect x="408" y="122" width="404" height="430" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="408" y="122" width="404" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="428" y="146" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">🛡️ Deterministic CIT-to-MIT &amp; Dunning Plane</text>
+
+  <rect x="426" y="174" width="368" height="78" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="440" y="196" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 1: CIT-to-MIT Cryptographic Chain (HTTP 422)</text>
+  <text x="440" y="216" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Initial CIT: Enforce 3DS2 / FIDO2 &amp; store 15-digit NTI/TID</text>
+  <text x="440" y="236" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Subsequent MIT: Pass `initiator=MIT` + `original_nti_id`</text>
+
+  <rect x="426" y="264" width="368" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="440" y="286" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 2: EMVCo Network Token &amp; Smart Retry (HTTP 403)</text>
+  <text x="440" y="306" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">VTS / MDES Network Token auto-updates when physical card</text>
+  <text x="440" y="324" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">is lost/expired (+3.8% auth lift &amp; -10 bps interchange)</text>
+  <text x="440" y="340" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Hard Decline: 0 retries! Soft Decline: &lt;=4 payday retries</text>
+
+  <rect x="426" y="360" width="368" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="440" y="382" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 3: Ceiling Guard &amp; Decoupled 3DS2 (HTTP 451)</text>
+  <text x="440" y="402" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Enforce: MIT_Charge_Cents &lt;= CIT_Mandate_Max_Cents</text>
+  <text x="440" y="420" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">If issuer still step-ups (202): Trigger Decoupled Push</text>
+  <text x="440" y="436" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">with 24h async pause instead of dropping the order!</text>
+
+  <rect x="426" y="456" width="368" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="440" y="478" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Step 4: High-Recovery Autonomous MIT (HTTP 409)</text>
+  <text x="440" y="498" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11.5">• +4.2% net approval rate &amp; -68% involuntary churn</text>
+  <text x="440" y="518" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">• Net Savings: -43% ($202,100 / Quarter on $470k Pool)</text>
+
+  <!-- Right Panel: 4-Platform Network Token & Smart Dunning Matrix -->
+  <rect x="828" y="122" width="348" height="430" rx="12" fill="#111827" stroke="#a855f7" stroke-width="1.8"/>
+  <rect x="828" y="122" width="348" height="38" rx="12" fill="#3b0764"/>
+  <text x="846" y="146" fill="#f3e8ff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">📊 4-Platform MIT &amp; Dunning Matrix</text>
+
+  <rect x="844" y="172" width="316" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="856" y="192" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Stripe Billing + Adaptive Acceptance</text>
+  <text x="856" y="210" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Global SaaS &amp; D2C Auto-Replenishment</text>
+  <text x="856" y="226" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Automatic VTS/MDES network tokens + Smart Retries</text>
+  <text x="856" y="244" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">Cost: ~0.7% Stripe Billing (Network Tokens included)</text>
+
+  <rect x="844" y="266" width="316" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="856" y="286" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. Adyen RevenueAccelerate + Auto Rescue</text>
+  <text x="856" y="304" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Enterprise Omnichannel &amp; EU PSD2 MIT</text>
+  <text x="856" y="320" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Real-time Account Updater + ISO 8583 raw MAC tuning</text>
+  <text x="856" y="338" fill="#93c5fd" font-family="Consolas, monospace" font-size="10.5">Cost: Interchange++ (~€0.11 + scheme fee)</text>
+
+  <rect x="844" y="360" width="316" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="856" y="380" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">3. Recurly / Chargebee + Butter Payments</text>
+  <text x="856" y="398" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Multi-PSP Subscription Recovery Optimization</text>
+  <text x="856" y="414" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Issuer-BIN specific payday retry &amp; multi-gateway failover</text>
+  <text x="856" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">Cost: % of recovered revenue (~5%–10% performance)</text>
+
+  <rect x="844" y="454" width="316" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="856" y="474" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">4. Visa VTS / Mastercard MDES Direct Vault</text>
+  <text x="856" y="492" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Mega-Platforms with Proprietary Token Vaults</text>
+  <text x="856" y="508" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Direct scheme token requestor ID (TRID) &amp; cryptograms</text>
+  <text x="856" y="526" fill="#d8b4fe" font-family="Consolas, monospace" font-size="10.5">Cost: Direct card-network TRID certification</text>
+
+  <!-- Bottom Provenance Banner -->
+  <rect x="24" y="568" width="1152" height="86" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="596" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Deterministic Test &amp; Benchmark Provenance (`AgentCitToMitDunningRound599PolicyInput` · `provenance="synthetic"`, `independently_reproduced=False`)</text>
+  <text x="44" y="618" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">HTTP 200: agent_mit_round599_200 | HTTP 422: UNLINKED_MIT_MISSING_CIT_TRACE_ID_3DS2_DEADLOCK_VETO | HTTP 403: STALE_PAN_OR_HARD_DECLINE_RETRY_PENALTY_STORM_VETO</text>
+  <text x="44" y="638" fill="#38bdf8" font-family="Consolas, monospace" font-size="12" font-weight="700">HTTP 451: MIT_AMOUNT_EXCEEDS_CIT_CEILING_OR_MISSING_PRE_DEBIT_NOTICE_BREACH | HTTP 409: CIT_TRACE_CHAIN_EMVCO_TOKEN_AND_SMART_DUNNING_CONFIRM (-43% / $202.1k)</text>
+</svg>
