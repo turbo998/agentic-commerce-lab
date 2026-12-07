@@ -48158,6 +48158,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_usage_metering_r584_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasUsageMeteringR584PolicyInput,
+            evaluate_saas_usage_metering_r584_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_saas_usage_metering_r584_policy(
+            SaasUsageMeteringR584PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "saas_metering_r584_200",
+        )
+
+        eos = evaluate_saas_usage_metering_r584_policy(
+            SaasUsageMeteringR584PolicyInput(
+                duplicate_usage_event_or_uncompleted_stream_billing_veto=True
+            )
+        )
+        self.assertEqual(eos["status_code"], 422)
+        self.assertEqual(
+            eos["decision"],
+            "DUPLICATE_USAGE_EVENT_OR_UNCOMPLETED_STREAM_BILLING_VETO",
+        )
+
+        fefo = evaluate_saas_usage_metering_r584_policy(
+            SaasUsageMeteringR584PolicyInput(
+                non_fefo_credit_burndown_or_runaway_auto_topup_loop_veto=True
+            )
+        )
+        self.assertEqual(fefo["status_code"], 403)
+        self.assertEqual(
+            fefo["decision"],
+            "NON_FEFO_CREDIT_BURNDOWN_OR_RUNAWAY_AUTO_TOPUP_LOOP_VETO",
+        )
+
+        x402 = evaluate_saas_usage_metering_r584_policy(
+            SaasUsageMeteringR584PolicyInput(
+                sub_5_dollar_card_fixed_fee_wipeout_or_subcent_float_drift_breach=True
+            )
+        )
+        self.assertEqual(x402["status_code"], 451)
+        self.assertEqual(
+            x402["decision"],
+            "SUB_5_DOLLAR_CARD_FIXED_FEE_WIPEOUT_OR_SUBCENT_FLOAT_DRIFT_BREACH",
+        )
+
+        optim = evaluate_saas_usage_metering_r584_policy(
+            SaasUsageMeteringR584PolicyInput(
+                quarterly_retry_overbill_topup_loop_and_sub5_card_fee_pool_usd=470000.0,
+                uuidv7_eos_commit_fefo_2x_topup_and_x402_lcm_step_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_usage_metering_r584_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-usage-metering-r584-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`702` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`703` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -10,7 +10,7 @@
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (81 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (250 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (153 guides)](#b2b-procurement-erp)
-- [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (66 guides)](#saas-finops-micropayments)
+- [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (67 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (87 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
@@ -599,7 +599,7 @@
 | 153 | **🏆 Enterprise B2B Accounts Payable (`AP`) Line-Item 3-Way Match (`PO == GRN == Invoice`), `Base-UoM` Normalization, Anti-`BEC` Bank Shield & `2/10 Net 30` Dynamic Discounting Guide (`Coupa Pay + SAP S/4HANA` vs. `SAP Ariba + Taulia` vs. `Tipalti + NetSuite` vs. `Stampli / Medius + Azure AI Document Intelligence` · 🏆 1,025th Architecture SVG & 475th Interactive Policy Sandbox Dual Major Milestone!), Line-Level `SAP MARM Base-UoM (EA)` Normalization + `MIGO 101 - MIGO 122` Net-GRN Caps (`0` `12x` Pack-Size Overpay), Read-Only `SAP LFBK` Bank Master Isolation + Canonical Leading-Zero 5-Tuple Dedupe & `<4h STP` `2/10 Net 30` (`36.7% APR`) Capture + `Due_Date - 1d` Float Locks (`-43%` Loss) FAQ** | [English](b2b-ap-three-way-match-uom-bec-discount-1025th-svg-faq.en.md) · [中文](b2b-ap-three-way-match-uom-bec-discount-1025th-svg-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
-## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (66 Guides)
+## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (67 Guides)
 
 > Covers enterprise SaaS seat governance, UUIDv7 usage metering watermarks, FTC Click-to-Cancel & retention guardrails, HTTP 402 (x402 / Stripe MPP Tempo) micropayments, and LLM token FinOps routing.
 
@@ -671,6 +671,7 @@
 | 64 | **Commercial Agent Model Routing (`SLM vs. Frontier LLM`), `Price-Epoch` Partitioned Semantic Caching & Token FinOps Circuit-Breaker Guide (`Azure AI Foundry Model Router` vs. `AWS Bedrock Intelligent Prompt Routing` vs. `Portkey / LiteLLM + Redis` vs. `Cloudflare AI Gateway` · Round 564), 4-Tier Complexity & Risk Funnels (`15% Cache -> 80% Fast SLM -> 5% Frontier LLM`), Partitioned `(Tenant_Price_Tier + Locale + Catalog_Price_Epoch_ID)` Cache Keys & Hard Per-Session Dollar Caps (`$0.25/$1.50`) + `3-Strike` Tool-Retry Breakers (`-44%` Spend) FAQ** | [English](commercial-agent-model-routing-slm-price-epoch-cache-r564-faq.en.md) · [中文](commercial-agent-model-routing-slm-price-epoch-cache-r564-faq.md) |
 | 65 | **🏆 Agentic Commerce Automated Red-Teaming, Promo/Refund Policy-Bypass Simulation & Pre-Release CI Regression Gate Guide (`Azure AI Foundry Evaluation + PyRIT` vs. `Promptfoo / Garak` vs. `Braintrust / Patronus AI` vs. `Lakera Guard + Giskard` · 🏆 65th Pillar-5 Guide Major Milestone!), 500+ Multi-Turn `PyRIT / Promptfoo Crescendo` Price & Coupon Probes (`ASR == 0.0%`), Deterministic `MCP` Tool-Call Argument JSON AST Assertions (Zero Vibe-Check-Only Approvals) & Hermetic `Mock-MCP` Replay Sandboxes + `100% P0` GitHub CI Gates (`-44%` Incident Loss) FAQ** | [English](agentic-commerce-red-teaming-evals-pyrit-promptfoo-65th-p5-faq.en.md) · [中文](agentic-commerce-red-teaming-evals-pyrit-promptfoo-65th-p5-faq.md) |
 | 66 | **Subscription SaaS Customer Renewal Retention, Causal Uplift Save-Offer Orchestration, `FTC Click-to-Cancel` Compliance & Smart Dunning Guide (`Chargebee Retention + Stripe Billing` vs. `Gainsight CS + Staircase AI` vs. `ChurnZero + Recurly` vs. `Salesforce Agentforce Revenue + Zuora` · Round 574), Causal Uplift `Sleeping-Dog` Outbound Silence + `60d Pause-First` + `365d` Save-Coupon Cooldowns, US `FTC Click-to-Cancel (16 CFR Part 464)` `<=2-Click` Symmetry (`<=1` Save Modal) & `T-5d Visa VAU / MC ABU` Pre-Sync + `Cat-1` Zero-Retry + `7d` Silent Payday Retries (`-43%` Churn Loss) FAQ** | [English](saas-renewal-retention-causal-uplift-ftc-click-to-cancel-r574-faq.en.md) · [中文](saas-renewal-retention-causal-uplift-ftc-click-to-cancel-r574-faq.md) |
+| 67 | **AI-Native SaaS Usage-Based Metering, `FEFO` Prepaid Credit Wallet & `HTTP 402` Machine Micropayments (`x402 / Stripe MPP Tempo`) Guide (`Orb` vs. `Metronome` vs. `Stripe Billing Meters + MPP` vs. `Lago` · Round 584), 24h `UUIDv7` Watermark Dedup + `HTTP 200 OK & SSE [DONE] EOS` Commit Locks, `FEFO` Credit Burndown Waterfalls + `<=2/24h` `Auto-Top-Up` Velocity Breakers & Sub-`$5` `HTTP 402 (x402 / MPP Tempo)` Routing + `200-Call ($0.07) LCM` Exact-Cent Stepping (`-43%` Loss) FAQ** | [English](saas-usage-metering-fefo-prepaid-credits-x402-mpp-r584-faq.en.md) · [中文](saas-usage-metering-fefo-prepaid-credits-x402-mpp-r584-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
 ## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (87 Guides)

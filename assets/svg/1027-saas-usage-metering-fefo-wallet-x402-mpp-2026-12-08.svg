@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1027" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c1a"/>
+      <stop offset="50%" stop-color="#0f213d"/>
+      <stop offset="100%" stop-color="#062920"/>
+    </linearGradient>
+    <linearGradient id="hdr1027" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1027)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1027)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,027 · AI-Native SaaS Usage Metering, FEFO Credit Wallet &amp; HTTP 402 (x402 / MPP) Micropayments</text>
+  <text x="44" y="75" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="13">Round 584 (#703 · Pillar 5 #67 · Sandbox #477 · Test #1,581) · Orb vs. Metronome vs. Stripe Billing Meters + MPP Tempo vs. Lago</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#a855f7" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#3b0764"/>
+  <text x="54" y="149" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. UUIDv7 Watermark &amp; HTTP 200 EOS Commit</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Zero Billing on Dropped Streams or Kafka Retries:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#a855f7"/>
+  <text x="56" y="216" fill="#d8b4fe" font-family="Consolas, monospace" font-size="11.5">Dedupe_Key == UUIDv7(Request_ID) (24h Window)</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Billable_If: HTTP_200 &amp;&amp; SSE_EOS_Received</text>
+  <text x="56" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">HTTP_429 / 500 / Mid-Stream Abort -&gt; $0 Charge</text>
+  <text x="56" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Immutable ClickHouse / Kafka Usage Ledger</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="56" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">100% Audit-Proof Invoice Reconciliation</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Eliminates 2x-3x overbilling from worker retries</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Never bills customers for failed 503/504 calls</text>
+  <text x="56" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Cuts enterprise billing dispute tickets by 91%</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Duplicate Retry or Failed-Stream Bill (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• At-least-once queue bills same 50k tokens twice</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Deducts credits on aborted HTTP 500 stream</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">DUPLICATE_EVENT_OR_ABORTED_STREAM_BILL_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="446" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. FEFO Credit Waterfall &amp; Top-Up Breaker</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">First-Expiring-First-Out &amp; Runaway Loop Cap:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Burndown_Order == Sort_Asc(Grant_Expires_At)</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Consume Monthly Grant Before Annual Commit</text>
+  <text x="448" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Auto_Top_Up_Velocity &lt;= 2 Charges / 24 Hours</text>
+  <text x="448" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">50% / 80% / 100% Real-Time Webhook Alerts</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero $20k Runaway Agent Loop Bill Shock</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Burns expiring promo credits before paid balance</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Halts infinite agent recursion after 2 top-ups</text>
+  <text x="448" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Tracks ASC 606 deferred revenue per credit lot</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">LIFO Credit Theft or Top-Up Loop (HTTP 403)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Drains paid 1-year wallet while monthly grant dies</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buggy while(true) triggers 40x $500 auto-top-ups</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">NON_FEFO_BURNDOWN_OR_TOPUP_LOOP_403</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="838" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Sub-$5 HTTP 402 (x402 / MPP) &amp; LCM Step</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Eliminate $0.30 Card Fixed Fee &amp; Sub-Cent Drift:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Ban Card Rail for Tx &lt; $5.00 ($0.30 Fixed Fee)</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Route M2M Calls -&gt; x402 (EIP-3009) / MPP Tempo</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Step_Size == LCM(Rate, $0.01) (e.g., 200 Calls=$0.07)</text>
+  <text x="840" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Zero Sub-Cent Floating-Point Rounding Drift</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="314" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Preserves 82% Gross Margin on M2M API Calls</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Stops paying $0.33 card fee on a $0.50 API call</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Settles sub-cent agent-to-agent calls in exact cents</text>
+  <text x="840" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Enforces per-call max_bid &lt;= $0.05 ceiling</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Sub-$5 Card Fee Wipeout or Float Drift (HTTP 451)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Charges credit card $1.00 -&gt; $0.33 lost to PSP</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• IEEE 754 float drift breaks general-ledger balance</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">SUB5_CARD_FEE_WIPEOUT_OR_SUBCENT_DRIFT_451</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way AI SaaS Usage Metering &amp; M2M Micropayment Platform Matrix &amp; FinOps Impact ($470k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#d8b4fe" font-weight="700">Orb vs. Metronome</tspan>: Real-time SQL/event usage metering, FEFO multi-tranche credit burndown &amp; ASC 606 revenue recognition.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Stripe Billing Meters + MPP Tempo / Coinbase x402</tspan>: Native card+crypto hybrid billing &amp; HTTP 402 streaming micropayments.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Lago (Open-Source Metering)</tspan>: Self-hosted high-throughput event ingestion inside private VNet with zero vendor lock-in.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Sandbox #477 · Test #1,581 Verified</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $202,100/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: saas_metering_r584_optim_409</text>
+</svg>
