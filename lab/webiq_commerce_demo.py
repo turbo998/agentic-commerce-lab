@@ -56388,6 +56388,82 @@ def evaluate_ecommerce_dynamic_pricing_1045th_svg_policy(
 
 
 @dataclass(frozen=True)
+class RegulatedCommerceZkp1600thTestPolicyInput:
+    quarterly_regulatory_fine_id_breach_hsa_decline_and_asr_pool_usd: float = 490000.0
+    self_attested_dob_or_raw_id_image_storage_veto: bool = False
+    unsplit_mixed_cart_hsa_fsa_non_iias_swipe_veto: bool = False
+    missing_carrier_asr_21_or_replayed_rx_prescription_breach: bool = False
+    w3c_zkp_predicate_sigis_iias_split_and_asr21_ready: bool = False
+
+
+def evaluate_regulated_commerce_zkp_1600th_test_policy(
+    policy_input: RegulatedCommerceZkp1600thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_regulatory_fine_id_breach_hsa_decline_and_asr_pool_usd
+        ),
+    )
+    if policy_input.missing_carrier_asr_21_or_replayed_rx_prescription_breach:
+        return {
+            "status_code": 451,
+            "decision": "MISSING_CARRIER_ASR_21_OR_REPLAYED_RX_PRESCRIPTION_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unsplit_mixed_cart_hsa_fsa_non_iias_swipe_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNSPLIT_MIXED_CART_HSA_FSA_NON_IIAS_SWIPE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.self_attested_dob_or_raw_id_image_storage_veto:
+        return {
+            "status_code": 422,
+            "decision": "SELF_ATTESTED_DOB_OR_RAW_ID_IMAGE_STORAGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.w3c_zkp_predicate_sigis_iias_split_and_asr21_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "W3C_ZKP_PREDICATE_SIGIS_IIAS_SPLIT_AND_ASR21_CONFIRM",
+            "mandate_token": "regulated_zkp_1600th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_REGULATED_COMMERCE_AND_HSA_AUTHORIZED",
+        "mandate_token": "regulated_zkp_1600th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -82564,6 +82640,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    regulated_commerce_zkp_1600th_test_guard = {
+        "authorized_200": evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput()
+        ),
+        "self_dob_or_raw_id_422": evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput(
+                self_attested_dob_or_raw_id_image_storage_veto=True
+            )
+        ),
+        "unsplit_hsa_cart_403": evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput(
+                unsplit_mixed_cart_hsa_fsa_non_iias_swipe_veto=True
+            )
+        ),
+        "missing_asr_or_rx_451": evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput(
+                missing_carrier_asr_21_or_replayed_rx_prescription_breach=True
+            )
+        ),
+        "regulated_commerce_zkp_1600th_test_409": evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput(
+                w3c_zkp_predicate_sigis_iias_split_and_asr21_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -83295,6 +83397,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agentic_commerce_full_stack_round600_guard": agentic_commerce_full_stack_round600_guard,
         "b2b_channel_rebate_720th_guide_guard": b2b_channel_rebate_720th_guide_guard,
         "ecommerce_dynamic_pricing_1045th_svg_guard": ecommerce_dynamic_pricing_1045th_svg_guard,
+        "regulated_commerce_zkp_1600th_test_guard": regulated_commerce_zkp_1600th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -121407,6 +121510,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="dyn1045-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 LIVE_GTIN_STOCK_MAP_FLOOR_AND_DAMPED_ELASTICITY_CONFIRM · Mandate: dynamic_pricing_1045th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="regulated-commerce-zkp-1600th-test-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 历史性全库第 1,600 项单元测试重大里程碑：受监管商品 (21+ 酒类 / 处方药 Rx / 医疗器械) 零知识核身 (W3C ZKP)、HSA/FSA 医保卡 SIGIS IIAS 自动分单与成人签收 (ASR 21+) 沙盒 (Truemed/Flex + Stripe vs. Persona/mDL vs. CLEAR/Surescripts vs. Entra Verified ID · 🏆 第 1,600 项历史大关！)</div>
+            <div class="finops-sub">针对自填生日弹窗违规售酒或私存客户身份证原图引发泄露诉讼、含 $120 医疗品+$60 护肤品的混合购物车直接刷 HSA/FSA 医保卡整单被拒流失、以及红酒快递无成人签收放门口与电子处方重放多抓药，执行 W3C ZKP 零落盘锁 (HTTP 422)、SIGIS IIAS 双卡分单锁 (HTTP 403) 及 ASR 21+ 与处方核销锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="zkp1600-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度自填生日违规售酒罚单与身份证原图泄露赔偿、混合购物车刷 HSA/FSA 医保卡整单被拒流失、以及快递无 ASR 21+ 成人签收与处方重放风险池 (USD)</span>
+            <input type="number" id="zkp1600-gross-input" value="490000" min="0" step="10000" oninput="recalcRegulatedCommerceZkp1600thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. W3C VC / ISO 18013-5 mDL 零知识年龄/执照断言与零原图落盘门禁</span>
+            <select id="zkp1600-zkp-select" onchange="recalcRegulatedCommerceZkp1600thTestSandbox()">
+              <option value="enforced" selected>强制：验证绑 order_nonce 的签名 ZKP 布尔断言 (age_over_21=true)，0 证件原图入库</option>
+              <option value="breach">阻断：轻信聊天框自填生日违规售酒或把客户驾照原图存进 S3 桶泄露 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. SIGIS IIAS 14位 UPC 医疗白名单切分与双卡 Split-Tender 2PC 门禁</span>
+            <select id="zkp1600-hsa-select" onchange="recalcRegulatedCommerceZkp1600thTestSandbox()">
+              <option value="enforced" selected>强制：自动拆为 $120 HSA/FSA 医疗扣款 (带 IIAS 标) + $60 普通卡原子分单</option>
+              <option value="breach">否决：拿含 $60 非医保护肤品的 $180 混合单直接硬刷 HSA 卡致整单被拒 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. Surescripts 电子处方原子扣减与承运商 ADULT_SIGNATURE_21 门禁</span>
+            <select id="zkp1600-asr-select" onchange="recalcRegulatedCommerceZkp1600thTestSandbox()">
+              <option value="enforced" selected>强制：扣减处方剩余配药次数 + 校验禁运邮编并硬锁 FedEx/UPS ASR 21+ 成人签收</option>
+              <option value="breach">拦截：把 21+ 威士忌无签收扔在门口被未成年人拿走或重放单次处方 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 零知识可验证凭证、在线 LMN 医疗证明与合规物流协同模式</span>
+            <select id="zkp1600-opt-select" onchange="recalcRegulatedCommerceZkp1600thTestSandbox()">
+              <option value="enabled" selected>开启：W3C ZKP 零落盘 + SIGIS 双卡分单 + ASR 21+ 签收 (-44% 合规与拒付损耗)</option>
+              <option value="baseline">关闭：人工审身份证原图、单卡硬刷混合单与普通快递放门口基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理监管重罚、身份证泄露与 HSA 弃单敞口</div>
+            <div class="finops-kpi-val" id="zkp1600-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净零知识核验、LMN 与成人签收成本</div>
+            <div class="finops-kpi-val" id="zkp1600-net-kpi">$274,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回 HSA/FSA 弃单、隐私诉讼与吊照罚金</div>
+            <div class="finops-kpi-val" id="zkp1600-savings-kpi" style="color:#6ee7b7;">$215,600</div>
+          </div>
+        </div>
+        <div id="zkp1600-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 W3C_ZKP_PREDICATE_SIGIS_IIAS_SPLIT_AND_ASR21_CONFIRM · Mandate: regulated_zkp_1600th_optim_409
         </div>
       </div>
 
@@ -169700,6 +169864,79 @@ function recalcEcommerceDynamicPricing1045thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_DYNAMIC_PRICING_AUTHORIZED · Mandate: dynamic_pricing_1045th_200';
+}}
+
+function recalcRegulatedCommerceZkp1600thTestSandbox() {{
+  const grossInput = document.getElementById('zkp1600-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const zkpGate = document.getElementById('zkp1600-zkp-select').value;
+  const hsaGate = document.getElementById('zkp1600-hsa-select').value;
+  const asrGate = document.getElementById('zkp1600-asr-select').value;
+  const optMode = document.getElementById('zkp1600-opt-select').value;
+
+  const grossKpi = document.getElementById('zkp1600-gross-kpi');
+  const netKpi = document.getElementById('zkp1600-net-kpi');
+  const savingsKpi = document.getElementById('zkp1600-savings-kpi');
+  const statusKpi = document.getElementById('zkp1600-status-kpi');
+  const banner = document.getElementById('zkp1600-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (asrGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 MISSING_CARRIER_ASR_21_OR_REPLAYED_RX_PRESCRIPTION_BREACH · Mandate: null';
+    return;
+  }}
+  if (hsaGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNSPLIT_MIXED_CART_HSA_FSA_NON_IIAS_SWIPE_VETO · Mandate: null';
+    return;
+  }}
+  if (zkpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SELF_ATTESTED_DOB_OR_RAW_ID_IMAGE_STORAGE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 W3C_ZKP_PREDICATE_SIGIS_IIAS_SPLIT_AND_ASR21_CONFIRM · Mandate: regulated_zkp_1600th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_REGULATED_COMMERCE_AND_HSA_AUTHORIZED · Mandate: regulated_zkp_1600th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

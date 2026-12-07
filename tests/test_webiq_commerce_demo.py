@@ -49450,6 +49450,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_regulated_commerce_zkp_1600th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RegulatedCommerceZkp1600thTestPolicyInput,
+            evaluate_regulated_commerce_zkp_1600th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "regulated_zkp_1600th_200",
+        )
+
+        zkp = evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput(
+                self_attested_dob_or_raw_id_image_storage_veto=True
+            )
+        )
+        self.assertEqual(zkp["status_code"], 422)
+        self.assertEqual(
+            zkp["decision"],
+            "SELF_ATTESTED_DOB_OR_RAW_ID_IMAGE_STORAGE_VETO",
+        )
+
+        hsa = evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput(
+                unsplit_mixed_cart_hsa_fsa_non_iias_swipe_veto=True
+            )
+        )
+        self.assertEqual(hsa["status_code"], 403)
+        self.assertEqual(
+            hsa["decision"],
+            "UNSPLIT_MIXED_CART_HSA_FSA_NON_IIAS_SWIPE_VETO",
+        )
+
+        asr = evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput(
+                missing_carrier_asr_21_or_replayed_rx_prescription_breach=True
+            )
+        )
+        self.assertEqual(asr["status_code"], 451)
+        self.assertEqual(
+            asr["decision"],
+            "MISSING_CARRIER_ASR_21_OR_REPLAYED_RX_PRESCRIPTION_BREACH",
+        )
+
+        optim = evaluate_regulated_commerce_zkp_1600th_test_policy(
+            RegulatedCommerceZkp1600thTestPolicyInput(
+                quarterly_regulatory_fine_id_breach_hsa_decline_and_asr_pool_usd=490000.0,
+                w3c_zkp_predicate_sigis_iias_split_and_asr21_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 274400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("regulated_commerce_zkp_1600th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "regulated-commerce-zkp-1600th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
