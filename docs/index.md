@@ -2,11 +2,11 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`699` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`700` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
-- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（64 篇）](#platform-grounding)
+- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（65 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（81 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（250 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（152 篇）](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（64 篇）
+## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（65 篇）
 
 > 面向企业架构师的平台底座选型（Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify）、搜索接地（Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl）、目录同步屏障、A2UI 渲染隔离与可信 Bot 鉴权。
 
@@ -88,6 +88,7 @@
 | 62 | **🏆 企业级智能体商业全栈协议架构总览与选型对比：工具与目录层（`Anthropic MCP` + `Google UCP / OpenAI ACP`）× 意图与风控层（`Google AP2 Mandate` + `Visa TAP RFC 9421`）× 清结算支付层（`Stripe SPT` / `Visa VIC` / `Mastercard Agent Pay` / `x402`）端到端协同架构指南（🏆 全库第 1,000 张架构 SVG 历史性千图大关与第 450 个策略沙盒双重大里程碑！）、第 1&2 层强制 `IETF RFC 9421 Visa TAP` 边缘签名并通过 `Web IQ + MCP + UCP/ACP` 锁定含税购物车摘要 `checkout_hash`、第 3 层在模型提示词循环外离线强校 `AP2.checkout_hash == UCP.checkout_hash` 后方可申请支付令牌及第 4 层按场景精准分流至 `SPT / VIC / JIT VCN / x402` 并封存四层 `Visa CE 3.0` 不可抵赖证据包净省 44% Agent 架构选型 FAQ** | [中文](agent-commerce-full-stack-protocol-mcp-ucp-ap2-spt-1000th-svg-450th-sandbox-faq.md) · [English](agent-commerce-full-stack-protocol-mcp-ucp-ap2-spt-1000th-svg-450th-sandbox-faq.en.md) |
 | 63 | **🏆 商业智能体宿主安全渲染（`Google UCP A2UI / WebMCP Declarative UI`）、防提示词注入越权扣款（`Anti-DOM Prompt Injection`）与双通道支付金额核验 Agent 选型对比（`Shopify Checkout UI Extensions + Storefront MCP` vs. `Google UCP Declarative A2UI` vs. `Stripe Payment Element + Radar` vs. `Microsoft Copilot Studio Adaptive Cards` · 🏆 第 565 轮研究重大里程碑！）、在边缘接地层物理剥离 `0px / opacity:0 / display:none` 隐藏节点并将第三方评论封装在 `Spotlighting` 不可信数据标签内、废除用大模型自由文本渲染支付确认框强制由宿主原生 `A2UI` 直接从后端签名 `UCP/ACP Cart JSON` 渲染（`UI_Cents == Mandate_Cents`）及启用严格 `CSP` 无状态图片代理封死 Markdown 外部图片 URL 外泄与强制付费附加项 `default_checked=false` 净省 44% Agent 架构选型 FAQ** | [中文](declarative-a2ui-webmcp-dom-injection-isolation-round565-faq.md) · [English](declarative-a2ui-webmcp-dom-injection-isolation-round565-faq.en.md) |
 | 64 | **🏆 实时商业搜索与网页接地（`Commercial Search & Web Grounding`）五大引擎深度选型对比（`Microsoft Bing Grounding / Web IQ` vs. `Perplexity Sonar API` vs. `Tavily` vs. `Exa` vs. `Firecrawl / Browser-Use` · 🏆 全库第 1,570 项确定性单元测试重大里程碑！）、结账与自动价保退差前强制执行 `Microsoft Web IQ /v3/browse` 实时核验 `liveCrawlSucceeded + 14位 GTIN + 全新现货` 防拿 7天黑五缓存旧价或 `$29` 手机壳配件价误赔、边缘 HTML AST 净化器物理剥离 `0px / opacity:0` 隐藏 `DOM` 提示词注入并绑定 `20位 GLEIF LEI` 与原始 `datePublished` 消歧同名供应商舆情及部署 `85/12/3` 三级 FinOps 接地漏斗削减 `7.1x` Token 与严守 `W3C TDMRep` 版权锁净省 43% Agent 架构选型 FAQ** | [中文](commercial-search-web-grounding-webiq-sonar-tavily-exa-firecrawl-1570th-test-faq.md) · [English](commercial-search-web-grounding-webiq-sonar-tavily-exa-firecrawl-1570th-test-faq.en.md) |
+| 65 | **🏆 历史性全库第 700 篇双语决策指南里程碑：商业 Agent 构建路径与四大平台深度选型对比（`Microsoft Copilot Studio + Dynamics 365 连接器` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 全库第 700 篇双语指南与第一域第 65 篇双重大里程碑！）、全面废除连接器静态共享管理员密钥强制全链路透传 `Entra ID OBO` 用户令牌并在数据库层执行 `RLS` 行级隔离与 `Power Platform DLP` 防泄漏、“前店后厂”混合架构将跨异构系统写操作经 `MCP` 卸载至 `Foundry LangGraph` 持久化 `Outbox Saga` 防低代码超时脏写及公网消费者入口前置价格纪元隔离缓存与 `Foundry Phi-4 SLM` 拦截 `80%` 匿名问答净省 44% Agent 架构选型 FAQ** | [中文](commercial-agent-platform-copilot-studio-foundry-agentforce-shopify-700th-guide-faq.md) · [English](commercial-agent-platform-copilot-studio-foundry-agentforce-shopify-700th-guide-faq.en.md) |
 
 <a id="payments-mandates"></a>
 ## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（81 篇）

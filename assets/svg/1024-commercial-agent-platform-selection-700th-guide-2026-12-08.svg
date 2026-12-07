@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1024" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c1a"/>
+      <stop offset="50%" stop-color="#0d2240"/>
+      <stop offset="100%" stop-color="#052b22"/>
+    </linearGradient>
+    <linearGradient id="hdr1024" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1024)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1024)" stroke-width="2.2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,024 · Historic 700th Guide: Commercial Agent Platform &amp; Build-Path Selection Architecture</text>
+  <text x="44" y="75" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 700th Bilingual SA Decision Guide &amp; 65th Pillar-1 Milestone (#700 · Sandbox #474 · Test #1,578) · Copilot Studio + D365 vs. Azure AI Foundry + SK/LangGraph vs. Agentforce vs. Sidekick</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="54" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Entra ID OBO &amp; Row-Level Security (RLS)</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Ban Shared Service-Principal Admin Bypass:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="56" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">Auth_Flow == Entra_ID_On_Behalf_Of (OBO JWT)</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Enforce: D365 / Salesforce / SAP User_RLS</text>
+  <text x="56" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Power_Platform_DLP: Block Exfil Connectors</text>
+  <text x="56" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Zero Static Shared Admin API Keys in Tools</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Cross-Tenant Cost/Price Leakage</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Sales rep only queries accounts in own territory</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• External buyer cannot query wholesale COGS table</text>
+  <text x="56" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Preserves user-level audit attribution in ERP</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Shared Admin Key Privilege Escalation (HTTP 451)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Connector binds global Admin Service Principal</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Any user prompt-injects agent to dump VIP margins</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">SHARED_ADMIN_KEY_OR_MISSING_OBO_RLS_451</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="446" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. Front-Store / Back-Factory MCP Saga Offload</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Decouple Low-Code UI from Multi-System Writes:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Front-Store: Copilot Studio / Agentforce UI</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Back-Factory: Foundry + LangGraph/SK via MCP</text>
+  <text x="448" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Durable Outbox Checkpoint for Cross-ERP Sagas</text>
+  <text x="448" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Deterministic Fiduciary Gate Outside Prompt</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">3-Week Time-to-Market + 99.99% Saga Reliability</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Reuses Teams/M365/CRM UI without custom frontend</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Prevents 120s synchronous connector timeout</text>
+  <text x="448" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Executes atomic rollback across Stripe + SAP</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Uncompensated Low-Code Partial Write (HTTP 422)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Chains 4 sync connectors in topic flow without saga</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Step 3 times out -&gt; partial dirty write in ERP</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">UNCOMPENSATED_MULTI_SYSTEM_WRITE_422</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="838" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Edge Semantic Cache &amp; 80% SLM Deflection</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Protect Public Storefronts from License Sprawl:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Tier 1 (15%): Price-Epoch Scoped Semantic Cache</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Tier 2 (80%): Foundry Phi-4 / Mini SLM (&lt;$0.002)</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Tier 3 (5%): Frontier LLM / CRM Action Escalation</text>
+  <text x="840" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Per-Session Budget Cap &lt;= $0.25 (B2C) / $1.50</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="314" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">-79% Inference &amp; Per-Conversation License Cost</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Avoids paying $2/conv CRM rate on anonymous window-shoppers</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Escalates only authenticated checkout/RMA intents</text>
+  <text x="840" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks bot-driven token denial-of-wallet attacks</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Public Traffic Per-Conversation Bleed (HTTP 403)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Routes 10M anonymous FAQ chats to $2/conv seat tier</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Unthrottled frontier LLM loops blow monthly budget</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">UNFILTERED_PUBLIC_TRAFFIC_FINOPS_BLEED_403</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Historic 700th Guide: 4-Way Commercial Agent Platform Selection Matrix &amp; FinOps Impact ($550k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">Microsoft Copilot Studio + Dynamics 365</tspan>: Best for internal employee procurement, Teams/M365 approvals &amp; rapid Entra-governed deployment.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Azure AI Foundry + Semantic Kernel / LangGraph</tspan>: Best for high-traffic B2C storefronts, custom deterministic fiduciary planes &amp; cross-ERP Sagas.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Salesforce Agentforce vs. Shopify Sidekick / MCP</tspan>: Deep CRM Service/Sales Cloud workflows vs. turnkey DTC storefront merchandising &amp; checkout.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">🏆 700th Guide · Sandbox #474</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $242,000/Qtr (-44.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: platform_700th_optim_409</text>
+</svg>

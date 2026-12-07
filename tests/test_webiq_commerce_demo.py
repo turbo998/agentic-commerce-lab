@@ -47954,6 +47954,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_commercial_agent_platform_700th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialAgentPlatform700thGuidePolicyInput,
+            evaluate_commercial_agent_platform_700th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_commercial_agent_platform_700th_guide_policy(
+            CommercialAgentPlatform700thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "platform_700th_200",
+        )
+
+        obo = evaluate_commercial_agent_platform_700th_guide_policy(
+            CommercialAgentPlatform700thGuidePolicyInput(
+                shared_service_principal_admin_bypass_or_missing_obo_rls_breach=True
+            )
+        )
+        self.assertEqual(obo["status_code"], 451)
+        self.assertEqual(
+            obo["decision"],
+            "SHARED_SERVICE_PRINCIPAL_ADMIN_BYPASS_OR_MISSING_OBO_RLS_BREACH",
+        )
+
+        mcp = evaluate_commercial_agent_platform_700th_guide_policy(
+            CommercialAgentPlatform700thGuidePolicyInput(
+                uncompensated_lowcode_multi_system_write_saga_veto=True
+            )
+        )
+        self.assertEqual(mcp["status_code"], 422)
+        self.assertEqual(
+            mcp["decision"],
+            "UNCOMPENSATED_LOWCODE_MULTI_SYSTEM_WRITE_SAGA_VETO",
+        )
+
+        slm = evaluate_commercial_agent_platform_700th_guide_policy(
+            CommercialAgentPlatform700thGuidePolicyInput(
+                unfiltered_public_traffic_license_or_token_finops_bleed_veto=True
+            )
+        )
+        self.assertEqual(slm["status_code"], 403)
+        self.assertEqual(
+            slm["decision"],
+            "UNFILTERED_PUBLIC_TRAFFIC_LICENSE_OR_TOKEN_FINOPS_BLEED_VETO",
+        )
+
+        optim = evaluate_commercial_agent_platform_700th_guide_policy(
+            CommercialAgentPlatform700thGuidePolicyInput(
+                quarterly_admin_rls_leak_partial_saga_and_public_license_bleed_pool_usd=550000.0,
+                entra_obo_rls_mcp_backfactory_saga_and_80pct_slm_funnel_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 242000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 308000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("commercial_agent_platform_700th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-agent-platform-700th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
