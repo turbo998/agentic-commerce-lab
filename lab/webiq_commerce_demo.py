@@ -54260,6 +54260,82 @@ def evaluate_saas_renewal_retention_r574_policy(
 
 
 @dataclass(frozen=True)
+class EcommerceAiShoppingBundleR575PolicyInput:
+    quarterly_broken_outfit_split_ship_promo_stack_and_partial_rma_pool_usd: float = 480000.0
+    incompatible_cross_category_spec_or_missing_buyer_size_atp_veto: bool = False
+    sub_cogs_bundle_margin_floor_or_promo_stacking_veto: bool = False
+    unprorated_partial_bundle_return_freebie_arbitrage_breach: bool = False
+    colocated_size_atp_discount_mutex_and_hamilton_rma_clawback_ready: bool = False
+
+
+def evaluate_ecommerce_ai_shopping_bundle_r575_policy(
+    policy_input: EcommerceAiShoppingBundleR575PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_broken_outfit_split_ship_promo_stack_and_partial_rma_pool_usd
+        ),
+    )
+    if policy_input.unprorated_partial_bundle_return_freebie_arbitrage_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNPRORATED_PARTIAL_BUNDLE_RETURN_FREEBIE_ARBITRAGE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sub_cogs_bundle_margin_floor_or_promo_stacking_veto:
+        return {
+            "status_code": 403,
+            "decision": "SUB_COGS_BUNDLE_MARGIN_FLOOR_OR_PROMO_STACKING_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.incompatible_cross_category_spec_or_missing_buyer_size_atp_veto:
+        return {
+            "status_code": 422,
+            "decision": "INCOMPATIBLE_CROSS_CATEGORY_SPEC_OR_MISSING_BUYER_SIZE_ATP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.colocated_size_atp_discount_mutex_and_hamilton_rma_clawback_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "COLOCATED_SIZE_ATP_DISCOUNT_MUTEX_AND_HAMILTON_RMA_CLAWBACK_CONFIRM",
+            "mandate_token": "retail_bundle_r575_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_ECOMMERCE_AI_SHOPPING_BUNDLE_AUTHORIZED",
+        "mandate_token": "retail_bundle_r575_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -79708,6 +79784,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ecommerce_ai_shopping_bundle_r575_guard = {
+        "authorized_200": evaluate_ecommerce_ai_shopping_bundle_r575_policy(
+            EcommerceAiShoppingBundleR575PolicyInput()
+        ),
+        "incompatible_or_size_atp_422": evaluate_ecommerce_ai_shopping_bundle_r575_policy(
+            EcommerceAiShoppingBundleR575PolicyInput(
+                incompatible_cross_category_spec_or_missing_buyer_size_atp_veto=True
+            )
+        ),
+        "sub_cogs_promo_stack_403": evaluate_ecommerce_ai_shopping_bundle_r575_policy(
+            EcommerceAiShoppingBundleR575PolicyInput(
+                sub_cogs_bundle_margin_floor_or_promo_stacking_veto=True
+            )
+        ),
+        "unprorated_partial_rma_451": evaluate_ecommerce_ai_shopping_bundle_r575_policy(
+            EcommerceAiShoppingBundleR575PolicyInput(
+                unprorated_partial_bundle_return_freebie_arbitrage_breach=True
+            )
+        ),
+        "ecommerce_ai_shopping_bundle_r575_409": evaluate_ecommerce_ai_shopping_bundle_r575_policy(
+            EcommerceAiShoppingBundleR575PolicyInput(
+                colocated_size_atp_discount_mutex_and_hamilton_rma_clawback_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -80411,6 +80513,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "corporate_expense_1015th_svg_guard": corporate_expense_1015th_svg_guard,
         "commercial_search_grounding_1570th_test_guard": commercial_search_grounding_1570th_test_guard,
         "saas_renewal_retention_r574_guard": saas_renewal_retention_r574_guard,
+        "ecommerce_ai_shopping_bundle_r575_guard": ecommerce_ai_shopping_bundle_r575_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -116815,6 +116918,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ret574-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CAUSAL_UPLIFT_PAUSE_FIRST_FTC_2CLICK_AND_SILENT_PAYDAY_DUNNING_CONFIRM · Mandate: saas_retention_r574_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ecommerce-ai-shopping-bundle-r575-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 零售电商个性化 AI 导购与跨品类搭配转化助手 (AI Shopping Assistant &amp; Cross-Category Bundle) 选型沙盒 (Shopify Sidekick + Storefront MCP vs. Amazon Rufus vs. Salesforce Agentforce vs. Azure AI Foundry · 🏆 第 575 轮研究重大里程碑！)</div>
+            <div class="finops-sub">针对推荐断码穿搭/异卡口数码配件引发整单退货与三仓拆单运费倒挂、套装优惠与全站满减神券无限叠加击穿 1.15x COGS、以及“买套装退主品白嫖赠品”拆包退货套利，执行买方尺码全件现货与同仓兼容锁 (HTTP 422)、Wasm 促销互斥与毛利锁 (HTTP 403) 及汉密尔顿拆包退货原价倒扣 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="bnd575-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度推荐断码/接口冲突套装整单退货与跨仓拆单运费亏损、套装叠券负毛利穿仓、以及拆包仅退高价主品白拿赠品套利风险池 (USD)</span>
+            <input type="number" id="bnd575-gross-input" value="480000" min="0" step="10000" oninput="recalcEcommerceAiShoppingBundleR575Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 买方尺码全件现货交集 (ATP&gt;=2)、物理/成分兼容与同仓集拼门禁</span>
+            <select id="bnd575-atp-select" onchange="recalcEcommerceAiShoppingBundleR575Sandbox()">
+              <option value="enforced" selected>强制：全件买方尺码 ATP&gt;=2 + 卡口/成分兼容图谱 + 同仓发货 (&lt;=1 DC)</option>
+              <option value="breach">阻断：L码上衣配缺货XXL码裤子、索尼机身配佳能镜头或三仓拆单 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 高毛利配件交叉补贴、套装促销互斥锁与 1.15x COGS 底线门禁</span>
+            <select id="bnd575-mgn-select" onchange="recalcEcommerceAiShoppingBundleR575Sandbox()">
+              <option value="enforced" selected>强制：Bundle_Discount 与外部神券互斥且整包实付 &gt;= 1.15x (COGS+运费)</option>
+              <option value="breach">否决：低毛利主机叠加套装8折+全站85折+达人码致负毛利穿仓 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 汉密尔顿 Relative SSP 行级美分分摊与拆包退货恢复原价倒扣门禁</span>
+            <select id="bnd575-rma-select" onchange="recalcEcommerceAiShoppingBundleR575Sandbox()">
+              <option value="enforced" selected>强制：下单按 SSP 分摊行单价，单退主品最高可退 = 实付总额 - 保留件原价</option>
+              <option value="breach">拦截：买 $800 大衣送 $200 围巾付 $820，单退大衣按 $800 全退白嫖 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 同仓齐码一键加购、边缘 Wasm 防叠券与拆包防套利协同模式</span>
+            <select id="bnd575-opt-select" onchange="recalcEcommerceAiShoppingBundleR575Sandbox()">
+              <option value="enabled" selected>开启：同仓齐码兼容锁 + 促销互斥毛利垫 + 拆包退货倒扣 (-43% 利润流失)</option>
+              <option value="baseline">关闭：纯向量盲推搭配、无互斥折上折与整单头部记账基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理断码退货、拆单运费与拆包白嫖敞口</div>
+            <div class="finops-kpi-val" id="bnd575-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净合单履约与合规促销成本</div>
+            <div class="finops-kpi-val" id="bnd575-net-kpi">$273,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省拦截穿仓、合单省运费与防套利</div>
+            <div class="finops-kpi-val" id="bnd575-savings-kpi" style="color:#6ee7b7;">$206,400</div>
+          </div>
+        </div>
+        <div id="bnd575-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 COLOCATED_SIZE_ATP_DISCOUNT_MUTEX_AND_HAMILTON_RMA_CLAWBACK_CONFIRM · Mandate: retail_bundle_r575_optim_409
         </div>
       </div>
 
@@ -163064,6 +163228,79 @@ function recalcSaasRenewalRetentionR574Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SAAS_RENEWAL_RETENTION_AUTHORIZED · Mandate: saas_retention_r574_200';
+}}
+
+function recalcEcommerceAiShoppingBundleR575Sandbox() {{
+  const grossInput = document.getElementById('bnd575-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const atpGate = document.getElementById('bnd575-atp-select').value;
+  const mgnGate = document.getElementById('bnd575-mgn-select').value;
+  const rmaGate = document.getElementById('bnd575-rma-select').value;
+  const optMode = document.getElementById('bnd575-opt-select').value;
+
+  const grossKpi = document.getElementById('bnd575-gross-kpi');
+  const netKpi = document.getElementById('bnd575-net-kpi');
+  const savingsKpi = document.getElementById('bnd575-savings-kpi');
+  const statusKpi = document.getElementById('bnd575-status-kpi');
+  const banner = document.getElementById('bnd575-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (rmaGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNPRORATED_PARTIAL_BUNDLE_RETURN_FREEBIE_ARBITRAGE_BREACH · Mandate: null';
+    return;
+  }}
+  if (mgnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SUB_COGS_BUNDLE_MARGIN_FLOOR_OR_PROMO_STACKING_VETO · Mandate: null';
+    return;
+  }}
+  if (atpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 INCOMPATIBLE_CROSS_CATEGORY_SPEC_OR_MISSING_BUYER_SIZE_ATP_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 COLOCATED_SIZE_ATP_DISCOUNT_MUTEX_AND_HAMILTON_RMA_CLAWBACK_CONFIRM · Mandate: retail_bundle_r575_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_AI_SHOPPING_BUNDLE_AUTHORIZED · Mandate: retail_bundle_r575_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1018" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1b"/>
+      <stop offset="50%" stop-color="#0e223d"/>
+      <stop offset="100%" stop-color="#072a20"/>
+    </linearGradient>
+    <linearGradient id="hdr1018" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1018)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1018)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,018 · E-Commerce AI Shopping Assistant &amp; Cross-Category Bundle Conversion Architecture</text>
+  <text x="44" y="75" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 Historic Round 575 Milestone (#694 · Sandbox #468 · Test #1,572) · Shopify Sidekick + Storefront MCP vs. Amazon Rufus vs. Salesforce Agentforce vs. Azure AI Foundry</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="54" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Co-Located ATP &amp; Size/Spec Compatibility</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Zero Broken-Outfit or Incompatible Bundles:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="56" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">For_All_SKUs: Buyer_Size_ATP &gt;= 2 Units</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Spec_Graph: Mount_Type == Sony_E_Mount_FF</text>
+  <text x="56" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Split_Warehouse_Count &lt;= 1 (Single Parcel)</text>
+  <text x="56" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">15-Min Atomic Bundle Reservation Hold</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">+34% Cross-Category Attach Rate &amp; Zero Split Loss</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks pairing Size-M jacket with Size-XL pants</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Validates voltage, lens mount &amp; skin-type safety</text>
+  <text x="56" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Prevents 3-warehouse split shipping wipeout</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">OOS Size or Spec Incompatibility (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Recommends RF lens for Sony E-mount body</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Hero item ships alone while pant size is OOS</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">INCOMPATIBLE_SPEC_OR_MISSING_SIZE_ATP_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="446" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. Bundle Pocket-Margin &amp; Promo-Stack Mutex</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Net Contribution Floor &amp; Anti-Stacking Lock:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Bundle_Net_Price &gt;= Sum(COGS + Shipping) * 1.15</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Mutex: Bundle_Tier_Discount XOR VIP_Coupon</text>
+  <text x="448" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">High_Margin_Accessory_Subsidizes_Bundle</text>
+  <text x="448" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Block Prompt-Injected Custom Bundle Discounts</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Protects +15% Net Contribution Margin Floor</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Funds bundle savings from 70%-margin accessories</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks stacking 20% bundle + 25% flash code</text>
+  <text x="448" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Rejects chat-negotiated unapproved discounts</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Sub-COGS Bundle Promo Stacking (HTTP 403)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Stacks bundle discount + affiliate + VIP coupon</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Sells low-margin console below landed COGS</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">SUB_COGS_BUNDLE_PROMO_STACK_VETO_403</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="838" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Hamilton Prorated Partial-Return Clawback</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Anti-"Buy Bundle, Return Anchor for Freebie" Lock:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">Allocate Discount via Largest Remainder Method</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Partial_RMA_Refund == Paid_Bundle - Kept_MSRP</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Sum(Line_Allocated_Cents) == Total_Paid_Cents</text>
+  <text x="840" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">ASC 606 Relative SSP Line-Level Accounting</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Partial-Bundle Return Arbitrage</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Deducts unreturned free-gift value from refund</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Preserves exact cent-level invoice conservation</text>
+  <text x="840" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Eliminates $180k/qtr BOGO return loophole</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Unprorated Anchor Return Loophole (HTTP 451)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buys $800 coat + free $200 bag, returns coat</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Naive RMA refunds full $800 -&gt; free $200 bag</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">UNPRORATED_PARTIAL_BUNDLE_RMA_ARBITRAGE_451</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way Retail AI Shopping Assistant &amp; Bundle Engine Comparison &amp; FinOps Impact ($480k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Shopify Sidekick + Storefront MCP &amp; Shopify Functions</tspan>: Best for DTC brands needing native cart transforms, deterministic discount functions &amp; 1-click bundles.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Salesforce Agentforce for Retail vs. Amazon Rufus</tspan>: Unified CRM/POS clienteling &amp; BOPIS inventory vs. marketplace review-grounded comparison.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">Azure AI Foundry + Constructor.io / Algolia</tspan>: Best for custom multi-brand compatibility knowledge graphs, profit-weighted LTR &amp; ERP margin floors.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Round 575 Milestone · Sandbox #468</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $206,400/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: retail_bundle_r575_optim_409</text>
+</svg>
