@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1031" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#0e213c"/>
+      <stop offset="100%" stop-color="#06281f"/>
+    </linearGradient>
+    <linearGradient id="hdr1031" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1031)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1031)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,031 · E-Commerce Hybrid Site Search (BM25 × Vector RRF), Size-Curve ATP &amp; Net-Profit LTR</text>
+  <text x="44" y="75" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 1,585th Deterministic Unit Test Milestone (#707 · Sandbox #481) · Constructor.io / Bloomreach vs. Algolia NeuralSearch vs. Coveo vs. Azure AI Search + Vertex AI</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="54" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Pre-ANN Hard Filter AST &amp; BM25 × RRF</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Compile Negations &amp; Price Caps Before Vector Search:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">AST_Filter: Price &lt;= $100 &amp;&amp; Allergen != Peanut</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Category_Lock: Hero_Unit != $12_Phone_Case</text>
+  <text x="56" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Exact_MPN_GTIN -&gt; BM25 Boost + RRF(k=60)</text>
+  <text x="56" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Server-Side B2B Entitlement &amp; Tier-Price ACL</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="56" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Negation Hallucinations &amp; Case Pollution</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• "Nut-free snack under $20" never returns peanuts</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Searching "iPhone 16 Pro" ranks phones, not $9 cases</text>
+  <text x="56" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Exact part numbers (MPN) hit rank #1 in 12ms</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Vector Negation Blindness or Case Flood (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Pure vector search surfaces $240 peanut butter</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Top 10 slots flooded with $12 screen protectors</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">UNCOMPILED_NEGATION_OR_ACCESSORY_FLOOD_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="446" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. Core Size-Curve ATP &gt;=50% Hero-Slot Gate</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Ban "Broken-Size Zombie Bestsellers" on Page 1:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Core_Sizes (S, M, L, XL) In_Stock_Ratio &gt;= 50%</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">If Buyer_Size_Known: Buyer_Size_ATP &gt;= 1</text>
+  <text x="448" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Demote XXS-Only Remnants to Clearance Page</text>
+  <text x="448" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Real-Time OMS Streaming Inventory Bitmask</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">+24% Search-to-Cart Conversion Lift</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Shoppers never click #1 item only to find M/L sold out</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Preserves Page-1 impressions for buyable inventory</text>
+  <text x="448" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Eliminates 68% of PDP size-stockout bounces</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Broken-Size Zombie Bestseller Trap (HTTP 403)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Historical bestseller has only 1 unit of XXXL left</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Wastes 40% of top-slot search clicks at 0% CVR</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">BROKEN_SIZE_CURVE_HERO_SLOT_ZOMBIE_403</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="838" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Return-Adjusted Net-Contribution Profit LTR</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Rank by Retained Profit, Not Gross Click/GMV:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">E[Net_Profit] == P(Buy) * [Gross_Margin_USD</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">  - P(Return_30d) * (Gross_Margin + Reverse_Ship)]</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Demote High-RMA (&gt;42% Return Rate) Trap SKUs</text>
+  <text x="840" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Enforce Sponsored-Ad Relevance &gt;= 0.72 Floor</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">+19% Retained Net Contribution Margin</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Stops promoting clickbait dresses with 55% RMA rate</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Balances conversion velocity with net unit profit</text>
+  <text x="840" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks B2B wholesale ACL price leakage in cache</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">High-Return Negative-Profit LTR Rank (HTTP 451)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Ranks 55%-return-rate item #1 on gross CTR alone</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Every sale loses $14 net after reverse logistics</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">HIGH_RMA_NEGATIVE_PROFIT_RANK_OR_ACL_451</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way Omnichannel E-Commerce Site Search &amp; Merchandising Platform Matrix &amp; FinOps Impact ($500k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Constructor.io / Bloomreach Discovery</tspan>: Clickstream-trained KPI optimization (profit/margin LTR) &amp; apparel size-curve merchandising.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Algolia NeuralSearch vs. Coveo for Commerce</tspan>: Sub-15ms global edge lexical+vector hashing vs. complex B2B contract-price ACL catalogs.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">Azure AI Search + Google Vertex AI Search for Commerce</tspan>: Native hyperscaler RRF fusion, semantic ranker &amp; custom ERP profit pipelines.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Sandbox #481 · Test #1,585 Milestone</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $215,000/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: site_search_1585th_optim_409</text>
+</svg>

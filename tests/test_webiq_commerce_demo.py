@@ -48430,6 +48430,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_site_search_1585th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceSiteSearch1585thTestPolicyInput,
+            evaluate_ecommerce_site_search_1585th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_site_search_1585th_test_policy(
+            EcommerceSiteSearch1585thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "site_search_1585th_200",
+        )
+
+        ast = evaluate_ecommerce_site_search_1585th_test_policy(
+            EcommerceSiteSearch1585thTestPolicyInput(
+                uncompiled_negation_price_ast_or_accessory_category_pollution_veto=True
+            )
+        )
+        self.assertEqual(ast["status_code"], 422)
+        self.assertEqual(
+            ast["decision"],
+            "UNCOMPILED_NEGATION_PRICE_AST_OR_ACCESSORY_CATEGORY_POLLUTION_VETO",
+        )
+
+        siz = evaluate_ecommerce_site_search_1585th_test_policy(
+            EcommerceSiteSearch1585thTestPolicyInput(
+                broken_core_size_curve_zombie_bestseller_hero_slot_veto=True
+            )
+        )
+        self.assertEqual(siz["status_code"], 403)
+        self.assertEqual(
+            siz["decision"],
+            "BROKEN_CORE_SIZE_CURVE_ZOMBIE_BESTSELLER_HERO_SLOT_VETO",
+        )
+
+        ltr = evaluate_ecommerce_site_search_1585th_test_policy(
+            EcommerceSiteSearch1585thTestPolicyInput(
+                high_rma_negative_net_profit_ltr_ranking_or_b2b_acl_leak_breach=True
+            )
+        )
+        self.assertEqual(ltr["status_code"], 451)
+        self.assertEqual(
+            ltr["decision"],
+            "HIGH_RMA_NEGATIVE_NET_PROFIT_LTR_RANKING_OR_B2B_ACL_LEAK_BREACH",
+        )
+
+        optim = evaluate_ecommerce_site_search_1585th_test_policy(
+            EcommerceSiteSearch1585thTestPolicyInput(
+                quarterly_negation_bounce_zombie_size_and_high_rma_rank_pool_usd=500000.0,
+                pre_ann_ast_rrf_50pct_size_curve_and_net_profit_ltr_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_site_search_1585th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-site-search-1585th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
