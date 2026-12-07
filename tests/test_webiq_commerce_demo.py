@@ -49586,6 +49586,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_reverse_logistics_rma_round605_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ReverseLogisticsRmaRound605PolicyInput,
+            evaluate_reverse_logistics_rma_round605_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_reverse_logistics_rma_round605_policy(
+            ReverseLogisticsRmaRound605PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "reverse_rma_round605_200",
+        )
+
+        wgt = evaluate_reverse_logistics_rma_round605_policy(
+            ReverseLogisticsRmaRound605PolicyInput(
+                empty_box_weight_deviation_or_serial_swap_fraud_veto=True
+            )
+        )
+        self.assertEqual(wgt["status_code"], 422)
+        self.assertEqual(
+            wgt["decision"],
+            "EMPTY_BOX_WEIGHT_DEVIATION_OR_SERIAL_SWAP_FRAUD_VETO",
+        )
+
+        cut = evaluate_reverse_logistics_rma_round605_policy(
+            ReverseLogisticsRmaRound605PolicyInput(
+                negative_roi_return_shipping_exceeds_salvage_veto=True
+            )
+        )
+        self.assertEqual(cut["status_code"], 403)
+        self.assertEqual(
+            cut["decision"],
+            "NEGATIVE_ROI_RETURN_SHIPPING_EXCEEDS_SALVAGE_VETO",
+        )
+
+        hyg = evaluate_reverse_logistics_rma_round605_policy(
+            ReverseLogisticsRmaRound605PolicyInput(
+                opened_hygiene_biohazard_restocked_into_primary_astock_breach=True
+            )
+        )
+        self.assertEqual(hyg["status_code"], 451)
+        self.assertEqual(
+            hyg["decision"],
+            "OPENED_HYGIENE_BIOHAZARD_RESTOCKED_INTO_PRIMARY_ASTOCK_BREACH",
+        )
+
+        optim = evaluate_reverse_logistics_rma_round605_policy(
+            ReverseLogisticsRmaRound605PolicyInput(
+                quarterly_empty_box_fraud_negative_roi_freight_and_astock_pool_usd=480000.0,
+                weight_serial_gate_returnless_cutoff_and_abc_routing_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("reverse_logistics_rma_round605_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "reverse-logistics-rma-round605-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
