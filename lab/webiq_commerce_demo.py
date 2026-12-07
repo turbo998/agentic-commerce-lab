@@ -56920,6 +56920,82 @@ def evaluate_agent_finops_cascade_round609_policy(
 
 
 @dataclass(frozen=True)
+class B2bSupplyChainFinanceRound610PolicyInput:
+    quarterly_demurrage_sub_hurdle_burn_and_double_pledge_pool_usd: float = 490000.0
+    paper_bl_port_demurrage_or_eucp20_lc_discrepancy_veto: bool = False
+    sub_hurdle_dynamic_discount_self_funding_bleed_veto: bool = False
+    double_pledged_invoice_hash_or_asc405_debt_reclass_breach: bool = False
+    dcsa_ebl_hurdle_router_and_ipu_lien_lock_ready: bool = False
+
+
+def evaluate_b2b_supply_chain_finance_round610_policy(
+    policy_input: B2bSupplyChainFinanceRound610PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_demurrage_sub_hurdle_burn_and_double_pledge_pool_usd
+        ),
+    )
+    if policy_input.double_pledged_invoice_hash_or_asc405_debt_reclass_breach:
+        return {
+            "status_code": 451,
+            "decision": "DOUBLE_PLEDGED_INVOICE_HASH_OR_ASC405_DEBT_RECLASS_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sub_hurdle_dynamic_discount_self_funding_bleed_veto:
+        return {
+            "status_code": 403,
+            "decision": "SUB_HURDLE_DYNAMIC_DISCOUNT_SELF_FUNDING_BLEED_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.paper_bl_port_demurrage_or_eucp20_lc_discrepancy_veto:
+        return {
+            "status_code": 422,
+            "decision": "PAPER_BL_PORT_DEMURRAGE_OR_EUCP20_LC_DISCREPANCY_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.dcsa_ebl_hurdle_router_and_ipu_lien_lock_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DCSA_EBL_HURDLE_ROUTER_AND_IPU_LIEN_LOCK_CONFIRM",
+            "mandate_token": "b2b_scf_round610_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SUPPLY_CHAIN_FINANCE_AUTHORIZED",
+        "mandate_token": "b2b_scf_round610_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -83278,6 +83354,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_supply_chain_finance_round610_guard = {
+        "authorized_200": evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput()
+        ),
+        "paper_bl_or_lc_422": evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput(
+                paper_bl_port_demurrage_or_eucp20_lc_discrepancy_veto=True
+            )
+        ),
+        "sub_hurdle_dd_403": evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput(
+                sub_hurdle_dynamic_discount_self_funding_bleed_veto=True
+            )
+        ),
+        "double_pledge_or_asc405_451": evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput(
+                double_pledged_invoice_hash_or_asc405_debt_reclass_breach=True
+            )
+        ),
+        "b2b_supply_chain_finance_round610_409": evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput(
+                dcsa_ebl_hurdle_router_and_ipu_lien_lock_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -84016,6 +84118,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cloud_marketplace_500th_sandbox_guard": cloud_marketplace_500th_sandbox_guard,
         "luxury_recommerce_escrow_1605th_test_guard": luxury_recommerce_escrow_1605th_test_guard,
         "agent_finops_cascade_round609_guard": agent_finops_cascade_round609_guard,
+        "b2b_supply_chain_finance_round610_guard": b2b_supply_chain_finance_round610_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -122555,6 +122658,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="fop609-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PRICE_EPOCH_CACHE_80PCT_SLM_CASCADE_AND_PREFIX_LOCK_CONFIRM · Mandate: agent_finops_r609_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-supply-chain-finance-round610-sandbox" style="margin-top:12px;border-color:#38bdf8;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第 610 轮研究重大里程碑：企业 B2B 供应链贸易金融 (SCF &amp; Reverse Factoring)、MLETR 电子提单 (DCSA 3.0 eBL)、司库跨栏收益率路由与防单据重复质押沙盒 (SAP Taulia vs. C2FO vs. PrimeRevenue/Kyriba vs. WaveBL/Bolero · 🏆 第 610 轮里程碑！)</div>
+            <div class="finops-sub">针对供应商拿同一张 $500k 发票跨 3家银行重复质押骗贷或未收货早签 IPU、纸质海运提单快递延误引发每日 $3,500 港口滞箱费、以及低于司库 8.5% 跨栏收益率盲目动用自有资金早付亏钱，执行 DCSA eBL 与 eUCP 2.0 预审锁 (HTTP 422)、司库跨栏率双轨路由锁 (HTTP 403) 及三单匹配 IPU 与防重质押锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="scf610-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度纸质海运提单延误滞箱费与信用证不符点拒付、低于司库跨栏率动用自有现金收益倒挂、以及发票重复质押坏账与 ASC 405 负债重分类风险池 (USD)</span>
+            <input type="number" id="scf610-gross-input" value="490000" min="0" step="10000" oninput="recalcB2bSupplyChainFinanceRound610Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. DCSA 3.0 MLETR 电子提单 (&lt;60s 交割) 与 eUCP 2.0 预审门禁</span>
+            <select id="scf610-ebl-select" onchange="recalcB2bSupplyChainFinanceRound610Sandbox()">
+              <option value="enforced" selected>强制：采用 IGP&amp;I 认证电子提单 60秒背书放货，交单前核对 HS码/重量零不符点</option>
+              <option value="breach">阻断：货船到港而纸质提单卡在快递途中日赔 $3,500 滞港费或单证不符被拒付 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 司库跨栏收益率 (Hurdle Rate) 自有资金 DD vs. 银行反向保理门禁</span>
+            <select id="scf610-hrd-select" onchange="recalcB2bSupplyChainFinanceRound610Sandbox()">
+              <option value="enforced" selected>强制：报价 APR&gt;=8.5% 跨栏率走自有资金赚高息，低于跨栏率自动切流银行 SCF</option>
+              <option value="breach">否决：供应商仅让利 4.0% APR 仍动用买方 8.5% 成本的自有现金倒贴钱 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 3-Way Match 实收后签发 IPU、全域防重质押哈希与 ASC 405-20 门禁</span>
+            <select id="scf610-ipu-select" onchange="recalcB2bSupplyChainFinanceRound610Sandbox()">
+              <option value="enforced" selected>强制：GRN 入库合格才签 IPU + 全域质押哈希排他锁 + 账期&lt;=90d 防变银行负债</option>
+              <option value="breach">拦截：同一张 $500k 发票跨三家银行重复质押骗贷或未收货早签 IPU 刚兑废品 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 链上电子提单、动态竞价早付与多银行保理池协同模式</span>
+            <select id="scf610-opt-select" onchange="recalcB2bSupplyChainFinanceRound610Sandbox()">
+              <option value="enabled" selected>开启：DCSA eBL + 跨栏率双轨路由 + 质押哈希锁 (-43% 贸易金融与滞港损耗)</option>
+              <option value="baseline">关闭：纸质快递提单、静态单一费率与无质押查重基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理港口滞箱、收益倒挂与重复质押风险敞口</div>
+            <div class="finops-kpi-val" id="scf610-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净保理利差与电子提单平台成本</div>
+            <div class="finops-kpi-val" id="scf610-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回滞港费、重复质押坏账与增厚现金收益</div>
+            <div class="finops-kpi-val" id="scf610-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="scf610-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DCSA_EBL_HURDLE_ROUTER_AND_IPU_LIEN_LOCK_CONFIRM · Mandate: b2b_scf_round610_optim_409
         </div>
       </div>
 
@@ -171286,6 +171450,79 @@ function recalcAgentFinopsCascadeRound609Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENT_FINOPS_CASCADE_AUTHORIZED · Mandate: agent_finops_r609_200';
+}}
+
+function recalcB2bSupplyChainFinanceRound610Sandbox() {{
+  const grossInput = document.getElementById('scf610-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const eblGate = document.getElementById('scf610-ebl-select').value;
+  const hrdGate = document.getElementById('scf610-hrd-select').value;
+  const ipuGate = document.getElementById('scf610-ipu-select').value;
+  const optMode = document.getElementById('scf610-opt-select').value;
+
+  const grossKpi = document.getElementById('scf610-gross-kpi');
+  const netKpi = document.getElementById('scf610-net-kpi');
+  const savingsKpi = document.getElementById('scf610-savings-kpi');
+  const statusKpi = document.getElementById('scf610-status-kpi');
+  const banner = document.getElementById('scf610-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (ipuGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 DOUBLE_PLEDGED_INVOICE_HASH_OR_ASC405_DEBT_RECLASS_BREACH · Mandate: null';
+    return;
+  }}
+  if (hrdGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SUB_HURDLE_DYNAMIC_DISCOUNT_SELF_FUNDING_BLEED_VETO · Mandate: null';
+    return;
+  }}
+  if (eblGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PAPER_BL_PORT_DEMURRAGE_OR_EUCP20_LC_DISCREPANCY_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DCSA_EBL_HURDLE_ROUTER_AND_IPU_LIEN_LOCK_CONFIRM · Mandate: b2b_scf_round610_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SUPPLY_CHAIN_FINANCE_AUTHORIZED · Mandate: b2b_scf_round610_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

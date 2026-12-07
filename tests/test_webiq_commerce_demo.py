@@ -49926,6 +49926,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_supply_chain_finance_round610_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bSupplyChainFinanceRound610PolicyInput,
+            evaluate_b2b_supply_chain_finance_round610_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_scf_round610_200",
+        )
+
+        ebl = evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput(
+                paper_bl_port_demurrage_or_eucp20_lc_discrepancy_veto=True
+            )
+        )
+        self.assertEqual(ebl["status_code"], 422)
+        self.assertEqual(
+            ebl["decision"],
+            "PAPER_BL_PORT_DEMURRAGE_OR_EUCP20_LC_DISCREPANCY_VETO",
+        )
+
+        hrd = evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput(
+                sub_hurdle_dynamic_discount_self_funding_bleed_veto=True
+            )
+        )
+        self.assertEqual(hrd["status_code"], 403)
+        self.assertEqual(
+            hrd["decision"],
+            "SUB_HURDLE_DYNAMIC_DISCOUNT_SELF_FUNDING_BLEED_VETO",
+        )
+
+        ipu = evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput(
+                double_pledged_invoice_hash_or_asc405_debt_reclass_breach=True
+            )
+        )
+        self.assertEqual(ipu["status_code"], 451)
+        self.assertEqual(
+            ipu["decision"],
+            "DOUBLE_PLEDGED_INVOICE_HASH_OR_ASC405_DEBT_RECLASS_BREACH",
+        )
+
+        optim = evaluate_b2b_supply_chain_finance_round610_policy(
+            B2bSupplyChainFinanceRound610PolicyInput(
+                quarterly_demurrage_sub_hurdle_burn_and_double_pledge_pool_usd=490000.0,
+                dcsa_ebl_hurdle_router_and_ipu_lien_lock_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_supply_chain_finance_round610_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-supply-chain-finance-round610-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
