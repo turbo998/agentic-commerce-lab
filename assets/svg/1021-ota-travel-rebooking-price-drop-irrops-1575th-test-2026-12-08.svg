@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1021" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#0c213b"/>
+      <stop offset="100%" stop-color="#07281f"/>
+    </linearGradient>
+    <linearGradient id="hdr1021" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1021)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1021)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,021 · OTA Flight &amp; Hotel Smart Planning, Price-Drop Re-Shopping &amp; IRROPs Rebooking</text>
+  <text x="44" y="75" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 1,575th Deterministic Unit Test Milestone (#697 · Sandbox #471) · Amadeus NDC / Nevio vs. Sabre Mosaic vs. Navan / TravelPerk vs. SAP Concur Travel</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="54" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Hold-Before-Cancel &amp; EMD-A Seat Re-Bind</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Atomic Two-Phase Price-Drop Re-Shopping:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Step 1: Hold New_Order / New_HCN Confirmed</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Step 2: Re-Associate EMD-A (Seat/Bag) &amp; Cabin</text>
+  <text x="56" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Net_Savings == Old - New - Change_Fee &gt;= $25</text>
+  <text x="56" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Step 3: Atomic Cancel Old_Order Only After Lock</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="56" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Stranded Travelers &amp; Lost Paid Seats</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Never cancels existing ticket before new seat is held</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Preserves $85 exit-row EMD-A &amp; checked baggage</text>
+  <text x="56" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Captures average $142/trip post-booking fare drops</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Cancel-Before-Hold or EMD Loss (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Cancels old flight first -&gt; new promo seat sold out</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Saves $30 fare but forfeits $90 non-refundable seat</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">CANCEL_BEFORE_HOLD_OR_EMD_LOSS_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="446" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. IRROPs Cat-33 Waiver &amp; Hotel Late-Arrival</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Flight-to-Hotel Cross-Domain Saga &amp; DOT Refund:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Delay &gt;= 3h / Cancel -&gt; ATPCO Cat-33 INVOL Code</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Sync Hotel Opera PMS: Late_CheckIn_Hold = 03:00</text>
+  <text x="448" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">US DOT Rule: Cash Refund if Unflown (No Voucher)</text>
+  <text x="448" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">EU 261/2004 Statutory Care &amp; Re-Routing</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Midnight Hotel No-Show Cancellation</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Protects hotel room when red-eye flight is delayed</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Zero fare difference / change fee via Cat-33 INVOL</text>
+  <text x="448" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Eliminates $250 airline ADM waiver audit fines</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Voluntary Reissue or Hotel No-Show (HTTP 403)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Rebooks storm delay as voluntary (+$480 fare diff)</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Hotel marks delayed flyer No-Show at midnight</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">MISSING_CAT33_INVOL_OR_HOTEL_NOSHOW_403</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="838" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Anti-ADM Churn Cap &amp; FEFO UET Credit Sweep</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">IATA Reso 830a Compliance &amp; Unused Ticket Reuse:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">PNR_Hold_Cancel_Cycles &lt;= 2 per O&amp;D Pair</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Ban Hidden-City / Throwaway Ticketing (Skiplag)</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Pre-Purchase: Sweep Corporate UET Pool (FEFO)</text>
+  <text x="840" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Look-to-Book Ratio &lt;= 150:1 Polling Guard</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">$0 Airline ADM Penalties &amp; 96% UET Utilization</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Prevents $50-$250/ticket GDS churning ADMs</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Redeems expiring unused e-tickets before cash card</text>
+  <text x="840" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Protects corporate frequent-flyer accounts</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">GDS Churning ADM or UET Expiry (HTTP 451)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Agent loops 12 Hold/Cancel cycles -&gt; $250 ADM</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buys new cash ticket while $650 UET credit expires</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">PNR_CHURNING_ADM_OR_UET_EXPIRY_BREACH_451</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way OTA &amp; Corporate Travel Rebooking Platform Comparison &amp; FinOps Impact ($490k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Amadeus NDC / Nevio vs. Sabre Mosaic</tspan>: Direct airline Offer/Order servicing, EMD-A seat re-association &amp; Cat-33 IRROPs automation.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Navan (TripActions) / TravelPerk</tspan>: Modern TMC with automated price-drop re-shopping, FEFO unused ticket (UET) credit sweep &amp; live chat.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">SAP Concur Travel + TripIt Pro</tspan>: Best for global Fortune 500 pre-trip ERP budget compliance, duty-of-care tracking &amp; T&amp;E integration.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Sandbox #471 · Test #1,575 Milestone</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $210,700/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: ota_rebook_1575th_optim_409</text>
+</svg>

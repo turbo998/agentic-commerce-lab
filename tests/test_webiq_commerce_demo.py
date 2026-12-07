@@ -47750,6 +47750,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ota_travel_rebooking_1575th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OtaTravelRebooking1575thTestPolicyInput,
+            evaluate_ota_travel_rebooking_1575th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ota_travel_rebooking_1575th_test_policy(
+            OtaTravelRebooking1575thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "ota_rebook_1575th_200",
+        )
+
+        hbc = evaluate_ota_travel_rebooking_1575th_test_policy(
+            OtaTravelRebooking1575thTestPolicyInput(
+                cancel_before_hold_or_ancillary_emd_loss_veto=True
+            )
+        )
+        self.assertEqual(hbc["status_code"], 422)
+        self.assertEqual(
+            hbc["decision"],
+            "CANCEL_BEFORE_HOLD_OR_ANCILLARY_EMD_LOSS_VETO",
+        )
+
+        irr = evaluate_ota_travel_rebooking_1575th_test_policy(
+            OtaTravelRebooking1575thTestPolicyInput(
+                missing_cat33_invol_waiver_or_hotel_late_arrival_noshow_veto=True
+            )
+        )
+        self.assertEqual(irr["status_code"], 403)
+        self.assertEqual(
+            irr["decision"],
+            "MISSING_CAT33_INVOL_WAIVER_OR_HOTEL_LATE_ARRIVAL_NOSHOW_VETO",
+        )
+
+        adm = evaluate_ota_travel_rebooking_1575th_test_policy(
+            OtaTravelRebooking1575thTestPolicyInput(
+                pnr_churning_adm_violation_or_unapplied_expiring_uet_credit_breach=True
+            )
+        )
+        self.assertEqual(adm["status_code"], 451)
+        self.assertEqual(
+            adm["decision"],
+            "PNR_CHURNING_ADM_VIOLATION_OR_UNAPPLIED_EXPIRING_UET_CREDIT_BREACH",
+        )
+
+        optim = evaluate_ota_travel_rebooking_1575th_test_policy(
+            OtaTravelRebooking1575thTestPolicyInput(
+                quarterly_stranded_reshop_hotel_noshow_and_adm_uet_expiry_pool_usd=490000.0,
+                hold_before_cancel_cat33_hotel_sync_and_fefo_uet_sweep_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ota_travel_rebooking_1575th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ota-travel-rebooking-1575th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
