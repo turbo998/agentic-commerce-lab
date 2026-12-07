@@ -47478,6 +47478,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_renewal_retention_r574_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasRenewalRetentionR574PolicyInput,
+            evaluate_saas_renewal_retention_r574_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_saas_renewal_retention_r574_policy(
+            SaasRenewalRetentionR574PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "saas_retention_r574_200",
+        )
+
+        upl = evaluate_saas_renewal_retention_r574_policy(
+            SaasRenewalRetentionR574PolicyInput(
+                sleeping_dog_outbound_wakeup_or_coupon_cooldown_abuse_veto=True
+            )
+        )
+        self.assertEqual(upl["status_code"], 422)
+        self.assertEqual(
+            upl["decision"],
+            "SLEEPING_DOG_OUTBOUND_WAKEUP_OR_COUPON_COOLDOWN_ABUSE_VETO",
+        )
+
+        ftc = evaluate_saas_renewal_retention_r574_policy(
+            SaasRenewalRetentionR574PolicyInput(
+                ftc_click_to_cancel_asymmetry_or_dark_pattern_breach=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 451)
+        self.assertEqual(
+            ftc["decision"],
+            "FTC_CLICK_TO_CANCEL_ASYMMETRY_OR_DARK_PATTERN_BREACH",
+        )
+
+        dun = evaluate_saas_renewal_retention_r574_policy(
+            SaasRenewalRetentionR574PolicyInput(
+                hard_decline_retry_or_missing_prebill_vau_dunning_veto=True
+            )
+        )
+        self.assertEqual(dun["status_code"], 403)
+        self.assertEqual(
+            dun["decision"],
+            "HARD_DECLINE_RETRY_OR_MISSING_PREBILL_VAU_DUNNING_VETO",
+        )
+
+        optim = evaluate_saas_renewal_retention_r574_policy(
+            SaasRenewalRetentionR574PolicyInput(
+                quarterly_sleeping_dog_churn_coupon_abuse_and_dunning_fine_pool_usd=510000.0,
+                causal_uplift_pause_first_ftc_2click_and_silent_payday_dunning_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_renewal_retention_r574_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-renewal-retention-r574-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
