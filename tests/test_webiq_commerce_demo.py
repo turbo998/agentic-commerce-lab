@@ -48634,6 +48634,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_pls_expansion_710th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasPlsExpansion710thGuidePolicyInput,
+            evaluate_saas_pls_expansion_710th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_saas_pls_expansion_710th_guide_policy(
+            SaasPlsExpansion710thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "saas_pls_710th_200",
+        )
+
+        cot = evaluate_saas_pls_expansion_710th_guide_policy(
+            SaasPlsExpansion710thGuidePolicyInput(
+                unconsolidated_shadow_it_subscriptions_or_full_year_proration_veto=True
+            )
+        )
+        self.assertEqual(cot["status_code"], 422)
+        self.assertEqual(
+            cot["decision"],
+            "UNCONSOLIDATED_SHADOW_IT_SUBSCRIPTIONS_OR_FULL_YEAR_PRORATION_VETO",
+        )
+
+        cut = evaluate_saas_pls_expansion_710th_guide_policy(
+            SaasPlsExpansion710thGuidePolicyInput(
+                self_serve_card_and_ela_invoice_double_billing_veto=True
+            )
+        )
+        self.assertEqual(cut["status_code"], 403)
+        self.assertEqual(
+            cut["decision"],
+            "SELF_SERVE_CARD_AND_ELA_INVOICE_DOUBLE_BILLING_VETO",
+        )
+
+        tru = evaluate_saas_pls_expansion_710th_guide_policy(
+            SaasPlsExpansion710thGuidePolicyInput(
+                silent_seat_true_up_bill_shock_without_14d_admin_grace_breach=True
+            )
+        )
+        self.assertEqual(tru["status_code"], 451)
+        self.assertEqual(
+            tru["decision"],
+            "SILENT_SEAT_TRUE_UP_BILL_SHOCK_WITHOUT_14D_ADMIN_GRACE_BREACH",
+        )
+
+        optim = evaluate_saas_pls_expansion_710th_guide_policy(
+            SaasPlsExpansion710thGuidePolicyInput(
+                quarterly_double_billing_proration_error_and_bill_shock_pool_usd=480000.0,
+                domain_coterming_atomic_ela_cutover_and_14d_grace_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_pls_expansion_710th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-pls-expansion-710th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
