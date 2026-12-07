@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`710` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`711` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (252 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (154 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (68 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (88 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (89 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -680,7 +680,7 @@
 | 68 | **🏆 710th Bilingual SA Decision Guide Milestone: Subscription SaaS Product-Led Sales (`PLS`) Expansion, Exact-Second `Co-Terming Proration` & `Self-Serve-to-ELA Cutover` Anti-Double-Billing Guide (`Pocus / Endgame + Salesforce` vs. `HubSpot Breeze + Stripe Billing` vs. `Gainsight PX/CS + Zuora` vs. `Amplitude + Chargebee` · 🏆 710th Bilingual SA Decision Guide Major Milestone!), Verified Domain + `20-Char LEI` Rollup + Exact-Second Master End-Date Co-Terming, Atomic Cancellation of Self-Serve Cards + `100%` Unused Prepaid Balance Rollover into `ELA` Invoice Line #2 & `14-Day True-Up` Admin Grace Windows (`-43%` Loss) FAQ** | [English](saas-pls-expansion-coterming-self-serve-to-ela-cutover-710th-guide-faq.en.md) · [中文](saas-pls-expansion-coterming-self-serve-to-ela-cutover-710th-guide-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (88 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (89 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -774,6 +774,7 @@
 | 86 | **🏆 Cross-Border E-Commerce Multilingual AI Customer Support, Collateralized Instant RMA Exchange & Customs Duty Drawback (`RGR / 19 USC 1313(j)`) Guide (`Gorgias AI + Loop Returns` vs. `Zendesk AI + Narvar` vs. `Salesforce Service Cloud + Global-e` vs. `Shopify Flow + DHL / FedEx Trade Automation` · 🏆 1,020th Architecture SVG & 470th Interactive Policy Sandbox Dual Major Milestone!), Jurisdiction Statutory `14-Day` Withdrawal AST + `+15% Bonus Credit` Exchanges + `Keep-It` Caps (`Net_Salvage < Return_Cost && <=$35 && <=1/365d`), Non-Prepaid `14d 3DS2 CIT` Exchange Holds + Carrier Scale `±5%` Weight / Hub `RFID` Gates & Outbound `MRN / CBP 7501` Binding for `0% RGR` Re-Import + `99%` Duty Drawback (`-43%` Loss) FAQ** | [English](cross-border-multilingual-support-rma-duty-drawback-1020th-svg-faq.en.md) · [中文](cross-border-multilingual-support-rma-duty-drawback-1020th-svg-faq.md) |
 | 87 | **🏆 E-Commerce & Financial Payment Chargeback Representment, `Visa Compelling Evidence 3.0 (CE 3.0)` Historical Footprint Matching & Pre-Dispute Deflection (`Verifi RDR / Mastercard Ethoca`) Guide (`Chargeflow / Justt` vs. `Signifyd / Riskified` vs. `Stripe Radar + RDR` vs. `Adyen RevenueProtect` · 🏆 1,580th Deterministic Unit Test Major Milestone!), `<100ms` `RDR/Ethoca ↔ OMS` Refund Mutex Locks (`0` `200%` Double Refunds) + Carrier Package Intercepts, Deterministic `120–365d` 2-Order `2-of-4` (`IP/Device_ID` Mandatory) `Visa CE 3.0` Compilers (`86.4%` Win Rate) & `Net-EV >= $10` Floors + `Visa VAMP 0.70% (70 bps)` Dynamic `RDR` Relief Valves (`-43%` Loss) FAQ** | [English](ecommerce-chargeback-visa-ce30-rdr-ethoca-1580th-test-faq.en.md) · [中文](ecommerce-chargeback-visa-ce30-rdr-ethoca-1580th-test-faq.md) |
 | 88 | **🏆 Cross-Border E-Commerce & Global SaaS Merchant of Record (`MoR`: `Global-e / Zonos` & `Paddle / FastSpring`) vs. Direct Seller of Record (`SoR`: `Stripe / Adyen + Avalara / Anrok`) Hybrid Selection, Guaranteed `DDP` & `Like-for-Like vIBAN` FX Netting Guide (🏆 1,030th Architecture SVG & 480th Interactive Policy Sandbox Dual Major Milestone!), `10-Digit HTSUS/TARIC + CoO` Guaranteed `DDP` Locks + Post-Discount `EU IOSS H7` Valuation (`<= €150`), `Like-for-Like vIBAN` Natural Netting (`0 bps` FX) + Table-Driven `ISO 4217` `0/2/3` Exponents (`0` `100x JPY` Bug) & Hybrid `Core >=$2.5M / B2B >=$2.5k -> Direct SoR (~2.2%)` vs. `180-Country Tail -> MoR` Routing (`-43%` Loss) FAQ** | [English](cross-border-mor-vs-sor-guaranteed-ddp-fx-netting-1030th-svg-faq.en.md) · [中文](cross-border-mor-vs-sor-guaranteed-ddp-fx-netting-1030th-svg-faq.md) |
+| 89 | **🏆 Commercial Agent Observability (`OpenTelemetry GenAI`), Streaming `PCI-DSS v4.0 PAN/CVV Redaction` & `GDPR Art. 17` `Crypto-Shredding` Guide (`Azure Monitor + Microsoft Purview` vs. `Langfuse + Skyflow / Presidio` vs. `Arize Phoenix + Datadog SDS` vs. `LangSmith + AWS Macie / KMS` · 🏆 1,035th Architecture SVG & 485th Interactive Policy Sandbox Dual Major Milestone!), In-RAM Pre-Export `Luhn` Mod-10 + `Presidio ONNX` `PAN/CVV` Scrubbing (`0%` `PCI CDE` Contamination), `PII`/Tax-Ledger Split + `<50ms` `KMS DEK` Crypto-Shredding Across `WORM` Backups & `OTel Collector` Tail-Based Sampling (`100%` Checkout/Err vs. `2%` Browse, `-84%` Log Volume, `-44%` Cost) FAQ** | [English](agent-observability-otel-pci-redaction-gdpr-crypto-shredding-1035th-svg-faq.en.md) · [中文](agent-observability-otel-pci-redaction-gdpr-crypto-shredding-1035th-svg-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)

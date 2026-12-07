@@ -48702,6 +48702,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_observability_otel_1035th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentObservabilityOtel1035thSvgPolicyInput,
+            evaluate_agent_observability_otel_1035th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_observability_otel_1035th_svg_policy(
+            AgentObservabilityOtel1035thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_otel_1035th_200",
+        )
+
+        gdp = evaluate_agent_observability_otel_1035th_svg_policy(
+            AgentObservabilityOtel1035thSvgPolicyInput(
+                gdpr_rtbf_vs_tax_ledger_conflict_or_unshredded_backup_veto=True
+            )
+        )
+        self.assertEqual(gdp["status_code"], 422)
+        self.assertEqual(
+            gdp["decision"],
+            "GDPR_RTBF_VS_TAX_LEDGER_CONFLICT_OR_UNSHREDDED_BACKUP_VETO",
+        )
+
+        smp = evaluate_agent_observability_otel_1035th_svg_policy(
+            AgentObservabilityOtel1035thSvgPolicyInput(
+                unfiltered_100pct_rag_trace_finops_explosion_veto=True
+            )
+        )
+        self.assertEqual(smp["status_code"], 403)
+        self.assertEqual(
+            smp["decision"],
+            "UNFILTERED_100PCT_RAG_TRACE_FINOPS_EXPLOSION_VETO",
+        )
+
+        pci = evaluate_agent_observability_otel_1035th_svg_policy(
+            AgentObservabilityOtel1035thSvgPolicyInput(
+                raw_pci_pan_cvv_or_pii_exported_to_otel_trace_sink_breach=True
+            )
+        )
+        self.assertEqual(pci["status_code"], 451)
+        self.assertEqual(
+            pci["decision"],
+            "RAW_PCI_PAN_CVV_OR_PII_EXPORTED_TO_OTEL_TRACE_SINK_BREACH",
+        )
+
+        optim = evaluate_agent_observability_otel_1035th_svg_policy(
+            AgentObservabilityOtel1035thSvgPolicyInput(
+                quarterly_pci_cde_contamination_log_bloat_and_gdpr_fine_pool_usd=460000.0,
+                edge_pan_scrub_kms_crypto_shred_and_tail_sampling_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 257600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_observability_otel_1035th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-observability-otel-1035th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
