@@ -47818,6 +47818,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_rfq_clm_redlining_r579_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRfqClmRedliningR579PolicyInput,
+            evaluate_b2b_rfq_clm_redlining_r579_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_rfq_clm_r579_200",
+        )
+
+        tco = evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput(
+                unnormalized_incoterms_tco_or_sealed_bid_leakage_veto=True
+            )
+        )
+        self.assertEqual(tco["status_code"], 422)
+        self.assertEqual(
+            tco["decision"],
+            "UNNORMALIZED_INCOTERMS_TCO_OR_SEALED_BID_LEAKAGE_VETO",
+        )
+
+        clm = evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput(
+                toxic_liability_cap_evergreen_renewal_or_stealth_docx_edit_breach=True
+            )
+        )
+        self.assertEqual(clm["status_code"], 451)
+        self.assertEqual(
+            clm["decision"],
+            "TOXIC_LIABILITY_CAP_EVERGREEN_RENEWAL_OR_STEALTH_DOCX_EDIT_BREACH",
+        )
+
+        erp = evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput(
+                unsynced_clm_to_erp_price_master_or_single_source_concentration_veto=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 403)
+        self.assertEqual(
+            erp["decision"],
+            "UNSYNCED_CLM_TO_ERP_PRICE_MASTER_OR_SINGLE_SOURCE_CONCENTRATION_VETO",
+        )
+
+        optim = evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput(
+                quarterly_exw_tco_misjudgment_stealth_redline_and_pdf_graveyard_pool_usd=530000.0,
+                sealed_ddp_tco_ooxml_ast_playbook_and_erp_price_sync_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 227900.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302100.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_rfq_clm_redlining_r579_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-rfq-clm-redlining-r579-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

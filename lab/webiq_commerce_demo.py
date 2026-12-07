@@ -54564,6 +54564,82 @@ def evaluate_ota_travel_rebooking_1575th_test_policy(
 
 
 @dataclass(frozen=True)
+class B2bRfqClmRedliningR579PolicyInput:
+    quarterly_exw_tco_misjudgment_stealth_redline_and_pdf_graveyard_pool_usd: float = 530000.0
+    unnormalized_incoterms_tco_or_sealed_bid_leakage_veto: bool = False
+    toxic_liability_cap_evergreen_renewal_or_stealth_docx_edit_breach: bool = False
+    unsynced_clm_to_erp_price_master_or_single_source_concentration_veto: bool = False
+    sealed_ddp_tco_ooxml_ast_playbook_and_erp_price_sync_ready: bool = False
+
+
+def evaluate_b2b_rfq_clm_redlining_r579_policy(
+    policy_input: B2bRfqClmRedliningR579PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_exw_tco_misjudgment_stealth_redline_and_pdf_graveyard_pool_usd
+        ),
+    )
+    if policy_input.toxic_liability_cap_evergreen_renewal_or_stealth_docx_edit_breach:
+        return {
+            "status_code": 451,
+            "decision": "TOXIC_LIABILITY_CAP_EVERGREEN_RENEWAL_OR_STEALTH_DOCX_EDIT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unsynced_clm_to_erp_price_master_or_single_source_concentration_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNSYNCED_CLM_TO_ERP_PRICE_MASTER_OR_SINGLE_SOURCE_CONCENTRATION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unnormalized_incoterms_tco_or_sealed_bid_leakage_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNNORMALIZED_INCOTERMS_TCO_OR_SEALED_BID_LEAKAGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sealed_ddp_tco_ooxml_ast_playbook_and_erp_price_sync_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SEALED_DDP_TCO_OOXML_AST_PLAYBOOK_AND_ERP_PRICE_SYNC_CONFIRM",
+            "mandate_token": "b2b_rfq_clm_r579_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_RFQ_CLM_REDLINING_AUTHORIZED",
+        "mandate_token": "b2b_rfq_clm_r579_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -80116,6 +80192,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_rfq_clm_redlining_r579_guard = {
+        "authorized_200": evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput()
+        ),
+        "unnormalized_tco_or_leak_422": evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput(
+                unnormalized_incoterms_tco_or_sealed_bid_leakage_veto=True
+            )
+        ),
+        "toxic_clause_or_stealth_451": evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput(
+                toxic_liability_cap_evergreen_renewal_or_stealth_docx_edit_breach=True
+            )
+        ),
+        "unsynced_erp_or_single_403": evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput(
+                unsynced_clm_to_erp_price_master_or_single_source_concentration_veto=True
+            )
+        ),
+        "b2b_rfq_clm_redlining_r579_409": evaluate_b2b_rfq_clm_redlining_r579_policy(
+            B2bRfqClmRedliningR579PolicyInput(
+                sealed_ddp_tco_ooxml_ast_playbook_and_erp_price_sync_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -80823,6 +80925,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agent_payment_hitl_695th_guide_guard": agent_payment_hitl_695th_guide_guard,
         "cross_border_rma_1020th_svg_guard": cross_border_rma_1020th_svg_guard,
         "ota_travel_rebooking_1575th_test_guard": ota_travel_rebooking_1575th_test_guard,
+        "b2b_rfq_clm_redlining_r579_guard": b2b_rfq_clm_redlining_r579_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -117471,6 +117574,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ota1575-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 HOLD_BEFORE_CANCEL_CAT33_HOTEL_SYNC_AND_FEFO_UET_SWEEP_CONFIRM · Mandate: ota_rebook_1575th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-rfq-clm-redlining-r579-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">企业 B2B 采购寻源询价 (RFQ Sourcing)、全口径到岸总成本 (Landed TCO) 比价与合同条款初审 (CLM Redlining) 选型沙盒 (SAP Ariba + Icertis vs. Coupa + Ironclad vs. Fairmarkit / Arkestro vs. Copilot Studio + D365 · Round 579)</div>
+            <div class="finops-sub">针对直接按 EXW 裸价排序误淘汰 DDP 优质供应商与截标前底价泄露、供应商关闭 Word 修订模式暗改 $500 赔偿上限或塞入 15% 自动涨价条款、以及签后 PDF 合同未同步进 SAP/ERP 致按旧高价下 PO，执行密封 TCO 比价 (HTTP 422)、OOXML 防暗改与红线锁 (HTTP 451) 及 70/30 双源授标与 ERP 同步 (HTTP 403)</div>
+          </div>
+          <span class="finops-badge" id="rfq579-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度 EXW 运费关税漏算与关联供应商陪标溢价、合同隐蔽免责与自动续约涨价陷阱、以及签后阶梯折扣躺进 PDF 坟墓未同步 ERP 损失池 (USD)</span>
+            <input type="number" id="rfq579-gross-input" value="530000" min="0" step="10000" oninput="recalcB2bRfqClmRedliningR579Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. Commit-Reveal 密封竞价、D&amp;B UBO 防围标与 DDP+WACC 到岸总成本门禁</span>
+            <select id="rfq579-tco-select" onchange="recalcB2bRfqClmRedliningR579Sandbox()">
+              <option value="enforced" selected>强制：截标前哈希封存 + UBO 穿透去重 + 统一折算 DDP Net-60 到岸 TCO</option>
+              <option value="breach">阻断：拿 $95 EXW 裸价直接淘汰 $102 DDP 或截标前泄露底价围标 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. OOXML AST 底层全文 Diff 防暗改与赔偿上限/自动续约法务红线门禁</span>
+            <select id="rfq579-clm-select" onchange="recalcB2bRfqClmRedliningR579Sandbox()">
+              <option value="enforced" selected>强制：全文字节级 Diff 抓暗改 + 锁死赔偿上限&gt;=1x-3x ACV 与续约涨幅&lt;=5%</option>
+              <option value="breach">拦截：关闭修订模式偷偷将赔偿上限改为 $500 或埋入 15% 自动涨价 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 关键物料 70/30 双源授标与双签合同自动编译入 SAP/ERP 价目表门禁</span>
+            <select id="rfq579-erp-select" onchange="recalcB2bRfqClmRedliningR579Sandbox()">
+              <option value="enforced" selected>强制：&gt;$250k 关键物料 70/30 双源分拆且双签秒级同步 SAP ME31K 阶梯价</option>
+              <option value="breach">否决：签完 PDF 扔网盘致 ERP 仍按旧高价下 PO 或 100% 授标恶意低价独供 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 全口径 TCO 组合寻源、法务标准条款替换与 CLM-to-ERP 闭环模式</span>
+            <select id="rfq579-opt-select" onchange="recalcB2bRfqClmRedliningR579Sandbox()">
+              <option value="enabled" selected>开启：密封 DDP TCO 比价 + OOXML 防暗改 + 自动写回 ERP (-43% 采购漏损)</option>
+              <option value="baseline">关闭：传统票面裸价排序、仅看 Word 修订标记与手工抄录 ERP 基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 EXW 错判、合同毒丸与价格脱节敞口</div>
+            <div class="finops-kpi-val" id="rfq579-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净合规寻源与双源履约成本</div>
+            <div class="finops-kpi-val" id="rfq579-net-kpi">$302,100</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省 TCO 压降、免毒丸与 ERP 锁价兑现</div>
+            <div class="finops-kpi-val" id="rfq579-savings-kpi" style="color:#6ee7b7;">$227,900</div>
+          </div>
+        </div>
+        <div id="rfq579-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SEALED_DDP_TCO_OOXML_AST_PLAYBOOK_AND_ERP_PRICE_SYNC_CONFIRM · Mandate: b2b_rfq_clm_r579_optim_409
         </div>
       </div>
 
@@ -164012,6 +164176,79 @@ function recalcOtaTravelRebooking1575thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OTA_TRAVEL_REBOOKING_AUTHORIZED · Mandate: ota_rebook_1575th_200';
+}}
+
+function recalcB2bRfqClmRedliningR579Sandbox() {{
+  const grossInput = document.getElementById('rfq579-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const tcoGate = document.getElementById('rfq579-tco-select').value;
+  const clmGate = document.getElementById('rfq579-clm-select').value;
+  const erpGate = document.getElementById('rfq579-erp-select').value;
+  const optMode = document.getElementById('rfq579-opt-select').value;
+
+  const grossKpi = document.getElementById('rfq579-gross-kpi');
+  const netKpi = document.getElementById('rfq579-net-kpi');
+  const savingsKpi = document.getElementById('rfq579-savings-kpi');
+  const statusKpi = document.getElementById('rfq579-status-kpi');
+  const banner = document.getElementById('rfq579-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (clmGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 TOXIC_LIABILITY_CAP_EVERGREEN_RENEWAL_OR_STEALTH_DOCX_EDIT_BREACH · Mandate: null';
+    return;
+  }}
+  if (erpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNSYNCED_CLM_TO_ERP_PRICE_MASTER_OR_SINGLE_SOURCE_CONCENTRATION_VETO · Mandate: null';
+    return;
+  }}
+  if (tcoGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNNORMALIZED_INCOTERMS_TCO_OR_SEALED_BID_LEAKAGE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SEALED_DDP_TCO_OOXML_AST_PLAYBOOK_AND_ERP_PRICE_SYNC_CONFIRM · Mandate: b2b_rfq_clm_r579_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_RFQ_CLM_REDLINING_AUTHORIZED · Mandate: b2b_rfq_clm_r579_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

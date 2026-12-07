@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`697` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`698` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (64 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (81 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (249 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (151 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (152 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (66 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (86 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -436,7 +436,7 @@
 | 249 | **🏆 OTA Flight & Hotel Smart Travel Planning, Automatic Price-Drop Re-Shopping (`Hold-Before-Cancel`) & `IRROPs` Cross-Domain Rebooking Guide (`Amadeus NDC / Nevio` vs. `Sabre Mosaic / GDS` vs. `Navan / TravelPerk` vs. `SAP Concur Travel` · 🏆 1,575th Deterministic Unit Test Major Milestone!), Atomic `Hold-Before-Cancel` Re-Shopping + `EMD-A` Ancillary Re-Association (`>=$25` Net Savings Floor), `ATPCO Cat-33 INVOL` Waiver Pinning + Hotel `Opera PMS` Guaranteed Late-Arrival Holds & `<=2` `PNR` Hold Anti-`ADM` Caps + Pre-Checkout `FEFO UET` Ticket-Credit Sweeps (`-43%` Loss) FAQ** | [English](ota-travel-planning-price-drop-rebooking-irrops-1575th-test-faq.en.md) · [中文](ota-travel-planning-price-drop-rebooking-irrops-1575th-test-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (151 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (152 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -593,6 +593,7 @@
 | 149 | **🏆 Enterprise B2B Supply-Chain Finance (`SCF`), Reverse Factoring & `2/10 Net 30` Dynamic Discounting Guide (`Taulia (SAP)` vs. `C2FO` vs. `Coupa Treasury / PrimeRevenue` vs. `Kyriba` · 🏆 Round 560 Major Milestone!), Post-3-Way-Match (`SAP MIGO 101 + MIRO Block=FREE`) `IPU` Issuance Locks, 4-Tuple Hash Anti-Double-Pledge Registries + Pre-Funding `RMA / Rebate Debit Memo` Dilution Netting & Treasury Hurdle-Rate (`SOFR + 350 bps`) Hybrid Routing (`Self-Funded DD` vs. `Bank SCF <=120d` per `FASB ASC 405-20`, `-44%` Loss) FAQ** | [English](b2b-supply-chain-finance-dynamic-discounting-taulia-c2fo-round560-faq.en.md) · [中文](b2b-supply-chain-finance-dynamic-discounting-taulia-c2fo-round560-faq.md) |
 | 150 | **🏆 Enterprise B2B `PunchOut Catalog` (`cXML / SAP OCI`), Contract Price-Tier Locking & Anti-"Cart-Return Price Drift" Guide (`SAP Ariba PunchOut (cXML)` vs. `Coupa Open Buy` vs. `Amazon Business PunchOut` vs. `Jaggaer + TradeCentric` · 🏆 680th Bilingual SA Decision Guide & 150th Pillar-4 Guide Dual Major Milestone!), `cXML PunchOutSetupRequest` `Master_Agreement_ID` Binding + Consumer Category Blocklists, `7-Day Supplier_Quote_ID` `<SupplierPartAuxiliaryID>` Locks + Pre-`PO` Stock Pings & 8-Digit `UNSPSC -> SAP CapEx / OpEx GL` Derivation + Idempotent `operation="edit"` Handling (`-43%` Bleed) FAQ** | [English](b2b-punchout-catalog-cxml-oci-ariba-coupa-680th-guide-faq.en.md) · [中文](b2b-punchout-catalog-cxml-oci-ariba-coupa-680th-guide-faq.md) |
 | 151 | **🏆 Enterprise Corporate Card, Travel & Expense (`T&E`) Audit, Pre-Swipe `MCC` Virtual Card Controls & Itemized Folio Tax Split Guide (`Ramp / Brex Empower` vs. `SAP Concur + Concur Detect` vs. `Navan (TripActions)` vs. `Coupa Spend Guard / Airbase` · 🏆 1,015th Architecture SVG & 465th Interactive Policy Sandbox Dual Major Milestone!), Trip-Bound `MCC` & Daily Per-Diem Virtual Cards (`VCN`) with `<50ms` Issuer Edge Auto Co-Pay Split, Itemized Hotel Folio (`Sum(Lines) == Card_Charge`) Minibar/VAT Disaggregation & Enterprise `(MID, Time±15m, Cents, pHash)` Dedupe + `GDS FLOWN` Ticket Verification (`-43%` Leakage) FAQ** | [English](corporate-expense-audit-mcc-vcn-itemized-folio-1015th-svg-faq.en.md) · [中文](corporate-expense-audit-mcc-vcn-itemized-folio-1015th-svg-faq.md) |
+| 152 | **Enterprise B2B Procurement `RFQ` Sourcing, Landed-`TCO` Supplier Comparison & Contract Clause Redlining (`CLM`) Copilot Guide (`SAP Ariba + Icertis` vs. `Coupa + Ironclad` vs. `Fairmarkit / Arkestro` vs. `Microsoft Copilot Studio + Dynamics 365 & Docusign IAM` · Round 579), Two-Phase `Commit-Reveal` Sealed RFQs + Disjoint `D&B UBO` Checks + `DDP + Net-Terms WACC` Landed-TCO Normalization, Byte-Level `OOXML AST` Stealth-Edit Diffing + Clause-Playbook Liability Caps (`>=1x-2x ACV` / `>=3x` IP & Data Breach) & `70/30` Dual-Source Awards + Atomic `CLM-to-ERP` (`SAP ME31K / Coupa`) Price Master Sync (`-43%` Loss) FAQ** | [English](b2b-rfq-sourcing-supplier-comparison-contract-redlining-r579-faq.en.md) · [中文](b2b-rfq-sourcing-supplier-comparison-contract-redlining-r579-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (66 Guides)
