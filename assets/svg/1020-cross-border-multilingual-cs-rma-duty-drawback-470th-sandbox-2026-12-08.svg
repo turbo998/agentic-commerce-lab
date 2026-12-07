@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1020" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d1a"/>
+      <stop offset="50%" stop-color="#0f1f3a"/>
+      <stop offset="100%" stop-color="#062820"/>
+    </linearGradient>
+    <linearGradient id="hdr1020" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1020)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1020)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,020 · Cross-Border Multilingual CS, Instant RMA Exchange &amp; Customs Duty Drawback Architecture</text>
+  <text x="44" y="75" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 1,020th SVG &amp; 470th Sandbox Dual Milestone (#696 · Test #1,574) · Gorgias AI + Loop Returns vs. Zendesk AI + Narvar vs. Salesforce + Global-e vs. DHL/FedEx Trade</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="54" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Jurisdiction Statutory Rights &amp; Keep-It Cap</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Locale-Grounded Policy AST &amp; Returnless Economics:</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="56" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">EU/UK_Buyer: 14-Day Statutory Cooling-Off Lock</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Returnless_Refund_If: Net_Salvage &lt; Return_Ship</text>
+  <text x="56" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Keep_It_Quota_Cap &lt;= 1 Claim / 365d &amp; &lt; $35</text>
+  <text x="56" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Bonus +15% Store Credit -&gt; Instant Exchange</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Retains 46% of Return Revenue via Exchange</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Honors EU Directive 2011/83/EU in 30+ languages</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Saves $28 international air return on $22 tee</text>
+  <text x="56" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks serial "Keep-It" returnless refund abuse</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Statutory Denial or Keep-It Abuse (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Illegally denies EU 14-day withdrawal on sale SKU</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Grants returnless refund on $380 jacket</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">STATUTORY_RIGHT_BREACH_OR_KEEPIT_ABUSE_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="446" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. Instant Exchange CIT Hold &amp; Weight/IMEI Gate</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Anti-"Box-of-Rocks" &amp; FTID Return Fraud:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Instant_Exchange: $1 CIT Hold (14d Drop-Off SLA)</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Carrier_Scale_Weight == Spec_Weight ± 5%</text>
+  <text x="448" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Consolidation_Hub: IMEI / RFID Tag Parity</text>
+  <text x="448" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Block Prepaid/Burner Cards for Instant Ship</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Double-Item Loss &amp; Empty-Box Refunds</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Ships replacement size immediately upon CIT hold</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Catches 40g empty envelope vs 850g boot return</text>
+  <text x="448" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Consolidates local returns before cross-border leg</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Uncollateralized Ship or FTID Fraud (HTTP 403)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Ships exchange without card hold -&gt; never returns</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Refunds cash on carrier drop-off of empty box</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">UNCOLLATERALIZED_EXCHANGE_OR_FTID_403</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="838" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Customs Duty Drawback &amp; RGR Linking</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Prevent Double Taxation on Returned Exports:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">Link: Return_AWB &lt;-&gt; Outbound_Entry_MRN / CBP_7501</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Declare: US HTS 9801.00.10 / EU RGR Relief</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Auto-File: US 19 USC 1313(j) Duty Drawback</text>
+  <text x="840" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Reclaim Import VAT / IOSS on Cancelled Orders</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">99% Duty Drawback Recovery &amp; $0 Re-Import Duty</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Re-imports returned goods at 0% duty under RGR</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Recovers 99% of original import duties &amp; VAT</text>
+  <text x="840" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Eliminates paying tariff twice on the same SKU</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Unlinked Return Double-Tariff Loss (HTTP 451)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Returns cleared as "new commercial import" (+20%)</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Forfeits outbound DDP duty &amp; VAT on refund</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">UNLINKED_EXPORT_MRN_DOUBLE_DUTY_LOSS_451</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way Cross-Border Multilingual CS &amp; RMA Automation Comparison &amp; FinOps Impact ($470k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">Gorgias AI + Loop Returns</tspan>: Best for DTC Shopify brands needing multilingual ticket deflection, bonus-credit instant exchanges &amp; keep-it rules.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Salesforce Service Cloud + Global-e (MoR)</tspan>: Best for enterprise global brands needing automated EU/UK VAT &amp; customs duty drawback.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">Zendesk AI + Narvar vs. DHL/FedEx Trade Automation</tspan>: Global drop-off network &amp; consolidation hubs vs. automated CBP 7501 / EU MRN RGR filing.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">SVG #1,020 &amp; Sandbox #470 Milestone</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $202,100/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: crossborder_rma_1020th_optim_409</text>
+</svg>

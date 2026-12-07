@@ -2,7 +2,7 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`695` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`696` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
@@ -11,7 +11,7 @@
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（248 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（151 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（66 篇）](#saas-finops-micropayments)
-- [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（85 篇）](#tax-fx-privacy-disputes)
+- [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（86 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
 - [八、深度架构专题与行业趋势研究（`docs/research/`）](#deep-dive-research)
 
@@ -668,7 +668,7 @@
 | 66 | **订阅制 SaaS 客户续费挽留（`Subscription Renewal Retention`）、因果增益（`Causal Uplift`）智能营销编排与 `FTC Click-to-Cancel` 合规及自动催收（`Smart Dunning`）Agent 选型对比（`Chargebee Retention + Stripe Billing` vs. `Gainsight CS + Staircase AI` vs. `ChurnZero + Recurly` vs. `Salesforce Agentforce Revenue + Zuora` · Round 574）、因果增益四象限对休眠自动续费客（`Sleeping Dogs`）执行 `100%` 营销静默并优先导流 `60天` 暂停与锁死 `365天` 挽留券冷却、严守美国 `FTC Click-to-Cancel (16 CFR Part 464)` 两步对等退订与最多 `1屏` 挽留卡及账单日前 `T-5d Visa VAU / MC ABU` 预换卡、`Cat-1` 硬拒付零重试与 `7天` 静默发薪日重扣净省 43% Agent 架构选型 FAQ** | [中文](saas-renewal-retention-causal-uplift-ftc-click-to-cancel-r574-faq.md) · [English](saas-renewal-retention-causal-uplift-ftc-click-to-cancel-r574-faq.en.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（85 篇）
+## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（86 篇）
 
 > 聚焦 Merchant of Record（MoR）选型、跨境 HS 编码完税价（DDP）与 VAT/Sales Tax 合规、实时锁汇与 ISO 20022 多币种净额轧差、PCI-DSS v4.0.1 / GDPR 加密粉碎，以及 Visa CE 3.0 / VAMP 友好欺诈抗辩证据链。
 
@@ -759,6 +759,7 @@
 | 83 | **🏆 商业智能体全链路可观测性（`OpenTelemetry GenAI Observability`）、`PCI-DSS v4.0.1` 边缘卡号零落盘脱敏与 `GDPR Art. 17` 加密粉碎（`Crypto-Shredding`）Agent 选型对比（`Langfuse / Arize Phoenix` vs. `LangSmith` vs. `Azure AI Foundry Tracing + Purview` vs. `Datadog LLM Observability + Skyflow` · 🏆 全库第 1,550 项确定性单元测试重大里程碑！）、在进入 LLM 与创建 `OTel Span` 前执行 `<5ms` 边缘内存级 `Luhn` 卡号扫描并替换为 `PCI Vault` 令牌使监控系统 100% 脱离 `PCI CDE` 范围、客户 `PII` 字段采用单用户独立 `KMS DEK (AES-256-GCM)` 信封加密通过销毁密钥（`Crypto-Shredding`）秒级满足 `GDPR Art. 17` 删除权且不破坏 `7年` 税务不可变账本及 `OTel` 风险分级尾部采样（`100%` 交易/报错 + `5%` 只读记 `doc_sha256`）净省 44% Agent 架构选型 FAQ** | [中文](commercial-agent-observability-otel-pci-redaction-gdpr-1550th-test-faq.md) · [English](commercial-agent-observability-otel-pci-redaction-gdpr-1550th-test-faq.en.md) |
 | 84 | **实时商业计税引擎（`Sales Tax & VAT Determination`）、`Wayfair` 经济联结预警雷达（`80% Threshold Alert`）与 `800ms` 边缘签名容灾降级 Agent 选型对比（`Avalara AvaTax` vs. `Anrok` vs. `Vertex O Series` vs. `Stripe Tax` · Round 559）、结账地址经 `USPS CASS` 标准化至 9位 `ZIP+4` 屋顶管辖区并逐行绑定标准 `PTC` 税目码（如得州 SaaS `SW052000` `80%` 税基）、滚动 12m `Wayfair ($100k/200笔)` 与 `HRIS` 远程员工入职物理联结双维 `80%` 预警雷达并强校 B2B 免税证州份匹配 `Ship_To_State` 及 `800ms` 计税超时秒切本地签名 `(ZIP+4 × PTC)` 边缘矩阵与跨期退货锚定原发票日期净省 43% Agent 架构选型 FAQ** | [中文](sales-tax-vat-engine-wayfair-nexus-avalara-anrok-r559-faq.md) · [English](sales-tax-vat-engine-wayfair-nexus-avalara-anrok-r559-faq.en.md) |
 | 85 | **🏆 跨境海运/空运国际物流集采、电子提单货权交割（`MLETR eBL Digital Bill of Lading`）与滞箱滞港费免责核销（`FMC OSRA Detention & Demurrage Audit`）Agent 选型对比（`Flexport / Project44` vs. `CargoX / WaveBL (IG P&I eBL)` vs. `FourKites + Navisphere` vs. `SAP Transportation Management (TM)` · 🏆 全库第 1,010 张架构 SVG、第 460 个策略沙盒与第六域第 85 篇三重大里程碑！）、接入国际保赔协会（`IG P&I`）认证 `DCSA v3.0` 电子提单网络执行款单原子交割（`DvP`）彻底消灭纸质提单压港与假 PDF 扫描件骗货、对接码头闸口预约系统（`eModal`）依据美国 `FMC OSRA 46 CFR Part 541` 自动审减所有“无可用预约号”免责日的滞箱滞港费（`D&D`）及装船前 `T-48h` 强锁美国海关 `CBP ISF 10+2` 回执号与 `EDI 210/310` 长协燃油指数对账净省 43% Agent 架构选型 FAQ** | [中文](global-freight-ebl-detention-demurrage-fmc-osra-1010th-svg-faq.md) · [English](global-freight-ebl-detention-demurrage-fmc-osra-1010th-svg-faq.en.md) |
+| 86 | **🏆 跨境电商多语种智能客服（`Multilingual AI Customer Support`）、极速换货担保（`Instant Exchange CIT Escrow`）与退运关税退税（`Customs Duty Drawback & RGR`）自动化 Agent 选型对比（`Gorgias AI + Loop Returns` vs. `Zendesk AI + Narvar` vs. `Salesforce Service Cloud + Global-e` vs. `Shopify Flow + DHL / FedEx Trade Automation` · 🏆 全库第 1,020 张架构 SVG 与第 470 个策略沙盒双重重大里程碑！）、按收货国法域 AST 强制保障欧盟/英国 `14天` 法定无理由撤回权并通过 `+15% Bonus Credit` 转化 `46%` 换货且将 `Keep-It` 免寄回退款硬锁在 `净残值 < 退货运费 && <=$35 && 365天1次`、极速换货强制非预付卡 `14天 3DS2 CIT` 预授权担保且现金退款强验快递分拣电子秤 `±5%` 重量与集运仓 `RFID/IMEI` 及退运电子发票强绑原出口报关单 `MRN / CBP 7501` 申报 `HTS 9801 / RGR` 免税复进口与 `99%` 退税净省 43% Agent 架构选型 FAQ** | [中文](cross-border-multilingual-support-rma-duty-drawback-1020th-svg-faq.md) · [English](cross-border-multilingual-support-rma-duty-drawback-1020th-svg-faq.en.md) |
 
 <a id="architecture-blueprints"></a>
 ## 七、确定性领域架构蓝图（`docs/architecture/` · 21 份）

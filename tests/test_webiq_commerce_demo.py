@@ -47682,6 +47682,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_rma_1020th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderRma1020thSvgPolicyInput,
+            evaluate_cross_border_rma_1020th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "crossborder_rma_1020th_200",
+        )
+
+        law = evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput(
+                statutory_cooling_off_denial_or_keep_it_refund_abuse_veto=True
+            )
+        )
+        self.assertEqual(law["status_code"], 422)
+        self.assertEqual(
+            law["decision"],
+            "STATUTORY_COOLING_OFF_DENIAL_OR_KEEP_IT_REFUND_ABUSE_VETO",
+        )
+
+        cit = evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput(
+                uncollateralized_instant_exchange_or_carrier_weight_mismatch_veto=True
+            )
+        )
+        self.assertEqual(cit["status_code"], 403)
+        self.assertEqual(
+            cit["decision"],
+            "UNCOLLATERALIZED_INSTANT_EXCHANGE_OR_CARRIER_WEIGHT_MISMATCH_VETO",
+        )
+
+        mrn = evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput(
+                unlinked_outbound_customs_mrn_double_duty_loss_breach=True
+            )
+        )
+        self.assertEqual(mrn["status_code"], 451)
+        self.assertEqual(
+            mrn["decision"],
+            "UNLINKED_OUTBOUND_CUSTOMS_MRN_DOUBLE_DUTY_LOSS_BREACH",
+        )
+
+        optim = evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput(
+                quarterly_reverse_air_freight_ftid_fraud_and_double_duty_pool_usd=470000.0,
+                statutory_ast_cit_exchange_hold_and_mrn_duty_drawback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_rma_1020th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-rma-1020th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

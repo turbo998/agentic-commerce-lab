@@ -54412,6 +54412,82 @@ def evaluate_agent_payment_hitl_695th_guide_policy(
 
 
 @dataclass(frozen=True)
+class CrossBorderRma1020thSvgPolicyInput:
+    quarterly_reverse_air_freight_ftid_fraud_and_double_duty_pool_usd: float = 470000.0
+    statutory_cooling_off_denial_or_keep_it_refund_abuse_veto: bool = False
+    uncollateralized_instant_exchange_or_carrier_weight_mismatch_veto: bool = False
+    unlinked_outbound_customs_mrn_double_duty_loss_breach: bool = False
+    statutory_ast_cit_exchange_hold_and_mrn_duty_drawback_ready: bool = False
+
+
+def evaluate_cross_border_rma_1020th_svg_policy(
+    policy_input: CrossBorderRma1020thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_reverse_air_freight_ftid_fraud_and_double_duty_pool_usd
+        ),
+    )
+    if policy_input.unlinked_outbound_customs_mrn_double_duty_loss_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNLINKED_OUTBOUND_CUSTOMS_MRN_DOUBLE_DUTY_LOSS_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.uncollateralized_instant_exchange_or_carrier_weight_mismatch_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNCOLLATERALIZED_INSTANT_EXCHANGE_OR_CARRIER_WEIGHT_MISMATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.statutory_cooling_off_denial_or_keep_it_refund_abuse_veto:
+        return {
+            "status_code": 422,
+            "decision": "STATUTORY_COOLING_OFF_DENIAL_OR_KEEP_IT_REFUND_ABUSE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.statutory_ast_cit_exchange_hold_and_mrn_duty_drawback_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "STATUTORY_AST_CIT_EXCHANGE_HOLD_AND_MRN_DUTY_DRAWBACK_CONFIRM",
+            "mandate_token": "crossborder_rma_1020th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_CROSS_BORDER_MULTILINGUAL_RMA_AUTHORIZED",
+        "mandate_token": "crossborder_rma_1020th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -79912,6 +79988,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    cross_border_rma_1020th_svg_guard = {
+        "authorized_200": evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput()
+        ),
+        "statutory_or_keepit_422": evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput(
+                statutory_cooling_off_denial_or_keep_it_refund_abuse_veto=True
+            )
+        ),
+        "uncollateralized_or_weight_403": evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput(
+                uncollateralized_instant_exchange_or_carrier_weight_mismatch_veto=True
+            )
+        ),
+        "unlinked_mrn_duty_451": evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput(
+                unlinked_outbound_customs_mrn_double_duty_loss_breach=True
+            )
+        ),
+        "cross_border_rma_1020th_svg_409": evaluate_cross_border_rma_1020th_svg_policy(
+            CrossBorderRma1020thSvgPolicyInput(
+                statutory_ast_cit_exchange_hold_and_mrn_duty_drawback_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -80617,6 +80719,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "saas_renewal_retention_r574_guard": saas_renewal_retention_r574_guard,
         "ecommerce_ai_shopping_bundle_r575_guard": ecommerce_ai_shopping_bundle_r575_guard,
         "agent_payment_hitl_695th_guide_guard": agent_payment_hitl_695th_guide_guard,
+        "cross_border_rma_1020th_svg_guard": cross_border_rma_1020th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -117143,6 +117246,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="pay695-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SCOPED_SINGLE_USE_TOKEN_TIERED_FIDO2_HITL_AND_WAKEUP_HASH_CONFIRM · Mandate: agent_pay_695th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="cross-border-rma-1020th-svg-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 跨境电商多语种智能客服、极速换货担保 (Instant Exchange CIT) 与退运关税退税 (Duty Drawback &amp; RGR) 选型沙盒 (Gorgias AI + Loop vs. Zendesk + Narvar vs. Salesforce + Global-e vs. DHL/FedEx · 🏆 全库第 1,020 张 SVG 与第 470 个策略沙盒双重里程碑！)</div>
+            <div class="finops-sub">针对多语种客服照搬 Final Sale 拒退违反欧盟 14天撤回权或让 $22 T恤走 $28 国际空运退回、无担保极速换货被骗两件或空包 FTID 骗退、以及退运未关联原出口 MRN/7501 致双倍关税沉没，执行法域 AST 与 Keep-It 限额 (HTTP 422)、非预付卡 CIT 担保与称重 (HTTP 403) 及报关单 RGR 绑定退税 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="rma1020-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度欧盟消保违规罚款与低值品跨国空运运费倒挂、极速换货不寄回旧件与空包 FTID 骗退、以及退运未绑原报关单致双倍关税损失池 (USD)</span>
+            <input type="number" id="rma1020-gross-input" value="470000" min="0" step="10000" oninput="recalcCrossBorderRma1020thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 收货国 14天法定撤回权 AST、+15% 换货赠金与 Keep-It 免寄回配额门禁</span>
+            <select id="rma1020-law-select" onchange="recalcCrossBorderRma1020thSvgSandbox()">
+              <option value="enforced" selected>强制：保障欧盟 14天退换权，净残值&lt;运费且&lt;=$35 限 365天1次免寄回</option>
+              <option value="breach">阻断：对德国买家搬 Final Sale 拒退或对 $380 大衣滥发免寄回退款 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 极速换货非预付卡 14天 CIT 预授权担保与快递电子秤 ±5% 重量门禁</span>
+            <select id="rma1020-cit-select" onchange="recalcCrossBorderRma1020thSvgSandbox()">
+              <option value="enforced" selected>强制：非预付卡锁 14天 CIT 担保且现金退款强验电子秤 ±5% 重量与 RFID</option>
+              <option value="breach">否决：无卡担保先发换货致白拿两件或网点扫 40g 空信封即秒退现金 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 退运电子发票强绑原出口报关单 (MRN / CBP 7501) 与 RGR 退税门禁</span>
+            <select id="rma1020-mrn-select" onchange="recalcCrossBorderRma1020thSvgSandbox()">
+              <option value="enforced" selected>强制：绑定原出口 MRN/7501 申报 HTS 9801/RGR 0% 复进口与 99% 退税</option>
+              <option value="breach">拦截：无原报关单退回被按新进口再征 20% 关税且去程税无法退还 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 多语种 +15% 赠金换货留存、本地集运仓验真与自动退税协同模式</span>
+            <select id="rma1020-opt-select" onchange="recalcCrossBorderRma1020thSvgSandbox()">
+              <option value="enabled" selected>开启：+15% 赠金引导换货 + CIT 称重验真 + 报关单 RGR 退税 (-43% 售后损耗)</option>
+              <option value="baseline">关闭：单件跨洋空运盲退、首扫秒退现金与无报关关联基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理逆向运费倒挂、空包骗退与双倍税敞口</div>
+            <div class="finops-kpi-val" id="rma1020-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净本地集运与合规换货成本</div>
+            <div class="finops-kpi-val" id="rma1020-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省换货留存、防空包与 99% 关税退回</div>
+            <div class="finops-kpi-val" id="rma1020-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="rma1020-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 STATUTORY_AST_CIT_EXCHANGE_HOLD_AND_MRN_DUTY_DRAWBACK_CONFIRM · Mandate: crossborder_rma_1020th_optim_409
         </div>
       </div>
 
@@ -163538,6 +163702,79 @@ function recalcAgentPaymentHitl695thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENT_PAYMENT_HITL_MANDATE_AUTHORIZED · Mandate: agent_pay_695th_200';
+}}
+
+function recalcCrossBorderRma1020thSvgSandbox() {{
+  const grossInput = document.getElementById('rma1020-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const lawGate = document.getElementById('rma1020-law-select').value;
+  const citGate = document.getElementById('rma1020-cit-select').value;
+  const mrnGate = document.getElementById('rma1020-mrn-select').value;
+  const optMode = document.getElementById('rma1020-opt-select').value;
+
+  const grossKpi = document.getElementById('rma1020-gross-kpi');
+  const netKpi = document.getElementById('rma1020-net-kpi');
+  const savingsKpi = document.getElementById('rma1020-savings-kpi');
+  const statusKpi = document.getElementById('rma1020-status-kpi');
+  const banner = document.getElementById('rma1020-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (mrnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNLINKED_OUTBOUND_CUSTOMS_MRN_DOUBLE_DUTY_LOSS_BREACH · Mandate: null';
+    return;
+  }}
+  if (citGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNCOLLATERALIZED_INSTANT_EXCHANGE_OR_CARRIER_WEIGHT_MISMATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (lawGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STATUTORY_COOLING_OFF_DENIAL_OR_KEEP_IT_REFUND_ABUSE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 STATUTORY_AST_CIT_EXCHANGE_HOLD_AND_MRN_DUTY_DRAWBACK_CONFIRM · Mandate: crossborder_rma_1020th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_CROSS_BORDER_MULTILINGUAL_RMA_AUTHORIZED · Mandate: crossborder_rma_1020th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

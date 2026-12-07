@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`695` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`696` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (248 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (151 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (66 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (85 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (86 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -668,7 +668,7 @@
 | 66 | **Subscription SaaS Customer Renewal Retention, Causal Uplift Save-Offer Orchestration, `FTC Click-to-Cancel` Compliance & Smart Dunning Guide (`Chargebee Retention + Stripe Billing` vs. `Gainsight CS + Staircase AI` vs. `ChurnZero + Recurly` vs. `Salesforce Agentforce Revenue + Zuora` · Round 574), Causal Uplift `Sleeping-Dog` Outbound Silence + `60d Pause-First` + `365d` Save-Coupon Cooldowns, US `FTC Click-to-Cancel (16 CFR Part 464)` `<=2-Click` Symmetry (`<=1` Save Modal) & `T-5d Visa VAU / MC ABU` Pre-Sync + `Cat-1` Zero-Retry + `7d` Silent Payday Retries (`-43%` Churn Loss) FAQ** | [English](saas-renewal-retention-causal-uplift-ftc-click-to-cancel-r574-faq.en.md) · [中文](saas-renewal-retention-causal-uplift-ftc-click-to-cancel-r574-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (85 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (86 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -759,6 +759,7 @@
 | 83 | **🏆 Commercial Agent Observability (`OpenTelemetry GenAI`), `PCI-DSS v4.0.1` Edge Redaction & `GDPR Art. 17` Crypto-Shredding Guide (`Langfuse / Arize Phoenix` vs. `LangSmith` vs. `Azure AI Foundry Tracing + Purview` vs. `Datadog LLM Observability + Skyflow` · 🏆 1,550th Deterministic Unit Test Major Milestone!), `<5ms` In-Memory Edge `Luhn` PAN & `CVV/PII` Vault Tokenization (`0%` `PCI CDE` Expansion), Per-Subject `KMS DEK (AES-256-GCM)` Envelope Encryption for `<1s` `GDPR Art. 17` Crypto-Shredding Preserving 7-Year `SOX` Ledgers & Risk-Aware `OTel` Tail Sampling (`100% Tx/Err` + `5% Read` with `doc_sha256`, `-44%` Cost) FAQ** | [English](commercial-agent-observability-otel-pci-redaction-gdpr-1550th-test-faq.en.md) · [中文](commercial-agent-observability-otel-pci-redaction-gdpr-1550th-test-faq.md) |
 | 84 | **Real-Time Commercial Sales Tax & `VAT` Determination Engine, `Wayfair` Economic Nexus Radar (`80%` Alert) & `800ms` Signed Edge Fallback Guide (`Avalara AvaTax` vs. `Anrok` vs. `Vertex O Series` vs. `Stripe Tax` · Round 559), `USPS CASS` 9-Digit `ZIP+4` Rooftop Geocoding + Unbundled Line-Item `PTC` (`SW052000` Texas `80%` SaaS Base), Rolling 12m `80%` `Wayfair + HRIS` Remote-Employee Nexus Radar + `Ship-To State` Exemption Certificate Locks & `800ms` Signed Edge `(ZIP+4 × PTC)` Failover + Pinned `Original_Invoice_Tax_Date` Refunds (`-43%` Loss) FAQ** | [English](sales-tax-vat-engine-wayfair-nexus-avalara-anrok-r559-faq.en.md) · [中文](sales-tax-vat-engine-wayfair-nexus-avalara-anrok-r559-faq.md) |
 | 85 | **🏆 Global Ocean/Air Freight Procurement, `MLETR eBL` Digital Bill-of-Lading Title Transfer & `US FMC OSRA` Detention/Demurrage (`D&D`) Audit Guide (`Flexport / Project44` vs. `CargoX / WaveBL (IG P&I eBL)` vs. `FourKites + Navisphere` vs. `SAP Transportation Management (TM)` · 🏆 1,010th Architecture SVG, 460th Interactive Sandbox & 85th Pillar-6 Guide Triple Major Milestone!), `IG P&I`-Approved `DCSA v3.0 MLETR eBL` Atomic `DvP` Title Endorsement, Automated `US FMC OSRA (46 CFR Part 541)` Zero-Appointment Terminal Slot Clock-Stop Filters & Mandatory `T-48h US CBP ISF 10+2` Vessel-Loading Locks + Indexed `EDI 210/310` Surcharge Audits (`-43%` Bleed) FAQ** | [English](global-freight-ebl-detention-demurrage-fmc-osra-1010th-svg-faq.en.md) · [中文](global-freight-ebl-detention-demurrage-fmc-osra-1010th-svg-faq.md) |
+| 86 | **🏆 Cross-Border E-Commerce Multilingual AI Customer Support, Collateralized Instant RMA Exchange & Customs Duty Drawback (`RGR / 19 USC 1313(j)`) Guide (`Gorgias AI + Loop Returns` vs. `Zendesk AI + Narvar` vs. `Salesforce Service Cloud + Global-e` vs. `Shopify Flow + DHL / FedEx Trade Automation` · 🏆 1,020th Architecture SVG & 470th Interactive Policy Sandbox Dual Major Milestone!), Jurisdiction Statutory `14-Day` Withdrawal AST + `+15% Bonus Credit` Exchanges + `Keep-It` Caps (`Net_Salvage < Return_Cost && <=$35 && <=1/365d`), Non-Prepaid `14d 3DS2 CIT` Exchange Holds + Carrier Scale `±5%` Weight / Hub `RFID` Gates & Outbound `MRN / CBP 7501` Binding for `0% RGR` Re-Import + `99%` Duty Drawback (`-43%` Loss) FAQ** | [English](cross-border-multilingual-support-rma-duty-drawback-1020th-svg-faq.en.md) · [中文](cross-border-multilingual-support-rma-duty-drawback-1020th-svg-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)
