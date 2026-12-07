@@ -48090,6 +48090,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_chargeback_1580th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceChargeback1580thTestPolicyInput,
+            evaluate_ecommerce_chargeback_1580th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_chargeback_1580th_test_policy(
+            EcommerceChargeback1580thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "chargeback_1580th_200",
+        )
+
+        mtx = evaluate_ecommerce_chargeback_1580th_test_policy(
+            EcommerceChargeback1580thTestPolicyInput(
+                rdr_ethoca_oms_double_refund_race_condition_breach=True
+            )
+        )
+        self.assertEqual(mtx["status_code"], 451)
+        self.assertEqual(
+            mtx["decision"],
+            "RDR_ETHOCA_OMS_DOUBLE_REFUND_RACE_CONDITION_BREACH",
+        )
+
+        ce3 = evaluate_ecommerce_chargeback_1580th_test_policy(
+            EcommerceChargeback1580thTestPolicyInput(
+                invalid_visa_ce30_historical_order_window_or_missing_ip_device_veto=True
+            )
+        )
+        self.assertEqual(ce3["status_code"], 422)
+        self.assertEqual(
+            ce3["decision"],
+            "INVALID_VISA_CE30_HISTORICAL_ORDER_WINDOW_OR_MISSING_IP_DEVICE_VETO",
+        )
+
+        vmp = evaluate_ecommerce_chargeback_1580th_test_policy(
+            EcommerceChargeback1580thTestPolicyInput(
+                negative_ev_representment_fight_or_visa_vamp_threshold_breach_veto=True
+            )
+        )
+        self.assertEqual(vmp["status_code"], 403)
+        self.assertEqual(
+            vmp["decision"],
+            "NEGATIVE_EV_REPRESENTMENT_FIGHT_OR_VISA_VAMP_THRESHOLD_BREACH_VETO",
+        )
+
+        optim = evaluate_ecommerce_chargeback_1580th_test_policy(
+            EcommerceChargeback1580thTestPolicyInput(
+                quarterly_double_refund_friendly_fraud_and_vamp_penalty_pool_usd=480000.0,
+                sub100ms_rdr_oms_mutex_ce30_compiler_and_vamp_70bps_valve_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_chargeback_1580th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-chargeback-1580th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
