@@ -49314,6 +49314,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_channel_rebate_720th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bChannelRebate720thGuidePolicyInput,
+            evaluate_b2b_channel_rebate_720th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_channel_rebate_720th_guide_policy(
+            B2bChannelRebate720thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_rebate_720th_200",
+        )
+
+        stf = evaluate_b2b_channel_rebate_720th_guide_policy(
+            B2bChannelRebate720thGuidePolicyInput(
+                quarter_end_channel_stuffing_or_unvested_rma_rebate_veto=True
+            )
+        )
+        self.assertEqual(stf["status_code"], 422)
+        self.assertEqual(
+            stf["decision"],
+            "QUARTER_END_CHANNEL_STUFFING_OR_UNVESTED_RMA_REBATE_VETO",
+        )
+
+        dbl = evaluate_b2b_channel_rebate_720th_guide_policy(
+            B2bChannelRebate720thGuidePolicyInput(
+                ship_and_debit_plus_volume_rebate_double_dip_veto=True
+            )
+        )
+        self.assertEqual(dbl["status_code"], 403)
+        self.assertEqual(
+            dbl["decision"],
+            "SHIP_AND_DEBIT_PLUS_VOLUME_REBATE_DOUBLE_DIP_VETO",
+        )
+
+        fif = evaluate_b2b_channel_rebate_720th_guide_policy(
+            B2bChannelRebate720thGuidePolicyInput(
+                phantom_stock_price_protection_claim_without_fifo_ledger_breach=True
+            )
+        )
+        self.assertEqual(fif["status_code"], 451)
+        self.assertEqual(
+            fif["decision"],
+            "PHANTOM_STOCK_PRICE_PROTECTION_CLAIM_WITHOUT_FIFO_LEDGER_BREACH",
+        )
+
+        optim = evaluate_b2b_channel_rebate_720th_guide_policy(
+            B2bChannelRebate720thGuidePolicyInput(
+                quarterly_channel_stuffing_double_dip_and_phantom_stock_pool_usd=490000.0,
+                sell_through_vesting_edi844_mutex_and_fifo_ledger_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_channel_rebate_720th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-channel-rebate-720th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
