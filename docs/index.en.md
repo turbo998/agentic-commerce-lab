@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`711` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`712` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (66 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (82 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (252 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (154 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (155 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (68 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (89 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -442,7 +442,7 @@
 | 252 | **🏆 Omnichannel Distributed Order Management (`DOM`), `BOPIS` Phantom-Inventory Protection & `Ship-from-Store (SFS)` Split-Shipment Margin Control Guide (`Manhattan Active Omni` vs. `IBM Sterling Order Management` vs. `Salesforce Order Management` vs. `Fluent Commerce + Shopify POS` · 🏆 Round 590 Major Milestone!), Bayesian Shrinkage & `RFID` Decay Store Safety Buffers (`0%` Unverified Last-Unit `BOPIS` Cancel), `MILP` `Max_Split_Nodes <= 2` + `Net_Margin >= $0` + Markdown-Avoidance Routing & Capture-at-Handoff `30s TOTP` QR + `120h` Auto-Void Restock (`-43%` Bleed) FAQ** | [English](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.en.md) · [中文](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (154 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (155 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -602,6 +602,7 @@
 | 152 | **Enterprise B2B Procurement `RFQ` Sourcing, Landed-`TCO` Supplier Comparison & Contract Clause Redlining (`CLM`) Copilot Guide (`SAP Ariba + Icertis` vs. `Coupa + Ironclad` vs. `Fairmarkit / Arkestro` vs. `Microsoft Copilot Studio + Dynamics 365 & Docusign IAM` · Round 579), Two-Phase `Commit-Reveal` Sealed RFQs + Disjoint `D&B UBO` Checks + `DDP + Net-Terms WACC` Landed-TCO Normalization, Byte-Level `OOXML AST` Stealth-Edit Diffing + Clause-Playbook Liability Caps (`>=1x-2x ACV` / `>=3x` IP & Data Breach) & `70/30` Dual-Source Awards + Atomic `CLM-to-ERP` (`SAP ME31K / Coupa`) Price Master Sync (`-43%` Loss) FAQ** | [English](b2b-rfq-sourcing-supplier-comparison-contract-redlining-r579-faq.en.md) · [中文](b2b-rfq-sourcing-supplier-comparison-contract-redlining-r579-faq.md) |
 | 153 | **🏆 Enterprise B2B Accounts Payable (`AP`) Line-Item 3-Way Match (`PO == GRN == Invoice`), `Base-UoM` Normalization, Anti-`BEC` Bank Shield & `2/10 Net 30` Dynamic Discounting Guide (`Coupa Pay + SAP S/4HANA` vs. `SAP Ariba + Taulia` vs. `Tipalti + NetSuite` vs. `Stampli / Medius + Azure AI Document Intelligence` · 🏆 1,025th Architecture SVG & 475th Interactive Policy Sandbox Dual Major Milestone!), Line-Level `SAP MARM Base-UoM (EA)` Normalization + `MIGO 101 - MIGO 122` Net-GRN Caps (`0` `12x` Pack-Size Overpay), Read-Only `SAP LFBK` Bank Master Isolation + Canonical Leading-Zero 5-Tuple Dedupe & `<4h STP` `2/10 Net 30` (`36.7% APR`) Capture + `Due_Date - 1d` Float Locks (`-43%` Loss) FAQ** | [English](b2b-ap-three-way-match-uom-bec-discount-1025th-svg-faq.en.md) · [中文](b2b-ap-three-way-match-uom-bec-discount-1025th-svg-faq.md) |
 | 154 | **🏆 Enterprise B2B Configure-Price-Quote (`CPQ`), Deal Desk 5-Layer Pocket-Margin Waterfall & `Quote-to-Cash` Copilot Guide (`Salesforce Revenue Cloud` vs. `Conga CPQ` vs. `PROS Smart CPQ` vs. `DealHub + Stripe Billing` · 🏆 Historic Round 585 Major Milestone!), Automatic Down-Step Override Reset on Qty/Term Cuts + `>=$50k` `>=15% ACV` `PS` Attachment Locks, 5-Layer `Pocket Margin >= 28%` Waterfall (Net of GPU `COGS`, Rebates & `WACC`) + Anti-Walkaway `ASC 606` Shield & Synchronous `DocuSign voidEnvelope` on Revisions + Dated `SubscriptionSchedule Phases[]` Ramp Compilation (`-43%` Bleed) FAQ** | [English](b2b-cpq-deal-desk-pocket-margin-quote-to-cash-round585-faq.en.md) · [中文](b2b-cpq-deal-desk-pocket-margin-quote-to-cash-round585-faq.md) |
+| 155 | **🏆 1,590th Deterministic Unit Test & 155th Pillar-4 Guide Dual Milestone: Corporate `T&E` Expense Card Audit, Pre-Swipe `ISO 8583 MCC` Controls, `Level-III / OCR` Itemized Folio Carve-Out & Cross-Channel Anti-Double-Dip Guide (`Ramp` vs. `Brex` vs. `Navan Expense` vs. `SAP Concur + American Express` · 🏆 Dual Major Milestone!), Trip-Scoped Virtual Cards with `<80ms` `ISO 8583 MCC / Per-Diem` Authorization Locks, Mandatory `>=$75` `Level-III` / Itemized Hotel Folio Alcohol & Gift-Card Carve-Out (`Personal ACH Split-Debit`) & Cross-Channel `SHA-256` Receipt Fingerprinting + `C2PA/EXIF` Municipal Tax Math Forensics (`-43%` Leakage) FAQ** | [English](corporate-te-expense-card-level3-ocr-audit-1590th-test-faq.en.md) · [中文](corporate-te-expense-card-level3-ocr-audit-1590th-test-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (68 Guides)

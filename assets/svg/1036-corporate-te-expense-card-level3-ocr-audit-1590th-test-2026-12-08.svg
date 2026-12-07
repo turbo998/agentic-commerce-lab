@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1036" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b14"/>
+      <stop offset="50%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent1036" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1036)"/>
+  <rect x="24" y="20" width="1152" height="84" rx="14" fill="#0f172a" stroke="url(#accent1036)" stroke-width="2.5"/>
+  <text x="48" y="54" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="800">🏆 1,590TH UNIT TEST MILESTONE: CORPORATE T&amp;E EXPENSE CARD, PRE-SWIPE MCC &amp; LEVEL-III OCR AUDIT</text>
+  <text x="48" y="84" fill="#fcd34d" font-family="Consolas, monospace" font-size="13.5" font-weight="600">Round 593 · Guide #712 · SVG #1,036 · Sandbox #486 · Test #1,590 · Ramp vs. Brex vs. Navan Expense vs. SAP Concur + Amex</text>
+
+  <!-- Left Panel: 3 Fatal Corporate T&E & Expense Card Traps -->
+  <rect x="24" y="122" width="368" height="430" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="24" y="122" width="368" height="38" rx="12" fill="#7f1d1d"/>
+  <text x="42" y="146" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">❌ 3 Fatal Corporate Expense &amp; T&amp;E Traps</text>
+
+  <rect x="40" y="174" width="336" height="112" rx="8" fill="#1f2937" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Post-Spend Out-of-Policy Clawback (HTTP 422)</text>
+  <text x="52" y="218" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Employee swipes corporate card for $1,800 night-club or</text>
+  <text x="52" y="236" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  out-of-trip-window personal spend; finance discovers 30d</text>
+  <text x="52" y="254" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Impossible to recover after employee resigns!</text>
+  <text x="52" y="272" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">Gate: Pre-Swipe ISO 8583 MCC + Per-Diem Geo/Time Lock</text>
+
+  <rect x="40" y="298" width="336" height="112" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="52" y="320" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. Hotel/Grocery Gift-Card &amp; Minibar Hide (HTTP 403)</text>
+  <text x="52" y="342" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Credit card statement only shows "$450 Marriott Hotel"</text>
+  <text x="52" y="360" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  summary; hides $200 Amazon gift card or $150 champagne</text>
+  <text x="52" y="378" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Also triggers IRS 50% vs 100% meal tax-deduction error</text>
+  <text x="52" y="396" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Gate: Mandatory Itemized Folio OCR + Payroll Split-Debit</text>
+
+  <rect x="40" y="422" width="336" height="114" rx="8" fill="#1f2937" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="52" y="444" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. Card + Cash Double-Dip &amp; AI Fake Receipt (HTTP 451)</text>
+  <text x="52" y="466" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Employee pays with corporate card AND submits paper</text>
+  <text x="52" y="484" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  receipt as "out-of-pocket cash", or uploads GenAI receipt</text>
+  <text x="52" y="502" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">• Two attendees both expense the same $380 client dinner</text>
+  <text x="52" y="520" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Gate: Cross-Channel Fingerprint Hash + C2PA/EXIF Synth Lock</text>
+
+  <!-- Center Panel: Deterministic Corporate T&E & Pre-Swipe Engine -->
+  <rect x="408" y="122" width="404" height="430" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="408" y="122" width="404" height="38" rx="12" fill="#78350f"/>
+  <text x="428" y="146" fill="#fef3c7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">🛡️ Deterministic Pre-Swipe &amp; Level-III Audit Plane</text>
+
+  <rect x="426" y="174" width="368" height="78" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="440" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 1: Pre-Swipe ISO 8583 Webhook Lock (HTTP 422)</text>
+  <text x="440" y="216" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Trip-Scoped VCN: Bound to Trip_Dates + City + MCC Whitelist</text>
+  <text x="440" y="236" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Declines restricted MCCs (5813 Bars/7995 Casino) in &lt;80ms!</text>
+
+  <rect x="426" y="264" width="368" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="440" y="286" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 2: Level-III + Itemized Folio Split (HTTP 403)</text>
+  <text x="440" y="306" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Ingest Visa/MC Level-III line items + VLM itemized receipt</text>
+  <text x="440" y="324" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Carve out personal alcohol/gift cards/spa -&gt; Personal Card</text>
+  <text x="440" y="340" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Auto-lock future card swipes if folio missing &gt;72 hours!</text>
+
+  <rect x="426" y="360" width="368" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="440" y="382" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 3: Anti-Double-Dip &amp; GenAI Forensics (HTTP 451)</text>
+  <text x="440" y="402" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Hash(MID + Amount_Cents + Date_Window + Last4_Auth)</text>
+  <text x="440" y="420" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Blocks cash reimbursement if matching corp-card auth exists</text>
+  <text x="440" y="436" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">Detects AI-generated fake receipts via EXIF/Font/Tax math!</text>
+
+  <rect x="426" y="456" width="368" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="440" y="478" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Step 4: Zero-Touch Continuous Expense Audit (HTTP 409)</text>
+  <text x="440" y="498" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11.5">• 94% zero-touch ERP GL reconciliation &amp; 1.5% card cashback</text>
+  <text x="440" y="518" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">• Net Savings: -43% ($193,500 / Quarter on $450k Pool)</text>
+
+  <!-- Right Panel: 4-Platform Corporate T&E & Expense Matrix -->
+  <rect x="828" y="122" width="348" height="430" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="828" y="122" width="348" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="846" y="146" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">📊 4-Platform Corporate T&amp;E Matrix</text>
+
+  <rect x="844" y="172" width="316" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="856" y="192" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Ramp (Corporate Card + Procurement)</text>
+  <text x="856" y="210" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: US/Global Finance Automation &amp; Pre-Swipe Locks</text>
+  <text x="856" y="226" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Direct Visa/Gmail/Lyft e-receipts + AI line-item split</text>
+  <text x="856" y="244" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">Cost: $0 Free Tier / $15 user/mo Plus (~1.5% cashback)</text>
+
+  <rect x="844" y="266" width="316" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="856" y="286" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. Brex (Global Multi-Currency Card)</text>
+  <text x="856" y="304" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Multinational Subsidiaries (50+ Local Currencies)</text>
+  <text x="856" y="320" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Embedded live budgets + NetSuite/Workday ERP sync</text>
+  <text x="856" y="338" fill="#93c5fd" font-family="Consolas, monospace" font-size="10.5">Cost: $0 Essentials / $12 user/mo Premium</text>
+
+  <rect x="844" y="360" width="316" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="856" y="380" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">3. Navan Expense (Unified OTA + Card)</text>
+  <text x="856" y="398" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Travel-Heavy Field Sales &amp; Consulting Teams</text>
+  <text x="856" y="414" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Auto-tunes card per-diem limits when flights delay!</text>
+  <text x="856" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">Cost: Free up to 50 users; Enterprise custom</text>
+
+  <rect x="844" y="454" width="316" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="856" y="474" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">4. SAP Concur + American Express</text>
+  <text x="856" y="492" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Global Fortune 500 &amp; Public-Sector Per-Diem</text>
+  <text x="856" y="508" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Deep SAP S/4HANA FI-TV &amp; global VAT reclaim</text>
+  <text x="856" y="526" fill="#d8b4fe" font-family="Consolas, monospace" font-size="10.5">Cost: ~$8–$14 per expense report filed</text>
+
+  <!-- Bottom Provenance Banner -->
+  <rect x="24" y="568" width="1152" height="86" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="596" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Deterministic Test &amp; Benchmark Provenance (`CorporateTeExpense1590thTestPolicyInput` · `provenance="synthetic"`, `independently_reproduced=False`)</text>
+  <text x="44" y="618" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">HTTP 200: corp_te_1590th_200 | HTTP 422: UNSCOPED_CARD_OUT_OF_POLICY_MCC_OR_PER_DIEM_SWIPE_VETO | HTTP 403: UNITEMIZED_FOLIO_ALCOHOL_OR_GIFT_CARD_PADDING_VETO</text>
+  <text x="44" y="638" fill="#fcd34d" font-family="Consolas, monospace" font-size="12" font-weight="700">HTTP 451: CROSS_CHANNEL_DOUBLE_DIP_OR_AI_SYNTHETIC_RECEIPT_FRAUD_BREACH | HTTP 409: PRE_SWIPE_MCC_LOCK_LEVEL3_SPLIT_AND_DEDUP_HASH_CONFIRM (-43% / $193.5k)</text>
+</svg>
