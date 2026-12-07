@@ -48498,6 +48498,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_bnpl_trade_credit_round589_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceBnplTradeCreditRound589PolicyInput,
+            evaluate_ecommerce_bnpl_trade_credit_round589_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_bnpl_trade_credit_round589_policy(
+            EcommerceBnplTradeCreditRound589PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "bnpl_trade_credit_round589_200",
+        )
+
+        vel = evaluate_ecommerce_bnpl_trade_credit_round589_policy(
+            EcommerceBnplTradeCreditRound589PolicyInput(
+                concurrent_loan_stacking_or_uninsured_b2b_bad_debt_veto=True
+            )
+        )
+        self.assertEqual(vel["status_code"], 422)
+        self.assertEqual(
+            vel["decision"],
+            "CONCURRENT_LOAN_STACKING_OR_UNINSURED_B2B_BAD_DEBT_VETO",
+        )
+
+        mrg = evaluate_ecommerce_bnpl_trade_credit_round589_policy(
+            EcommerceBnplTradeCreditRound589PolicyInput(
+                low_margin_sku_bnpl_mdr_profit_inversion_veto=True
+            )
+        )
+        self.assertEqual(mrg["status_code"], 403)
+        self.assertEqual(
+            mrg["decision"],
+            "LOW_MARGIN_SKU_BNPL_MDR_PROFIT_INVERSION_VETO",
+        )
+
+        kyb = evaluate_ecommerce_bnpl_trade_credit_round589_policy(
+            EcommerceBnplTradeCreditRound589PolicyInput(
+                unauthorized_corporate_kyb_po_or_reg_z_tila_disclosure_breach=True
+            )
+        )
+        self.assertEqual(kyb["status_code"], 451)
+        self.assertEqual(
+            kyb["decision"],
+            "UNAUTHORIZED_CORPORATE_KYB_PO_OR_REG_Z_TILA_DISCLOSURE_BREACH",
+        )
+
+        optim = evaluate_ecommerce_bnpl_trade_credit_round589_policy(
+            EcommerceBnplTradeCreditRound589PolicyInput(
+                quarterly_mdr_inversion_b2b_bad_debt_and_rma_cashout_pool_usd=470000.0,
+                margin_gated_bnpl_non_recourse_b2b_and_rma_reamortize_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 263200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_bnpl_trade_credit_round589_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-bnpl-trade-credit-round589-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

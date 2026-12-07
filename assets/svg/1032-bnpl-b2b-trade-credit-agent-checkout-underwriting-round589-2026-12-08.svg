@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1032" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b14"/>
+      <stop offset="50%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#06213e"/>
+    </linearGradient>
+    <linearGradient id="accent1032" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1032)"/>
+  <rect x="24" y="20" width="1152" height="84" rx="14" fill="#0f172a" stroke="url(#accent1032)" stroke-width="2.5"/>
+  <text x="48" y="54" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">🏆 ROUND 589: CONSUMER BNPL &amp; B2B TRADE CREDIT (NET-30/60) AGENT CHECKOUT CONTROL PLANE</text>
+  <text x="48" y="84" fill="#6ee7b7" font-family="Consolas, monospace" font-size="13.5" font-weight="600">SVG #1,032 · Sandbox #482 · Test #1,586 · Guide #708 · Klarna / Affirm (SPT) vs. PayPal Pay Later vs. Slope / Hokodo / Balance vs. SAP Taulia</text>
+
+  <!-- Left Panel: 3 Fatal BNPL & B2B Trade Credit Failure Modes -->
+  <rect x="24" y="122" width="368" height="430" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="24" y="122" width="368" height="38" rx="12" fill="#7f1d1d"/>
+  <text x="42" y="146" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">❌ 3 Fatal Agentic BNPL &amp; Net-Terms Traps</text>
+
+  <rect x="40" y="174" width="336" height="112" rx="8" fill="#1f2937" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Multi-Agent Concurrent Loan Stacking (HTTP 422)</text>
+  <text x="52" y="218" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buyer's AI agent fires 8 parallel BNPL applications</text>
+  <text x="52" y="236" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  across Klarna/Affirm within 400ms before soft-pull syncs</text>
+  <text x="52" y="254" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Or B2B buyer stacks Net-60 orders above $50k credit line</text>
+  <text x="52" y="272" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">Gate: Global Credit Velocity Lock + Non-Recourse Factoring</text>
+
+  <rect x="40" y="298" width="336" height="112" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="52" y="320" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. Low-Margin SKU 5.99% BNPL MDR Bleed (HTTP 403)</text>
+  <text x="52" y="342" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Showing 0% APR BNPL on a $18 grocery cart or a 4% gross-</text>
+  <text x="52" y="360" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  margin laptop where 5.99%+$0.30 BNPL MDR wipes profit</text>
+  <text x="52" y="378" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Turns high-conversion checkout into negative net profit</text>
+  <text x="52" y="396" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Gate: Cart Gross Margin &gt;= 2.2x BNPL_MDR &amp; AOV &gt;= $75</text>
+
+  <rect x="40" y="422" width="336" height="114" rx="8" fill="#1f2937" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="52" y="444" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. Unauthorized Corporate KYB &amp; Reg Z (HTTP 451)</text>
+  <text x="52" y="466" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Employee binds company to $40k Net-60 without Corporate</text>
+  <text x="52" y="484" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  Officer LEI/EIN authority, or Agent skips Reg Z / TILA</text>
+  <text x="52" y="502" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">• Partial RMA fails to re-amortize remaining 3 installments</text>
+  <text x="52" y="520" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Gate: KYB Officer Mandate + TILA Box + RMA Re-Amortize</text>
+
+  <!-- Center Panel: Deterministic BNPL & B2B Trade Credit Pipeline -->
+  <rect x="408" y="122" width="404" height="430" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="408" y="122" width="404" height="38" rx="12" fill="#065f46"/>
+  <text x="428" y="146" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">🛡️ Deterministic BNPL &amp; Net-Terms Underwriting Engine</text>
+
+  <rect x="426" y="174" width="368" height="78" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="440" y="196" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 1: Cart Margin &amp; Eligibility Router (HTTP 403 Gate)</text>
+  <text x="440" y="216" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Require: Cart_AOV &gt;= $75 &amp;&amp; Weighted_Margin &gt;= 2.2 * MDR</text>
+  <text x="440" y="236" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Low-Margin SKUs: Route to Interest-Bearing APR or ACH</text>
+
+  <rect x="426" y="264" width="368" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="440" y="286" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 2: Real-Time Credit Lock &amp; Non-Recourse (HTTP 422)</text>
+  <text x="440" y="306" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">B2C: Open-Banking Cashflow + Velocity Mutex (&lt;=1 active)</text>
+  <text x="440" y="324" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">B2B: 100% Non-Recourse T+1 Payout via Slope/Hokodo/Balance</text>
+  <text x="440" y="340" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Zero bad-debt liability on merchant balance sheet!</text>
+
+  <rect x="426" y="360" width="368" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="440" y="382" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 3: Reg Z / TILA Box &amp; KYB Officer Sign (HTTP 451)</text>
+  <text x="440" y="402" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">B2C: Host A2UI Truth-in-Lending Box + FIDO2 Passkey Sign</text>
+  <text x="440" y="420" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">B2B: Verify LEI/EIN + Entra PoA Role + Partial-RMA Sync</text>
+  <text x="440" y="436" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">Partial RMA recalculates future installments before refund!</text>
+
+  <rect x="426" y="456" width="368" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="440" y="478" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Step 4: Margin-Protected BNPL &amp; Net-Terms (HTTP 409)</text>
+  <text x="440" y="498" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11.5">• +24% AOV lift with 0% merchant bad-debt exposure</text>
+  <text x="440" y="518" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">• Net Savings: -44% ($206,800 / Quarter on $470k Pool)</text>
+
+  <!-- Right Panel: 4-Platform BNPL & B2B Trade Credit Matrix -->
+  <rect x="828" y="122" width="348" height="430" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="828" y="122" width="348" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="846" y="146" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">📊 4-Platform Financing Routing Matrix</text>
+
+  <rect x="844" y="172" width="316" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="856" y="192" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Klarna / Affirm (via Stripe SPT)</text>
+  <text x="856" y="210" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: B2C Retail ($75–$15,000) Pay-in-4 &amp; Monthly</text>
+  <text x="856" y="226" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• T+1/T+2 100% non-recourse payout via single SPT API</text>
+  <text x="856" y="244" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">MDR: ~3.29%–5.99% + $0.30 (official_list_price)</text>
+
+  <rect x="844" y="266" width="316" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="856" y="286" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. PayPal Pay Later (Agentic Toolkit)</text>
+  <text x="856" y="304" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Global 400M+ Wallet Express Pay-in-4 ($30–$1.5k)</text>
+  <text x="856" y="320" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Included in standard PayPal processing fee (no extra MDR!)</text>
+  <text x="856" y="338" fill="#93c5fd" font-family="Consolas, monospace" font-size="10.5">Fee: ~3.49% + $0.49 standard wallet rate</text>
+
+  <rect x="844" y="360" width="316" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="856" y="380" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">3. Slope / Hokodo / Balance (B2B Net-30/60)</text>
+  <text x="856" y="398" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: B2B E-Commerce &amp; Wholesale ($1k–$250k)</text>
+  <text x="856" y="414" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Instant API KYB underwriting + T+1 non-recourse payout</text>
+  <text x="856" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">Discount Fee: ~2.1%–3.8% per 30-day term</text>
+
+  <rect x="844" y="454" width="316" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="856" y="474" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">4. SAP Taulia / TreviPay (Enterprise AR)</text>
+  <text x="856" y="492" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Global Fortune 500 Supply Chain &amp; ERP Net-90</text>
+  <text x="856" y="508" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Deep SAP S/4HANA / D365 AR ledger &amp; credit insurance</text>
+  <text x="856" y="526" fill="#d8b4fe" font-family="Consolas, monospace" font-size="10.5">Cost: Enterprise SaaS + SOFR + Spread</text>
+
+  <!-- Bottom Provenance Banner -->
+  <rect x="24" y="568" width="1152" height="86" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="596" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Deterministic Test &amp; Benchmark Provenance (`EcommerceBnplTradeCreditRound589PolicyInput` · `provenance="synthetic"`, `independently_reproduced=False`)</text>
+  <text x="44" y="618" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">HTTP 200: bnpl_trade_credit_round589_200 | HTTP 422: CONCURRENT_LOAN_STACKING_OR_UNINSURED_B2B_BAD_DEBT_VETO | HTTP 403: LOW_MARGIN_SKU_BNPL_MDR_PROFIT_INVERSION_VETO</text>
+  <text x="44" y="638" fill="#6ee7b7" font-family="Consolas, monospace" font-size="12" font-weight="700">HTTP 451: UNAUTHORIZED_CORPORATE_KYB_PO_OR_REG_Z_TILA_DISCLOSURE_BREACH | HTTP 409: MARGIN_GATED_BNPL_NON_RECOURSE_B2B_AND_RMA_REAMORTIZE_CONFIRM (-44% / $206.8k)</text>
+</svg>
