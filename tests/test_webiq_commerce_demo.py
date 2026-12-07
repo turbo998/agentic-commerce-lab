@@ -49382,6 +49382,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_dynamic_pricing_1045th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceDynamicPricing1045thSvgPolicyInput,
+            evaluate_ecommerce_dynamic_pricing_1045th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_dynamic_pricing_1045th_svg_policy(
+            EcommerceDynamicPricing1045thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "dynamic_pricing_1045th_200",
+        )
+
+        bat = evaluate_ecommerce_dynamic_pricing_1045th_svg_policy(
+            EcommerceDynamicPricing1045thSvgPolicyInput(
+                out_of_stock_or_refurb_competitor_bait_price_match_veto=True
+            )
+        )
+        self.assertEqual(bat["status_code"], 422)
+        self.assertEqual(
+            bat["decision"],
+            "OUT_OF_STOCK_OR_REFURB_COMPETITOR_BAIT_PRICE_MATCH_VETO",
+        )
+
+        map_v = evaluate_ecommerce_dynamic_pricing_1045th_svg_policy(
+            EcommerceDynamicPricing1045thSvgPolicyInput(
+                bot_price_war_spiral_below_map_or_cogs_floor_veto=True
+            )
+        )
+        self.assertEqual(map_v["status_code"], 403)
+        self.assertEqual(
+            map_v["decision"],
+            "BOT_PRICE_WAR_SPIRAL_BELOW_MAP_OR_COGS_FLOOR_VETO",
+        )
+
+        gog = evaluate_ecommerce_dynamic_pricing_1045th_svg_policy(
+            EcommerceDynamicPricing1045thSvgPolicyInput(
+                emergency_price_gouging_or_algorithmic_collusion_feed_breach=True
+            )
+        )
+        self.assertEqual(gog["status_code"], 451)
+        self.assertEqual(
+            gog["decision"],
+            "EMERGENCY_PRICE_GOUGING_OR_ALGORITHMIC_COLLUSION_FEED_BREACH",
+        )
+
+        optim = evaluate_ecommerce_dynamic_pricing_1045th_svg_policy(
+            EcommerceDynamicPricing1045thSvgPolicyInput(
+                quarterly_price_war_crash_bait_sweep_and_map_breach_pool_usd=480000.0,
+                live_gtin_stock_map_floor_and_damped_elasticity_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_dynamic_pricing_1045th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-dynamic-pricing-1045th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

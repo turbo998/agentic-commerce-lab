@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1045" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b14"/>
+      <stop offset="50%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent1045" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1045)"/>
+  <rect x="24" y="20" width="1152" height="84" rx="14" fill="#0f172a" stroke="url(#accent1045)" stroke-width="2.5"/>
+  <text x="48" y="54" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="800">🏆 1,045TH SVG &amp; 495TH SANDBOX MILESTONE: DYNAMIC PRICING, ANTI-PRICE-WAR &amp; MAP FLOOR</text>
+  <text x="48" y="84" fill="#fcd34d" font-family="Consolas, monospace" font-size="13.5" font-weight="600">Round 602 · Guide #721 (Pillar 3 #254) · SVG #1,045 · Sandbox #495 · Test #1,599 · PROS / Competera vs. Prisync vs. Omnia Retail vs. Revionics</text>
+
+  <!-- Left Panel: 3 Fatal E-Commerce Dynamic Pricing & Repricer Traps -->
+  <rect x="24" y="122" width="368" height="430" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="24" y="122" width="368" height="38" rx="12" fill="#7f1d1d"/>
+  <text x="42" y="146" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">❌ 3 Fatal Dynamic Repricing &amp; MAP Traps</text>
+
+  <rect x="40" y="174" width="336" height="112" rx="8" fill="#1f2937" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Bot-vs-Bot Price-War Flash Crash (HTTP 403)</text>
+  <text x="52" y="218" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Merchant A sets "Beat Competitor B by $1"; Competitor B</text>
+  <text x="52" y="236" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  sets "Match A minus 1%" -&gt; $800 TV crashes to $12 in 90s!</text>
+  <text x="52" y="254" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Also breaches Manufacturer MAP Floor -&gt; Brand Supply Cut!</text>
+  <text x="52" y="272" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">Gate: Hard Max(MAP_Floor, 1.12*COGS) + Velocity Breaker</text>
+
+  <rect x="40" y="298" width="336" height="112" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="52" y="320" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. Out-of-Stock / Refurb Bait Matching (HTTP 422)</text>
+  <text x="52" y="342" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Competitor posts fake $499 price on a $999 iPhone that</text>
+  <text x="52" y="360" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  is Out-of-Stock (OOS) or Used/Refurbished to bait bots</text>
+  <text x="52" y="378" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Repricer drops our in-stock new units to $499 &amp; gets swept!</text>
+  <text x="52" y="396" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Gate: 14-Digit GTIN + InStock_BuyBox + NewCondition Proof</text>
+
+  <rect x="40" y="422" width="336" height="114" rx="8" fill="#1f2937" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="52" y="444" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. Algorithmic Collusion &amp; Surge Gouging (HTTP 451)</text>
+  <text x="52" y="466" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Emergency/weather surge raises water/essentials by +80%</text>
+  <text x="52" y="484" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  (violates State Anti-Price-Gouging &lt;=10% cap) or shares</text>
+  <text x="52" y="502" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">  non-public competitor inventory feeds (FTC Sherman Act)</text>
+  <text x="52" y="520" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Gate: Emergency &lt;=10% Cap + Public-Only Feed Attestation</text>
+
+  <!-- Center Panel: Deterministic Dynamic Pricing & MAP Control Plane -->
+  <rect x="408" y="122" width="404" height="430" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="408" y="122" width="404" height="38" rx="12" fill="#78350f"/>
+  <text x="428" y="146" fill="#fef3c7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">🛡️ Deterministic Repricing &amp; MAP Control Plane</text>
+
+  <rect x="426" y="174" width="368" height="78" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="440" y="196" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 1: Live GTIN &amp; Anti-Bait Filter (HTTP 422)</text>
+  <text x="440" y="216" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Verify: Exact_14Digit_GTIN &amp;&amp; InStock &amp;&amp; Condition==New</text>
+  <text x="440" y="236" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Ignore OOS, grey-market 3P sellers, &amp; shipping-padded traps</text>
+
+  <rect x="426" y="264" width="368" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="440" y="286" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 2: MAP Floor &amp; Anti-Spiral Breaker (HTTP 403)</text>
+  <text x="440" y="306" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Price_Floor = Max(Brand_MAP_Cents, 1.12 * Landed_COGS_Cents)</text>
+  <text x="440" y="324" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Damping: Max -5% drop per 6h &amp; &lt;= 3 reprices/hour</text>
+  <text x="440" y="340" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Halts bot-vs-bot feedback loops before margin collapse!</text>
+
+  <rect x="426" y="360" width="368" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="440" y="382" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 3: Anti-Gouging &amp; Antitrust Guard (HTTP 451)</text>
+  <text x="440" y="402" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">State of Emergency Lock: Price &lt;= 1.10 * 30d_Baseline_Avg</text>
+  <text x="440" y="420" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Zero non-public competitor data sharing (Sherman Act Sec 1)</text>
+  <text x="440" y="436" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">Lock checkout Cart Price for 30m so price never jumps mid-pay!</text>
+
+  <rect x="426" y="456" width="368" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="440" y="478" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Step 4: Margin-Optimal Buy-Box Win (HTTP 409)</text>
+  <text x="440" y="498" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11.5">• +4.6% gross margin expansion &amp; 100% Brand MAP compliance</text>
+  <text x="440" y="518" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">• Net Savings: -43% ($206,400 / Quarter on $480k Pool)</text>
+
+  <!-- Right Panel: 4-Platform E-Commerce Dynamic Pricing Matrix -->
+  <rect x="828" y="122" width="348" height="430" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="828" y="122" width="348" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="846" y="146" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">📊 4-Platform Dynamic Pricing Matrix</text>
+
+  <rect x="844" y="172" width="316" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="856" y="192" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Competera / PROS Smart Price</text>
+  <text x="856" y="210" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Cross-Elasticity Bayesian Demand Pricing</text>
+  <text x="856" y="226" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Optimizes KVI (Key Value Items) vs. high-margin long tail</text>
+  <text x="856" y="244" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">Tier: Enterprise Subscription (~$120,000+/yr)</text>
+
+  <rect x="844" y="266" width="316" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="856" y="286" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. Omnia Retail (Dynamic Pricing + Ads)</text>
+  <text x="856" y="304" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: European &amp; Global Omnichannel Retailers</text>
+  <text x="856" y="320" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Couples Google Shopping ROAS bidding with SKU price</text>
+  <text x="856" y="338" fill="#93c5fd" font-family="Consolas, monospace" font-size="10.5">Tier: Mid-to-Enterprise SaaS (~€2,500+/mo)</text>
+
+  <rect x="844" y="360" width="316" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="856" y="380" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">3. Prisync / Minderest / Price2Spy</text>
+  <text x="856" y="398" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: D2C Shopify / Magento Competitor Tracking</text>
+  <text x="856" y="414" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• GTIN/MPN competitor stock monitoring &amp; MAP violation alerts</text>
+  <text x="856" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">Tier: ~$299–$1,500+/mo by SKU count</text>
+
+  <rect x="844" y="454" width="316" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="856" y="474" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">4. Revionics (Aptos) / Blue Yonder</text>
+  <text x="856" y="492" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Tier-1 Grocery, Pharmacy &amp; Big-Box Chains</text>
+  <text x="856" y="508" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Lifecycle base/promo/markdown optimization + ESL sync</text>
+  <text x="856" y="526" fill="#d8b4fe" font-family="Consolas, monospace" font-size="10.5">Tier: Tier-1 Retail Enterprise Suite</text>
+
+  <!-- Bottom Provenance Banner -->
+  <rect x="24" y="568" width="1152" height="86" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="596" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Deterministic Test &amp; Benchmark Provenance (`EcommerceDynamicPricing1045thSvgPolicyInput` · `provenance="synthetic"`, `independently_reproduced=False`)</text>
+  <text x="44" y="618" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">HTTP 200: dynamic_pricing_1045th_200 | HTTP 422: OUT_OF_STOCK_OR_REFURB_COMPETITOR_BAIT_PRICE_MATCH_VETO | HTTP 403: BOT_PRICE_WAR_SPIRAL_BELOW_MAP_OR_COGS_FLOOR_VETO</text>
+  <text x="44" y="638" fill="#fcd34d" font-family="Consolas, monospace" font-size="12" font-weight="700">HTTP 451: EMERGENCY_PRICE_GOUGING_OR_ALGORITHMIC_COLLUSION_FEED_BREACH | HTTP 409: LIVE_GTIN_STOCK_MAP_FLOOR_AND_DAMPED_ELASTICITY_CONFIRM (-43% / $206.4k)</text>
+</svg>

@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`720` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`721` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（68 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（84 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（253 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（254 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（157 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（68 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（90 篇）](#tax-fx-privacy-disputes)
@@ -186,7 +186,7 @@
 | 84 | **智能体无人值守订阅续费与自动补货（`CIT-to-MIT Recurring & Auto-Replenishment`）、卡组网络令牌（`EMVCo Network Token + Cryptogram`）、`3DS2` 后台免挑战豁免（`MIT Exemption`）与智能择日收款（`Smart Dunning`）Agent 选型对比（`Stripe Billing + Adaptive Acceptance` vs. `Adyen RevenueAccelerate + Auto Rescue` vs. `Recurly / Chargebee + Butter` vs. `Visa VTS / Mastercard MDES Direct` · Round 599）、凌晨后台 `MIT` 强制回传首次在场 `CIT` 强核身时的 `15位 Visa NTI / Mastercard Trace ID` 防被发卡行误弹 `3DS2` 死锁掉单、全面升级 `EMVCo Network Token` 自动同步过期换卡并对 `Hard Decline (04/43/R0)` 执行 `0次` 重试免除 `$0.15/次` 卡组罚金（`Code 51` 余额不足限 `<=4次` 发薪日重试）及超授权上限自动转 `24h` 异步手机解耦重签净省 43% Agent 架构选型 FAQ** | [中文](agent-cit-to-mit-network-token-3ds2-smart-dunning-r599-faq.md) · [English](agent-cit-to-mit-network-token-3ds2-smart-dunning-r599-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（253 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（254 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -445,6 +445,7 @@
 | 251 | **🏆 多商户电商平台分账清结算（`Marketplace Split Settlement`）、妥投滚动保证金托管（`ZIP+4 vPOD Escrow & Rolling Reserve`）与退货逆向三级追偿（`3-Tier Clawback Waterfall`）Agent 选型对比（`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet` · 🏆 全库第 705 篇双语决策指南重大里程碑！）、64位整数美分汉密尔顿最大余数法（`0` 尾差）分摊与持牌 `PSP FBO` 备付金隔离存管防非法二清、核验承运商妥投匹配买方 `9位 ZIP+4` 且满 `7天` 才释放 `85%` 货款并留存 `15%` 90天滚动保证金防假单号跑路及买家退款原子绑定 `reverse_transfer=true` 与“在途款→15%保证金→卖家银行 `ACH Debit`”三级追偿净省 43% Agent 架构选型 FAQ** | [中文](marketplace-split-settlement-vpod-escrow-clawback-705th-guide-faq.md) · [English](marketplace-split-settlement-vpod-escrow-clawback-705th-guide-faq.en.md) |
 | 252 | **🏆 全渠道零售分布式订单管理（`Omnichannel DOM`）、线上下单门店自提（`BOPIS`）幽灵库存防超卖与门店发货（`Ship-from-Store, SFS`）拆单运费熔断 Agent 选型对比（`Manhattan Active Omni` vs. `IBM Sterling Order Management` vs. `Salesforce Order Management` vs. `Fluent Commerce + Shopify POS` · 🏆 第 590 轮研究重大里程碑！）、门店 `BOPIS` 强制扣除基于 30天拣货拒绝率与 `RFID` 盘点时间衰减的动态安全缓冲垫防“最后 1 件”幽灵库存 `38%` 砍单、`MILP` 寻源优化器锁定 `Max_Split_Nodes <= 2` 与履约净毛利 `>=$0` 并叠加滞销门店季末防打折溢价及物理交接出示 `30秒` 旋转 `TOTP` 动态码才执行 `Capture` 实扣款与 `120小时` 未提自动解冻回架净省 43% Agent 架构选型 FAQ** | [中文](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.md) · [English](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.en.md) |
 | 253 | **全渠道零售促销优惠券防叠加穿仓（`Anti-Coupon-Stacking Margin Floor`）、找券浏览器插件爆破防御与“会员积分 + 法币”混合支付两阶段事务（`Split-Tender 2PC Saga`）Agent 选型对比（`Talon.One / Voucherify` vs. `Shopify Functions Discount API` vs. `Salesforce Commerce Promotions + Antavo` vs. `SAP Omnichannel Promotion Pricing (OPP)` · Round 594）、结账内核运行 `<5ms Rust/Wasm` 算子执行三桶互斥并强制折后单价 `>= 1.08 * SKU_Landed_COGS` 防“零元购”穿仓、混合支付强制先执行 `15m TTL HoldPoints` 预冻结待法币信用卡 `Authorize` 成功后才原子 `Commit`（卡拒付 `<50ms` 自动解冻积分）及签发身份绑定单次 `HMAC` 券防插件爆破与返利积分 `30天` 退货窗口冻结归属净省 43% Agent 架构选型 FAQ** | [中文](retail-promo-coupon-stacking-floor-loyalty-split-tender-2pc-r594-faq.md) · [English](retail-promo-coupon-stacking-floor-loyalty-split-tender-2pc-r594-faq.en.md) |
+| 254 | **🏆 全库第 1,045 张架构 SVG 与第 495 个策略沙盒双重大里程碑：电商零售竞争对手实时动态调价（`Real-Time Competitive Dynamic Pricing`）、防双机器人恶性价格战螺旋闪崩（`Anti-Bot-Price-War Spiral`）、最低宣传价合规锁（`MAP Floor Enforcement`）与防黑产诱饵骗价 Agent 选型对比（`Competera / PROS` vs. `Omnia Retail` vs. `Prisync / Minderest` vs. `Revionics (Aptos)` · 🏆 双重大里程碑！）、跟价前强制通过 `/v3/browse` 核验 `14位 GTIN + 全新状态 + 授权商真实现货 + 含运费到手价` 剔除无货空挂与翻新机钓鱼、用 `Max(Brand_MAP, 1.12 * Landed_COGS)` 硬地板与 `6h <=5%` 降速阻尼切断双 Bot 价格战死循环（把 `$800` 电视砸成 `$12`）及紧急状态民生品 `<= +10%` 涨幅封顶与购物车 `30m` 单向保低锁价净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.md) · [English](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（157 篇）

@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`720` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`721` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (68 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (84 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (253 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (254 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (157 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (68 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (90 guides)](#tax-fx-privacy-disputes)
@@ -186,7 +186,7 @@
 | 84 | **Autonomous Agent Subscription Renewal & Auto-Replenishment (`CIT-to-MIT`), `EMVCo Network Tokens`, `3DS2 MIT Exemption` Chaining & `Smart Dunning` Guide (`Stripe Billing + Adaptive Acceptance` vs. `Adyen RevenueAccelerate + Auto Rescue` vs. `Recurly / Chargebee + Butter` vs. `Visa VTS / Mastercard MDES Direct` · Round 599), Off-Session `initiator=MIT` + Initial `15-Digit Visa NTI / Mastercard Trace ID` Chaining (`0%` `3DS2` Deadlock), Auto-Updating `EMVCo Network Tokens` + `0-Retry` Hard-Decline Breakers (`<=4` Payday Soft Retries) & `MIT <= CIT_Ceiling` Guards + `24h` Decoupled Mobile Push Step-Up (`-43%` Churn) FAQ** | [English](agent-cit-to-mit-network-token-3ds2-smart-dunning-r599-faq.en.md) · [中文](agent-cit-to-mit-network-token-3ds2-smart-dunning-r599-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (253 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (254 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -445,6 +445,7 @@
 | 251 | **🏆 Multi-Merchant Marketplace Split Settlement, `ZIP+4 vPOD` Delivery Escrow, Rolling Reserves & 3-Tier Clawback Waterfall Guide (`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet` · 🏆 705th Bilingual SA Decision Guide Major Milestone!), 64-Bit Integer-Cent Hamilton Largest-Remainder Conservation (`0` Cent Drift) + Licensed `PSP FBO` Custody, Buyer `9-Digit ZIP+4 vPOD + 7d` Escrow (`85%` Release / `15%` `90-Day` Reserve) & Atomic `reverse_transfer=true` + `Pending -> Reserve -> Seller Bank ACH` 3-Tier Clawback (`-43%` Loss) FAQ** | [English](marketplace-split-settlement-vpod-escrow-clawback-705th-guide-faq.en.md) · [中文](marketplace-split-settlement-vpod-escrow-clawback-705th-guide-faq.md) |
 | 252 | **🏆 Omnichannel Distributed Order Management (`DOM`), `BOPIS` Phantom-Inventory Protection & `Ship-from-Store (SFS)` Split-Shipment Margin Control Guide (`Manhattan Active Omni` vs. `IBM Sterling Order Management` vs. `Salesforce Order Management` vs. `Fluent Commerce + Shopify POS` · 🏆 Round 590 Major Milestone!), Bayesian Shrinkage & `RFID` Decay Store Safety Buffers (`0%` Unverified Last-Unit `BOPIS` Cancel), `MILP` `Max_Split_Nodes <= 2` + `Net_Margin >= $0` + Markdown-Avoidance Routing & Capture-at-Handoff `30s TOTP` QR + `120h` Auto-Void Restock (`-43%` Bleed) FAQ** | [English](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.en.md) · [中文](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.md) |
 | 253 | **Omnichannel Retail Promotion Stacking Floor (`Anti-Glitch COGS Guard`), Anti-Coupon-Scraper Defense & Loyalty-Fiat `Split-Tender 2PC Saga` Guide (`Talon.One / Voucherify` vs. `Shopify Functions Discount API` vs. `Salesforce Commerce Promotions + Antavo` vs. `SAP Omnichannel Promotion Pricing (OPP)` · Round 594), In-Kernel `<5ms Rust/Wasm` 3-Bucket Exclusivity + `Net_Price >= 1.08 * SKU_Landed_COGS` Floor, `15m TTL HoldPoints -> AuthFiat -> Commit/Release` `2PC` Sagas (`<50ms` Rollback on Card Decline) & Identity-Bound Single-Use `HMAC` Coupons + `30-Day` `Pending Points` Vesting Escrow (`-43%` Loss) FAQ** | [English](retail-promo-coupon-stacking-floor-loyalty-split-tender-2pc-r594-faq.en.md) · [中文](retail-promo-coupon-stacking-floor-loyalty-split-tender-2pc-r594-faq.md) |
+| 254 | **🏆 1,045th Architecture SVG & 495th Policy Sandbox Dual Milestone: E-Commerce Real-Time Competitive Dynamic Pricing, Anti-Bot-Price-War Spiral Breaker, `MAP Floor Enforcement` & Anti-Bait Verification Guide (`Competera / PROS` vs. `Omnia Retail` vs. `Prisync / Minderest` vs. `Revionics (Aptos)` · 🏆 Dual Major Milestone!), 4-Factor `/v3/browse` `14-Digit GTIN + NewCondition + InStock + Landed Shipping` Bait Filtering, `Max(Brand_MAP, 1.12 * Landed_COGS)` Hard Floors + `6h <=5%` Velocity Damping (`0` Bot-vs-Bot Flash Crashes) & State-of-Emergency `<= +10%` Anti-Gouging Caps + `30m` One-Way Downward Cart Price Locks (`-43%` Loss) FAQ** | [English](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.en.md) · [中文](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (157 Guides)
