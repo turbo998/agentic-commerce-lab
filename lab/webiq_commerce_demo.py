@@ -56768,6 +56768,82 @@ def evaluate_cloud_marketplace_500th_sandbox_policy(
 
 
 @dataclass(frozen=True)
+class LuxuryRecommerceEscrow1605thTestPolicyInput:
+    quarterly_super_fake_payout_switcheroo_rma_and_stolen_pool_usd: float = 480000.0
+    uninspected_direct_p2p_super_fake_shipment_veto: bool = False
+    buyer_rma_switcheroo_tampered_nfc_or_grain_mismatch_veto: bool = False
+    stolen_watch_registry_hit_or_us_inform_act_kyb_breach: bool = False
+    two_leg_hub_escrow_micro_grain_and_dpp_ready: bool = False
+
+
+def evaluate_luxury_recommerce_escrow_1605th_test_policy(
+    policy_input: LuxuryRecommerceEscrow1605thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_super_fake_payout_switcheroo_rma_and_stolen_pool_usd
+        ),
+    )
+    if policy_input.stolen_watch_registry_hit_or_us_inform_act_kyb_breach:
+        return {
+            "status_code": 451,
+            "decision": "STOLEN_WATCH_REGISTRY_HIT_OR_US_INFORM_ACT_KYB_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.buyer_rma_switcheroo_tampered_nfc_or_grain_mismatch_veto:
+        return {
+            "status_code": 403,
+            "decision": "BUYER_RMA_SWITCHEROO_TAMPERED_NFC_OR_GRAIN_MISMATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.uninspected_direct_p2p_super_fake_shipment_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNINSPECTED_DIRECT_P2P_SUPER_FAKE_SHIPMENT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.two_leg_hub_escrow_micro_grain_and_dpp_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "TWO_LEG_HUB_ESCROW_MICRO_GRAIN_AND_DPP_CONFIRM",
+            "mandate_token": "luxury_escrow_1605th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_LUXURY_RECOMMERCE_ESCROW_AUTHORIZED",
+        "mandate_token": "luxury_escrow_1605th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -83074,6 +83150,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    luxury_recommerce_escrow_1605th_test_guard = {
+        "authorized_200": evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput()
+        ),
+        "p2p_super_fake_422": evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput(
+                uninspected_direct_p2p_super_fake_shipment_veto=True
+            )
+        ),
+        "switcheroo_swap_403": evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput(
+                buyer_rma_switcheroo_tampered_nfc_or_grain_mismatch_veto=True
+            )
+        ),
+        "stolen_or_inform_451": evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput(
+                stolen_watch_registry_hit_or_us_inform_act_kyb_breach=True
+            )
+        ),
+        "luxury_recommerce_escrow_1605th_test_409": evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput(
+                two_leg_hub_escrow_micro_grain_and_dpp_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -83810,6 +83912,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "reverse_logistics_rma_round605_guard": reverse_logistics_rma_round605_guard,
         "social_creator_affiliate_725th_guide_guard": social_creator_affiliate_725th_guide_guard,
         "cloud_marketplace_500th_sandbox_guard": cloud_marketplace_500th_sandbox_guard,
+        "luxury_recommerce_escrow_1605th_test_guard": luxury_recommerce_escrow_1605th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -122227,6 +122330,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cmk500-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 MACC_TENANT_LOCK_CPPO_WATERFALL_AND_45M_METERING_CONFIRM · Mandate: cloud_mkt_500th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="luxury-recommerce-escrow-1605th-test-sandbox" style="margin-top:12px;border-color:#a855f7;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,605 项单元测试重大里程碑：高奢腕表、潮鞋、珠宝与设计师手袋转售托管 (Luxury Recommerce Escrow)、物理鉴定中心双段路由、500倍微米表面指纹与防买家“真换假”掉包沙盒 (Entrupy + Trove vs. StockX/GOAT Hub vs. eBay + GIA vs. Aura DPP · 🏆 第 1,605 项测试里程碑！)</div>
+            <div class="finops-sub">针对卖家点对点直发 $4,500 超A高仿表/包骗走托管款、买家收真包后用 $150 高仿假货申请退货“狸猫换太子”掉包、以及误卖 Enquirus 失窃黑名单赃表与违反美国 INFORM 法案，执行双段式鉴定中心托管锁 (HTTP 422)、500x 微纹与导电回路 NFC 防掉包锁 (HTTP 403) 及失窃库与 INFORM 200单实名锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="lux1605-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度卖家直发超A高仿货套现跑路、买家收真货退假货“真换假”掉包欺诈、以及误售失窃名表被警方没收与美国 INFORM 法案罚款风险池 (USD)</span>
+            <input type="number" id="lux1605-gross-input" value="480000" min="0" step="10000" oninput="recalcLuxuryRecommerceEscrow1605thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. &gt;=$500 双段式物理鉴定中心中转托管 (Seller -&gt; Hub -&gt; Buyer) 门禁</span>
+            <select id="lux1605-hub-select" onchange="recalcLuxuryRecommerceEscrow1605thTestSandbox()">
+              <option value="enforced" selected>强制：禁卖家直发，必经鉴定中心完成 Entrupy 500x / GIA / Aura NFC 验真才放款</option>
+              <option value="breach">阻断：允许卖家点对点直发 $4,500 超A高仿爱马仕/劳力士骗走货款 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 500x 微米级皮革/金属表面纹理指纹与导电回路 NFC 防掉包退货门禁</span>
+            <select id="lux1605-swp-select" onchange="recalcLuxuryRecommerceEscrow1605thTestSandbox()">
+              <option value="enforced" selected>强制：退货必回鉴定中心重扫 500x 微米纹理 (Sim&gt;=0.96) 且核验导电 NFC 未剪断</option>
+              <option value="breach">否决：买家把防伪扣移到 $150 假表上直接退回卖家套走 $3,500 真表 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 全球失窃表库 (Enquirus / Watch Register) 与美国 INFORM 法案门禁</span>
+            <select id="lux1605-stl-select" onchange="recalcLuxuryRecommerceEscrow1605thTestSandbox()">
+              <option value="enforced" selected>强制：拦截失窃黑名单序列号，满 200单&amp;$5,000 强制 INFORM 实名税号核验</option>
+              <option value="breach">拦截：上架保险理赔赃表被没收或纵容未实名高频二道贩子触发 $50k 罚单 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 显微光学指纹、盲发双段面单与欧盟 DPP 数字护照交割模式</span>
+            <select id="lux1605-opt-select" onchange="recalcLuxuryRecommerceEscrow1605thTestSandbox()">
+              <option value="enabled" selected>开启：双段中心仓托管 + 500x 微米指纹 + 失窃库联防 (-44% 假货与掉包资损)</option>
+              <option value="baseline">关闭：C2C 卖家直发、2D 照片肉眼审核与塑料吊牌退货基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理高仿套现、买家真换假掉包与赃物罚款敞口</div>
+            <div class="finops-kpi-val" id="lux1605-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净中心仓鉴真、NFC 封签与保险成本</div>
+            <div class="finops-kpi-val" id="lux1605-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回假货赔付、掉包退货损失与合规罚金</div>
+            <div class="finops-kpi-val" id="lux1605-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="lux1605-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 TWO_LEG_HUB_ESCROW_MICRO_GRAIN_AND_DPP_CONFIRM · Mandate: luxury_escrow_1605th_optim_409
         </div>
       </div>
 
@@ -170812,6 +170976,79 @@ function recalcCloudMarketplace500thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CLOUD_MARKETPLACE_PRIVATE_OFFER_AUTHORIZED · Mandate: cloud_mkt_500th_200';
+}}
+
+function recalcLuxuryRecommerceEscrow1605thTestSandbox() {{
+  const grossInput = document.getElementById('lux1605-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const hubGate = document.getElementById('lux1605-hub-select').value;
+  const swpGate = document.getElementById('lux1605-swp-select').value;
+  const stlGate = document.getElementById('lux1605-stl-select').value;
+  const optMode = document.getElementById('lux1605-opt-select').value;
+
+  const grossKpi = document.getElementById('lux1605-gross-kpi');
+  const netKpi = document.getElementById('lux1605-net-kpi');
+  const savingsKpi = document.getElementById('lux1605-savings-kpi');
+  const statusKpi = document.getElementById('lux1605-status-kpi');
+  const banner = document.getElementById('lux1605-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (stlGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 STOLEN_WATCH_REGISTRY_HIT_OR_US_INFORM_ACT_KYB_BREACH · Mandate: null';
+    return;
+  }}
+  if (swpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 BUYER_RMA_SWITCHEROO_TAMPERED_NFC_OR_GRAIN_MISMATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (hubGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNINSPECTED_DIRECT_P2P_SUPER_FAKE_SHIPMENT_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 TWO_LEG_HUB_ESCROW_MICRO_GRAIN_AND_DPP_CONFIRM · Mandate: luxury_escrow_1605th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_LUXURY_RECOMMERCE_ESCROW_AUTHORIZED · Mandate: luxury_escrow_1605th_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

@@ -49790,6 +49790,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_luxury_recommerce_escrow_1605th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            LuxuryRecommerceEscrow1605thTestPolicyInput,
+            evaluate_luxury_recommerce_escrow_1605th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "luxury_escrow_1605th_200",
+        )
+
+        hub = evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput(
+                uninspected_direct_p2p_super_fake_shipment_veto=True
+            )
+        )
+        self.assertEqual(hub["status_code"], 422)
+        self.assertEqual(
+            hub["decision"],
+            "UNINSPECTED_DIRECT_P2P_SUPER_FAKE_SHIPMENT_VETO",
+        )
+
+        swp = evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput(
+                buyer_rma_switcheroo_tampered_nfc_or_grain_mismatch_veto=True
+            )
+        )
+        self.assertEqual(swp["status_code"], 403)
+        self.assertEqual(
+            swp["decision"],
+            "BUYER_RMA_SWITCHEROO_TAMPERED_NFC_OR_GRAIN_MISMATCH_VETO",
+        )
+
+        stl = evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput(
+                stolen_watch_registry_hit_or_us_inform_act_kyb_breach=True
+            )
+        )
+        self.assertEqual(stl["status_code"], 451)
+        self.assertEqual(
+            stl["decision"],
+            "STOLEN_WATCH_REGISTRY_HIT_OR_US_INFORM_ACT_KYB_BREACH",
+        )
+
+        optim = evaluate_luxury_recommerce_escrow_1605th_test_policy(
+            LuxuryRecommerceEscrow1605thTestPolicyInput(
+                quarterly_super_fake_payout_switcheroo_rma_and_stolen_pool_usd=480000.0,
+                two_leg_hub_escrow_micro_grain_and_dpp_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("luxury_recommerce_escrow_1605th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "luxury-recommerce-escrow-1605th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

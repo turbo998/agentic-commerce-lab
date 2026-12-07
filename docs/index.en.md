@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`726` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`727` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (68 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (85 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (256 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (257 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (157 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (69 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (91 guides)](#tax-fx-privacy-disputes)
@@ -187,7 +187,7 @@
 | 85 | **🏆 Historic 1,600th Deterministic Unit Test Major Milestone: Regulated & Age-Restricted Commerce (`Rx`, `21+ Alcohol`, Medical Devices & B2B Controlled SKUs), Zero-Knowledge `W3C VC / ISO 18013-5 mDL` Predicates, `HSA / FSA SIGIS IIAS` Split-Tender & Carrier `ASR 21+` Guide (`Truemed / Flex + Stripe SPT` vs. `Persona / Incode + mDL` vs. `CLEAR / ID.me + Surescripts` vs. `Microsoft Entra Verified ID + Avalara` · 🏆 Historic 1,600th Unit Test Major Milestone!), `order_nonce`-Bound `W3C ZKP` Age/License Predicates (`0` Raw ID Storage), `SIGIS 14-Digit UPC` `HSA/FSA + Personal Card` Split-Tender `2PC` & Atomic `Surescripts` Refill Burns + Mandatory Carrier `ADULT_SIGNATURE_21` Locks (`-44%` Loss) FAQ** | [English](regulated-commerce-zkp-age-rx-hsa-fsa-1600th-test-faq.en.md) · [中文](regulated-commerce-zkp-age-rx-hsa-fsa-1600th-test-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (256 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (257 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -449,6 +449,7 @@
 | 254 | **🏆 1,045th Architecture SVG & 495th Policy Sandbox Dual Milestone: E-Commerce Real-Time Competitive Dynamic Pricing, Anti-Bot-Price-War Spiral Breaker, `MAP Floor Enforcement` & Anti-Bait Verification Guide (`Competera / PROS` vs. `Omnia Retail` vs. `Prisync / Minderest` vs. `Revionics (Aptos)` · 🏆 Dual Major Milestone!), 4-Factor `/v3/browse` `14-Digit GTIN + NewCondition + InStock + Landed Shipping` Bait Filtering, `Max(Brand_MAP, 1.12 * Landed_COGS)` Hard Floors + `6h <=5%` Velocity Damping (`0` Bot-vs-Bot Flash Crashes) & State-of-Emergency `<= +10%` Anti-Gouging Caps + `30m` One-Way Downward Cart Price Locks (`-43%` Loss) FAQ** | [English](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.en.md) · [中文](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.md) |
 | 255 | **🏆 255th Pillar-3 Guide Milestone: Omnichannel Instant Grocery & Dark-Store `Q-Commerce`, `Catch-Weight` `+15%` Auth Cushion & Net-of-Tare Capture, Allergen-Safe Smart Substitution & Courier Dispatch Synchronization Guide (`Instacart Enterprise (Carrot Platform)` vs. `DoorDash Drive / Wolt` vs. `Uber Direct` vs. `Ocado Smart Platform (OSP)` · 🏆 255th Pillar-3 Guide Major Milestone!), `+15%` Catch-Weight Auth Cushion + `GS1 DataBar` Net-of-Tare Scale Capture, `Allergens(Sub) ⊆ Allergens(Orig)` + Price-Match Upgrade Caps (`<=+10%`) & `Ambient -> Chilled -> Frozen Last` Pick Sequencing + `Pick_Progress >= 80%` White-Label Courier Dispatch (`-43%` Bleed) FAQ** | [English](instant-grocery-catch-weight-smart-substitution-qcommerce-r604-faq.en.md) · [中文](instant-grocery-catch-weight-smart-substitution-qcommerce-r604-faq.md) |
 | 256 | **🏆 725th Bilingual SA Decision Guide Milestone: Social Commerce & Creator Affiliate Attribution, Anti-Coupon-Toolbar Poaching (`Stand-Down Lock`), `FTC 16 CFR Part 255 #ad` Disclosure & `30-Day Post-RMA Commission Escrow` Guide (`impact.com + Shopify Collabs` vs. `TikTok Shop Affiliate + Stripe Connect` vs. `Partnerize / Rakuten` vs. `GRIN / CreatorIQ + Rockerbox` · 🏆 725th Bilingual SA Decision Guide Major Milestone!), Server-Side Creator Touch Pinning + Checkout `Stand-Down Rules` (`0%` Toolbar Poaching), Net-Merchandise Commission Bases + `vPOD + 30-Day` Return-Window Vesting Escrow & Above-the-Fold `FTC #ad` Badges + `IRS W-9 / W-8BEN` Tax Locks (`-43%` Bleed) FAQ** | [English](social-commerce-creator-affiliate-attribution-escrow-725th-guide-faq.en.md) · [中文](social-commerce-creator-affiliate-attribution-escrow-725th-guide-faq.md) |
+| 257 | **🏆 1,605th Deterministic Unit Test Major Milestone: Authenticated Luxury, Watch & Sneaker Recommerce Escrow, Two-Leg Authentication Hub Routing, `500x` Surface Micro-Grain + `NFC Digital Product Passport (DPP)` & Anti-Switcheroo RMA Guide (`Entrupy + Trove / Archive` vs. `StockX / GOAT Auth Hub` vs. `eBay Authenticity Guarantee + GIA` vs. `Aura Blockchain + Certilogo` · 🏆 1,605th Unit Test Major Milestone!), Mandatory Two-Leg `Seller -> Auth Hub -> Buyer` Escrow (`0` Direct P2P Super-Fakes), `500x` Microscopic Surface Grain Embeddings + Conductive-Loop `NFC` Seals (`Cosine_Sim >= 0.96` on Returns) & `Enquirus` Stolen-Watch Screening + US `INFORM Consumers Act` `200-Sale / $5k` Locks (`-44%` Loss) FAQ** | [English](luxury-recommerce-authentication-escrow-dpp-1605th-test-faq.en.md) · [中文](luxury-recommerce-authentication-escrow-dpp-1605th-test-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (157 Guides)
