@@ -48906,6 +48906,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_a2a_pay_by_bank_round595_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentA2aPayByBankRound595PolicyInput,
+            evaluate_agent_a2a_pay_by_bank_round595_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_a2a_round595_200",
+        )
+
+        nsf = evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput(
+                unsettled_ach_instant_ship_r01_nsf_bounce_veto=True
+            )
+        )
+        self.assertEqual(nsf["status_code"], 422)
+        self.assertEqual(
+            nsf["decision"],
+            "UNSETTLED_ACH_INSTANT_SHIP_R01_NSF_BOUNCE_VETO",
+        )
+
+        mdr = evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput(
+                high_ticket_290bps_card_mdr_unsteered_bleed_veto=True
+            )
+        )
+        self.assertEqual(mdr["status_code"], 403)
+        self.assertEqual(
+            mdr["decision"],
+            "HIGH_TICKET_290BPS_CARD_MDR_UNSTEERED_BLEED_VETO",
+        )
+
+        sec = evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput(
+                screen_scraping_credentials_or_r10_unauthorized_mandate_breach=True
+            )
+        )
+        self.assertEqual(sec["status_code"], 451)
+        self.assertEqual(
+            sec["decision"],
+            "SCREEN_SCRAPING_CREDENTIALS_OR_R10_UNAUTHORIZED_MANDATE_BREACH",
+        )
+
+        optim = evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput(
+                quarterly_card_mdr_bleed_r01_nsf_bounce_and_r10_clawback_pool_usd=480000.0,
+                instant_rtp_fednow_good_funds_and_iso20022_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_a2a_pay_by_bank_round595_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-a2a-pay-by-bank-round595-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

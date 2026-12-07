@@ -55780,6 +55780,82 @@ def evaluate_retail_promo_loyalty_round594_policy(
 
 
 @dataclass(frozen=True)
+class AgentA2aPayByBankRound595PolicyInput:
+    quarterly_card_mdr_bleed_r01_nsf_bounce_and_r10_clawback_pool_usd: float = 480000.0
+    unsettled_ach_instant_ship_r01_nsf_bounce_veto: bool = False
+    high_ticket_290bps_card_mdr_unsteered_bleed_veto: bool = False
+    screen_scraping_credentials_or_r10_unauthorized_mandate_breach: bool = False
+    instant_rtp_fednow_good_funds_and_iso20022_ready: bool = False
+
+
+def evaluate_agent_a2a_pay_by_bank_round595_policy(
+    policy_input: AgentA2aPayByBankRound595PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_card_mdr_bleed_r01_nsf_bounce_and_r10_clawback_pool_usd
+        ),
+    )
+    if policy_input.screen_scraping_credentials_or_r10_unauthorized_mandate_breach:
+        return {
+            "status_code": 451,
+            "decision": "SCREEN_SCRAPING_CREDENTIALS_OR_R10_UNAUTHORIZED_MANDATE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.high_ticket_290bps_card_mdr_unsteered_bleed_veto:
+        return {
+            "status_code": 403,
+            "decision": "HIGH_TICKET_290BPS_CARD_MDR_UNSTEERED_BLEED_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unsettled_ach_instant_ship_r01_nsf_bounce_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNSETTLED_ACH_INSTANT_SHIP_R01_NSF_BOUNCE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.instant_rtp_fednow_good_funds_and_iso20022_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "INSTANT_RTP_FEDNOW_GOOD_FUNDS_AND_ISO20022_CONFIRM",
+            "mandate_token": "agent_a2a_round595_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AGENT_A2A_PAY_BY_BANK_AUTHORIZED",
+        "mandate_token": "agent_a2a_round595_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -81748,6 +81824,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agent_a2a_pay_by_bank_round595_guard = {
+        "authorized_200": evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput()
+        ),
+        "r01_nsf_bounce_422": evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput(
+                unsettled_ach_instant_ship_r01_nsf_bounce_veto=True
+            )
+        ),
+        "card_mdr_bleed_403": evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput(
+                high_ticket_290bps_card_mdr_unsteered_bleed_veto=True
+            )
+        ),
+        "scraping_or_r10_451": evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput(
+                screen_scraping_credentials_or_r10_unauthorized_mandate_breach=True
+            )
+        ),
+        "agent_a2a_pay_by_bank_round595_409": evaluate_agent_a2a_pay_by_bank_round595_policy(
+            AgentA2aPayByBankRound595PolicyInput(
+                instant_rtp_fednow_good_funds_and_iso20022_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -82471,6 +82573,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agent_observability_otel_1035th_svg_guard": agent_observability_otel_1035th_svg_guard,
         "corporate_te_expense_1590th_test_guard": corporate_te_expense_1590th_test_guard,
         "retail_promo_loyalty_round594_guard": retail_promo_loyalty_round594_guard,
+        "agent_a2a_pay_by_bank_round595_guard": agent_a2a_pay_by_bank_round595_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -120095,6 +120198,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="prm594-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 WASM_COGS_FLOOR_2PC_LOYALTY_HOLD_AND_30D_VESTING_CONFIRM · Mandate: retail_promo_round594_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agent-a2a-pay-by-bank-round595-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第 595 轮研究重大里程碑：智能体账户对账户实时清算 (A2A / Pay-by-Bank：FedNow / SEPA Inst / Pix / UPI) vs. 传统卡组 (2.9% MDR) 选型、ACH R01/R10 防御与 ISO 20022 对账沙盒 (Stripe + Plaid vs. Adyen Open Banking vs. GoCardless vs. J.P. Morgan · 🏆 第 595 轮里程碑！)</div>
+            <div class="finops-sub">针对未清算 T+3 ACH 提前秒发货遭遇 R01 空头支票退票骗货、$10,000 大额订单刷信用卡白交 $290.30 手续费（而 A2A 仅需 $5 封顶）、以及聊天框抓屏采集网银密码触发 60天 R10 撤回，执行实时余额与保理锁 (HTTP 422)、大额 1% 返现分流锁 (HTTP 403) 及 FAPI 生物识别签名锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="a2a595-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度大额订单未分流导致的 2.9% 信用卡手续费失血、未清算 ACH 提前发货 R01 退票坏账、以及 R10 60天未授权撤回与不明来款对账成本池 (USD)</span>
+            <input type="number" id="a2a595-gross-input" value="480000" min="0" step="10000" oninput="recalcAgentA2aPayByBankRound595Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 央行实时推送优先 (FedNow/SEPA Inst) 与拉取 ACH 1.25x 余额门禁</span>
+            <select id="a2a595-nsf-select" onchange="recalcAgentA2aPayByBankRound595Sandbox()">
+              <option value="enforced" selected>强制：优先走 FedNow/SEPA 秒到，拉取 ACH 强验余额&gt;=1.25x 或 Guaranteed ACH</option>
+              <option value="breach">阻断：$0 余额支票账户发起普通 T+3 ACH 立即秒发 $4,500 电脑致 R01 退票 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 大额账单 (&gt;=$1,500) 1% 即时返现引导切换 $5 封顶 A2A 门禁</span>
+            <select id="a2a595-mdr-select" onchange="recalcAgentA2aPayByBankRound595Sandbox()">
+              <option value="enforced" selected>强制：&gt;=$1,500 订单提供 1% 立减激励切换至 $5 封顶 A2A（净省 190 bps）</option>
+              <option value="breach">否决：$25,000 B2B 年单默认走 2.9% 企业信用卡白交 $725.30 手续费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 禁绝网银密码抓屏、FAPI OAuth2 App-to-App 签名与 ISO 20022 对账门禁</span>
+            <select id="a2a595-sec-select" onchange="recalcAgentA2aPayByBankRound595Sandbox()">
+              <option value="enforced" selected>强制：手机银行生物识别签发 Nacha WEB/VRP 令牌 + 动态 vIBAN 秒级销账</option>
+              <option value="breach">拦截：聊天框明文索取网银密码或漏签授权被买家 60天内发起 R10 撤回 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 费率套利激励、开放银行实时风控与 ISO 20022 自动对账模式</span>
+            <select id="a2a595-opt-select" onchange="recalcAgentA2aPayByBankRound595Sandbox()">
+              <option value="enabled" selected>开启：$5 封顶 A2A 激励分流 + 1.25x 余额锁 + ISO 20022 销账 (-44% 手续费与坏账)</option>
+              <option value="baseline">关闭：全走 2.9% 信用卡或无余额校验盲发普通 ACH 基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 2.9% 卡费失血、R01 退票与 R10 撤回敞口</div>
+            <div class="finops-kpi-val" id="a2a595-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净 A2A 通道费、激励让利与保理成本</div>
+            <div class="finops-kpi-val" id="a2a595-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净节省信用卡交换费、空头退票坏账与对账人工</div>
+            <div class="finops-kpi-val" id="a2a595-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="a2a595-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 INSTANT_RTP_FEDNOW_GOOD_FUNDS_AND_ISO20022_CONFIRM · Mandate: agent_a2a_round595_optim_409
         </div>
       </div>
 
@@ -167804,6 +167968,79 @@ function recalcRetailPromoLoyaltyRound594Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_PROMO_AND_LOYALTY_2PC_AUTHORIZED · Mandate: retail_promo_round594_200';
+}}
+
+function recalcAgentA2aPayByBankRound595Sandbox() {{
+  const grossInput = document.getElementById('a2a595-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const nsfGate = document.getElementById('a2a595-nsf-select').value;
+  const mdrGate = document.getElementById('a2a595-mdr-select').value;
+  const secGate = document.getElementById('a2a595-sec-select').value;
+  const optMode = document.getElementById('a2a595-opt-select').value;
+
+  const grossKpi = document.getElementById('a2a595-gross-kpi');
+  const netKpi = document.getElementById('a2a595-net-kpi');
+  const savingsKpi = document.getElementById('a2a595-savings-kpi');
+  const statusKpi = document.getElementById('a2a595-status-kpi');
+  const banner = document.getElementById('a2a595-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (secGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SCREEN_SCRAPING_CREDENTIALS_OR_R10_UNAUTHORIZED_MANDATE_BREACH · Mandate: null';
+    return;
+  }}
+  if (mdrGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 HIGH_TICKET_290BPS_CARD_MDR_UNSTEERED_BLEED_VETO · Mandate: null';
+    return;
+  }}
+  if (nsfGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNSETTLED_ACH_INSTANT_SHIP_R01_NSF_BOUNCE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 INSTANT_RTP_FEDNOW_GOOD_FUNDS_AND_ISO20022_CONFIRM · Mandate: agent_a2a_round595_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AGENT_A2A_PAY_BY_BANK_AUTHORIZED · Mandate: agent_a2a_round595_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1038" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b14"/>
+      <stop offset="50%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+    <linearGradient id="accent1038" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1038)"/>
+  <rect x="24" y="20" width="1152" height="84" rx="14" fill="#0f172a" stroke="url(#accent1038)" stroke-width="2.5"/>
+  <text x="48" y="54" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="800">🏆 ROUND 595 MILESTONE: AGENT A2A PAY-BY-BANK (FEDNOW / SEPA INST / PIX / UPI) vs. CARD RAILS</text>
+  <text x="48" y="84" fill="#6ee7b7" font-family="Consolas, monospace" font-size="13.5" font-weight="600">SVG #1,038 · Sandbox #488 · Test #1,592 · Guide #714 · Stripe Financial Connections + Plaid Signal vs. Adyen Open Banking vs. GoCardless</text>
+
+  <!-- Left Panel: 3 Fatal A2A Pay-by-Bank & ACH Failure Modes -->
+  <rect x="24" y="122" width="368" height="430" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="24" y="122" width="368" height="38" rx="12" fill="#7f1d1d"/>
+  <text x="42" y="146" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">❌ 3 Fatal A2A Pay-by-Bank &amp; ACH Traps</text>
+
+  <rect x="40" y="174" width="336" height="112" rx="8" fill="#1f2937" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Instant Ship on Unsettled T+3 ACH (HTTP 422)</text>
+  <text x="52" y="218" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Shipping a $4,500 MacBook or releasing digital keys</text>
+  <text x="52" y="236" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  immediately on standard Nacha ACH Debit before T+3</text>
+  <text x="52" y="254" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Bounces with R01 (Insufficient Funds) after delivery!</text>
+  <text x="52" y="272" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">Gate: Real-Time Balance Check + FedNow/RTP or Guaranteed ACH</text>
+
+  <rect x="40" y="298" width="336" height="112" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="52" y="320" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. Paying 2.9% Card MDR on $25,000 B2B/High-AOV (HTTP 403)</text>
+  <text x="52" y="342" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Routing a $25,000 SaaS renewal or jewelry order over</text>
+  <text x="52" y="360" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  corporate credit cards burns $725.30 in interchange MDR</text>
+  <text x="52" y="378" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Whereas capped A2A / FedNow costs $5.00 flat (99.3% less)</text>
+  <text x="52" y="396" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Gate: Ticket &gt;= $1,500 Auto-Steers to Instant A2A (+Cashback)</text>
+
+  <rect x="40" y="422" width="336" height="114" rx="8" fill="#1f2937" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="52" y="444" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. Screen-Scraping Credential &amp; R10 Clawback (HTTP 451)</text>
+  <text x="52" y="466" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Agent asks user for raw bank username/password in chat</text>
+  <text x="52" y="484" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  (violates PSD2/CFPB 1033) or skips Nacha WEB Mandate</text>
+  <text x="52" y="502" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">• Consumer files 60-day R10 Unauthorized ACH clawback!</text>
+  <text x="52" y="520" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Gate: OAuth2 App-to-App FAPI + Signed Nacha/VRP Mandate</text>
+
+  <!-- Center Panel: Deterministic A2A Pay-by-Bank & ISO 20022 Control Plane -->
+  <rect x="408" y="122" width="404" height="430" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="408" y="122" width="404" height="38" rx="12" fill="#065f46"/>
+  <text x="428" y="146" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">🛡️ Deterministic A2A Pay-by-Bank Control Plane</text>
+
+  <rect x="426" y="174" width="368" height="78" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="440" y="196" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 1: Ticket-Based Rail Steering (HTTP 403 Gate)</text>
+  <text x="440" y="216" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">If Order &gt;= $1,500: Offer 1% Instant A2A Reward ($5 Fee Cap)</text>
+  <text x="440" y="236" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Saves ~190 bps net margin vs. 2.9% + $0.30 credit card MDR!</text>
+
+  <rect x="426" y="264" width="368" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="440" y="286" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 2: Real-Time Balance &amp; Good-Funds Lock (HTTP 422)</text>
+  <text x="440" y="306" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Priority 1: Irrevocable Push (FedNow RfP / SEPA Inst / Pix)</text>
+  <text x="440" y="324" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Priority 2: Pull ACH + Plaid Signal (Available_Bal &gt;= 1.25x)</text>
+  <text x="440" y="340" fill="#fde68a" font-family="Consolas, monospace" font-size="11">High-risk SKU: Require Guaranteed ACH or hold ship until settled!</text>
+
+  <rect x="426" y="360" width="368" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="440" y="382" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 3: OAuth2 FAPI App2App &amp; ISO 20022 (HTTP 451)</text>
+  <text x="440" y="402" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Zero bank passwords in chat! Redirect to Bank Mobile Biometric</text>
+  <text x="440" y="420" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Bind Nacha WEB / UK VRP / UPI AutoPay Mandate_Hash</text>
+  <text x="440" y="436" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">Embed ISO 20022 RmtInf E2E_Invoice_ID for 100% ERP auto-match!</text>
+
+  <rect x="426" y="456" width="368" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="440" y="478" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Step 4: Zero-NSF Instant A2A Settlement (HTTP 409)</text>
+  <text x="440" y="498" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11.5">• 82% lower processing fee &amp; 0% R01/R10 clawback loss</text>
+  <text x="440" y="518" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">• Net Savings: -44% ($211,200 / Quarter on $480k Pool)</text>
+
+  <!-- Right Panel: 4-Platform Global A2A Pay-by-Bank Matrix -->
+  <rect x="828" y="122" width="348" height="430" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="828" y="122" width="348" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="846" y="146" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">📊 4-Platform Global A2A Matrix</text>
+
+  <rect x="844" y="172" width="316" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="856" y="192" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Stripe Financial Connections + Plaid</text>
+  <text x="856" y="210" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: US/North America B2B &amp; High-AOV Retail</text>
+  <text x="856" y="226" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Instant OAuth bank link + Plaid Signal R01/R10 score</text>
+  <text x="856" y="244" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">Fee: 0.8% capped at $5.00 (official_list_price)</text>
+
+  <rect x="844" y="266" width="316" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="856" y="286" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. Adyen Open Banking / Tink / TrueLayer</text>
+  <text x="856" y="304" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: UK &amp; EU PSD2/PSR Instant Bank Pay</text>
+  <text x="856" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">• SEPA Instant &amp; UK Faster Payments + Sweeping/VRP</text>
+  <text x="856" y="338" fill="#93c5fd" font-family="Consolas, monospace" font-size="10.5">Fee: ~€0.15–€0.50 flat or ~0.3%–0.5% capped</text>
+
+  <rect x="844" y="360" width="316" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="856" y="380" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">3. GoCardless (+ Nordigen Open Banking)</text>
+  <text x="856" y="398" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Recurring B2B SaaS Direct Debit (ACH/Bacs/SEPA)</text>
+  <text x="856" y="414" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Instant Bank Pay + Success+ ML retry orchestration</text>
+  <text x="856" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">Fee: 1% + £0.20 (capped at £4.00 / $5.00)</text>
+
+  <rect x="844" y="454" width="316" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="856" y="474" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">4. J.P. Morgan / Citi Request-for-Pay + Pix/UPI</text>
+  <text x="856" y="492" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Enterprise Treasury FedNow/RTP &amp; LatAm/India</text>
+  <text x="856" y="508" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Irrevocable T+0 ISO 20022 `pain.013` Request-for-Pay</text>
+  <text x="856" y="526" fill="#d8b4fe" font-family="Consolas, monospace" font-size="10.5">Fee: ~$0.045–$0.25 per FedNow/RTP/Pix push</text>
+
+  <!-- Bottom Provenance Banner -->
+  <rect x="24" y="568" width="1152" height="86" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="596" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Deterministic Test &amp; Benchmark Provenance (`AgentA2aPayByBankRound595PolicyInput` · `provenance="synthetic"`, `independently_reproduced=False`)</text>
+  <text x="44" y="618" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">HTTP 200: agent_a2a_round595_200 | HTTP 422: UNSETTLED_ACH_INSTANT_SHIP_R01_NSF_BOUNCE_VETO | HTTP 403: HIGH_TICKET_290BPS_CARD_MDR_UNSTEERED_BLEED_VETO</text>
+  <text x="44" y="638" fill="#6ee7b7" font-family="Consolas, monospace" font-size="12" font-weight="700">HTTP 451: SCREEN_SCRAPING_CREDENTIALS_OR_R10_UNAUTHORIZED_MANDATE_BREACH | HTTP 409: INSTANT_RTP_FEDNOW_GOOD_FUNDS_AND_ISO20022_CONFIRM (-44% / $211.2k)</text>
+</svg>

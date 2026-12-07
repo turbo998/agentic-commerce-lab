@@ -2,12 +2,12 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`713` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`714` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (66 guides)](#platform-grounding)
-- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (82 guides)](#payments-mandates)
+- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (83 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (253 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (155 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (68 guides)](#saas-finops-micropayments)
@@ -92,7 +92,7 @@
 | 66 | **🏆 Omnichannel E-Commerce Hybrid Site Search (`Lexical BM25 × Vector RRF`), Core Size-Curve Availability (`>=50%`) & Return-Adjusted Net-Profit `LTR` Merchandising Guide (`Constructor.io / Bloomreach` vs. `Algolia NeuralSearch` vs. `Coveo for Commerce` vs. `Azure AI Search + Vertex AI Search` · 🏆 1,585th Deterministic Unit Test Major Milestone!), Pre-ANN Negation/Price `Hard Filter AST` + Primary-Unit Category Locks (`0` `$12` Case Pollution) + `BM25 × Vector RRF (k=60)`, Page-1 Top-12 Core Size-Curve Availability (`>=50%`) Gates & Return-Adjusted Retained Net-Profit `LTR` + Server-Side B2B `ACL` Trimming (`-43%` Loss) FAQ** | [English](ecommerce-hybrid-site-search-rrf-profit-ltr-1585th-test-faq.en.md) · [中文](ecommerce-hybrid-site-search-rrf-profit-ltr-1585th-test-faq.md) |
 
 <a id="payments-mandates"></a>
-## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (82 Guides)
+## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (83 Guides)
 
 > Covers Google AP2, Stripe SPT, Visa VIC / TAP, Mastercard Agent Pay, PayPal, UCP/ACP interoperability, decoupled 3DS2, FIDO2/Passkey hardware binding, and payload-hash idempotency.
 
@@ -180,6 +180,7 @@
 | 80 | **🏆 Multi-PSP Payment Orchestration, `ISO 8583` Soft-Decline Smart Cascading & PSP-Agnostic Network-Token Vault Guide (`Spreedly / Basis Theory` vs. `Primer / Gr4vy` vs. `Juspay (Hyperswitch)` vs. `Stripe + Adyen Dual-PSP Direct` · 🏆 1,565th Deterministic Unit Test & 80th Pillar-2 Guide Dual Major Milestone!), PSP-Agnostic `PCI L1` `EMVCo Network Token` Vaults + `Cancel-Before-Cascade` on `HTTP 504` Timeouts, Soft-Decline-Only (`05/51/91/96`) `<150ms` Cascading (`0` Retries on Hard/MAC `04/14/43`) & `8-Digit BIN` Domestic Entity `MID` + US `Durbin` PINless Debit Routing (`-44%` Bleed) FAQ** | [English](multi-psp-payment-orchestration-smart-cascading-1565th-test-faq.en.md) · [中文](multi-psp-payment-orchestration-smart-cascading-1565th-test-faq.md) |
 | 81 | **🏆 Agent Payment & Checkout 5-Protocol Selection & Tiered Human-in-the-Loop (`HITL`) Authorization Boundaries (`Stripe Agent Toolkit (SPT)` vs. `Visa Intelligent Commerce (VIC + TAP)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Corporate Virtual Cards (JIT VCN)` · 🏆 695th Bilingual SA Decision Guide Major Milestone!), Zero-Raw-`PAN` Enclaves + `1-Seller-1-Single-Use Scoped Tokens` (`Merchant_MID + Max_Cents + <=15m TTL`), 3-Tier `HITL` Boundaries (`<$50` Open Mandate / `$50-$500` Host `A2UI` / `>$500` Out-of-Band `W3C FIDO2 SPC` + `>$5k Entra SOD`) & Async Wake-Up `SHA-256 checkout_hash + Quote TTL` Re-Verification (`-43%` Loss) FAQ** | [English](agent-payment-checkout-protocols-hitl-tiered-mandate-695th-guide-faq.en.md) · [中文](agent-payment-checkout-protocols-hitl-tiered-mandate-695th-guide-faq.md) |
 | 82 | **🏆 Consumer `BNPL` & Enterprise `B2B Trade Credit (Net-30/60)` Agent Checkout Orchestration, Anti-Loan-Stacking & `AOV / MDR` Margin Protection Guide (`Klarna / Affirm (via Stripe SPT)` vs. `PayPal Pay Later` vs. `Slope / Hokodo / Balance B2B Net-Terms` vs. `SAP Taulia / TreviPay` · 🏆 Round 589 Milestone!), `Cart_AOV >= $75` + `Weighted_Margin >= 2.2x BNPL_MDR` Gates (Routing Thin-Margin SKUs to Buyer-Paid APR), `T+1 100%` Non-Recourse B2B Factoring + Credit Velocity Mutexes & Corporate `20-Char LEI / CFO Passkey` Mandates + Principal-First Partial-RMA Re-Amortization (`-44%` Loss) FAQ** | [English](bnpl-b2b-trade-credit-agent-checkout-underwriting-round589-faq.en.md) · [中文](bnpl-b2b-trade-credit-agent-checkout-underwriting-round589-faq.md) |
+| 83 | **🏆 Round 595 Major Milestone: Agent Account-to-Account (`A2A / Pay-by-Bank`: US `FedNow / RTP / Plaid Signal`, EU `SEPA Instant / Open Banking PIS`, India `UPI AutoPay`, Brazil `Pix Automático`) vs. Card Rails (`2.9% MDR`) Selection, `ACH R01/R10` Return Defense & `ISO 20022` Auto-Reconciliation Guide (`Stripe Financial Connections + Plaid` vs. `Adyen Open Banking` vs. `GoCardless` vs. `J.P. Morgan RfP` · 🏆 Round 595 Major Milestone!), High-Ticket (`>=$1,500`) `1%` Instant Rebate Steering to `$5`-Capped `A2A`, Irrevocable `FedNow/SEPA Inst` Push Priority + `Plaid Signal Available_Balance >= 1.25x` / `Guaranteed ACH` Locks (`0%` `R01 NSF` Fraud) & Zero Screen-Scraping `FAPI OAuth2 App-to-App` Biometric Mandates + `ISO 20022 RmtInf` Auto-Cash (`-44%` Loss) FAQ** | [English](agent-a2a-pay-by-bank-fednow-sepa-pix-open-banking-round595-faq.en.md) · [中文](agent-a2a-pay-by-bank-fednow-sepa-pix-open-banking-round595-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
 ## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (253 Guides)
