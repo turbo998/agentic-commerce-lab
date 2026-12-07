@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`732` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`733` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (69 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (86 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (258 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (158 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (159 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (70 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (91 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -455,7 +455,7 @@
 | 258 | **🏆 730th Bilingual SA Decision Guide Milestone: OTA Hotel Bedbank Rate-Parity Fencing, Single-Use Check-In Virtual Cards (`VCC`) & Overbooking Relocation Escrow Guide (`Hotelbeds (HBX Group)` vs. `Expedia Partner Solutions (EPS Rapid)` vs. `Sabre SynXis / Amadeus` vs. `WebBeds / RateHawk` · 🏆 730th Bilingual SA Decision Guide Major Milestone!), `GIATA Room ID` Mapping + Opaque `PACKAGE_ONLY` Rate Fencing + `T-48h` Native `PMS HCN` & `1.5km` Relocation Escrow, `[CheckIn-24h, CheckOut+48h]` Native-Currency Exact-Cent `VCC` Locks (`0` Incidental Overcharges / `0` FX Markup) & FTC All-In Resort-Fee Display + `UTC-6h` Cancellation Safety Buffers (`-44%` Bleed) FAQ** | [English](ota-hotel-bedbank-rate-parity-vcc-relocation-730th-guide-faq.en.md) · [中文](ota-hotel-bedbank-rate-parity-vcc-relocation-730th-guide-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (158 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (159 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -619,6 +619,7 @@
 | 156 | **🏆 715th Bilingual SA Decision Guide Milestone: Enterprise B2B Tail-Spend & Spot-Buy Automation, Autonomous `3-Bid RFQ`, Anti-Split-PO Structuring Lock & Ghost-Vendor `COI` Shield Guide (`Fairmarkit` vs. `SAP Ariba Spot Buy + Amazon Business PunchOut` vs. `Coupa Advantage` vs. `Zip Intake-to-Pay / Globality` · 🏆 715th Bilingual SA Decision Guide Major Milestone!), Vector `cXML PunchOut` Catalog Redirects + Rolling `14-Day` Cumulative `CostCenter + Vendor/UNSPSC` Anti-Split-PO Locks, Autonomous `>=3-Bid RFQ` on Non-Catalog Spend `>=$1k` + `Master Vendor MoR / JIT VCN` Settlement (`0` `$1,400` ERP `VMF` Bloat) & `Workday HR ↔ Vendor UBO` Graph Cross-Hashing (`-43%` Loss) FAQ** | [English](b2b-tail-spend-spot-buy-rfq-split-po-715th-guide-faq.en.md) · [中文](b2b-tail-spend-spot-buy-rfq-split-po-715th-guide-faq.md) |
 | 157 | **🏆 720th Bilingual SA Decision Guide Milestone: Enterprise B2B Distributor Tiered Rebates, `Ship-and-Debit (EDI 844 / 849)` & Inventory `Price Protection FIFO Escrow` Guide (`Enable` vs. `SAP S/4HANA Settlement Management (Vistex)` vs. `Flintfox` vs. `Model N / Salesforce Rebate Management` · 🏆 720th Bilingual SA Decision Guide Major Milestone!), Progressive Marginal Brackets + `EDI 867 POS Sell-Through` `45-Day` Post-RMA Vesting (`0%` Cliff Stuffing Gaming), Actual-Lot Invoice `WAC` `EDI 844` Adjudication + Serial-Level Volume-Rebate Mutex (`0%` Double-Dipping) & Continuous `60-Day FIFO` Price-Protection Ledgers + `AR Credit Memo` Offsets (`-43%` Leakage) FAQ** | [English](b2b-channel-rebates-ship-and-debit-price-protection-720th-guide-faq.en.md) · [中文](b2b-channel-rebates-ship-and-debit-price-protection-720th-guide-faq.md) |
 | 158 | **🏆 Round 610 Major Milestone: Enterprise B2B Supply-Chain Finance (`Reverse Factoring vs. Dynamic Discounting`), `MLETR / DCSA 3.0 Electronic Bill of Lading (eBL)`, `eUCP 2.0` Presentation & Anti-Double-Pledge Invoice Registry Guide (`SAP Taulia` vs. `C2FO` vs. `PrimeRevenue / Kyriba` vs. `WaveBL / Bolero eBL` · 🏆 Round 610 Major Milestone!), `<60s` `DCSA 3.0 eBL` Title Endorsement (`$0` Port Demurrage) + Pre-Presentation `eUCP 2.0` AST Checks, `Implied_APR >= Treasury_Hurdle_APR` Dynamic Discount vs. Multi-Bank Reverse Factoring Routers & Post-`3-Way-Match IPU` Minting + Federated Invoice Lien Hash Locks + `ASC 405-20` Guards (`-43%` Bleed) FAQ** | [English](b2b-supply-chain-finance-reverse-factoring-ebl-round610-faq.en.md) · [中文](b2b-supply-chain-finance-reverse-factoring-ebl-round610-faq.md) |
+| 159 | **Enterprise B2B Supplier Onboarding & Vendor Master Governance, Anti-BEC Bank-Account Change Shield, `OFAC 50% Rule` Beneficial Ownership (`UBO`) Screening & `IRS TIN / W-9` Tax Withholding Guide (`Coupa + NSKnox` vs. `SAP Ariba SLP` vs. `Graphite Connect / HICX` vs. `Trustpair + LSEG GIACT + ONESOURCE`), Zero-Email Portal `FIDO2` Bank Edits + Old-Account Micro-Challenges + Live `Trustpair / GIACT / SWIFT` Bank-to-TIN Ownership Match + `72h` Cooling Locks, Global Unique `(Country, TIN, LEI)` Golden Vendor Master + `SOX SOD` Separation & Recursive `OFAC 50%` UBO Graph Traversal + Live `IRS TIN` Matching (`-44%` Bleed) FAQ** | [English](b2b-supplier-onboarding-bec-bank-shield-ofac-ubo-round614-faq.en.md) · [中文](b2b-supplier-onboarding-bec-bank-shield-ofac-ubo-round614-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (70 Guides)

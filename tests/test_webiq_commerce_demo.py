@@ -50198,6 +50198,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_supplier_onboarding_round614_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bSupplierOnboardingRound614PolicyInput,
+            evaluate_b2b_supplier_onboarding_round614_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "vendor_onboard_r614_200",
+        )
+
+        bec = evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput(
+                bec_email_bank_change_or_iban_ownership_veto=True
+            )
+        )
+        self.assertEqual(bec["status_code"], 422)
+        self.assertEqual(
+            bec["decision"],
+            "BEC_EMAIL_BANK_CHANGE_OR_IBAN_OWNERSHIP_VETO",
+        )
+
+        sod = evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput(
+                duplicate_vendor_master_or_sox_sod_veto=True
+            )
+        )
+        self.assertEqual(sod["status_code"], 403)
+        self.assertEqual(
+            sod["decision"],
+            "DUPLICATE_VENDOR_MASTER_OR_SOX_SOD_VETO",
+        )
+
+        ubo = evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput(
+                ofac_50pct_ubo_sanctions_or_irs_tin_breach=True
+            )
+        )
+        self.assertEqual(ubo["status_code"], 451)
+        self.assertEqual(
+            ubo["decision"],
+            "OFAC_50PCT_UBO_SANCTIONS_OR_IRS_TIN_BREACH",
+        )
+
+        optim = evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput(
+                quarterly_bec_wire_fraud_duplicate_vendor_and_tin_penalty_pool_usd=510000.0,
+                bec_bank_shield_golden_vendor_and_ubo_tin_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 224400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_supplier_onboarding_round614_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-supplier-onboarding-round614-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -57224,6 +57224,82 @@ def evaluate_retail_media_sponsored_agent_1610th_test_policy(
 
 
 @dataclass(frozen=True)
+class B2bSupplierOnboardingRound614PolicyInput:
+    quarterly_bec_wire_fraud_duplicate_vendor_and_tin_penalty_pool_usd: float = 510000.0
+    bec_email_bank_change_or_iban_ownership_veto: bool = False
+    duplicate_vendor_master_or_sox_sod_veto: bool = False
+    ofac_50pct_ubo_sanctions_or_irs_tin_breach: bool = False
+    bec_bank_shield_golden_vendor_and_ubo_tin_ready: bool = False
+
+
+def evaluate_b2b_supplier_onboarding_round614_policy(
+    policy_input: B2bSupplierOnboardingRound614PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_bec_wire_fraud_duplicate_vendor_and_tin_penalty_pool_usd
+        ),
+    )
+    if policy_input.ofac_50pct_ubo_sanctions_or_irs_tin_breach:
+        return {
+            "status_code": 451,
+            "decision": "OFAC_50PCT_UBO_SANCTIONS_OR_IRS_TIN_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.duplicate_vendor_master_or_sox_sod_veto:
+        return {
+            "status_code": 403,
+            "decision": "DUPLICATE_VENDOR_MASTER_OR_SOX_SOD_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.bec_email_bank_change_or_iban_ownership_veto:
+        return {
+            "status_code": 422,
+            "decision": "BEC_EMAIL_BANK_CHANGE_OR_IBAN_OWNERSHIP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.bec_bank_shield_golden_vendor_and_ubo_tin_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "BEC_BANK_SHIELD_GOLDEN_VENDOR_AND_UBO_TIN_CONFIRM",
+            "mandate_token": "vendor_onboard_r614_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_SUPPLIER_ONBOARDING_AUTHORIZED",
+        "mandate_token": "vendor_onboard_r614_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -83686,6 +83762,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_supplier_onboarding_round614_guard = {
+        "authorized_200": evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput()
+        ),
+        "bec_or_iban_422": evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput(
+                bec_email_bank_change_or_iban_ownership_veto=True
+            )
+        ),
+        "dup_vendor_or_sod_403": evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput(
+                duplicate_vendor_master_or_sox_sod_veto=True
+            )
+        ),
+        "ofac_ubo_or_tin_451": evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput(
+                ofac_50pct_ubo_sanctions_or_irs_tin_breach=True
+            )
+        ),
+        "b2b_supplier_onboarding_round614_409": evaluate_b2b_supplier_onboarding_round614_policy(
+            B2bSupplierOnboardingRound614PolicyInput(
+                bec_bank_shield_golden_vendor_and_ubo_tin_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -84428,6 +84530,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "ota_hotel_bedbank_730th_guide_guard": ota_hotel_bedbank_730th_guide_guard,
         "passkey_biometric_checkout_505th_sandbox_guard": passkey_biometric_checkout_505th_sandbox_guard,
         "retail_media_sponsored_agent_1610th_test_guard": retail_media_sponsored_agent_1610th_test_guard,
+        "b2b_supplier_onboarding_round614_guard": b2b_supplier_onboarding_round614_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -123211,6 +123314,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rmn1610-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 RELEVANCE_FLOOR_SIVT_SHIELD_AND_FTC_SPONSORED_CONFIRM · Mandate: rmn_sponsored_1610_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-supplier-onboarding-round614-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">企业 B2B 供应商主数据准入 (Supplier Onboarding &amp; Vendor Master)、防商业邮件诈骗改银行卡 (Anti-BEC Bank Change Shield)、OFAC 50% 股权穿透与 IRS TIN 税务预扣沙盒 (Trustpair/NSKnox vs. SAP Ariba SLP vs. Graphite vs. GIACT/Sayari)</div>
+            <div class="finops-sub">针对黑客发伪造 PDF 银行变更函骗走 $850k 货款、同一供应商跨分子公司重复建档导致同一张发票付两次钱或建档人自批付款、以及隐蔽多层股权受制裁与 W-9 税号失真，执行零邮件改卡与银行底账税号匹配锁 (HTTP 422)、LEI/TIN 黄金主数据与 SOX 职责分离锁 (HTTP 403) 及 OFAC 50% UBO 穿透与 IRS TIN 预扣锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="vmd614-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度商业邮件诈骗 (BEC) 伪造改银行卡骗汇、供应商重复建档双倍付款、SOX 职责分离违约与 OFAC/IRS B-Notice 罚款风险池 (USD)</span>
+            <input type="number" id="vmd614-gross-input" value="510000" min="0" step="10000" oninput="recalcB2bSupplierOnboardingRound614Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 零邮件改卡、旧账户挑战与银行底账税号 (Trustpair/GIACT) 门禁</span>
+            <select id="vmd614-bec-select" onchange="recalcB2bSupplierOnboardingRound614Sandbox()">
+              <option value="enforced" selected>强制：拒收邮件 PDF 改卡，门户 FIDO2 + 旧账户验证 + 银行开户税号===ERP 税号 + 72h 冷却</option>
+              <option value="breach">阻断：凭邮件/PDF 公函修改银行账号或新 IBAN 底层开户人税号不匹配 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 20位 LEI / TIN 全局黄金主数据去重与 SOX 职责分离 (SOD) 门禁</span>
+            <select id="vmd614-sod-select" onchange="recalcB2bSupplierOnboardingRound614Sandbox()">
+              <option value="enforced" selected>强制：按 LEI/TIN 全局唯一建档防重付 + 建档人与付款审批人互斥 + 保单 COI 在期</option>
+              <option value="breach">否决：同一供应商在 SAP LFA1 重复建档双倍付款或建档人自批采购付款 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. OFAC 50% 受益所有人 (UBO) 穿透与 IRS TIN 实时税务预扣门禁</span>
+            <select id="vmd614-ubo-select" onchange="recalcB2bSupplierOnboardingRound614Sandbox()">
+              <option value="enforced" selected>强制：递归穿透多层股东 SDN 合计&lt;50% + IRS e-Services 实时验真 W-9/W-8</option>
+              <option value="breach">拦截：多层离岸空壳受制裁股东合计持股&gt;=50% 或税号失真未扣 24% 预扣税 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 银行税号主权核验、黄金供应商档案与付款批 T-0 复筛模式</span>
+            <select id="vmd614-opt-select" onchange="recalcB2bSupplierOnboardingRound614Sandbox()">
+              <option value="enabled" selected>开启：Trustpair/GIACT 核验 + 黄金主数据 + UBO 穿透 (-44% 欺诈与重付损耗)</option>
+              <option value="baseline">关闭：传统邮件工单改卡、各分子公司独立建档与静态 PDF 审信基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 BEC 电汇诈骗、重复付款与税务罚金敞口</div>
+            <div class="finops-kpi-val" id="vmd614-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净银行主权核验与 UBO 筛查成本</div>
+            <div class="finops-kpi-val" id="vmd614-net-kpi">$285,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回 BEC 被骗货款、重复付款与 IRS 罚款</div>
+            <div class="finops-kpi-val" id="vmd614-savings-kpi" style="color:#6ee7b7;">$224,400</div>
+          </div>
+        </div>
+        <div id="vmd614-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 BEC_BANK_SHIELD_GOLDEN_VENDOR_AND_UBO_TIN_CONFIRM · Mandate: vendor_onboard_r614_optim_409
         </div>
       </div>
 
@@ -172234,6 +172398,79 @@ function recalcRetailMediaSponsoredAgent1610thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_MEDIA_SPONSORED_AGENT_AUTHORIZED · Mandate: rmn_sponsored_1610_200';
+}}
+
+function recalcB2bSupplierOnboardingRound614Sandbox() {{
+  const grossInput = document.getElementById('vmd614-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const becGate = document.getElementById('vmd614-bec-select').value;
+  const sodGate = document.getElementById('vmd614-sod-select').value;
+  const uboGate = document.getElementById('vmd614-ubo-select').value;
+  const optMode = document.getElementById('vmd614-opt-select').value;
+
+  const grossKpi = document.getElementById('vmd614-gross-kpi');
+  const netKpi = document.getElementById('vmd614-net-kpi');
+  const savingsKpi = document.getElementById('vmd614-savings-kpi');
+  const statusKpi = document.getElementById('vmd614-status-kpi');
+  const banner = document.getElementById('vmd614-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (uboGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 OFAC_50PCT_UBO_SANCTIONS_OR_IRS_TIN_BREACH · Mandate: null';
+    return;
+  }}
+  if (sodGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 DUPLICATE_VENDOR_MASTER_OR_SOX_SOD_VETO · Mandate: null';
+    return;
+  }}
+  if (becGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 BEC_EMAIL_BANK_CHANGE_OR_IBAN_OWNERSHIP_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 BEC_BANK_SHIELD_GOLDEN_VENDOR_AND_UBO_TIN_CONFIRM · Mandate: vendor_onboard_r614_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_SUPPLIER_ONBOARDING_AUTHORIZED · Mandate: vendor_onboard_r614_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
