@@ -55856,6 +55856,82 @@ def evaluate_agent_a2a_pay_by_bank_round595_policy(
 
 
 @dataclass(frozen=True)
+class B2bTailSpendSpotBuy715thGuidePolicyInput:
+    quarterly_maverick_overpay_vmf_bloat_and_ghost_vendor_pool_usd: float = 460000.0
+    split_po_approval_evasion_or_off_contract_maverick_pr_veto: bool = False
+    single_bid_overpricing_or_vmf_onboarding_bloat_veto: bool = False
+    employee_vendor_coi_ghost_shell_company_breach: bool = False
+    rolling_14d_cap_3bid_rfq_and_master_mor_ready: bool = False
+
+
+def evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+    policy_input: B2bTailSpendSpotBuy715thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_maverick_overpay_vmf_bloat_and_ghost_vendor_pool_usd
+        ),
+    )
+    if policy_input.employee_vendor_coi_ghost_shell_company_breach:
+        return {
+            "status_code": 451,
+            "decision": "EMPLOYEE_VENDOR_COI_GHOST_SHELL_COMPANY_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.single_bid_overpricing_or_vmf_onboarding_bloat_veto:
+        return {
+            "status_code": 403,
+            "decision": "SINGLE_BID_OVERPRICING_OR_VMF_ONBOARDING_BLOAT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.split_po_approval_evasion_or_off_contract_maverick_pr_veto:
+        return {
+            "status_code": 422,
+            "decision": "SPLIT_PO_APPROVAL_EVASION_OR_OFF_CONTRACT_MAVERICK_PR_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.rolling_14d_cap_3bid_rfq_and_master_mor_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ROLLING_14D_CAP_3BID_RFQ_AND_MASTER_MOR_CONFIRM",
+            "mandate_token": "b2b_tail_715th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_TAIL_SPEND_AND_SPOT_BUY_AUTHORIZED",
+        "mandate_token": "b2b_tail_715th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -81850,6 +81926,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_tail_spend_spot_buy_715th_guide_guard = {
+        "authorized_200": evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput()
+        ),
+        "split_po_or_maverick_422": evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput(
+                split_po_approval_evasion_or_off_contract_maverick_pr_veto=True
+            )
+        ),
+        "single_bid_or_vmf_403": evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput(
+                single_bid_overpricing_or_vmf_onboarding_bloat_veto=True
+            )
+        ),
+        "ghost_vendor_coi_451": evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput(
+                employee_vendor_coi_ghost_shell_company_breach=True
+            )
+        ),
+        "b2b_tail_spend_spot_buy_715th_guide_409": evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput(
+                rolling_14d_cap_3bid_rfq_and_master_mor_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -82574,6 +82676,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "corporate_te_expense_1590th_test_guard": corporate_te_expense_1590th_test_guard,
         "retail_promo_loyalty_round594_guard": retail_promo_loyalty_round594_guard,
         "agent_a2a_pay_by_bank_round595_guard": agent_a2a_pay_by_bank_round595_guard,
+        "b2b_tail_spend_spot_buy_715th_guide_guard": b2b_tail_spend_spot_buy_715th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -120259,6 +120362,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="a2a595-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 INSTANT_RTP_FEDNOW_GOOD_FUNDS_AND_ISO20022_CONFIRM · Mandate: agent_a2a_round595_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-tail-spend-spot-buy-715th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 715 篇双语指南里程碑：企业 B2B 尾料与非目录零星采购 (Tail Spend &amp; Spot Buy)、自动三家询比价 (3-Bid RFQ)、防拆单逃避审批与幽灵供应商反洗钱沙盒 (Fairmarkit vs. SAP Ariba + Amazon PunchOut vs. Coupa vs. Zip · 🏆 第 715 篇重大里程碑！)</div>
+            <div class="finops-sub">针对把 $28,500 采购拆成 3笔 $9,500 逃避 $10k VP 审批与放着 65折目录不买手写野采、单一熟人供应商溢价 40% 独采且为 $600 一次性采购花 $1,400 在 SAP 建档 VMF、以及员工自建空壳幽灵公司套现，执行 14天滚动防拆单锁 (HTTP 422)、自动三家比价与 Master MoR 免建档锁 (HTTP 403) 及 HR↔供应商利益冲突图谱锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="tls715-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度拆单绕过审批与手写野采溢价、单一熟人供应商高价独采与一次性供应商 $1,400/家 VMF 建档浪费、以及内鬼关联幽灵商洗钱风险池 (USD)</span>
+            <input type="number" id="tls715-gross-input" value="460000" min="0" step="10000" oninput="recalcB2bTailSpendSpotBuy715thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 14天滚动累计防拆单锁与 cXML PunchOut 协议目录重定向门禁</span>
+            <select id="tls715-spl-select" onchange="recalcB2bTailSpendSpotBuy715thGuideSandbox()">
+              <option value="enforced" selected>强制：14天同部门+同供应商/品类累计&gt;=$10k 升 VP，手写单重定向 65折目录</option>
+              <option value="breach">阻断：$28.5k 拆成 3张 $9.5k 小单秒过或绕过 65折年框目录手写全价野采 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. &gt;=$1,000 自动三家询比价 (3-Bid RFQ) 与 Master MoR 免建档门禁</span>
+            <select id="tls715-rfq-select" onchange="recalcB2bTailSpendSpotBuy715thGuideSandbox()">
+              <option value="enforced" selected>强制：&gt;=$1k 非标单自动并发询 &gt;=3家竞标，一次性供应商走 Master MoR 免建档</option>
+              <option value="breach">否决：$8.5k 单一熟人供应商溢价直采或为 $600 小单花 $1,400 建 SAP VMF (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. Workday HR ↔ 供应商 UBO 关联图谱碰撞与空壳幽灵商拦截门禁</span>
+            <select id="tls715-coi-select" onchange="recalcB2bTailSpendSpotBuy715thGuideSandbox()">
+              <option value="enforced" selected>强制：交叉碰撞 HR 员工地址/电话/银行卡与供应商法人，拦截 &lt;90天空壳公司</option>
+              <option value="breach">拦截：内鬼员工用亲属地址电话注册空壳工作室套取多笔 $4,800 咨询费 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 目录智能导流、自主三家发标与单一主代采商 (Master MoR) 协同模式</span>
+            <select id="tls715-opt-select" onchange="recalcB2bTailSpendSpotBuy715thGuideSandbox()">
+              <option value="enabled" selected>开启：14天防拆单 + 自动三家比价 + Master MoR 免建档 (-43% 尾料溢价与建档费)</option>
+              <option value="baseline">关闭：静态单笔审批、业务员指定单标直采与逐家 ERP 建档基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理拆单野采、单标溢价与 VMF 建档浪费敞口</div>
+            <div class="finops-kpi-val" id="tls715-gross-kpi">$460,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净合规尾料采购与寻源平台成本</div>
+            <div class="finops-kpi-val" id="tls715-net-kpi">$262,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净节省自动竞标差价、免建档费与防内鬼资金</div>
+            <div class="finops-kpi-val" id="tls715-savings-kpi" style="color:#6ee7b7;">$197,800</div>
+          </div>
+        </div>
+        <div id="tls715-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ROLLING_14D_CAP_3BID_RFQ_AND_MASTER_MOR_CONFIRM · Mandate: b2b_tail_715th_optim_409
         </div>
       </div>
 
@@ -168041,6 +168205,79 @@ function recalcAgentA2aPayByBankRound595Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENT_A2A_PAY_BY_BANK_AUTHORIZED · Mandate: agent_a2a_round595_200';
+}}
+
+function recalcB2bTailSpendSpotBuy715thGuideSandbox() {{
+  const grossInput = document.getElementById('tls715-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '460000'));
+  const splGate = document.getElementById('tls715-spl-select').value;
+  const rfqGate = document.getElementById('tls715-rfq-select').value;
+  const coiGate = document.getElementById('tls715-coi-select').value;
+  const optMode = document.getElementById('tls715-opt-select').value;
+
+  const grossKpi = document.getElementById('tls715-gross-kpi');
+  const netKpi = document.getElementById('tls715-net-kpi');
+  const savingsKpi = document.getElementById('tls715-savings-kpi');
+  const statusKpi = document.getElementById('tls715-status-kpi');
+  const banner = document.getElementById('tls715-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (coiGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 EMPLOYEE_VENDOR_COI_GHOST_SHELL_COMPANY_BREACH · Mandate: null';
+    return;
+  }}
+  if (rfqGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SINGLE_BID_OVERPRICING_OR_VMF_ONBOARDING_BLOAT_VETO · Mandate: null';
+    return;
+  }}
+  if (splGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SPLIT_PO_APPROVAL_EVASION_OR_OFF_CONTRACT_MAVERICK_PR_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ROLLING_14D_CAP_3BID_RFQ_AND_MASTER_MOR_CONFIRM · Mandate: b2b_tail_715th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_TAIL_SPEND_AND_SPOT_BUY_AUTHORIZED · Mandate: b2b_tail_715th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

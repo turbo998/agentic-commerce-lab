@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1039" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b14"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="accent1039" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1039)"/>
+  <rect x="24" y="20" width="1152" height="84" rx="14" fill="#0f172a" stroke="url(#accent1039)" stroke-width="2.5"/>
+  <text x="48" y="54" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="800">🏆 715TH GUIDE MILESTONE: B2B TAIL-SPEND SPOT BUY, 3-BID RFQ &amp; ANTI-SPLIT-PO EVASION</text>
+  <text x="48" y="84" fill="#6ee7b7" font-family="Consolas, monospace" font-size="13.5" font-weight="600">Round 596 · Guide #715 · SVG #1,039 · Sandbox #489 · Test #1,593 · Fairmarkit vs. SAP Ariba + Amazon PunchOut vs. Coupa vs. Zip</text>
+
+  <!-- Left Panel: 3 Fatal B2B Tail-Spend & Spot-Buy Failure Modes -->
+  <rect x="24" y="122" width="368" height="430" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="24" y="122" width="368" height="38" rx="12" fill="#7f1d1d"/>
+  <text x="42" y="146" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">❌ 3 Fatal B2B Tail-Spend &amp; Spot-Buy Traps</text>
+
+  <rect x="40" y="174" width="336" height="112" rx="8" fill="#1f2937" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Split-PO Structuring / Evasion (HTTP 422)</text>
+  <text x="52" y="218" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Requester splits a $28,500 consulting/hardware buy into</text>
+  <text x="52" y="236" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  3 sequential $9,500 Spot-Buy POs to bypass $10k VP sign</text>
+  <text x="52" y="254" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Or uses free-text PR to bypass 35%-off catalog contract!</text>
+  <text x="52" y="272" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">Gate: 14-Day Rolling Cumulative Window + Catalog Redirect</text>
+
+  <rect x="40" y="298" width="336" height="112" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="52" y="320" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. Single-Bid Maverick Overpricing (HTTP 403)</text>
+  <text x="52" y="342" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buyer awards $8,000 non-catalog spot buy to a single</text>
+  <text x="52" y="360" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  favored vendor at 40% markup without competitive bids</text>
+  <text x="52" y="378" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Onboarding 1-time vendor in SAP costs $1,400 VMF overhead</text>
+  <text x="52" y="396" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Gate: Autonomous 3-Bid RFQ + Master Vendor MoR Settlement</text>
+
+  <rect x="40" y="422" width="336" height="114" rx="8" fill="#1f2937" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="52" y="444" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. Employee Shell-Vendor Self-Dealing (HTTP 451)</text>
+  <text x="52" y="466" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Rogue employee registers a Delaware LLC sharing home</text>
+  <text x="52" y="484" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  address/phone/bank routing in Workday &amp; submits $9k POs</text>
+  <text x="52" y="502" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">• Classic ghost-vendor embezzlement in tail-spend blindspot</text>
+  <text x="52" y="520" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Gate: HR-to-Vendor Graph COI Cross-Check + LEI/OFAC Lock</text>
+
+  <!-- Center Panel: Deterministic Tail-Spend & 3-Bid RFQ Control Plane -->
+  <rect x="408" y="122" width="404" height="430" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="408" y="122" width="404" height="38" rx="12" fill="#065f46"/>
+  <text x="428" y="146" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">🛡️ Deterministic Tail-Spend &amp; 3-Bid RFQ Plane</text>
+
+  <rect x="426" y="174" width="368" height="78" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="440" y="196" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 1: Catalog Intercept &amp; 14d Split Lock (HTTP 422)</text>
+  <text x="440" y="216" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Vector match free-text PR -&gt; Redirect to 35%-off Catalog SKU</text>
+  <text x="440" y="236" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Sum(14d_CostCenter_Vendor_Spend) &gt;= $10k -&gt; Escalate to VP!</text>
+
+  <rect x="426" y="264" width="368" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="440" y="286" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 2: Autonomous 3-Bid RFQ &amp; Master MoR (HTTP 403)</text>
+  <text x="440" y="306" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">For $1k–$50k non-catalog: Auto-solicit &gt;=3 qualified bids</text>
+  <text x="440" y="324" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Settle 1-time tail vendors via Master MoR / Single-Use VCN</text>
+  <text x="440" y="340" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Zero $1,400 ERP Vendor Master File (VMF) bloat!</text>
+
+  <rect x="426" y="360" width="368" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="440" y="382" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 3: HR-to-Vendor COI &amp; Ghost Shield (HTTP 451)</text>
+  <text x="440" y="402" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Cross-hash Workday HR (Address / Phone / Bank / SSN-TIN)</text>
+  <text x="440" y="420" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">against Vendor Beneficial Owner (UBO) + 20-Char LEI</text>
+  <text x="440" y="436" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">Blocks newly incorporated (&lt;90d) shell LLC self-dealing!</text>
+
+  <rect x="426" y="456" width="368" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="440" y="478" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Step 4: Governed Zero-Touch Tail Procurement (HTTP 409)</text>
+  <text x="440" y="498" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11.5">• 14.5% competitive bid savings &amp; 0% VMF onboarding bloat</text>
+  <text x="440" y="518" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">• Net Savings: -43% ($197,800 / Quarter on $460k Pool)</text>
+
+  <!-- Right Panel: 4-Platform B2B Tail-Spend & Intake Matrix -->
+  <rect x="828" y="122" width="348" height="430" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="828" y="122" width="348" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="846" y="146" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">📊 4-Platform B2B Tail-Spend Matrix</text>
+
+  <rect x="844" y="172" width="316" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="856" y="192" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Fairmarkit (Autonomous Tail RFQ)</text>
+  <text x="856" y="210" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Automated 3-Bid RFQ on $1k–$100k Spot Buys</text>
+  <text x="856" y="226" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• AI supplier matching + Fairmarkit Pay Master MoR</text>
+  <text x="856" y="244" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">Tier: Enterprise Annual Subscription (~$100k+/yr)</text>
+
+  <rect x="844" y="266" width="316" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="856" y="286" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. SAP Ariba Spot Buy + Amazon Business</text>
+  <text x="856" y="304" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Global SAP S/4HANA &amp; cXML Level-2 PunchOut</text>
+  <text x="856" y="320" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Guided Buying catalog redirect + consolidated invoicing</text>
+  <text x="856" y="338" fill="#93c5fd" font-family="Consolas, monospace" font-size="10.5">Tier: Ariba Subscription + Amazon Business Prime</text>
+
+  <rect x="844" y="360" width="316" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="856" y="380" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">3. Coupa Advantage &amp; Sourcing</text>
+  <text x="856" y="398" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Pre-Negotiated Group GPO Discounts &amp; VCN Pay</text>
+  <text x="856" y="414" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Community Intelligence price benchmark + Coupa Pay VCN</text>
+  <text x="856" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">Tier: Spend-Volume SaaS Tier</text>
+
+  <rect x="844" y="454" width="316" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="856" y="474" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">4. Zip Intake-to-Pay / Globality</text>
+  <text x="856" y="492" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: AI Conversational Intake &amp; IT/Marketing Services</text>
+  <text x="856" y="508" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Parallel Security/Legal/Finance approval &amp; SOW scoping</text>
+  <text x="856" y="526" fill="#d8b4fe" font-family="Consolas, monospace" font-size="10.5">Tier: Enterprise Intake-to-Pay License</text>
+
+  <!-- Bottom Provenance Banner -->
+  <rect x="24" y="568" width="1152" height="86" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="596" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Deterministic Test &amp; Benchmark Provenance (`B2bTailSpendSpotBuy715thGuidePolicyInput` · `provenance="synthetic"`, `independently_reproduced=False`)</text>
+  <text x="44" y="618" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">HTTP 200: b2b_tail_715th_200 | HTTP 422: SPLIT_PO_APPROVAL_EVASION_OR_OFF_CONTRACT_MAVERICK_PR_VETO | HTTP 403: SINGLE_BID_OVERPRICING_OR_VMF_ONBOARDING_BLOAT_VETO</text>
+  <text x="44" y="638" fill="#6ee7b7" font-family="Consolas, monospace" font-size="12" font-weight="700">HTTP 451: EMPLOYEE_VENDOR_COI_GHOST_SHELL_COMPANY_BREACH | HTTP 409: ROLLING_14D_CAP_3BID_RFQ_AND_MASTER_MOR_CONFIRM (-43% / $197.8k)</text>
+</svg>

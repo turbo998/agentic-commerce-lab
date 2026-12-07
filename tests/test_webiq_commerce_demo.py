@@ -48974,6 +48974,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_tail_spend_spot_buy_715th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bTailSpendSpotBuy715thGuidePolicyInput,
+            evaluate_b2b_tail_spend_spot_buy_715th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_tail_715th_200",
+        )
+
+        spl = evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput(
+                split_po_approval_evasion_or_off_contract_maverick_pr_veto=True
+            )
+        )
+        self.assertEqual(spl["status_code"], 422)
+        self.assertEqual(
+            spl["decision"],
+            "SPLIT_PO_APPROVAL_EVASION_OR_OFF_CONTRACT_MAVERICK_PR_VETO",
+        )
+
+        rfq = evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput(
+                single_bid_overpricing_or_vmf_onboarding_bloat_veto=True
+            )
+        )
+        self.assertEqual(rfq["status_code"], 403)
+        self.assertEqual(
+            rfq["decision"],
+            "SINGLE_BID_OVERPRICING_OR_VMF_ONBOARDING_BLOAT_VETO",
+        )
+
+        coi = evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput(
+                employee_vendor_coi_ghost_shell_company_breach=True
+            )
+        )
+        self.assertEqual(coi["status_code"], 451)
+        self.assertEqual(
+            coi["decision"],
+            "EMPLOYEE_VENDOR_COI_GHOST_SHELL_COMPANY_BREACH",
+        )
+
+        optim = evaluate_b2b_tail_spend_spot_buy_715th_guide_policy(
+            B2bTailSpendSpotBuy715thGuidePolicyInput(
+                quarterly_maverick_overpay_vmf_bloat_and_ghost_vendor_pool_usd=460000.0,
+                rolling_14d_cap_3bid_rfq_and_master_mor_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 262200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_tail_spend_spot_buy_715th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-tail-spend-spot-buy-715th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
