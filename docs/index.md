@@ -2,7 +2,7 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`715` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`716` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
@@ -11,7 +11,7 @@
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（253 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（156 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（68 篇）](#saas-finops-micropayments)
-- [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（89 篇）](#tax-fx-privacy-disputes)
+- [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（90 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
 - [八、深度架构专题与行业趋势研究（`docs/research/`）](#deep-dive-research)
 
@@ -684,7 +684,7 @@
 | 68 | **🏆 全库第 710 篇双语决策指南里程碑：订阅制 SaaS 产品驱动销售（`Product-Led Sales, PLS`）扩容编排、席位合并共期折算（`Co-Terming Proration`）与自助升企业协议（`Self-Serve-to-ELA Cutover`）防双扣 Agent 选型对比（`Pocus / Endgame + Salesforce` vs. `HubSpot Breeze + Stripe Billing` vs. `Gainsight PX/CS + Zuora` vs. `Amplitude + Chargebee` · 🏆 全库第 710 篇双语指南重大里程碑！）、按验证企业域名与 `20位 LEI` 归集散落影子 IT 工作区并强制对齐主合同到期日执行秒级共期折算、自助转企业 `ELA` 同一事务原子关停全部存量部门信用卡并将未使用预付净值 `100%` 冲抵首张对公发票防双重扣款及给予 `14天 True-Up` 席位审计宽限期（期间剔除误邀访客 `$0` 扣费）净省 43% Agent 架构选型 FAQ** | [中文](saas-pls-expansion-coterming-self-serve-to-ela-cutover-710th-guide-faq.md) · [English](saas-pls-expansion-coterming-self-serve-to-ela-cutover-710th-guide-faq.en.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（89 篇）
+## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（90 篇）
 
 > 聚焦 Merchant of Record（MoR）选型、跨境 HS 编码完税价（DDP）与 VAT/Sales Tax 合规、实时锁汇与 ISO 20022 多币种净额轧差、PCI-DSS v4.0.1 / GDPR 加密粉碎，以及 Visa CE 3.0 / VAMP 友好欺诈抗辩证据链。
 
@@ -779,6 +779,7 @@
 | 87 | **🏆 零售电商与金融支付智能拒付抗辩（`Chargeback Representment`）、`Visa Compelling Evidence 3.0 (CE 3.0)` 历史双单取证与预拒付拦截（`Verifi RDR / Mastercard Ethoca`）Agent 选型对比（`Chargeflow / Justt` vs. `Signifyd / Riskified` vs. `Stripe Radar + RDR` vs. `Adyen RevenueProtect` · 🏆 全库第 1,580 项确定性单元测试重大里程碑！）、收到预拒付告警 `<100ms` 同步将商城 `OMS` 可退金额置为 `$0` 并召回在途快递防“银行+客服”`200%` 双倍退款、针对 `Visa 10.4` 友好欺诈自动检索 `120–365天` 前 2笔无争议历史单并核验必含 `IP/Device_ID` 的 `2-of-4` 结构化指纹将胜诉率拉升至 `86.4%` 及严守抗辩 `Net-EV >= $10` 与 `Visa VAMP 0.70% (70 bps)` 动态 `RDR` 泄洪阀净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-chargeback-visa-ce30-rdr-ethoca-1580th-test-faq.md) · [English](ecommerce-chargeback-visa-ce30-rdr-ethoca-1580th-test-faq.en.md) |
 | 88 | **🏆 跨境电商与全球 SaaS 名义商户（`Merchant of Record, MoR`：`Global-e / Zonos` & `Paddle / FastSpring`）vs. 自建直连收单（`Seller of Record, SoR`：`Stripe / Adyen + Avalara / Anrok`）双轨选型、`Guaranteed DDP` 完税锁价与 `Like-for-Like vIBAN` 原币对冲架构指南（🏆 全库第 1,030 张架构 SVG 与第 480 个策略沙盒双重重大里程碑！）、物理禁发未完税 `DDU` 强制按 `10位 HTSUS/TARIC + 原产国 CoO` 锁定结账完税 `Guaranteed DDP` 且欧盟 `IOSS (<=€150)` 的 `H7` 报关单强制填报折后实付净值、开通多币种 `Like-for-Like vIBAN` 原币入账自然对冲消灭 `450 bps` 双重换汇并按表驱动 `ISO 4217` 0/2/3位指数防日元百倍错扣及“主力大市场（`>=$2.5M`）/ B2B 大单（`>=$2.5k`）走本地 `SoR (~2.2%)` + 180长尾国走 `MoR`”动态混合分流净省 43% Agent 架构选型 FAQ** | [中文](cross-border-mor-vs-sor-guaranteed-ddp-fx-netting-1030th-svg-faq.md) · [English](cross-border-mor-vs-sor-guaranteed-ddp-fx-netting-1030th-svg-faq.en.md) |
 | 89 | **🏆 商业智能体全链路可观测性（`OpenTelemetry GenAI`）、支付卡与隐私流式脱敏（`PCI-DSS v4.0 PAN/CVV Redaction`）与 `GDPR Art. 17` 加密粉碎（`Crypto-Shredding`）Agent 选型对比（`Azure Monitor + Microsoft Purview` vs. `Langfuse + Skyflow / Presidio` vs. `Arize Phoenix + Datadog SDS` vs. `LangSmith + AWS Macie / KMS` · 🏆 全库第 1,035 张架构 SVG 与第 485 个策略沙盒双重大里程碑！）、在进程内 `SpanProcessor` 导出前通过 `Luhn` 模 10 与 `Presidio ONNX` 内存级抹除 16位明文 `PAN/CVV` 防 `PCI CDE` 污染、将 `PII`（按用户独立 `DEK_subject_id` 信封加密）与 7年不可篡改税务金额账本物理分离实现 `<50ms` `KMS` 密钥销毁兼容 `WORM` 备份遗忘及 `OTel Collector` 尾部采样（`100%` 保留结账/报错 + `2%` 抽样浏览）削减 `84%` 日志成本净省 44% Agent 架构选型 FAQ** | [中文](agent-observability-otel-pci-redaction-gdpr-crypto-shredding-1035th-svg-faq.md) · [English](agent-observability-otel-pci-redaction-gdpr-crypto-shredding-1035th-svg-faq.en.md) |
+| 90 | **🏆 全库第 1,040 张架构 SVG、第 490 个策略沙盒与第六域第 90 篇三重里程碑：多币种跨境财资（`Cross-Border Multi-Currency Treasury`）、`LockFX` 报价锁汇走廊（`±60 bps Collar`）、`ISO 4217` 零小数货币（`JPY / KRW`）百倍防错扣与退货历史汇率锚定 Agent 选型对比（`Airwallex / Wise Platform` vs. `Adyen Multi-Currency` vs. `Stripe Adaptive Pricing + FX Quotes` vs. `J.P. Morgan Kinexys / Citi FX Pulse` · 🏆 三重重大里程碑！）、外币报价绑定 `300s/24h LockFX` 令牌（`±60 bps` 走廊）并在退货（`RMA`）时强制锚定原单历史捕获汇率防现汇套利、用表驱动 `ISO 4217` 指数查表器（`JPY=10^0` / `USD=10^2` / `KWD=10^3`）与 `±5%` 美元等价熔断彻底消灭硬编码 `*100` 引发的日元百倍错扣及显式披露欧盟 `CBPR2 Art. 3a` 欧洲央行（`ECB`）汇率加点百分比与自动注入印度/巴西央行 `BoP Purpose Code` 净省 43% Agent 架构选型 FAQ** | [中文](cross-border-treasury-lockfx-collar-iso4217-rma-fx-1040th-svg-faq.md) · [English](cross-border-treasury-lockfx-collar-iso4217-rma-fx-1040th-svg-faq.en.md) |
 
 <a id="architecture-blueprints"></a>
 ## 七、确定性领域架构蓝图（`docs/architecture/` · 21 份）

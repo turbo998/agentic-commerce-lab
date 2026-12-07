@@ -49042,6 +49042,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_treasury_1040th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderTreasury1040thSvgPolicyInput,
+            evaluate_cross_border_treasury_1040th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_treasury_1040th_svg_policy(
+            CrossBorderTreasury1040thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "treasury_fx_1040th_200",
+        )
+
+        lfx = evaluate_cross_border_treasury_1040th_svg_policy(
+            CrossBorderTreasury1040thSvgPolicyInput(
+                unhedged_quote_fx_slippage_or_spot_rate_rma_arbitrage_veto=True
+            )
+        )
+        self.assertEqual(lfx["status_code"], 422)
+        self.assertEqual(
+            lfx["decision"],
+            "UNHEDGED_QUOTE_FX_SLIPPAGE_OR_SPOT_RATE_RMA_ARBITRAGE_VETO",
+        )
+
+        iso = evaluate_cross_border_treasury_1040th_svg_policy(
+            CrossBorderTreasury1040thSvgPolicyInput(
+                hardcoded_100x_iso4217_zero_decimal_jpy_overcharge_veto=True
+            )
+        )
+        self.assertEqual(iso["status_code"], 403)
+        self.assertEqual(
+            iso["decision"],
+            "HARDCODED_100X_ISO4217_ZERO_DECIMAL_JPY_OVERCHARGE_VETO",
+        )
+
+        bop = evaluate_cross_border_treasury_1040th_svg_policy(
+            CrossBorderTreasury1040thSvgPolicyInput(
+                undisclosed_eu_cbpr2_ecb_spread_or_missing_bop_purpose_code_breach=True
+            )
+        )
+        self.assertEqual(bop["status_code"], 451)
+        self.assertEqual(
+            bop["decision"],
+            "UNDISCLOSED_EU_CBPR2_ECB_SPREAD_OR_MISSING_BOP_PURPOSE_CODE_BREACH",
+        )
+
+        optim = evaluate_cross_border_treasury_1040th_svg_policy(
+            CrossBorderTreasury1040thSvgPolicyInput(
+                quarterly_fx_slippage_100x_jpy_bug_and_cbpr2_bop_pool_usd=480000.0,
+                lockfx_collar_iso4217_table_and_historical_rma_fx_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_treasury_1040th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-treasury-1040th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
