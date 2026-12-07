@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`722` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`723` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（68 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（85 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（254 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（255 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（157 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（68 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（90 篇）](#tax-fx-privacy-disputes)
@@ -187,7 +187,7 @@
 | 85 | **🏆 历史性全库第 1,600 项确定性单元测试重大里程碑：受监管与限制类商品（处方药 `Rx`、酒类烟草 `21+`、医疗器械与 B2B 专营品）智能体结账资格核验、零知识年龄/执照断言（`W3C Verifiable Credentials & ISO 18013-5 mDL ZKP`）、`HSA / FSA` 医保专款 `SIGIS IIAS` 自动分单与成人签收（`ASR 21+`）Agent 选型对比（`Truemed / Flex + Stripe SPT` vs. `Persona / Incode + mDL` vs. `CLEAR / ID.me + Surescripts` vs. `Microsoft Entra Verified ID + Avalara` · 🏆 全库第 1,600 项测试历史性大关！）、全面废除自填生日弹窗与私存身份证原图改用绑定 `order_nonce` 的零知识布尔断言（`age_over_21=true`）、按 `SIGIS 14位 UPC` 白名单自动将混合购物车拆分为“HSA/FSA 卡扣医疗项 + 普通卡扣其余”双轨 `2PC` 结算及原子扣减 `Surescripts` 处方剩余配药次数与物流面单强制打标 `ADULT_SIGNATURE_21` 净省 44% Agent 架构选型 FAQ** | [中文](regulated-commerce-zkp-age-rx-hsa-fsa-1600th-test-faq.md) · [English](regulated-commerce-zkp-age-rx-hsa-fsa-1600th-test-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（254 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（255 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -447,6 +447,7 @@
 | 252 | **🏆 全渠道零售分布式订单管理（`Omnichannel DOM`）、线上下单门店自提（`BOPIS`）幽灵库存防超卖与门店发货（`Ship-from-Store, SFS`）拆单运费熔断 Agent 选型对比（`Manhattan Active Omni` vs. `IBM Sterling Order Management` vs. `Salesforce Order Management` vs. `Fluent Commerce + Shopify POS` · 🏆 第 590 轮研究重大里程碑！）、门店 `BOPIS` 强制扣除基于 30天拣货拒绝率与 `RFID` 盘点时间衰减的动态安全缓冲垫防“最后 1 件”幽灵库存 `38%` 砍单、`MILP` 寻源优化器锁定 `Max_Split_Nodes <= 2` 与履约净毛利 `>=$0` 并叠加滞销门店季末防打折溢价及物理交接出示 `30秒` 旋转 `TOTP` 动态码才执行 `Capture` 实扣款与 `120小时` 未提自动解冻回架净省 43% Agent 架构选型 FAQ** | [中文](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.md) · [English](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.en.md) |
 | 253 | **全渠道零售促销优惠券防叠加穿仓（`Anti-Coupon-Stacking Margin Floor`）、找券浏览器插件爆破防御与“会员积分 + 法币”混合支付两阶段事务（`Split-Tender 2PC Saga`）Agent 选型对比（`Talon.One / Voucherify` vs. `Shopify Functions Discount API` vs. `Salesforce Commerce Promotions + Antavo` vs. `SAP Omnichannel Promotion Pricing (OPP)` · Round 594）、结账内核运行 `<5ms Rust/Wasm` 算子执行三桶互斥并强制折后单价 `>= 1.08 * SKU_Landed_COGS` 防“零元购”穿仓、混合支付强制先执行 `15m TTL HoldPoints` 预冻结待法币信用卡 `Authorize` 成功后才原子 `Commit`（卡拒付 `<50ms` 自动解冻积分）及签发身份绑定单次 `HMAC` 券防插件爆破与返利积分 `30天` 退货窗口冻结归属净省 43% Agent 架构选型 FAQ** | [中文](retail-promo-coupon-stacking-floor-loyalty-split-tender-2pc-r594-faq.md) · [English](retail-promo-coupon-stacking-floor-loyalty-split-tender-2pc-r594-faq.en.md) |
 | 254 | **🏆 全库第 1,045 张架构 SVG 与第 495 个策略沙盒双重大里程碑：电商零售竞争对手实时动态调价（`Real-Time Competitive Dynamic Pricing`）、防双机器人恶性价格战螺旋闪崩（`Anti-Bot-Price-War Spiral`）、最低宣传价合规锁（`MAP Floor Enforcement`）与防黑产诱饵骗价 Agent 选型对比（`Competera / PROS` vs. `Omnia Retail` vs. `Prisync / Minderest` vs. `Revionics (Aptos)` · 🏆 双重大里程碑！）、跟价前强制通过 `/v3/browse` 核验 `14位 GTIN + 全新状态 + 授权商真实现货 + 含运费到手价` 剔除无货空挂与翻新机钓鱼、用 `Max(Brand_MAP, 1.12 * Landed_COGS)` 硬地板与 `6h <=5%` 降速阻尼切断双 Bot 价格战死循环（把 `$800` 电视砸成 `$12`）及紧急状态民生品 `<= +10%` 涨幅封顶与购物车 `30m` 单向保低锁价净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.md) · [English](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.en.md) |
+| 255 | **🏆 第三域第 255 篇里程碑：全渠道即时零售与商超生鲜拣配（`Instant Grocery & Dark-Store Q-Commerce`）、变重商品（`Catch-Weight Meat/Produce`）`+15%` 预授权缓冲与净重实扣、缺货无过敏原智能替代（`Allergen-Safe Smart Substitution`）与骑手等待费熔断 Agent 选型对比（`Instacart Enterprise (Carrot Platform)` vs. `DoorDash Drive / Wolt` vs. `Uber Direct` vs. `Ocado Smart Platform (OSP)` · 🏆 第三域第 255 篇重大里程碑！）、对变重鲜肉附加 `+15%` 增量预授权缓冲并解析 `GS1 DataBar` 扣除包装皮重（`Tare Weight`）按真实净重 `Capture`、缺货替代强制校验 `Allergens(Sub) ⊆ Allergens(Orig)` 与饮食标签守恒且换贵（`<=+10%`）自动按原低价封顶及强制“常温→冷藏→冷冻最后拣”并在拣货进度 `>=80%` 时才精准呼叫白牌骑手净省 43% Agent 架构选型 FAQ** | [中文](instant-grocery-catch-weight-smart-substitution-qcommerce-r604-faq.md) · [English](instant-grocery-catch-weight-smart-substitution-qcommerce-r604-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（157 篇）

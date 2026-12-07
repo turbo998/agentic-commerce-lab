@@ -49518,6 +49518,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_instant_grocery_catch_weight_round604_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            InstantGroceryCatchWeightRound604PolicyInput,
+            evaluate_instant_grocery_catch_weight_round604_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "instant_grocery_r604_200",
+        )
+
+        cwt = evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput(
+                unbuffered_catch_weight_over_capture_or_tare_overcharge_veto=True
+            )
+        )
+        self.assertEqual(cwt["status_code"], 422)
+        self.assertEqual(
+            cwt["decision"],
+            "UNBUFFERED_CATCH_WEIGHT_OVER_CAPTURE_OR_TARE_OVERCHARGE_VETO",
+        )
+
+        sub = evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput(
+                allergen_cross_substitution_or_unapproved_upcharge_veto=True
+            )
+        )
+        self.assertEqual(sub["status_code"], 403)
+        self.assertEqual(
+            sub["decision"],
+            "ALLERGEN_CROSS_SUBSTITUTION_OR_UNAPPROVED_UPCHARGE_VETO",
+        )
+
+        dsp = evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput(
+                premature_courier_dispatch_wait_fee_or_cold_chain_melt_breach=True
+            )
+        )
+        self.assertEqual(dsp["status_code"], 451)
+        self.assertEqual(
+            dsp["decision"],
+            "PREMATURE_COURIER_DISPATCH_WAIT_FEE_OR_COLD_CHAIN_MELT_BREACH",
+        )
+
+        optim = evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput(
+                quarterly_catch_weight_loss_sub_churn_and_courier_wait_pool_usd=460000.0,
+                catch_weight_15pct_buffer_safe_sub_and_80pct_dispatch_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 197800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 262200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("instant_grocery_catch_weight_round604_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "instant-grocery-catch-weight-round604-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

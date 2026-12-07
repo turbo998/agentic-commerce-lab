@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`722` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`723` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (68 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (85 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (254 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (255 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (157 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (68 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (90 guides)](#tax-fx-privacy-disputes)
@@ -187,7 +187,7 @@
 | 85 | **🏆 Historic 1,600th Deterministic Unit Test Major Milestone: Regulated & Age-Restricted Commerce (`Rx`, `21+ Alcohol`, Medical Devices & B2B Controlled SKUs), Zero-Knowledge `W3C VC / ISO 18013-5 mDL` Predicates, `HSA / FSA SIGIS IIAS` Split-Tender & Carrier `ASR 21+` Guide (`Truemed / Flex + Stripe SPT` vs. `Persona / Incode + mDL` vs. `CLEAR / ID.me + Surescripts` vs. `Microsoft Entra Verified ID + Avalara` · 🏆 Historic 1,600th Unit Test Major Milestone!), `order_nonce`-Bound `W3C ZKP` Age/License Predicates (`0` Raw ID Storage), `SIGIS 14-Digit UPC` `HSA/FSA + Personal Card` Split-Tender `2PC` & Atomic `Surescripts` Refill Burns + Mandatory Carrier `ADULT_SIGNATURE_21` Locks (`-44%` Loss) FAQ** | [English](regulated-commerce-zkp-age-rx-hsa-fsa-1600th-test-faq.en.md) · [中文](regulated-commerce-zkp-age-rx-hsa-fsa-1600th-test-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (254 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (255 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -447,6 +447,7 @@
 | 252 | **🏆 Omnichannel Distributed Order Management (`DOM`), `BOPIS` Phantom-Inventory Protection & `Ship-from-Store (SFS)` Split-Shipment Margin Control Guide (`Manhattan Active Omni` vs. `IBM Sterling Order Management` vs. `Salesforce Order Management` vs. `Fluent Commerce + Shopify POS` · 🏆 Round 590 Major Milestone!), Bayesian Shrinkage & `RFID` Decay Store Safety Buffers (`0%` Unverified Last-Unit `BOPIS` Cancel), `MILP` `Max_Split_Nodes <= 2` + `Net_Margin >= $0` + Markdown-Avoidance Routing & Capture-at-Handoff `30s TOTP` QR + `120h` Auto-Void Restock (`-43%` Bleed) FAQ** | [English](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.en.md) · [中文](omnichannel-dom-bopis-ship-from-store-split-shipment-round590-faq.md) |
 | 253 | **Omnichannel Retail Promotion Stacking Floor (`Anti-Glitch COGS Guard`), Anti-Coupon-Scraper Defense & Loyalty-Fiat `Split-Tender 2PC Saga` Guide (`Talon.One / Voucherify` vs. `Shopify Functions Discount API` vs. `Salesforce Commerce Promotions + Antavo` vs. `SAP Omnichannel Promotion Pricing (OPP)` · Round 594), In-Kernel `<5ms Rust/Wasm` 3-Bucket Exclusivity + `Net_Price >= 1.08 * SKU_Landed_COGS` Floor, `15m TTL HoldPoints -> AuthFiat -> Commit/Release` `2PC` Sagas (`<50ms` Rollback on Card Decline) & Identity-Bound Single-Use `HMAC` Coupons + `30-Day` `Pending Points` Vesting Escrow (`-43%` Loss) FAQ** | [English](retail-promo-coupon-stacking-floor-loyalty-split-tender-2pc-r594-faq.en.md) · [中文](retail-promo-coupon-stacking-floor-loyalty-split-tender-2pc-r594-faq.md) |
 | 254 | **🏆 1,045th Architecture SVG & 495th Policy Sandbox Dual Milestone: E-Commerce Real-Time Competitive Dynamic Pricing, Anti-Bot-Price-War Spiral Breaker, `MAP Floor Enforcement` & Anti-Bait Verification Guide (`Competera / PROS` vs. `Omnia Retail` vs. `Prisync / Minderest` vs. `Revionics (Aptos)` · 🏆 Dual Major Milestone!), 4-Factor `/v3/browse` `14-Digit GTIN + NewCondition + InStock + Landed Shipping` Bait Filtering, `Max(Brand_MAP, 1.12 * Landed_COGS)` Hard Floors + `6h <=5%` Velocity Damping (`0` Bot-vs-Bot Flash Crashes) & State-of-Emergency `<= +10%` Anti-Gouging Caps + `30m` One-Way Downward Cart Price Locks (`-43%` Loss) FAQ** | [English](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.en.md) · [中文](ecommerce-dynamic-pricing-anti-price-war-map-floor-1045th-svg-faq.md) |
+| 255 | **🏆 255th Pillar-3 Guide Milestone: Omnichannel Instant Grocery & Dark-Store `Q-Commerce`, `Catch-Weight` `+15%` Auth Cushion & Net-of-Tare Capture, Allergen-Safe Smart Substitution & Courier Dispatch Synchronization Guide (`Instacart Enterprise (Carrot Platform)` vs. `DoorDash Drive / Wolt` vs. `Uber Direct` vs. `Ocado Smart Platform (OSP)` · 🏆 255th Pillar-3 Guide Major Milestone!), `+15%` Catch-Weight Auth Cushion + `GS1 DataBar` Net-of-Tare Scale Capture, `Allergens(Sub) ⊆ Allergens(Orig)` + Price-Match Upgrade Caps (`<=+10%`) & `Ambient -> Chilled -> Frozen Last` Pick Sequencing + `Pick_Progress >= 80%` White-Label Courier Dispatch (`-43%` Bleed) FAQ** | [English](instant-grocery-catch-weight-smart-substitution-qcommerce-r604-faq.en.md) · [中文](instant-grocery-catch-weight-smart-substitution-qcommerce-r604-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (157 Guides)

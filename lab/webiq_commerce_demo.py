@@ -56464,6 +56464,82 @@ def evaluate_regulated_commerce_zkp_1600th_test_policy(
 
 
 @dataclass(frozen=True)
+class InstantGroceryCatchWeightRound604PolicyInput:
+    quarterly_catch_weight_loss_sub_churn_and_courier_wait_pool_usd: float = 460000.0
+    unbuffered_catch_weight_over_capture_or_tare_overcharge_veto: bool = False
+    allergen_cross_substitution_or_unapproved_upcharge_veto: bool = False
+    premature_courier_dispatch_wait_fee_or_cold_chain_melt_breach: bool = False
+    catch_weight_15pct_buffer_safe_sub_and_80pct_dispatch_ready: bool = False
+
+
+def evaluate_instant_grocery_catch_weight_round604_policy(
+    policy_input: InstantGroceryCatchWeightRound604PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_catch_weight_loss_sub_churn_and_courier_wait_pool_usd
+        ),
+    )
+    if policy_input.premature_courier_dispatch_wait_fee_or_cold_chain_melt_breach:
+        return {
+            "status_code": 451,
+            "decision": "PREMATURE_COURIER_DISPATCH_WAIT_FEE_OR_COLD_CHAIN_MELT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.allergen_cross_substitution_or_unapproved_upcharge_veto:
+        return {
+            "status_code": 403,
+            "decision": "ALLERGEN_CROSS_SUBSTITUTION_OR_UNAPPROVED_UPCHARGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unbuffered_catch_weight_over_capture_or_tare_overcharge_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNBUFFERED_CATCH_WEIGHT_OVER_CAPTURE_OR_TARE_OVERCHARGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.catch_weight_15pct_buffer_safe_sub_and_80pct_dispatch_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "CATCH_WEIGHT_15PCT_BUFFER_SAFE_SUB_AND_80PCT_DISPATCH_CONFIRM",
+            "mandate_token": "instant_grocery_r604_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_INSTANT_GROCERY_QCOMMERCE_AUTHORIZED",
+        "mandate_token": "instant_grocery_r604_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -82666,6 +82742,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    instant_grocery_catch_weight_round604_guard = {
+        "authorized_200": evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput()
+        ),
+        "catch_weight_or_tare_422": evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput(
+                unbuffered_catch_weight_over_capture_or_tare_overcharge_veto=True
+            )
+        ),
+        "allergen_or_upcharge_403": evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput(
+                allergen_cross_substitution_or_unapproved_upcharge_veto=True
+            )
+        ),
+        "wait_or_cold_chain_451": evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput(
+                premature_courier_dispatch_wait_fee_or_cold_chain_melt_breach=True
+            )
+        ),
+        "instant_grocery_catch_weight_round604_409": evaluate_instant_grocery_catch_weight_round604_policy(
+            InstantGroceryCatchWeightRound604PolicyInput(
+                catch_weight_15pct_buffer_safe_sub_and_80pct_dispatch_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -83398,6 +83500,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_channel_rebate_720th_guide_guard": b2b_channel_rebate_720th_guide_guard,
         "ecommerce_dynamic_pricing_1045th_svg_guard": ecommerce_dynamic_pricing_1045th_svg_guard,
         "regulated_commerce_zkp_1600th_test_guard": regulated_commerce_zkp_1600th_test_guard,
+        "instant_grocery_catch_weight_round604_guard": instant_grocery_catch_weight_round604_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -121571,6 +121674,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="zkp1600-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 W3C_ZKP_PREDICATE_SIGIS_IIAS_SPLIT_AND_ASR21_CONFIRM · Mandate: regulated_zkp_1600th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="instant-grocery-catch-weight-round604-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第三域第 255 篇里程碑：即时零售与商超生鲜拣配 (Instant Grocery Q-Commerce)、变重商品 (+15% 预授权缓冲与去皮实扣)、无过敏原智能替代与 80% 进度叫车沙盒 (Instacart Carrot vs. DoorDash Drive vs. Uber Direct vs. Ocado OSP · 第 604 轮研究)</div>
+            <div class="finops-sub">针对 1.0磅眼肉牛排过秤切出 1.12磅因无 +15% 缓冲导致超额 Capture 失败或未扣包装皮重被重罚、无乳糖杏仁奶缺货被替换成含乳糖牛奶引发过敏退单、以及下单即呼叫骑手致驻店空等 18分钟被罚 $8.50，执行 +15% 变重去皮实扣锁 (HTTP 422)、零过敏原保低替代锁 (HTTP 403) 及三温区 80% 进度叫车锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="gro604-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度变重鲜肉超重部分无法扣款与未去皮重计量罚款、缺货盲目替换引发过敏索赔与整单退货、以及过早派单骑手等待罚金与冷冻化冻风险池 (USD)</span>
+            <input type="number" id="gro604-gross-input" value="460000" min="0" step="10000" oninput="recalcInstantGroceryCatchWeightRound604Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 变重生鲜 +15% 预授权缓冲垫与 GS1 DataBar 去皮净重 Capture 门禁</span>
+            <select id="gro604-cwt-select" onchange="recalcInstantGroceryCatchWeightRound604Sandbox()">
+              <option value="enforced" selected>强制：变重项预留 +15% 授权缓冲，扫码扣除包装皮重 (Tare) 按真实净重实扣</option>
+              <option value="breach">阻断：仅按 1.0lb 精确预授权致 1.12lb 牛排扣款失败或未扣皮重违法 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 八大过敏原单向子集过滤与换贵 (&lt;=+10%) 原价封顶补贴门禁</span>
+            <select id="gro604-sub-select" onchange="recalcInstantGroceryCatchWeightRound604Sandbox()">
+              <option value="enforced" selected>强制：严禁新增过敏原且保留无乳糖/清真标签，未确认高价替代品按原低价收</option>
+              <option value="breach">否决：无乳糖杏仁奶缺货换全脂牛奶致过敏或换 $14 贵价货直接多扣钱 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 三温区拣货顺序 (冷冻最后拣) 与 Pick_Progress &gt;= 80% 动态叫车门禁</span>
+            <select id="gro604-dsp-select" onchange="recalcInstantGroceryCatchWeightRound604Sandbox()">
+              <option value="enforced" selected>强制：常温-&gt;冷藏-&gt;冷冻最后拣，满 80% 拣货进度才呼叫 DoorDash/Uber 骑手</option>
+              <option value="breach">拦截：t=0 下单即叫骑手到店干等 18分钟罚 $8.50 或先拣冰淇淋化冻 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. GS1 计价秤直连、饮食图谱替代与白牌一口价运力协同模式</span>
+            <select id="gro604-opt-select" onchange="recalcInstantGroceryCatchWeightRound604Sandbox()">
+              <option value="enabled" selected>开启：+15% 变重去皮实扣 + 零过敏原替代 + 80% 进度叫车 (-43% 履约与退款损耗)</option>
+              <option value="baseline">关闭：固定金额预授权、普通向量相似替换与下单即刻派单基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理变重跑单、过敏退单与骑手等待/化冻敞口</div>
+            <div class="finops-kpi-val" id="gro604-gross-kpi">$460,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净白牌配送、替代补贴与拣配成本</div>
+            <div class="finops-kpi-val" id="gro604-net-kpi">$262,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回称重跑单、缺货砍单、等待费与化冻损失</div>
+            <div class="finops-kpi-val" id="gro604-savings-kpi" style="color:#6ee7b7;">$197,800</div>
+          </div>
+        </div>
+        <div id="gro604-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 CATCH_WEIGHT_15PCT_BUFFER_SAFE_SUB_AND_80PCT_DISPATCH_CONFIRM · Mandate: instant_grocery_r604_optim_409
         </div>
       </div>
 
@@ -169937,6 +170101,79 @@ function recalcRegulatedCommerceZkp1600thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_REGULATED_COMMERCE_AND_HSA_AUTHORIZED · Mandate: regulated_zkp_1600th_200';
+}}
+
+function recalcInstantGroceryCatchWeightRound604Sandbox() {{
+  const grossInput = document.getElementById('gro604-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '460000'));
+  const cwtGate = document.getElementById('gro604-cwt-select').value;
+  const subGate = document.getElementById('gro604-sub-select').value;
+  const dspGate = document.getElementById('gro604-dsp-select').value;
+  const optMode = document.getElementById('gro604-opt-select').value;
+
+  const grossKpi = document.getElementById('gro604-gross-kpi');
+  const netKpi = document.getElementById('gro604-net-kpi');
+  const savingsKpi = document.getElementById('gro604-savings-kpi');
+  const statusKpi = document.getElementById('gro604-status-kpi');
+  const banner = document.getElementById('gro604-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (dspGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 PREMATURE_COURIER_DISPATCH_WAIT_FEE_OR_COLD_CHAIN_MELT_BREACH · Mandate: null';
+    return;
+  }}
+  if (subGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ALLERGEN_CROSS_SUBSTITUTION_OR_UNAPPROVED_UPCHARGE_VETO · Mandate: null';
+    return;
+  }}
+  if (cwtGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNBUFFERED_CATCH_WEIGHT_OVER_CAPTURE_OR_TARE_OVERCHARGE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 CATCH_WEIGHT_15PCT_BUFFER_SAFE_SUB_AND_80PCT_DISPATCH_CONFIRM · Mandate: instant_grocery_r604_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_INSTANT_GROCERY_QCOMMERCE_AUTHORIZED · Mandate: instant_grocery_r604_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{
