@@ -54640,6 +54640,82 @@ def evaluate_b2b_rfq_clm_redlining_r579_policy(
 
 
 @dataclass(frozen=True)
+class E2eErpIdempotentSagaR580PolicyInput:
+    quarterly_orphan_capture_504_duplicate_and_zombie_hold_pool_usd: float = 510000.0
+    capture_before_erp_order_commit_or_missing_simulate_veto: bool = False
+    blind_504_timeout_retry_or_random_uuid_idempotency_veto: bool = False
+    unvoided_zombie_preauth_hold_or_burned_coupon_saga_breach: bool = False
+    four_step_simulate_hold_commit_bstkd_read_and_0420_saga_ready: bool = False
+
+
+def evaluate_e2e_erp_idempotent_saga_r580_policy(
+    policy_input: E2eErpIdempotentSagaR580PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_orphan_capture_504_duplicate_and_zombie_hold_pool_usd
+        ),
+    )
+    if policy_input.unvoided_zombie_preauth_hold_or_burned_coupon_saga_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNVOIDED_ZOMBIE_PREAUTH_HOLD_OR_BURNED_COUPON_SAGA_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.capture_before_erp_order_commit_or_missing_simulate_veto:
+        return {
+            "status_code": 403,
+            "decision": "CAPTURE_BEFORE_ERP_ORDER_COMMIT_OR_MISSING_SIMULATE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.blind_504_timeout_retry_or_random_uuid_idempotency_veto:
+        return {
+            "status_code": 422,
+            "decision": "BLIND_504_TIMEOUT_RETRY_OR_RANDOM_UUID_IDEMPOTENCY_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.four_step_simulate_hold_commit_bstkd_read_and_0420_saga_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FOUR_STEP_SIMULATE_HOLD_COMMIT_BSTKD_READ_AND_0420_SAGA_CONFIRM",
+            "mandate_token": "erp_saga_r580_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_E2E_ERP_IDEMPOTENT_SAGA_AUTHORIZED",
+        "mandate_token": "erp_saga_r580_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -80218,6 +80294,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    e2e_erp_idempotent_saga_r580_guard = {
+        "authorized_200": evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput()
+        ),
+        "capture_before_commit_403": evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput(
+                capture_before_erp_order_commit_or_missing_simulate_veto=True
+            )
+        ),
+        "blind_504_retry_422": evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput(
+                blind_504_timeout_retry_or_random_uuid_idempotency_veto=True
+            )
+        ),
+        "zombie_hold_or_coupon_451": evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput(
+                unvoided_zombie_preauth_hold_or_burned_coupon_saga_breach=True
+            )
+        ),
+        "e2e_erp_idempotent_saga_r580_409": evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput(
+                four_step_simulate_hold_commit_bstkd_read_and_0420_saga_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -80926,6 +81028,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_rma_1020th_svg_guard": cross_border_rma_1020th_svg_guard,
         "ota_travel_rebooking_1575th_test_guard": ota_travel_rebooking_1575th_test_guard,
         "b2b_rfq_clm_redlining_r579_guard": b2b_rfq_clm_redlining_r579_guard,
+        "e2e_erp_idempotent_saga_r580_guard": e2e_erp_idempotent_saga_r580_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -117635,6 +117738,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rfq579-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SEALED_DDP_TCO_OOXML_AST_PLAYBOOK_AND_ERP_PRICE_SYNC_CONFIRM · Mandate: b2b_rfq_clm_r579_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="e2e-erp-idempotent-saga-r580-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 端到端商业智能体五态购物车状态机 (5-State Cart FSM)、对接企业 ERP/CRM 幂等下单与异常补偿 (Saga) 选型沙盒 (Shopify Plus vs. Dynamics 365 vs. SAP S/4HANA vs. Salesforce OMS · 🏆 第 580 轮与第三域第 250 篇双里程碑！)</div>
+            <div class="finops-sub">针对先执行信用卡实扣 (Capture) 后调 ERP 建单失败引发单边扣款无头单与 3% 手续费纯损、HTTP 504 超时重试生成新 UUID 致双倍扣款双倍发货、以及中途失败遗留 30天僵尸预授权与吞没单次神券，执行四步 Simulate-&gt;Hold-&gt;Commit-&gt;Capture (HTTP 403)、BSTKD 先读后试 (HTTP 422) 及 &lt;5s 0420 逆向补偿 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="sag580-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度先实扣后建单失败损失的 3% 不可退手续费与客诉、网关 504 超时盲目重试双倍发货损耗、以及遗留 30天僵尸预授权锁卡与作废神券风险池 (USD)</span>
+            <input type="number" id="sag580-gross-input" value="510000" min="0" step="10000" oninput="recalcE2eErpIdempotentSagaR580Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 四步预模拟 (Simulate) -&gt; 预授权冻结 (Hold) -&gt; ERP 落库 -&gt; 实扣门禁</span>
+            <select id="sag580-sim-select" onchange="recalcE2eErpIdempotentSagaR580Sandbox()">
+              <option value="enforced" selected>强制：先调 ERP Simulate，拿到正式单号 VBELN 后才允许 Capture 实扣</option>
+              <option value="breach">否决：未建单先执行 Capture 实扣，SAP 信贷拦截后扣钱无单亏 3% 手续费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 状态派生确定性幂等键 (BSTKD) 与 HTTP 504 先回读后重试门禁</span>
+            <select id="sag580-idm-select" onchange="recalcE2eErpIdempotentSagaR580Sandbox()">
+              <option value="enforced" selected>强制：SHA-256 确定性键写 SAP BSTKD 唯一索引，504 超时先回读再重试</option>
+              <option value="breach">阻断：重试循环内调 uuid4() 生成新键或 504 超时盲目重发致双倍建单 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 持久化 Outbox Saga 与 &lt;5秒 ISO 8583 0420 逆序冲正补偿门禁</span>
+            <select id="sag580-cmp-select" onchange="recalcE2eErpIdempotentSagaR580Sandbox()">
+              <option value="enforced" selected>强制：下游失败 &lt;5s 自动发送 0420 Void 冲正、释放 WMS 库存并解冻神券</option>
+              <option value="breach">拦截：建单失败却留 $1,800 预授权冻结卡额度 30天且单次优惠券被吞 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 五态购物车状态机、跨 ERP 幂等防重与零损逆向补偿协同模式</span>
+            <select id="sag580-opt-select" onchange="recalcE2eErpIdempotentSagaR580Sandbox()">
+              <option value="enabled" selected>开启：四步预授权锁单 + BSTKD 先读后试 + &lt;5s 0420 冲正 (-43% 结算损耗)</option>
+              <option value="baseline">关闭：一步实扣、随机 UUID 重试与内存无补偿调用基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理单边扣款、双倍发货与僵尸锁卡敞口</div>
+            <div class="finops-kpi-val" id="sag580-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净跨系统事务与合规清算成本</div>
+            <div class="finops-kpi-val" id="sag580-net-kpi">$290,700</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省零无头单、防重发与 0 手续费冲正</div>
+            <div class="finops-kpi-val" id="sag580-savings-kpi" style="color:#6ee7b7;">$219,300</div>
+          </div>
+        </div>
+        <div id="sag580-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FOUR_STEP_SIMULATE_HOLD_COMMIT_BSTKD_READ_AND_0420_SAGA_CONFIRM · Mandate: erp_saga_r580_optim_409
         </div>
       </div>
 
@@ -164249,6 +164413,79 @@ function recalcB2bRfqClmRedliningR579Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_RFQ_CLM_REDLINING_AUTHORIZED · Mandate: b2b_rfq_clm_r579_200';
+}}
+
+function recalcE2eErpIdempotentSagaR580Sandbox() {{
+  const grossInput = document.getElementById('sag580-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const simGate = document.getElementById('sag580-sim-select').value;
+  const idmGate = document.getElementById('sag580-idm-select').value;
+  const cmpGate = document.getElementById('sag580-cmp-select').value;
+  const optMode = document.getElementById('sag580-opt-select').value;
+
+  const grossKpi = document.getElementById('sag580-gross-kpi');
+  const netKpi = document.getElementById('sag580-net-kpi');
+  const savingsKpi = document.getElementById('sag580-savings-kpi');
+  const statusKpi = document.getElementById('sag580-status-kpi');
+  const banner = document.getElementById('sag580-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (cmpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNVOIDED_ZOMBIE_PREAUTH_HOLD_OR_BURNED_COUPON_SAGA_BREACH · Mandate: null';
+    return;
+  }}
+  if (simGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 CAPTURE_BEFORE_ERP_ORDER_COMMIT_OR_MISSING_SIMULATE_VETO · Mandate: null';
+    return;
+  }}
+  if (idmGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 BLIND_504_TIMEOUT_RETRY_OR_RANDOM_UUID_IDEMPOTENCY_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FOUR_STEP_SIMULATE_HOLD_COMMIT_BSTKD_READ_AND_0420_SAGA_CONFIRM · Mandate: erp_saga_r580_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_E2E_ERP_IDEMPOTENT_SAGA_AUTHORIZED · Mandate: erp_saga_r580_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

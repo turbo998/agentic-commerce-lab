@@ -47886,6 +47886,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_e2e_erp_idempotent_saga_r580_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            E2eErpIdempotentSagaR580PolicyInput,
+            evaluate_e2e_erp_idempotent_saga_r580_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "erp_saga_r580_200",
+        )
+
+        sim = evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput(
+                capture_before_erp_order_commit_or_missing_simulate_veto=True
+            )
+        )
+        self.assertEqual(sim["status_code"], 403)
+        self.assertEqual(
+            sim["decision"],
+            "CAPTURE_BEFORE_ERP_ORDER_COMMIT_OR_MISSING_SIMULATE_VETO",
+        )
+
+        idm = evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput(
+                blind_504_timeout_retry_or_random_uuid_idempotency_veto=True
+            )
+        )
+        self.assertEqual(idm["status_code"], 422)
+        self.assertEqual(
+            idm["decision"],
+            "BLIND_504_TIMEOUT_RETRY_OR_RANDOM_UUID_IDEMPOTENCY_VETO",
+        )
+
+        cmp = evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput(
+                unvoided_zombie_preauth_hold_or_burned_coupon_saga_breach=True
+            )
+        )
+        self.assertEqual(cmp["status_code"], 451)
+        self.assertEqual(
+            cmp["decision"],
+            "UNVOIDED_ZOMBIE_PREAUTH_HOLD_OR_BURNED_COUPON_SAGA_BREACH",
+        )
+
+        optim = evaluate_e2e_erp_idempotent_saga_r580_policy(
+            E2eErpIdempotentSagaR580PolicyInput(
+                quarterly_orphan_capture_504_duplicate_and_zombie_hold_pool_usd=510000.0,
+                four_step_simulate_hold_commit_bstkd_read_and_0420_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("e2e_erp_idempotent_saga_r580_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "e2e-erp-idempotent-saga-r580-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
