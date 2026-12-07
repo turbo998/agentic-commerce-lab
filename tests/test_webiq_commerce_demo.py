@@ -49722,6 +49722,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cloud_marketplace_500th_sandbox_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CloudMarketplace500thSandboxPolicyInput,
+            evaluate_cloud_marketplace_500th_sandbox_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cloud_mkt_500th_200",
+        )
+
+        mac = evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput(
+                ineligible_macc_edp_offer_or_wrong_billing_tenant_veto=True
+            )
+        )
+        self.assertEqual(mac["status_code"], 422)
+        self.assertEqual(
+            mac["decision"],
+            "INELIGIBLE_MACC_EDP_OFFER_OR_WRONG_BILLING_TENANT_VETO",
+        )
+
+        cpp = evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput(
+                cppo_margin_double_cut_or_missed_1h_metering_window_veto=True
+            )
+        )
+        self.assertEqual(cpp["status_code"], 403)
+        self.assertEqual(
+            cpp["decision"],
+            "CPPO_MARGIN_DOUBLE_CUT_OR_MISSED_1H_METERING_WINDOW_VETO",
+        )
+
+        prv = evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput(
+                orphaned_subscription_token_or_direct_stripe_double_bill_breach=True
+            )
+        )
+        self.assertEqual(prv["status_code"], 451)
+        self.assertEqual(
+            prv["decision"],
+            "ORPHANED_SUBSCRIPTION_TOKEN_OR_DIRECT_STRIPE_DOUBLE_BILL_BREACH",
+        )
+
+        optim = evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput(
+                quarterly_macc_reject_missed_overage_and_double_bill_pool_usd=490000.0,
+                macc_tenant_lock_cppo_waterfall_and_45m_metering_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 274400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cloud_marketplace_500th_sandbox_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cloud-marketplace-500th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

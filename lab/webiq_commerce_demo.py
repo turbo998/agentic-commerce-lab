@@ -56692,6 +56692,82 @@ def evaluate_social_creator_affiliate_725th_guide_policy(
 
 
 @dataclass(frozen=True)
+class CloudMarketplace500thSandboxPolicyInput:
+    quarterly_macc_reject_missed_overage_and_double_bill_pool_usd: float = 490000.0
+    ineligible_macc_edp_offer_or_wrong_billing_tenant_veto: bool = False
+    cppo_margin_double_cut_or_missed_1h_metering_window_veto: bool = False
+    orphaned_subscription_token_or_direct_stripe_double_bill_breach: bool = False
+    macc_tenant_lock_cppo_waterfall_and_45m_metering_ready: bool = False
+
+
+def evaluate_cloud_marketplace_500th_sandbox_policy(
+    policy_input: CloudMarketplace500thSandboxPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_macc_reject_missed_overage_and_double_bill_pool_usd
+        ),
+    )
+    if policy_input.orphaned_subscription_token_or_direct_stripe_double_bill_breach:
+        return {
+            "status_code": 451,
+            "decision": "ORPHANED_SUBSCRIPTION_TOKEN_OR_DIRECT_STRIPE_DOUBLE_BILL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cppo_margin_double_cut_or_missed_1h_metering_window_veto:
+        return {
+            "status_code": 403,
+            "decision": "CPPO_MARGIN_DOUBLE_CUT_OR_MISSED_1H_METERING_WINDOW_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ineligible_macc_edp_offer_or_wrong_billing_tenant_veto:
+        return {
+            "status_code": 422,
+            "decision": "INELIGIBLE_MACC_EDP_OFFER_OR_WRONG_BILLING_TENANT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.macc_tenant_lock_cppo_waterfall_and_45m_metering_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "MACC_TENANT_LOCK_CPPO_WATERFALL_AND_45M_METERING_CONFIRM",
+            "mandate_token": "cloud_mkt_500th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_CLOUD_MARKETPLACE_PRIVATE_OFFER_AUTHORIZED",
+        "mandate_token": "cloud_mkt_500th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -82972,6 +83048,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    cloud_marketplace_500th_sandbox_guard = {
+        "authorized_200": evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput()
+        ),
+        "ineligible_macc_422": evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput(
+                ineligible_macc_edp_offer_or_wrong_billing_tenant_veto=True
+            )
+        ),
+        "cppo_or_metering_403": evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput(
+                cppo_margin_double_cut_or_missed_1h_metering_window_veto=True
+            )
+        ),
+        "orphan_or_double_bill_451": evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput(
+                orphaned_subscription_token_or_direct_stripe_double_bill_breach=True
+            )
+        ),
+        "cloud_marketplace_500th_sandbox_409": evaluate_cloud_marketplace_500th_sandbox_policy(
+            CloudMarketplace500thSandboxPolicyInput(
+                macc_tenant_lock_cppo_waterfall_and_45m_metering_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -83707,6 +83809,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "instant_grocery_catch_weight_round604_guard": instant_grocery_catch_weight_round604_guard,
         "reverse_logistics_rma_round605_guard": reverse_logistics_rma_round605_guard,
         "social_creator_affiliate_725th_guide_guard": social_creator_affiliate_725th_guide_guard,
+        "cloud_marketplace_500th_sandbox_guard": cloud_marketplace_500th_sandbox_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -122063,6 +122166,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="aff725-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 STAND_DOWN_ATTRIBUTION_30D_ESCROW_AND_FTC_W9_CONFIRM · Mandate: social_affiliate_725th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="cloud-marketplace-500th-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 历史性全库第 500 个策略沙盒与第 1,050 张 SVG 双重大里程碑：云市场 (Azure / AWS / GCP Marketplace) 企业私有报价单 (Private Offer)、MACC/EDP 承诺抵扣、渠道 CPPO/MPO 分润与 45m 计量发件箱沙盒 (Tackle.io vs. Suger.io vs. Clazar vs. WorkSpan · 🏆 五百沙盒历史大关！)</div>
+            <div class="finops-sub">针对签完 $250k Private Offer 因无 IP Co-Sell 资格或错绑子账户无法抵扣客户 MACC/EDP 导致退单、渠道代理商 CPPO 双重折让穿底且错过 1小时 Metering API 窗口白送 $40k 超额算力、以及客户点接受未点跳转沦为孤儿单或与旧 Stripe 卡双扣，执行 MACC 租户锁 (HTTP 422)、CPPO 毛利与 45m 计量锁 (HTTP 403) 及服务端免跳转激活与防双扣锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="cmk500-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度 Private Offer 无法抵扣客户 MACC/EDP 引发解约、渠道 CPPO 双重折让穿底与超 1h 窗口漏收超额 Token 用量、以及未跳转孤儿订阅与旧 Stripe 双扣风险池 (USD)</span>
+            <input type="number" id="cmk500-gross-input" value="490000" min="0" step="10000" oninput="recalcCloudMarketplace500thSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 发单前 MACC / EDP 抵扣徽章、主计费租户 ID 与到期日对齐门禁</span>
+            <select id="cmk500-mac-select" onchange="recalcCloudMarketplace500thSandbox()">
+              <option value="enforced" selected>强制：核验 IP Co-Sell/EDP 徽章、主 Billing Account ID 且分期日 &lt;= MACC 到期日</option>
+              <option value="breach">阻断：$250k 报价单无抵扣资质或错绑子订阅导致客户收到额外现金账单退单 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 渠道伙伴 CPPO / MPO 净得底线 (&gt;=72% 标价) 与 45分钟计量发件箱门禁</span>
+            <select id="cmk500-cpp-select" onchange="recalcCloudMarketplace500thSandbox()">
+              <option value="enforced" selected>强制：扣渠道分成与 3% 云费后净得&gt;=72%，每 45m 幂等上报 BatchMeterUsage</option>
+              <option value="breach">否决：20% 客户折叠加 15% 代理商折穿底或超过 1小时计量窗漏收 $40k 超额费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 服务端 EventGrid/SNS 免跳转租户激活与存量 Stripe 原子冻结门禁</span>
+            <select id="cmk500-prv-select" onchange="recalcCloudMarketplace500thSandbox()">
+              <option value="enforced" selected>强制：监听服务端订阅事件免跳转自动开通租户，同时原子冻结旧 Stripe 直扣卡</option>
+              <option value="breach">拦截：买方在云后台点接受后关网页沦为未开通孤儿单或旧 Stripe 继续双扣 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 云预算倾向挖掘、CRM 一键发单与 MSX / AWS ACE 联合销售模式</span>
+            <select id="cmk500-opt-select" onchange="recalcCloudMarketplace500thSandbox()">
+              <option value="enabled" selected>开启：MACC 租户锁 + CPPO 毛利瀑布 + 45m 计量发件箱 (-44% 云市场漏损与退单)</option>
+              <option value="baseline">关闭：手工云后台发单、定时脚本裸调计量与依赖浏览器跳转基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 MACC 拒付退单、漏报用量与双扣敞口</div>
+            <div class="finops-kpi-val" id="cmk500-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净 3% 云平台费与云 GTM 自动化成本</div>
+            <div class="finops-kpi-val" id="cmk500-net-kpi">$274,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回 MACC 退单、超额用量漏收与渠道穿底</div>
+            <div class="finops-kpi-val" id="cmk500-savings-kpi" style="color:#6ee7b7;">$215,600</div>
+          </div>
+        </div>
+        <div id="cmk500-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 MACC_TENANT_LOCK_CPPO_WATERFALL_AND_45M_METERING_CONFIRM · Mandate: cloud_mkt_500th_optim_409
         </div>
       </div>
 
@@ -170574,7 +170738,80 @@ function recalcReverseLogisticsRmaRound605Sandbox() {{
   banner.style.background = 'rgba(59, 130, 246, 0.14)';
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
-  banner.textContent = 'HTTP 200 VERIFIED_REVERSE_LOGISTICS_RMA_AUTHORIZED · Mandate: reverse_rma_round605_200';
+  banner.textContent = 'HTTP 200 VERIFIED_SOCIAL_CREATOR_AFFILIATE_AUTHORIZED · Mandate: social_affiliate_725th_200';
+}}
+
+function recalcCloudMarketplace500thSandbox() {{
+  const grossInput = document.getElementById('cmk500-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const macGate = document.getElementById('cmk500-mac-select').value;
+  const cppGate = document.getElementById('cmk500-cpp-select').value;
+  const prvGate = document.getElementById('cmk500-prv-select').value;
+  const optMode = document.getElementById('cmk500-opt-select').value;
+
+  const grossKpi = document.getElementById('cmk500-gross-kpi');
+  const netKpi = document.getElementById('cmk500-net-kpi');
+  const savingsKpi = document.getElementById('cmk500-savings-kpi');
+  const statusKpi = document.getElementById('cmk500-status-kpi');
+  const banner = document.getElementById('cmk500-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (prvGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 ORPHANED_SUBSCRIPTION_TOKEN_OR_DIRECT_STRIPE_DOUBLE_BILL_BREACH · Mandate: null';
+    return;
+  }}
+  if (cppGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 CPPO_MARGIN_DOUBLE_CUT_OR_MISSED_1H_METERING_WINDOW_VETO · Mandate: null';
+    return;
+  }}
+  if (macGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 INELIGIBLE_MACC_EDP_OFFER_OR_WRONG_BILLING_TENANT_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 MACC_TENANT_LOCK_CPPO_WATERFALL_AND_45M_METERING_CONFIRM · Mandate: cloud_mkt_500th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_CLOUD_MARKETPLACE_PRIVATE_OFFER_AUTHORIZED · Mandate: cloud_mkt_500th_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
