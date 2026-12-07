@@ -50130,6 +50130,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_media_sponsored_agent_1610th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailMediaSponsoredAgent1610thTestPolicyInput,
+            evaluate_retail_media_sponsored_agent_1610th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "rmn_sponsored_1610_200",
+        )
+
+        rel = evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput(
+                organic_relevance_floor_or_oos_buybox_ad_veto=True
+            )
+        )
+        self.assertEqual(rel["status_code"], 422)
+        self.assertEqual(
+            rel["decision"],
+            "ORGANIC_RELEVANCE_FLOOR_OR_OOS_BUYBOX_AD_VETO",
+        )
+
+        siv = evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput(
+                sivt_bot_click_drain_or_pacing_exhaustion_veto=True
+            )
+        )
+        self.assertEqual(siv["status_code"], 403)
+        self.assertEqual(
+            siv["decision"],
+            "SIVT_BOT_CLICK_DRAIN_OR_PACING_EXHAUSTION_VETO",
+        )
+
+        ftc = evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput(
+                covert_prompt_sponsorship_or_cleanroom_pii_breach=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 451)
+        self.assertEqual(
+            ftc["decision"],
+            "COVERT_PROMPT_SPONSORSHIP_OR_CLEANROOM_PII_BREACH",
+        )
+
+        optim = evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput(
+                quarterly_gmv_cannibalization_sivt_bot_and_oos_ad_pool_usd=480000.0,
+                relevance_floor_sivt_shield_and_ftc_sponsored_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_media_sponsored_agent_1610th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-media-sponsored-agent-1610th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

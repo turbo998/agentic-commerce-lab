@@ -57148,6 +57148,82 @@ def evaluate_passkey_biometric_checkout_505th_sandbox_policy(
 
 
 @dataclass(frozen=True)
+class RetailMediaSponsoredAgent1610thTestPolicyInput:
+    quarterly_gmv_cannibalization_sivt_bot_and_oos_ad_pool_usd: float = 480000.0
+    organic_relevance_floor_or_oos_buybox_ad_veto: bool = False
+    sivt_bot_click_drain_or_pacing_exhaustion_veto: bool = False
+    covert_prompt_sponsorship_or_cleanroom_pii_breach: bool = False
+    relevance_floor_sivt_shield_and_ftc_sponsored_ready: bool = False
+
+
+def evaluate_retail_media_sponsored_agent_1610th_test_policy(
+    policy_input: RetailMediaSponsoredAgent1610thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_gmv_cannibalization_sivt_bot_and_oos_ad_pool_usd
+        ),
+    )
+    if policy_input.covert_prompt_sponsorship_or_cleanroom_pii_breach:
+        return {
+            "status_code": 451,
+            "decision": "COVERT_PROMPT_SPONSORSHIP_OR_CLEANROOM_PII_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sivt_bot_click_drain_or_pacing_exhaustion_veto:
+        return {
+            "status_code": 403,
+            "decision": "SIVT_BOT_CLICK_DRAIN_OR_PACING_EXHAUSTION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.organic_relevance_floor_or_oos_buybox_ad_veto:
+        return {
+            "status_code": 422,
+            "decision": "ORGANIC_RELEVANCE_FLOOR_OR_OOS_BUYBOX_AD_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.relevance_floor_sivt_shield_and_ftc_sponsored_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "RELEVANCE_FLOOR_SIVT_SHIELD_AND_FTC_SPONSORED_CONFIRM",
+            "mandate_token": "rmn_sponsored_1610_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RETAIL_MEDIA_SPONSORED_AGENT_AUTHORIZED",
+        "mandate_token": "rmn_sponsored_1610_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -83584,6 +83660,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    retail_media_sponsored_agent_1610th_test_guard = {
+        "authorized_200": evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput()
+        ),
+        "relevance_or_oos_422": evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput(
+                organic_relevance_floor_or_oos_buybox_ad_veto=True
+            )
+        ),
+        "sivt_or_pacing_403": evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput(
+                sivt_bot_click_drain_or_pacing_exhaustion_veto=True
+            )
+        ),
+        "covert_or_pii_451": evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput(
+                covert_prompt_sponsorship_or_cleanroom_pii_breach=True
+            )
+        ),
+        "retail_media_sponsored_agent_1610th_test_409": evaluate_retail_media_sponsored_agent_1610th_test_policy(
+            RetailMediaSponsoredAgent1610thTestPolicyInput(
+                relevance_floor_sivt_shield_and_ftc_sponsored_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -84325,6 +84427,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_supply_chain_finance_round610_guard": b2b_supply_chain_finance_round610_guard,
         "ota_hotel_bedbank_730th_guide_guard": ota_hotel_bedbank_730th_guide_guard,
         "passkey_biometric_checkout_505th_sandbox_guard": passkey_biometric_checkout_505th_sandbox_guard,
+        "retail_media_sponsored_agent_1610th_test_guard": retail_media_sponsored_agent_1610th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -123047,6 +123150,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="pky505-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PASSKEY_SPC_3DS23_TRA_AND_RC65_STEPUP_CONFIRM · Mandate: passkey_3ds23_505_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="retail-media-sponsored-agent-1610th-test-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,610 项确定性单元测试里程碑：零售媒体网络 (RMN) 与智能体原生赞助商推荐、相关性底线 (&gt;=0.78)、GSP 二价拍卖与 SIVT 爬虫过滤沙盒 (Criteo Commerce Max vs. Moloco/Kevel vs. Koddi vs. Amazon RAS · 🏆 第 1,610 项测试里程碑！)</div>
+            <div class="finops-sub">针对高 CPC 低相关性广告强占首屏反噬自然成交毛利或断货商品继续烧钱、比价爬虫与预加载 Agent 在凌晨点光品牌商预算引发退赔、以及隐蔽把付费权重写进 LLM Prompt 违反 FTC 指南，执行相关性与在库 Buy-Box 锁 (HTTP 422)、MRC SIVT 零计费与 PID 控速锁 (HTTP 403) 及显式 Sponsored 徽章与 k&gt;=50 洁净室锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="rmn1610-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度高价低相关广告反噬自然成交毛利损失、断货/无 Buy-Box 广告空烧、SIVT 爬虫凌晨刷光预算退赔与隐蔽软文合规风险池 (USD)</span>
+            <input type="number" id="rmn1610-gross-input" value="480000" min="0" step="10000" oninput="recalcRetailMediaSponsoredAgent1610thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 硬性相关性底线 (&gt;=0.78)、总价值拍卖与实时在库 Buy-Box 门禁</span>
+            <select id="rmn1610-rel-select" onchange="recalcRetailMediaSponsoredAgent1610thTestSandbox()">
+              <option value="enforced" selected>强制：相关性&gt;=0.78 + 总价值(Bid*pCTR+毛利增量)最优 + 断货/丢Buy-Box秒停</option>
+              <option value="breach">阻断：高出价不相关商品强行霸屏反噬自然转化或断货商品继续扣费 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. MRC IAB SIVT 爬虫零计费过滤、GSP 二价与日内 PID 控速门禁</span>
+            <select id="rmn1610-siv-select" onchange="recalcRetailMediaSponsoredAgent1610thTestSandbox()">
+              <option value="enforced" selected>强制：实时剥离爬虫与预加载点击 ($0计费) + GSP 二价清算 + 日内 PID 平滑控速</option>
+              <option value="breach">否决：比价机器人点击照常扣费并在凌晨 3点烧穿广告主全天预算 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. FTC / EU DSA 显式 Sponsored 徽章隔离与 k&gt;=50 隐私洁净室门禁</span>
+            <select id="rmn1610-ftc-select" onchange="recalcRetailMediaSponsoredAgent1610thTestSandbox()">
+              <option value="enforced" selected>强制：严禁商业权重污染 LLM Prompt，独立 Sponsored 卡片 + k&gt;=50 差分隐私归因</option>
+              <option value="breach">拦截：暗中修改大模型回答吹捧付费品牌或小样本归因泄露买家 PII (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 毛利感知总价值拍卖、SIVT 反作弊护盾与 Ghost-Ad 增量归因模式</span>
+            <select id="rmn1610-opt-select" onchange="recalcRetailMediaSponsoredAgent1610thTestSandbox()">
+              <option value="enabled" selected>开启：&gt;=0.78 相关性底线 + 总价值 GSP + SIVT 零计费 (-44% 商业化与毛利损耗)</option>
+              <option value="baseline">关闭：纯按最高 CPC 排序、无爬虫过滤与一价竞价基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理自然 GMV 反噬、SIVT 退赔与断货空烧敞口</div>
+            <div class="finops-kpi-val" id="rmn1610-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净广告引擎与洁净室归因运行成本</div>
+            <div class="finops-kpi-val" id="rmn1610-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回自然成交毛利、品牌预算退赔与合规罚金</div>
+            <div class="finops-kpi-val" id="rmn1610-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="rmn1610-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 RELEVANCE_FLOOR_SIVT_SHIELD_AND_FTC_SPONSORED_CONFIRM · Mandate: rmn_sponsored_1610_optim_409
         </div>
       </div>
 
@@ -171997,6 +172161,79 @@ function recalcPasskeyBiometricCheckout505thSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_PASSKEY_BIOMETRIC_CHECKOUT_AUTHORIZED · Mandate: passkey_3ds23_505_200';
+}}
+
+function recalcRetailMediaSponsoredAgent1610thTestSandbox() {{
+  const grossInput = document.getElementById('rmn1610-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const relGate = document.getElementById('rmn1610-rel-select').value;
+  const sivGate = document.getElementById('rmn1610-siv-select').value;
+  const ftcGate = document.getElementById('rmn1610-ftc-select').value;
+  const optMode = document.getElementById('rmn1610-opt-select').value;
+
+  const grossKpi = document.getElementById('rmn1610-gross-kpi');
+  const netKpi = document.getElementById('rmn1610-net-kpi');
+  const savingsKpi = document.getElementById('rmn1610-savings-kpi');
+  const statusKpi = document.getElementById('rmn1610-status-kpi');
+  const banner = document.getElementById('rmn1610-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (ftcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 COVERT_PROMPT_SPONSORSHIP_OR_CLEANROOM_PII_BREACH · Mandate: null';
+    return;
+  }}
+  if (sivGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SIVT_BOT_CLICK_DRAIN_OR_PACING_EXHAUSTION_VETO · Mandate: null';
+    return;
+  }}
+  if (relGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 ORGANIC_RELEVANCE_FLOOR_OR_OOS_BUYBOX_AD_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 RELEVANCE_FLOOR_SIVT_SHIELD_AND_FTC_SPONSORED_CONFIRM · Mandate: rmn_sponsored_1610_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RETAIL_MEDIA_SPONSORED_AGENT_AUTHORIZED · Mandate: rmn_sponsored_1610_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
