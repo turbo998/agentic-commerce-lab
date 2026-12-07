@@ -48362,6 +48362,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_mor_1030th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderMor1030thSvgPolicyInput,
+            evaluate_cross_border_mor_1030th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_mor_1030th_svg_policy(
+            CrossBorderMor1030thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "crossborder_mor_1030th_200",
+        )
+
+        ddp = evaluate_cross_border_mor_1030th_svg_policy(
+            CrossBorderMor1030thSvgPolicyInput(
+                ddu_unpaid_duty_shipment_or_pre_discount_ioss_h7_overvaluation_veto=True
+            )
+        )
+        self.assertEqual(ddp["status_code"], 422)
+        self.assertEqual(
+            ddp["decision"],
+            "DDU_UNPAID_DUTY_SHIPMENT_OR_PRE_DISCOUNT_IOSS_H7_OVERVALUATION_VETO",
+        )
+
+        fx = evaluate_cross_border_mor_1030th_svg_policy(
+            CrossBorderMor1030thSvgPolicyInput(
+                forced_double_fx_conversion_or_iso4217_minor_unit_exponent_veto=True
+            )
+        )
+        self.assertEqual(fx["status_code"], 403)
+        self.assertEqual(
+            fx["decision"],
+            "FORCED_DOUBLE_FX_CONVERSION_OR_ISO4217_MINOR_UNIT_EXPONENT_VETO",
+        )
+
+        rte = evaluate_cross_border_mor_1030th_svg_policy(
+            CrossBorderMor1030thSvgPolicyInput(
+                misrouted_core_market_mor_fee_bleed_or_unregistered_tail_sor_tax_breach=True
+            )
+        )
+        self.assertEqual(rte["status_code"], 451)
+        self.assertEqual(
+            rte["decision"],
+            "MISROUTED_CORE_MARKET_MOR_FEE_BLEED_OR_UNREGISTERED_TAIL_SOR_TAX_BREACH",
+        )
+
+        optim = evaluate_cross_border_mor_1030th_svg_policy(
+            CrossBorderMor1030thSvgPolicyInput(
+                quarterly_ddu_refusal_double_fx_and_misrouted_mor_fee_pool_usd=540000.0,
+                guaranteed_ddp_like_for_like_viban_and_hybrid_sor_mor_routing_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 232200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 307800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_mor_1030th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-mor-1030th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
