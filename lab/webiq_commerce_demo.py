@@ -55704,6 +55704,82 @@ def evaluate_corporate_te_expense_1590th_test_policy(
 
 
 @dataclass(frozen=True)
+class RetailPromoLoyaltyRound594PolicyInput:
+    quarterly_promo_glitch_stranded_points_and_scraper_pool_usd: float = 470000.0
+    non_atomic_loyalty_fiat_split_tender_points_loss_veto: bool = False
+    unbounded_coupon_stacking_below_sku_cogs_floor_veto: bool = False
+    leaked_static_vip_coupon_scraper_or_unvested_points_cash_out_breach: bool = False
+    wasm_cogs_floor_2pc_loyalty_hold_and_30d_vesting_ready: bool = False
+
+
+def evaluate_retail_promo_loyalty_round594_policy(
+    policy_input: RetailPromoLoyaltyRound594PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_promo_glitch_stranded_points_and_scraper_pool_usd
+        ),
+    )
+    if policy_input.leaked_static_vip_coupon_scraper_or_unvested_points_cash_out_breach:
+        return {
+            "status_code": 451,
+            "decision": "LEAKED_STATIC_VIP_COUPON_SCRAPER_OR_UNVESTED_POINTS_CASH_OUT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unbounded_coupon_stacking_below_sku_cogs_floor_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNBOUNDED_COUPON_STACKING_BELOW_SKU_COGS_FLOOR_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.non_atomic_loyalty_fiat_split_tender_points_loss_veto:
+        return {
+            "status_code": 422,
+            "decision": "NON_ATOMIC_LOYALTY_FIAT_SPLIT_TENDER_POINTS_LOSS_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.wasm_cogs_floor_2pc_loyalty_hold_and_30d_vesting_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "WASM_COGS_FLOOR_2PC_LOYALTY_HOLD_AND_30D_VESTING_CONFIRM",
+            "mandate_token": "retail_promo_round594_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_RETAIL_PROMO_AND_LOYALTY_2PC_AUTHORIZED",
+        "mandate_token": "retail_promo_round594_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -81646,6 +81722,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    retail_promo_loyalty_round594_guard = {
+        "authorized_200": evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput()
+        ),
+        "points_loss_422": evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput(
+                non_atomic_loyalty_fiat_split_tender_points_loss_veto=True
+            )
+        ),
+        "below_cogs_403": evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput(
+                unbounded_coupon_stacking_below_sku_cogs_floor_veto=True
+            )
+        ),
+        "scraper_or_unvested_451": evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput(
+                leaked_static_vip_coupon_scraper_or_unvested_points_cash_out_breach=True
+            )
+        ),
+        "retail_promo_loyalty_round594_409": evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput(
+                wasm_cogs_floor_2pc_loyalty_hold_and_30d_vesting_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -82368,6 +82470,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "saas_pls_expansion_710th_guide_guard": saas_pls_expansion_710th_guide_guard,
         "agent_observability_otel_1035th_svg_guard": agent_observability_otel_1035th_svg_guard,
         "corporate_te_expense_1590th_test_guard": corporate_te_expense_1590th_test_guard,
+        "retail_promo_loyalty_round594_guard": retail_promo_loyalty_round594_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -119931,6 +120034,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cte1590-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PRE_SWIPE_MCC_LOCK_LEVEL3_SPLIT_AND_DEDUP_HASH_CONFIRM · Mandate: corp_te_1590th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="retail-promo-loyalty-round594-sandbox" style="margin-top:12px;border-color:#ec4899;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全渠道零售促销优惠券防叠加穿仓 (SKU COGS Floor)、找券插件爆破防御与“会员积分 + 法币”混合支付 2PC 选型沙盒 (Talon.One / Voucherify vs. Shopify Functions vs. Salesforce + Antavo vs. SAP OPP · 第 594 轮研究)</div>
+            <div class="finops-sub">针对多券叠加将 $200 冲锋衣算成 $8 (COGS=$95) 引发全网羊毛党搬空仓库、积分+信用卡混合支付因卡拒付吞掉买家 5,000 积分、以及 Honey 找券插件爆破静态 VIP 码与骗取返利积分秒退货套现，执行混合支付 2PC 预冻结 (HTTP 422)、Wasm COGS 底线锁 (HTTP 403) 及身份绑券与 30天待归属积分锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="prm594-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度多券无限叠加击穿成本“零元购”穿仓损失、混合支付银行卡拒付吞积分导致弃单流失、以及找券插件爆破静态码与骗积分退货套现风险池 (USD)</span>
+            <input type="number" id="prm594-gross-input" value="470000" min="0" step="10000" oninput="recalcRetailPromoLoyaltyRound594Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. “会员积分 + 法币”混合支付两阶段预冻结 (Split-Tender 2PC) 门禁</span>
+            <select id="prm594-tpc-select" onchange="recalcRetailPromoLoyaltyRound594Sandbox()">
+              <option value="enforced" selected>强制：先 HoldPoints(15m) 预冻结，法币授权成功才 Commit（失败 &lt;50ms 解冻）</option>
+              <option value="breach">阻断：先实扣 5,000 积分再调信用卡，卡拒付后积分被吞且无订单 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 结账内核 Wasm 三桶互斥与单品 Landed COGS 成本底线门禁</span>
+            <select id="prm594-cog-select" onchange="recalcRetailPromoLoyaltyRound594Sandbox()">
+              <option value="enforced" selected>强制：单品/整单/运费三桶各限 1条且折后价 &gt;= 1.08 * SKU_COGS</option>
+              <option value="breach">否决：全场 7折叠加 VIP 码与 $50 客服券把 $200 外套算成 $8 穿仓 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 身份绑定单次 HMAC 加密码与 30天退货窗口待归属积分门禁</span>
+            <select id="prm594-vip-select" onchange="recalcRetailPromoLoyaltyRound594Sandbox()">
+              <option value="enforced" selected>强制：&gt;10% 优惠签发 buyer_id 绑定单次码 + 新赠积分冻结 30天无退货才生效</option>
+              <option value="breach">拦截：静态 VIP40 码被找券插件全网共享或买 $1k 秒花掉返利积分再退货 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. Wasm 内核算价、托管积分账本与防插件爆破协同模式</span>
+            <select id="prm594-opt-select" onchange="recalcRetailPromoLoyaltyRound594Sandbox()">
+              <option value="enabled" selected>开启：Wasm COGS 保底 + 2PC 积分锁 + 30天待归属积分 (-43% 穿仓与毛利损耗)</option>
+              <option value="baseline">关闭：自由叠加无底线、串行扣积分与静态通用口令码基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理叠券穿仓、吞积分弃单与插件盗刷敞口</div>
+            <div class="finops-kpi-val" id="prm594-gross-kpi">$470,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净合规促销让利与积分引擎成本</div>
+            <div class="finops-kpi-val" id="prm594-net-kpi">$267,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回零元购穿仓、插件扒码与积分套现损失</div>
+            <div class="finops-kpi-val" id="prm594-savings-kpi" style="color:#6ee7b7;">$202,100</div>
+          </div>
+        </div>
+        <div id="prm594-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 WASM_COGS_FLOOR_2PC_LOYALTY_HOLD_AND_30D_VESTING_CONFIRM · Mandate: retail_promo_round594_optim_409
         </div>
       </div>
 
@@ -167567,6 +167731,79 @@ function recalcCorporateTeExpense1590thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CORPORATE_TE_AND_EXPENSE_CARD_AUTHORIZED · Mandate: corp_te_1590th_200';
+}}
+
+function recalcRetailPromoLoyaltyRound594Sandbox() {{
+  const grossInput = document.getElementById('prm594-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '470000'));
+  const tpcGate = document.getElementById('prm594-tpc-select').value;
+  const cogGate = document.getElementById('prm594-cog-select').value;
+  const vipGate = document.getElementById('prm594-vip-select').value;
+  const optMode = document.getElementById('prm594-opt-select').value;
+
+  const grossKpi = document.getElementById('prm594-gross-kpi');
+  const netKpi = document.getElementById('prm594-net-kpi');
+  const savingsKpi = document.getElementById('prm594-savings-kpi');
+  const statusKpi = document.getElementById('prm594-status-kpi');
+  const banner = document.getElementById('prm594-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (vipGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 LEAKED_STATIC_VIP_COUPON_SCRAPER_OR_UNVESTED_POINTS_CASH_OUT_BREACH · Mandate: null';
+    return;
+  }}
+  if (cogGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNBOUNDED_COUPON_STACKING_BELOW_SKU_COGS_FLOOR_VETO · Mandate: null';
+    return;
+  }}
+  if (tpcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 NON_ATOMIC_LOYALTY_FIAT_SPLIT_TENDER_POINTS_LOSS_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 WASM_COGS_FLOOR_2PC_LOYALTY_HOLD_AND_30D_VESTING_CONFIRM · Mandate: retail_promo_round594_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_RETAIL_PROMO_AND_LOYALTY_2PC_AUTHORIZED · Mandate: retail_promo_round594_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

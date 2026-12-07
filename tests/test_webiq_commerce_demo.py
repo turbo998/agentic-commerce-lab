@@ -48838,6 +48838,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_promo_loyalty_round594_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailPromoLoyaltyRound594PolicyInput,
+            evaluate_retail_promo_loyalty_round594_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "retail_promo_round594_200",
+        )
+
+        tpc = evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput(
+                non_atomic_loyalty_fiat_split_tender_points_loss_veto=True
+            )
+        )
+        self.assertEqual(tpc["status_code"], 422)
+        self.assertEqual(
+            tpc["decision"],
+            "NON_ATOMIC_LOYALTY_FIAT_SPLIT_TENDER_POINTS_LOSS_VETO",
+        )
+
+        cog = evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput(
+                unbounded_coupon_stacking_below_sku_cogs_floor_veto=True
+            )
+        )
+        self.assertEqual(cog["status_code"], 403)
+        self.assertEqual(
+            cog["decision"],
+            "UNBOUNDED_COUPON_STACKING_BELOW_SKU_COGS_FLOOR_VETO",
+        )
+
+        vip = evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput(
+                leaked_static_vip_coupon_scraper_or_unvested_points_cash_out_breach=True
+            )
+        )
+        self.assertEqual(vip["status_code"], 451)
+        self.assertEqual(
+            vip["decision"],
+            "LEAKED_STATIC_VIP_COUPON_SCRAPER_OR_UNVESTED_POINTS_CASH_OUT_BREACH",
+        )
+
+        optim = evaluate_retail_promo_loyalty_round594_policy(
+            RetailPromoLoyaltyRound594PolicyInput(
+                quarterly_promo_glitch_stranded_points_and_scraper_pool_usd=470000.0,
+                wasm_cogs_floor_2pc_loyalty_hold_and_30d_vesting_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 202100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 267900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("retail_promo_loyalty_round594_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-promo-loyalty-round594-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

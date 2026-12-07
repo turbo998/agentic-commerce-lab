@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1037" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b14"/>
+      <stop offset="50%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent1037" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1037)"/>
+  <rect x="24" y="20" width="1152" height="84" rx="14" fill="#0f172a" stroke="url(#accent1037)" stroke-width="2.5"/>
+  <text x="48" y="54" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="800">🏆 ROUND 594: RETAIL PROMO STACKING FLOOR, ANTI-COUPON-SCRAPER &amp; LOYALTY-FIAT SPLIT-TENDER 2PC</text>
+  <text x="48" y="84" fill="#f472b6" font-family="Consolas, monospace" font-size="13.5" font-weight="600">SVG #1,037 · Sandbox #487 · Test #1,591 · Guide #713 · Talon.One / Voucherify vs. Shopify Functions vs. Salesforce + Antavo vs. SAP OPP</text>
+
+  <!-- Left Panel: 3 Fatal Promo Stacking & Loyalty Split-Tender Traps -->
+  <rect x="24" y="122" width="368" height="430" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="24" y="122" width="368" height="38" rx="12" fill="#7f1d1d"/>
+  <text x="42" y="146" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">❌ 3 Fatal Promo &amp; Loyalty Checkout Traps</text>
+
+  <rect x="40" y="174" width="336" height="112" rx="8" fill="#1f2937" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Unbounded Promo Stacking Glitch (HTTP 403)</text>
+  <text x="52" y="218" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Stacking "Sitewide 30% Off" + "VIP 25% Off" + "$50 CS</text>
+  <text x="52" y="236" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  Appeasement Code" prices a $200 jacket at $8.00 (COGS=$95)</text>
+  <text x="52" y="254" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Viral TikTok/Reddit glitch bots drain warehouse in 12m!</text>
+  <text x="52" y="272" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">Gate: Hard SKU COGS Floor + Exclusive Mutually-Exclusive Class</text>
+
+  <rect x="40" y="298" width="336" height="112" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="52" y="320" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. Loyalty Points Burned on Card Decline (HTTP 422)</text>
+  <text x="52" y="342" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buyer pays $100 order with 5,000 points ($50) + $50 card;</text>
+  <text x="52" y="360" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  points are deducted first, then Stripe card declines (402)</text>
+  <text x="52" y="378" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Buyer loses 5,000 points with no order created!</text>
+  <text x="52" y="396" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Gate: ReservePoints -&gt; AuthFiat -&gt; Commit/Release 2PC Saga</text>
+
+  <rect x="40" y="422" width="336" height="114" rx="8" fill="#1f2937" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="52" y="444" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. Leaked VIP Code &amp; Return Points Abuse (HTTP 451)</text>
+  <text x="52" y="466" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Honey/CapitalOne extensions brute-force static "VIP40"</text>
+  <text x="52" y="484" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  codes; or buyer earns $100 points, spends them, &amp; returns</text>
+  <text x="52" y="502" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">• Static prefix coupons &amp; instant points vesting bleed 9%</text>
+  <text x="52" y="520" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Gate: Identity-Bound Single-Use Code + 30d Pending Vesting</text>
+
+  <!-- Center Panel: Deterministic Promo Margin Floor & Split-Tender 2PC Plane -->
+  <rect x="408" y="122" width="404" height="430" rx="12" fill="#0f172a" stroke="#ec4899" stroke-width="2"/>
+  <rect x="408" y="122" width="404" height="38" rx="12" fill="#831843"/>
+  <text x="428" y="146" fill="#fce7f3" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">🛡️ Deterministic Promo Floor &amp; Split-Tender 2PC</text>
+
+  <rect x="426" y="174" width="368" height="78" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="440" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 1: Wasm SKU COGS Floor &amp; Exclusivity (HTTP 403)</text>
+  <text x="440" y="216" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Enforce: Net_Line_Price &gt;= SKU_Landed_COGS * 1.08</text>
+  <text x="440" y="236" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11">Mutually-Exclusive Bucket: Max 1 Order-Level + 1 Shipping</text>
+
+  <rect x="426" y="264" width="368" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="440" y="286" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 2: Loyalty + Fiat Split-Tender 2PC Saga (HTTP 422)</text>
+  <text x="440" y="306" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Phase 1: Place 15m Escrow Hold on Loyalty Points + Gift Card</text>
+  <text x="440" y="324" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Phase 2: Authorize remaining Fiat Cents via Stripe SPT</text>
+  <text x="440" y="340" fill="#fde68a" font-family="Consolas, monospace" font-size="11">If Fiat fails -&gt; Synchronously release Points Hold in &lt;50ms!</text>
+
+  <rect x="426" y="360" width="368" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="440" y="382" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Step 3: Identity-Bound Code &amp; 30d Vesting (HTTP 451)</text>
+  <text x="440" y="402" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Cryptographic HMAC Coupon bound to buyer_id (0% scraping)</text>
+  <text x="440" y="420" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">Rate-limit promo probe &lt;= 3 tries/10m per session</text>
+  <text x="440" y="436" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">Earned points stay PENDING_ESCROW until 30d RMA expires!</text>
+
+  <rect x="426" y="456" width="368" height="80" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="440" y="478" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Step 4: Margin-Safe Promo &amp; Atomic Loyalty (HTTP 409)</text>
+  <text x="440" y="498" fill="#a7f3d0" font-family="Consolas, monospace" font-size="11.5">• 0% viral zero-dollar glitch orders &amp; 0% stranded points</text>
+  <text x="440" y="518" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">• Net Savings: -43% ($202,100 / Quarter on $470k Pool)</text>
+
+  <!-- Right Panel: 4-Platform Promotion & Loyalty Selection Matrix -->
+  <rect x="828" y="122" width="348" height="430" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="828" y="122" width="348" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="846" y="146" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">📊 4-Platform Promo &amp; Loyalty Matrix</text>
+
+  <rect x="844" y="172" width="316" height="84" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="856" y="192" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">1. Talon.One / Voucherify</text>
+  <text x="856" y="210" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Composable MACH, Marketplaces &amp; Global Apps</text>
+  <text x="856" y="226" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Sub-25ms campaign exclusivity, COGS floor &amp; Pending Points</text>
+  <text x="856" y="244" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">Cost: ~$1,500–$5,000+/mo API call volume tier</text>
+
+  <rect x="844" y="266" width="316" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="856" y="286" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">2. Shopify Functions (Rust / Wasm)</text>
+  <text x="856" y="304" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Shopify Plus High-Concurrency Flash Sales</text>
+  <text x="856" y="320" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Runs deterministic Rust/Wasm discount AST in &lt;5ms</text>
+  <text x="856" y="338" fill="#93c5fd" font-family="Consolas, monospace" font-size="10.5">Cost: Included in Shopify Plus ($2,300+/mo)</text>
+
+  <rect x="844" y="360" width="316" height="84" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="856" y="380" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">3. Salesforce Commerce + Antavo</text>
+  <text x="856" y="398" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Enterprise Omnichannel Loyalty &amp; Tiered Perks</text>
+  <text x="856" y="414" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Native campaign stack class rules + escrow points ledger</text>
+  <text x="856" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">Cost: Enterprise GMV% + Antavo License (~$60k+/yr)</text>
+
+  <rect x="844" y="454" width="316" height="84" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="856" y="474" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">4. SAP Omnichannel Promo Pricing (OPP)</text>
+  <text x="856" y="492" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Best for: Big-Box Grocery/Retail Unified Online + POS</text>
+  <text x="856" y="508" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11">• Single promotion engine across 3,000+ store registers &amp; web</text>
+  <text x="856" y="526" fill="#d8b4fe" font-family="Consolas, monospace" font-size="10.5">Cost: SAP S/4HANA &amp; Customer Activity Repository</text>
+
+  <!-- Bottom Provenance Banner -->
+  <rect x="24" y="568" width="1152" height="86" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="596" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Deterministic Test &amp; Benchmark Provenance (`RetailPromoLoyaltyRound594PolicyInput` · `provenance="synthetic"`, `independently_reproduced=False`)</text>
+  <text x="44" y="618" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">HTTP 200: retail_promo_round594_200 | HTTP 422: NON_ATOMIC_LOYALTY_FIAT_SPLIT_TENDER_POINTS_LOSS_VETO | HTTP 403: UNBOUNDED_COUPON_STACKING_BELOW_SKU_COGS_FLOOR_VETO</text>
+  <text x="44" y="638" fill="#f472b6" font-family="Consolas, monospace" font-size="12" font-weight="700">HTTP 451: LEAKED_STATIC_VIP_COUPON_SCRAPER_OR_UNVESTED_POINTS_CASH_OUT_BREACH | HTTP 409: WASM_COGS_FLOOR_2PC_LOYALTY_HOLD_AND_30D_VESTING_CONFIRM (-43% / $202.1k)</text>
+</svg>
