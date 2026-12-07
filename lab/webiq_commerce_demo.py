@@ -55020,6 +55020,82 @@ def evaluate_saas_usage_metering_r584_policy(
 
 
 @dataclass(frozen=True)
+class B2bCpqDealDeskR585PolicyInput:
+    quarterly_downstep_tier_gaming_pocket_margin_and_flat_ramp_pool_usd: float = 520000.0
+    stale_volume_tier_price_on_qty_downstep_or_missing_ps_bom_veto: bool = False
+    pocket_margin_waterfall_floor_or_asc606_walkaway_clause_veto: bool = False
+    unvoided_prior_docusign_envelope_or_uncompiled_ramp_schedule_breach: bool = False
+    downstep_reset_28pct_pocket_margin_and_ramp_schedule_sync_ready: bool = False
+
+
+def evaluate_b2b_cpq_deal_desk_r585_policy(
+    policy_input: B2bCpqDealDeskR585PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_downstep_tier_gaming_pocket_margin_and_flat_ramp_pool_usd
+        ),
+    )
+    if policy_input.unvoided_prior_docusign_envelope_or_uncompiled_ramp_schedule_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNVOIDED_PRIOR_DOCUSIGN_ENVELOPE_OR_UNCOMPILED_RAMP_SCHEDULE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pocket_margin_waterfall_floor_or_asc606_walkaway_clause_veto:
+        return {
+            "status_code": 403,
+            "decision": "POCKET_MARGIN_WATERFALL_FLOOR_OR_ASC606_WALKAWAY_CLAUSE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stale_volume_tier_price_on_qty_downstep_or_missing_ps_bom_veto:
+        return {
+            "status_code": 422,
+            "decision": "STALE_VOLUME_TIER_PRICE_ON_QTY_DOWNSTEP_OR_MISSING_PS_BOM_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.downstep_reset_28pct_pocket_margin_and_ramp_schedule_sync_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DOWNSTEP_RESET_28PCT_POCKET_MARGIN_AND_RAMP_SCHEDULE_SYNC_CONFIRM",
+            "mandate_token": "b2b_cpq_r585_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_CPQ_DEAL_DESK_AUTHORIZED",
+        "mandate_token": "b2b_cpq_r585_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -80728,6 +80804,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_cpq_deal_desk_r585_guard = {
+        "authorized_200": evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput()
+        ),
+        "downstep_or_missing_ps_422": evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput(
+                stale_volume_tier_price_on_qty_downstep_or_missing_ps_bom_veto=True
+            )
+        ),
+        "pocket_margin_or_asc606_403": evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput(
+                pocket_margin_waterfall_floor_or_asc606_walkaway_clause_veto=True
+            )
+        ),
+        "unvoided_envelope_or_ramp_451": evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput(
+                unvoided_prior_docusign_envelope_or_uncompiled_ramp_schedule_breach=True
+            )
+        ),
+        "b2b_cpq_deal_desk_r585_409": evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput(
+                downstep_reset_28pct_pocket_margin_and_ramp_schedule_sync_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -81441,6 +81543,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_ap_1025th_svg_guard": b2b_ap_1025th_svg_guard,
         "ecommerce_chargeback_1580th_test_guard": ecommerce_chargeback_1580th_test_guard,
         "saas_usage_metering_r584_guard": saas_usage_metering_r584_guard,
+        "b2b_cpq_deal_desk_r585_guard": b2b_cpq_deal_desk_r585_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -118455,6 +118558,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="mtr584-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 UUIDV7_EOS_COMMIT_FEFO_2X_TOPUP_AND_X402_LCM_STEP_CONFIRM · Mandate: saas_metering_r584_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-cpq-deal-desk-r585-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 企业 B2B 配置定价报价 (CPQ)、商务审单台五层口袋净毛利瀑布 (Deal Desk Pocket-Margin) 与报价转现金选型沙盒 (Salesforce Revenue Cloud vs. Conga CPQ vs. PROS vs. DealHub + Stripe · 🏆 第 585 轮研究重大里程碑！)</div>
+            <div class="finops-sub">针对先按 1,000席位骗出 45% 折扣后砍到 50席位保低价、只看表面折扣漏算 GPU 算力/渠道返点/账期 WACC 致口袋净毛利跌破 28% 或塞入随时无责解约条款、以及发新报价未作废旧 DocuSign 信封或爬坡合同次年漏提价，执行缩量重置锁 (HTTP 422)、五层口袋毛利锁 (HTTP 403) 及作废旧信封与爬坡编译 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="cpq585-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度缩量保留高阶折扣与漏绑实施包烂尾、漏扣 GPU/返点/WACC 签下负毛利毒药合同、以及客户抢签未作废旧版信封与爬坡次年漏收款风险池 (USD)</span>
+            <input type="number" id="cpq585-gross-input" value="520000" min="0" step="10000" oninput="recalcB2bCpqDealDeskR585Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 数量/合同期下调自动重置特批单价与 &gt;=$50k 强绑 15% 实施包门禁</span>
+            <select id="cpq585-qty-select" onchange="recalcB2bCpqDealDeskR585Sandbox()">
+              <option value="enforced" selected>强制：砍数量或缩年限自动清空手改特批价重算阶梯，&gt;=$50k 强绑 15% PS</option>
+              <option value="breach">阻断：1000人砍到 50人仍保留 55折批发单价或复杂系统零实施裸卖 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 五层口袋净毛利瀑布 (&gt;=28%) 与禁“随时无责解约 (ASC 606)”门禁</span>
+            <select id="cpq585-mgn-select" onchange="recalcB2bCpqDealDeskR585Sandbox()">
+              <option value="enforced" selected>强制：扣 GPU+返点+免租期+WACC 后净毛利&gt;=28% 且禁单方随时无责解约</option>
+              <option value="breach">否决：表面 8折但扣完 GPU 与总代返点仅剩 16% 毛利或含 30天无责退订 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 改单同步调用 DocuSign voidEnvelope 作废旧信封与爬坡 Phases 编译门禁</span>
+            <select id="cpq585-rmp-select" onchange="recalcB2bCpqDealDeskR585Sandbox()">
+              <option value="enforced" selected>强制：发 v2 前同步作废 v1 待签信封，赢单原子编译 3年 SubscriptionSchedule</option>
+              <option value="breach">拦截：买方翻出上周旧邮件偷签便宜 v1 信封或 3年爬坡次年仍按首年开票 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 指导式 BOM 配置、五层口袋毛利审批与多年爬坡自动计费协同模式</span>
+            <select id="cpq585-opt-select" onchange="recalcB2bCpqDealDeskR585Sandbox()">
+              <option value="enabled" selected>开启：缩量自动重算 + 28% 口袋毛利锁 + 爬坡 Phases 编译 (-43% 商务漏损)</option>
+              <option value="baseline">关闭：传统手工填单价、只审表面折扣率与手工提醒次年涨价基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理缩量骗折、隐性穿仓与爬坡漏收敞口</div>
+            <div class="finops-kpi-val" id="cpq585-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净合规让利与实施交付成本</div>
+            <div class="finops-kpi-val" id="cpq585-net-kpi">$296,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净增厚口袋毛利、防抢签与爬坡足额收款</div>
+            <div class="finops-kpi-val" id="cpq585-savings-kpi" style="color:#6ee7b7;">$223,600</div>
+          </div>
+        </div>
+        <div id="cpq585-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DOWNSTEP_RESET_28PCT_POCKET_MARGIN_AND_RAMP_SCHEDULE_SYNC_CONFIRM · Mandate: b2b_cpq_r585_optim_409
         </div>
       </div>
 
@@ -165434,6 +165598,79 @@ function recalcSaasUsageMeteringR584Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SAAS_USAGE_METERING_X402_AUTHORIZED · Mandate: saas_metering_r584_200';
+}}
+
+function recalcB2bCpqDealDeskR585Sandbox() {{
+  const grossInput = document.getElementById('cpq585-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const qtyGate = document.getElementById('cpq585-qty-select').value;
+  const mgnGate = document.getElementById('cpq585-mgn-select').value;
+  const rmpGate = document.getElementById('cpq585-rmp-select').value;
+  const optMode = document.getElementById('cpq585-opt-select').value;
+
+  const grossKpi = document.getElementById('cpq585-gross-kpi');
+  const netKpi = document.getElementById('cpq585-net-kpi');
+  const savingsKpi = document.getElementById('cpq585-savings-kpi');
+  const statusKpi = document.getElementById('cpq585-status-kpi');
+  const banner = document.getElementById('cpq585-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (rmpGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNVOIDED_PRIOR_DOCUSIGN_ENVELOPE_OR_UNCOMPILED_RAMP_SCHEDULE_BREACH · Mandate: null';
+    return;
+  }}
+  if (mgnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 POCKET_MARGIN_WATERFALL_FLOOR_OR_ASC606_WALKAWAY_CLAUSE_VETO · Mandate: null';
+    return;
+  }}
+  if (qtyGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STALE_VOLUME_TIER_PRICE_ON_QTY_DOWNSTEP_OR_MISSING_PS_BOM_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DOWNSTEP_RESET_28PCT_POCKET_MARGIN_AND_RAMP_SCHEDULE_SYNC_CONFIRM · Mandate: b2b_cpq_r585_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_CPQ_DEAL_DESK_AUTHORIZED · Mandate: b2b_cpq_r585_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

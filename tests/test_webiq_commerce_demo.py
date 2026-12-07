@@ -48226,6 +48226,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_cpq_deal_desk_r585_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bCpqDealDeskR585PolicyInput,
+            evaluate_b2b_cpq_deal_desk_r585_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_cpq_r585_200",
+        )
+
+        qty = evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput(
+                stale_volume_tier_price_on_qty_downstep_or_missing_ps_bom_veto=True
+            )
+        )
+        self.assertEqual(qty["status_code"], 422)
+        self.assertEqual(
+            qty["decision"],
+            "STALE_VOLUME_TIER_PRICE_ON_QTY_DOWNSTEP_OR_MISSING_PS_BOM_VETO",
+        )
+
+        mgn = evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput(
+                pocket_margin_waterfall_floor_or_asc606_walkaway_clause_veto=True
+            )
+        )
+        self.assertEqual(mgn["status_code"], 403)
+        self.assertEqual(
+            mgn["decision"],
+            "POCKET_MARGIN_WATERFALL_FLOOR_OR_ASC606_WALKAWAY_CLAUSE_VETO",
+        )
+
+        rmp = evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput(
+                unvoided_prior_docusign_envelope_or_uncompiled_ramp_schedule_breach=True
+            )
+        )
+        self.assertEqual(rmp["status_code"], 451)
+        self.assertEqual(
+            rmp["decision"],
+            "UNVOIDED_PRIOR_DOCUSIGN_ENVELOPE_OR_UNCOMPILED_RAMP_SCHEDULE_BREACH",
+        )
+
+        optim = evaluate_b2b_cpq_deal_desk_r585_policy(
+            B2bCpqDealDeskR585PolicyInput(
+                quarterly_downstep_tier_gaming_pocket_margin_and_flat_ramp_pool_usd=520000.0,
+                downstep_reset_28pct_pocket_margin_and_ramp_schedule_sync_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_cpq_deal_desk_r585_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-cpq-deal-desk-r585-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

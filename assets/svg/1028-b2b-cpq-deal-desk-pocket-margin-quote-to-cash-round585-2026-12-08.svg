@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1028" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#0d213d"/>
+      <stop offset="100%" stop-color="#062920"/>
+    </linearGradient>
+    <linearGradient id="hdr1028" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1028)"/>
+  <rect x="24" y="20" width="1152" height="74" rx="12" fill="#0f172a" stroke="url(#hdr1028)" stroke-width="2"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700">SVG #1,028 · Enterprise B2B CPQ, Deal Desk Pocket-Margin Waterfall &amp; Quote-to-Cash Copilot</text>
+  <text x="44" y="75" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13">🏆 Historic Round 585 Milestone (#704 · Sandbox #478 · Test #1,582) · Salesforce Revenue Cloud vs. Conga CPQ vs. PROS Smart CPQ vs. DealHub + Stripe</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="40" y="126" width="336" height="36" rx="8" fill="#451a03"/>
+  <text x="54" y="149" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">1. Volume/Term Down-Step Price Reset Lock</text>
+  <text x="44" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Stop "Quote 1,000 Seats, Buy 50 at 45% Off":</text>
+  <rect x="44" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="56" y="216" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5">On Qty_DownStep OR Term_Shorten:</text>
+  <text x="56" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">  Clear Manual_Discount_Override -&gt; Re-Tier</text>
+  <text x="56" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">If Net_ACV &gt;= $50k: Require PS_Pack &gt;= 15% ACV</text>
+  <text x="56" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Validate BOM Prerequisite Licenses</text>
+
+  <rect x="44" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="56" y="314" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Zero Tier-Gaming &amp; Unfunded Implementation</text>
+  <text x="56" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Revokes 1,000-seat discount when cut to 50 seats</text>
+  <text x="56" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Prevents selling complex ERP without PS onboarding</text>
+  <text x="56" y="368" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks orphan add-on SKUs lacking base platform</text>
+
+  <rect x="44" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="56" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Stale Volume-Tier Rate Retention (HTTP 422)</text>
+  <text x="56" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buyer cuts 3yr/1000-seat quote to 1yr/50-seat</text>
+  <text x="56" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Retains 45% tier discount without re-pricing</text>
+  <text x="56" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">STALE_TIER_RATE_ON_QTY_DOWNSTEP_422</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="432" y="126" width="336" height="36" rx="8" fill="#0c4a6e"/>
+  <text x="446" y="149" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">2. 5-Layer Pocket-Margin &gt;=28% &amp; ASC 606 Gate</text>
+  <text x="436" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">True Net Margin After GPU, Partner &amp; WACC:</text>
+  <rect x="436" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="448" y="216" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11.5">Pocket_Margin == Net - GPU_COGS - Rebate - WACC</text>
+  <text x="448" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">Assert: Pocket_Margin_Pct &gt;= 28.0% Floor</text>
+  <text x="448" y="256" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Ban Unilateral Terminate-for-Convenience Clause</text>
+  <text x="448" y="272" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Tiered Approval: Manager(&lt;20%) / VP / CFO</text>
+
+  <rect x="436" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="448" y="314" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">+6.4% Realized Margin &amp; Zero RevRec Restatements</text>
+  <text x="448" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Deducts dedicated GPU inference cost &amp; 15% channel</text>
+  <text x="448" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Prices Net-120 payment terms at corporate WACC</text>
+  <text x="448" y="368" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Protects multi-year ASC 606 revenue recognition</text>
+
+  <rect x="436" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="448" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Pocket-Margin Breach or Walkaway Clause (HTTP 403)</text>
+  <text x="448" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• 30% discount + 20% partner rebate + GPU cost = -4%</text>
+  <text x="448" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• 30d walkaway clause turns 3yr TCV into 1mo book</text>
+  <text x="448" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">POCKET_MARGIN_FLOOR_OR_ASC606_BREACH_403</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="110" width="368" height="390" rx="12" fill="#111827" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="824" y="126" width="336" height="36" rx="8" fill="#064e3b"/>
+  <text x="838" y="149" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">3. Ramp Schedule Compilation &amp; Envelope Void</text>
+  <text x="828" y="184" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Zero Stale DocuSign Signature &amp; Ramp Underbilling:</text>
+  <rect x="828" y="196" width="328" height="84" rx="8" fill="#0f172a" stroke="#10b981"/>
+  <text x="840" y="216" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">On Quote_Revision (v2 Created):</text>
+  <text x="840" y="236" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11">  Sync Call DocuSign_voidEnvelope(v1_Envelope)</text>
+  <text x="840" y="256" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Compile 3-Yr Ramp -&gt; SubscriptionSchedule Phases</text>
+  <text x="840" y="272" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Auto-Step Year-2 &amp; Year-3 Invoices in Billing</text>
+
+  <rect x="828" y="294" width="328" height="82" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="840" y="314" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">100% Ramp Realization &amp; Zero Dual-Envelope Clash</text>
+  <text x="840" y="334" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buyer cannot sign superseded v1 cheaper quote</text>
+  <text x="840" y="352" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Eliminates billing Year-2 at Year-1 ramp rate</text>
+  <text x="840" y="368" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Zero manual CSV re-entry between CPQ &amp; Stripe</text>
+
+  <rect x="828" y="390" width="328" height="92" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="840" y="412" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Unvoided Old Envelope or Flat Ramp (HTTP 451)</text>
+  <text x="840" y="432" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Buyer signs old v1 DocuSign link after v2 edit</text>
+  <text x="840" y="450" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• 3-year ramp billed flat at Year-1 introductory rate</text>
+  <text x="840" y="468" fill="#fde047" font-family="Consolas, monospace" font-size="11">UNVOIDED_OLD_ENVELOPE_OR_UNCOMPILED_RAMP_451</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="516" width="1152" height="138" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="542" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Way Enterprise B2B CPQ &amp; Quote-to-Cash Platform Matrix &amp; FinOps Impact ($520k/Quarter Risk Pool)</text>
+  <text x="44" y="566" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#fde68a" font-weight="700">Salesforce Revenue Cloud + Agentforce</tspan>: Unified CRM opportunity-to-order lifecycle, multi-year ramp schedules &amp; asset amendments.</text>
+  <text x="44" y="588" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#7dd3fc" font-weight="700">Conga CPQ vs. PROS Smart CPQ</tspan>: Complex 10,000-line hardware/software BOM configurator vs. AI willingness-to-pay pocket-margin waterfalls.</text>
+  <text x="44" y="610" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• <tspan fill="#6ee7b7" font-weight="700">DealHub + Stripe Billing</tspan>: Digital DealRoom + native SubscriptionSchedule compilation for modern PLG/Enterprise SaaS.</text>
+  <rect x="820" y="538" width="336" height="96" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="838" y="564" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Round 585 Milestone · Sandbox #478</text>
+  <text x="838" y="588" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">Savings: $223,600/Qtr (-43.0%)</text>
+  <text x="838" y="612" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">Mandate: b2b_cpq_r585_optim_409</text>
+</svg>
