@@ -2,12 +2,12 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`694` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`695` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (64 guides)](#platform-grounding)
-- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (80 guides)](#payments-mandates)
+- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (81 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (248 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (151 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (66 guides)](#saas-finops-micropayments)
@@ -90,7 +90,7 @@
 | 64 | **🏆 Real-Time Commercial Search & Web Grounding 5-Engine Selection Guide (`Microsoft Bing Grounding / Web IQ` vs. `Perplexity Sonar API` vs. `Tavily` vs. `Exa` vs. `Firecrawl / Browser-Use` · 🏆 1,570th Deterministic Unit Test Major Milestone!), Pre-Checkout Live `/v3/browse` `liveCrawlSucceeded + 14-Digit GTIN + NewCondition & InStock` Locks (`0%` Stale Cache or `$29` Case Payout), Edge `0px DOM` AST Sanitization + `20-Char GLEIF LEI / datePublished` Authority Gates & `85/12/3` FinOps Funnel (`7.1x` Token Cut) + `W3C TDMRep` Copyright Locks (`-43%` Loss) FAQ** | [English](commercial-search-web-grounding-webiq-sonar-tavily-exa-firecrawl-1570th-test-faq.en.md) · [中文](commercial-search-web-grounding-webiq-sonar-tavily-exa-firecrawl-1570th-test-faq.md) |
 
 <a id="payments-mandates"></a>
-## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (80 Guides)
+## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (81 Guides)
 
 > Covers Google AP2, Stripe SPT, Visa VIC / TAP, Mastercard Agent Pay, PayPal, UCP/ACP interoperability, decoupled 3DS2, FIDO2/Passkey hardware binding, and payload-hash idempotency.
 
@@ -176,6 +176,7 @@
 | 78 | **🏆 E-Commerce Checkout Fraud Prevention, False-Decline (`Insult Rate`) Rescue & `100%` Chargeback Indemnity Guide (`Signifyd / Riskified` vs. `Forter` vs. `Stripe Radar + Adaptive Acceptance` vs. `Adyen RevenueProtect` · 🏆 675th Bilingual SA Decision Guide Major Milestone!), Consortium Identity-Graph Anti-Triangulation Checks + Carrier API `Direct_Delivery_Only` Reroute Locks, Selective Two-Tier Gray-Zone Indemnity Rescue (`82%` `$0.05` Fast-Path + `18%` Second-Look Indemnity) & `WMS` Pack-Station `7-Day` Guarantee-Token TTL + Address-Edit `/re-underwrite` Gates (`-43%` Net Loss) FAQ** | [English](ecommerce-checkout-fraud-insult-rescue-675th-guide-faq.en.md) · [中文](ecommerce-checkout-fraud-insult-rescue-675th-guide-faq.md) |
 | 79 | **🏆 Account-to-Account (`A2A`) Pay-by-Bank (`FedNow / RTP / SEPA Instant / Pix`), Real-Time Balance Signal (`Plaid Signal / Tink`) & Zero-Chargeback Indemnity Guide (`Stripe Financial Connections + A2A` vs. `Adyen Open Banking / Trustly` vs. `Plaid Transfer + Signal` vs. `J.P. Morgan Kinexys / RTP` · 🏆 1,005th Architecture SVG & 455th Interactive Policy Sandbox Dual Major Milestone!), Irrevocable `ISO 20022 pain.013 RfP` Instant Push Preference + `ACH Pull` `Available_Balance >= 1.20x` / `Trustly` Indemnity Gates, `FDX OAuth 2.0 / PSD2 App-to-App` Biometric Auth + `EU VoP` Name Matching & `>=$1,500` `1.0%` Instant-Rebate Steering + `T+4` `ACH` Refund Finality Locks (`-44%` Cost) FAQ** | [English](a2a-pay-by-bank-fednow-sepa-plaid-1005th-svg-455th-sandbox-faq.en.md) · [中文](a2a-pay-by-bank-fednow-sepa-plaid-1005th-svg-455th-sandbox-faq.md) |
 | 80 | **🏆 Multi-PSP Payment Orchestration, `ISO 8583` Soft-Decline Smart Cascading & PSP-Agnostic Network-Token Vault Guide (`Spreedly / Basis Theory` vs. `Primer / Gr4vy` vs. `Juspay (Hyperswitch)` vs. `Stripe + Adyen Dual-PSP Direct` · 🏆 1,565th Deterministic Unit Test & 80th Pillar-2 Guide Dual Major Milestone!), PSP-Agnostic `PCI L1` `EMVCo Network Token` Vaults + `Cancel-Before-Cascade` on `HTTP 504` Timeouts, Soft-Decline-Only (`05/51/91/96`) `<150ms` Cascading (`0` Retries on Hard/MAC `04/14/43`) & `8-Digit BIN` Domestic Entity `MID` + US `Durbin` PINless Debit Routing (`-44%` Bleed) FAQ** | [English](multi-psp-payment-orchestration-smart-cascading-1565th-test-faq.en.md) · [中文](multi-psp-payment-orchestration-smart-cascading-1565th-test-faq.md) |
+| 81 | **🏆 Agent Payment & Checkout 5-Protocol Selection & Tiered Human-in-the-Loop (`HITL`) Authorization Boundaries (`Stripe Agent Toolkit (SPT)` vs. `Visa Intelligent Commerce (VIC + TAP)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `Corporate Virtual Cards (JIT VCN)` · 🏆 695th Bilingual SA Decision Guide Major Milestone!), Zero-Raw-`PAN` Enclaves + `1-Seller-1-Single-Use Scoped Tokens` (`Merchant_MID + Max_Cents + <=15m TTL`), 3-Tier `HITL` Boundaries (`<$50` Open Mandate / `$50-$500` Host `A2UI` / `>$500` Out-of-Band `W3C FIDO2 SPC` + `>$5k Entra SOD`) & Async Wake-Up `SHA-256 checkout_hash + Quote TTL` Re-Verification (`-43%` Loss) FAQ** | [English](agent-payment-checkout-protocols-hitl-tiered-mandate-695th-guide-faq.en.md) · [中文](agent-payment-checkout-protocols-hitl-tiered-mandate-695th-guide-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
 ## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (248 Guides)

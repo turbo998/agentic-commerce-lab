@@ -54336,6 +54336,82 @@ def evaluate_ecommerce_ai_shopping_bundle_r575_policy(
 
 
 @dataclass(frozen=True)
+class AgentPaymentHitl695thGuidePolicyInput:
+    quarterly_token_replay_friendly_fraud_and_async_drift_pool_usd: float = 520000.0
+    raw_pan_in_llm_context_or_unscoped_multi_merchant_token_veto: bool = False
+    unauthenticated_in_chat_yes_or_missing_fido2_sod_mandate_breach: bool = False
+    async_hitl_wakeup_checkout_hash_drift_or_expired_quote_veto: bool = False
+    scoped_single_use_token_tiered_fido2_hitl_and_wakeup_hash_ready: bool = False
+
+
+def evaluate_agent_payment_hitl_695th_guide_policy(
+    policy_input: AgentPaymentHitl695thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_token_replay_friendly_fraud_and_async_drift_pool_usd
+        ),
+    )
+    if policy_input.unauthenticated_in_chat_yes_or_missing_fido2_sod_mandate_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNAUTHENTICATED_IN_CHAT_YES_OR_MISSING_FIDO2_SOD_MANDATE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.raw_pan_in_llm_context_or_unscoped_multi_merchant_token_veto:
+        return {
+            "status_code": 403,
+            "decision": "RAW_PAN_IN_LLM_CONTEXT_OR_UNSCOPED_MULTI_MERCHANT_TOKEN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.async_hitl_wakeup_checkout_hash_drift_or_expired_quote_veto:
+        return {
+            "status_code": 422,
+            "decision": "ASYNC_HITL_WAKEUP_CHECKOUT_HASH_DRIFT_OR_EXPIRED_QUOTE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.scoped_single_use_token_tiered_fido2_hitl_and_wakeup_hash_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SCOPED_SINGLE_USE_TOKEN_TIERED_FIDO2_HITL_AND_WAKEUP_HASH_CONFIRM",
+            "mandate_token": "agent_pay_695th_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AGENT_PAYMENT_HITL_MANDATE_AUTHORIZED",
+        "mandate_token": "agent_pay_695th_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -79810,6 +79886,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agent_payment_hitl_695th_guide_guard = {
+        "authorized_200": evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput()
+        ),
+        "raw_pan_or_unscoped_403": evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput(
+                raw_pan_in_llm_context_or_unscoped_multi_merchant_token_veto=True
+            )
+        ),
+        "chat_yes_or_sod_451": evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput(
+                unauthenticated_in_chat_yes_or_missing_fido2_sod_mandate_breach=True
+            )
+        ),
+        "wakeup_hash_drift_422": evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput(
+                async_hitl_wakeup_checkout_hash_drift_or_expired_quote_veto=True
+            )
+        ),
+        "agent_payment_hitl_695th_guide_409": evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput(
+                scoped_single_use_token_tiered_fido2_hitl_and_wakeup_hash_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -80514,6 +80616,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "commercial_search_grounding_1570th_test_guard": commercial_search_grounding_1570th_test_guard,
         "saas_renewal_retention_r574_guard": saas_renewal_retention_r574_guard,
         "ecommerce_ai_shopping_bundle_r575_guard": ecommerce_ai_shopping_bundle_r575_guard,
+        "agent_payment_hitl_695th_guide_guard": agent_payment_hitl_695th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -116979,6 +117082,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="bnd575-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 COLOCATED_SIZE_ATP_DISCOUNT_MUTEX_AND_HAMILTON_RMA_CLAWBACK_CONFIRM · Mandate: retail_bundle_r575_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agent-payment-hitl-695th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 Agent 支付与结账五大协议选型及分级人工确认 (Tiered HITL) 授权边界沙盒 (Stripe SPT vs. Visa VIC+TAP vs. Mastercard Agent Pay vs. PayPal vs. 企业虚拟卡 VCN · 🏆 全库第 695 篇双语决策指南里程碑！)</div>
+            <div class="finops-sub">针对将 16位明文卡号传入 LLM 上下文或使用跨店通用令牌、凭聊天框纯文本 YES 放行高额扣款致友好欺诈拒付 100% 败诉、以及异步审批等待期价格跳涨或缺货静默换货，执行零明文 PAN 与单次受限令牌 (HTTP 403)、带外 FIDO2 SPC 硬件签名与 Entra SOD (HTTP 451) 及苏醒 checkout_hash 复核 (HTTP 422)</div>
+          </div>
+          <span class="finops-badge" id="pay695-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度明文 PAN 泄露/跨店令牌重放盗刷、聊天框纯文本确认被判未经授权拒付败诉、以及异步审批等待期机票/采购跳价错买风险池 (USD)</span>
+            <input type="number" id="pay695-gross-input" value="520000" min="0" step="10000" oninput="recalcAgentPaymentHitl695thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 零明文 PAN 飞地隔离与 1店1单次受限令牌 (SPT / VIC / VCN) 门禁</span>
+            <select id="pay695-pan-select" onchange="recalcAgentPaymentHitl695thGuideSandbox()">
+              <option value="enforced" selected>强制：LLM 零明文 PAN，令牌硬锁 Seller_MID + Max_Cents + &lt;=15m TTL</option>
+              <option value="breach">否决：向模型传入 16位明文卡号或跨不同商户重放通用支付令牌 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 三级风险 HITL 与带外 W3C FIDO2 SPC 硬件签名 / Entra SOD 双签门禁</span>
+            <select id="pay695-hitl-select" onchange="recalcAgentPaymentHitl695thGuideSandbox()">
+              <option value="enforced" selected>强制：&gt;$500 调起带外 FIDO2 生物识别硬件签名，&gt;$5k B2B 强校异人双签</option>
+              <option value="breach">拦截：仅凭聊天框纯文本 YES 执行 $1,200 扣款或采购申请人自批自买 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 异步 HITL 审批苏醒时刻 SHA-256 checkout_hash 与 Quote TTL 复核门禁</span>
+            <select id="pay695-hsh-select" onchange="recalcAgentPaymentHitl695thGuideSandbox()">
+              <option value="enforced" selected>强制：苏醒扣款前重算 Wakeup_Hash == Signed_Hash 且校验未超报价 TTL</option>
+              <option value="breach">阻断：早上批 $420 机票下午涨至 $590 仍静默扣款或断货偷换翻新机 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 双轨受限支付路由、FIDO2 硬件抗辩证据链与苏醒锁价协同模式</span>
+            <select id="pay695-opt-select" onchange="recalcAgentPaymentHitl695thGuideSandbox()">
+              <option value="enabled" selected>开启：1店1受限令牌 + 分级 FIDO2/SOD + 苏醒 Hash 锁 (-43% 支付损失)</option>
+              <option value="baseline">关闭：传统明文填表、聊天文本确认与异步盲目扣款基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理跨店盗刷、拒付败诉与跳价错买敞口</div>
+            <div class="finops-kpi-val" id="pay695-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净合规清算与硬件验签成本</div>
+            <div class="finops-kpi-val" id="pay695-net-kpi">$296,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省拦截盗刷、CE 3.0 胜诉与防跳价</div>
+            <div class="finops-kpi-val" id="pay695-savings-kpi" style="color:#6ee7b7;">$223,600</div>
+          </div>
+        </div>
+        <div id="pay695-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SCOPED_SINGLE_USE_TOKEN_TIERED_FIDO2_HITL_AND_WAKEUP_HASH_CONFIRM · Mandate: agent_pay_695th_optim_409
         </div>
       </div>
 
@@ -163301,6 +163465,79 @@ function recalcEcommerceAiShoppingBundleR575Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_AI_SHOPPING_BUNDLE_AUTHORIZED · Mandate: retail_bundle_r575_200';
+}}
+
+function recalcAgentPaymentHitl695thGuideSandbox() {{
+  const grossInput = document.getElementById('pay695-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const panGate = document.getElementById('pay695-pan-select').value;
+  const hitlGate = document.getElementById('pay695-hitl-select').value;
+  const hshGate = document.getElementById('pay695-hsh-select').value;
+  const optMode = document.getElementById('pay695-opt-select').value;
+
+  const grossKpi = document.getElementById('pay695-gross-kpi');
+  const netKpi = document.getElementById('pay695-net-kpi');
+  const savingsKpi = document.getElementById('pay695-savings-kpi');
+  const statusKpi = document.getElementById('pay695-status-kpi');
+  const banner = document.getElementById('pay695-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (hitlGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNAUTHENTICATED_IN_CHAT_YES_OR_MISSING_FIDO2_SOD_MANDATE_BREACH · Mandate: null';
+    return;
+  }}
+  if (panGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 RAW_PAN_IN_LLM_CONTEXT_OR_UNSCOPED_MULTI_MERCHANT_TOKEN_VETO · Mandate: null';
+    return;
+  }}
+  if (hshGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 ASYNC_HITL_WAKEUP_CHECKOUT_HASH_DRIFT_OR_EXPIRED_QUOTE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SCOPED_SINGLE_USE_TOKEN_TIERED_FIDO2_HITL_AND_WAKEUP_HASH_CONFIRM · Mandate: agent_pay_695th_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AGENT_PAYMENT_HITL_MANDATE_AUTHORIZED · Mandate: agent_pay_695th_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

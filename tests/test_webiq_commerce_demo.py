@@ -47614,6 +47614,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_payment_hitl_695th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentPaymentHitl695thGuidePolicyInput,
+            evaluate_agent_payment_hitl_695th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_pay_695th_200",
+        )
+
+        pan = evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput(
+                raw_pan_in_llm_context_or_unscoped_multi_merchant_token_veto=True
+            )
+        )
+        self.assertEqual(pan["status_code"], 403)
+        self.assertEqual(
+            pan["decision"],
+            "RAW_PAN_IN_LLM_CONTEXT_OR_UNSCOPED_MULTI_MERCHANT_TOKEN_VETO",
+        )
+
+        hitl = evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput(
+                unauthenticated_in_chat_yes_or_missing_fido2_sod_mandate_breach=True
+            )
+        )
+        self.assertEqual(hitl["status_code"], 451)
+        self.assertEqual(
+            hitl["decision"],
+            "UNAUTHENTICATED_IN_CHAT_YES_OR_MISSING_FIDO2_SOD_MANDATE_BREACH",
+        )
+
+        hsh = evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput(
+                async_hitl_wakeup_checkout_hash_drift_or_expired_quote_veto=True
+            )
+        )
+        self.assertEqual(hsh["status_code"], 422)
+        self.assertEqual(
+            hsh["decision"],
+            "ASYNC_HITL_WAKEUP_CHECKOUT_HASH_DRIFT_OR_EXPIRED_QUOTE_VETO",
+        )
+
+        optim = evaluate_agent_payment_hitl_695th_guide_policy(
+            AgentPaymentHitl695thGuidePolicyInput(
+                quarterly_token_replay_friendly_fraud_and_async_drift_pool_usd=520000.0,
+                scoped_single_use_token_tiered_fido2_hitl_and_wakeup_hash_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_payment_hitl_695th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-payment-hitl-695th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
