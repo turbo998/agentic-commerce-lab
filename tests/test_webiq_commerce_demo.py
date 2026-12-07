@@ -49110,6 +49110,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_declarative_a2ui_1595th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentDeclarativeA2ui1595thTestPolicyInput,
+            evaluate_agent_declarative_a2ui_1595th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_declarative_a2ui_1595th_test_policy(
+            AgentDeclarativeA2ui1595thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_a2ui_1595th_200",
+        )
+
+        dom = evaluate_agent_declarative_a2ui_1595th_test_policy(
+            AgentDeclarativeA2ui1595thTestPolicyInput(
+                unsanitized_hidden_dom_indirect_prompt_injection_veto=True
+            )
+        )
+        self.assertEqual(dom["status_code"], 422)
+        self.assertEqual(
+            dom["decision"],
+            "UNSANITIZED_HIDDEN_DOM_INDIRECT_PROMPT_INJECTION_VETO",
+        )
+
+        ui = evaluate_agent_declarative_a2ui_1595th_test_policy(
+            AgentDeclarativeA2ui1595thTestPolicyInput(
+                llm_prose_spoofed_price_mismatch_with_mandate_veto=True
+            )
+        )
+        self.assertEqual(ui["status_code"], 403)
+        self.assertEqual(
+            ui["decision"],
+            "LLM_PROSE_SPOOFED_PRICE_MISMATCH_WITH_MANDATE_VETO",
+        )
+
+        csp = evaluate_agent_declarative_a2ui_1595th_test_policy(
+            AgentDeclarativeA2ui1595thTestPolicyInput(
+                markdown_pixel_exfiltration_or_prechecked_dark_pattern_breach=True
+            )
+        )
+        self.assertEqual(csp["status_code"], 451)
+        self.assertEqual(
+            csp["decision"],
+            "MARKDOWN_PIXEL_EXFILTRATION_OR_PRECHECKED_DARK_PATTERN_BREACH",
+        )
+
+        optim = evaluate_agent_declarative_a2ui_1595th_test_policy(
+            AgentDeclarativeA2ui1595thTestPolicyInput(
+                quarterly_dom_injection_price_spoof_and_exfiltration_pool_usd=470000.0,
+                ast_dom_purifier_host_bound_a2ui_and_csp_lock_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 263200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_declarative_a2ui_1595th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-declarative-a2ui-1595th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
