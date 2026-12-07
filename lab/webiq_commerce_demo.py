@@ -56844,6 +56844,82 @@ def evaluate_luxury_recommerce_escrow_1605th_test_policy(
 
 
 @dataclass(frozen=True)
+class AgentFinopsCascadeRound609PolicyInput:
+    quarterly_frontier_overburn_prefix_miss_and_stale_cache_pool_usd: float = 480000.0
+    stale_price_epoch_or_cross_tenant_semantic_cache_hit_veto: bool = False
+    ungated_frontier_model_burn_exceeding_cart_margin_veto: bool = False
+    dynamic_timestamp_prefix_cache_busting_breach: bool = False
+    price_epoch_cache_80pct_slm_cascade_and_prefix_lock_ready: bool = False
+
+
+def evaluate_agent_finops_cascade_round609_policy(
+    policy_input: AgentFinopsCascadeRound609PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_frontier_overburn_prefix_miss_and_stale_cache_pool_usd
+        ),
+    )
+    if policy_input.dynamic_timestamp_prefix_cache_busting_breach:
+        return {
+            "status_code": 451,
+            "decision": "DYNAMIC_TIMESTAMP_PREFIX_CACHE_BUSTING_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ungated_frontier_model_burn_exceeding_cart_margin_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNGATED_FRONTIER_MODEL_BURN_EXCEEDING_CART_MARGIN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stale_price_epoch_or_cross_tenant_semantic_cache_hit_veto:
+        return {
+            "status_code": 422,
+            "decision": "STALE_PRICE_EPOCH_OR_CROSS_TENANT_SEMANTIC_CACHE_HIT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.price_epoch_cache_80pct_slm_cascade_and_prefix_lock_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PRICE_EPOCH_CACHE_80PCT_SLM_CASCADE_AND_PREFIX_LOCK_CONFIRM",
+            "mandate_token": "agent_finops_r609_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_AGENT_FINOPS_CASCADE_AUTHORIZED",
+        "mandate_token": "agent_finops_r609_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -83176,6 +83252,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agent_finops_cascade_round609_guard = {
+        "authorized_200": evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput()
+        ),
+        "stale_epoch_or_tenant_422": evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput(
+                stale_price_epoch_or_cross_tenant_semantic_cache_hit_veto=True
+            )
+        ),
+        "frontier_overburn_403": evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput(
+                ungated_frontier_model_burn_exceeding_cart_margin_veto=True
+            )
+        ),
+        "prefix_bust_451": evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput(
+                dynamic_timestamp_prefix_cache_busting_breach=True
+            )
+        ),
+        "agent_finops_cascade_round609_409": evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput(
+                price_epoch_cache_80pct_slm_cascade_and_prefix_lock_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -83913,6 +84015,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "social_creator_affiliate_725th_guide_guard": social_creator_affiliate_725th_guide_guard,
         "cloud_marketplace_500th_sandbox_guard": cloud_marketplace_500th_sandbox_guard,
         "luxury_recommerce_escrow_1605th_test_guard": luxury_recommerce_escrow_1605th_test_guard,
+        "agent_finops_cascade_round609_guard": agent_finops_cascade_round609_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -122391,6 +122494,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="lux1605-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 TWO_LEG_HUB_ESCROW_MICRO_GRAIN_AND_DPP_CONFIRM · Mandate: luxury_escrow_1605th_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agent-finops-cascade-round609-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第五域第 70 篇里程碑：商业智能体多模型级联路由 (SLM-to-Frontier)、价格纪元隔离语义缓存 (Price-Epoch Cache)、KV 前缀缓存与按购物车毛利预算熔断沙盒 (Azure AI Foundry Router + APIM vs. LiteLLM + Redis vs. Portkey/Cloudflare vs. Martian · 第 609 轮研究)</div>
+            <div class="finops-sub">针对大促结束恢复原价后语义缓存仍吐出 $99 半价旧答案或泄露 B2B 客户专属价、用 $15/1M 旗舰模型处理 80% 简单尺码/快递查询烧穿订单毛利、以及在系统提示词第 1行塞入动态时间戳破坏 28K Token 前缀缓存，执行价格纪元缓存锁 (HTTP 422)、80% SLM 级联与毛利预算锁 (HTTP 403) 及静态前缀编译锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="fop609-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度无差别调用旗舰模型导致未成交闲聊烧穿毛利、时间戳置顶破坏 KV Prefix Cache 多付 4倍输入费、以及旧价格纪元语义缓存误赔风险池 (USD)</span>
+            <input type="number" id="fop609-gross-input" value="480000" min="0" step="10000" oninput="recalcAgentFinopsCascadeRound609Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 价格纪元 (price_epoch_id) 与租户价格本隔离语义缓存门禁</span>
+            <select id="fop609-epc-select" onchange="recalcAgentFinopsCascadeRound609Sandbox()">
+              <option value="enforced" selected>强制：缓存键绑 Hash(price_epoch || tenant_tier)，变价秒级推进纪元 0ms 失效</option>
+              <option value="breach">阻断：黑五秒杀结束后语义缓存继续吐出 5折旧价或把 B2B 底价吐给散客 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 15% 缓存 / 80% Phi-4 SLM / 5% 旗舰级联与 8% 购物车毛利预算门禁</span>
+            <select id="fop609-slm-select" onchange="recalcAgentFinopsCascadeRound609Sandbox()">
+              <option value="enforced" selected>强制：80% 常规问答走 $0.07/1M SLM，单会话 AI 费 &lt;= 8% 购物车预期毛利</option>
+              <option value="breach">否决：100% 查快递/尺码全调 $15/1M 旗舰模型致 $12 订单耗 $1.80 Token 费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 静态前缀置顶 (28K 工具 Schema) 与动态时间戳置底编译门禁</span>
+            <select id="fop609-pfx-select" onchange="recalcAgentFinopsCascadeRound609Sandbox()">
+              <option value="enforced" selected>强制：前 28K Tokens 固定系统指令与字母序工具，时间戳放末尾享 92% 缓存折扣</option>
+              <option value="breach">拦截：在 System Prompt 第 1行插入动态毫秒时间戳致前缀缓存 0% 命中 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. PTU 预留吞吐优先、纪元边缘缓存与小模型级联协同模式</span>
+            <select id="fop609-opt-select" onchange="recalcAgentFinopsCascadeRound609Sandbox()">
+              <option value="enabled" selected>开启：价格纪元缓存 + 80% SLM 级联 + 静态前缀锁 (-44% 推理与错价成本)</option>
+              <option value="baseline">关闭：全量旗舰大模型、时间戳置顶与无纪元全局缓存基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理旗舰模型烧钱、前缀失效与旧价赔偿敞口</div>
+            <div class="finops-kpi-val" id="fop609-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净 SLM/PTU 推理与边缘缓存成本</div>
+            <div class="finops-kpi-val" id="fop609-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净节省大模型 Token 账单、前缀折扣与防错价损失</div>
+            <div class="finops-kpi-val" id="fop609-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="fop609-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PRICE_EPOCH_CACHE_80PCT_SLM_CASCADE_AND_PREFIX_LOCK_CONFIRM · Mandate: agent_finops_r609_optim_409
         </div>
       </div>
 
@@ -171049,6 +171213,79 @@ function recalcLuxuryRecommerceEscrow1605thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_LUXURY_RECOMMERCE_ESCROW_AUTHORIZED · Mandate: luxury_escrow_1605th_200';
+}}
+
+function recalcAgentFinopsCascadeRound609Sandbox() {{
+  const grossInput = document.getElementById('fop609-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const epcGate = document.getElementById('fop609-epc-select').value;
+  const slmGate = document.getElementById('fop609-slm-select').value;
+  const pfxGate = document.getElementById('fop609-pfx-select').value;
+  const optMode = document.getElementById('fop609-opt-select').value;
+
+  const grossKpi = document.getElementById('fop609-gross-kpi');
+  const netKpi = document.getElementById('fop609-net-kpi');
+  const savingsKpi = document.getElementById('fop609-savings-kpi');
+  const statusKpi = document.getElementById('fop609-status-kpi');
+  const banner = document.getElementById('fop609-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (pfxGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 DYNAMIC_TIMESTAMP_PREFIX_CACHE_BUSTING_BREACH · Mandate: null';
+    return;
+  }}
+  if (slmGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNGATED_FRONTIER_MODEL_BURN_EXCEEDING_CART_MARGIN_VETO · Mandate: null';
+    return;
+  }}
+  if (epcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STALE_PRICE_EPOCH_OR_CROSS_TENANT_SEMANTIC_CACHE_HIT_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PRICE_EPOCH_CACHE_80PCT_SLM_CASCADE_AND_PREFIX_LOCK_CONFIRM · Mandate: agent_finops_r609_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_AGENT_FINOPS_CASCADE_AUTHORIZED · Mandate: agent_finops_r609_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

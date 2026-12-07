@@ -49858,6 +49858,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_finops_cascade_round609_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentFinopsCascadeRound609PolicyInput,
+            evaluate_agent_finops_cascade_round609_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_finops_r609_200",
+        )
+
+        epc = evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput(
+                stale_price_epoch_or_cross_tenant_semantic_cache_hit_veto=True
+            )
+        )
+        self.assertEqual(epc["status_code"], 422)
+        self.assertEqual(
+            epc["decision"],
+            "STALE_PRICE_EPOCH_OR_CROSS_TENANT_SEMANTIC_CACHE_HIT_VETO",
+        )
+
+        slm = evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput(
+                ungated_frontier_model_burn_exceeding_cart_margin_veto=True
+            )
+        )
+        self.assertEqual(slm["status_code"], 403)
+        self.assertEqual(
+            slm["decision"],
+            "UNGATED_FRONTIER_MODEL_BURN_EXCEEDING_CART_MARGIN_VETO",
+        )
+
+        pfx = evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput(
+                dynamic_timestamp_prefix_cache_busting_breach=True
+            )
+        )
+        self.assertEqual(pfx["status_code"], 451)
+        self.assertEqual(
+            pfx["decision"],
+            "DYNAMIC_TIMESTAMP_PREFIX_CACHE_BUSTING_BREACH",
+        )
+
+        optim = evaluate_agent_finops_cascade_round609_policy(
+            AgentFinopsCascadeRound609PolicyInput(
+                quarterly_frontier_overburn_prefix_miss_and_stale_cache_pool_usd=480000.0,
+                price_epoch_cache_80pct_slm_cascade_and_prefix_lock_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_finops_cascade_round609_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-finops-cascade-round609-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
