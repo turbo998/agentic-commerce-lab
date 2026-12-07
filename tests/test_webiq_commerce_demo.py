@@ -50062,6 +50062,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_passkey_biometric_checkout_505th_sandbox_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            PasskeyBiometricCheckout505thSandboxPolicyInput,
+            evaluate_passkey_biometric_checkout_505th_sandbox_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "passkey_3ds23_505_200",
+        )
+
+        spc = evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput(
+                sms_otp_friction_or_unattested_emulator_veto=True
+            )
+        )
+        self.assertEqual(spc["status_code"], 422)
+        self.assertEqual(
+            spc["decision"],
+            "SMS_OTP_FRICTION_OR_UNATTESTED_EMULATOR_VETO",
+        )
+
+        tra = evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput(
+                unrecovered_rc65_soft_decline_or_blind_tra_veto=True
+            )
+        )
+        self.assertEqual(tra["status_code"], 403)
+        self.assertEqual(
+            tra["decision"],
+            "UNRECOVERED_RC65_SOFT_DECLINE_OR_BLIND_TRA_VETO",
+        )
+
+        dyn = evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput(
+                psd2_dynamic_link_mutation_or_cavv_replay_breach=True
+            )
+        )
+        self.assertEqual(dyn["status_code"], 451)
+        self.assertEqual(
+            dyn["decision"],
+            "PSD2_DYNAMIC_LINK_MUTATION_OR_CAVV_REPLAY_BREACH",
+        )
+
+        optim = evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput(
+                quarterly_sms_dropoff_soft_decline_and_unhedged_tra_pool_usd=540000.0,
+                passkey_spc_3ds23_tra_and_rc65_stepup_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 243000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 297000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("passkey_biometric_checkout_505th_sandbox_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "passkey-biometric-checkout-505th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

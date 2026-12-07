@@ -57072,6 +57072,82 @@ def evaluate_ota_hotel_bedbank_730th_guide_policy(
 
 
 @dataclass(frozen=True)
+class PasskeyBiometricCheckout505thSandboxPolicyInput:
+    quarterly_sms_dropoff_soft_decline_and_unhedged_tra_pool_usd: float = 540000.0
+    sms_otp_friction_or_unattested_emulator_veto: bool = False
+    unrecovered_rc65_soft_decline_or_blind_tra_veto: bool = False
+    psd2_dynamic_link_mutation_or_cavv_replay_breach: bool = False
+    passkey_spc_3ds23_tra_and_rc65_stepup_ready: bool = False
+
+
+def evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+    policy_input: PasskeyBiometricCheckout505thSandboxPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_sms_dropoff_soft_decline_and_unhedged_tra_pool_usd
+        ),
+    )
+    if policy_input.psd2_dynamic_link_mutation_or_cavv_replay_breach:
+        return {
+            "status_code": 451,
+            "decision": "PSD2_DYNAMIC_LINK_MUTATION_OR_CAVV_REPLAY_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unrecovered_rc65_soft_decline_or_blind_tra_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNRECOVERED_RC65_SOFT_DECLINE_OR_BLIND_TRA_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.sms_otp_friction_or_unattested_emulator_veto:
+        return {
+            "status_code": 422,
+            "decision": "SMS_OTP_FRICTION_OR_UNATTESTED_EMULATOR_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.passkey_spc_3ds23_tra_and_rc65_stepup_ready:
+        savings = round(gross_pool * 0.45, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PASSKEY_SPC_3DS23_TRA_AND_RC65_STEPUP_CONFIRM",
+            "mandate_token": "passkey_3ds23_505_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_PASSKEY_BIOMETRIC_CHECKOUT_AUTHORIZED",
+        "mandate_token": "passkey_3ds23_505_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -83482,6 +83558,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    passkey_biometric_checkout_505th_sandbox_guard = {
+        "authorized_200": evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput()
+        ),
+        "sms_or_emulator_422": evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput(
+                sms_otp_friction_or_unattested_emulator_veto=True
+            )
+        ),
+        "rc65_or_tra_403": evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput(
+                unrecovered_rc65_soft_decline_or_blind_tra_veto=True
+            )
+        ),
+        "dynamic_link_451": evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput(
+                psd2_dynamic_link_mutation_or_cavv_replay_breach=True
+            )
+        ),
+        "passkey_biometric_checkout_505th_sandbox_409": evaluate_passkey_biometric_checkout_505th_sandbox_policy(
+            PasskeyBiometricCheckout505thSandboxPolicyInput(
+                passkey_spc_3ds23_tra_and_rc65_stepup_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -84222,6 +84324,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agent_finops_cascade_round609_guard": agent_finops_cascade_round609_guard,
         "b2b_supply_chain_finance_round610_guard": b2b_supply_chain_finance_round610_guard,
         "ota_hotel_bedbank_730th_guide_guard": ota_hotel_bedbank_730th_guide_guard,
+        "passkey_biometric_checkout_505th_sandbox_guard": passkey_biometric_checkout_505th_sandbox_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -122883,6 +122986,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="hbb730-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 GIATA_PARITY_SINGLE_USE_VCC_AND_RELOCATION_ESCROW_CONFIRM · Mandate: ota_bedbank_730_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="passkey-biometric-checkout-505th-sandbox" style="margin-top:12px;border-color:#a855f7;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,055 幅架构 SVG 与第 505 个交互式策略沙盒双里程碑：生物识别无密结账 (W3C WebAuthn Passkeys &amp; SPC)、EMV 3DS 2.3 免密豁免 (TRA) 与 RC 65 软拒付自动升级重试沙盒 (Stripe Radar + Link vs. Adyen 3DS2 vs. Checkout.com vs. Forter · 🏆 第 505 个沙盒里程碑！)</div>
+            <div class="finops-sub">针对传统 3DS 短信验证码导致 28% 结账弃单、一刀切开启 TRA 免密豁免丢失发卡行责任转移或遇 RC 65 软拒付直接报错丢单、以及认证后购物车金额动态篡改与 CAVV 重放，执行 W3C SPC 与硬件证明锁 (HTTP 422)、毛利门禁 TRA 与 RC 65 400ms 自动升级锁 (HTTP 403) 及 PSD2 动态链接金额签名锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="pky505-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度 3DS 2.1 短信验证码弃单毛利流失、发卡行 RC 65 软拒付丢单、盲目 TRA 豁免盗刷拒付赔款与动态链接篡改风险池 (USD)</span>
+            <input type="number" id="pky505-gross-input" value="540000" min="0" step="10000" oninput="recalcPasskeyBiometricCheckout505thSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. W3C SPC Passkey、EMV 3DS 2.3 fidoBlob 与硬件证明门禁</span>
+            <select id="pky505-spc-select" onchange="recalcPasskeyBiometricCheckout505thSandbox()">
+              <option value="enforced" selected>强制：内嵌安全芯片 FIDO2 签名与 120项遥测换取免挑战 ECI 05 放行 + 硬件证明</option>
+              <option value="breach">阻断：降级弹出高弃单率银行短信 OTP 或放行无硬件证明云手机模拟器 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 毛利加权 PSD2 TRA 豁免与 ISO 8583 RC 65/1A 自动升级门禁</span>
+            <select id="pky505-tra-select" onchange="recalcPasskeyBiometricCheckout505thSandbox()">
+              <option value="enforced" selected>强制：期望欺诈&lt;=毛利 25% 才申豁免，遇 RC 65 软拒付 400ms 无感升级 3DS 重发</option>
+              <option value="breach">否决：高危低毛利商品盲目申请 TRA 豁免裸奔或遇 RC 65 直接报错丢单 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. PSD2 SCA 精确到分动态链接 (Dynamic Linking) 与防重放门禁</span>
+            <select id="pky505-dyn-select" onchange="recalcPasskeyBiometricCheckout505thSandbox()">
+              <option value="enforced" selected>强制：将收款商户+币种+精确金额签入 WebAuthn 挑战并单次销毁 dsTransID</option>
+              <option value="breach">拦截：指纹认证后后台篡改 €0.01 扣款金额或跨会话重放 CAVV 密码本 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. W3C SPC 生物识别、3DS 2.3 委托认证与软拒付自动挽回模式</span>
+            <select id="pky505-opt-select" onchange="recalcPasskeyBiometricCheckout505thSandbox()">
+              <option value="enabled" selected>开启：Passkey SPC + 3DS 2.3 遥测 + RC 65 自动升级 (-45% 结账弃单与拒付损耗)</option>
+              <option value="baseline">关闭：传统短信 OTP 挑战与无软拒付重试静态网关基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理短信弃单、RC 65 丢单与免密盗刷风险敞口</div>
+            <div class="finops-kpi-val" id="pky505-gross-kpi">$540,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净 3DS 2.3 认证与拒付承保成本</div>
+            <div class="finops-kpi-val" id="pky505-net-kpi">$297,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回结账转化毛利、软拒付订单与欺诈赔款</div>
+            <div class="finops-kpi-val" id="pky505-savings-kpi" style="color:#6ee7b7;">$243,000</div>
+          </div>
+        </div>
+        <div id="pky505-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PASSKEY_SPC_3DS23_TRA_AND_RC65_STEPUP_CONFIRM · Mandate: passkey_3ds23_505_optim_409
         </div>
       </div>
 
@@ -171760,6 +171924,79 @@ function recalcOtaHotelBedbank730thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OTA_HOTEL_BEDBANK_AUTHORIZED · Mandate: ota_bedbank_730_200';
+}}
+
+function recalcPasskeyBiometricCheckout505thSandbox() {{
+  const grossInput = document.getElementById('pky505-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '540000'));
+  const spcGate = document.getElementById('pky505-spc-select').value;
+  const traGate = document.getElementById('pky505-tra-select').value;
+  const dynGate = document.getElementById('pky505-dyn-select').value;
+  const optMode = document.getElementById('pky505-opt-select').value;
+
+  const grossKpi = document.getElementById('pky505-gross-kpi');
+  const netKpi = document.getElementById('pky505-net-kpi');
+  const savingsKpi = document.getElementById('pky505-savings-kpi');
+  const statusKpi = document.getElementById('pky505-status-kpi');
+  const banner = document.getElementById('pky505-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (dynGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 PSD2_DYNAMIC_LINK_MUTATION_OR_CAVV_REPLAY_BREACH · Mandate: null';
+    return;
+  }}
+  if (traGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNRECOVERED_RC65_SOFT_DECLINE_OR_BLIND_TRA_VETO · Mandate: null';
+    return;
+  }}
+  if (spcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SMS_OTP_FRICTION_OR_UNATTESTED_EMULATOR_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.45);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PASSKEY_SPC_3DS23_TRA_AND_RC65_STEPUP_CONFIRM · Mandate: passkey_3ds23_505_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_PASSKEY_BIOMETRIC_CHECKOUT_AUTHORIZED · Mandate: passkey_3ds23_505_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
