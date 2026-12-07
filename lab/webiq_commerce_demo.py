@@ -56160,6 +56160,82 @@ def evaluate_agent_cit_to_mit_dunning_round599_policy(
 
 
 @dataclass(frozen=True)
+class AgenticCommerceFullStackRound600PolicyInput:
+    quarterly_cross_layer_drift_rail_misrouting_and_dispute_pool_usd: float = 500000.0
+    unsigned_bot_tap_attestation_or_stale_grounding_veto: bool = False
+    ucp_cart_hash_mismatch_with_ap2_mandate_or_spt_veto: bool = False
+    suboptimal_payment_rail_or_broken_5layer_ce30_evidence_breach: bool = False
+    five_layer_tap_ucp_ap2_spt_and_ce30_saga_ready: bool = False
+
+
+def evaluate_agentic_commerce_full_stack_round600_policy(
+    policy_input: AgenticCommerceFullStackRound600PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_cross_layer_drift_rail_misrouting_and_dispute_pool_usd
+        ),
+    )
+    if policy_input.suboptimal_payment_rail_or_broken_5layer_ce30_evidence_breach:
+        return {
+            "status_code": 451,
+            "decision": "SUBOPTIMAL_PAYMENT_RAIL_OR_BROKEN_5LAYER_CE30_EVIDENCE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ucp_cart_hash_mismatch_with_ap2_mandate_or_spt_veto:
+        return {
+            "status_code": 403,
+            "decision": "UCP_CART_HASH_MISMATCH_WITH_AP2_MANDATE_OR_SPT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unsigned_bot_tap_attestation_or_stale_grounding_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNSIGNED_BOT_TAP_ATTESTATION_OR_STALE_GROUNDING_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.five_layer_tap_ucp_ap2_spt_and_ce30_saga_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FIVE_LAYER_TAP_UCP_AP2_SPT_AND_CE30_SAGA_CONFIRM",
+            "mandate_token": "fullstack_round600_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_FIVE_LAYER_AGENTIC_COMMERCE_AUTHORIZED",
+        "mandate_token": "fullstack_round600_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -82258,6 +82334,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agentic_commerce_full_stack_round600_guard = {
+        "authorized_200": evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput()
+        ),
+        "unsigned_tap_or_stale_422": evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput(
+                unsigned_bot_tap_attestation_or_stale_grounding_veto=True
+            )
+        ),
+        "ucp_ap2_hash_drift_403": evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput(
+                ucp_cart_hash_mismatch_with_ap2_mandate_or_spt_veto=True
+            )
+        ),
+        "rail_or_ce30_breach_451": evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput(
+                suboptimal_payment_rail_or_broken_5layer_ce30_evidence_breach=True
+            )
+        ),
+        "agentic_commerce_full_stack_round600_409": evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput(
+                five_layer_tap_ucp_ap2_spt_and_ce30_saga_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -82986,6 +83088,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_treasury_1040th_svg_guard": cross_border_treasury_1040th_svg_guard,
         "agent_declarative_a2ui_1595th_test_guard": agent_declarative_a2ui_1595th_test_guard,
         "agent_cit_to_mit_dunning_round599_guard": agent_cit_to_mit_dunning_round599_guard,
+        "agentic_commerce_full_stack_round600_guard": agentic_commerce_full_stack_round600_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -120915,6 +121018,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="mit599-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CIT_TRACE_CHAIN_EMVCO_TOKEN_AND_SMART_DUNNING_CONFIRM · Mandate: agent_mit_round599_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agentic-commerce-full-stack-round600-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 历史性第 600 轮夜间研究重大里程碑：企业级智能体商业五层全栈协议参考架构沙盒 (L1 Visa TAP + Web IQ × L2 MCP + UCP/ACP × L3 Declarative A2UI + Google AP2 × L4 SPT / VIC / FedNow A2A / x402 × L5 Outbox Saga + Visa CE 3.0 · 🏆 历史性第 600 轮里程碑！)</div>
+            <div class="finops-sub">针对 L1/L2 无签名爬虫被 WAF 封杀或拿旧缓存价下单、L2/L3 购物车运费重算导致 UCP.checkout_hash 与用户签名的 AP2.checkout_hash 失步超扣、以及 L4/L5 支付轨道错配（拿 $0.30 卡付 $0.002 API 或拿 2.9% 卡付 $25k 大单）与五层 CE 3.0 证据链断裂，执行 L1/L2 实时验真锁 (HTTP 422)、L3 离线哈希恒等锁 (HTTP 403) 及五轨分流与五层 CE 3.0 封存锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="fst600-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度跨五层未签名被封与缓存假价误买、UCP 购物车与 AP2 授权令哈希失步超扣、以及支付轨道错配与 Visa CE 3.0 拒付败诉综合风险池 (USD)</span>
+            <input type="number" id="fst600-gross-input" value="500000" min="0" step="10000" oninput="recalcAgenticCommerceFullStackRound600Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. L1/L2 边缘 Visa TAP (RFC 9421) 签名与 Web IQ /v3/browse 现货门禁</span>
+            <select id="fst600-tap-select" onchange="recalcAgenticCommerceFullStackRound600Sandbox()">
+              <option value="enforced" selected>强制：Ed25519 TAP 签名过 CDN + 实时核验 14位 GTIN 现货与剥离 0px DOM</option>
+              <option value="breach">阻断：无签名请求被商家 WAF 403 封杀或拿 7天前缓存旧价盲目进结账 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. L2/L3 模型循环外 UCP.checkout_hash === AP2.checkout_hash 守恒门禁</span>
+            <select id="fst600-hsh-select" onchange="recalcAgenticCommerceFullStackRound600Sandbox()">
+              <option value="enforced" selected>强制：离线核验 UCP 购物车哈希与 AP2 硬件签名哈希及 A2UI 金额三方恒等</option>
+              <option value="breach">否决：签完 $200 AP2 授权令后运费跳涨至 $238 仍直接签发支付令牌超扣 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. L4/L5 五轨确定性支付路由与五层链式 Visa CE 3.0 证据封存门禁</span>
+            <select id="fst600-ral-select" onchange="recalcAgenticCommerceFullStackRound600Sandbox()">
+              <option value="enforced" selected>强制：&lt;$5 走 x402 / 零售走 SPT / &gt;=$1.5k 走 $5封顶 A2A + 封存五层 CE 3.0 哈希</option>
+              <option value="breach">拦截：$0.002 API 刷 $0.30 信用卡倒挂或五层证据断链导致 10.4 拒付全败 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 五层全栈标准协议 (TAP × UCP × AP2 × SPT/A2A/x402 × CE 3.0) 协同模式</span>
+            <select id="fst600-opt-select" onchange="recalcAgenticCommerceFullStackRound600Sandbox()">
+              <option value="enabled" selected>开启：五层密码学哈希守恒 + 五轨最优结算 + 链式 CE 3.0 (-44% 全栈综合损耗)</option>
+              <option value="baseline">关闭：裸抓网页、自由文本确认价格与单一信用卡无差别硬扣基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理跨层失步超扣、轨道错配与拒付败诉敞口</div>
+            <div class="finops-kpi-val" id="fst600-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">五层控制面介入后净全栈接地、清算与审计成本</div>
+            <div class="finops-kpi-val" id="fst600-net-kpi">$280,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净节省全栈通道费、防篡改超扣与拒付胜诉回款</div>
+            <div class="finops-kpi-val" id="fst600-savings-kpi" style="color:#6ee7b7;">$220,000</div>
+          </div>
+        </div>
+        <div id="fst600-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FIVE_LAYER_TAP_UCP_AP2_SPT_AND_CE30_SAGA_CONFIRM · Mandate: fullstack_round600_optim_409
         </div>
       </div>
 
@@ -168989,6 +169153,79 @@ function recalcAgentCitToMitDunningRound599Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENT_CIT_TO_MIT_AND_DUNNING_AUTHORIZED · Mandate: agent_mit_round599_200';
+}}
+
+function recalcAgenticCommerceFullStackRound600Sandbox() {{
+  const grossInput = document.getElementById('fst600-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const tapGate = document.getElementById('fst600-tap-select').value;
+  const hshGate = document.getElementById('fst600-hsh-select').value;
+  const ralGate = document.getElementById('fst600-ral-select').value;
+  const optMode = document.getElementById('fst600-opt-select').value;
+
+  const grossKpi = document.getElementById('fst600-gross-kpi');
+  const netKpi = document.getElementById('fst600-net-kpi');
+  const savingsKpi = document.getElementById('fst600-savings-kpi');
+  const statusKpi = document.getElementById('fst600-status-kpi');
+  const banner = document.getElementById('fst600-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (ralGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SUBOPTIMAL_PAYMENT_RAIL_OR_BROKEN_5LAYER_CE30_EVIDENCE_BREACH · Mandate: null';
+    return;
+  }}
+  if (hshGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UCP_CART_HASH_MISMATCH_WITH_AP2_MANDATE_OR_SPT_VETO · Mandate: null';
+    return;
+  }}
+  if (tapGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNSIGNED_BOT_TAP_ATTESTATION_OR_STALE_GROUNDING_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FIVE_LAYER_TAP_UCP_AP2_SPT_AND_CE30_SAGA_CONFIRM · Mandate: fullstack_round600_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_FIVE_LAYER_AGENTIC_COMMERCE_AUTHORIZED · Mandate: fullstack_round600_200';
 }}
 
 function recalcMarketplaceSplit1535thTestSandbox() {{

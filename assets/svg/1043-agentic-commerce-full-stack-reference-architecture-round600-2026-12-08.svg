@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1043" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040814"/>
+      <stop offset="50%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="accent1043" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1043)"/>
+  <rect x="24" y="20" width="1152" height="84" rx="14" fill="#0f172a" stroke="url(#accent1043)" stroke-width="2.5"/>
+  <text x="48" y="54" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">🏆 HISTORIC ROUND 600 MILESTONE: ENTERPRISE AGENTIC COMMERCE 5-LAYER REFERENCE ARCHITECTURE</text>
+  <text x="48" y="84" fill="#fcd34d" font-family="Consolas, monospace" font-size="13.5" font-weight="600">Round 600 · Guide #719 (Pillar 1 #68) · SVG #1,043 · Sandbox #493 · Test #1,597 · MCP × UCP/ACP × Visa TAP × Google AP2 × SPT/VIC/x402</text>
+
+  <!-- Left Panel: 3 Fatal Cross-Layer Protocol Desynchronization Traps -->
+  <rect x="24" y="122" width="368" height="430" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="24" y="122" width="368" height="38" rx="12" fill="#7f1d1d"/>
+  <text x="42" y="146" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">❌ 3 Fatal Cross-Layer Protocol Failures</text>
+
+  <rect x="40" y="174" width="336" height="112" rx="8" fill="#1f2937" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="196" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1. Unsigned Bot Blocked at CDN Edge (HTTP 422)</text>
+  <text x="52" y="218" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Legitimate buyer agent lacks IETF RFC 9421 Visa TAP</text>
+  <text x="52" y="236" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  HTTP Message Signature; blocked by Cloudflare/Akamai WAF</text>
+  <text x="52" y="254" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Or stale search price diverges from UCP Cart checkout!</text>
+  <text x="52" y="272" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">Gate: L1 RFC 9421 TAP Attestation + L2 Web IQ Live Browse</text>
+
+  <rect x="40" y="298" width="336" height="112" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="52" y="320" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2. UCP Cart Hash != AP2 Mandate Hash (HTTP 403)</text>
+  <text x="52" y="342" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Merchant adds $38 shipping/tax or substitutes SKU after</text>
+  <text x="52" y="360" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  user signed AP2 Mandate, or SPT token exceeds Cart Cents</text>
+  <text x="52" y="378" fill="#fca5a5" font-family="Consolas, monospace" font-size="11">• Breaks cross-layer cryptographic conservation!</text>
+  <text x="52" y="396" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">Gate: Out-of-Loop `UCP.checkout_hash === AP2.checkout_hash`</text>
+
+  <rect x="40" y="422" width="336" height="114" rx="8" fill="#1f2937" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="52" y="444" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">3. Rail Mismatch &amp; Broken CE 3.0 Chain (HTTP 451)</text>
+  <text x="52" y="466" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Routing $0.002 API call to $0.30 credit card, or $15k B2B</text>
+  <text x="52" y="484" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">  PO to consumer card without chaining 5-layer audit IDs</text>
+  <text x="52" y="502" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11">• Loses 100% of friendly-fraud chargebacks (Visa 10.4)</text>
+  <text x="52" y="520" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">Gate: 5-Rail Deterministic Router + Chained CE 3.0 Vault</text>
+
+  <!-- Center Panel: 5-Layer Enterprise Agentic Commerce Reference Stack -->
+  <rect x="408" y="122" width="404" height="430" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="408" y="122" width="404" height="38" rx="12" fill="#78350f"/>
+  <text x="428" y="146" fill="#fef3c7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">🛡️ 5-Layer Agentic Commerce Reference Stack</text>
+
+  <rect x="426" y="170" width="368" height="64" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="440" y="190" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">L1 &amp; L2: Edge Attestation (Visa TAP) + Grounding (Web IQ)</text>
+  <text x="440" y="208" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.8">RFC 9421 Ed25519 Bot Sig + Live /v3/browse 14-Digit GTIN</text>
+  <text x="440" y="224" fill="#a7f3d0" font-family="Consolas, monospace" font-size="10.8">Anthropic MCP Tools + Google UCP / OpenAI ACP Cart Lock</text>
+
+  <rect x="426" y="244" width="368" height="68" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="440" y="264" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">L3: Declarative A2UI &amp; Cryptographic Mandate (Google AP2)</text>
+  <text x="440" y="282" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.8">Out-of-Loop Verify: UCP.checkout_hash === AP2.checkout_hash</text>
+  <text x="440" y="300" fill="#a7f3d0" font-family="Consolas, monospace" font-size="10.8">Tiered HITL: &lt;$50 Auto | $50-$500 A2UI | &gt;$500 FIDO2 SPC</text>
+
+  <rect x="426" y="322" width="368" height="68" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="440" y="342" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">L4: Multi-Rail Scoped Settlement (SPT / VIC / A2A / x402)</text>
+  <text x="440" y="360" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.8">&lt;$5 API -&gt; x402/MPP | Retail -&gt; Stripe SPT / Visa VIC</text>
+  <text x="440" y="378" fill="#fde68a" font-family="Consolas, monospace" font-size="10.8">&gt;=$1.5k -&gt; $5-Cap FedNow/A2A | B2B Tail -&gt; JIT VCN / MoR</text>
+
+  <rect x="426" y="400" width="368" height="64" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="440" y="420" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">L5: Durable Outbox ERP Saga &amp; Visa CE 3.0 Vault</text>
+  <text x="440" y="438" fill="#e2e8f0" font-family="Consolas, monospace" font-size="10.8">Idempotent SAP/D365/Shopify OMS Commit + OTel KMS Shred</text>
+  <text x="440" y="454" fill="#f9a8d4" font-family="Consolas, monospace" font-size="10.8">Chained Hash(TAP_ID || UCP_Cart || AP2_Sig || SPT_Charge)</text>
+
+  <rect x="426" y="474" width="368" height="64" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="440" y="496" fill="#ecfdf5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Historic Round 600 Unified Verdict (HTTP 409)</text>
+  <text x="440" y="518" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5" font-weight="700">• Net Savings: -44% ($220,000 / Quarter on $500k Pool)</text>
+
+  <!-- Right Panel: 5-Layer Protocol Interoperability Matrix -->
+  <rect x="828" y="122" width="348" height="430" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="828" y="122" width="348" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="846" y="146" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">📊 5-Layer Standard Protocol Stack</text>
+
+  <rect x="844" y="170" width="316" height="68" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="856" y="190" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Layer 1: Edge Identity &amp; Grounding</text>
+  <text x="856" y="208" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10.8">• Visa TAP (IETF RFC 9421 HTTP Message Sig)</text>
+  <text x="856" y="224" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">• Microsoft Bing Web IQ Live /v3/browse</text>
+
+  <rect x="844" y="246" width="316" height="68" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="856" y="266" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Layer 2: Tool &amp; Cart State Protocol</text>
+  <text x="856" y="284" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10.8">• Anthropic MCP (JSON-RPC 2.0 Tool Schema)</text>
+  <text x="856" y="300" fill="#93c5fd" font-family="Consolas, monospace" font-size="10.5">• Google UCP &amp; OpenAI/Stripe ACP Cart FSM</text>
+
+  <rect x="844" y="322" width="316" height="68" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="856" y="342" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Layer 3: UI &amp; Intent Mandate Protocol</text>
+  <text x="856" y="360" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10.8">• Google UCP Declarative A2UI / WebMCP</text>
+  <text x="856" y="376" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">• Google AP2 Mandate + W3C FIDO2 SPC</text>
+
+  <rect x="844" y="398" width="316" height="68" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="856" y="418" fill="#d8b4fe" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Layer 4: Scoped Payment Settlement</text>
+  <text x="856" y="436" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10.8">• Stripe SPT / Visa VIC / MC Agent Pay</text>
+  <text x="856" y="452" fill="#d8b4fe" font-family="Consolas, monospace" font-size="10.5">• FedNow/SEPA A2A + HTTP 402 (x402 / MPP)</text>
+
+  <rect x="844" y="474" width="316" height="64" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="856" y="494" fill="#f9a8d4" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Layer 5: ERP Saga &amp; Dispute Defense</text>
+  <text x="856" y="512" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="10.8">• Outbox Saga + Visa CE 3.0 + Verifi RDR</text>
+  <text x="856" y="528" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">• OTel GenAI + KMS Per-Subject Crypto-Shred</text>
+
+  <!-- Bottom Provenance Banner -->
+  <rect x="24" y="568" width="1152" height="86" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="596" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Deterministic Test &amp; Benchmark Provenance (`AgenticCommerceFullStackRound600PolicyInput` · `provenance="synthetic"`, `independently_reproduced=False`)</text>
+  <text x="44" y="618" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">HTTP 200: fullstack_round600_200 | HTTP 422: UNSIGNED_BOT_TAP_ATTESTATION_OR_STALE_GROUNDING_VETO | HTTP 403: UCP_CART_HASH_MISMATCH_WITH_AP2_MANDATE_OR_SPT_VETO</text>
+  <text x="44" y="638" fill="#fcd34d" font-family="Consolas, monospace" font-size="12" font-weight="700">HTTP 451: SUBOPTIMAL_PAYMENT_RAIL_OR_BROKEN_5LAYER_CE30_EVIDENCE_BREACH | HTTP 409: FIVE_LAYER_TAP_UCP_AP2_SPT_AND_CE30_SAGA_CONFIRM (-44% / $220k)</text>
+</svg>

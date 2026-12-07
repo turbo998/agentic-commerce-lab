@@ -49246,6 +49246,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agentic_commerce_full_stack_round600_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgenticCommerceFullStackRound600PolicyInput,
+            evaluate_agentic_commerce_full_stack_round600_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "fullstack_round600_200",
+        )
+
+        tap = evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput(
+                unsigned_bot_tap_attestation_or_stale_grounding_veto=True
+            )
+        )
+        self.assertEqual(tap["status_code"], 422)
+        self.assertEqual(
+            tap["decision"],
+            "UNSIGNED_BOT_TAP_ATTESTATION_OR_STALE_GROUNDING_VETO",
+        )
+
+        hsh = evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput(
+                ucp_cart_hash_mismatch_with_ap2_mandate_or_spt_veto=True
+            )
+        )
+        self.assertEqual(hsh["status_code"], 403)
+        self.assertEqual(
+            hsh["decision"],
+            "UCP_CART_HASH_MISMATCH_WITH_AP2_MANDATE_OR_SPT_VETO",
+        )
+
+        ral = evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput(
+                suboptimal_payment_rail_or_broken_5layer_ce30_evidence_breach=True
+            )
+        )
+        self.assertEqual(ral["status_code"], 451)
+        self.assertEqual(
+            ral["decision"],
+            "SUBOPTIMAL_PAYMENT_RAIL_OR_BROKEN_5LAYER_CE30_EVIDENCE_BREACH",
+        )
+
+        optim = evaluate_agentic_commerce_full_stack_round600_policy(
+            AgenticCommerceFullStackRound600PolicyInput(
+                quarterly_cross_layer_drift_rail_misrouting_and_dispute_pool_usd=500000.0,
+                five_layer_tap_ucp_ap2_spt_and_ce30_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 220000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agentic_commerce_full_stack_round600_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agentic-commerce-full-stack-round600-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
