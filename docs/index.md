@@ -828,6 +828,7 @@
 <a id="deep-dive-research"></a>
 ## 八、深度架构专题与行业趋势研究（`docs/research/`）
 
+- **[全渠道零售端到端 AI 融合架构与决策 FAQ（Store Agent × Voice × Web IQ × Fabric × Databricks × AP2）](research/retail-store-agent-voice-fabric-databricks-webiq-architecture.md)** · [English](research/retail-store-agent-voice-fabric-databricks-webiq-architecture.en.md) · [交互式工作台 + 6 段视频](../reports/retail-store-agent-fusion/index.html) · [架构 SVG](../assets/svg/retail-store-agent-fusion-architecture.svg)
 - **[企业智能体商业全栈参考架构（6 平面 AI-Native 工作负载蓝图）](research/2026-10-18-agentic-commerce-full-stack-architecture.md)** · [English](research/2026-10-18-agentic-commerce-full-stack-architecture.en.md)
 - **[Stripe 总裁 John Collison 论智能体商业 7 大趋势与 5 级自主性架构对齐](research/2026-11-01-stripe-collison-7-agentic-commerce-trends.md)** · [English](research/2026-11-01-stripe-collison-7-agentic-commerce-trends.en.md)
 - **[Microsoft Web IQ 实时网页接地检索与智能体商业竞品矩阵](research/2026-11-12-webiq-search-competitive.md)** · [English](research/2026-11-12-webiq-search-competitive.en.md)

@@ -828,6 +828,7 @@
 <a id="deep-dive-research"></a>
 ## 8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)
 
+- **[Omnichannel Retail End-to-End AI Fusion Architecture & Decision FAQ (Store Agent × Voice × Web IQ × Fabric × Databricks × AP2)](research/retail-store-agent-voice-fabric-databricks-webiq-architecture.en.md)** · [中文](research/retail-store-agent-voice-fabric-databricks-webiq-architecture.md) · [Interactive Workbench + 6 Clips](../reports/retail-store-agent-fusion/index.en.html) · [Architecture SVG](../assets/svg/retail-store-agent-fusion-architecture.svg)
 - **[Enterprise Agentic Commerce Full-Stack Reference Architecture (6-Plane AI-Native Blueprint)](research/2026-10-18-agentic-commerce-full-stack-architecture.en.md)** · [中文](research/2026-10-18-agentic-commerce-full-stack-architecture.md)
 - **[Stripe President John Collison on the 7 Major Trends of Agentic Commerce & 5-Level Autonomy Mapping](research/2026-11-01-stripe-collison-7-agentic-commerce-trends.en.md)** · [中文](research/2026-11-01-stripe-collison-7-agentic-commerce-trends.md)
 - **[Microsoft Web IQ Real-Time Grounding & Competitive Search Matrix](research/2026-11-12-webiq-search-competitive.en.md)** · [中文](research/2026-11-12-webiq-search-competitive.md)

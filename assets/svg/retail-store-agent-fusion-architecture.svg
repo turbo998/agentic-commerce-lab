@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" width="1440" height="860" role="img" aria-labelledby="title desc">
+  <title id="title">Omnichannel Retail End-to-End AI Fusion Reference Architecture</title>
+  <desc id="desc">AI Solution Architect reference diagram showing Control Plane, Data Plane, External Public Web boundary (Microsoft Web IQ), Retailer Data Warehouse (Microsoft Fabric), Supplier Data Warehouse (Azure Databricks Unity Catalog and Delta Sharing), and AP2/B2B 3-Way Match with Store Agent verification.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0E172A"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="50%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#2DD4BF"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#FB923C"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#34D399"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+      .mono { font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="860" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="1392" height="72" rx="14" fill="url(#hdrGrad)" fill-opacity="0.28" stroke="#334155" stroke-width="1.2"/>
+  <text x="48" y="51" fill="#F8FAFC" font-size="22" font-weight="800">Omnichannel Retail End-to-End AI Fusion — Control Plane, Data Sovereignty &amp; Verification Architecture</text>
+  <text x="48" y="75" fill="#CBD5E1" font-size="13">Store Agent v1.7.0 · GPT-Live Voice Bridge · Microsoft Web IQ (External Public Web Only) · Microsoft Fabric (Retailer DW) · Azure Databricks (Supplier DW) · AP2 + B2B 3-Way Match</text>
+
+  <!-- Plane 1: Retailer Domain -->
+  <rect x="24" y="110" width="912" height="724" rx="16" fill="rgba(20,184,166,0.035)" stroke="#14B8A6" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <rect x="44" y="122" width="380" height="24" rx="6" fill="rgba(20,184,166,0.16)" stroke="#14B8A6" stroke-opacity="0.5"/>
+  <text x="56" y="138" fill="#5EEAD4" font-size="11.5" font-weight="800" letter-spacing="0.6">RETAILER SOVEREIGN BOUNDARY (CONTROL &amp; DATA PLANE)</text>
+
+  <!-- Plane 2: Supplier Domain -->
+  <rect x="956" y="110" width="460" height="444" rx="16" fill="rgba(249,115,22,0.04)" stroke="#F97316" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <rect x="976" y="122" width="380" height="24" rx="6" fill="rgba(249,115,22,0.16)" stroke="#F97316" stroke-opacity="0.5"/>
+  <text x="988" y="138" fill="#FDBA74" font-size="11.5" font-weight="800" letter-spacing="0.6">SUPPLIER SOVEREIGN BOUNDARY (AZURE DATABRICKS)</text>
+
+  <!-- Plane 3: External Public Web Domain -->
+  <rect x="956" y="572" width="460" height="262" rx="16" fill="rgba(6,182,212,0.045)" stroke="#06B6D4" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <rect x="976" y="584" width="398" height="24" rx="6" fill="rgba(6,182,212,0.16)" stroke="#06B6D4" stroke-opacity="0.55"/>
+  <text x="988" y="600" fill="#67E8F9" font-size="11.5" font-weight="800" letter-spacing="0.6">EXTERNAL PUBLIC WEB ONLY (ZERO INTERNAL ACCESS)</text>
+
+  <!-- Box 1: Store Agent -->
+  <g transform="translate(46,164)">
+    <rect width="394" height="176" rx="12" fill="#0F172A" stroke="#3B82F6" stroke-width="1.8"/>
+    <g transform="translate(16,16)">
+      <rect width="38" height="38" rx="9" fill="rgba(59,130,246,0.18)" stroke="#60A5FA"/>
+      <polygon points="19,7 30,13 19,19 8,13" fill="#60A5FA"/>
+      <polygon points="8,13 19,19 19,31 8,25" fill="#2563EB"/>
+      <polygon points="30,13 19,19 19,31 30,25" fill="#1D4ED8"/>
+    </g>
+    <text x="66" y="33" fill="#F8FAFC" font-size="15" font-weight="800">Act 1A · Store Agent (3D / ESL)</text>
+    <text x="66" y="50" fill="#93C5FD" font-size="11.5" class="mono">demo-store-014 · v1.7.0 · 10 shelves · 210 ESLs</text>
+    <text x="16" y="80" fill="#E2E8F0" font-size="12">• Scenarios: normal (Oat Drink 1L, 12 backroom), stale (&gt;900s),</text>
+    <text x="26" y="98" fill="#FCD34D" font-size="12" font-weight="700">no_stock (Sparkling Water 500ml on aisleA2, 0 backroom)</text>
+    <text x="16" y="120" fill="#CBD5E1" font-size="12">• 4 Deterministic Rules: shelf_empty, stock_available, fresh_evidence, in_scope</text>
+    <text x="16" y="142" fill="#6EE7B7" font-size="12" font-weight="700">• Hard Invariant: A verified inspection is NOT a verified refill</text>
+    <text x="16" y="162" fill="#94A3B8" font-size="11" class="mono">GET /api/workspace &amp; /api/retail/esl (read-only live probe)</text>
+  </g>
+
+  <!-- Box 2: Voice Bridge -->
+  <g transform="translate(494,164)">
+    <rect width="418" height="176" rx="12" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.8"/>
+    <g transform="translate(16,16)">
+      <rect width="38" height="38" rx="9" fill="rgba(139,92,246,0.18)" stroke="#A78BFA"/>
+      <rect x="8" y="15" width="3.5" height="9" rx="1.7" fill="#C4B5FD"/>
+      <rect x="13.5" y="10" width="3.5" height="19" rx="1.7" fill="#A78BFA"/>
+      <rect x="19" y="6" width="3.5" height="27" rx="1.7" fill="#8B5CF6"/>
+      <rect x="24.5" y="12" width="3.5" height="15" rx="1.7" fill="#A78BFA"/>
+      <rect x="30" y="16" width="3.5" height="7" rx="1.7" fill="#C4B5FD"/>
+    </g>
+    <text x="66" y="33" fill="#F8FAFC" font-size="15" font-weight="800">Act 1B · GPT-Live-1 Voice Bridge</text>
+    <text x="66" y="50" fill="#C4B5FD" font-size="11.5" class="mono">POST /api/retail-bridge/voice-tool (shared contract)</text>
+    <text x="16" y="80" fill="#E2E8F0" font-size="12" class="mono">1. inspect_store_shelf           → read_only: true</text>
+    <text x="16" y="100" fill="#E2E8F0" font-size="12" class="mono">2. query_external_retail_signals → read_only: true</text>
+    <text x="16" y="120" fill="#E2E8F0" font-size="12" class="mono">3. query_cross_org_inventory     → read_only: true</text>
+    <text x="16" y="140" fill="#6EE7B7" font-size="12" class="mono" font-weight="700">4. draft_replenishment_proposal  → write_executed: false</text>
+    <text x="16" y="162" fill="#94A3B8" font-size="11">Control plane enforces draft-only + sha256 action_hash before approval</text>
+  </g>
+
+  <!-- Box 3: Retailer Microsoft Fabric -->
+  <g transform="translate(46,386)">
+    <rect width="866" height="168" rx="12" fill="#0F172A" stroke="#14B8A6" stroke-width="1.8"/>
+    <g transform="translate(16,16)">
+      <rect width="38" height="38" rx="9" fill="rgba(20,184,166,0.16)" stroke="#2DD4BF"/>
+      <path d="M10 27 C10 17, 18 12, 28 12 L28 17 C21 17, 17 21, 17 27 Z" fill="#14B8A6"/>
+      <path d="M10 19 C10 12, 16 8, 25 8 L25 12 C19 12, 16 14, 16 19 Z" fill="#5EEAD4"/>
+      <circle cx="13.5" cy="27" r="3.5" fill="#0F766E"/>
+    </g>
+    <text x="66" y="33" fill="#F8FAFC" font-size="15.5" font-weight="800">Act 3 · Microsoft Fabric (Retailer Enterprise Data Warehouse)</text>
+    <text x="66" y="50" fill="#5EEAD4" font-size="11.5" class="mono">Eventhouse (KQL) · OneLake · Fabric IQ Ontology · OneLake Shortcuts</text>
+
+    <rect x="16" y="66" width="268" height="86" rx="8" fill="#162033" stroke="#1E293B"/>
+    <text x="28" y="86" fill="#5EEAD4" font-size="12" font-weight="700">Eventhouse KQL Stream</text>
+    <text x="28" y="106" fill="#CBD5E1" font-size="11.5">Ingests real-time Store 014 OOS</text>
+    <text x="28" y="123" fill="#CBD5E1" font-size="11.5">pulses + ESL telemetry (&lt;15m window)</text>
+    <text x="28" y="140" fill="#94A3B8" font-size="11" class="mono">OosSignals=4, Backroom=0</text>
+
+    <rect x="298" y="66" width="276" height="86" rx="8" fill="#162033" stroke="#1E293B"/>
+    <text x="310" y="86" fill="#5EEAD4" font-size="12" font-weight="700">OneLake DC &amp; 5-Store Matrix</text>
+    <text x="310" y="106" fill="#CBD5E1" font-size="11.5">2.4x surge demand: 180 units</text>
+    <text x="310" y="123" fill="#FCD34D" font-size="11.5">Regional DC: 48 | 5-Store transfer: 12</text>
+    <text x="310" y="140" fill="#FCA5A5" font-size="11" class="mono">requires_supplier_replenishment=true</text>
+
+    <rect x="588" y="66" width="262" height="86" rx="8" fill="#162033" stroke="#14B8A6" stroke-opacity="0.5"/>
+    <text x="600" y="86" fill="#5EEAD4" font-size="12" font-weight="700">Fabric IQ + OneLake Shortcut</text>
+    <text x="600" y="106" fill="#CBD5E1" font-size="11.5">Ontology margin floor ≥ 22% (20 cases)</text>
+    <text x="600" y="123" fill="#6EE7B7" font-size="11.5" font-weight="700">Zero-Copy Delta Sharing consumer</text>
+    <text x="600" y="140" fill="#94A3B8" font-size="11" class="mono">data_copied_bytes = 0</text>
+  </g>
+
+  <!-- Box 4: Supplier Azure Databricks -->
+  <g transform="translate(976,164)">
+    <rect width="420" height="370" rx="12" fill="#0F172A" stroke="#F97316" stroke-width="1.8"/>
+    <g transform="translate(16,16)">
+      <rect width="38" height="38" rx="9" fill="rgba(255,54,33,0.16)" stroke="#FB923C"/>
+      <polygon points="19,7 31,13.5 19,20 7,13.5" fill="#FF3621"/>
+      <polyline points="7,19 19,25.5 31,19" fill="none" stroke="#FB923C" stroke-width="2.5"/>
+      <polyline points="7,24.5 19,31 31,24.5" fill="none" stroke="#FDBA74" stroke-width="2.5"/>
+    </g>
+    <text x="66" y="33" fill="#F8FAFC" font-size="15.5" font-weight="800">Act 4 · Azure Databricks (Supplier DW)</text>
+    <text x="66" y="50" fill="#FDBA74" font-size="11.5" class="mono">Unity Catalog RLS/CLS · Delta Sharing · AI/BI Genie</text>
+
+    <rect x="16" y="68" width="388" height="124" rx="9" fill="#162033" stroke="#F97316" stroke-opacity="0.4"/>
+    <text x="28" y="88" fill="#FDBA74" font-size="12.5" font-weight="700">Unity Catalog Dynamic Masking &amp; Tenant Isolation</text>
+    <text x="28" y="108" fill="#6EE7B7" font-size="11.5">✓ retailer_partner sees: contracted ATP, FEFO lot, ETA,</text>
+    <text x="40" y="125" fill="#6EE7B7" font-size="11.5">masked dispatch_contact (138-****-7421)</text>
+    <text x="28" y="147" fill="#FCA5A5" font-size="11.5" font-weight="700">✕ Strictly hidden from retailer_partner:</text>
+    <text x="40" y="164" fill="#FCA5A5" font-size="11.5" class="mono">supplier_unit_cost_cents, gross_margin_pct,</text>
+    <text x="40" y="180" fill="#FCA5A5" font-size="11.5" class="mono">other_retailer_allocations (rival quotas)</text>
+
+    <rect x="16" y="206" width="388" height="148" rx="9" fill="#162033" stroke="#334155"/>
+    <text x="28" y="226" fill="#FDBA74" font-size="12.5" font-weight="700">AI/BI Genie Fulfillment Root-Cause &amp; Alternate Depot</text>
+    <text x="28" y="248" fill="#FCA5A5" font-size="12">• Primary Kunshan Cold Depot: 17.3h sorting delay</text>
+    <text x="28" y="269" fill="#6EE7B7" font-size="12" font-weight="700">• Jiaxing Alternate Depot: 1,460 cases ATP (FEFO)</text>
+    <text x="28" y="290" fill="#93C5FD" font-size="12">• Combined with Act 2 Web IQ G2 jam → G60/S32 reroute</text>
+    <text x="28" y="311" fill="#F8FAFC" font-size="12" font-weight="700">• Re-computed Delivery ETA: 3.5 hours (vs 20.5h)</text>
+    <text x="28" y="336" fill="#94A3B8" font-size="11" class="mono">Zero-copy Delta Sharing table exposed to Retailer Fabric</text>
+  </g>
+
+  <!-- Box 5: Microsoft Web IQ -->
+  <g transform="translate(976,620)">
+    <rect width="420" height="196" rx="12" fill="#0F172A" stroke="#06B6D4" stroke-width="1.8"/>
+    <g transform="translate(16,16)">
+      <rect width="38" height="38" rx="9" fill="rgba(6,182,212,0.16)" stroke="#22D3EE"/>
+      <circle cx="19" cy="19" r="11" fill="none" stroke="#22D3EE" stroke-width="2"/>
+      <ellipse cx="19" cy="19" rx="5" ry="11" fill="none" stroke="#67E8F9" stroke-width="1.5"/>
+      <line x1="8" y1="19" x2="30" y2="19" stroke="#67E8F9" stroke-width="1.5"/>
+    </g>
+    <text x="66" y="33" fill="#F8FAFC" font-size="15" font-weight="800">Act 2 · Microsoft Web IQ v3</text>
+    <text x="66" y="50" fill="#67E8F9" font-size="11.5" class="mono">scope = "external_public_web_only"</text>
+    <text x="16" y="78" fill="#E2E8F0" font-size="12">• Weather: Shanghai Pudong 38.5°C Orange Heatwave (+38%)</text>
+    <text x="16" y="98" fill="#E2E8F0" font-size="12">• Local Event: 45,000-seat concert 1.2 km away (2.4x surge)</text>
+    <text x="16" y="118" fill="#E2E8F0" font-size="12">• Road &amp; Retail: G2 Kunshan +3.2h jam · Competitor ¥4.20</text>
+    <text x="16" y="138" fill="#FCA5A5" font-size="12" font-weight="700">• Food-Safety Recall → Trips Google AP2 §7.4 Circuit Breaker</text>
+    <text x="16" y="158" fill="#6EE7B7" font-size="12">• PROMPT_INJECTION_RE sanitizes untrusted public snippets</text>
+    <text x="16" y="180" fill="#FCD34D" font-size="11" font-weight="700">HARD BOUNDARY: Never reads internal store, DC, or supplier stock</text>
+  </g>
+
+  <!-- Box 6: AP2 + B2B 3-Way Match + Store Verification -->
+  <g transform="translate(46,600)">
+    <rect width="866" height="216" rx="12" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/>
+    <g transform="translate(16,16)">
+      <rect width="38" height="38" rx="9" fill="rgba(16,185,129,0.16)" stroke="#34D399"/>
+      <path d="M19 6 L29 10.5 V19.5 C29 25.5 24.5 29.8 19 31.5 C13.5 29.8 9 25.5 9 19.5 V10.5 Z" fill="rgba(16,185,129,0.28)" stroke="#34D399" stroke-width="1.8"/>
+      <polyline points="14,19 17.5,22.5 24.5,15" fill="none" stroke="#6EE7B7" stroke-width="2.4"/>
+    </g>
+    <text x="66" y="33" fill="#F8FAFC" font-size="15.5" font-weight="800">Act 5 · Agentic Commerce Execution, B2B 3-Way Match &amp; Store Verification Gate</text>
+    <text x="66" y="50" fill="#6EE7B7" font-size="11.5" class="mono">AP2 Human Approval · PO == GRN == Invoice · 2/10 Net 30 (37.24% APR) · Store Agent Refill Gate</text>
+
+    <rect x="16" y="68" width="268" height="132" rx="9" fill="#162033" stroke="#1E293B"/>
+    <text x="28" y="88" fill="#6EE7B7" font-size="12" font-weight="700">1. AP2 Draft &amp; Human Gate</text>
+    <text x="28" y="108" fill="#CBD5E1" font-size="11.5">• Deterministic sha256 action_hash</text>
+    <text x="28" y="126" fill="#CBD5E1" font-size="11.5">• approval_required = true</text>
+    <text x="28" y="144" fill="#CBD5E1" font-size="11.5">• write_executed = false on draft</text>
+    <text x="28" y="164" fill="#FCA5A5" font-size="11.5">• Recall active → BLOCKED by</text>
+    <text x="36" y="180" fill="#FCA5A5" font-size="11" class="mono">AP2 §7.4 Circuit Breaker</text>
+
+    <rect x="298" y="68" width="276" height="132" rx="9" fill="#162033" stroke="#1E293B"/>
+    <text x="310" y="88" fill="#6EE7B7" font-size="12" font-weight="700">2. B2B 3-Way Match Guard</text>
+    <text x="310" y="108" fill="#CBD5E1" font-size="11.5">• PO 20 cases / GRN 18 / Inv 18</text>
+    <text x="310" y="126" fill="#CBD5E1" font-size="11.5">• Split-shipment partial capture</text>
+    <text x="310" y="144" fill="#CBD5E1" font-size="11.5">• BEC check + 37.24% APR discount</text>
+    <text x="310" y="164" fill="#FCA5A5" font-size="11.5">• Overbill / price drift → Rejected</text>
+    <text x="310" y="180" fill="#94A3B8" font-size="11" class="mono">lab/b2b_three_way_match_guard.py</text>
+
+    <rect x="588" y="68" width="262" height="132" rx="9" fill="#162033" stroke="#3B82F6" stroke-opacity="0.45"/>
+    <text x="600" y="88" fill="#93C5FD" font-size="12" font-weight="700">3. Store Refill Verification</text>
+    <text x="600" y="108" fill="#6EE7B7" font-size="11.5">✓ refill-1007 / refill-1009 accepted</text>
+    <text x="600" y="126" fill="#FCA5A5" font-size="11.5">✕ wrong-shelf-refill-1007 rejected</text>
+    <text x="600" y="144" fill="#FCA5A5" font-size="11.5">✕ early-1005 / older-1000 rejected</text>
+    <text x="600" y="164" fill="#FCD34D" font-size="11.5" font-weight="700">✕ inspection-1007 ≠ refill</text>
+    <text x="600" y="180" fill="#94A3B8" font-size="11">Measured vs Modeled separated</text>
+  </g>
+
+  <!-- Connecting Arrows -->
+  <line x1="440" y1="252" x2="492" y2="252" stroke="#60A5FA" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <line x1="240" y1="340" x2="240" y2="384" stroke="#2DD4BF" stroke-width="2.4" marker-end="url(#arrowTeal)"/>
+  <line x1="912" y1="452" x2="974" y2="380" stroke="#FB923C" stroke-width="2.6" stroke-dasharray="7 4" marker-end="url(#arrowOrange)"/>
+  <line x1="976" y1="712" x2="914" y2="712" stroke="#22D3EE" stroke-width="2.4" marker-end="url(#arrowCyan)"/>
+  <line x1="480" y1="554" x2="480" y2="598" stroke="#34D399" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+  <path d="M 1185 620 L 1185 536" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrowCyan)"/>
+</svg>
