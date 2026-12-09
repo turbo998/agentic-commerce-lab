@@ -50538,6 +50538,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_ai_shopping_bundle_260th_p3_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceAiShoppingBundle260thP3PolicyInput,
+            evaluate_ecommerce_ai_shopping_bundle_260th_p3_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_ai_shopping_bundle_260th_p3_policy(
+            EcommerceAiShoppingBundle260thP3PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "ai_bundle_260p3_200",
+        )
+
+        atp = evaluate_ecommerce_ai_shopping_bundle_260th_p3_policy(
+            EcommerceAiShoppingBundle260thP3PolicyInput(
+                bundle_size_stockout_or_compatibility_mismatch_veto=True
+            )
+        )
+        self.assertEqual(atp["status_code"], 422)
+        self.assertEqual(
+            atp["decision"],
+            "BUNDLE_SIZE_STOCKOUT_OR_COMPATIBILITY_MISMATCH_VETO",
+        )
+
+        mgn = evaluate_ecommerce_ai_shopping_bundle_260th_p3_policy(
+            EcommerceAiShoppingBundle260thP3PolicyInput(
+                bundle_margin_below_cogs_floor_or_stacking_veto=True
+            )
+        )
+        self.assertEqual(mgn["status_code"], 403)
+        self.assertEqual(
+            mgn["decision"],
+            "BUNDLE_MARGIN_BELOW_COGS_FLOOR_OR_STACKING_VETO",
+        )
+
+        rma = evaluate_ecommerce_ai_shopping_bundle_260th_p3_policy(
+            EcommerceAiShoppingBundle260thP3PolicyInput(
+                partial_bundle_return_arbitrage_or_unbundling_breach=True
+            )
+        )
+        self.assertEqual(rma["status_code"], 451)
+        self.assertEqual(
+            rma["decision"],
+            "PARTIAL_BUNDLE_RETURN_ARBITRAGE_OR_UNBUNDLING_BREACH",
+        )
+
+        optim = evaluate_ecommerce_ai_shopping_bundle_260th_p3_policy(
+            EcommerceAiShoppingBundle260thP3PolicyInput(
+                quarterly_broken_bundle_abandonment_stacking_and_unbundling_pool_usd=480000.0,
+                ai_bundle_atp_compatibility_margin_and_proration_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_ai_shopping_bundle_260th_p3_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-ai-shopping-bundle-260th-p3-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
