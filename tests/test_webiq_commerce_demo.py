@@ -50334,6 +50334,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_payment_five_protocols_735th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentPaymentFiveProtocols735thGuidePolicyInput,
+            evaluate_agent_payment_five_protocols_735th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_payment_five_protocols_735th_guide_policy(
+            AgentPaymentFiveProtocols735thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_pay_735_200",
+        )
+
+        pan = evaluate_agent_payment_five_protocols_735th_guide_policy(
+            AgentPaymentFiveProtocols735thGuidePolicyInput(
+                raw_pan_exposure_or_shared_pool_contention_veto=True
+            )
+        )
+        self.assertEqual(pan["status_code"], 403)
+        self.assertEqual(
+            pan["decision"],
+            "RAW_PAN_EXPOSURE_OR_SHARED_POOL_CONTENTION_VETO",
+        )
+
+        cit = evaluate_agent_payment_five_protocols_735th_guide_policy(
+            AgentPaymentFiveProtocols735thGuidePolicyInput(
+                missing_cit_fido2_trace_id_or_3ds2_deadlock_veto=True
+            )
+        )
+        self.assertEqual(cit["status_code"], 422)
+        self.assertEqual(
+            cit["decision"],
+            "MISSING_CIT_FIDO2_TRACE_ID_OR_3DS2_DEADLOCK_VETO",
+        )
+
+        mcc = evaluate_agent_payment_five_protocols_735th_guide_policy(
+            AgentPaymentFiveProtocols735thGuidePolicyInput(
+                mcc_over_capture_drift_or_duplicate_charge_breach=True
+            )
+        )
+        self.assertEqual(mcc["status_code"], 451)
+        self.assertEqual(
+            mcc["decision"],
+            "MCC_OVER_CAPTURE_DRIFT_OR_DUPLICATE_CHARGE_BREACH",
+        )
+
+        optim = evaluate_agent_payment_five_protocols_735th_guide_policy(
+            AgentPaymentFiveProtocols735thGuidePolicyInput(
+                quarterly_shared_pool_drain_3ds_deadlock_and_overcapture_pool_usd=520000.0,
+                five_protocol_scoped_token_cit_mit_and_mcc_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 228800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 291200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("agent_payment_five_protocols_735th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-payment-five-protocols-735th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
