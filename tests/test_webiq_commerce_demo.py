@@ -50266,6 +50266,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_commercial_web_grounding_round615_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialWebGroundingRound615PolicyInput,
+            evaluate_commercial_web_grounding_round615_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_commercial_web_grounding_round615_policy(
+            CommercialWebGroundingRound615PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "webiq_grounding_r615_200",
+        )
+
+        gtin = evaluate_commercial_web_grounding_round615_policy(
+            CommercialWebGroundingRound615PolicyInput(
+                stale_search_cache_or_accessory_gtin_mismatch_veto=True
+            )
+        )
+        self.assertEqual(gtin["status_code"], 422)
+        self.assertEqual(
+            gtin["decision"],
+            "STALE_SEARCH_CACHE_OR_ACCESSORY_GTIN_MISMATCH_VETO",
+        )
+
+        dom = evaluate_commercial_web_grounding_round615_policy(
+            CommercialWebGroundingRound615PolicyInput(
+                hidden_dom_prompt_injection_or_fake_farm_veto=True
+            )
+        )
+        self.assertEqual(dom["status_code"], 403)
+        self.assertEqual(
+            dom["decision"],
+            "HIDDEN_DOM_PROMPT_INJECTION_OR_FAKE_FARM_VETO",
+        )
+
+        tdm = evaluate_commercial_web_grounding_round615_policy(
+            CommercialWebGroundingRound615PolicyInput(
+                tdmrep_copyright_bypass_or_token_bloat_breach=True
+            )
+        )
+        self.assertEqual(tdm["status_code"], 451)
+        self.assertEqual(
+            tdm["decision"],
+            "TDMREP_COPYRIGHT_BYPASS_OR_TOKEN_BLOAT_BREACH",
+        )
+
+        optim = evaluate_commercial_web_grounding_round615_policy(
+            CommercialWebGroundingRound615PolicyInput(
+                quarterly_stale_cache_price_match_dom_injection_and_token_bloat_pool_usd=490000.0,
+                webiq_tiered_grounding_live_gtin_and_dom_shield_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 274400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("commercial_web_grounding_round615_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-web-grounding-round615-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
