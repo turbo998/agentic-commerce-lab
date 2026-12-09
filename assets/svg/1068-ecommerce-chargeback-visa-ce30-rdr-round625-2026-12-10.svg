@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1068" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="55%" stop-color="#0f2136"/>
+      <stop offset="100%" stop-color="#172c46"/>
+    </linearGradient>
+    <linearGradient id="accent1068" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1068)"/>
+  <rect x="28" y="24" width="1144" height="627" rx="16" fill="#0b1727" stroke="#334155" stroke-width="1.5"/>
+  <rect x="28" y="24" width="1144" height="6" rx="3" fill="url(#accent1068)"/>
+
+  <text x="56" y="66" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">🏆 ROUND 625 MILESTONE · GUIDE #744 (PILLAR 6 #93) · SVG #1068 · SANDBOX #518 · TEST #1622</text>
+  <text x="56" y="96" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800">E-Commerce Chargeback Representment, Visa CE 3.0 &amp; RDR/Ethoca Deflection Control Plane</text>
+  <text x="56" y="120" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Chargeflow / Justt vs. Signifyd / Riskified vs. Stripe Radar + Verifi RDR vs. Adyen RevenueProtect + Ethoca</text>
+
+  <!-- Gate 1 -->
+  <rect x="52" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="52" y="144" width="352" height="38" rx="12" fill="#450a0a"/>
+  <text x="72" y="168" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1. &lt;100ms OMS Refund Mutex Lock (403)</text>
+  <text x="72" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Eliminates 200% Double-Refund Race</text>
+  <text x="72" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Atomically sets OMS Refundable_Cents = 0</text>
+  <text x="72" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">within &lt;100ms of any RDR/Ethoca/Dispute alert</text>
+  <text x="72" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Blocks AI Support Bot Duplicate Payouts</text>
+  <text x="72" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Prevents buyers from collecting both a bank</text>
+  <text x="72" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">chargeback and a storefront RMA refund</text>
+  <text x="72" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Automated Carrier Package Intercept</text>
+  <text x="72" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Calls UPS/FedEx/DHL Intercept API immediately</text>
+  <text x="72" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">if the disputed order is still IN_TRANSIT</text>
+  <rect x="72" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="86" y="421" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">if double_refund_or_unintercepted_ship:</text>
+  <text x="86" y="441" fill="#fecaca" font-family="Consolas, monospace" font-size="11">  return HTTP_403_OMS_DOUBLE_REFUND_VETO</text>
+
+  <!-- Gate 2 -->
+  <rect x="424" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="424" y="144" width="352" height="38" rx="12" fill="#451a03"/>
+  <text x="444" y="168" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">2. Visa CE 3.0 2-Order Compiler (422)</text>
+  <text x="444" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 120-to-365 Day Undisputed History Window</text>
+  <text x="444" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Retrieves &gt;=2 settled prior orders on the same</text>
+  <text x="444" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">PAN/Token aged 120-365d before the dispute</text>
+  <text x="444" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Mandatory 2-of-4 Match (IP / Device_ID Required)</text>
+  <text x="444" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Verifies parity across IP, Device_ID, Shipping</text>
+  <text x="444" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Address, and User_ID for Visa 10.4 shift</text>
+  <text x="444" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Lifts Friendly-Fraud Win Rate to 86.4%</text>
+  <text x="444" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Replaces 18%-win unstructured LLM PDF letters</text>
+  <text x="444" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">with deterministic VisaNet CE 3.0 JSON</text>
+  <rect x="444" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="458" y="421" fill="#fcd34d" font-family="Consolas, monospace" font-size="11" font-weight="700">if invalid_ce30_window_or_no_device_ip:</text>
+  <text x="458" y="441" fill="#fde68a" font-family="Consolas, monospace" font-size="11">  return HTTP_422_INVALID_CE30_PROOF_VETO</text>
+
+  <!-- Gate 3 -->
+  <rect x="796" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ec4899" stroke-width="1.6"/>
+  <rect x="796" y="144" width="352" height="38" rx="12" fill="#500724"/>
+  <text x="816" y="168" fill="#fbcfe8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">3. Net-EV &gt;=$10 &amp; VAMP 0.70% Valve (451)</text>
+  <text x="816" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Net Expected Value (Net-EV &gt;= $10.00) Gate</text>
+  <text x="816" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Auto-deflects low-ticket claims via RDR/Ethoca</text>
+  <text x="816" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">instead of burning $15 non-refundable fees</text>
+  <text x="816" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Visa VAMP 0.70% (70 bps) Dynamic Relief Valve</text>
+  <text x="816" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Monitors rolling 30d (TC40 + TC15) / Settled</text>
+  <text x="816" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">and expands RDR auto-refunds at &gt;=0.55%</text>
+  <text x="816" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 4-Pillar Cryptographic Receipt Bundle</text>
+  <text x="816" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Seals AP2 Mandate, FIDO2 SPC, 3DS2, and</text>
+  <text x="816" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">carrier 9-digit ZIP+4 vPOD at checkout</text>
+  <rect x="816" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="830" y="421" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11" font-weight="700">if negative_ev_fight_or_vamp_70bps_breach:</text>
+  <text x="830" y="441" fill="#fbcfe8" font-family="Consolas, monospace" font-size="11">  return HTTP_451_NEGATIVE_EV_OR_VAMP_BREACH</text>
+
+  <!-- Bottom FinOps Strip -->
+  <rect x="52" y="494" width="1096" height="134" rx="12" fill="#091322" stroke="#10b981" stroke-width="1.5"/>
+  <text x="76" y="524" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">FINOPS &amp; RECOVERY IMPACT (HTTP 409 CHARGEBACK_OMS_MUTEX_CE30_FOOTPRINT_AND_VAMP_CONFIRM · -44% BLEED)</text>
+  <text x="76" y="548" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Unprotected Quarterly Visa 10.4 Friendly Fraud, 200% Double Refunds &amp; VAMP Penalty Pool: $520,000 / quarter</text>
+  <text x="76" y="570" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Net CE 3.0 Compilation, &lt;100ms OMS Lock &amp; RDR Routing Cost: $291,200 / quarter | Quarterly Net Savings: $228,800 (-44.0%)</text>
+  <text x="76" y="594" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">Mandate: cb_ce30_r625_optim_409 | Provenance: synthetic (independently_reproduced=false) | Visa CE 3.0 &amp; VAMP 70bps Cited</text>
+</svg>

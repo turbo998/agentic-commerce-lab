@@ -50949,6 +50949,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_chargeback_visa_ce30_round625_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceChargebackVisaCe30Round625PolicyInput,
+            evaluate_ecommerce_chargeback_visa_ce30_round625_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_chargeback_visa_ce30_round625_policy(
+            EcommerceChargebackVisaCe30Round625PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cb_ce30_r625_200",
+        )
+
+        mtx = evaluate_ecommerce_chargeback_visa_ce30_round625_policy(
+            EcommerceChargebackVisaCe30Round625PolicyInput(
+                double_refund_on_active_dispute_or_unintercepted_ship_veto=True
+            )
+        )
+        self.assertEqual(mtx["status_code"], 403)
+        self.assertEqual(
+            mtx["decision"],
+            "DOUBLE_REFUND_ON_ACTIVE_DISPUTE_OR_UNINTERCEPTED_SHIP_VETO",
+        )
+
+        ce3 = evaluate_ecommerce_chargeback_visa_ce30_round625_policy(
+            EcommerceChargebackVisaCe30Round625PolicyInput(
+                invalid_ce30_historical_window_or_missing_device_ip_veto=True
+            )
+        )
+        self.assertEqual(ce3["status_code"], 422)
+        self.assertEqual(
+            ce3["decision"],
+            "INVALID_CE30_HISTORICAL_WINDOW_OR_MISSING_DEVICE_IP_VETO",
+        )
+
+        vmp = evaluate_ecommerce_chargeback_visa_ce30_round625_policy(
+            EcommerceChargebackVisaCe30Round625PolicyInput(
+                negative_ev_dispute_fight_or_vamp_threshold_breach=True
+            )
+        )
+        self.assertEqual(vmp["status_code"], 451)
+        self.assertEqual(
+            vmp["decision"],
+            "NEGATIVE_EV_DISPUTE_FIGHT_OR_VAMP_THRESHOLD_BREACH",
+        )
+
+        optim = evaluate_ecommerce_chargeback_visa_ce30_round625_policy(
+            EcommerceChargebackVisaCe30Round625PolicyInput(
+                quarterly_friendly_fraud_double_refund_and_vamp_penalty_pool_usd=520000.0,
+                chargeback_oms_mutex_ce30_footprint_and_vamp_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 228800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 291200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_chargeback_visa_ce30_round625_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-chargeback-visa-ce30-round625-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
