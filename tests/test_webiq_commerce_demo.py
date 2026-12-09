@@ -51289,6 +51289,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_hybrid_site_search_round630_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceHybridSiteSearchRound630PolicyInput,
+            evaluate_ecommerce_hybrid_site_search_round630_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_hybrid_site_search_round630_policy(
+            EcommerceHybridSiteSearchRound630PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "site_search_r630_200",
+        )
+
+        ast = evaluate_ecommerce_hybrid_site_search_round630_policy(
+            EcommerceHybridSiteSearchRound630PolicyInput(
+                vector_negation_blindness_or_accessory_pollution_veto=True
+            )
+        )
+        self.assertEqual(ast["status_code"], 422)
+        self.assertEqual(
+            ast["decision"],
+            "VECTOR_NEGATION_BLINDNESS_OR_ACCESSORY_POLLUTION_VETO",
+        )
+
+        szc = evaluate_ecommerce_hybrid_site_search_round630_policy(
+            EcommerceHybridSiteSearchRound630PolicyInput(
+                broken_size_curve_zombie_sku_or_b2b_acl_leak_veto=True
+            )
+        )
+        self.assertEqual(szc["status_code"], 403)
+        self.assertEqual(
+            szc["decision"],
+            "BROKEN_SIZE_CURVE_ZOMBIE_SKU_OR_B2B_ACL_LEAK_VETO",
+        )
+
+        ltr = evaluate_ecommerce_hybrid_site_search_round630_policy(
+            EcommerceHybridSiteSearchRound630PolicyInput(
+                high_return_negative_net_margin_ltr_promotion_breach=True
+            )
+        )
+        self.assertEqual(ltr["status_code"], 451)
+        self.assertEqual(
+            ltr["decision"],
+            "HIGH_RETURN_NEGATIVE_NET_MARGIN_LTR_PROMOTION_BREACH",
+        )
+
+        optim = evaluate_ecommerce_hybrid_site_search_round630_policy(
+            EcommerceHybridSiteSearchRound630PolicyInput(
+                quarterly_accessory_bounce_zombie_sku_and_high_return_ltr_pool_usd=510000.0,
+                hybrid_search_rrf_size_curve_and_profit_ltr_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 224400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("ecommerce_hybrid_site_search_round630_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-hybrid-site-search-round630-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

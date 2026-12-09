@@ -2,11 +2,11 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`748` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`749` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
-- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (71 guides)](#platform-grounding)
+- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (72 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (88 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (262 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (161 guides)](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (71 Guides)
+## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (72 Guides)
 
 > Platform selection (Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify), real-time search grounding (Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl), catalog feed barriers, A2UI isolation, and Web Bot Auth vs WAF governance.
 
@@ -95,6 +95,7 @@
 | 69 | **🏆 1,610th Deterministic Unit Test Milestone: Retail Media Networks (`RMN`) & Sponsored Agentic Recommendations, Organic Relevance Floors (`>= 0.78`), Margin-Aware `GSP / VCG` Auctions & `MRC IAB SIVT` Click-Fraud Shield Guide (`Criteo Commerce Max` vs. `Moloco Commerce Media / Kevel` vs. `Koddi / CitrusAd` vs. `Amazon Retail Ad Service` · 🏆 1,610th Deterministic Unit Test Major Milestone!), `Cosine_Utility >= 0.78` Floors + Total-Value `GSP` Auctions + Live `ATP / Buy-Box` Cutoffs, Zero-Bill `MRC IAB SIVT` Bot/Prefetch Shields + Intraday `PID` Budget Pacing & Strict Prompt Separation + Immutable `Sponsored` Badges + `k >= 50` Differential-Privacy Clean Rooms (`-44%` Bleed) FAQ** | [English](retail-media-sponsored-agent-gsp-auction-sivt-1610th-test-faq.en.md) · [中文](retail-media-sponsored-agent-gsp-auction-sivt-1610th-test-faq.md) |
 | 70 | **🏆 Round 615 & 70th Pillar-1 Guide Dual Milestone: Real-Time Commercial Search & Web Grounding 5-Engine Selection Playbook (`Microsoft Bing Grounding / Web IQ` vs. `Perplexity Sonar API` vs. `Tavily` vs. `Exa` vs. `Firecrawl / Browser-Use` · 🏆 Round 615 & 70th Pillar-1 Guide Dual Major Milestone!), Pre-Checkout Live `/v3/browse` `liveCrawlSucceeded + 14-Digit GTIN + NewCondition & InStock` Locks (`0%` Stale Cache or `$29` Case Payout), Edge `0px DOM` AST Sanitization + `20-Char GLEIF LEI / datePublished` Authority Pinning & `85/12/3` FinOps Funnel (`7.1x` Token Cut) + `W3C TDMRep` Copyright Locks (`-44%` Bleed) FAQ** | [English](commercial-web-grounding-five-engines-round615-faq.en.md) · [中文](commercial-web-grounding-five-engines-round615-faq.md) |
 | 71 | **🏆 1,060th Architecture SVG & 510th Interactive Policy Sandbox Dual Milestone: Commercial Agent Build-Path & 4-Platform Selection Playbook (`Microsoft Copilot Studio + Dynamics 365 Connectors` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 1,060th SVG & 510th Sandbox Dual Major Milestone!), End-to-End `Entra ID On-Behalf-Of (OBO)` `RLS` Propagation + `Power Platform DLP` Exfiltration Locks (`0` Admin Key Leaks), "Front-Store / Back-Factory" `MCP` Offload to Durable `Foundry LangGraph` `Outbox Sagas` (`<5s 0420` on `SAP 504`) & `15% Epoch Cache + 80% Phi-4 SLM` Public Chitchat Deflection (`-44%` TCO) FAQ** | [English](commercial-agent-platform-1060th-svg-510th-sandbox-faq.en.md) · [中文](commercial-agent-platform-1060th-svg-510th-sandbox-faq.md) |
+| 72 | **🏆 Round 630 Major Milestone: Omnichannel E-Commerce Hybrid Site Search (`Lexical BM25 × Vector RRF`), Pre-Retrieval `Hard Filter AST`, Core Size-Curve Availability (`>=50%`) & Return-Adjusted Net-Profit `LTR` Merchandising Playbook (`Constructor.io / Bloomreach` vs. `Algolia NeuralSearch` vs. `Coveo for Commerce` vs. `Azure AI Search + Vertex AI Search` · 🏆 Round 630 Major Milestone!), Pre-ANN Negation/Price `Hard Filter AST` + Primary-Host Category Locks (`0` `$12` Case Pollution) + `BM25 × Vector RRF (k=60)`, Page-1 Core Size-Curve Availability (`>=50%`) Gates + Server-Side B2B `ACL` Trimming & Return-Adjusted Retained Net-Profit `LTR` (`-44%` Bleed) FAQ** | [English](ecommerce-hybrid-site-search-rrf-profit-ltr-round630-faq.en.md) · [中文](ecommerce-hybrid-site-search-rrf-profit-ltr-round630-faq.md) |
 
 <a id="payments-mandates"></a>
 ## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (88 Guides)
