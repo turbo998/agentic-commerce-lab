@@ -2,11 +2,11 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`749` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`750` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
-- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（72 篇）](#platform-grounding)
+- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（73 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（88 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（262 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（161 篇）](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（72 篇）
+## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（73 篇）
 
 > 面向企业架构师的平台底座选型（Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify）、搜索接地（Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl）、目录同步屏障、A2UI 渲染隔离与可信 Bot 鉴权。
 
@@ -96,6 +96,7 @@
 | 70 | **🏆 第 615 轮研究与第一域第 70 篇双重大里程碑：实时商业搜索与网页接地（`Commercial Search & Web Grounding`）五大引擎横向选型对比实战指南（`Microsoft Bing Grounding / Web IQ` vs. `Perplexity Sonar API` vs. `Tavily` vs. `Exa` vs. `Firecrawl / Browser-Use` · 🏆 第 615 轮研究与第一域第 70 篇双重大里程碑！）、结账与自动价保退差前强制执行 `Microsoft Web IQ /v3/browse` 实时核验 `liveCrawlSucceeded + 14位 GTIN + 全新现货` 防拿 10天黑五缓存旧价或 `$29` 手机壳配件价跟价穿仓、边缘 HTML AST 净化器物理剥离 `0px / opacity:0` 隐藏 `DOM` 提示词注入并锚定 `20位 GLEIF LEI` 与原始 `datePublished` 过滤内容农场及部署 `85/12/3` 三级 FinOps 接地漏斗削减 `7.1x` Token 与严守 `W3C TDMRep` 版权锁净省 44% Agent 架构选型 FAQ** | [中文](commercial-web-grounding-five-engines-round615-faq.md) · [English](commercial-web-grounding-five-engines-round615-faq.en.md) |
 | 71 | **🏆 全库第 1,060 幅架构 SVG 与第 510 个交互式策略沙盒双重大里程碑：商业 Agent 构建路径与四大平台横向选型对比实战指南（`Microsoft Copilot Studio + Dynamics 365 连接器` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 全库第 1,060 幅 SVG 与第 510 个沙盒双重大里程碑！）、全面废除连接器静态共享管理员密钥强制全链路透传 `Entra ID OBO` 用户令牌执行数据库行级安全（`RLS`）与 `Power Platform DLP` 隔离、“前店后厂”混合架构将跨异构系统写操作经 `MCP` 卸载至 `Foundry LangGraph` 持久化 `Outbox Saga` 防 `SAP HTTP 504` 超时吞钱无单及公网匿名流量前置价格纪元隔离缓存与 `Foundry Phi-4 SLM` 拦截 `80%` 闲聊净省 44% Agent 架构选型 FAQ** | [中文](commercial-agent-platform-1060th-svg-510th-sandbox-faq.md) · [English](commercial-agent-platform-1060th-svg-510th-sandbox-faq.en.md) |
 | 72 | **🏆 第 630 轮研究重大里程碑：全渠道零售电商站内混合检索引擎（`Hybrid Lexical BM25 × Vector RRF`）、主商品类目锁与否定词 AST 编译（`Hard Filter AST`）、黄金尺码齐码率门禁（`Core Size-Curve >= 50%`）与扣除退货率净毛利精排（`Return-Adjusted Net-Profit LTR`）Agent 选型对比（`Constructor.io / Bloomreach` vs. `Algolia NeuralSearch` vs. `Coveo for Commerce` vs. `Azure AI Search + Vertex AI Search` · 🏆 第 630 轮研究重大里程碑！）、检索前将否定词/价格上限编译为 `Hard Filter AST` 并锁死主商品类目防 `$12` 手机壳霸屏再执行 `BM25 × Vector RRF (k=60)`、首屏前 12 位强制黄金尺码齐码率 `>=50%` 沉底 `XXS` 断码僵尸款并在服务端按 `Entra ACL` 裁剪 B2B 底价及二阶段 `LTR` 扣除 30天预测退货率与逆向运费按留存净毛利重排净省 44% Agent 架构选型 FAQ** | [中文](ecommerce-hybrid-site-search-rrf-profit-ltr-round630-faq.md) · [English](ecommerce-hybrid-site-search-rrf-profit-ltr-round630-faq.en.md) |
+| 73 | **🏆 历史性全库第 750 篇双语决策指南重大里程碑：企业级智能体商业（`Enterprise Agentic Commerce`）六平面全栈参考架构与平台/支付/搜索接地全景选型总纲（`Visa TAP RFC 9421` + `Microsoft Web IQ / Sonar / Exa` → `五态 Cart FSM & Declarative A2UI` → `Google AP2 + Stripe SPT / Visa VIC / MC / PayPal / JIT VCN / x402` → `Copilot Studio / Foundry LangGraph / Agentforce / Shopify + SAP/D365 Saga` · 🏆 历史性全库第 750 篇双语指南大关！）、P1/P2 强制 `85/12/3 Web IQ` 双阶接地与 `/v3/browse` `14位 GTIN + 尺码 ATP` 配合五态 `Cart FSM` 终结 `54%` 买错率、P3/P4 落地宿主 `A2UI` + 带外 `W3C FIDO2 SPC` + `Entra OBO/SOD` + `1店1受限令牌` 与 `15位 CIT-to-MIT Trace` 链及 P5/P6 执行 `Phi-4 SLM` 80% 分流 + 四步跨 `ERP Outbox Saga (<5s 0420)` + `ISO 4217` 查表与 `<100ms Visa CE 3.0` 抗辩全栈净省 45% Agent 架构选型 FAQ** | [中文](enterprise-agentic-commerce-750th-guide-master-playbook-faq.md) · [English](enterprise-agentic-commerce-750th-guide-master-playbook-faq.en.md) |
 
 <a id="payments-mandates"></a>
 ## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（88 篇）

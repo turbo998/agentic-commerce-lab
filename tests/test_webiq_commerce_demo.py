@@ -51357,6 +51357,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_enterprise_agentic_commerce_750th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EnterpriseAgenticCommerce750thGuidePolicyInput,
+            evaluate_enterprise_agentic_commerce_750th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_enterprise_agentic_commerce_750th_guide_policy(
+            EnterpriseAgenticCommerce750thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "master_6plane_750_200",
+        )
+
+        p12 = evaluate_enterprise_agentic_commerce_750th_guide_policy(
+            EnterpriseAgenticCommerce750thGuidePolicyInput(
+                stale_grounding_or_cart_hash_drift_wrong_buy_veto=True
+            )
+        )
+        self.assertEqual(p12["status_code"], 422)
+        self.assertEqual(
+            p12["decision"],
+            "STALE_GROUNDING_OR_CART_HASH_DRIFT_WRONG_BUY_VETO",
+        )
+
+        p34 = evaluate_enterprise_agentic_commerce_750th_guide_policy(
+            EnterpriseAgenticCommerce750thGuidePolicyInput(
+                raw_pan_shared_pool_or_missing_fido2_obo_veto=True
+            )
+        )
+        self.assertEqual(p34["status_code"], 403)
+        self.assertEqual(
+            p34["decision"],
+            "RAW_PAN_SHARED_POOL_OR_MISSING_FIDO2_OBO_VETO",
+        )
+
+        p56 = evaluate_enterprise_agentic_commerce_750th_guide_policy(
+            EnterpriseAgenticCommerce750thGuidePolicyInput(
+                uncompensated_erp_504_or_iso4217_ce30_breach=True
+            )
+        )
+        self.assertEqual(p56["status_code"], 451)
+        self.assertEqual(
+            p56["decision"],
+            "UNCOMPENSATED_ERP_504_OR_ISO4217_CE30_BREACH",
+        )
+
+        optim = evaluate_enterprise_agentic_commerce_750th_guide_policy(
+            EnterpriseAgenticCommerce750thGuidePolicyInput(
+                quarterly_full_stack_wrong_buy_shared_pool_and_erp_504_pool_usd=600000.0,
+                enterprise_agentic_commerce_750th_master_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 270000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 330000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "enterprise_agentic_commerce_750th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "enterprise-agentic-commerce-750th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
