@@ -51153,6 +51153,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_mor_vs_sor_1625th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderMorVsSor1625thTestPolicyInput,
+            evaluate_cross_border_mor_vs_sor_1625th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_mor_vs_sor_1625th_test_policy(
+            CrossBorderMorVsSor1625thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cb_mor_sor_1625_200",
+        )
+
+        ddp = evaluate_cross_border_mor_vs_sor_1625th_test_policy(
+            CrossBorderMorVsSor1625thTestPolicyInput(
+                unquoted_ddu_shipment_or_ioss_gross_valuation_veto=True
+            )
+        )
+        self.assertEqual(ddp["status_code"], 422)
+        self.assertEqual(
+            ddp["decision"],
+            "UNQUOTED_DDU_SHIPMENT_OR_IOSS_GROSS_VALUATION_VETO",
+        )
+
+        iso = evaluate_cross_border_mor_vs_sor_1625th_test_policy(
+            CrossBorderMorVsSor1625thTestPolicyInput(
+                iso4217_zero_decimal_100x_bug_or_double_fx_veto=True
+            )
+        )
+        self.assertEqual(iso["status_code"], 403)
+        self.assertEqual(
+            iso["decision"],
+            "ISO4217_ZERO_DECIMAL_100X_BUG_OR_DOUBLE_FX_VETO",
+        )
+
+        hyb = evaluate_cross_border_mor_vs_sor_1625th_test_policy(
+            CrossBorderMorVsSor1625thTestPolicyInput(
+                monolithic_mor_overpay_or_missing_vat_nexus_breach=True
+            )
+        )
+        self.assertEqual(hyb["status_code"], 451)
+        self.assertEqual(
+            hyb["decision"],
+            "MONOLITHIC_MOR_OVERPAY_OR_MISSING_VAT_NEXUS_BREACH",
+        )
+
+        optim = evaluate_cross_border_mor_vs_sor_1625th_test_policy(
+            CrossBorderMorVsSor1625thTestPolicyInput(
+                quarterly_mor_overpay_ddu_refusal_and_iso4217_bug_pool_usd=560000.0,
+                cross_border_hybrid_mor_sor_ddp_and_iso4217_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 246400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("cross_border_mor_vs_sor_1625th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-mor-vs-sor-1625th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
