@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1064" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="55%" stop-color="#0f2136"/>
+      <stop offset="100%" stop-color="#172c46"/>
+    </linearGradient>
+    <linearGradient id="accent1064" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1064)"/>
+  <rect x="28" y="24" width="1144" height="627" rx="16" fill="#0b1727" stroke="#334155" stroke-width="1.5"/>
+  <rect x="28" y="24" width="1144" height="6" rx="3" fill="url(#accent1064)"/>
+
+  <text x="56" y="66" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">🏆 740TH GUIDE MILESTONE · ROUND 621 (PILLAR 3 #261) · SVG #1064 · SANDBOX #514 · TEST #1618</text>
+  <text x="56" y="96" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800">OTA Flight &amp; Hotel Smart Travel Planning, Hold-Before-Cancel &amp; IRROPs Control Plane</text>
+  <text x="56" y="120" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Amadeus NDC / Nevio vs. Sabre Mosaic / GDS vs. Navan / TravelPerk vs. SAP Concur Travel + Duffel</text>
+
+  <!-- Gate 1 -->
+  <rect x="52" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="52" y="144" width="352" height="38" rx="12" fill="#451a03"/>
+  <text x="72" y="168" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1. Hold-Before-Cancel &amp; EMD-A Lock (422)</text>
+  <text x="72" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Two-Phase Hold-New-Before-Cancel-Old</text>
+  <text x="72" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Prevents stranding travelers when the last</text>
+  <text x="72" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">promo seat vanishes mid-rebooking</text>
+  <text x="72" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Net_Savings &gt;= $25.00 After Cat-31 Penalty</text>
+  <text x="72" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Deducts airline change fees and non-refundable</text>
+  <text x="72" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">taxes before authorizing any price-drop swap</text>
+  <text x="72" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Atomic Paid Seat &amp; Bag EMD-A Re-Association</text>
+  <text x="72" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Guarantees $75 paid window seats transfer</text>
+  <text x="72" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">cleanly to the re-issued e-ticket coupon</text>
+  <rect x="72" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="86" y="421" fill="#fcd34d" font-family="Consolas, monospace" font-size="11" font-weight="700">if cancel_before_hold_or_net_savings_lt_25:</text>
+  <text x="86" y="441" fill="#fde68a" font-family="Consolas, monospace" font-size="11">  return HTTP_422_UNSAFE_RESHOP_VETO</text>
+
+  <!-- Gate 2 -->
+  <rect x="424" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="424" y="144" width="352" height="38" rx="12" fill="#450a0a"/>
+  <text x="444" y="168" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">2. IRROPs Cat-33 &amp; Hotel PMS Hold (403)</text>
+  <text x="444" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• ATPCO Cat-33 INVOL $0 Waiver Injection</text>
+  <text x="444" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Enforces $0 fee and $0 fare difference when</text>
+  <text x="444" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">carrier delay &gt;=3h or cancellation occurs</text>
+  <text x="444" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Cross-Modal Hotel Opera PMS Late-Arrival Hold</text>
+  <text x="444" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Pushes delayed flight STA to hotel PMS before</text>
+  <text x="444" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">23:59 Night Audit to block No-Show forfeiture</text>
+  <text x="444" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• US DOT 24h Cash Refund vs Voucher Guard</text>
+  <text x="444" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Rejects expiring airline vouchers when statutory</text>
+  <text x="444" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">cash refund entitlement is triggered</text>
+  <rect x="444" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="458" y="421" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">if irrops_voluntary_fee_or_hotel_noshow:</text>
+  <text x="458" y="441" fill="#fecaca" font-family="Consolas, monospace" font-size="11">  return HTTP_403_IRROPS_OR_NOSHOW_VETO</text>
+
+  <!-- Gate 3 -->
+  <rect x="796" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ec4899" stroke-width="1.6"/>
+  <rect x="796" y="144" width="352" height="38" rx="12" fill="#500724"/>
+  <text x="816" y="168" fill="#fbcfe8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">3. Anti-ADM Hold Cap &amp; FEFO UET (451)</text>
+  <text x="816" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Stateless OfferID &amp; &lt;=2 PNR Hold Quota</text>
+  <text x="816" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Blocks recursive PNR churning that triggers</text>
+  <text x="816" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">$250/ticket IATA Resolution 850m ADM fines</text>
+  <text x="816" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Pre-Checkout FEFO UET Ticket-Credit Sweep</text>
+  <text x="816" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Automatically redeems expiring Unused Electronic</text>
+  <text x="816" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Tickets (UETs) before charging corporate cards</text>
+  <text x="816" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Departed-Employee UET Name-Change Pool</text>
+  <text x="816" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Reallocates corporate waiver credits across</text>
+  <text x="816" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">active travelers under airline corporate deals</text>
+  <rect x="816" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="830" y="421" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11" font-weight="700">if pnr_churning_adm_or_unapplied_uet:</text>
+  <text x="830" y="441" fill="#fbcfe8" font-family="Consolas, monospace" font-size="11">  return HTTP_451_ADM_OR_UET_WASTE_BREACH</text>
+
+  <!-- Bottom FinOps Strip -->
+  <rect x="52" y="494" width="1096" height="134" rx="12" fill="#091322" stroke="#10b981" stroke-width="1.5"/>
+  <text x="76" y="524" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">FINOPS &amp; TRAVEL CONTINUITY IMPACT (HTTP 409 OTA_HOLD_BEFORE_CANCEL_IRROPS_PMS_AND_UET_CONFIRM · -44% BLEED)</text>
+  <text x="76" y="548" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Unprotected Quarterly Stranded Re-Shops, Midnight Hotel No-Show Fines &amp; Expired UET Pool: $500,000 / quarter</text>
+  <text x="76" y="570" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Net Atomic NDC Re-Shopping, PMS Late-Hold &amp; UET Sweep Cost: $280,000 / quarter | Quarterly Net Savings: $220,000 (-44.0%)</text>
+  <text x="76" y="594" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">Mandate: ota_travel_740_optim_409 | Provenance: synthetic (independently_reproduced=false) | IATA NDC 21.3 &amp; ATPCO Cat-33 Cited</text>
+</svg>
