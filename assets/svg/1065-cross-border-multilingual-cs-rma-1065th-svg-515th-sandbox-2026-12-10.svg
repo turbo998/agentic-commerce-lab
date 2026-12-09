@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1065" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="55%" stop-color="#0f2136"/>
+      <stop offset="100%" stop-color="#172c46"/>
+    </linearGradient>
+    <linearGradient id="accent1065" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1065)"/>
+  <rect x="28" y="24" width="1144" height="627" rx="16" fill="#0b1727" stroke="#334155" stroke-width="1.5"/>
+  <rect x="28" y="24" width="1144" height="6" rx="3" fill="url(#accent1065)"/>
+
+  <text x="56" y="66" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">🏆 1065TH SVG &amp; 515TH SANDBOX MILESTONE · ROUND 622 · GUIDE #741 (PILLAR 6 #92) · TEST #1619</text>
+  <text x="56" y="96" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800">Cross-Border Multilingual CS, 3PL WMS Pick-Lock &amp; RMA Duty Drawback Control Plane</text>
+  <text x="56" y="120" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Gorgias AI + Loop Returns vs. Zendesk AI + Narvar Shield vs. Salesforce Agentforce + Global-e vs. Intercom + Happy Returns</text>
+
+  <!-- Gate 1 -->
+  <rect x="52" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="52" y="144" width="352" height="38" rx="12" fill="#451a03"/>
+  <text x="72" y="168" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1. Synchronous 3PL WMS Pick-Lock (422)</text>
+  <text x="72" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Pre-Cancel WMS_HOLD_CONFIRMED Handshake</text>
+  <text x="72" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Blocks refunding "unshipped" OMS orders already</text>
+  <text x="72" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">locked inside overseas 3PL floor pick waves</text>
+  <text x="72" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• IN_TRANSIT Cash-Refund Freeze</text>
+  <text x="72" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Prohibits cash refunds on moving parcels unless</text>
+  <text x="72" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">carrier Package Intercept is confirmed</text>
+  <text x="72" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Statutory 14-Day EU/UK Withdrawal AST</text>
+  <text x="72" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Automatically honors statutory cooling-off</text>
+  <text x="72" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">windows across 27 EU member states</text>
+  <rect x="72" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="86" y="421" fill="#fcd34d" font-family="Consolas, monospace" font-size="11" font-weight="700">if wms_pick_wave_locked_or_in_transit:</text>
+  <text x="86" y="441" fill="#fde68a" font-family="Consolas, monospace" font-size="11">  return HTTP_422_WMS_RACE_OR_TRANSIT_VETO</text>
+
+  <!-- Gate 2 -->
+  <rect x="424" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="424" y="144" width="352" height="38" rx="12" fill="#450a0a"/>
+  <text x="444" y="168" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">2. Anti-FTID Scale Weight &amp; Keep-It (403)</text>
+  <text x="444" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Sort-Hub Scale Weight Parity (±10% BOM)</text>
+  <text x="444" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Blocks 15g empty-envelope FTID scams that</text>
+  <text x="444" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">exploit unweighed street drop-box scans</text>
+  <text x="444" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 9-Digit Warehouse ZIP+4 Routing Verification</text>
+  <text x="444" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Detects manipulated PDF return labels routed</text>
+  <text x="444" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">to random addresses in the same 5-digit ZIP</text>
+  <text x="444" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Keep-It Cap (&lt;=$35 &amp;&amp; Salvage &lt; Freight &amp;&amp; 1/yr)</text>
+  <text x="444" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Hard-codes returnless refund cutoffs immune to</text>
+  <text x="444" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">multilingual prompt-injection sob stories</text>
+  <rect x="444" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="458" y="421" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">if ftid_weight_mismatch_or_keep_it_abuse:</text>
+  <text x="458" y="441" fill="#fecaca" font-family="Consolas, monospace" font-size="11">  return HTTP_403_FTID_OR_KEEP_IT_VETO</text>
+
+  <!-- Gate 3 -->
+  <rect x="796" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ec4899" stroke-width="1.6"/>
+  <rect x="796" y="144" width="352" height="38" rx="12" fill="#500724"/>
+  <text x="816" y="168" fill="#fbcfe8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">3. Customs Drawback &amp; Bonus Ledger (451)</text>
+  <text x="816" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Outbound CBP 7501 / EU MRN Manifest Binding</text>
+  <text x="816" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Links reverse invoices to original export docs</text>
+  <text x="816" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">for 0% RGR re-import &amp; 99% Duty Drawback</text>
+  <text x="816" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• +15% Exchange Bonus Converts 42% of RMAs</text>
+  <text x="816" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Steers refund requests into instant variant</text>
+  <text x="816" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">exchanges backed by 14d 3DS2 CIT holds</text>
+  <text x="816" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Dual-Ledger Principal vs Bonus Isolation</text>
+  <text x="816" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Caps secondary cash refunds strictly at paid</text>
+  <text x="816" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">principal so 15% bonus cannot be cashed out</text>
+  <rect x="816" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="830" y="421" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11" font-weight="700">if unlinked_duty_drawback_or_bonus_cashout:</text>
+  <text x="830" y="441" fill="#fbcfe8" font-family="Consolas, monospace" font-size="11">  return HTTP_451_DRAWBACK_OR_BONUS_BREACH</text>
+
+  <!-- Bottom FinOps Strip -->
+  <rect x="52" y="494" width="1096" height="134" rx="12" fill="#091322" stroke="#10b981" stroke-width="1.5"/>
+  <text x="76" y="524" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">FINOPS &amp; RETENTION IMPACT (HTTP 409 CROSS_BORDER_CS_WMS_PICKLOCK_FTID_WEIGHT_AND_DRAWBACK_CONFIRM · -44% BLEED)</text>
+  <text x="76" y="548" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Unprotected Quarterly Shipped+Refunded Race, 15g FTID Fraud &amp; Double Customs Duty Pool: $510,000 / quarter</text>
+  <text x="76" y="570" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Net 3PL Pick-Lock, Scale Verification &amp; Duty Drawback Control Cost: $285,600 / quarter | Quarterly Net Savings: $224,400 (-44.0%)</text>
+  <text x="76" y="594" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">Mandate: cb_cs_rma_1065_optim_409 | Provenance: synthetic (independently_reproduced=false) | 19 USC 1313(j) &amp; EU RGR Cited</text>
+</svg>

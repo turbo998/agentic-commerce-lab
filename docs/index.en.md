@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`740` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`741` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (261 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (160 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (70 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (91 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (92 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -707,7 +707,7 @@
 | 70 | **🏆 70th Pillar-5 Guide Milestone: Commercial Agent Multi-Model Cascade Routing (`SLM-to-Frontier`), `Price-Epoch` Scoped Semantic Caching, Canonical `KV Prefix Caching` & Cart-Margin Token Budgeting Guide (`Azure AI Foundry Model Router + APIM` vs. `LiteLLM + Redis Vector Cache` vs. `Portkey.ai / Cloudflare AI Gateway` vs. `Martian / Not Diamond` · 🏆 70th Pillar-5 Guide Major Milestone!), `SHA-256(catalog_price_epoch || tenant_tier)` Semantic Cache Partitioning (`0ms` Flash-Sale Expiry), `15% Cache / 80% Phi-4 SLM / 5% Frontier` Cascades + `Session_Cost <= 8% Cart_Margin` Caps & Static-First `28K-Token` Prefix Compilers (`92%` `KV Cache` Hit Rate, `-44%` Spend) FAQ** | [English](agent-finops-slm-frontier-cascade-price-epoch-cache-r609-faq.en.md) · [中文](agent-finops-slm-frontier-cascade-price-epoch-cache-r609-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (91 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (92 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -804,6 +804,7 @@
 | 89 | **🏆 Commercial Agent Observability (`OpenTelemetry GenAI`), Streaming `PCI-DSS v4.0 PAN/CVV Redaction` & `GDPR Art. 17` `Crypto-Shredding` Guide (`Azure Monitor + Microsoft Purview` vs. `Langfuse + Skyflow / Presidio` vs. `Arize Phoenix + Datadog SDS` vs. `LangSmith + AWS Macie / KMS` · 🏆 1,035th Architecture SVG & 485th Interactive Policy Sandbox Dual Major Milestone!), In-RAM Pre-Export `Luhn` Mod-10 + `Presidio ONNX` `PAN/CVV` Scrubbing (`0%` `PCI CDE` Contamination), `PII`/Tax-Ledger Split + `<50ms` `KMS DEK` Crypto-Shredding Across `WORM` Backups & `OTel Collector` Tail-Based Sampling (`100%` Checkout/Err vs. `2%` Browse, `-84%` Log Volume, `-44%` Cost) FAQ** | [English](agent-observability-otel-pci-redaction-gdpr-crypto-shredding-1035th-svg-faq.en.md) · [中文](agent-observability-otel-pci-redaction-gdpr-crypto-shredding-1035th-svg-faq.md) |
 | 90 | **🏆 1,040th Architecture SVG, 490th Policy Sandbox & 90th Pillar-6 Guide Triple Milestone: Cross-Border Multi-Currency Treasury, `LockFX` Quote Collars (`±60 bps`), Table-Driven `ISO 4217` Zero-Decimal (`JPY / KRW`) Protection & Historical-Rate RMA FX Shield Guide (`Airwallex / Wise Platform` vs. `Adyen Multi-Currency` vs. `Stripe Adaptive Pricing + FX Quotes` vs. `J.P. Morgan Kinexys / Citi FX Pulse` · 🏆 Triple Major Milestone!), `300s/24h LockFX` Collars (`±60 bps`) + Historical Capture FX Pinning on Returns (`0%` FX Arbitrage), Table-Driven `ISO 4217` `10^0 / 10^2 / 10^3` Scaling + `±5%` USD Sanity Fuse (`0` `100x JPY` Bug) & `EU CBPR2 Art. 3a` `ECB` Spread Badges + Central-Bank `BoP Purpose Codes` (`-43%` Loss) FAQ** | [English](cross-border-treasury-lockfx-collar-iso4217-rma-fx-1040th-svg-faq.en.md) · [中文](cross-border-treasury-lockfx-collar-iso4217-rma-fx-1040th-svg-faq.md) |
 | 91 | **🏆 Round 605 Major Milestone: Omnichannel Reverse Logistics, Anti-Empty-Box / Brick-Swap `RMA` Forensics, `Returnless Refund` Economic Cutoffs & `A/B/C` Refurbishment Routing Guide (`Loop Returns + Two Boxes` vs. `Narvar Returns + Optoro` vs. `Happy Returns (UPS) + ReturnGO` vs. `ReverseLogix + SAP EWM` · 🏆 Round 605 Major Milestone!), Carrier Induction Scale Weight Conservation (`<=±12%`) + High-Ticket `Return Bar / Inbound==Outbound Serial` Locks, `Net_Recovery < $0` Velocity-Capped `Returnless Refunds` (`<=1/yr`) & Mandatory `QUARANTINE` Ingestion Bins + Opened-Hygiene `A-Stock` Exclusion (`-43%` Bleed) FAQ** | [English](reverse-logistics-anti-wardrobing-returnless-refund-round605-faq.en.md) · [中文](reverse-logistics-anti-wardrobing-returnless-refund-round605-faq.md) |
+| 92 | **🏆 1,065th Architecture SVG & 515th Interactive Policy Sandbox Dual Milestone: Cross-Border Multilingual AI Customer Support, Pre-Shipment `3PL WMS Pick-Lock`, Anti-`FTID` Scale-Weight Forensics & Customs `Duty Drawback` Automation Playbook (`Gorgias AI + Loop Returns` vs. `Zendesk AI + Narvar` vs. `Salesforce Agentforce Service + Global-e` vs. `Intercom Fin + Happy Returns` · 🏆 1,065th SVG & 515th Sandbox Dual Major Milestone!), Synchronous `3PL WMS_CANCELED_CONFIRMED` Pre-Cancel Handshake + `IN_TRANSIT` Cash-Refund Freezes (`0` Double-Ship Losses), Carrier Sort-Hub Scale Weight (`±10% BOM`) + `9-Digit ZIP+4` Routing Locks + `Keep-It` Caps (`<=$35 && 1/yr`) & Outbound `CBP 7501 / EU MRN` `0% RGR` Re-Import + `99% Duty Drawback` + Dual-Ledger `+15% Bonus` Isolation (`-44%` Bleed) FAQ** | [English](cross-border-multilingual-cs-rma-1065th-svg-515th-sandbox-faq.en.md) · [中文](cross-border-multilingual-cs-rma-1065th-svg-515th-sandbox-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)
