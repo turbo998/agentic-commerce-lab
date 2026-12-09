@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`736` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`737` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（71 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（87 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（258 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（259 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（159 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（70 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（91 篇）](#tax-fx-privacy-disputes)
@@ -192,7 +192,7 @@
 | 87 | **🏆 全库第 735 篇双语决策指南里程碑：Agent 支付与结账五大协议横向选型对比实战指南（`Stripe Agent Toolkit (Shared Payment Tokens)` vs. `Visa Intelligent Commerce (VIC + TAP)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `企业预算单次虚拟卡 JIT Corporate VCN` · 🏆 全库第 735 篇双语指南重大里程碑！）、物理隔离 16位明文 `PAN` 并按 `(Seller_MID, Max_Cents, <=900s TTL)` 派生跨商户 `1店1独立受限子令牌` 防串刷挤兑、白天 `W3C FIDO2 SPC` 签署首笔 `CIT` 绑定 `15位 Network Trace ID` 并在凌晨 3点挂载执行免密 `MIT` 消除 `71%` `3DS2` 短信死锁及按 `MCC` 严控 `0% / +2% / +15%` 实扣漂移走廊与实扣后 `<5s ISO 8583 0420` 余额秒级清零净省 44% Agent 架构选型 FAQ** | [中文](agent-payment-five-protocols-spt-vic-735th-guide-faq.md) · [English](agent-payment-five-protocols-spt-vic-735th-guide-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（258 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（259 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -456,6 +456,7 @@
 | 256 | **🏆 全库第 725 篇双语决策指南里程碑：社交电商、达人带货归因（`Social Commerce & Creator Affiliate Attribution`）、防浏览器插件末次点击劫持佣金（`Anti-Last-Click Coupon Poaching`）、`FTC` 推广显著披露（`16 CFR Part 255 #ad`）与退货期佣金托管（`30-Day Clawback Escrow`）Agent 选型对比（`impact.com + Shopify Collabs` vs. `TikTok Shop Affiliate + Stripe Connect` vs. `Partnerize / Rakuten` vs. `GRIN / CreatorIQ + Rockerbox` · 🏆 全库第 725 篇双语指南重大里程碑！）、服务端加购即锁定内容达人首触点并开启 `Stand-Down Rule` 物理阻断找券插件结账前 2秒覆盖 `affiliate_id` 抢佣金、以剔除税费/运费后的留存商品净额计佣并冻结在 `vPOD + 30天` 退货窗口托管池防自买自退骗佣及强制校验首屏 `#ad` 披露与满 `$600` `IRS W-9 / W-8BEN` 税表匹配净省 43% Agent 架构选型 FAQ** | [中文](social-commerce-creator-affiliate-attribution-escrow-725th-guide-faq.md) · [English](social-commerce-creator-affiliate-attribution-escrow-725th-guide-faq.en.md) |
 | 257 | **🏆 全库第 1,605 项确定性单元测试重大里程碑：高奢腕表、潮鞋、珠宝与设计师手袋官方转售与二级市场托管（`Authenticated Luxury & Recommerce Escrow`）、物理鉴定中心双段路由（`Two-Leg Auth Hub Escrow`）、微米级皮纹指纹 + `NFC 数字产品护照（DPP）` 与防买家“真换假退货（`Switcheroo Fraud`）”Agent 选型对比（`Entrupy + Trove / Archive` vs. `StockX / GOAT Auth Hub` vs. `eBay Authenticity Guarantee + GIA` vs. `Aura Blockchain Consortium + Certilogo` · 🏆 全库第 1,605 项测试重大里程碑！）、`>=$500` 商品物理禁止卖家直发买家强制走“卖家→区域鉴定中心→买家”双段托管验真放款、出库采集商品本体 `500x` 微米级皮革/金属表面纹理向量并锁死导电回路防拆 `NFC` 封签（退货必回鉴定中心复核 `Cosine_Sim >= 0.96` 根除真换假掉包）及实时查验 `Enquirus` 全球失窃表库与美国《`INFORM 法案`》200单/`$5k` 实名锁净省 44% Agent 架构选型 FAQ** | [中文](luxury-recommerce-authentication-escrow-dpp-1605th-test-faq.md) · [English](luxury-recommerce-authentication-escrow-dpp-1605th-test-faq.en.md) |
 | 258 | **🏆 全库第 730 篇双语决策指南里程碑：OTA 酒店批发床位银行（`Hotel Bedbank`）、渠道价格平价防破价（`Rate Parity Fencing`）、前台入住单次虚拟卡防混刷（`Single-Use Check-In VCC`）与到店无房自动改派托管（`Overbooking Relocation Escrow`）Agent 选型对比（`Hotelbeds (HBX Group)` vs. `Expedia Partner Solutions (EPS Rapid)` vs. `Sabre SynXis / Amadeus` vs. `WebBeds / RateHawk` · 🏆 全库第 730 篇双语指南重大里程碑！）、按 `GIATA Room ID` 对齐房型并隔离 `PACKAGE_ONLY` 批发底价防集团破价封号、`T-48h` 核验酒店原生 `PMS HCN` 确认号并配套 `1.5km` 自动改派托管、将本币单次虚拟卡（`VCC`）激活窗锁死在 `[CheckIn-24h, CheckOut+48h]` 且精确到分拦截迷你吧混刷与 `3.2%` 汇损及 FTC 强制度假村费全包展示与 `UTC-6h` 取消截止期缓冲垫净省 44% Agent 架构选型 FAQ** | [中文](ota-hotel-bedbank-rate-parity-vcc-relocation-730th-guide-faq.md) · [English](ota-hotel-bedbank-rate-parity-vcc-relocation-730th-guide-faq.en.md) |
+| 259 | **🏆 全库第 1,615 项确定性单元测试里程碑：端到端商业智能体架构设计——五态购物车状态机（`5-State Cart FSM & checkout_hash`）、分级人工确认（`Tiered HITL / W3C FIDO2 SPC`）与对接企业 `ERP / CRM`（`Shopify Plus / Dynamics 365 / SAP S/4HANA / Salesforce`）幂等下单、防重扣款及异常补偿（`Saga`）实战指南（🏆 全库第 1,615 项测试重大里程碑！）、硬编码五态 `Cart FSM` 并在异步审批苏醒时刻重算校验 `Wakeup_Hash === Signed_Hash` 终结 `54%` 缺货擅换尺码买错率、物理废除聊天框纯文本 `YES` 强制带外 `W3C FIDO2 SPC` 硬件签名与 `>$5k Entra ID SOD` 异人双签及执行 `ERP Simulate -> Pre-Auth Hold -> 504 先回读 BSTKD -> Capture / <5s 0420 冲正` 四步 `Outbox Saga` 净省 44% Agent 架构选型 FAQ** | [中文](e2e-cart-fsm-tiered-hitl-erp-saga-1615th-test-faq.md) · [English](e2e-cart-fsm-tiered-hitl-erp-saga-1615th-test-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（159 篇）

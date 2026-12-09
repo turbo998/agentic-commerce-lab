@@ -50470,6 +50470,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_e2e_cart_fsm_hitl_erp_saga_1615th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            E2eCartFsmHitlErpSaga1615thTestPolicyInput,
+            evaluate_e2e_cart_fsm_hitl_erp_saga_1615th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_e2e_cart_fsm_hitl_erp_saga_1615th_test_policy(
+            E2eCartFsmHitlErpSaga1615thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "e2e_cart_saga_1615_200",
+        )
+
+        drift = evaluate_e2e_cart_fsm_hitl_erp_saga_1615th_test_policy(
+            E2eCartFsmHitlErpSaga1615thTestPolicyInput(
+                cart_hash_drift_or_wrong_variant_substitution_veto=True
+            )
+        )
+        self.assertEqual(drift["status_code"], 422)
+        self.assertEqual(
+            drift["decision"],
+            "CART_HASH_DRIFT_OR_WRONG_VARIANT_SUBSTITUTION_VETO",
+        )
+
+        hitl = evaluate_e2e_cart_fsm_hitl_erp_saga_1615th_test_policy(
+            E2eCartFsmHitlErpSaga1615thTestPolicyInput(
+                in_band_chat_yes_or_sod_self_approval_veto=True
+            )
+        )
+        self.assertEqual(hitl["status_code"], 403)
+        self.assertEqual(
+            hitl["decision"],
+            "IN_BAND_CHAT_YES_OR_SOD_SELF_APPROVAL_VETO",
+        )
+
+        erp = evaluate_e2e_cart_fsm_hitl_erp_saga_1615th_test_policy(
+            E2eCartFsmHitlErpSaga1615thTestPolicyInput(
+                capture_before_erp_simulate_or_blind_504_retry_breach=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "CAPTURE_BEFORE_ERP_SIMULATE_OR_BLIND_504_RETRY_BREACH",
+        )
+
+        optim = evaluate_e2e_cart_fsm_hitl_erp_saga_1615th_test_policy(
+            E2eCartFsmHitlErpSaga1615thTestPolicyInput(
+                quarterly_wrong_variant_rma_chat_injection_and_erp_504_pool_usd=530000.0,
+                e2e_cart_fsm_tiered_hitl_and_erp_saga_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 233200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("e2e_cart_fsm_hitl_erp_saga_1615th_test_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "e2e-cart-fsm-hitl-erp-saga-1615th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

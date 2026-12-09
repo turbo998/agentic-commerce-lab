@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`736` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`737` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (71 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (87 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (258 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (259 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (159 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (70 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (91 guides)](#tax-fx-privacy-disputes)
@@ -192,7 +192,7 @@
 | 87 | **🏆 735th Bilingual SA Decision Guide Milestone: Agent Payment & Checkout 5-Protocol Selection Playbook (`Stripe Agent Toolkit (Shared Payment Tokens)` vs. `Visa Intelligent Commerce (VIC + TAP)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `JIT Corporate Virtual Cards` · 🏆 735th Bilingual SA Decision Guide Major Milestone!), Zero-`PAN` Enclave + `1-Seller-1-Scoped-Sub-Token` (`Seller_MID + Max_Cents + <=900s TTL`) Partitioning (`0%` Pool Contention), Daytime `W3C FIDO2 SPC` `CIT` + `15-Digit Network Trace ID` 03:00 AM `MIT` Chaining (`98.6%` Approval) & Table-Driven `MCC 0%/+2%/+15%` Capture Drift Locks + `<5s ISO 8583 0420` Residual Zeroing (`-44%` Bleed) FAQ** | [English](agent-payment-five-protocols-spt-vic-735th-guide-faq.en.md) · [中文](agent-payment-five-protocols-spt-vic-735th-guide-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (258 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (259 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -456,6 +456,7 @@
 | 256 | **🏆 725th Bilingual SA Decision Guide Milestone: Social Commerce & Creator Affiliate Attribution, Anti-Coupon-Toolbar Poaching (`Stand-Down Lock`), `FTC 16 CFR Part 255 #ad` Disclosure & `30-Day Post-RMA Commission Escrow` Guide (`impact.com + Shopify Collabs` vs. `TikTok Shop Affiliate + Stripe Connect` vs. `Partnerize / Rakuten` vs. `GRIN / CreatorIQ + Rockerbox` · 🏆 725th Bilingual SA Decision Guide Major Milestone!), Server-Side Creator Touch Pinning + Checkout `Stand-Down Rules` (`0%` Toolbar Poaching), Net-Merchandise Commission Bases + `vPOD + 30-Day` Return-Window Vesting Escrow & Above-the-Fold `FTC #ad` Badges + `IRS W-9 / W-8BEN` Tax Locks (`-43%` Bleed) FAQ** | [English](social-commerce-creator-affiliate-attribution-escrow-725th-guide-faq.en.md) · [中文](social-commerce-creator-affiliate-attribution-escrow-725th-guide-faq.md) |
 | 257 | **🏆 1,605th Deterministic Unit Test Major Milestone: Authenticated Luxury, Watch & Sneaker Recommerce Escrow, Two-Leg Authentication Hub Routing, `500x` Surface Micro-Grain + `NFC Digital Product Passport (DPP)` & Anti-Switcheroo RMA Guide (`Entrupy + Trove / Archive` vs. `StockX / GOAT Auth Hub` vs. `eBay Authenticity Guarantee + GIA` vs. `Aura Blockchain + Certilogo` · 🏆 1,605th Unit Test Major Milestone!), Mandatory Two-Leg `Seller -> Auth Hub -> Buyer` Escrow (`0` Direct P2P Super-Fakes), `500x` Microscopic Surface Grain Embeddings + Conductive-Loop `NFC` Seals (`Cosine_Sim >= 0.96` on Returns) & `Enquirus` Stolen-Watch Screening + US `INFORM Consumers Act` `200-Sale / $5k` Locks (`-44%` Loss) FAQ** | [English](luxury-recommerce-authentication-escrow-dpp-1605th-test-faq.en.md) · [中文](luxury-recommerce-authentication-escrow-dpp-1605th-test-faq.md) |
 | 258 | **🏆 730th Bilingual SA Decision Guide Milestone: OTA Hotel Bedbank Rate-Parity Fencing, Single-Use Check-In Virtual Cards (`VCC`) & Overbooking Relocation Escrow Guide (`Hotelbeds (HBX Group)` vs. `Expedia Partner Solutions (EPS Rapid)` vs. `Sabre SynXis / Amadeus` vs. `WebBeds / RateHawk` · 🏆 730th Bilingual SA Decision Guide Major Milestone!), `GIATA Room ID` Mapping + Opaque `PACKAGE_ONLY` Rate Fencing + `T-48h` Native `PMS HCN` & `1.5km` Relocation Escrow, `[CheckIn-24h, CheckOut+48h]` Native-Currency Exact-Cent `VCC` Locks (`0` Incidental Overcharges / `0` FX Markup) & FTC All-In Resort-Fee Display + `UTC-6h` Cancellation Safety Buffers (`-44%` Bleed) FAQ** | [English](ota-hotel-bedbank-rate-parity-vcc-relocation-730th-guide-faq.en.md) · [中文](ota-hotel-bedbank-rate-parity-vcc-relocation-730th-guide-faq.md) |
+| 259 | **🏆 1,615th Deterministic Unit Test Milestone: End-to-End Commercial Agent Architecture — 5-State Cart State Machine (`Cart FSM & checkout_hash`), Tiered Out-of-Band `HITL` (`W3C FIDO2 SPC`) & Idempotent `ERP / CRM` Order Saga (`Shopify Plus / Dynamics 365 / SAP S/4HANA / Salesforce` · 🏆 1,615th Unit Test Major Milestone!), 5-State `Cart FSM` + Wake-Up `SHA-256 checkout_hash` Parity (`0%` `54%` Wrong-Size Purchases), Out-of-Band `W3C FIDO2 SPC` + `>$5k Entra ID SOD` Dual-Control (`0` Chat-Injection Approvals) & 4-Step `Simulate -> Pre-Auth -> BSTKD Readback -> Capture / <5s 0420 Reversal` `Outbox Saga` (`-44%` Bleed) FAQ** | [English](e2e-cart-fsm-tiered-hitl-erp-saga-1615th-test-faq.en.md) · [中文](e2e-cart-fsm-tiered-hitl-erp-saga-1615th-test-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (159 Guides)
