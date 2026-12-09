@@ -51221,6 +51221,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_bnpl_b2b_trade_credit_round629_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            BnplB2bTradeCreditRound629PolicyInput,
+            evaluate_bnpl_b2b_trade_credit_round629_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_bnpl_b2b_trade_credit_round629_policy(
+            BnplB2bTradeCreditRound629PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "bnpl_b2b_r629_200",
+        )
+
+        mgn = evaluate_bnpl_b2b_trade_credit_round629_policy(
+            BnplB2bTradeCreditRound629PolicyInput(
+                thin_margin_zero_apr_bleed_or_bracketing_abuse_veto=True
+            )
+        )
+        self.assertEqual(mgn["status_code"], 403)
+        self.assertEqual(
+            mgn["decision"],
+            "THIN_MARGIN_ZERO_APR_BLEED_OR_BRACKETING_ABUSE_VETO",
+        )
+
+        til = evaluate_bnpl_b2b_trade_credit_round629_policy(
+            BnplB2bTradeCreditRound629PolicyInput(
+                headless_tila_bypass_or_unverified_b2b_ship_address_veto=True
+            )
+        )
+        self.assertEqual(til["status_code"], 422)
+        self.assertEqual(
+            til["decision"],
+            "HEADLESS_TILA_BYPASS_OR_UNVERIFIED_B2B_SHIP_ADDRESS_VETO",
+        )
+
+        ram = evaluate_bnpl_b2b_trade_credit_round629_policy(
+            BnplB2bTradeCreditRound629PolicyInput(
+                unadjusted_partial_rma_loan_or_transit_autopay_breach=True
+            )
+        )
+        self.assertEqual(ram["status_code"], 451)
+        self.assertEqual(
+            ram["decision"],
+            "UNADJUSTED_PARTIAL_RMA_LOAN_OR_TRANSIT_AUTOPAY_BREACH",
+        )
+
+        optim = evaluate_bnpl_b2b_trade_credit_round629_policy(
+            BnplB2bTradeCreditRound629PolicyInput(
+                quarterly_thin_margin_0apr_b2b_dropship_and_rma_default_pool_usd=500000.0,
+                bnpl_b2b_margin_gate_a2ui_tila_and_reamort_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 220000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("bnpl_b2b_trade_credit_round629_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "bnpl-b2b-trade-credit-round629-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
