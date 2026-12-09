@@ -50402,6 +50402,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_commercial_agent_platform_1060th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialAgentPlatform1060thSvgPolicyInput,
+            evaluate_commercial_agent_platform_1060th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_commercial_agent_platform_1060th_svg_policy(
+            CommercialAgentPlatform1060thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "agent_plat_1060_200",
+        )
+
+        obo = evaluate_commercial_agent_platform_1060th_svg_policy(
+            CommercialAgentPlatform1060thSvgPolicyInput(
+                shared_admin_connector_or_obo_rls_bypass_veto=True
+            )
+        )
+        self.assertEqual(obo["status_code"], 403)
+        self.assertEqual(
+            obo["decision"],
+            "SHARED_ADMIN_CONNECTOR_OR_OBO_RLS_BYPASS_VETO",
+        )
+
+        sag = evaluate_commercial_agent_platform_1060th_svg_policy(
+            CommercialAgentPlatform1060thSvgPolicyInput(
+                uncompensated_lowcode_write_or_504_orphan_veto=True
+            )
+        )
+        self.assertEqual(sag["status_code"], 422)
+        self.assertEqual(
+            sag["decision"],
+            "UNCOMPENSATED_LOWCODE_WRITE_OR_504_ORPHAN_VETO",
+        )
+
+        slm = evaluate_commercial_agent_platform_1060th_svg_policy(
+            CommercialAgentPlatform1060thSvgPolicyInput(
+                public_traffic_credit_burn_or_stale_epoch_breach=True
+            )
+        )
+        self.assertEqual(slm["status_code"], 451)
+        self.assertEqual(
+            slm["decision"],
+            "PUBLIC_TRAFFIC_CREDIT_BURN_OR_STALE_EPOCH_BREACH",
+        )
+
+        optim = evaluate_commercial_agent_platform_1060th_svg_policy(
+            CommercialAgentPlatform1060thSvgPolicyInput(
+                quarterly_credit_burn_sap_504_orphan_and_rls_leak_pool_usd=500000.0,
+                hybrid_platform_obo_rls_outbox_saga_and_slm_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 220000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("commercial_agent_platform_1060th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-agent-platform-1060th-svg-510th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
