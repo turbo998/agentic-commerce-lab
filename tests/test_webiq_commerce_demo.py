@@ -50881,6 +50881,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_marketplace_split_settlement_round624_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MarketplaceSplitSettlementRound624PolicyInput,
+            evaluate_marketplace_split_settlement_round624_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_marketplace_split_settlement_round624_policy(
+            MarketplaceSplitSettlementRound624PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "mkt_split_r624_200",
+        )
+
+        fbo = evaluate_marketplace_split_settlement_round624_policy(
+            MarketplaceSplitSettlementRound624PolicyInput(
+                cent_conservation_drift_or_unlicensed_escrow_veto=True
+            )
+        )
+        self.assertEqual(fbo["status_code"], 422)
+        self.assertEqual(
+            fbo["decision"],
+            "CENT_CONSERVATION_DRIFT_OR_UNLICENSED_ESCROW_VETO",
+        )
+
+        pod = evaluate_marketplace_split_settlement_round624_policy(
+            MarketplaceSplitSettlementRound624PolicyInput(
+                fake_tracking_vpod_mismatch_or_zero_reserve_veto=True
+            )
+        )
+        self.assertEqual(pod["status_code"], 403)
+        self.assertEqual(
+            pod["decision"],
+            "FAKE_TRACKING_VPOD_MISMATCH_OR_ZERO_RESERVE_VETO",
+        )
+
+        clw = evaluate_marketplace_split_settlement_round624_policy(
+            MarketplaceSplitSettlementRound624PolicyInput(
+                unrecovered_seller_negative_balance_clawback_breach=True
+            )
+        )
+        self.assertEqual(clw["status_code"], 451)
+        self.assertEqual(
+            clw["decision"],
+            "UNRECOVERED_SELLER_NEGATIVE_BALANCE_CLAWBACK_BREACH",
+        )
+
+        optim = evaluate_marketplace_split_settlement_round624_policy(
+            MarketplaceSplitSettlementRound624PolicyInput(
+                quarterly_bust_out_fraud_negative_balance_and_cent_drift_pool_usd=530000.0,
+                marketplace_hamilton_fbo_vpod_reserve_and_clawback_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 233200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("marketplace_split_settlement_round624_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "marketplace-split-settlement-round624-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
