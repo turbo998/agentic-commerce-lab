@@ -51017,6 +51017,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_three_way_match_745th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bThreeWayMatch745thGuidePolicyInput,
+            evaluate_b2b_three_way_match_745th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_3way_745_200",
+        )
+
+        grn = evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput(
+                cumulative_invoice_exceeds_accepted_grn_or_po_price_veto=True
+            )
+        )
+        self.assertEqual(grn["status_code"], 422)
+        self.assertEqual(
+            grn["decision"],
+            "CUMULATIVE_INVOICE_EXCEEDS_ACCEPTED_GRN_OR_PO_PRICE_VETO",
+        )
+
+        dup = evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput(
+                fuzzy_duplicate_invoice_or_unapproved_surcharge_veto=True
+            )
+        )
+        self.assertEqual(dup["status_code"], 403)
+        self.assertEqual(
+            dup["decision"],
+            "FUZZY_DUPLICATE_INVOICE_OR_UNAPPROVED_SURCHARGE_VETO",
+        )
+
+        dsc = evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput(
+                backdated_discount_baseline_or_missed_apr_hurdle_breach=True
+            )
+        )
+        self.assertEqual(dsc["status_code"], 451)
+        self.assertEqual(
+            dsc["decision"],
+            "BACKDATED_DISCOUNT_BASELINE_OR_MISSED_APR_HURDLE_BREACH",
+        )
+
+        optim = evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput(
+                quarterly_split_grn_overpay_fuzzy_dup_and_missed_discount_pool_usd=550000.0,
+                b2b_3way_match_cumulative_grn_dedup_and_discount_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 242000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 308000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_three_way_match_745th_guide_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-three-way-match-745th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -58136,6 +58136,82 @@ def evaluate_ecommerce_chargeback_visa_ce30_round625_policy(
 
 
 @dataclass(frozen=True)
+class B2bThreeWayMatch745thGuidePolicyInput:
+    quarterly_split_grn_overpay_fuzzy_dup_and_missed_discount_pool_usd: float = 550000.0
+    cumulative_invoice_exceeds_accepted_grn_or_po_price_veto: bool = False
+    fuzzy_duplicate_invoice_or_unapproved_surcharge_veto: bool = False
+    backdated_discount_baseline_or_missed_apr_hurdle_breach: bool = False
+    b2b_3way_match_cumulative_grn_dedup_and_discount_ready: bool = False
+
+
+def evaluate_b2b_three_way_match_745th_guide_policy(
+    policy_input: B2bThreeWayMatch745thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_split_grn_overpay_fuzzy_dup_and_missed_discount_pool_usd
+        ),
+    )
+    if policy_input.backdated_discount_baseline_or_missed_apr_hurdle_breach:
+        return {
+            "status_code": 451,
+            "decision": "BACKDATED_DISCOUNT_BASELINE_OR_MISSED_APR_HURDLE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.fuzzy_duplicate_invoice_or_unapproved_surcharge_veto:
+        return {
+            "status_code": 403,
+            "decision": "FUZZY_DUPLICATE_INVOICE_OR_UNAPPROVED_SURCHARGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cumulative_invoice_exceeds_accepted_grn_or_po_price_veto:
+        return {
+            "status_code": 422,
+            "decision": "CUMULATIVE_INVOICE_EXCEEDS_ACCEPTED_GRN_OR_PO_PRICE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.b2b_3way_match_cumulative_grn_dedup_and_discount_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "B2B_3WAY_MATCH_CUMULATIVE_GRN_DEDUP_AND_DISCOUNT_CONFIRM",
+            "mandate_token": "b2b_3way_745_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_THREE_WAY_MATCH_AND_AP_AUTHORIZED",
+        "mandate_token": "b2b_3way_745_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -84910,6 +84986,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_three_way_match_745th_guide_guard = {
+        "authorized_200": evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput()
+        ),
+        "split_grn_or_price_422": evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput(
+                cumulative_invoice_exceeds_accepted_grn_or_po_price_veto=True
+            )
+        ),
+        "fuzzy_dup_or_fee_403": evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput(
+                fuzzy_duplicate_invoice_or_unapproved_surcharge_veto=True
+            )
+        ),
+        "discount_baseline_451": evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput(
+                backdated_discount_baseline_or_missed_apr_hurdle_breach=True
+            )
+        ),
+        "b2b_three_way_match_745th_guide_409": evaluate_b2b_three_way_match_745th_guide_policy(
+            B2bThreeWayMatch745thGuidePolicyInput(
+                b2b_3way_match_cumulative_grn_dedup_and_discount_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -85664,6 +85766,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "saas_churn_retention_1620th_test_guard": saas_churn_retention_1620th_test_guard,
         "marketplace_split_settlement_round624_guard": marketplace_split_settlement_round624_guard,
         "ecommerce_chargeback_visa_ce30_round625_guard": ecommerce_chargeback_visa_ce30_round625_guard,
+        "b2b_three_way_match_745th_guide_guard": b2b_three_way_match_745th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -125179,6 +125282,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cb625-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CHARGEBACK_OMS_MUTEX_CE30_FOOTPRINT_AND_VAMP_CONFIRM · Mandate: cb_ce30_r625_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-three-way-match-745th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 745 篇双语决策指南里程碑：企业 B2B 应付账款三单匹配 (PO == Accepted GRN == Invoice)、分批收货核销与 2/10 Net 30 动态贴现沙盒 (SAP MIRO+Ariba vs. Coupa vs. Tipalti/Stampli vs. Medius)</div>
+            <div class="finops-sub">针对分批交货仅比单张发票&lt;=PO总额导致第 4 张发票超实收 GRN 多付 $80k、供应商重发 INV-90881-R1 变造后缀骗过精确查重付两次钱、以及倒签发票日期吞掉 10天早付窗口，执行行项目累积 GRN 守恒锁 (HTTP 422)、正则归一化与 5元组防重锁 (HTTP 403) 及 max(收票日,GRN日) 贴现起算锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="twm745-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度分批开票超实收 GRN 多付、发票号加 -R1 后缀双倍付款与错失 2/10 Net 30 早付折扣损耗池 (USD)</span>
+            <input type="number" id="twm745-gross-input" value="550000" min="0" step="10000" oninput="recalcB2bThreeWayMatch745thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 行项目级分批累积 (Cumulative Billed &lt;= Accepted GRN) 与 0% 单价上浮门禁</span>
+            <select id="twm745-grn-select" onchange="recalcB2bThreeWayMatch745thGuideSandbox()">
+              <option value="enforced" selected>强制：历史已核销 + 本次开票 &lt;= 质检合格入库 GRN + 单价 0.0% 超 PO 容忍</option>
+              <option value="breach">阻断：分批发票累计数量超出仓库质检合格入库 GRN 或单价超出 PO 合同价 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 发票号正则归一化 (-R1/-COPY 剥离) + 5元组模糊指纹防重与无 PO 杂费门禁</span>
+            <select id="twm745-dup-select" onchange="recalcB2bThreeWayMatch745thGuideSandbox()">
+              <option value="enforced" selected>强制：剥离 -R1/空格后缀 + 180d (TIN+金额+日期+PO+行哈希) 防重 + 拦截 &gt;$50 无PO杂费</option>
+              <option value="breach">否决：供应商修改发票后缀跨邮件/门户双投重复收款或暗塞未批准托盘附加费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 2/10 Net 30 (36.7% APR) 折扣基准日锚定 max(收票日, GRN日) 门禁</span>
+            <select id="twm745-dsc-select" onchange="recalcB2bThreeWayMatch745thGuideSandbox()">
+              <option value="enforced" selected>强制：折扣起算日 Baseline = max(电子收票日, 合格入库日) + APR&gt;=8% 自动优先早付</option>
+              <option value="breach">拦截：按供应商倒签开票日起算吞掉 10天折扣窗或慢速审单痛失 36.7% 年化收益 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 累积 EKBE GRN 账本、5元组指纹去重与动态早付贴现全闭环模式</span>
+            <select id="twm745-opt-select" onchange="recalcB2bThreeWayMatch745thGuideSandbox()">
+              <option value="enabled" selected>开启：行项目累积 GRN + 5元组防重 + GRN 锚定早付 (-44% 应付漏损)</option>
+              <option value="baseline">关闭：传统单张发票抬头比对、精确单号查重与按开票日算账期基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理分批超付、变造单号重付与贴现流失敞口</div>
+            <div class="finops-kpi-val" id="twm745-gross-kpi">$550,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">控制面介入后净三单核销与司库早付成本</div>
+            <div class="finops-kpi-val" id="twm745-net-kpi">$308,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省超付货款、重复付款与早付现金折扣</div>
+            <div class="finops-kpi-val" id="twm745-savings-kpi" style="color:#6ee7b7;">$242,000</div>
+          </div>
+        </div>
+        <div id="twm745-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 B2B_3WAY_MATCH_CUMULATIVE_GRN_DEDUP_AND_DISCOUNT_CONFIRM · Mandate: b2b_3way_745_optim_409
         </div>
       </div>
 
@@ -175078,6 +175242,79 @@ function recalcEcommerceChargebackVisaCe30Round625Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_CHARGEBACK_CE30_AUTHORIZED · Mandate: cb_ce30_r625_200';
+}}
+
+function recalcB2bThreeWayMatch745thGuideSandbox() {{
+  const grossInput = document.getElementById('twm745-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '550000'));
+  const grnGate = document.getElementById('twm745-grn-select').value;
+  const dupGate = document.getElementById('twm745-dup-select').value;
+  const dscGate = document.getElementById('twm745-dsc-select').value;
+  const optMode = document.getElementById('twm745-opt-select').value;
+
+  const grossKpi = document.getElementById('twm745-gross-kpi');
+  const netKpi = document.getElementById('twm745-net-kpi');
+  const savingsKpi = document.getElementById('twm745-savings-kpi');
+  const statusKpi = document.getElementById('twm745-status-kpi');
+  const banner = document.getElementById('twm745-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (dscGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 BACKDATED_DISCOUNT_BASELINE_OR_MISSED_APR_HURDLE_BREACH · Mandate: null';
+    return;
+  }}
+  if (dupGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 FUZZY_DUPLICATE_INVOICE_OR_UNAPPROVED_SURCHARGE_VETO · Mandate: null';
+    return;
+  }}
+  if (grnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 CUMULATIVE_INVOICE_EXCEEDS_ACCEPTED_GRN_OR_PO_PRICE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 B2B_3WAY_MATCH_CUMULATIVE_GRN_DEDUP_AND_DISCOUNT_CONFIRM · Mandate: b2b_3way_745_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_THREE_WAY_MATCH_AND_AP_AUTHORIZED · Mandate: b2b_3way_745_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
