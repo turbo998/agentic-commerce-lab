@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`745` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`746` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -10,7 +10,7 @@
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (87 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (262 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (161 guides)](#b2b-procurement-erp)
-- [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (71 guides)](#saas-finops-micropayments)
+- [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (72 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (93 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
@@ -631,7 +631,7 @@
 | 161 | **🏆 745th Bilingual SA Decision Guide Milestone: Enterprise B2B Accounts Payable 3-Way Match (`PO == Accepted GRN == Invoice`), Split-Shipment Cumulative Escrow, Fuzzy Duplicate Fingerprinting & `2/10 Net 30` Dynamic Discounting Playbook (`SAP S/4HANA MIRO + Ariba Network` vs. `Coupa InvoiceSmash + Pay` vs. `Tipalti / Stampli` vs. `Medius / Basware` · 🏆 745th Bilingual SA Decision Guide Major Milestone!), Line-Level Cumulative `Billed_Qty <= QA_Accepted_GRN_Qty` (`0.0%` Price Uplift), Regex `-R1/-COPY` Stripping + 180-Day 5-Tuple Fuzzy Dedup & `Baseline_Date = max(Inv_Receipt, GRN_Date)` `36.73% APR` `2/10 Net 30` Capture (`-44%` Bleed) FAQ** | [English](b2b-three-way-match-split-grn-dynamic-discount-745th-guide-faq.en.md) · [中文](b2b-three-way-match-split-grn-dynamic-discount-745th-guide-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
-## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (71 Guides)
+## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (72 Guides)
 
 > Covers enterprise SaaS seat governance, UUIDv7 usage metering watermarks, FTC Click-to-Cancel & retention guardrails, HTTP 402 (x402 / Stripe MPP Tempo) micropayments, and LLM token FinOps routing.
 
@@ -708,6 +708,7 @@
 | 69 | **🏆 Historic 1,050th Architecture SVG & 500th Interactive Policy Sandbox Dual Milestone: Cloud Marketplace (`Microsoft Commercial Marketplace / AWS / GCP`) `Private Offers`, `MACC / EDP Commit Drawdown`, Channel Reseller `CPPO / MPO` Splits & `45m Metering Outbox` Guide (`Tackle.io` vs. `Suger.io` vs. `Clazar` vs. `WorkSpan / Labra` · 🏆 Historic 500th Policy Sandbox Major Milestone!), Pre-Publish `MACC/EDP` Badge + Master Billing Tenant + Expiry Alignment Locks, `CPPO / MPO` `ISV_Net >= 72% List` Floors + `45-Minute` Durable `BatchMeterUsage` Outboxes & Server-to-Server `EventGrid/SNS` Provisioning + Atomic Legacy-Stripe Freeze (`-44%` Loss) FAQ** | [English](cloud-marketplace-private-offer-macc-edp-drawdown-500th-sandbox-faq.en.md) · [中文](cloud-marketplace-private-offer-macc-edp-drawdown-500th-sandbox-faq.md) |
 | 70 | **🏆 70th Pillar-5 Guide Milestone: Commercial Agent Multi-Model Cascade Routing (`SLM-to-Frontier`), `Price-Epoch` Scoped Semantic Caching, Canonical `KV Prefix Caching` & Cart-Margin Token Budgeting Guide (`Azure AI Foundry Model Router + APIM` vs. `LiteLLM + Redis Vector Cache` vs. `Portkey.ai / Cloudflare AI Gateway` vs. `Martian / Not Diamond` · 🏆 70th Pillar-5 Guide Major Milestone!), `SHA-256(catalog_price_epoch || tenant_tier)` Semantic Cache Partitioning (`0ms` Flash-Sale Expiry), `15% Cache / 80% Phi-4 SLM / 5% Frontier` Cascades + `Session_Cost <= 8% Cart_Margin` Caps & Static-First `28K-Token` Prefix Compilers (`92%` `KV Cache` Hit Rate, `-44%` Spend) FAQ** | [English](agent-finops-slm-frontier-cascade-price-epoch-cache-r609-faq.en.md) · [中文](agent-finops-slm-frontier-cascade-price-epoch-cache-r609-faq.md) |
 | 71 | **🏆 1,620th Deterministic Unit Test Milestone: SaaS Subscription Churn Retention, `Causal Uplift` Offer Orchestration, `FTC Click-to-Cancel` Symmetry & `Smart Dunning` Recovery Playbook (`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Salesforce Agentforce Revenue + Butter` · 🏆 1,620th Unit Test Major Milestone!), 4-Quadrant `Causal Uplift` (`100%` Outbound Silence on `Sleeping Dogs`) + `Pause-First` & `365-Day` Save-Coupon Mutex, `FTC 16 CFR Part 464` `<=2-Click / 1-Modal` Symmetry & `T-5d Visa VAU / MC ABU` Sync + `0` Hard Retries + `7-Day` Silent Payday Dunning (`41.2%` Recovery, `-44%` Bleed) FAQ** | [English](saas-churn-retention-causal-uplift-1620th-test-faq.en.md) · [中文](saas-churn-retention-causal-uplift-1620th-test-faq.md) |
+| 72 | **🏆 1,070th Architecture SVG & 520th Interactive Policy Sandbox Dual Milestone: AI-Native SaaS Usage-Based Metering, `FEFO` Prepaid Credit Wallets, Anti-Bill-Shock `Auto-Top-Up` Breakers & `HTTP 402` (`x402 / Stripe MPP Tempo`) Micropayments Playbook (`Orb` vs. `Metronome` vs. `Stripe Billing Meters + MPP` vs. `Lago` · 🏆 1,070th SVG & 520th Sandbox Dual Major Milestone!), `UUIDv7` 24h Watermark Dedup + `HTTP 200 & SSE [DONE] EOS` Commit-on-Completion, Multi-Grant `FEFO` Burndown + Hard `<=2/24h Auto-Top-Up` Velocity Breakers (`$0` Weekend Bill Shock) & `<$5.00` `HTTP 402 (x402/MPP)` Voucher Routing + `10^-6 USD` Micro-Cent Ledgers (`-44%` Bleed) FAQ** | [English](saas-usage-metering-fefo-x402-1070th-svg-520th-sandbox-faq.en.md) · [中文](saas-usage-metering-fefo-x402-1070th-svg-520th-sandbox-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
 ## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (93 Guides)

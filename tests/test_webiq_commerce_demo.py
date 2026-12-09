@@ -51085,6 +51085,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_usage_metering_1070th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasUsageMetering1070thSvgPolicyInput,
+            evaluate_saas_usage_metering_1070th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_saas_usage_metering_1070th_svg_policy(
+            SaasUsageMetering1070thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "saas_meter_1070_200",
+        )
+
+        eos = evaluate_saas_usage_metering_1070th_svg_policy(
+            SaasUsageMetering1070thSvgPolicyInput(
+                duplicate_metering_event_or_midstream_drop_billing_veto=True
+            )
+        )
+        self.assertEqual(eos["status_code"], 422)
+        self.assertEqual(
+            eos["decision"],
+            "DUPLICATE_METERING_EVENT_OR_MIDSTREAM_DROP_BILLING_VETO",
+        )
+
+        fefo = evaluate_saas_usage_metering_1070th_svg_policy(
+            SaasUsageMetering1070thSvgPolicyInput(
+                runaway_auto_topup_loop_or_non_fefo_credit_burn_veto=True
+            )
+        )
+        self.assertEqual(fefo["status_code"], 403)
+        self.assertEqual(
+            fefo["decision"],
+            "RUNAWAY_AUTO_TOPUP_LOOP_OR_NON_FEFO_CREDIT_BURN_VETO",
+        )
+
+        x402 = evaluate_saas_usage_metering_1070th_svg_policy(
+            SaasUsageMetering1070thSvgPolicyInput(
+                sub_5usd_card_fee_wipeout_or_subcent_truncation_breach=True
+            )
+        )
+        self.assertEqual(x402["status_code"], 451)
+        self.assertEqual(
+            x402["decision"],
+            "SUB_5USD_CARD_FEE_WIPEOUT_OR_SUBCENT_TRUNCATION_BREACH",
+        )
+
+        optim = evaluate_saas_usage_metering_1070th_svg_policy(
+            SaasUsageMetering1070thSvgPolicyInput(
+                quarterly_runaway_topup_card_fee_wipeout_and_replay_pool_usd=490000.0,
+                saas_metering_eos_dedup_fefo_cap_and_x402_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 274400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("saas_usage_metering_1070th_svg_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-usage-metering-1070th-svg-520th-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
