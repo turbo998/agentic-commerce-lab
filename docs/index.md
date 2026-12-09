@@ -2,7 +2,7 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`741` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`742` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
@@ -10,7 +10,7 @@
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（87 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（261 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（160 篇）](#b2b-procurement-erp)
-- [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（70 篇）](#saas-finops-micropayments)
+- [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（71 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（92 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
 - [八、深度架构专题与行业趋势研究（`docs/research/`）](#deep-dive-research)
@@ -629,7 +629,7 @@
 | 160 | **🏆 第 620 轮研究与第四域第 160 篇双重大里程碑：企业 B2B 采购寻源询价（`Autonomous RFQ`）、供应商密封比价（`Commit-Reveal Vickrey Auction`）、合同条款初审（`CLM Redline Copilot`）与 `ERP 3-Way Match` 协同 Agent 选型对比（`SAP Ariba Sourcing + Icertis` vs. `Coupa Sourcing + Ironclad` vs. `Fairmarkit + Zip` vs. `Jaggaer + Microsoft Copilot Studio` · 🏆 第 620 轮与第四域第 160 篇双重大里程碑！）、截标前强制 `SHA-256 Commit-Reveal` 密码学密封报价与 `UBO` 关联排查防内鬼透底围标并统一折算 `DDP 含税运 + 账期 NPV` 全成本、用确定性 `CLM Playbook AST` 拦截 `<2.0x ACV` 赔偿上限与自动涨价续约毒丸及电子签章瞬间将锁定单价自动下推 `SAP Info Record` 执行 `Contract === PO === GRN === Invoice` 四单闭环净省 44% Agent 架构选型 FAQ** | [中文](b2b-rfq-sourcing-clm-contract-review-round620-faq.md) · [English](b2b-rfq-sourcing-clm-contract-review-round620-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
-## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（70 篇）
+## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（71 篇）
 
 > 涵盖企业 SaaS 席位与影子 IT 治理、高频 Token/API 用量水位线幂等计费、FTC 一键退订（Click-to-Cancel）与挽留护栏、HTTP 402（x402 / Stripe MPP Tempo）亚美分流式微支付及推理 FinOps 成本路由。
 
@@ -705,6 +705,7 @@
 | 68 | **🏆 全库第 710 篇双语决策指南里程碑：订阅制 SaaS 产品驱动销售（`Product-Led Sales, PLS`）扩容编排、席位合并共期折算（`Co-Terming Proration`）与自助升企业协议（`Self-Serve-to-ELA Cutover`）防双扣 Agent 选型对比（`Pocus / Endgame + Salesforce` vs. `HubSpot Breeze + Stripe Billing` vs. `Gainsight PX/CS + Zuora` vs. `Amplitude + Chargebee` · 🏆 全库第 710 篇双语指南重大里程碑！）、按验证企业域名与 `20位 LEI` 归集散落影子 IT 工作区并强制对齐主合同到期日执行秒级共期折算、自助转企业 `ELA` 同一事务原子关停全部存量部门信用卡并将未使用预付净值 `100%` 冲抵首张对公发票防双重扣款及给予 `14天 True-Up` 席位审计宽限期（期间剔除误邀访客 `$0` 扣费）净省 43% Agent 架构选型 FAQ** | [中文](saas-pls-expansion-coterming-self-serve-to-ela-cutover-710th-guide-faq.md) · [English](saas-pls-expansion-coterming-self-serve-to-ela-cutover-710th-guide-faq.en.md) |
 | 69 | **🏆 历史性全库第 1,050 张架构 SVG 与第 500 个交互式策略沙盒（五百沙盒大关）双重大里程碑：云市场（`Microsoft Commercial Marketplace / AWS / GCP`）企业私有报价单（`Private Offer`）、预付云消费承诺抵扣（`MACC / EDP Commit Drawdown`）、渠道伙伴分润（`CPPO / MPO`）与按量计费上报 Agent 选型对比（`Tackle.io` vs. `Suger.io` vs. `Clazar` vs. `WorkSpan / Labra` · 🏆 五百沙盒历史大关！）、发单前强制核验 `Azure IP Co-Sell / AWS EDP` 抵扣徽章与主计费租户 ID 且分期日不跨越 `MACC` 到期日、渠道 `CPPO/MPO` 扣除批发折让与 `3%` 云平台费后锁死 `ISV_Net >= 72%` 底线并每 `45分钟` 经持久化 `Outbox` 幂等上报超额用量及通过服务端 `EventGrid/SNS` 免跳转自动激活租户并原子冻结旧 `Stripe` 直扣卡净省 44% Agent 架构选型 FAQ** | [中文](cloud-marketplace-private-offer-macc-edp-drawdown-500th-sandbox-faq.md) · [English](cloud-marketplace-private-offer-macc-edp-drawdown-500th-sandbox-faq.en.md) |
 | 70 | **🏆 第五域第 70 篇里程碑：商业智能体多模型级联路由（`Multi-Model SLM-to-Frontier Cascade Routing`）、价格纪元隔离语义缓存（`Price-Epoch Scoped Semantic Cache`）、结构化提示词前缀缓存（`KV Prefix Caching`）与按购物车毛利动态预算熔断（`Margin-Gated Token Budget`）FinOps 选型对比（`Azure AI Foundry Model Router + APIM` vs. `LiteLLM + Redis Vector Cache` vs. `Portkey.ai / Cloudflare AI Gateway` vs. `Martian / Not Diamond` · 🏆 第五域第 70 篇重大里程碑！）、向量语义缓存绑定 `SHA-256(catalog_price_epoch || tenant_tier)` 实现大促结束 `0ms` 失效与零跨租户串价、将 `80%` 尺码/物流/属性问答分流至 `$0.07/1M` `Phi-4/Flash SLM` 并把单会话 AI 预算硬锁在购物车预期毛利的 `8%` 以内及强制静态工具 Schema 置顶、动态时间戳置底达成 `92%` `KV Prefix Cache` 命中率净省 44% Agent 架构选型 FAQ** | [中文](agent-finops-slm-frontier-cascade-price-epoch-cache-r609-faq.md) · [English](agent-finops-slm-frontier-cascade-price-epoch-cache-r609-faq.en.md) |
+| 71 | **🏆 全库第 1,620 项确定性单元测试里程碑：订阅制 SaaS 客户续费挽留（`Subscription Churn Deflection`）、因果增益（`Causal Uplift`）智能营销编排、`FTC Click-to-Cancel` 对称退订合规与被动流失智能催收（`Smart Dunning`）Agent 选型对比（`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Salesforce Agentforce Revenue + Butter` · 🏆 全库第 1,620 项测试重大里程碑！）、因果增益四象限对休眠自动续费客（`Sleeping Dogs`）执行 `100%` 营销静默并坚持“暂停/降配优先于打折”与 `365天` 挽留券冷却锁、严守美国 `FTC Click-to-Cancel (16 CFR Part 464)` `<=2步` 对称退订与最多 `1屏` 挽留卡及账单日前 `T-5d Visa VAU / MC ABU` 自动换卡、`Cat-1` 硬拒付零重试与 `7天` 静默发薪日重扣净省 44% Agent 架构选型 FAQ** | [中文](saas-churn-retention-causal-uplift-1620th-test-faq.md) · [English](saas-churn-retention-causal-uplift-1620th-test-faq.en.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
 ## 六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（92 篇）
