@@ -50606,6 +50606,74 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_rfq_sourcing_clm_round620_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRfqSourcingClmRound620PolicyInput,
+            evaluate_b2b_rfq_sourcing_clm_round620_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_rfq_sourcing_clm_round620_policy(
+            B2bRfqSourcingClmRound620PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_rfq_clm_r620_200",
+        )
+
+        bid = evaluate_b2b_rfq_sourcing_clm_round620_policy(
+            B2bRfqSourcingClmRound620PolicyInput(
+                unsealed_bid_leak_or_exworks_tco_omission_veto=True
+            )
+        )
+        self.assertEqual(bid["status_code"], 422)
+        self.assertEqual(
+            bid["decision"],
+            "UNSEALED_BID_LEAK_OR_EXWORKS_TCO_OMISSION_VETO",
+        )
+
+        clm = evaluate_b2b_rfq_sourcing_clm_round620_policy(
+            B2bRfqSourcingClmRound620PolicyInput(
+                clm_liability_cap_or_indemnity_redline_veto=True
+            )
+        )
+        self.assertEqual(clm["status_code"], 403)
+        self.assertEqual(
+            clm["decision"],
+            "CLM_LIABILITY_CAP_OR_INDEMNITY_REDLINE_VETO",
+        )
+
+        erp = evaluate_b2b_rfq_sourcing_clm_round620_policy(
+            B2bRfqSourcingClmRound620PolicyInput(
+                contract_to_po_price_leakage_or_3way_mismatch_breach=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "CONTRACT_TO_PO_PRICE_LEAKAGE_OR_3WAY_MISMATCH_BREACH",
+        )
+
+        optim = evaluate_b2b_rfq_sourcing_clm_round620_policy(
+            B2bRfqSourcingClmRound620PolicyInput(
+                quarterly_bid_rigging_clm_poison_pill_and_contract_leakage_pool_usd=540000.0,
+                b2b_rfq_sealed_tco_clm_ast_and_erp_lock_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 237600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn("b2b_rfq_sourcing_clm_round620_guard", suite)
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-rfq-sourcing-clm-round620-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
