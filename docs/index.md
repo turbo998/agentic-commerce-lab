@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`775` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`776` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（79 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（92 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（267 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（268 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（164 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（75 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（98 篇）](#tax-fx-privacy-disputes)
@@ -205,7 +205,7 @@
 | 92 | **🏆 全库第 1,095 幅架构 SVG 与第 545 个交互式策略沙盒双重大里程碑：多收单行智能支付路由（`Multi-PSP Payment Orchestration & Smart Cascading`）、发卡行 `ISO 8583` 软拒付毫秒级切换（`Soft-Decline Failover`）与中立网络令牌保管库（`PSP-Agnostic Network Token Vault`）Agent 选型对比（`Spreedly / Basis Theory` vs. `Primer / Gr4vy` vs. `Juspay (Hyperswitch)` vs. `Stripe + Adyen Dual-PSP Direct` · 🏆 全库第 1,095 幅 SVG 与第 545 个沙盒双重大里程碑！）、将绑卡凭证解耦至中立 `PCI L1` 金库签发通用 `EMVCo Network Token` 并在主通道 `HTTP 504` 超时时强制 `Cancel-Before-Cascade` 先发异步 `Void` 再切备通道防双倍扣款、仅对 `05/91/96` 软拒付执行 `<150ms` 静默级联切换（复用首次 `3DS2 CAVV` 免二次短信并对 `04/14/43` 硬拒付 `0 重试` 免 `$15` 罚单）及按 `8位 BIN` 路由同国本地 `MID` 与美国 `Durbin` 免密借记网净省 44% Agent 架构选型 FAQ** | [中文](multi-psp-payment-orchestration-1095th-svg-545th-sandbox-faq.md) · [English](multi-psp-payment-orchestration-1095th-svg-545th-sandbox-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（267 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（268 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -478,6 +478,7 @@
 | 265 | **🏆 第 640 轮研究与第三架构域第 265 篇双重大里程碑：多商户电商平台拆单分账清结算（`Multi-Merchant Marketplace Split Settlement`）、妥投滚动保证金托管（`9-Digit ZIP+4 vPOD Escrow & 15% Rolling Reserve`）与买家退货三级逆向追偿（`3-Tier Clawback Waterfall`）Agent 选型对比（`Stripe Connect` vs. `Adyen for Platforms` vs. `Mirakl Payout` vs. `PayPal Hyperwallet / Mangopay` · 🏆 第 640 轮研究与第三域第 265 篇双重大里程碑！）、通过持牌 `PSP FBO` 隔离托管防非法二清并采用 64位整数美分 `Hamilton` 最大余数法实现 `$0.00` 拆单尾差、等待承运商 `9位 ZIP+4` 真实妥投（`vPOD`）满 `7天` 才释放 `85%` 货款并强制留存 `15%` 90天滚动保证金与《`INFORM 法案`》实名锁及买家退款原子绑定 `reverse_transfer=true` 执行“在途款→15%保证金→卖家银行公户 `ACH Direct Debit`”三级追偿净省 44% Agent 架构选型 FAQ** | [中文](marketplace-split-settlement-vpod-escrow-round640-faq.md) · [English](marketplace-split-settlement-vpod-escrow-round640-faq.en.md) |
 | 266 | **🏆 全库第 1,090 幅架构 SVG 与第 540 个交互式策略沙盒双重大里程碑：端到端商业智能体架构设计——五态购物车状态机（`5-State Cart FSM & checkout_hash`）、分级人工确认（`Tiered HITL / W3C FIDO2 SPC`）与对接企业 `ERP / CRM`（`Shopify Plus / Dynamics 365 / SAP S/4HANA / Salesforce`）幂等下单、防重扣款及异常补偿（`Saga`）实战指南（🏆 全库第 1,090 幅 SVG 与第 540 个沙盒双重大里程碑！）、硬编码五态 `Cart FSM` 并在异步审批苏醒时刻重算校验 `Wakeup_Hash === Signed_Hash` 终结 `54%` 缺货擅换尺码买错率、物理废除聊天框纯文本 `YES` 强制带外 `W3C FIDO2 SPC` 硬件签名与 `>$5k Entra ID SOD` 异人双签及执行 `ERP Simulate -> Pre-Auth Hold -> 504 先回读 BSTKD -> Capture / <5s 0420 冲正` 四步 `Outbox Saga` 净省 44% Agent 架构选型 FAQ** | [中文](e2e-cart-fsm-tiered-hitl-erp-saga-1090th-svg-540th-sandbox-faq.md) · [English](e2e-cart-fsm-tiered-hitl-erp-saga-1090th-svg-540th-sandbox-faq.en.md) |
 | 267 | **🏆 全库第 1,650 项确定性单元测试重大里程碑：全渠道分布式订单管理（`Omnichannel DOM`）、线上下单门店自提（`BOPIS`）防幽灵库存（`Phantom Inventory`）与门店发货（`Ship-from-Store SFS`）拆单毛利熔断 Agent 选型对比（`Manhattan Active Omni` vs. `IBM Sterling OMS` vs. `Salesforce Order Management` vs. `Shopify Omnichannel + Fluent Commerce` · 🏆 全库第 1,650 项测试重大里程碑！）、无 `RFID` 门店强制预留 `Safety-Stock >= 3` 并等待店员 `2h` 内扫码锁入自提柜后才下发取件二维码（`0%` 顾客白跑一趟）、限制 `SFS` 单笔最多拆 `<=2` 包裹且扣除增量快递费与季末清仓残值后净毛利 `>= $0` 及逾期 `72h` 未取自动返架回库并发 `ISO 8583 0420` 预授权冲正与门店 `100%` 业绩同权防藏货净省 43% Agent 架构选型 FAQ** | [中文](omnichannel-dom-bopis-ship-from-store-1650th-test-faq.md) · [English](omnichannel-dom-bopis-ship-from-store-1650th-test-faq.en.md) |
+| 268 | **🏆 历史性全库第 1,100 幅架构 SVG 与第 550 个交互式策略沙盒双重大里程碑：社交与直播电商原生结账（`Social & Live-Stream Native Checkout`）、达人佣金退货期冻结托管（`Creator Affiliate RMA-Window Escrow`）与浏览器插件结账截胡防御（`Anti-Coupon-Poaching Shield`）Agent 选型对比（`TikTok Shop Buy Direct (UCP)` vs. `Impact.com / Partnerize + Shopify Collabs` vs. `YouTube Shopping / Instagram Checkout` vs. `Amazon Creator Connections` · 🏆 历史性第 1,100 幅 SVG 与第 550 个沙盒双重大里程碑！）、达人佣金强制锁入 `vPOD + 30天` 退货窗口托管池并按扣除退货与折扣后的留存实付净额计佣（`0%` 自买自退套佣坏账）、进入结账态冻结 `Affiliate Cookie` 防浏览器比价插件末次点击截胡并将主播大额券绑定社交来源签名及强制校验美国 `FTC 16 CFR Part 255` `#ad` 披露与 `Redis Lua` 直播原子配额桶净省 44% Agent 架构选型 FAQ** | [中文](social-commerce-affiliate-escrow-1100th-svg-550th-sandbox-faq.md) · [English](social-commerce-affiliate-escrow-1100th-svg-550th-sandbox-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（164 篇）

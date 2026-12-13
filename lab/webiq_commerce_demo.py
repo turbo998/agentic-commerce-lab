@@ -60492,6 +60492,82 @@ def evaluate_cross_border_sanctions_775th_guide_policy(
 
 
 @dataclass(frozen=True)
+class SocialCommerceAffiliate1100thSvgPolicyInput:
+    quarterly_return_commission_poaching_and_code_leak_pool_usd: float = 500000.0
+    pre_rma_commission_payout_or_self_dealing_return_veto: bool = False
+    browser_extension_poaching_or_leaked_creator_code_veto: bool = False
+    missing_ftc_part255_disclosure_or_live_drop_oversell_breach: bool = False
+    social_commerce_affiliate_1100th_svg_ready: bool = False
+
+
+def evaluate_social_commerce_affiliate_1100th_svg_policy(
+    policy_input: SocialCommerceAffiliate1100thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_return_commission_poaching_and_code_leak_pool_usd
+        ),
+    )
+    if policy_input.missing_ftc_part255_disclosure_or_live_drop_oversell_breach:
+        return {
+            "status_code": 451,
+            "decision": "MISSING_FTC_PART255_DISCLOSURE_OR_LIVE_DROP_OVERSELL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.browser_extension_poaching_or_leaked_creator_code_veto:
+        return {
+            "status_code": 403,
+            "decision": "BROWSER_EXTENSION_POACHING_OR_LEAKED_CREATOR_CODE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pre_rma_commission_payout_or_self_dealing_return_veto:
+        return {
+            "status_code": 422,
+            "decision": "PRE_RMA_COMMISSION_PAYOUT_OR_SELF_DEALING_RETURN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.social_commerce_affiliate_1100th_svg_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SOCIAL_AFFILIATE_1100TH_SVG_CONFIRM",
+            "mandate_token": "soc_aff_1100_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SOCIAL_AFFILIATE_ESCROW_AUTHORIZED",
+        "mandate_token": "soc_aff_1100_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -88072,6 +88148,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    social_commerce_affiliate_1100th_svg_guard = {
+        "authorized_200": evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput()
+        ),
+        "pre_rma_escrow_422": evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput(
+                pre_rma_commission_payout_or_self_dealing_return_veto=True
+            )
+        ),
+        "poaching_or_leak_403": evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput(
+                browser_extension_poaching_or_leaked_creator_code_veto=True
+            )
+        ),
+        "ftc_or_oversell_451": evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput(
+                missing_ftc_part255_disclosure_or_live_drop_oversell_breach=True
+            )
+        ),
+        "social_commerce_affiliate_1100th_svg_409": evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput(
+                social_commerce_affiliate_1100th_svg_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -88857,6 +88959,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "enterprise_b2b_cpq_pocket_margin_r654_guard": enterprise_b2b_cpq_pocket_margin_r654_guard,
         "agent_slm_frontier_cascade_r655_guard": agent_slm_frontier_cascade_r655_guard,
         "cross_border_sanctions_775th_guide_guard": cross_border_sanctions_775th_guide_guard,
+        "social_commerce_affiliate_1100th_svg_guard": social_commerce_affiliate_1100th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -130263,6 +130366,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="sanc775-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SANCTIONS_775TH_GUIDE_CONFIRM · Mandate: sanct_ubo_775_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="social-commerce-affiliate-1100th-svg-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 历史性全库第 1,100 幅架构 SVG 与第 550 个交互式策略沙盒双重大里程碑：社交与直播电商原生结账、达人佣金 30天退货期托管与防插件截胡沙盒 (TikTok Shop UCP vs. Impact.com vs. YouTube/IG+Shopify vs. Amazon Creator)</div>
+            <div class="finops-sub">针对直播订单下单即结 20% 佣金遭 55% 退货与自买自退套佣、浏览器优惠券插件在结账最后一秒覆写 Cookie 抢走自然单佣金及主播大额券全网泄露，执行 vPOD+30d 退货期满佣金解冻锁 (HTTP 422)、结账态防插件截胡与来源签名锁 (HTTP 403) 及 FTC 16 CFR 255 #ad 披露与 Redis Lua 直播原子防超卖锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="soc1100-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度直播退货未扣回佣金、浏览器插件末次点击截胡与达人专属码泄露损耗池 (USD)</span>
+            <input type="number" id="soc1100-gross-input" value="500000" min="0" step="10000" oninput="recalcSocialCommerceAffiliate1100thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 达人佣金 vPOD + 30天退货窗口期满托管与留存实付净额计佣门禁</span>
+            <select id="soc1100-esc-select" onchange="recalcSocialCommerceAffiliate1100thSvgSandbox()">
+              <option value="enforced" selected>强制：锁入 vPOD+30d 托管户，退货期满无纠纷才按扣除折扣/税费后的实留净额放款</option>
+              <option value="breach">阻断：下单即给主播结 20% 佣金遭黑产自买自退套佣或退货未追回佣金 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 结账页防浏览器插件末次点击截胡 (Anti-Poaching) 与达人折扣码来源签名门禁</span>
+            <select id="soc1100-poach-select" onchange="recalcSocialCommerceAffiliate1100thSvgSandbox()">
+              <option value="enforced" selected>强制：进入结账态禁止插件覆写 Affiliate Cookie + 专属神券绑定社交来源签名</option>
+              <option value="breach">否决：Honey/比价插件在付款前 1秒弹窗抢走自然单佣金或主播券被全网白嫖 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 美国 FTC 16 CFR Part 255 #ad 商业披露核验与 Redis Lua 直播原子防超卖门禁</span>
+            <select id="soc1100-ftc-select" onchange="recalcSocialCommerceAffiliate1100thSvgSandbox()">
+              <option value="enforced" selected>强制：前置核验 #ad 显著披露标签 + 直播秒杀配额走 Redis Lua 原子扣减 (0% 超卖)</option>
+              <option value="breach">拦截：种草贴漏标 #ad 触发 FTC $51,744 罚单或直播高并发打穿数据库超卖 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 社交与直播电商达人佣金托管及防插件截胡受托控制面模式</span>
+            <select id="soc1100-opt-select" onchange="recalcSocialCommerceAffiliate1100thSvgSandbox()">
+              <option value="enabled" selected>开启：vPOD+30d 托管 + 防插件末次截胡 + FTC/Lua 原子锁 (-44% 分销与破价损耗)</option>
+              <option value="baseline">关闭：传统下单即结佣与末次点击归因基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理退货套佣、插件截胡与神券泄露敞口</div>
+            <div class="finops-kpi-val" id="soc1100-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">达人佣金托管与防截胡控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="soc1100-net-kpi">$280,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省退货流失佣金、插件截胡与超卖赔付</div>
+            <div class="finops-kpi-val" id="soc1100-savings-kpi" style="color:#6ee7b7;">$220,000</div>
+          </div>
+        </div>
+        <div id="soc1100-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SOCIAL_AFFILIATE_1100TH_SVG_CONFIRM · Mandate: soc_aff_1100_optim_409
         </div>
       </div>
 
@@ -182425,6 +182589,79 @@ function recalcCrossBorderSanctions775thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SANCTIONS_EXPORT_CONTROL_AUTHORIZED · Mandate: sanct_ubo_775_200';
+}}
+
+function recalcSocialCommerceAffiliate1100thSvgSandbox() {{
+  const grossInput = document.getElementById('soc1100-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const escGate = document.getElementById('soc1100-esc-select').value;
+  const poachGate = document.getElementById('soc1100-poach-select').value;
+  const ftcGate = document.getElementById('soc1100-ftc-select').value;
+  const optMode = document.getElementById('soc1100-opt-select').value;
+
+  const grossKpi = document.getElementById('soc1100-gross-kpi');
+  const netKpi = document.getElementById('soc1100-net-kpi');
+  const savingsKpi = document.getElementById('soc1100-savings-kpi');
+  const statusKpi = document.getElementById('soc1100-status-kpi');
+  const banner = document.getElementById('soc1100-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (ftcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 MISSING_FTC_PART255_DISCLOSURE_OR_LIVE_DROP_OVERSELL_BREACH · Mandate: null';
+    return;
+  }}
+  if (poachGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 BROWSER_EXTENSION_POACHING_OR_LEAKED_CREATOR_CODE_VETO · Mandate: null';
+    return;
+  }}
+  if (escGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PRE_RMA_COMMISSION_PAYOUT_OR_SELF_DEALING_RETURN_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SOCIAL_AFFILIATE_1100TH_SVG_CONFIRM · Mandate: soc_aff_1100_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SOCIAL_AFFILIATE_ESCROW_AUTHORIZED · Mandate: soc_aff_1100_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

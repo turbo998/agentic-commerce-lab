@@ -53203,6 +53203,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_social_commerce_affiliate_1100th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SocialCommerceAffiliate1100thSvgPolicyInput,
+            evaluate_social_commerce_affiliate_1100th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "soc_aff_1100_200",
+        )
+
+        esc = evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput(
+                pre_rma_commission_payout_or_self_dealing_return_veto=True
+            )
+        )
+        self.assertEqual(esc["status_code"], 422)
+        self.assertEqual(
+            esc["decision"],
+            "PRE_RMA_COMMISSION_PAYOUT_OR_SELF_DEALING_RETURN_VETO",
+        )
+
+        poach = evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput(
+                browser_extension_poaching_or_leaked_creator_code_veto=True
+            )
+        )
+        self.assertEqual(poach["status_code"], 403)
+        self.assertEqual(
+            poach["decision"],
+            "BROWSER_EXTENSION_POACHING_OR_LEAKED_CREATOR_CODE_VETO",
+        )
+
+        ftc = evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput(
+                missing_ftc_part255_disclosure_or_live_drop_oversell_breach=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 451)
+        self.assertEqual(
+            ftc["decision"],
+            "MISSING_FTC_PART255_DISCLOSURE_OR_LIVE_DROP_OVERSELL_BREACH",
+        )
+
+        optim = evaluate_social_commerce_affiliate_1100th_svg_policy(
+            SocialCommerceAffiliate1100thSvgPolicyInput(
+                quarterly_return_commission_poaching_and_code_leak_pool_usd=500000.0,
+                social_commerce_affiliate_1100th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 220000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "social_commerce_affiliate_1100th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "social-commerce-affiliate-1100th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
