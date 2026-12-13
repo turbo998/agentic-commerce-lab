@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1123" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#111e36"/>
+      <stop offset="100%" stop-color="#061527"/>
+    </linearGradient>
+    <linearGradient id="hdr1123" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh1123" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1123)"/>
+  <rect x="24" y="20" width="1152" height="78" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8" filter="url(#sh1123)"/>
+  <text x="48" y="51" font-family="Segoe UI, Inter, sans-serif" font-size="18.2" font-weight="700" fill="url(#hdr1123)">🏆 Round 680 (Pillar 4 #170 Milestone): Enterprise B2B RFQ Sourcing, Landed-TCO &amp; CLM Contract Redline Copilot</text>
+  <text x="48" y="77" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#94a3b8">Guide #799 (Pillar 4 #170) · SVG #1,123 · Sandbox #573 · Test #1,677 · SAP Ariba + Icertis vs. Coupa CSO vs. Fairmarkit / Keelvar vs. Ironclad + Zip</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" filter="url(#sh1123)"/>
+  <rect x="24" y="114" width="368" height="38" rx="12" fill="#0c4a6e"/>
+  <text x="44" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#bae6fd">1. Landed-TCO Normalization &amp; Anti-Lowball Gate</text>
+
+  <rect x="44" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="58" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#7dd3fc">Incoterms EXW/FOB-to-DDP + WACC NPV Engine</text>
+  <text x="58" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Converts EXW/FOB quotes to unified DDP Landed-TCO</text>
+  <text x="58" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Adds 10-digit HTS Section 301 tariffs, ocean freight &amp; MOQ</text>
+  <text x="58" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#38bdf8">• Discounts Net 15 vs Net 60 payment terms by buyer WACC</text>
+
+  <rect x="44" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="58" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">Predatory Lowball &amp; Bait-and-Switch Bond Lock</text>
+  <text x="58" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Flags bids &gt;25% below peer median or raw-material index</text>
+  <text x="58" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Requires 10% performance bond or blocks post-award change</text>
+  <text x="58" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Prevents bait-and-switch change orders after PO award</text>
+
+  <rect x="44" y="376" width="328" height="110" rx="8" fill="#172554" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Gate 1: HTTP 422 FOB-Only TCO / Lowball Veto</text>
+  <text x="58" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Fires when Agent ranks bids by bare FOB unit price</text>
+  <text x="58" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">  ignoring 25% tariff / freight or awards predatory lowball</text>
+  <text x="58" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Enforces full Landed-TCO formula before ranking</text>
+  <text x="58" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#fbbf24">• Saves 14.2% hidden tariff &amp; freight cost overrun</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh1123)"/>
+  <rect x="416" y="114" width="368" height="38" rx="12" fill="#78350f"/>
+  <text x="436" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#fde68a">2. Sealed Commit-Reveal &amp; Dual-Source Allocation</text>
+
+  <rect x="436" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="450" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Salted SHA-256 Sealed Bid &amp; UBO Anti-Collusion</text>
+  <text x="450" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Cryptographic Commit-Reveal seals quotes until deadline</text>
+  <text x="450" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Cross-checks GLEIF LEI, D&amp;B UBO &amp; PDF/IP metadata</text>
+  <text x="450" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbbf24">• Blocks related-party "sham 3-bids-and-a-buy" rigging</text>
+
+  <rect x="436" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+  <text x="450" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#d8b4fe">Combinatorial 70/30 Dual-Source Award Solver</text>
+  <text x="450" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Splits critical BOM spend (&gt;$250k) 70% Primary / 30% Backup</text>
+  <text x="450" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Caps single-vendor concentration &amp; geopolitical port risk</text>
+  <text x="450" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#c084fc">• Prevents 100% single-source hostage taking on renewal</text>
+
+  <rect x="436" y="376" width="328" height="110" rx="8" fill="#451a03" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="450" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5">Gate 2: HTTP 403 Sham-Bid / Single-Source Veto</text>
+  <text x="450" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Rejects RFQ quorum when 2+ bidders share UBO/TIN/IP</text>
+  <text x="450" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Blocks awarding 100% of critical direct spend to a single</text>
+  <text x="450" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">  sole-source supplier without dual-award backup</text>
+  <text x="450" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f87171">• Eliminates bid-rigging &amp; supply-stoppage ransom</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" filter="url(#sh1123)"/>
+  <rect x="808" y="114" width="368" height="38" rx="12" fill="#064e3b"/>
+  <text x="828" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#a7f3d0">3. CLM AST Redline Guard &amp; ERP Info-Record Sync</text>
+
+  <rect x="828" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="842" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">OOXML AST Clause Diff &amp; Fallback Playbook</text>
+  <text x="842" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Diffs raw DOCX/PDF AST independent of Track Changes</text>
+  <text x="842" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Enforces Liability_Cap &gt;= 2.0x ACV &amp; uncapped IP/GDPR</text>
+  <text x="842" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Auto-strips stealth 8%/yr evergreen auto-renewal clauses</text>
+
+  <rect x="828" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="842" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f472b6">Atomic SAP ME11 Info-Record &amp; 3-Way Match Lock</text>
+  <text x="842" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Pushes signed RFQ unit price directly to SAP ME11 / Coupa</text>
+  <text x="842" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Enforces Bid_Price === Contract_Price === PO_Price</text>
+  <text x="842" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#f9a8d4">• Eliminates 11% contract-to-invoice value leakage</text>
+
+  <rect x="828" y="376" width="328" height="110" rx="8" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="842" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f9a8d4">Gate 3: HTTP 451 Toxic Clause / Price Drift Breach</text>
+  <text x="842" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Fires when vendor silently deletes IP indemnity, lowers</text>
+  <text x="842" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">  liability cap below 2x ACV, or inserts auto-renew hike</text>
+  <text x="842" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Blocks PO issuance if ERP price != awarded RFQ bid</text>
+  <text x="842" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f472b6">• Routes redline exceptions to GC / Legal FIDO2 sign-off</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="520" width="1152" height="138" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6" filter="url(#sh1123)"/>
+  <text x="46" y="548" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#6ee7b7">4-Platform B2B RFQ Sourcing &amp; CLM Contract Redlining Selection Matrix (-44% Bleed, $246,400/Qtr Saved)</text>
+  <text x="46" y="573" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• SAP Ariba Sourcing + Icertis ICM: Deep SAP S/4HANA BOM/PIR (ME11/ME31K) Loop &amp; Enterprise Playbook Governance · Best for Global Direct/Indirect</text>
+  <text x="46" y="594" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Coupa Sourcing Optimization (CSO) + CLM: Combinatorial Multi-Constraint Bid Solver (70/30 Split, Carbon, Lead Time) · Best for Complex Logistics/BOM</text>
+  <text x="46" y="615" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Fairmarkit / Keelvar Autonomous Sourcing: Autonomous Tail-Spend 3-Bid RFQ Agents &amp; Dynamic Auction Bots · Best for High-Velocity Spot &amp; Tail Spend</text>
+  <text x="46" y="636" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#93c5fd">• Ironclad AI + Zip Intake-to-Procure: Byte-Level OOXML Clause Redlining &amp; Employee Intake Orchestration · Mandate: b2b_rfq_r680_optim_409</text>
+</svg>

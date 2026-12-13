@@ -54836,6 +54836,148 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_rfq_sourcing_landed_tco_clm_r680_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRfqSourcingLandedTcoClmR680PolicyInput,
+            evaluate_b2b_rfq_sourcing_landed_tco_clm_r680_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_rfq_sourcing_landed_tco_clm_r680_policy(
+            B2bRfqSourcingLandedTcoClmR680PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_rfq_r680_200",
+        )
+
+        tco = evaluate_b2b_rfq_sourcing_landed_tco_clm_r680_policy(
+            B2bRfqSourcingLandedTcoClmR680PolicyInput(
+                fob_only_tco_blindness_or_predatory_lowball_bid_veto=True
+            )
+        )
+        self.assertEqual(tco["status_code"], 422)
+        self.assertEqual(
+            tco["decision"],
+            "FOB_ONLY_TCO_BLINDNESS_OR_PREDATORY_LOWBALL_BID_VETO",
+        )
+
+        ubo = evaluate_b2b_rfq_sourcing_landed_tco_clm_r680_policy(
+            B2bRfqSourcingLandedTcoClmR680PolicyInput(
+                related_party_sham_bid_or_single_source_concentration_veto=True
+            )
+        )
+        self.assertEqual(ubo["status_code"], 403)
+        self.assertEqual(
+            ubo["decision"],
+            "RELATED_PARTY_SHAM_BID_OR_SINGLE_SOURCE_CONCENTRATION_VETO",
+        )
+
+        clm = evaluate_b2b_rfq_sourcing_landed_tco_clm_r680_policy(
+            B2bRfqSourcingLandedTcoClmR680PolicyInput(
+                uncapped_liability_redline_or_evergreen_price_escalator_breach=True
+            )
+        )
+        self.assertEqual(clm["status_code"], 451)
+        self.assertEqual(
+            clm["decision"],
+            "UNCAPPED_LIABILITY_REDLINE_OR_EVERGREEN_PRICE_ESCALATOR_BREACH",
+        )
+
+        optim = evaluate_b2b_rfq_sourcing_landed_tco_clm_r680_policy(
+            B2bRfqSourcingLandedTcoClmR680PolicyInput(
+                quarterly_fob_blindness_sham_bid_and_clm_leakage_pool_usd=560000.0,
+                b2b_rfq_sourcing_clm_r680_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 246400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "b2b_rfq_sourcing_clm_r680_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-rfq-sourcing-landed-tco-clm-r680-sandbox",
+            html_zh,
+        )
+
+    def test_enterprise_agentic_commerce_800th_guide_master_r681_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EnterpriseAgenticCommerce800thGuideMasterR681PolicyInput,
+            evaluate_enterprise_agentic_commerce_800th_guide_master_r681_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_enterprise_agentic_commerce_800th_guide_master_r681_policy(
+            EnterpriseAgenticCommerce800thGuideMasterR681PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "eac_800th_200",
+        )
+
+        gnd = evaluate_enterprise_agentic_commerce_800th_guide_master_r681_policy(
+            EnterpriseAgenticCommerce800thGuideMasterR681PolicyInput(
+                stale_grounding_cache_or_54pct_wrong_buy_hash_drift_veto=True
+            )
+        )
+        self.assertEqual(gnd["status_code"], 422)
+        self.assertEqual(
+            gnd["decision"],
+            "STALE_GROUNDING_CACHE_OR_54PCT_WRONG_BUY_HASH_DRIFT_VETO",
+        )
+
+        pay = evaluate_enterprise_agentic_commerce_800th_guide_master_r681_policy(
+            EnterpriseAgenticCommerce800thGuideMasterR681PolicyInput(
+                raw_pan_exposure_or_in_chat_text_approval_veto=True
+            )
+        )
+        self.assertEqual(pay["status_code"], 403)
+        self.assertEqual(
+            pay["decision"],
+            "RAW_PAN_EXPOSURE_OR_IN_CHAT_TEXT_APPROVAL_VETO",
+        )
+
+        erp = evaluate_enterprise_agentic_commerce_800th_guide_master_r681_policy(
+            EnterpriseAgenticCommerce800thGuideMasterR681PolicyInput(
+                static_shared_key_rls_bypass_or_blind_erp_retry_breach=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "STATIC_SHARED_KEY_RLS_BYPASS_OR_BLIND_ERP_RETRY_BREACH",
+        )
+
+        optim = evaluate_enterprise_agentic_commerce_800th_guide_master_r681_policy(
+            EnterpriseAgenticCommerce800thGuideMasterR681PolicyInput(
+                quarterly_wrong_buy_fraud_token_burn_and_erp_retry_pool_usd=600000.0,
+                enterprise_agentic_commerce_800th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 270000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 330000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "enterprise_agentic_commerce_800th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "enterprise-agentic-commerce-800th-guide-master-r681-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

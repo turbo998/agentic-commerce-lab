@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`798` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`800` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
-- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（81 篇）](#platform-grounding)
+- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（82 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（96 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（273 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（169 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（170 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（77 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（102 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（81 篇）
+## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（82 篇）
 
 > 面向企业架构师的平台底座选型（Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify）、搜索接地（Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl）、目录同步屏障、A2UI 渲染隔离与可信 Bot 鉴权。
 
@@ -105,6 +105,7 @@
 | 79 | **🏆 历史性第 650 轮研究重大里程碑：企业级智能体商业（`Enterprise Agentic Commerce`）六大开放协议全栈互操作与选型总纲——`MCP` 工具层 × `A2A` 多代理协作层 × `UCP / ACP` 目录与结账状态机层 × `Google AP2` 加密委托层 × `Stripe SPT / Visa VIC / MC / PayPal / JIT VCN / x402` 多轨清结算层（🏆 历史性第 650 轮研究重大里程碑！）、跨协议强校 `UCP.checkout_hash === AP2.checkout_hash === ACP.checkout_hash` 连续性锁并验证 `Ed25519 Visa TAP (RFC 9421)` 与 `A2A AgentCard` 身份、在模型外由宿主 `A2UI + W3C FIDO2 SPC` 签发 `AP2 SD-JWT+kb` 并派生跨商户 `1店1单次受限子令牌` 与 `15位 CIT-to-MIT` 追踪链及执行四阶金额感知多轨分流（`<$5 x402` / `$5-$1.5k SPT` / `>=$1.5k $5封顶 FedNow A2A` / `B2B VCN`）配四步 `ERP Outbox Saga` 全栈净省 45% Agent 架构选型 FAQ** | [中文](enterprise-agentic-commerce-round650-master-playbook-faq.md) · [English](enterprise-agentic-commerce-round650-master-playbook-faq.en.md) |
 | 80 | **🏆 全库第 1,105 幅架构 SVG、第 555 个交互式策略沙盒与第一架构域第 80 篇三重大里程碑：语音电商与智能客服中心（`Voice Commerce & AI CCaaS`）、`SIP RFC 4733 DTMF` 边缘按键掩码脱敏、打断词投机撤单（`VAD Barge-In Speculative Cancel`）与防 AI 拟声克隆支付（`Anti-Deepfake Pay-by-Link`）Agent 选型对比（`Microsoft Dynamics 365 Contact Center + Azure OpenAI Realtime` vs. `Amazon Connect + Lex` vs. `Genesys Cloud CX + Sycurio` vs. `Twilio Voice + Stripe Pay Connector` · 🏆 第 1,105 幅 SVG、第 555 个沙盒与第一域第 80 篇三重大里程碑！）、在电信 `SBC / SIP` 边缘直接剥离 `RFC 4733 DTMF` 按键音直传 PSP 换取令牌并向录音与语音大模型注入静音掩码（`100%` 脱离 `PCI CDE` 监管）、`<150ms VAD Barge-In` 捕获客户开口打断立即作废投机预执行的扣款指令并执行两步复述确认及校验 `STIR/SHAKEN Level-A` 并对 `>=$150` 扣款或改地址强制下发带外手机 `Pay-by-Link (Passkey/Apple Pay)` 防 3秒 AI 声纹克隆净省 44% Agent 架构选型 FAQ** | [中文](voice-commerce-ccaas-pci-dtmf-1105th-svg-555th-sandbox-faq.md) · [English](voice-commerce-ccaas-pci-dtmf-1105th-svg-555th-sandbox-faq.en.md) |
 | 81 | **🏆 第 665 轮研究重大里程碑：无头浏览器与视觉 GUI 代购智能体（`Browser-Use / Playwright / Computer-Use Checkout Agent`）vs. 原生商业协议（`UCP / ACP / WebMCP`）选型对比、防网页暗黑模式诱导加购（`Anti-Dark-Pattern AXTree Guard`）与飞地单次虚拟卡（`Enclave JIT VCN`）自动填表架构指南（🏆 第 665 轮研究重大里程碑！）、坚持“原生 `UCP/ACP/MCP` 协议优先、无头浏览器兜底”并在提交前解析 `AXTree` 自动反选默认勾选的 `$19.99/月 VIP 续费` 与延保陷阱（强校 `DOM_Total === Mandate_Total`）、在 `CDP` 层对下单按钮施加 `One-Shot` 单次硬件互斥锁防网页转圈连点下出三胞胎错单并采用 `AXTree` 压缩 `-82%` 视觉 Token 及通过隔离安全飞地将单次限额 `JIT VCN` 直填 `PCI iframe`（截图涂黑敏感框 + `3DS2` 切 `WebRTC` 真人接管）净省 44% Agent 架构选型 FAQ** | [中文](headless-browser-checkout-agent-dark-pattern-vcn-r665-faq.md) · [English](headless-browser-checkout-agent-dark-pattern-vcn-r665-faq.en.md) |
+| 82 | **🏆 历史性全库第 800 篇双语决策指南重大里程碑：企业级智能体商业（`Enterprise Agentic Commerce`）三大核心选型与端到端参考架构总纲——实时商业搜索接地（`Microsoft Web IQ vs. Perplexity Sonar / Tavily / Exa / Firecrawl`）× 五大支付授权轨道（`Stripe SPT vs. Visa VIC / Mastercard Agent Pay / PayPal / Corporate VCN`）× 四大构建平台与跨 ERP 幂等补偿 Saga（`Copilot Studio vs. Azure AI Foundry + LangGraph vs. Salesforce Agentforce vs. Shopify Sidekick` · 🏆 历史性全库第 800 篇双语指南大关！）、通过 `85/12/3 Microsoft Web IQ` 双阶接地与结账前 `/v3/browse` 强验 `14位 GTIN + 尺码 ATP` 配合五态 `Cart FSM` 终结 `54%` 买错率、零明文 `PAN` 飞地按生态签发 `1店1单次限额令牌` 并由宿主 `A2UI` 配合带外 `W3C FIDO2 SPC` 硬件签名（`>$5k Entra SOD` 双签）及采用“前店后厂”混合架构全链路透传 `Entra ID OBO`、前置 `Phi-4 SLM` 拦截 `80%` 公网闲聊并执行四步 `Read-Before-Retry` 跨 `ERP Outbox Saga (<5s 0420)` 全栈净省 45% Agent 架构选型 FAQ** | [中文](enterprise-agentic-commerce-800th-guide-master-playbook-r681-faq.md) · [English](enterprise-agentic-commerce-800th-guide-master-playbook-r681-faq.en.md) |
 
 <a id="payments-mandates"></a>
 ## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（96 篇）
@@ -492,7 +493,7 @@
 | 273 | **🏆 全库第 1,120 幅架构 SVG 与第 570 个交互式策略沙盒双重大里程碑：电商嵌入式延保与碎屏意外险（`Embedded Extended Warranty & ADH`）、包裹丢件护航险（`Shipping Protection`）、防摔坏后补买骗保（`Post-Purchase IMEI Diagnostic Lock`）与主商品退货连带退保（`Co-Terminous Pro-Rata Refund`）Agent 选型对比（`Extend` vs. `Mulberry / Clyde` vs. `Route / Corso` vs. `Assurant / Allstate Protection Plans` · 🏆 全库第 1,120 幅 SVG 与第 570 个沙盒双重大里程碑！）、全面禁用购物车默认勾选运费险强制存证 `explicit_opt_in_event_hash` 并对收货 `>48h` 后补买意外险强制执行镜面自拍屏幕检测与 `30天` 等待期、通过父子订单行绑定在主商品 `RMA` 退货时 `100%` 自动连带退还延保（且原厂首年换新自动热过户序列号）及由核保商出资在商家店铺自动下替换新单（商家拿 `50%` 保费分润再赚第 2 次销售毛利）净省 44% Agent 架构选型 FAQ** | [中文](embedded-warranty-shipping-protection-1120th-svg-570th-sandbox-faq.md) · [English](embedded-warranty-shipping-protection-1120th-svg-570th-sandbox-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（169 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（170 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -667,6 +668,7 @@
 | 167 | **🏆 全库第 1,665 项确定性单元测试重大里程碑：企业 B2B 尾料与非目录零星采购（`Tail Spend & Spot-Buy Automation`）、协议目录优先重定向（`cXML PunchOut Redirect`）、防拆单逃避审批（`Anti-Split-PO Structuring Lock`）与内鬼空壳商利益冲突碰撞（`Workday HR ↔ Vendor UBO COI Shield`）Agent 选型对比（`Fairmarkit` vs. `SAP Ariba Spot Buy + Amazon Business PunchOut` vs. `Coupa Advantage` vs. `Zip Intake-to-Pay / Globality` · 🏆 全库第 1,665 项测试重大里程碑！）、自由文本请购经向量检索强制重定向至 `65折` `cXML PunchOut` 协议目录并按 `14天` 滚动累计 `(Cost_Center + Vendor/UNSPSC)` 总额拦截拆单逃审、`>=$1,000` 非标单自动并发派发 `>=3家` 合格供应商竞标并通过 `Master MoR / 单次 JIT VCN` 免建档结算（省去 `$1,400/家` `SAP LFA1` 维护费）及执行 `Workday HR ↔ 供应商 UBO/地址/银行卡` 交叉碰撞揪出员工自建空壳商净省 43% Agent 架构选型 FAQ** | [中文](b2b-tail-spend-spot-buy-rfq-split-po-1665th-test-faq.md) · [English](b2b-tail-spend-spot-buy-rfq-split-po-1665th-test-faq.en.md) |
 | 168 | **🏆 全库第 1,670 个确定性单元测试重大里程碑：企业 B2B 渠道分销商阶梯返利（`Tiered Volume Rebates`）、先发货后扣差价（`Ship-and-Debit / EDI 844-849`）与库存跌价保护（`FIFO Price-Protection`）托管 Agent 选型对比（`Vistex (SAP Gross-to-Net)` vs. `Enable` vs. `Model N / Flintfox` vs. `Salesforce Rebate Management + MuleSoft` · 🏆 全库第 1,670 项测试重大里程碑！）、按序列号/批次号排他位图与 `EDI 844 ↔ EDI 867` 终端 `GLN` 交叉核验根除“`SPA` 特价补贴 + 年底 `6%` 阶梯返利”一鱼两吃与假表串货、用超额累进阶梯（`Marginal Slab`）加 `45天` 跨季退货 `RMA` 托管池与 `Credit Memo` 抵扣消灭季末凑单跨季退货套利及按 `FIFO (累计进货 - 累计POS实销)` 严卡 `EDI 852` 跌价保护在库上限净省 43% Agent 架构选型 FAQ** | [中文](b2b-distributor-rebate-ship-and-debit-1670th-test-faq.md) · [English](b2b-distributor-rebate-ship-and-debit-1670th-test-faq.en.md) |
 | 169 | **企业 B2B 寄售库存与供应商管理库存（`VMI / Consignment Inventory`）、实际领用消耗自动开票（`EDI 852 Consumption-to-ERS Self-Billing`）、货权转移与 `ASC 606` 确收时点锁以及盘亏/临期报废共担 Agent 选型对比（`SAP S/4HANA Consignment + Ariba SCC` vs. `E2open / Kinaxis VMI` vs. `SPS Commerce / TrueCommerce` vs. `Tecsys / Terso RFID Medical Consignment` · Round 679）、将铺货入仓（`Fill-Up 101 K`）按表外特殊库存隔离（`$0` 财务分录并拒收提前开票）且仅在领用瞬间（`201 K / POS Scan`）锚定当日生效合同价触发 `MRKO ERS` 自开票、按滚动 `EDI 852` 动销周转天数硬锁 `Max_DoS <=28天` 防季末恶意塞货并执行 `FEFO` 与 `180天` 超期自动买断及通过 `UHF RFID` 智能寄售柜 3 秒差量感知抓出未扫码静默领用转自动结算净省 44% Agent 架构选型 FAQ** | [中文](b2b-vmi-consignment-consumption-billing-r679-faq.md) · [English](b2b-vmi-consignment-consumption-billing-r679-faq.en.md) |
+| 170 | **🏆 第四架构域第 170 篇重大里程碑：企业 B2B 采购寻源询价（`Autonomous RFQ / e-Sourcing`）、全口径到岸总成本（`Landed-TCO`）供应商比价与合同条款初审（`CLM Redlining Copilot`）Agent 选型对比（`SAP Ariba Sourcing + Icertis` vs. `Coupa Sourcing Optimization (CSO)` vs. `Fairmarkit / Keelvar` vs. `Ironclad AI + Zip` · 🏆 第四域第 170 篇重大里程碑！）、将 `EXW/FOB` 报价统一折算为含 `10位 HTS` 301关税、海运费与 `WACC` 账期贴现的 `Landed-TCO` 净现值并对低于中位价 `>25%` 的异常钓鱼价强锁 `10%` 履约保函、采用 `Salted SHA-256 Commit-Reveal` 密封开标配合 `D&B UBO` 股权穿透拦截关联陪标并对 `>$250k` 关键件强制 `70/30` 双源拆分及通过独立于修订模式的底层 `OOXML AST` 语法树比对拦截暗砍 `<2x ACV` 赔偿上限与自动涨价续约并原子回写 `SAP ME11` 净省 44% Agent 架构选型 FAQ** | [中文](b2b-rfq-sourcing-landed-tco-clm-redline-r680-faq.md) · [English](b2b-rfq-sourcing-landed-tco-clm-redline-r680-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（77 篇）
