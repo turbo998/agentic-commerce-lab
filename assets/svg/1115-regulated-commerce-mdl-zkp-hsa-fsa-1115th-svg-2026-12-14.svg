@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1115" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="55%" stop-color="#0f2136"/>
+      <stop offset="100%" stop-color="#172d46"/>
+    </linearGradient>
+    <linearGradient id="accent1115" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1115)"/>
+  <rect x="28" y="24" width="1144" height="627" rx="16" fill="#0b1727" stroke="#334155" stroke-width="1.5"/>
+  <rect x="28" y="24" width="1144" height="6" rx="3" fill="url(#accent1115)"/>
+
+  <text x="56" y="66" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">🏆 1,115TH SVG &amp; 565TH SANDBOX MILESTONE · ROUND 672 (GUIDE #791 · PILLAR 2 #94) · TEST #1669</text>
+  <text x="56" y="96" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800">Regulated Commerce (Rx / 21+), ISO 18013-5 mDL ZKP &amp; HSA/FSA SIGIS Split-Tender Plane</text>
+  <text x="56" y="120" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Truemed / Flex + Stripe SPT vs. Persona / Incode + mDL vs. CLEAR / ID.me + Surescripts vs. Entra Verified ID</text>
+
+  <!-- Gate 1 -->
+  <rect x="52" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="52" y="144" width="352" height="38" rx="12" fill="#451a03"/>
+  <text x="72" y="168" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1. ISO 18013-5 mDL ZKP Gate (422)</text>
+  <text x="72" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• DMV Root-CA Signed age_over_21 Predicate</text>
+  <text x="72" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Verifies ISO 18013-5 mDL / W3C VC boolean</text>
+  <text x="72" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">proof bound to order_nonce (anti-replay)</text>
+  <text x="72" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Zero Raw Government ID Image Storage</text>
+  <text x="72" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Eliminates storing driver&apos;s license JPEGs in</text>
+  <text x="72" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">merchant S3 buckets (zero PII breach honeypot)</text>
+  <text x="72" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Zero Checkbox Self-Attestation Stings</text>
+  <text x="72" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Prevents minors from bypassing age gates by</text>
+  <text x="72" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">clicking &quot;I am over 21&quot; in chat</text>
+  <rect x="72" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="86" y="421" fill="#fcd34d" font-family="Consolas, monospace" font-size="11" font-weight="700">if self_attested_dob_or_raw_id_jpeg_stored:</text>
+  <text x="86" y="441" fill="#fde68a" font-family="Consolas, monospace" font-size="11">  return HTTP_422_MDL_ZKP_OR_RAW_ID_STORAGE_VETO</text>
+
+  <!-- Gate 2 -->
+  <rect x="424" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="424" y="144" width="352" height="38" rx="12" fill="#450a0a"/>
+  <text x="444" y="168" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">2. HSA/FSA SIGIS Split-Tender (403)</text>
+  <text x="444" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• SIGIS IIAS 14-Digit UPC Eligibility Check</text>
+  <text x="444" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Matches each basket SKU against official</text>
+  <text x="444" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">SIGIS Eligible Product List (IRS Pub 502)</text>
+  <text x="444" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Atomic Dual-Card Split-Tender 2PC</text>
+  <text x="444" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Charges eligible Rx/FSA items to HSA card &amp;</text>
+  <text x="444" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">ineligible items to personal credit card</text>
+  <text x="444" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Digital Letter of Medical Necessity (LMN)</text>
+  <text x="444" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Binds clinician-signed LMN ID for dual-purpose</text>
+  <text x="444" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">preventive health devices (Truemed/Flex)</text>
+  <rect x="444" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="458" y="421" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">if ineligible_hsa_sku_charged_or_unsplit_cart:</text>
+  <text x="458" y="441" fill="#fecaca" font-family="Consolas, monospace" font-size="11">  return HTTP_403_HSA_FSA_SIGIS_SPLIT_VETO</text>
+
+  <!-- Gate 3 -->
+  <rect x="796" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ec4899" stroke-width="1.6"/>
+  <rect x="796" y="144" width="352" height="38" rx="12" fill="#500724"/>
+  <text x="816" y="168" fill="#fbcfe8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">3. Rx Refill Burn &amp; ASR 21+ (451)</text>
+  <text x="816" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Atomic Surescripts / NCPDP Refill Decrement</text>
+  <text x="816" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Verifies active Rx &amp; atomically decrements</text>
+  <text x="816" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">remaining refills to block multi-pharmacy fill</text>
+  <text x="816" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Mandatory Carrier ADULT_SIGNATURE_21 Lock</text>
+  <text x="816" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Hard-codes ASR 21+ on FedEx/UPS waybill &amp;</text>
+  <text x="816" y="306" fill="#94a3b8" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">blocks shipping alcohol to dry-ZIP counties</text>
+  <text x="816" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Zero Unattended Porch-Drop Liability</text>
+  <text x="816" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Requires carrier handheld ID scan at doorstep</text>
+  <text x="816" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">before releasing regulated package</text>
+  <rect x="816" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="830" y="421" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11" font-weight="700">if rx_refill_exhausted_or_missing_asr21_lock:</text>
+  <text x="830" y="441" fill="#fbcfe8" font-family="Consolas, monospace" font-size="11">  return HTTP_451_RX_REFILL_OR_ASR21_BREACH</text>
+
+  <!-- Bottom FinOps Strip -->
+  <rect x="52" y="494" width="1096" height="134" rx="12" fill="#091322" stroke="#10b981" stroke-width="1.5"/>
+  <text x="76" y="524" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">REGULATED COMMERCE, ZKP &amp; HSA/FSA FINOPS IMPACT (HTTP 409 REGULATED_ZKP_1115TH_SVG_CONFIRM · -44% BLEED)</text>
+  <text x="76" y="548" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Unprotected HSA/FSA Full-Cart Declines, Age-Sting Fines &amp; ID-Vault Breach Liability Pool: $510,000 / quarter</text>
+  <text x="76" y="570" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Net mDL ZKP Predicate, SIGIS Split-Tender &amp; ASR 21+ Control Plane Cost: $285,600 / quarter | Savings: $224,400 (-44.0%)</text>
+  <text x="76" y="594" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">Mandate: reg_zkp_1115_optim_409 | Provenance: synthetic (independently_reproduced=false) | 1,115th SVG &amp; 565th Sandbox Milestone</text>
+</svg>

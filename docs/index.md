@@ -2,12 +2,12 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`790` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`791` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（81 篇）](#platform-grounding)
-- [二、智能体支付协议、加密授权令牌（Mandates）与强核身（93 篇）](#payments-mandates)
+- [二、智能体支付协议、加密授权令牌（Mandates）与强核身（94 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（271 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（167 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（77 篇）](#saas-finops-micropayments)
@@ -107,7 +107,7 @@
 | 81 | **🏆 第 665 轮研究重大里程碑：无头浏览器与视觉 GUI 代购智能体（`Browser-Use / Playwright / Computer-Use Checkout Agent`）vs. 原生商业协议（`UCP / ACP / WebMCP`）选型对比、防网页暗黑模式诱导加购（`Anti-Dark-Pattern AXTree Guard`）与飞地单次虚拟卡（`Enclave JIT VCN`）自动填表架构指南（🏆 第 665 轮研究重大里程碑！）、坚持“原生 `UCP/ACP/MCP` 协议优先、无头浏览器兜底”并在提交前解析 `AXTree` 自动反选默认勾选的 `$19.99/月 VIP 续费` 与延保陷阱（强校 `DOM_Total === Mandate_Total`）、在 `CDP` 层对下单按钮施加 `One-Shot` 单次硬件互斥锁防网页转圈连点下出三胞胎错单并采用 `AXTree` 压缩 `-82%` 视觉 Token 及通过隔离安全飞地将单次限额 `JIT VCN` 直填 `PCI iframe`（截图涂黑敏感框 + `3DS2` 切 `WebRTC` 真人接管）净省 44% Agent 架构选型 FAQ** | [中文](headless-browser-checkout-agent-dark-pattern-vcn-r665-faq.md) · [English](headless-browser-checkout-agent-dark-pattern-vcn-r665-faq.en.md) |
 
 <a id="payments-mandates"></a>
-## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（93 篇）
+## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（94 篇）
 
 > 涵盖 Google AP2、Stripe SPT、Visa VIC / TAP、Mastercard Agent Pay、PayPal、UCP/ACP 协议互操作、3DS2 无浏览器挑战、FIDO2/Passkey 硬件签名及幂等防重扣架构。
 
@@ -206,6 +206,7 @@
 | 91 | **🏆 全库第 770 篇双语决策指南重大里程碑：账户对账户实时清算（`Account-to-Account Pay-by-Bank: FedNow / RTP / SEPA Instant / Pix`）、实时余额信号核验（`Plaid Signal / Tink`）与零拒付担保 Agent 选型对比（`Stripe Financial Connections + A2A` vs. `Adyen Open Banking / Trustly` vs. `Plaid Transfer + Signal` vs. `J.P. Morgan Kinexys / RTP` · 🏆 全库第 770 篇双语指南重大里程碑！）、优先路由 `ISO 20022 pain.013 RfP` 不可撤销实时推送轨并在降级走 `ACH Pull` 时强制前置 `Plaid Signal Available_Balance >= 1.25x` 或 `Trustly` 包赔锁防 `R01` 空头骗货、全面废除爬网银明文密码强制 `FDX OAuth 2.0 / PSD2 App-to-App` 生物识别与欧盟 `VoP` 户名匹配及 `>=$1,500` 大单给 `1.0%` 立减切流 `$5` 封顶 `A2A` 与 `T+4` 退款终局锁净省 44% Agent 架构选型 FAQ** | [中文](a2a-pay-by-bank-fednow-sepa-plaid-770th-guide-faq.md) · [English](a2a-pay-by-bank-fednow-sepa-plaid-770th-guide-faq.en.md) |
 | 92 | **🏆 全库第 1,095 幅架构 SVG 与第 545 个交互式策略沙盒双重大里程碑：多收单行智能支付路由（`Multi-PSP Payment Orchestration & Smart Cascading`）、发卡行 `ISO 8583` 软拒付毫秒级切换（`Soft-Decline Failover`）与中立网络令牌保管库（`PSP-Agnostic Network Token Vault`）Agent 选型对比（`Spreedly / Basis Theory` vs. `Primer / Gr4vy` vs. `Juspay (Hyperswitch)` vs. `Stripe + Adyen Dual-PSP Direct` · 🏆 全库第 1,095 幅 SVG 与第 545 个沙盒双重大里程碑！）、将绑卡凭证解耦至中立 `PCI L1` 金库签发通用 `EMVCo Network Token` 并在主通道 `HTTP 504` 超时时强制 `Cancel-Before-Cascade` 先发异步 `Void` 再切备通道防双倍扣款、仅对 `05/91/96` 软拒付执行 `<150ms` 静默级联切换（复用首次 `3DS2 CAVV` 免二次短信并对 `04/14/43` 硬拒付 `0 重试` 免 `$15` 罚单）及按 `8位 BIN` 路由同国本地 `MID` 与美国 `Durbin` 免密借记网净省 44% Agent 架构选型 FAQ** | [中文](multi-psp-payment-orchestration-1095th-svg-545th-sandbox-faq.md) · [English](multi-psp-payment-orchestration-1095th-svg-545th-sandbox-faq.en.md) |
 | 93 | **零售电商结账反欺诈、好客户误拒挽回（`False-Decline Insult Rescue`）、代下单三角诈骗防御（`Anti-Triangulation Fraud`）与 `100%` 拒付包赔担保（`Chargeback Indemnity`）Agent 选型对比（`Signifyd / Riskified` vs. `Forter` vs. `Stripe Radar + Adaptive Acceptance` vs. `Adyen RevenueProtect` · Round 669）、调用跨商户联盟身份图谱核验持卡人与收货人关联度识破 eBay 代下单三角诈骗并在电子面单硬锁 `Direct_Delivery_Only=True` 防在途电话改址截胡、采用 `82% $0.05 原生快道 + 18% 灰区二阶 100% 包赔复活` 省下 `70%` 冤枉保费并挽回 `+4.2%` 误拒真单及在 `WMS` 打包出库瞬间硬校验保单 `<=7天` 有效期与售后改址强制调用 `/re-underwrite` 净省 43% Agent 架构选型 FAQ** | [中文](ecommerce-checkout-fraud-insult-rescue-indemnity-r669-faq.md) · [English](ecommerce-checkout-fraud-insult-rescue-indemnity-r669-faq.en.md) |
+| 94 | **🏆 全库第 1,115 幅架构 SVG 与第 565 个交互式策略沙盒双重大里程碑：受监管与限制类商品（处方药 `Rx`、酒类 `21+`、医疗器械与医保专款商品）智能体结账、零知识年龄/资质断言（`W3C VC & ISO 18013-5 mDL ZKP`）、`HSA / FSA SIGIS IIAS` 双卡自动拆单与末端成人签收（`ASR 21+`）Agent 选型对比（`Truemed / Flex + Stripe SPT` vs. `Persona / Incode + mDL` vs. `CLEAR / ID.me + Surescripts` vs. `Microsoft Entra Verified ID + Avalara` · 🏆 全库第 1,115 幅 SVG 与第 565 个沙盒双重大里程碑！）、全面废除自填生日弹窗与私存身份证原图改用绑定 `order_nonce` 的州车管局根证书 `ISO 18013-5 mDL` 零知识布尔断言（`age_over_21=true`）、按 `SIGIS 14位 UPC` 白名单或数字 `LMN` 将混合购物车自动拆分为“HSA/FSA 免税卡 + 个人信用卡”两阶段 `2PC` 结算（通过率达 `98.5%`）及原子扣减 `Surescripts` 处方剩余配药次数与面单强制锁定 `ADULT_SIGNATURE_21` 净省 44% Agent 架构选型 FAQ** | [中文](regulated-commerce-mdl-zkp-hsa-fsa-1115th-svg-565th-sandbox-faq.md) · [English](regulated-commerce-mdl-zkp-hsa-fsa-1115th-svg-565th-sandbox-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
 ## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（271 篇）

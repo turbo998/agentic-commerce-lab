@@ -54268,6 +54268,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_regulated_commerce_zkp_1115th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RegulatedCommerceZkp1115thSvgPolicyInput,
+            evaluate_regulated_commerce_zkp_1115th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_regulated_commerce_zkp_1115th_svg_policy(
+            RegulatedCommerceZkp1115thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "reg_zkp_1115_200",
+        )
+
+        mdl = evaluate_regulated_commerce_zkp_1115th_svg_policy(
+            RegulatedCommerceZkp1115thSvgPolicyInput(
+                mdl_zkp_age_predicate_or_raw_id_storage_veto=True
+            )
+        )
+        self.assertEqual(mdl["status_code"], 422)
+        self.assertEqual(
+            mdl["decision"],
+            "MDL_ZKP_AGE_PREDICATE_OR_RAW_ID_STORAGE_VETO",
+        )
+
+        hsa = evaluate_regulated_commerce_zkp_1115th_svg_policy(
+            RegulatedCommerceZkp1115thSvgPolicyInput(
+                hsa_fsa_sigis_ineligible_sku_or_unsplit_cart_veto=True
+            )
+        )
+        self.assertEqual(hsa["status_code"], 403)
+        self.assertEqual(
+            hsa["decision"],
+            "HSA_FSA_SIGIS_INELIGIBLE_SKU_OR_UNSPLIT_CART_VETO",
+        )
+
+        rx = evaluate_regulated_commerce_zkp_1115th_svg_policy(
+            RegulatedCommerceZkp1115thSvgPolicyInput(
+                rx_refill_exhausted_or_missing_carrier_asr21_breach=True
+            )
+        )
+        self.assertEqual(rx["status_code"], 451)
+        self.assertEqual(
+            rx["decision"],
+            "RX_REFILL_EXHAUSTED_OR_MISSING_CARRIER_ASR21_BREACH",
+        )
+
+        optim = evaluate_regulated_commerce_zkp_1115th_svg_policy(
+            RegulatedCommerceZkp1115thSvgPolicyInput(
+                quarterly_hsa_cart_decline_id_storage_and_age_fine_pool_usd=510000.0,
+                regulated_commerce_zkp_1115th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 224400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "regulated_commerce_zkp_1115th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "regulated-commerce-zkp-1115th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
