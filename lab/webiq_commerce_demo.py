@@ -60340,6 +60340,82 @@ def evaluate_enterprise_b2b_cpq_pocket_margin_r654_policy(
 
 
 @dataclass(frozen=True)
+class AgentSlmFrontierCascadeR655PolicyInput:
+    quarterly_frontier_overburn_kv_bust_and_stale_cache_pool_usd: float = 490000.0
+    stale_price_epoch_or_cross_tenant_cache_leak_veto: bool = False
+    frontier_on_trivial_chat_or_wallet_ddos_veto: bool = False
+    kv_prefix_busted_by_timestamp_or_mcp_tool_bloat_breach: bool = False
+    agent_slm_frontier_cascade_r655_ready: bool = False
+
+
+def evaluate_agent_slm_frontier_cascade_r655_policy(
+    policy_input: AgentSlmFrontierCascadeR655PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_frontier_overburn_kv_bust_and_stale_cache_pool_usd
+        ),
+    )
+    if policy_input.kv_prefix_busted_by_timestamp_or_mcp_tool_bloat_breach:
+        return {
+            "status_code": 451,
+            "decision": "KV_PREFIX_BUSTED_BY_TIMESTAMP_OR_MCP_TOOL_BLOAT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.frontier_on_trivial_chat_or_wallet_ddos_veto:
+        return {
+            "status_code": 403,
+            "decision": "FRONTIER_ON_TRIVIAL_CHAT_OR_WALLET_DDOS_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stale_price_epoch_or_cross_tenant_cache_leak_veto:
+        return {
+            "status_code": 422,
+            "decision": "STALE_PRICE_EPOCH_OR_CROSS_TENANT_CACHE_LEAK_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.agent_slm_frontier_cascade_r655_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SLM_CASCADE_75TH_P5_R655_CONFIRM",
+            "mandate_token": "slm_casc_r655_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SLM_FRONTIER_CASCADE_AUTHORIZED",
+        "mandate_token": "slm_casc_r655_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -87868,6 +87944,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agent_slm_frontier_cascade_r655_guard = {
+        "authorized_200": evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput()
+        ),
+        "cache_epoch_422": evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput(
+                stale_price_epoch_or_cross_tenant_cache_leak_veto=True
+            )
+        ),
+        "cascade_or_ddos_403": evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput(
+                frontier_on_trivial_chat_or_wallet_ddos_veto=True
+            )
+        ),
+        "kv_or_tool_451": evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput(
+                kv_prefix_busted_by_timestamp_or_mcp_tool_bloat_breach=True
+            )
+        ),
+        "agent_slm_frontier_cascade_r655_409": evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput(
+                agent_slm_frontier_cascade_r655_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -88651,6 +88753,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "multi_psp_payment_orchestration_1095th_svg_guard": multi_psp_payment_orchestration_1095th_svg_guard,
         "omnichannel_dom_bopis_1650th_test_guard": omnichannel_dom_bopis_1650th_test_guard,
         "enterprise_b2b_cpq_pocket_margin_r654_guard": enterprise_b2b_cpq_pocket_margin_r654_guard,
+        "agent_slm_frontier_cascade_r655_guard": agent_slm_frontier_cascade_r655_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -129935,6 +130038,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cpq654-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 B2B_CPQ_POCKET_MARGIN_R654_CONFIRM · Mandate: b2b_cpq_r654_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agent-slm-frontier-cascade-r655-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第 655 轮研究与第五架构域第 75 篇双重大里程碑：商业智能体多模型级联路由 (SLM-to-Frontier Cascade)、价格纪元语义缓存与 Token FinOps 沙盒 (Azure Foundry Router vs. Bedrock vs. Portkey/LiteLLM vs. Cloudflare)</div>
+            <div class="finops-sub">针对大促改价后语义缓存仍报昨天半价、82% 查物流/问尺码闲聊全调 $15/1M 旗舰模型及首行动态时间戳打碎 KV-Cache，执行 Price_Epoch 租户隔离缓存锁 (HTTP 422)、82/18 SLM 级联与 $0.25 会话预算锁 (HTTP 403) 及 Byte-0 静态前缀 (&gt;=85% KV 命中) 与 Top-5 工具裁剪锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="slm655-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度全量旗舰模型推理烧钱、KV-Cache 失效与过期缓存旧价赔付损耗池 (USD)</span>
+            <input type="number" id="slm655-gross-input" value="490000" min="0" step="10000" oninput="recalcAgentSlmFrontierCascadeR655Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 绑定 Price_Epoch_ID 与租户等级 (Tenant + Tier) 的确定性语义缓存门禁</span>
+            <select id="slm655-cache-select" onchange="recalcAgentSlmFrontierCascadeR655Sandbox()">
+              <option value="enforced" selected>强制：缓存键绑定 SKU_Price_Epoch_ID + Tenant_ID，改价 &lt;50ms 自动失效旧缓存</option>
+              <option value="breach">阻断：闪购结束后仍从向量缓存返回昨天 5折旧价或跨租户泄露 B2B 底价 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 82% SLM ($0.15/1M) 到 18% Frontier 意图级联与匿名会话 &lt;=$0.25 预算门禁</span>
+            <select id="slm655-casc-select" onchange="recalcAgentSlmFrontierCascadeR655Sandbox()">
+              <option value="enforced" selected>强制：82% 查单/FAQ 走 Phi-4/Mini 小模型 + 匿名访客单会话硬锁 &lt;=$0.25</option>
+              <option value="breach">否决：简单闲聊全调 $15/1M 旗舰模型或遭匿名爬虫发万字长文刷爆账单 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 静态前缀 Byte-0 置顶 (&gt;=85% KV-Cache 命中率) 与 Top-5 MCP 工具动态裁剪门禁</span>
+            <select id="slm655-kv-select" onchange="recalcAgentSlmFrontierCascadeR655Sandbox()">
+              <option value="enforced" selected>强制：静态指令置顶达成 &gt;=85% KV 命中 (享 75%-90% 折扣) + 按意图挂载 Top-5 工具</option>
+              <option value="breach">拦截：System Prompt 首行塞动态时间戳打碎 KV-Cache 或每轮塞 45 个工具 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 商业智能体多模型级联路由与 Price-Epoch 缓存 FinOps 控制面模式</span>
+            <select id="slm655-opt-select" onchange="recalcAgentSlmFrontierCascadeR655Sandbox()">
+              <option value="enabled" selected>开启：82/18 SLM 级联 + Price-Epoch 缓存 + &gt;=85% KV 命中 (-44% 推理与赔付成本)</option>
+              <option value="baseline">关闭：传统 100% 旗舰模型与无版本向量缓存基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理旗舰模型滥用、KV 失效与旧价赔付敞口</div>
+            <div class="finops-kpi-val" id="slm655-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">模型级联与纪元缓存控制面介入后净 Token 成本</div>
+            <div class="finops-kpi-val" id="slm655-net-kpi">$274,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省推理 Token 账单与闪购旧价差价赔付</div>
+            <div class="finops-kpi-val" id="slm655-savings-kpi" style="color:#6ee7b7;">$215,600</div>
+          </div>
+        </div>
+        <div id="slm655-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SLM_CASCADE_75TH_P5_R655_CONFIRM · Mandate: slm_casc_r655_optim_409
         </div>
       </div>
 
@@ -181951,6 +182115,79 @@ function recalcEnterpriseB2bCpqPocketMarginR654Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_CPQ_POCKET_MARGIN_AUTHORIZED · Mandate: b2b_cpq_r654_200';
+}}
+
+function recalcAgentSlmFrontierCascadeR655Sandbox() {{
+  const grossInput = document.getElementById('slm655-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const cacheGate = document.getElementById('slm655-cache-select').value;
+  const cascGate = document.getElementById('slm655-casc-select').value;
+  const kvGate = document.getElementById('slm655-kv-select').value;
+  const optMode = document.getElementById('slm655-opt-select').value;
+
+  const grossKpi = document.getElementById('slm655-gross-kpi');
+  const netKpi = document.getElementById('slm655-net-kpi');
+  const savingsKpi = document.getElementById('slm655-savings-kpi');
+  const statusKpi = document.getElementById('slm655-status-kpi');
+  const banner = document.getElementById('slm655-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (kvGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 KV_PREFIX_BUSTED_BY_TIMESTAMP_OR_MCP_TOOL_BLOAT_BREACH · Mandate: null';
+    return;
+  }}
+  if (cascGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 FRONTIER_ON_TRIVIAL_CHAT_OR_WALLET_DDOS_VETO · Mandate: null';
+    return;
+  }}
+  if (cacheGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STALE_PRICE_EPOCH_OR_CROSS_TENANT_CACHE_LEAK_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SLM_CASCADE_75TH_P5_R655_CONFIRM · Mandate: slm_casc_r655_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SLM_FRONTIER_CASCADE_AUTHORIZED · Mandate: slm_casc_r655_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

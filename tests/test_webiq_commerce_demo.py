@@ -53061,6 +53061,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_slm_frontier_cascade_r655_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentSlmFrontierCascadeR655PolicyInput,
+            evaluate_agent_slm_frontier_cascade_r655_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "slm_casc_r655_200",
+        )
+
+        cache = evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput(
+                stale_price_epoch_or_cross_tenant_cache_leak_veto=True
+            )
+        )
+        self.assertEqual(cache["status_code"], 422)
+        self.assertEqual(
+            cache["decision"],
+            "STALE_PRICE_EPOCH_OR_CROSS_TENANT_CACHE_LEAK_VETO",
+        )
+
+        casc = evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput(
+                frontier_on_trivial_chat_or_wallet_ddos_veto=True
+            )
+        )
+        self.assertEqual(casc["status_code"], 403)
+        self.assertEqual(
+            casc["decision"],
+            "FRONTIER_ON_TRIVIAL_CHAT_OR_WALLET_DDOS_VETO",
+        )
+
+        kv = evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput(
+                kv_prefix_busted_by_timestamp_or_mcp_tool_bloat_breach=True
+            )
+        )
+        self.assertEqual(kv["status_code"], 451)
+        self.assertEqual(
+            kv["decision"],
+            "KV_PREFIX_BUSTED_BY_TIMESTAMP_OR_MCP_TOOL_BLOAT_BREACH",
+        )
+
+        optim = evaluate_agent_slm_frontier_cascade_r655_policy(
+            AgentSlmFrontierCascadeR655PolicyInput(
+                quarterly_frontier_overburn_kv_bust_and_stale_cache_pool_usd=490000.0,
+                agent_slm_frontier_cascade_r655_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 274400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "agent_slm_frontier_cascade_r655_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-slm-frontier-cascade-r655-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
