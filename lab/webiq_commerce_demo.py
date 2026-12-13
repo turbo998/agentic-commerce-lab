@@ -59200,6 +59200,82 @@ def evaluate_saas_churn_retention_round639_policy(
 
 
 @dataclass(frozen=True)
+class MarketplaceSplitSettlementRound640PolicyInput:
+    quarterly_fbo_drift_fake_tracking_and_refund_clawback_pool_usd: float = 550000.0
+    unlicensed_fbo_custody_or_float_penny_drift_veto: bool = False
+    premature_payout_without_vpod_or_rolling_reserve_veto: bool = False
+    unreversed_seller_transfer_or_missing_clawback_waterfall_breach: bool = False
+    marketplace_split_settlement_round640_ready: bool = False
+
+
+def evaluate_marketplace_split_settlement_round640_policy(
+    policy_input: MarketplaceSplitSettlementRound640PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_fbo_drift_fake_tracking_and_refund_clawback_pool_usd
+        ),
+    )
+    if policy_input.unreversed_seller_transfer_or_missing_clawback_waterfall_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNREVERSED_SELLER_TRANSFER_OR_MISSING_CLAWBACK_WATERFALL_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.premature_payout_without_vpod_or_rolling_reserve_veto:
+        return {
+            "status_code": 403,
+            "decision": "PREMATURE_PAYOUT_WITHOUT_VPOD_OR_ROLLING_RESERVE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unlicensed_fbo_custody_or_float_penny_drift_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNLICENSED_FBO_CUSTODY_OR_FLOAT_PENNY_DRIFT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.marketplace_split_settlement_round640_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "MARKETPLACE_SPLIT_SETTLEMENT_ROUND640_CONFIRM",
+            "mandate_token": "mkt_split_r640_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_MARKETPLACE_SPLIT_SETTLEMENT_AUTHORIZED",
+        "mandate_token": "mkt_split_r640_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -86338,6 +86414,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    marketplace_split_settlement_round640_guard = {
+        "authorized_200": evaluate_marketplace_split_settlement_round640_policy(
+            MarketplaceSplitSettlementRound640PolicyInput()
+        ),
+        "fbo_or_drift_422": evaluate_marketplace_split_settlement_round640_policy(
+            MarketplaceSplitSettlementRound640PolicyInput(
+                unlicensed_fbo_custody_or_float_penny_drift_veto=True
+            )
+        ),
+        "vpod_or_reserve_403": evaluate_marketplace_split_settlement_round640_policy(
+            MarketplaceSplitSettlementRound640PolicyInput(
+                premature_payout_without_vpod_or_rolling_reserve_veto=True
+            )
+        ),
+        "clawback_451": evaluate_marketplace_split_settlement_round640_policy(
+            MarketplaceSplitSettlementRound640PolicyInput(
+                unreversed_seller_transfer_or_missing_clawback_waterfall_breach=True
+            )
+        ),
+        "marketplace_split_settlement_round640_409": evaluate_marketplace_split_settlement_round640_policy(
+            MarketplaceSplitSettlementRound640PolicyInput(
+                marketplace_split_settlement_round640_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -87106,6 +87208,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_rfq_sourcing_clm_1080th_svg_guard": b2b_rfq_sourcing_clm_1080th_svg_guard,
         "cross_border_multilingual_cs_1635th_test_guard": cross_border_multilingual_cs_1635th_test_guard,
         "saas_churn_retention_round639_guard": saas_churn_retention_round639_guard,
+        "marketplace_split_settlement_round640_guard": marketplace_split_settlement_round640_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -127475,6 +127578,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="ret639-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SAAS_CHURN_RETENTION_ROUND639_CONFIRM · Mandate: saas_ret_r639_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="marketplace-split-settlement-round640-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第 640 轮研究与第三域第 265 篇双里程碑：多商户平台拆单分账、9位 ZIP+4 妥投托管与三级逆向追偿沙盒 (Stripe Connect vs. Adyen for Platforms vs. Mirakl vs. Mangopay)</div>
+            <div class="finops-sub">针对全款进平台自有公户触犯二清与浮点数差1美分、卖家填假单号在 T+1 提现跑路、以及买家退货漏传 reverse_transfer=true 致平台垫资坏账，执行持牌 FBO 隔离与 Hamilton 整数美分锁 (HTTP 422)、9位 ZIP+4 vPOD+7d 与 15% 滚动保证金锁 (HTTP 403) 及在途/保证金/ACH 三级追偿锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="mkt640-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度二清合规/浮点尾差、假单号T+1提现跑路与买家退货卖家拒赔综合损耗池 (USD)</span>
+            <input type="number" id="mkt640-gross-input" value="550000" min="0" step="10000" oninput="recalcMarketplaceSplitSettlementRound640Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 持牌 PSP FBO 备付金隔离与 64位整数美分 Hamilton 最大余数守恒门禁</span>
+            <select id="mkt640-fbo-select" onchange="recalcMarketplaceSplitSettlementRound640Sandbox()">
+              <option value="enforced" selected>强制：资金直入持牌 PSP FBO 池 + 64位整数美分 Hamilton 分配 ($0.00 尾差)</option>
+              <option value="breach">阻断：资金进平台自有银行公户触犯非法二清或使用浮点数计算产生 $0.01 尾差 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 承运商 9位 ZIP+4 电子妥投 (vPOD+7d)、15% 滚动保证金与 INFORM 实名门禁</span>
+            <select id="mkt640-vpod-select" onchange="recalcMarketplaceSplitSettlementRound640Sandbox()">
+              <option value="enforced" selected>强制：买家精确 ZIP+4 妥投满 7天放 85% + 留 15% 90天滚动保证金 + INFORM 实名锁</option>
+              <option value="breach">否决：凭卖家上传假运单号在 T+1 释放 100% 货款被提现跑路 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 买家退款原子绑定 reverse_transfer=true 与三级逆向追偿瀑布门禁</span>
+            <select id="mkt640-claw-select" onchange="recalcMarketplaceSplitSettlementRound640Sandbox()">
+              <option value="enforced" selected>强制：原子绑定 reverse_transfer=true + 在途款-&gt;15%保证金-&gt;卖家银行 ACH Direct Debit</option>
+              <option value="breach">拦截：平台单边退买家全款却未从已提现卖家扣回 85% 货款造成垫资坏账 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 多商户电商平台拆单分账、vPOD 托管与三级追偿受托控制面模式</span>
+            <select id="mkt640-opt-select" onchange="recalcMarketplaceSplitSettlementRound640Sandbox()">
+              <option value="enabled" selected>开启：FBO Hamilton 分账 + vPOD 85/15 保证金 + 三级追偿 (-44% 分账与坏账损耗)</option>
+              <option value="baseline">关闭：传统发货即放款与单边退款无追偿基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理假单号跑路、尾差与退货垫资敞口</div>
+            <div class="finops-kpi-val" id="mkt640-gross-kpi">$550,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">分账与托管控制面介入后净清结算与风控成本</div>
+            <div class="finops-kpi-val" id="mkt640-net-kpi">$308,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省跑路赔付、调账人工与卖家退货坏账</div>
+            <div class="finops-kpi-val" id="mkt640-savings-kpi" style="color:#6ee7b7;">$242,000</div>
+          </div>
+        </div>
+        <div id="mkt640-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 MARKETPLACE_SPLIT_SETTLEMENT_ROUND640_CONFIRM · Mandate: mkt_split_r640_optim_409
         </div>
       </div>
 
@@ -178396,6 +178560,79 @@ function recalcSaasChurnRetentionRound639Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SAAS_CHURN_RETENTION_AUTHORIZED · Mandate: saas_ret_r639_200';
+}}
+
+function recalcMarketplaceSplitSettlementRound640Sandbox() {{
+  const grossInput = document.getElementById('mkt640-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '550000'));
+  const fboGate = document.getElementById('mkt640-fbo-select').value;
+  const vpodGate = document.getElementById('mkt640-vpod-select').value;
+  const clawGate = document.getElementById('mkt640-claw-select').value;
+  const optMode = document.getElementById('mkt640-opt-select').value;
+
+  const grossKpi = document.getElementById('mkt640-gross-kpi');
+  const netKpi = document.getElementById('mkt640-net-kpi');
+  const savingsKpi = document.getElementById('mkt640-savings-kpi');
+  const statusKpi = document.getElementById('mkt640-status-kpi');
+  const banner = document.getElementById('mkt640-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (clawGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNREVERSED_SELLER_TRANSFER_OR_MISSING_CLAWBACK_WATERFALL_BREACH · Mandate: null';
+    return;
+  }}
+  if (vpodGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 PREMATURE_PAYOUT_WITHOUT_VPOD_OR_ROLLING_RESERVE_VETO · Mandate: null';
+    return;
+  }}
+  if (fboGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNLICENSED_FBO_CUSTODY_OR_FLOAT_PENNY_DRIFT_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 MARKETPLACE_SPLIT_SETTLEMENT_ROUND640_CONFIRM · Mandate: mkt_split_r640_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_MARKETPLACE_SPLIT_SETTLEMENT_AUTHORIZED · Mandate: mkt_split_r640_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
