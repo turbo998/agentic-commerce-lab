@@ -52990,6 +52990,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_enterprise_b2b_cpq_pocket_margin_r654_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EnterpriseB2bCpqPocketMarginR654PolicyInput,
+            evaluate_enterprise_b2b_cpq_pocket_margin_r654_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_enterprise_b2b_cpq_pocket_margin_r654_policy(
+            EnterpriseB2bCpqPocketMarginR654PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_cpq_r654_200",
+        )
+
+        bom = evaluate_enterprise_b2b_cpq_pocket_margin_r654_policy(
+            EnterpriseB2bCpqPocketMarginR654PolicyInput(
+                cpq_invalid_bom_configuration_or_missing_prereq_veto=True
+            )
+        )
+        self.assertEqual(bom["status_code"], 422)
+        self.assertEqual(
+            bom["decision"],
+            "CPQ_INVALID_BOM_CONFIGURATION_OR_MISSING_PREREQ_VETO",
+        )
+
+        pm = evaluate_enterprise_b2b_cpq_pocket_margin_r654_policy(
+            EnterpriseB2bCpqPocketMarginR654PolicyInput(
+                pocket_margin_below_waterfall_floor_or_rebate_stack_veto=True
+            )
+        )
+        self.assertEqual(pm["status_code"], 403)
+        self.assertEqual(
+            pm["decision"],
+            "POCKET_MARGIN_BELOW_WATERFALL_FLOOR_OR_REBATE_STACK_VETO",
+        )
+
+        ramp = evaluate_enterprise_b2b_cpq_pocket_margin_r654_policy(
+            EnterpriseB2bCpqPocketMarginR654PolicyInput(
+                asc606_fake_ramp_side_letter_or_expired_quote_breach=True
+            )
+        )
+        self.assertEqual(ramp["status_code"], 451)
+        self.assertEqual(
+            ramp["decision"],
+            "ASC606_FAKE_RAMP_SIDE_LETTER_OR_EXPIRED_QUOTE_BREACH",
+        )
+
+        optim = evaluate_enterprise_b2b_cpq_pocket_margin_r654_policy(
+            EnterpriseB2bCpqPocketMarginR654PolicyInput(
+                quarterly_off_invoice_leakage_bom_rework_and_fake_ramp_pool_usd=560000.0,
+                enterprise_b2b_cpq_pocket_margin_r654_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 240800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 319200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "enterprise_b2b_cpq_pocket_margin_r654_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "enterprise-b2b-cpq-pocket-margin-r654-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
