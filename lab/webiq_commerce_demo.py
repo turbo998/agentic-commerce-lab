@@ -60416,6 +60416,82 @@ def evaluate_agent_slm_frontier_cascade_r655_policy(
 
 
 @dataclass(frozen=True)
+class CrossBorderSanctions775thGuidePolicyInput:
+    quarterly_ofac_50pct_fines_eccn_seizures_and_false_pos_pool_usd: float = 540000.0
+    ofac_50pct_aggregate_ubo_sanction_veto: bool = False
+    bis_eccn_unlicensed_export_or_diversion_veto: bool = False
+    unscreened_wms_backlog_or_false_positive_flood_breach: bool = False
+    cross_border_sanctions_775th_guide_ready: bool = False
+
+
+def evaluate_cross_border_sanctions_775th_guide_policy(
+    policy_input: CrossBorderSanctions775thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_ofac_50pct_fines_eccn_seizures_and_false_pos_pool_usd
+        ),
+    )
+    if policy_input.unscreened_wms_backlog_or_false_positive_flood_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNSCREENED_WMS_BACKLOG_OR_FALSE_POSITIVE_FLOOD_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.bis_eccn_unlicensed_export_or_diversion_veto:
+        return {
+            "status_code": 403,
+            "decision": "BIS_ECCN_UNLICENSED_EXPORT_OR_DIVERSION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ofac_50pct_aggregate_ubo_sanction_veto:
+        return {
+            "status_code": 422,
+            "decision": "OFAC_50PCT_AGGREGATE_UBO_SANCTION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cross_border_sanctions_775th_guide_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SANCTIONS_775TH_GUIDE_CONFIRM",
+            "mandate_token": "sanct_ubo_775_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SANCTIONS_EXPORT_CONTROL_AUTHORIZED",
+        "mandate_token": "sanct_ubo_775_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -87970,6 +88046,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    cross_border_sanctions_775th_guide_guard = {
+        "authorized_200": evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput()
+        ),
+        "ubo_50pct_422": evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput(
+                ofac_50pct_aggregate_ubo_sanction_veto=True
+            )
+        ),
+        "eccn_or_diversion_403": evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput(
+                bis_eccn_unlicensed_export_or_diversion_veto=True
+            )
+        ),
+        "wms_or_lei_451": evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput(
+                unscreened_wms_backlog_or_false_positive_flood_breach=True
+            )
+        ),
+        "cross_border_sanctions_775th_guide_409": evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput(
+                cross_border_sanctions_775th_guide_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -88754,6 +88856,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "omnichannel_dom_bopis_1650th_test_guard": omnichannel_dom_bopis_1650th_test_guard,
         "enterprise_b2b_cpq_pocket_margin_r654_guard": enterprise_b2b_cpq_pocket_margin_r654_guard,
         "agent_slm_frontier_cascade_r655_guard": agent_slm_frontier_cascade_r655_guard,
+        "cross_border_sanctions_775th_guide_guard": cross_border_sanctions_775th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -130099,6 +130202,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="slm655-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SLM_CASCADE_75TH_P5_R655_CONFIRM · Mandate: slm_casc_r655_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="cross-border-sanctions-775th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 775 篇双语决策指南重大里程碑：跨境商业与企业采购全球制裁筛查 (OFAC/EU)、50% 受益所有人股权穿透 (UBO) 与 EAR ECCN 出口管制沙盒 (Sayari/Dow Jones vs. World-Check/Orbis vs. SAP GTS vs. Descartes)</div>
+            <div class="finops-sub">针对仅查表面公司名称漏过两名 SDN 寡头 30%+25% 合计控股壳公司、受控 ECCN 芯片/加密软件发往中转国空壳货代仓、以及纯姓名模糊匹配造成 92% 假阳性误报与预售单出库前未重筛，执行 OFAC 50% UBO 图穿透锁 (HTTP 422)、ECCN 管制矩阵与 EUC 锁 (HTTP 403) 及 20位 LEI/DOB 消歧与 WMS 出库重筛锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="sanc775-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度漏查 OFAC 50% 控股罚金冻结、ECCN 转口扣关与同名假阳性误报审核损耗池 (USD)</span>
+            <input type="number" id="sanc775-gross-input" value="540000" min="0" step="10000" oninput="recalcCrossBorderSanctions775thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. OFAC 50% Rule 多跳合计受益所有人 (UBO) 股权图谱穿透门禁</span>
+            <select id="sanc775-ubo-select" onchange="recalcCrossBorderSanctions775thGuideSandbox()">
+              <option value="enforced" selected>强制：Sayari/Orbis 递归穿透多层母公司，拦截单一或合计 SDN 持股 &gt;=50.0% 实体</option>
+              <option value="breach">阻断：只查表面公司名放行两名 SDN 合计持股 55% 的未列名子公司遭重罚 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. BIS EAR ECCN 两用物项管制矩阵、转口货代红旗与 BIS-711 EUC 门禁</span>
+            <select id="sanc775-eccn-select" onchange="recalcCrossBorderSanctions775thGuideSandbox()">
+              <option value="enforced" selected>强制：核验 (ECCN, 目的国, Entity List, ENC豁免) 四元组 + 签署数字 BIS-711 EUC</option>
+              <option value="breach">否决：无证出口 5A002/3A090 受控软硬件或发往高危中转空壳货代仓 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 20位 LEI/税号/DOB 二阶消歧 (-92% 误报) 与 WMS 出库前 Delta 二次重筛门禁</span>
+            <select id="sanc775-wms-select" onchange="recalcCrossBorderSanctions775thGuideSandbox()">
+              <option value="enforced" selected>强制：LEI/DOB 二阶消歧削减 92% 同名误报 + WMS 打印面单前二次重筛最新制裁名单</option>
+              <option value="breach">拦截：预售积压单出库前未重筛新拉黑买家或纯名字匹配每天误拦 8,000 单 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 全球制裁筛查、OFAC 50% 股权穿透与 ECCN 出口管制受托控制面模式</span>
+            <select id="sanc775-opt-select" onchange="recalcCrossBorderSanctions775thGuideSandbox()">
+              <option value="enabled" selected>开启：50% UBO 图穿透 + ECCN 矩阵 + LEI 消歧与 WMS 重筛 (-44% 合规与误拒损耗)</option>
+              <option value="baseline">关闭：传统纯名字正则匹配与静态单次筛查基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 50% 壳公司冻结、ECCN 扣关与误报敞口</div>
+            <div class="finops-kpi-val" id="sanc775-gross-kpi">$540,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">贸易合规与股权穿透控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="sanc775-net-kpi">$302,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省制裁罚金冻结、扣关滞港与同名误拒流失</div>
+            <div class="finops-kpi-val" id="sanc775-savings-kpi" style="color:#6ee7b7;">$237,600</div>
+          </div>
+        </div>
+        <div id="sanc775-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SANCTIONS_775TH_GUIDE_CONFIRM · Mandate: sanct_ubo_775_optim_409
         </div>
       </div>
 
@@ -182188,6 +182352,79 @@ function recalcAgentSlmFrontierCascadeR655Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SLM_FRONTIER_CASCADE_AUTHORIZED · Mandate: slm_casc_r655_200';
+}}
+
+function recalcCrossBorderSanctions775thGuideSandbox() {{
+  const grossInput = document.getElementById('sanc775-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '540000'));
+  const uboGate = document.getElementById('sanc775-ubo-select').value;
+  const eccnGate = document.getElementById('sanc775-eccn-select').value;
+  const wmsGate = document.getElementById('sanc775-wms-select').value;
+  const optMode = document.getElementById('sanc775-opt-select').value;
+
+  const grossKpi = document.getElementById('sanc775-gross-kpi');
+  const netKpi = document.getElementById('sanc775-net-kpi');
+  const savingsKpi = document.getElementById('sanc775-savings-kpi');
+  const statusKpi = document.getElementById('sanc775-status-kpi');
+  const banner = document.getElementById('sanc775-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (wmsGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNSCREENED_WMS_BACKLOG_OR_FALSE_POSITIVE_FLOOD_BREACH · Mandate: null';
+    return;
+  }}
+  if (eccnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 BIS_ECCN_UNLICENSED_EXPORT_OR_DIVERSION_VETO · Mandate: null';
+    return;
+  }}
+  if (uboGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 OFAC_50PCT_AGGREGATE_UBO_SANCTION_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SANCTIONS_775TH_GUIDE_CONFIRM · Mandate: sanct_ubo_775_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SANCTIONS_EXPORT_CONTROL_AUTHORIZED · Mandate: sanct_ubo_775_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

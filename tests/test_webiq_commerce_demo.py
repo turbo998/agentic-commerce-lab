@@ -53132,6 +53132,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_sanctions_775th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderSanctions775thGuidePolicyInput,
+            evaluate_cross_border_sanctions_775th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "sanct_ubo_775_200",
+        )
+
+        ubo = evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput(
+                ofac_50pct_aggregate_ubo_sanction_veto=True
+            )
+        )
+        self.assertEqual(ubo["status_code"], 422)
+        self.assertEqual(
+            ubo["decision"],
+            "OFAC_50PCT_AGGREGATE_UBO_SANCTION_VETO",
+        )
+
+        eccn = evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput(
+                bis_eccn_unlicensed_export_or_diversion_veto=True
+            )
+        )
+        self.assertEqual(eccn["status_code"], 403)
+        self.assertEqual(
+            eccn["decision"],
+            "BIS_ECCN_UNLICENSED_EXPORT_OR_DIVERSION_VETO",
+        )
+
+        wms = evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput(
+                unscreened_wms_backlog_or_false_positive_flood_breach=True
+            )
+        )
+        self.assertEqual(wms["status_code"], 451)
+        self.assertEqual(
+            wms["decision"],
+            "UNSCREENED_WMS_BACKLOG_OR_FALSE_POSITIVE_FLOOD_BREACH",
+        )
+
+        optim = evaluate_cross_border_sanctions_775th_guide_policy(
+            CrossBorderSanctions775thGuidePolicyInput(
+                quarterly_ofac_50pct_fines_eccn_seizures_and_false_pos_pool_usd=540000.0,
+                cross_border_sanctions_775th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 237600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "cross_border_sanctions_775th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-sanctions-775th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
