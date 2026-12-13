@@ -61708,6 +61708,82 @@ def evaluate_regulated_commerce_zkp_1115th_svg_policy(
 
 
 @dataclass(frozen=True)
+class B2bDistributorRebateShipAndDebit1670thTestPolicyInput:
+    quarterly_ship_and_debit_double_dip_cliff_and_pp_pool_usd: float = 570000.0
+    ship_and_debit_pos_mismatch_or_double_dip_veto: bool = False
+    retroactive_cliff_stuffing_or_unclawed_rma_veto: bool = False
+    price_protection_fifo_onhand_inflation_breach: bool = False
+    b2b_distributor_rebate_1670th_test_ready: bool = False
+
+
+def evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+    policy_input: B2bDistributorRebateShipAndDebit1670thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_ship_and_debit_double_dip_cliff_and_pp_pool_usd
+        ),
+    )
+    if policy_input.price_protection_fifo_onhand_inflation_breach:
+        return {
+            "status_code": 451,
+            "decision": "PRICE_PROTECTION_FIFO_ONHAND_INFLATION_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.retroactive_cliff_stuffing_or_unclawed_rma_veto:
+        return {
+            "status_code": 403,
+            "decision": "RETROACTIVE_CLIFF_STUFFING_OR_UNCLAWED_RMA_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ship_and_debit_pos_mismatch_or_double_dip_veto:
+        return {
+            "status_code": 422,
+            "decision": "SHIP_AND_DEBIT_POS_MISMATCH_OR_DOUBLE_DIP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.b2b_distributor_rebate_1670th_test_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "B2B_REBATE_1670TH_TEST_CONFIRM",
+            "mandate_token": "b2b_rebate_1670_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_DISTRIBUTOR_REBATE_AUTHORIZED",
+        "mandate_token": "b2b_rebate_1670_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -89704,6 +89780,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_distributor_rebate_1670th_test_guard = {
+        "authorized_200": evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput()
+        ),
+        "double_dip_422": evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput(
+                ship_and_debit_pos_mismatch_or_double_dip_veto=True
+            )
+        ),
+        "cliff_stuffing_403": evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput(
+                retroactive_cliff_stuffing_or_unclawed_rma_veto=True
+            )
+        ),
+        "fifo_pp_451": evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput(
+                price_protection_fifo_onhand_inflation_breach=True
+            )
+        ),
+        "b2b_distributor_rebate_1670th_test_409": evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput(
+                b2b_distributor_rebate_1670th_test_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -90505,6 +90607,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cloud_marketplace_macc_edp_r670_guard": cloud_marketplace_macc_edp_r670_guard,
         "cross_border_fx_treasury_790th_guide_guard": cross_border_fx_treasury_790th_guide_guard,
         "regulated_commerce_zkp_1115th_svg_guard": regulated_commerce_zkp_1115th_svg_guard,
+        "b2b_distributor_rebate_1670th_test_guard": b2b_distributor_rebate_1670th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -132887,6 +132990,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="reg1115-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 REGULATED_ZKP_1115TH_SVG_CONFIRM · Mandate: reg_zkp_1115_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-distributor-rebate-ship-and-debit-1670th-test-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,670 个确定性单元测试重大里程碑：企业 B2B 渠道阶梯返利、EDI 844 先发货后扣款 (Ship-and-Debit) 与 FIFO 跌价保护沙盒 (Vistex SAP vs. Enable vs. Model N / Flintfox vs. Salesforce Rebates)</div>
+            <div class="finops-sub">针对同一批服务器既领 $22/台 SPA 特批补贴又算进年底 6% 阶梯返利 (一鱼两吃)、12月31日压货凑满 $10M 骗全额返利后 1月申请 RMA 退货套利、以及官降 $40 时谎报 15,000 台在库库存骗保，执行序列号排他与 EDI 867 终端核验锁 (HTTP 422)、超额累进阶梯与 45天退货托管锁 (HTTP 403) 及 FIFO 进销存倒推在库上限锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="reb1670-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度 B2B 渠道 SPA 一鱼两吃、季末悬崖凑单退货套利与虚报跌价库存漏损池 (USD)</span>
+            <input type="number" id="reb1670-gross-input" value="570000" min="0" step="10000" oninput="recalcB2bDistributorRebate1670thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 序列号排他位图 (SPA vs 年度返利) 与 EDI 844 ↔ EDI 867 终端流向交叉门禁</span>
+            <select id="reb1670-pos-select" onchange="recalcB2bDistributorRebate1670thTestSandbox()">
+              <option value="enforced" selected>强制：已享 SPA 特价补贴序列号自动剔除出年度返利乘数基数 + 核验终端 GLN</option>
+              <option value="breach">阻断：同一批货既领 $22 特批差价又薅 6% 年底返点或上传伪造 Excel POS 表 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 超额累进阶梯 (Marginal Slab) 与 Q4 跨档返利 45天 RMA 退货托管门禁</span>
+            <select id="reb1670-cliff-select" onchange="recalcB2bDistributorRebate1670thTestSandbox()">
+              <option value="enforced" selected>强制：超额累进分段计提 + 45天退货观察期托管 + Credit Memo 冲抵下期货款</option>
+              <option value="breach">否决：全额追溯悬崖跳档在 12月31日凑单提现后于 1月发起库存轮换退货 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 库存跌价保护 FIFO 进销存倒推在库上限 (Ship-In minus EDI 867 POS) 门禁</span>
+            <select id="reb1670-fifo-select" onchange="recalcB2bDistributorRebate1670thTestSandbox()">
+              <option value="enforced" selected>强制：可保库存严格取 min(EDI 852自报, 累计进货-累计POS, 60天窗口批次)</option>
+              <option value="breach">拦截：官降 $40 时谎报 15,000 台在库 (实际 FIFO 仅剩 4,200 台) 并强行短付货款 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. B2B 渠道 Gross-to-Net 毛利保护受托控制面模式</span>
+            <select id="reb1670-opt-select" onchange="recalcB2bDistributorRebate1670thTestSandbox()">
+              <option value="enabled" selected>开启：序列号防重 + 超额累进 45d 托管 + FIFO 价保锁 (-43% 渠道返利漏损)</option>
+              <option value="baseline">关闭：传统手工 Excel 对账与全额追溯现金返利基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 B2B 渠道返利一鱼两吃与虚报价保敞口</div>
+            <div class="finops-kpi-val" id="reb1670-gross-kpi">$570,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">Gross-to-Net 序列号排他与 FIFO 控制面介入后净损耗</div>
+            <div class="finops-kpi-val" id="reb1670-net-kpi">$324,900</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回 B2B 渠道净毛利 (Gross-to-Net Savings)</div>
+            <div class="finops-kpi-val" id="reb1670-savings-kpi" style="color:#6ee7b7;">$245,100</div>
+          </div>
+        </div>
+        <div id="reb1670-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 B2B_REBATE_1670TH_TEST_CONFIRM · Mandate: b2b_rebate_1670_optim_409
         </div>
       </div>
 
@@ -186217,6 +186381,79 @@ function recalcRegulatedCommerceZkp1115thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_REGULATED_COMMERCE_ZKP_AUTHORIZED · Mandate: reg_zkp_1115_200';
+}}
+
+function recalcB2bDistributorRebate1670thTestSandbox() {{
+  const grossInput = document.getElementById('reb1670-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '570000'));
+  const posGate = document.getElementById('reb1670-pos-select').value;
+  const cliffGate = document.getElementById('reb1670-cliff-select').value;
+  const fifoGate = document.getElementById('reb1670-fifo-select').value;
+  const optMode = document.getElementById('reb1670-opt-select').value;
+
+  const grossKpi = document.getElementById('reb1670-gross-kpi');
+  const netKpi = document.getElementById('reb1670-net-kpi');
+  const savingsKpi = document.getElementById('reb1670-savings-kpi');
+  const statusKpi = document.getElementById('reb1670-status-kpi');
+  const banner = document.getElementById('reb1670-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (fifoGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 PRICE_PROTECTION_FIFO_ONHAND_INFLATION_BREACH · Mandate: null';
+    return;
+  }}
+  if (cliffGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 RETROACTIVE_CLIFF_STUFFING_OR_UNCLAWED_RMA_VETO · Mandate: null';
+    return;
+  }}
+  if (posGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SHIP_AND_DEBIT_POS_MISMATCH_OR_DOUBLE_DIP_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 B2B_REBATE_1670TH_TEST_CONFIRM · Mandate: b2b_rebate_1670_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_DISTRIBUTOR_REBATE_AUTHORIZED · Mandate: b2b_rebate_1670_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

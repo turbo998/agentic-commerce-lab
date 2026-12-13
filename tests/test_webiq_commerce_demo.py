@@ -54339,6 +54339,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_distributor_rebate_ship_and_debit_1670th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput,
+            evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_rebate_1670_200",
+        )
+
+        ddip = evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput(
+                ship_and_debit_pos_mismatch_or_double_dip_veto=True
+            )
+        )
+        self.assertEqual(ddip["status_code"], 422)
+        self.assertEqual(
+            ddip["decision"],
+            "SHIP_AND_DEBIT_POS_MISMATCH_OR_DOUBLE_DIP_VETO",
+        )
+
+        cliff = evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput(
+                retroactive_cliff_stuffing_or_unclawed_rma_veto=True
+            )
+        )
+        self.assertEqual(cliff["status_code"], 403)
+        self.assertEqual(
+            cliff["decision"],
+            "RETROACTIVE_CLIFF_STUFFING_OR_UNCLAWED_RMA_VETO",
+        )
+
+        fifo = evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput(
+                price_protection_fifo_onhand_inflation_breach=True
+            )
+        )
+        self.assertEqual(fifo["status_code"], 451)
+        self.assertEqual(
+            fifo["decision"],
+            "PRICE_PROTECTION_FIFO_ONHAND_INFLATION_BREACH",
+        )
+
+        optim = evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
+            B2bDistributorRebateShipAndDebit1670thTestPolicyInput(
+                quarterly_ship_and_debit_double_dip_cliff_and_pp_pool_usd=570000.0,
+                b2b_distributor_rebate_1670th_test_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 245100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 324900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "b2b_distributor_rebate_1670th_test_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-distributor-rebate-ship-and-debit-1670th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

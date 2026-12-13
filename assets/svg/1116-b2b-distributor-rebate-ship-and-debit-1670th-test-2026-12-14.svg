@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1116" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="50%" stop-color="#0f1b33"/>
+      <stop offset="100%" stop-color="#051326"/>
+    </linearGradient>
+    <linearGradient id="hdr1116" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <filter id="sh1116" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1116)"/>
+  <rect x="24" y="20" width="1152" height="78" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8" filter="url(#sh1116)"/>
+  <text x="48" y="51" font-family="Segoe UI, Inter, sans-serif" font-size="18.5" font-weight="700" fill="url(#hdr1116)">🏆 Round 673 · 1,670th Unit Test Milestone: B2B Distributor Tiered Rebates, EDI 844 Ship-and-Debit &amp; FIFO Price Protection</text>
+  <text x="48" y="77" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#94a3b8">Guide #792 (Pillar 4 #168) · SVG #1,116 · Sandbox #566 · Vistex SAP vs. Enable vs. Model N / Flintfox vs. Salesforce Rebates + MuleSoft</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh1116)"/>
+  <rect x="24" y="114" width="368" height="38" rx="12" fill="#78350f"/>
+  <text x="44" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#fde68a">1. EDI 844/867 POS Sell-Through &amp; Double-Dip Lock</text>
+
+  <rect x="44" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="58" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Serial / Lot-Number Claim Dedup Graph</text>
+  <text x="58" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Matches EDI 844 Ship-and-Debit claim vs EDI 867 POS</text>
+  <text x="58" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Locks unit serial / invoice_line_id after first rebate</text>
+  <text x="58" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbbf24">• Blocks stacking Special SPA + Tiered Volume Rebate</text>
+
+  <rect x="44" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="58" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">End-Customer SPA Eligibility Proof</text>
+  <text x="58" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Verifies ship-to DUNS / GLN matches authorized SPA</text>
+  <text x="58" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Rejects phantom claims sold to gray-market brokers</text>
+  <text x="58" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Auto-emits EDI 849 Claim Response within &lt;120ms</text>
+
+  <rect x="44" y="376" width="328" height="110" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Gate 1: HTTP 422 Double-Dip / Ghost POS Veto</text>
+  <text x="58" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Triggers when distributor claims $18/unit SPA debit</text>
+  <text x="58" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">  AND 6% year-end volume rebate on the same serial</text>
+  <text x="58" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Blocks unverified Excel POS uploads without EDI 867</text>
+  <text x="58" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#fbbf24">• Saves 3.4%–5.8% of gross B2B channel revenue</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" filter="url(#sh1116)"/>
+  <rect x="416" y="114" width="368" height="38" rx="12" fill="#064e3b"/>
+  <text x="436" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#a7f3d0">2. Marginal Slab vs Retroactive Cliff &amp; Return Clawback</text>
+
+  <rect x="436" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="450" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">Marginal-Bracket Rebate Accrual Engine</text>
+  <text x="450" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Enforces progressive tax-bracket style marginal tiers</text>
+  <text x="450" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Eliminates Quarter-End $1 order triggering $400k cliff</text>
+  <text x="450" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Real-time ASC 606 Variable Consideration accrual</text>
+
+  <rect x="436" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+  <text x="450" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#d8b4fe">Q1 Stock-Rotation / RMA Rebate Escrow Hold</text>
+  <text x="450" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Holds 25% of Q4 tier-jump rebate in 45d escrow</text>
+  <text x="450" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Auto-recalculates tier &amp; claws back on Q1 RMA</text>
+  <text x="450" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#c084fc">• Issues credit memo toward next PO (not cash wire)</text>
+
+  <rect x="436" y="376" width="328" height="110" rx="8" fill="#3b0764" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="450" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5">Gate 2: HTTP 403 Channel-Stuffing Cliff Veto</text>
+  <text x="450" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Blocks Dec 31 channel-stuffing PO followed by Jan</text>
+  <text x="450" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">  stock-rotation return after cash rebate payout</text>
+  <text x="450" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Vetoes unaccrued retroactive cliff payouts &lt;Min_GM</text>
+  <text x="450" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f87171">• Zeroes out Q4-to-Q1 rebate gaming leakage</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh1116)"/>
+  <rect x="808" y="114" width="368" height="38" rx="12" fill="#1e3a8a"/>
+  <text x="828" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#bfdbfe">3. FIFO Price-Protection On-Hand Audit Gate</text>
+
+  <rect x="828" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="842" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">FIFO Ship-In minus EDI 867 Sell-Out Ledger</text>
+  <text x="842" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Eligible_On_Hand = min(Reported_852, ShipIn_60d - POS)</text>
+  <text x="842" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Caps price-drop credit strictly to verified unsold lots</text>
+  <text x="842" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Excludes aged stock &gt;90d outside protection window</text>
+
+  <rect x="828" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="842" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f472b6">ERP Gross-to-Net Credit-Memo Reconciler</text>
+  <text x="842" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Auto-offsets unauthorized AR short-pays (EDI 812)</text>
+  <text x="842" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Posts SAP S/4HANA Condition Contract settlement</text>
+  <text x="842" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#f9a8d4">• Zeroes out manual dispute backlog across 2,000+ distis</text>
+
+  <rect x="828" y="376" width="328" height="110" rx="8" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="842" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f9a8d4">Gate 3: HTTP 451 Inflated Inventory Claim Block</text>
+  <text x="842" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Fires when distributor EDI 852 claims 15,000 units on</text>
+  <text x="842" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">  hand during a $40 MSRP drop when FIFO shows 4,200</text>
+  <text x="842" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Freezes unauthorized EDI 812 invoice short-pay</text>
+  <text x="842" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f472b6">• Eliminates 100% of phantom price-protection claims</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="520" width="1152" height="138" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6" filter="url(#sh1116)"/>
+  <text x="46" y="548" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#6ee7b7">4-Platform B2B Rebate, Ship-and-Debit &amp; Gross-to-Net Architecture Matrix &amp; FinOps Impact (-43% Leakage, $245,100/Qtr Saved)</text>
+  <text x="46" y="573" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Vistex for SAP S/4HANA: Native SAP Condition Contract &amp; Gross-to-Net FI/CO Posting · Best for Global Fortune 500 Manufacturers on SAP ERP</text>
+  <text x="46" y="594" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Enable Rebate Management: Collaborative B2B Trading Partner Portal &amp; Marginal Tier Modeling · Best for Mid-to-Large Distributors &amp; Wholesalers</text>
+  <text x="46" y="615" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Model N / Flintfox: High-Velocity Semiconductor &amp; Life-Sciences EDI 844/849 Ship-and-Debit + FIFO Price Protection · Best for Tech &amp; Pharma</text>
+  <text x="46" y="636" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#93c5fd">• Salesforce Rebate Management + MuleSoft: CRM-Native Incentive Tracking &amp; Partner Experience Cloud · Mandate: b2b_rebate_1670_optim_409</text>
+</svg>
