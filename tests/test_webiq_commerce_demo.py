@@ -52067,6 +52067,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_chargeback_760th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceChargeback760thGuidePolicyInput,
+            evaluate_ecommerce_chargeback_760th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cb_ce30_760_200",
+        )
+
+        oms = evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput(
+                unlocked_oms_200pct_double_refund_veto=True
+            )
+        )
+        self.assertEqual(oms["status_code"], 422)
+        self.assertEqual(
+            oms["decision"],
+            "UNLOCKED_OMS_200PCT_DOUBLE_REFUND_VETO",
+        )
+
+        ce30 = evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput(
+                unverified_prose_pdf_without_ce30_footprint_veto=True
+            )
+        )
+        self.assertEqual(ce30["status_code"], 403)
+        self.assertEqual(
+            ce30["decision"],
+            "UNVERIFIED_PROSE_PDF_WITHOUT_CE30_FOOTPRINT_VETO",
+        )
+
+        vamp = evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput(
+                negative_ev_dispute_fight_or_vamp_70bps_breach=True
+            )
+        )
+        self.assertEqual(vamp["status_code"], 451)
+        self.assertEqual(
+            vamp["decision"],
+            "NEGATIVE_EV_DISPUTE_FIGHT_OR_VAMP_70BPS_BREACH",
+        )
+
+        optim = evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput(
+                quarterly_double_refund_friendly_fraud_and_vamp_fee_pool_usd=500000.0,
+                ecommerce_chargeback_760th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 220000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "ecommerce_chargeback_760th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-chargeback-760th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

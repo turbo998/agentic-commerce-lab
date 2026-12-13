@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`759` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`760` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (265 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (162 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (73 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (95 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (96 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -722,7 +722,7 @@
 | 73 | **Subscription SaaS Customer Renewal Retention (`Churn Deflection`), `Causal Uplift` Offer Orchestration, US `FTC Click-to-Cancel` Symmetry & `Smart Dunning` Recovery Playbook (`Chargebee Retention + Stripe Billing` vs. `Churnkey / ProsperStack + Recurly` vs. `Gainsight CS + Zuora` vs. `Salesforce Agentforce Revenue + Butter` · Round 639), 4-Quadrant `Causal Uplift` (`100%` Outbound Silence on `Sleeping Dogs`) + `60d Pause-First` & `365-Day` Save-Coupon Mutex, `FTC 16 CFR Part 464` `<=2-Click / 1-Modal` Symmetry & `T-5d Visa VAU / MC ABU` Sync + `0` Hard Retries + `7-Day` Silent Payday Dunning (`41.2%` Recovery, `-44%` Bleed) FAQ** | [English](saas-churn-retention-causal-uplift-round639-faq.en.md) · [中文](saas-churn-retention-causal-uplift-round639-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (95 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (96 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -823,6 +823,7 @@
 | 93 | **🏆 Round 625 Major Milestone: E-Commerce & Financial Chargeback Representment, `Visa Compelling Evidence 3.0 (CE 3.0)` Historical Footprint Compiler, `Verifi RDR / Mastercard Ethoca` Deflection & `Visa VAMP 0.70%` Governance Playbook (`Chargeflow / Justt` vs. `Signifyd / Riskified` vs. `Stripe Radar + Verifi RDR` vs. `Adyen RevenueProtect + Ethoca` · 🏆 Round 625 Major Milestone!), `<100ms` `Dispute ↔ OMS` Refund Mutex Locks (`0` `200%` Double Refunds) + In-Transit Carrier Intercepts, Structured `120–365d` 2-Order `2-of-4` (`IP/Device_ID` Mandatory) `Visa CE 3.0` Compilers (`86.4%` Win Rate) & `Net-EV >= $10` Floors + `Visa VAMP 0.70% (70 bps)` Dynamic `RDR` Relief Valves (`-44%` Bleed) FAQ** | [English](ecommerce-chargeback-visa-ce30-rdr-round625-faq.en.md) · [中文](ecommerce-chargeback-visa-ce30-rdr-round625-faq.md) |
 | 94 | **🏆 1,625th Deterministic Unit Test Milestone: Cross-Border E-Commerce & Global SaaS Merchant of Record (`MoR`: `Global-e / Zonos` & `Paddle / FastSpring`) vs. Direct Seller of Record (`SoR`: `Stripe / Adyen + Avalara / Anrok`) Hybrid Routing, `Guaranteed DDP` Landed-Cost Locks, `Like-for-Like vIBAN` Netting & Table-Driven `ISO 4217` Zero-Decimal (`JPY / KRW`) Protection Playbook (🏆 1,625th Unit Test Major Milestone!), `10-Digit HTSUS/TARIC + True CoO` `Guaranteed DDP` Locks (`0%` `DDU` Refusal) + Post-Discount Net `EU IOSS H7` Valuation (`<=€150`), Table-Driven `ISO 4217 (10^0/10^2/10^3)` Scaling + `±5%` USD Fuse (`0` `100x JPY` Bug) + `Like-for-Like vIBAN` Netting & Hybrid `Core >=$2.5M -> Local SoR (~2.2%)` vs. `180-Country Tail -> MoR` Routing (`-44%` Bleed) FAQ** | [English](cross-border-mor-vs-sor-ddp-fx-1625th-test-faq.en.md) · [中文](cross-border-mor-vs-sor-ddp-fx-1625th-test-faq.md) |
 | 95 | **🏆 1,635th Deterministic Unit Test & 95th Pillar-6 Guide Dual Milestone: Cross-Border E-Commerce Multilingual AI Customer Support, Pre-Shipment `3PL WMS Pick-Lock`, Anti-`FTID` Scale-Weight Forensics & Customs `Duty Drawback` Automation Playbook (`Gorgias AI + Loop Returns` vs. `Zendesk AI + Narvar` vs. `Salesforce Agentforce Service + Global-e` vs. `Intercom Fin + Happy Returns` · 🏆 1,635th Unit Test & 95th Pillar-6 Guide Dual Major Milestone!), Synchronous `3PL WMS_CANCELED_CONFIRMED` Pre-Cancel Handshake + `IN_TRANSIT` Cash-Refund Freezes (`0` Double-Ship Losses), Carrier Sort-Hub Scale Weight (`±10% BOM`) + `9-Digit ZIP+4` Routing Locks + `Keep-It` Caps (`<=$35 && <=1/yr`) & Outbound `CBP 7501 / EU MRN` `0% RGR` Re-Import + `99% Duty Drawback` + Dual-Ledger `+15% Bonus` Isolation (`-44%` Bleed) FAQ** | [English](cross-border-multilingual-cs-rma-1635th-test-faq.en.md) · [中文](cross-border-multilingual-cs-rma-1635th-test-faq.md) |
+| 96 | **🏆 760th Bilingual SA Decision Guide Major Milestone: E-Commerce & Financial Payment Chargeback Representment, `Visa Compelling Evidence 3.0 (CE 3.0)` Historical Footprint Compiler, `Verifi RDR / Mastercard Ethoca` Deflection & `Visa VAMP 0.70%` Governance Playbook (`Chargeflow / Justt` vs. `Signifyd / Riskified` vs. `Stripe Radar + Verifi RDR` vs. `Adyen RevenueProtect + Ethoca` · 🏆 760th Bilingual SA Decision Guide Major Milestone!), `<100ms` `Dispute ↔ OMS` Refund Mutex Locks (`0` `200%` Double Refunds) + In-Transit Carrier Intercepts, Structured `120–365d` 2-Order `2-of-4` (`IP/Device_ID` Mandatory) `Visa CE 3.0` Compilers (`86.4%` Win Rate) & `Net-EV >= $10` Floors + `Visa VAMP 0.70% (70 bps)` Dynamic `RDR` Relief Valves (`-44%` Bleed) FAQ** | [English](ecommerce-chargeback-visa-ce30-rdr-760th-guide-faq.en.md) · [中文](ecommerce-chargeback-visa-ce30-rdr-760th-guide-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)

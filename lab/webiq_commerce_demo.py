@@ -59276,6 +59276,82 @@ def evaluate_marketplace_split_settlement_round640_policy(
 
 
 @dataclass(frozen=True)
+class EcommerceChargeback760thGuidePolicyInput:
+    quarterly_double_refund_friendly_fraud_and_vamp_fee_pool_usd: float = 500000.0
+    unlocked_oms_200pct_double_refund_veto: bool = False
+    unverified_prose_pdf_without_ce30_footprint_veto: bool = False
+    negative_ev_dispute_fight_or_vamp_70bps_breach: bool = False
+    ecommerce_chargeback_760th_guide_ready: bool = False
+
+
+def evaluate_ecommerce_chargeback_760th_guide_policy(
+    policy_input: EcommerceChargeback760thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_double_refund_friendly_fraud_and_vamp_fee_pool_usd
+        ),
+    )
+    if policy_input.negative_ev_dispute_fight_or_vamp_70bps_breach:
+        return {
+            "status_code": 451,
+            "decision": "NEGATIVE_EV_DISPUTE_FIGHT_OR_VAMP_70BPS_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unverified_prose_pdf_without_ce30_footprint_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNVERIFIED_PROSE_PDF_WITHOUT_CE30_FOOTPRINT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unlocked_oms_200pct_double_refund_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNLOCKED_OMS_200PCT_DOUBLE_REFUND_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ecommerce_chargeback_760th_guide_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ECOMMERCE_CHARGEBACK_760TH_GUIDE_CONFIRM",
+            "mandate_token": "cb_ce30_760_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_ECOMMERCE_CHARGEBACK_CE30_AUTHORIZED",
+        "mandate_token": "cb_ce30_760_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -86440,6 +86516,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ecommerce_chargeback_760th_guide_guard = {
+        "authorized_200": evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput()
+        ),
+        "double_refund_422": evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput(
+                unlocked_oms_200pct_double_refund_veto=True
+            )
+        ),
+        "ce30_missing_403": evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput(
+                unverified_prose_pdf_without_ce30_footprint_veto=True
+            )
+        ),
+        "net_ev_or_vamp_451": evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput(
+                negative_ev_dispute_fight_or_vamp_70bps_breach=True
+            )
+        ),
+        "ecommerce_chargeback_760th_guide_409": evaluate_ecommerce_chargeback_760th_guide_policy(
+            EcommerceChargeback760thGuidePolicyInput(
+                ecommerce_chargeback_760th_guide_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -87209,6 +87311,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_multilingual_cs_1635th_test_guard": cross_border_multilingual_cs_1635th_test_guard,
         "saas_churn_retention_round639_guard": saas_churn_retention_round639_guard,
         "marketplace_split_settlement_round640_guard": marketplace_split_settlement_round640_guard,
+        "ecommerce_chargeback_760th_guide_guard": ecommerce_chargeback_760th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -127639,6 +127742,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="mkt640-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 MARKETPLACE_SPLIT_SETTLEMENT_ROUND640_CONFIRM · Mandate: mkt_split_r640_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ecommerce-chargeback-760th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 760 篇双语决策指南里程碑：智能拒付抗辩、Visa CE 3.0 历史双单取证与 VAMP 0.70% 保护沙盒 (Chargeflow / Justt vs. Signifyd vs. Stripe Radar + RDR vs. Adyen + Ethoca)</div>
+            <div class="finops-sub">针对银行拒付与客服退款双通道套走 200% 資金、散文 PDF 应对 Visa 10.4 熟人恶退 83% 败诉、以及小额单硬打倒赔 $15 讼费打穿 VAMP 0.70% 红线，执行 &lt;100ms OMS 退款归零锁 (HTTP 422)、120-365天双单 2-of-4 CE 3.0 编译器锁 (HTTP 403) 及 Net-EV &gt;=$10 与 RDR 动态泄洪锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="cb760-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度银行+客服 200% 双倍退款、Visa 10.4 熟人恶退败诉与负收益抗辩费综合损耗池 (USD)</span>
+            <input type="number" id="cb760-gross-input" value="500000" min="0" step="10000" oninput="recalcEcommerceChargeback760thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 拒付告警 &lt;100ms 同步锁死商城 OMS 退款余额与在途包裹召回门禁</span>
+            <select id="cb760-oms-select" onchange="recalcEcommerceChargeback760thGuideSandbox()">
+              <option value="enforced" selected>强制：&lt;100ms 同步将 OMS 可退余额置为 $0.00 + 自动触发在途快递拦截召回</option>
+              <option value="breach">阻断：拒付未锁死客服退款权限，被买家在银行和客服两边同时拿走 200% 退款 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 结构化 Visa CE 3.0 历史双单 (120-365d) 2-of-4 (必含 IP/Device) 取证门禁</span>
+            <select id="cb760-ce30-select" onchange="recalcEcommerceChargeback760thGuideSandbox()">
+              <option value="enforced" selected>强制：自动检索 120-365天前 2笔无争议单匹配 IP/Device 组装 VROL CE 3.0 JSON (86.4%胜率)</option>
+              <option value="breach">否决：仅交大模型写的散文式 PDF 申诉信而无 CE 3.0 历史双单指纹致 83% 败诉 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 抗辩期望净收益 (Net-EV &gt;=$10) 与 Visa VAMP 0.70% 动态 RDR 泄洪阀门禁</span>
+            <select id="cb760-vamp-select" onchange="recalcEcommerceChargeback760thGuideSandbox()">
+              <option value="enforced" selected>强制：严守 Net-EV &gt;=$10 门槛 + VAMP 逼近 65 bps 自动开 Verifi RDR/Ethoca 削峰</option>
+              <option value="breach">拦截：对 $20 小额单盲目抗辩倒赔 $15 讼费或拒付率冲破 VAMP 0.70% 红线被冻户 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 智能拒付抗辩、Visa CE 3.0 与 VAMP 预拒付拦截受托控制面模式</span>
+            <select id="cb760-opt-select" onchange="recalcEcommerceChargeback760thGuideSandbox()">
+              <option value="enabled" selected>开启：100ms 锁 OMS + CE 3.0 编译器 + RDR 泄洪阀 (-44% 拒付损耗)</option>
+              <option value="baseline">关闭：传统无锁退款与人工/散文 PDF 盲目申诉基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 200% 双退、恶退败诉与 VAMP 罚金敞口</div>
+            <div class="finops-kpi-val" id="cb760-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">CE 3.0 与 RDR 控制面介入后净拒付及处理成本</div>
+            <div class="finops-kpi-val" id="cb760-net-kpi">$280,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省双倍赔付、追回恶退本金与抗辩讼费</div>
+            <div class="finops-kpi-val" id="cb760-savings-kpi" style="color:#6ee7b7;">$220,000</div>
+          </div>
+        </div>
+        <div id="cb760-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ECOMMERCE_CHARGEBACK_760TH_GUIDE_CONFIRM · Mandate: cb_ce30_760_optim_409
         </div>
       </div>
 
@@ -178633,6 +178797,79 @@ function recalcMarketplaceSplitSettlementRound640Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_MARKETPLACE_SPLIT_SETTLEMENT_AUTHORIZED · Mandate: mkt_split_r640_200';
+}}
+
+function recalcEcommerceChargeback760thGuideSandbox() {{
+  const grossInput = document.getElementById('cb760-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const omsGate = document.getElementById('cb760-oms-select').value;
+  const ce30Gate = document.getElementById('cb760-ce30-select').value;
+  const vampGate = document.getElementById('cb760-vamp-select').value;
+  const optMode = document.getElementById('cb760-opt-select').value;
+
+  const grossKpi = document.getElementById('cb760-gross-kpi');
+  const netKpi = document.getElementById('cb760-net-kpi');
+  const savingsKpi = document.getElementById('cb760-savings-kpi');
+  const statusKpi = document.getElementById('cb760-status-kpi');
+  const banner = document.getElementById('cb760-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (vampGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 NEGATIVE_EV_DISPUTE_FIGHT_OR_VAMP_70BPS_BREACH · Mandate: null';
+    return;
+  }}
+  if (ce30Gate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNVERIFIED_PROSE_PDF_WITHOUT_CE30_FOOTPRINT_VETO · Mandate: null';
+    return;
+  }}
+  if (omsGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNLOCKED_OMS_200PCT_DOUBLE_REFUND_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ECOMMERCE_CHARGEBACK_760TH_GUIDE_CONFIRM · Mandate: cb_ce30_760_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_CHARGEBACK_CE30_AUTHORIZED · Mandate: cb_ce30_760_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
