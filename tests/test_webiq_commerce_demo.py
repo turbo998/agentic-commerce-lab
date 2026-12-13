@@ -51428,6 +51428,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_payment_five_protocols_1075th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentPaymentFiveProtocols1075thSvgPolicyInput,
+            evaluate_agent_payment_five_protocols_1075th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_payment_five_protocols_1075th_svg_policy(
+            AgentPaymentFiveProtocols1075thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "pay_5proto_1075_200",
+        )
+
+        pool = evaluate_agent_payment_five_protocols_1075th_svg_policy(
+            AgentPaymentFiveProtocols1075thSvgPolicyInput(
+                raw_pan_or_shared_multi_merchant_pool_veto=True
+            )
+        )
+        self.assertEqual(pool["status_code"], 422)
+        self.assertEqual(
+            pool["decision"],
+            "RAW_PAN_OR_SHARED_MULTI_MERCHANT_POOL_VETO",
+        )
+
+        hitl = evaluate_agent_payment_five_protocols_1075th_svg_policy(
+            AgentPaymentFiveProtocols1075thSvgPolicyInput(
+                missing_fido2_spc_hitl_or_unchained_3ds2_mit_veto=True
+            )
+        )
+        self.assertEqual(hitl["status_code"], 403)
+        self.assertEqual(
+            hitl["decision"],
+            "MISSING_FIDO2_SPC_HITL_OR_UNCHAINED_3DS2_MIT_VETO",
+        )
+
+        mcc = evaluate_agent_payment_five_protocols_1075th_svg_policy(
+            AgentPaymentFiveProtocols1075thSvgPolicyInput(
+                mcc_capture_drift_exceeded_or_unreleased_0420_hold_breach=True
+            )
+        )
+        self.assertEqual(mcc["status_code"], 451)
+        self.assertEqual(
+            mcc["decision"],
+            "MCC_CAPTURE_DRIFT_EXCEEDED_OR_UNRELEASED_0420_HOLD_BREACH",
+        )
+
+        optim = evaluate_agent_payment_five_protocols_1075th_svg_policy(
+            AgentPaymentFiveProtocols1075thSvgPolicyInput(
+                quarterly_shared_pool_3ds2_deadlock_and_hold_lock_pool_usd=530000.0,
+                agent_payment_five_protocols_1075th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 233200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "agent_payment_five_protocols_1075th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-payment-five-protocols-1075th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
