@@ -52280,6 +52280,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_mor_vs_sor_round644_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderMorVsSorRound644PolicyInput,
+            evaluate_cross_border_mor_vs_sor_round644_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_mor_vs_sor_round644_policy(
+            CrossBorderMorVsSorRound644PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cb_mor_sor_r644_200",
+        )
+
+        ddp = evaluate_cross_border_mor_vs_sor_round644_policy(
+            CrossBorderMorVsSorRound644PolicyInput(
+                unpaid_ddu_doorstep_refusal_or_gross_ioss_h7_veto=True
+            )
+        )
+        self.assertEqual(ddp["status_code"], 422)
+        self.assertEqual(
+            ddp["decision"],
+            "UNPAID_DDU_DOORSTEP_REFUSAL_OR_GROSS_IOSS_H7_VETO",
+        )
+
+        iso = evaluate_cross_border_mor_vs_sor_round644_policy(
+            CrossBorderMorVsSorRound644PolicyInput(
+                iso4217_jpy_100x_overcharge_or_double_fx_churn_veto=True
+            )
+        )
+        self.assertEqual(iso["status_code"], 403)
+        self.assertEqual(
+            iso["decision"],
+            "ISO4217_JPY_100X_OVERCHARGE_OR_DOUBLE_FX_CHURN_VETO",
+        )
+
+        route = evaluate_cross_border_mor_vs_sor_round644_policy(
+            CrossBorderMorVsSorRound644PolicyInput(
+                core_market_mor_fee_overpay_or_unregistered_tail_vat_breach=True
+            )
+        )
+        self.assertEqual(route["status_code"], 451)
+        self.assertEqual(
+            route["decision"],
+            "CORE_MARKET_MOR_FEE_OVERPAY_OR_UNREGISTERED_TAIL_VAT_BREACH",
+        )
+
+        optim = evaluate_cross_border_mor_vs_sor_round644_policy(
+            CrossBorderMorVsSorRound644PolicyInput(
+                quarterly_ddu_refusal_jpy_100x_and_mor_overpay_pool_usd=540000.0,
+                cross_border_mor_vs_sor_round644_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 237600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "cross_border_mor_vs_sor_round644_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-mor-vs-sor-round644-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
