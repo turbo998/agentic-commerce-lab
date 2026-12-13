@@ -51854,6 +51854,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_multilingual_cs_1635th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderMultilingualCs1635thTestPolicyInput,
+            evaluate_cross_border_multilingual_cs_1635th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_multilingual_cs_1635th_test_policy(
+            CrossBorderMultilingualCs1635thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cb_cs_rma_1635_200",
+        )
+
+        wms = evaluate_cross_border_multilingual_cs_1635th_test_policy(
+            CrossBorderMultilingualCs1635thTestPolicyInput(
+                unconfirmed_wms_picklock_cancel_or_intransit_refund_veto=True
+            )
+        )
+        self.assertEqual(wms["status_code"], 422)
+        self.assertEqual(
+            wms["decision"],
+            "UNCONFIRMED_WMS_PICKLOCK_CANCEL_OR_INTRANSIT_REFUND_VETO",
+        )
+
+        ftid = evaluate_cross_border_multilingual_cs_1635th_test_policy(
+            CrossBorderMultilingualCs1635thTestPolicyInput(
+                ftid_scale_weight_mismatch_or_keepit_cap_veto=True
+            )
+        )
+        self.assertEqual(ftid["status_code"], 403)
+        self.assertEqual(
+            ftid["decision"],
+            "FTID_SCALE_WEIGHT_MISMATCH_OR_KEEPIT_CAP_VETO",
+        )
+
+        duty = evaluate_cross_border_multilingual_cs_1635th_test_policy(
+            CrossBorderMultilingualCs1635thTestPolicyInput(
+                double_import_duty_or_exchange_bonus_cashout_breach=True
+            )
+        )
+        self.assertEqual(duty["status_code"], 451)
+        self.assertEqual(
+            duty["decision"],
+            "DOUBLE_IMPORT_DUTY_OR_EXCHANGE_BONUS_CASHOUT_BREACH",
+        )
+
+        optim = evaluate_cross_border_multilingual_cs_1635th_test_policy(
+            CrossBorderMultilingualCs1635thTestPolicyInput(
+                quarterly_double_ship_ftid_fraud_and_duty_drawback_pool_usd=510000.0,
+                cross_border_multilingual_cs_1635th_test_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 224400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "cross_border_multilingual_cs_1635th_test_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-multilingual-cs-1635th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
