@@ -52848,6 +52848,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_multi_psp_payment_orchestration_1095th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            MultiPspPaymentOrchestration1095thSvgPolicyInput,
+            evaluate_multi_psp_payment_orchestration_1095th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "mpsp_casc_1095_200",
+        )
+
+        vault = evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput(
+                single_psp_token_lockin_or_504_dual_charge_veto=True
+            )
+        )
+        self.assertEqual(vault["status_code"], 422)
+        self.assertEqual(
+            vault["decision"],
+            "SINGLE_PSP_TOKEN_LOCKIN_OR_504_DUAL_CHARGE_VETO",
+        )
+
+        soft = evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput(
+                hard_decline_cascaded_or_double_3ds2_otp_veto=True
+            )
+        )
+        self.assertEqual(soft["status_code"], 403)
+        self.assertEqual(
+            soft["decision"],
+            "HARD_DECLINE_CASCADED_OR_DOUBLE_3DS2_OTP_VETO",
+        )
+
+        bin_route = evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput(
+                cross_border_mid_mismatch_or_missed_durbin_routing_breach=True
+            )
+        )
+        self.assertEqual(bin_route["status_code"], 451)
+        self.assertEqual(
+            bin_route["decision"],
+            "CROSS_BORDER_MID_MISMATCH_OR_MISSED_DURBIN_ROUTING_BREACH",
+        )
+
+        optim = evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput(
+                quarterly_soft_decline_504_dual_charge_and_cross_border_fee_pool_usd=550000.0,
+                multi_psp_payment_orchestration_1095th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 242000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 308000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "multi_psp_payment_orchestration_1095th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "multi-psp-payment-orchestration-1095th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

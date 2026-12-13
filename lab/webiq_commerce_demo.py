@@ -60112,6 +60112,82 @@ def evaluate_a2a_pay_by_bank_770th_guide_policy(
 
 
 @dataclass(frozen=True)
+class MultiPspPaymentOrchestration1095thSvgPolicyInput:
+    quarterly_soft_decline_504_dual_charge_and_cross_border_fee_pool_usd: float = 550000.0
+    single_psp_token_lockin_or_504_dual_charge_veto: bool = False
+    hard_decline_cascaded_or_double_3ds2_otp_veto: bool = False
+    cross_border_mid_mismatch_or_missed_durbin_routing_breach: bool = False
+    multi_psp_payment_orchestration_1095th_svg_ready: bool = False
+
+
+def evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+    policy_input: MultiPspPaymentOrchestration1095thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_soft_decline_504_dual_charge_and_cross_border_fee_pool_usd
+        ),
+    )
+    if policy_input.cross_border_mid_mismatch_or_missed_durbin_routing_breach:
+        return {
+            "status_code": 451,
+            "decision": "CROSS_BORDER_MID_MISMATCH_OR_MISSED_DURBIN_ROUTING_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.hard_decline_cascaded_or_double_3ds2_otp_veto:
+        return {
+            "status_code": 403,
+            "decision": "HARD_DECLINE_CASCADED_OR_DOUBLE_3DS2_OTP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.single_psp_token_lockin_or_504_dual_charge_veto:
+        return {
+            "status_code": 422,
+            "decision": "SINGLE_PSP_TOKEN_LOCKIN_OR_504_DUAL_CHARGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.multi_psp_payment_orchestration_1095th_svg_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "MULTI_PSP_ORCHESTRATION_1095TH_SVG_CONFIRM",
+            "mandate_token": "mpsp_casc_1095_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_MULTI_PSP_ORCHESTRATION_AUTHORIZED",
+        "mandate_token": "mpsp_casc_1095_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -87562,6 +87638,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    multi_psp_payment_orchestration_1095th_svg_guard = {
+        "authorized_200": evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput()
+        ),
+        "vault_or_504_422": evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput(
+                single_psp_token_lockin_or_504_dual_charge_veto=True
+            )
+        ),
+        "hard_decline_or_3ds_403": evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput(
+                hard_decline_cascaded_or_double_3ds2_otp_veto=True
+            )
+        ),
+        "bin_or_durbin_451": evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput(
+                cross_border_mid_mismatch_or_missed_durbin_routing_breach=True
+            )
+        ),
+        "multi_psp_payment_orchestration_1095th_svg_409": evaluate_multi_psp_payment_orchestration_1095th_svg_policy(
+            MultiPspPaymentOrchestration1095thSvgPolicyInput(
+                multi_psp_payment_orchestration_1095th_svg_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -88342,6 +88444,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "retail_media_sponsored_agent_round649_guard": retail_media_sponsored_agent_round649_guard,
         "enterprise_agentic_commerce_round650_guard": enterprise_agentic_commerce_round650_guard,
         "a2a_pay_by_bank_770th_guide_guard": a2a_pay_by_bank_770th_guide_guard,
+        "multi_psp_payment_orchestration_1095th_svg_guard": multi_psp_payment_orchestration_1095th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -129443,6 +129546,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="a2a770-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 A2A_PAY_BY_BANK_770TH_GUIDE_CONFIRM · Mandate: a2a_bank_770_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="multi-psp-payment-orchestration-1095th-svg-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,095 幅架构 SVG 与第 545 个交互式策略沙盒双重大里程碑：多收单行智能支付路由 (Multi-PSP Cascading)、ISO 8583 软拒付毫秒级切换与中立网络令牌保管库沙盒 (Spreedly/Basis Theory vs. Primer vs. Hyperswitch vs. Dual-PSP Direct)</div>
+            <div class="finops-sub">针对绑卡令牌锁死单家 PSP 故障时无法切换、主通道 HTTP 504 超时未发 Void 就切备通道导致双倍扣款、对 Code 43 被盗卡盲目级联重试挨 $15 MAC 罚单及外币 MID 错配多交 150 bps 跨境费，执行中立 EMVCo 令牌库与 504 先撤后切锁 (HTTP 422)、仅软拒付 &lt;150ms 级联与 CAVV 复用锁 (HTTP 403) 及 8位 BIN 同国 MID 与美国 Durbin 借记网路由锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="mpsp1095-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度单PSP宕机掉单/504双扣、软拒付流失/MAC罚单与150bps跨境附加费损耗池 (USD)</span>
+            <input type="number" id="mpsp1095-gross-input" value="550000" min="0" step="10000" oninput="recalcMultiPspPaymentOrchestration1095thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 中立 PCI L1 金库通用 EMVCo Network Token 与 HTTP 504 先撤后切 (Cancel-Before-Cascade) 门禁</span>
+            <select id="mpsp1095-vault-select" onchange="recalcMultiPspPaymentOrchestration1095thSvgSandbox()">
+              <option value="enforced" selected>强制：中立金库下发 Visa VTS / MC MDES 通用令牌 + 504 超时先发异步 Void 再切备 PSP</option>
+              <option value="breach">阻断：令牌锁死单家 PSP 无法切换或 504 未撤单直接切备通道导致双倍扣款 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 仅限 ISO 8583 软拒付 (05/91/96) &lt;150ms 级联、Cat-1 硬拒付 0 重试与 3DS2 CAVV 复用门禁</span>
+            <select id="mpsp1095-soft-select" onchange="recalcMultiPspPaymentOrchestration1095thSvgSandbox()">
+              <option value="enforced" selected>强制：仅级联 05/91/96 软拒付 + 复用首次 3DS2 CAVV 免二次短信 + 04/14/43 硬拒付 0 重试</option>
+              <option value="breach">否决：对 04/14/43 被盗/无效卡跨 PSP 重试挨 $15 MAC 罚单或让买家填第二次 OTP (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 8位 BIN 同国本地实体 MID 路由 (-150 bps 跨境费) 与美国 Durbin 免密借记网门禁</span>
+            <select id="mpsp1095-bin-select" onchange="recalcMultiPspPaymentOrchestration1095thSvgSandbox()">
+              <option value="enforced" selected>强制：前 8位 BIN 匹配发卡国本地法人 MID (+3.8% 通过率) + 美国借记卡走 Star/NYCE/Pulse</option>
+              <option value="breach">拦截：跨国 MID 收单白交 150 bps 跨境费或美国借记卡漏走 $0.21 封顶 Durbin 借记网 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 多收单行智能支付路由 (Multi-PSP Smart Cascading) 与中立令牌库受托控制面模式</span>
+            <select id="mpsp1095-opt-select" onchange="recalcMultiPspPaymentOrchestration1095thSvgSandbox()">
+              <option value="enabled" selected>开启：中立 EMVCo 金库 + 软拒付 &lt;150ms 级联 + 8位 BIN 本地路由 (-44% 收单损耗)</option>
+              <option value="baseline">关闭：传统单 PSP 锁死与盲目重试基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 504 双扣、软拒付流失与跨境费敞口</div>
+            <div class="finops-kpi-val" id="mpsp1095-gross-kpi">$550,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">中立金库与多PSP智能级联控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="mpsp1095-net-kpi">$308,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回软拒付订单并节省 MAC 罚单与跨境费</div>
+            <div class="finops-kpi-val" id="mpsp1095-savings-kpi" style="color:#6ee7b7;">$242,000</div>
+          </div>
+        </div>
+        <div id="mpsp1095-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 MULTI_PSP_ORCHESTRATION_1095TH_SVG_CONFIRM · Mandate: mpsp_casc_1095_optim_409
         </div>
       </div>
 
@@ -181240,6 +181404,79 @@ function recalcA2aPayByBank770thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_A2A_PAY_BY_BANK_AUTHORIZED · Mandate: a2a_bank_770_200';
+}}
+
+function recalcMultiPspPaymentOrchestration1095thSvgSandbox() {{
+  const grossInput = document.getElementById('mpsp1095-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '550000'));
+  const vaultGate = document.getElementById('mpsp1095-vault-select').value;
+  const softGate = document.getElementById('mpsp1095-soft-select').value;
+  const binGate = document.getElementById('mpsp1095-bin-select').value;
+  const optMode = document.getElementById('mpsp1095-opt-select').value;
+
+  const grossKpi = document.getElementById('mpsp1095-gross-kpi');
+  const netKpi = document.getElementById('mpsp1095-net-kpi');
+  const savingsKpi = document.getElementById('mpsp1095-savings-kpi');
+  const statusKpi = document.getElementById('mpsp1095-status-kpi');
+  const banner = document.getElementById('mpsp1095-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (binGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 CROSS_BORDER_MID_MISMATCH_OR_MISSED_DURBIN_ROUTING_BREACH · Mandate: null';
+    return;
+  }}
+  if (softGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 HARD_DECLINE_CASCADED_OR_DOUBLE_3DS2_OTP_VETO · Mandate: null';
+    return;
+  }}
+  if (vaultGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SINGLE_PSP_TOKEN_LOCKIN_OR_504_DUAL_CHARGE_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 MULTI_PSP_ORCHESTRATION_1095TH_SVG_CONFIRM · Mandate: mpsp_casc_1095_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_MULTI_PSP_ORCHESTRATION_AUTHORIZED · Mandate: mpsp_casc_1095_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
