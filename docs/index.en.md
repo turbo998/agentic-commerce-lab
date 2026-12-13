@@ -2,14 +2,14 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`797` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`798` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (81 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (96 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (273 guides)](#retail-ota-marketplace)
-- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (168 guides)](#b2b-procurement-erp)
+- [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (169 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (77 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (102 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
@@ -492,7 +492,7 @@
 | 273 | **🏆 1,120th Architecture SVG & 570th Interactive Policy Sandbox Dual Milestone: Embedded Extended Warranty (`ADH`), Shipping Protection, Post-Purchase `IMEI` Diagnostic Locks & Co-Terminous `Pro-Rata` Refund Agent Selection Guide (`Extend` vs. `Mulberry / Clyde` vs. `Route / Corso` vs. `Assurant / Allstate Protection Plans` · 🏆 1,120th SVG & 570th Sandbox Dual Major Milestone!), Mandatory Unchecked `FTC / CA SB-478` Opt-In Proofs + Post-Delivery (`>48h`) Mirror-Selfie Screen Diagnostic & `30-Day` Waiting Locks, Parent-Child Co-Terminous `RMA` Warranty Auto-Refunds + Year-1 OEM Replacement Serial Hot-Swaps & Underwriter-Funded Replacement Orders in Merchant OMS (`50%` Commission + 2nd Retail Sale, `-44%` Bleed) FAQ** | [English](embedded-warranty-shipping-protection-1120th-svg-570th-sandbox-faq.en.md) · [中文](embedded-warranty-shipping-protection-1120th-svg-570th-sandbox-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (168 Guides)
+## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (169 Guides)
 
 > Covers Ariba / Coupa / SAP procurement integration, PO-GRN-Invoice 3-way match, sealed-bid Vickrey RFQs, organizational approval delegation, 2/10 Net 30 dynamic discounting, invoice factoring lien guards, and MLETR eBL / eUCP 600.
 
@@ -666,6 +666,7 @@
 | 166 | **🏆 1,660th Deterministic Unit Test Major Milestone: Enterprise B2B Supply-Chain Finance (`Reverse Factoring`), Dynamic Discounting Hurdle-APR Routing, `MLETR DCSA 3.0 eBL` & Anti-Double-Pledge Lien Registry Playbook (`SAP Taulia` vs. `C2FO` vs. `PrimeRevenue / Kyriba` vs. `WaveBL / CargoX eBL` · 🏆 1,660th Unit Test Major Milestone!), Post-`3-Way-Match (PO == Accepted GRN == Invoice)` `IPU` Minting + Federated `SHA-256` Lien Locks (`0%` Double-Pledging), Treasury `Implied_APR >= 9.5% Hurdle` Dynamic Discount vs. Multi-Bank SCF Routing (`ASC 405-20` Debt-Reclass Shield) & `IG P&I`-Approved `DCSA 3.0 eBL` `<60s` Endorsements (`$0` Port Demurrage, `-43%` Bleed) FAQ** | [English](b2b-supply-chain-finance-reverse-factoring-1660th-test-faq.en.md) · [中文](b2b-supply-chain-finance-reverse-factoring-1660th-test-faq.md) |
 | 167 | **🏆 1,665th Deterministic Unit Test Major Milestone: Enterprise B2B Tail-Spend & Spot-Buy Automation, `cXML PunchOut` Redirect, Anti-Split-PO Structuring Lock & `Workday HR ↔ Vendor UBO` Conflict-of-Interest Shield Playbook (`Fairmarkit` vs. `SAP Ariba Spot Buy + Amazon Business PunchOut` vs. `Coupa Advantage` vs. `Zip Intake-to-Pay / Globality` · 🏆 1,665th Unit Test Major Milestone!), Vector `cXML PunchOut` Catalog Redirects + Rolling `14-Day` Cumulative `(Cost_Center + Vendor/UNSPSC)` Anti-Split-PO Locks, Autonomous `>=3-Bid RFQ` (`>=$1k`) + `Master Vendor MoR / JIT VCN` Settlement (`0` `$1,400` `SAP LFA1` Bloat) & `Workday HR ↔ Vendor UBO/Address/Bank` Cross-Hashing (`-43%` Bleed) FAQ** | [English](b2b-tail-spend-spot-buy-rfq-split-po-1665th-test-faq.en.md) · [中文](b2b-tail-spend-spot-buy-rfq-split-po-1665th-test-faq.md) |
 | 168 | **🏆 1,670th Deterministic Unit Test Major Milestone: Enterprise B2B Distributor Tiered Rebates, `Ship-and-Debit (EDI 844/849)` & `FIFO Price-Protection` Agent Selection Guide (`Vistex (SAP Gross-to-Net)` vs. `Enable` vs. `Model N / Flintfox` vs. `Salesforce Rebate Management + MuleSoft` · 🏆 1,670th Unit Test Major Milestone!), Serial/Lot Exclusivity Bitmasks + `EDI 844 ↔ EDI 867` End-Customer `GLN` Verification (`0` `SPA + Volume Rebate` Double-Dipping), Progressive Marginal Slab Brackets + `45-Day` `RMA` Stock-Rotation Escrow & `FIFO (Ship-In minus EDI 867 POS)` Price-Protection On-Hand Ceilings (`-43%` Bleed) FAQ** | [English](b2b-distributor-rebate-ship-and-debit-1670th-test-faq.en.md) · [中文](b2b-distributor-rebate-ship-and-debit-1670th-test-faq.md) |
+| 169 | **Enterprise B2B `VMI` & Consignment Inventory, `EDI 852` Consumption-to-`ERS` Self-Billing, Title-Transfer Locks & Shrinkage Split Agent Selection Guide (`SAP S/4HANA Consignment + Ariba SCC` vs. `E2open / Kinaxis VMI` vs. `SPS Commerce / TrueCommerce` vs. `Tecsys / Terso RFID Medical Consignment` · Round 679), Off-Balance-Sheet `Special Stock K` `Fill-Up` Isolation (`$0` GL Entry) + Withdrawal-Timestamp (`MIGO 201 K`) Price Pinning & `MRKO ERS` Self-Billing, Rolling `EDI 852` `Max_DoS <=28d` Anti-Stuffing Gates + `FEFO` & `180-Day Drop-Dead` Auto-Buyouts & `3-Second UHF RFID` Smart-Cabinet Silent-Consumption True-Up (`-44%` Bleed) FAQ** | [English](b2b-vmi-consignment-consumption-billing-r679-faq.en.md) · [中文](b2b-vmi-consignment-consumption-billing-r679-faq.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (77 Guides)

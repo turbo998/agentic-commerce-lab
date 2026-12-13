@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`797` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`798` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（81 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（96 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（273 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（168 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（169 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（77 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（102 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -492,7 +492,7 @@
 | 273 | **🏆 全库第 1,120 幅架构 SVG 与第 570 个交互式策略沙盒双重大里程碑：电商嵌入式延保与碎屏意外险（`Embedded Extended Warranty & ADH`）、包裹丢件护航险（`Shipping Protection`）、防摔坏后补买骗保（`Post-Purchase IMEI Diagnostic Lock`）与主商品退货连带退保（`Co-Terminous Pro-Rata Refund`）Agent 选型对比（`Extend` vs. `Mulberry / Clyde` vs. `Route / Corso` vs. `Assurant / Allstate Protection Plans` · 🏆 全库第 1,120 幅 SVG 与第 570 个沙盒双重大里程碑！）、全面禁用购物车默认勾选运费险强制存证 `explicit_opt_in_event_hash` 并对收货 `>48h` 后补买意外险强制执行镜面自拍屏幕检测与 `30天` 等待期、通过父子订单行绑定在主商品 `RMA` 退货时 `100%` 自动连带退还延保（且原厂首年换新自动热过户序列号）及由核保商出资在商家店铺自动下替换新单（商家拿 `50%` 保费分润再赚第 2 次销售毛利）净省 44% Agent 架构选型 FAQ** | [中文](embedded-warranty-shipping-protection-1120th-svg-570th-sandbox-faq.md) · [English](embedded-warranty-shipping-protection-1120th-svg-570th-sandbox-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（168 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（169 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -666,6 +666,7 @@
 | 166 | **🏆 全库第 1,660 项确定性单元测试重大里程碑：企业 B2B 供应链贸易金融（`Supply-Chain Finance & Reverse Factoring`）、动态现金贴现跨栏路由（`Dynamic Discounting Hurdle APR`）、电子提单物权交割（`MLETR DCSA 3.0 eBL`）与防单据重复质押（`Anti-Double-Pledge Lien Registry`）Agent 选型对比（`SAP Taulia` vs. `C2FO` vs. `PrimeRevenue / Kyriba` vs. `WaveBL / CargoX eBL` · 🏆 全库第 1,660 项测试重大里程碑！）、强制在 `PO == Accepted GRN == Invoice` 三单匹配过账后才签发 `IPU` 并登记联邦质押唯一哈希锁死 `SAP F110` 保理专户（`0%` 一票两融双押）、按司库跨栏率 `Implied_APR >= 9.5%` 动态分流自有资金贴现与外部多银行保理池（严禁收取银行利差回扣防 `ASC 405-20` 负债重分类）及接入 `IG P&I` 认证 `DCSA 3.0 eBL` 实现 `<60s` 物权背书消除 `$3,500/天` 滞港费净省 43% Agent 架构选型 FAQ** | [中文](b2b-supply-chain-finance-reverse-factoring-1660th-test-faq.md) · [English](b2b-supply-chain-finance-reverse-factoring-1660th-test-faq.en.md) |
 | 167 | **🏆 全库第 1,665 项确定性单元测试重大里程碑：企业 B2B 尾料与非目录零星采购（`Tail Spend & Spot-Buy Automation`）、协议目录优先重定向（`cXML PunchOut Redirect`）、防拆单逃避审批（`Anti-Split-PO Structuring Lock`）与内鬼空壳商利益冲突碰撞（`Workday HR ↔ Vendor UBO COI Shield`）Agent 选型对比（`Fairmarkit` vs. `SAP Ariba Spot Buy + Amazon Business PunchOut` vs. `Coupa Advantage` vs. `Zip Intake-to-Pay / Globality` · 🏆 全库第 1,665 项测试重大里程碑！）、自由文本请购经向量检索强制重定向至 `65折` `cXML PunchOut` 协议目录并按 `14天` 滚动累计 `(Cost_Center + Vendor/UNSPSC)` 总额拦截拆单逃审、`>=$1,000` 非标单自动并发派发 `>=3家` 合格供应商竞标并通过 `Master MoR / 单次 JIT VCN` 免建档结算（省去 `$1,400/家` `SAP LFA1` 维护费）及执行 `Workday HR ↔ 供应商 UBO/地址/银行卡` 交叉碰撞揪出员工自建空壳商净省 43% Agent 架构选型 FAQ** | [中文](b2b-tail-spend-spot-buy-rfq-split-po-1665th-test-faq.md) · [English](b2b-tail-spend-spot-buy-rfq-split-po-1665th-test-faq.en.md) |
 | 168 | **🏆 全库第 1,670 个确定性单元测试重大里程碑：企业 B2B 渠道分销商阶梯返利（`Tiered Volume Rebates`）、先发货后扣差价（`Ship-and-Debit / EDI 844-849`）与库存跌价保护（`FIFO Price-Protection`）托管 Agent 选型对比（`Vistex (SAP Gross-to-Net)` vs. `Enable` vs. `Model N / Flintfox` vs. `Salesforce Rebate Management + MuleSoft` · 🏆 全库第 1,670 项测试重大里程碑！）、按序列号/批次号排他位图与 `EDI 844 ↔ EDI 867` 终端 `GLN` 交叉核验根除“`SPA` 特价补贴 + 年底 `6%` 阶梯返利”一鱼两吃与假表串货、用超额累进阶梯（`Marginal Slab`）加 `45天` 跨季退货 `RMA` 托管池与 `Credit Memo` 抵扣消灭季末凑单跨季退货套利及按 `FIFO (累计进货 - 累计POS实销)` 严卡 `EDI 852` 跌价保护在库上限净省 43% Agent 架构选型 FAQ** | [中文](b2b-distributor-rebate-ship-and-debit-1670th-test-faq.md) · [English](b2b-distributor-rebate-ship-and-debit-1670th-test-faq.en.md) |
+| 169 | **企业 B2B 寄售库存与供应商管理库存（`VMI / Consignment Inventory`）、实际领用消耗自动开票（`EDI 852 Consumption-to-ERS Self-Billing`）、货权转移与 `ASC 606` 确收时点锁以及盘亏/临期报废共担 Agent 选型对比（`SAP S/4HANA Consignment + Ariba SCC` vs. `E2open / Kinaxis VMI` vs. `SPS Commerce / TrueCommerce` vs. `Tecsys / Terso RFID Medical Consignment` · Round 679）、将铺货入仓（`Fill-Up 101 K`）按表外特殊库存隔离（`$0` 财务分录并拒收提前开票）且仅在领用瞬间（`201 K / POS Scan`）锚定当日生效合同价触发 `MRKO ERS` 自开票、按滚动 `EDI 852` 动销周转天数硬锁 `Max_DoS <=28天` 防季末恶意塞货并执行 `FEFO` 与 `180天` 超期自动买断及通过 `UHF RFID` 智能寄售柜 3 秒差量感知抓出未扫码静默领用转自动结算净省 44% Agent 架构选型 FAQ** | [中文](b2b-vmi-consignment-consumption-billing-r679-faq.md) · [English](b2b-vmi-consignment-consumption-billing-r679-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（77 篇）

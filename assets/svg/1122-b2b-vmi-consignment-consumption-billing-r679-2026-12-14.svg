@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1122" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c18"/>
+      <stop offset="50%" stop-color="#101c33"/>
+      <stop offset="100%" stop-color="#051324"/>
+    </linearGradient>
+    <linearGradient id="hdr1122" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh1122" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1122)"/>
+  <rect x="24" y="20" width="1152" height="78" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="1.8" filter="url(#sh1122)"/>
+  <text x="48" y="51" font-family="Segoe UI, Inter, sans-serif" font-size="18.5" font-weight="700" fill="url(#hdr1122)">Round 679: B2B VMI &amp; Consignment Inventory, EDI 852 Consumption-to-ERS Billing &amp; Shrinkage Split</text>
+  <text x="48" y="77" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#94a3b8">Guide #798 (Pillar 4 #169) · SVG #1,122 · Sandbox #572 · Test #1,676 · SAP Ariba SCC vs. E2open/Kinaxis vs. SPS Commerce vs. Tecsys RFID</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh1122)"/>
+  <rect x="24" y="114" width="368" height="38" rx="12" fill="#1e3a8a"/>
+  <text x="44" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#bfdbfe">1. Title-Transfer &amp; ASC 606 Consumption Gate</text>
+
+  <rect x="44" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="58" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">Goods-Issue (MIGO 201 K / POS Scan) Trigger</text>
+  <text x="58" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Consignment Fill-Up (KB) transfers physical stock only</text>
+  <text x="58" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Legal title &amp; invoice trigger ONLY on withdrawal (KE)</text>
+  <text x="58" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Evaluates Evaluated Receipt Settlement (ERS / EDI 861)</text>
+
+  <rect x="44" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="58" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">Consumption-Day Contract Price Pinning</text>
+  <text x="58" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Prices withdrawal at active contract tier on usage timestamp</text>
+  <text x="58" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Eliminates 3-way match price disputes vs ship-in date</text>
+  <text x="58" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Auto-generates tax-compliant ERS self-billing credit</text>
+
+  <rect x="44" y="376" width="328" height="110" rx="8" fill="#172554" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Gate 1: HTTP 422 Premature Fill-Up Billing Veto</text>
+  <text x="58" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Fires when vendor emits EDI 810 invoice upon dock</text>
+  <text x="58" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">  delivery (Fill-Up) before buyer withdraws from bin</text>
+  <text x="58" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Blocks ASC 606 premature revenue recognition</text>
+  <text x="58" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#fbbf24">• Preserves buyer zero-working-capital VMI benefit</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh1122)"/>
+  <rect x="416" y="114" width="368" height="38" rx="12" fill="#78350f"/>
+  <text x="436" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#fde68a">2. Min-Max Bullwhip Cap &amp; Mandatory Drop-Dead Buyout</text>
+
+  <rect x="436" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="450" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Dynamic Min-Max Days-of-Supply (DoS) Ceiling</text>
+  <text x="450" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Enforces Min_DoS = 7d, Max_DoS = 28d from EDI 852</text>
+  <text x="450" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Blocks vendor sales reps from dumping Q4 excess into</text>
+  <text x="450" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbbf24">  buyer's warehouse bins beyond Max_Cap</text>
+
+  <rect x="436" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+  <text x="450" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#d8b4fe">90-Day / 180-Day Drop-Dead Auto-Transfer Rule</text>
+  <text x="450" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Buyer-requested custom SKUs convert to owned stock</text>
+  <text x="450" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">  automatically at Day 180 if unconsumed</text>
+  <text x="450" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#c084fc">• Enforces FEFO lot rotation across VMI cages</text>
+
+  <rect x="436" y="376" width="328" height="110" rx="8" fill="#451a03" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="450" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5">Gate 2: HTTP 403 Over-Max Stuffing / FEFO Veto</text>
+  <text x="450" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Rejects VMI replenishment ASN (EDI 856) exceeding</text>
+  <text x="450" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">  contractual Max_Bin_Qty or short-shelf-life (&lt;6m)</text>
+  <text x="450" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Blocks picking newer lots while older VMI lot ages</text>
+  <text x="450" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f87171">• Cuts VMI warehouse congestion &amp; expiry by 64%</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" filter="url(#sh1122)"/>
+  <rect x="808" y="114" width="368" height="38" rx="12" fill="#064e3b"/>
+  <text x="828" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#a7f3d0">3. RFID Cabinet Telemetry &amp; Shrinkage Settlement</text>
+
+  <rect x="828" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="842" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">UHF RFID Smart Cabinet &amp; Cycle-Count Sync</text>
+  <text x="842" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Tracks surgical implants / MRO parts via badge + RFID</text>
+  <text x="842" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Reconciles Book_Consignment == ShipIn - ERS - Returns</text>
+  <text x="842" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Detects unrecorded "silent consumption" within 15m</text>
+
+  <rect x="828" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="842" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f472b6">Custodial Shrinkage &amp; Unbilled Usage Auto-Debit</text>
+  <text x="842" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Missing physical units inside buyer's locked cage</text>
+  <text x="842" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">  auto-convert to billable consumption above 0.2% band</text>
+  <text x="842" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#f9a8d4">• Eliminates year-end "ghost inventory" write-offs</text>
+
+  <rect x="828" y="376" width="328" height="110" rx="8" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="842" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f9a8d4">Gate 3: HTTP 451 Unbilled Shrinkage / Ghost Stock</text>
+  <text x="842" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Fires when cycle-count physical stock &lt; book VMI</text>
+  <text x="842" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">  balance due to unrecorded floor withdrawals</text>
+  <text x="842" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Freezes new VMI fill-up until ERS true-up settles</text>
+  <text x="842" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f472b6">• Recovers 98.8% of unbilled hospital/retail VMI usage</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="520" width="1152" height="138" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6" filter="url(#sh1122)"/>
+  <text x="46" y="548" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#6ee7b7">4-Platform B2B VMI &amp; Consignment Inventory Selection Matrix &amp; FinOps Impact (-44% Bleed, $242,000/Qtr Saved)</text>
+  <text x="46" y="573" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• SAP S/4HANA Consignment + Ariba SCC: Native Special Stock (K), MIGO 201 K Withdrawal &amp; MRKO ERS Self-Billing · Best for Global Enterprise ERP</text>
+  <text x="46" y="594" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• E2open / Kinaxis Collaborative VMI: AI Demand-Sensing Min/Max Replenishment &amp; Multi-Tier Hub Balancing · Best for CPG, Auto &amp; Electronics</text>
+  <text x="46" y="615" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• SPS Commerce / TrueCommerce EDI 852/855/810: Turnkey Retail Scan-Based Trading (SBT) &amp; POS Sell-Through Settlement · Best for Big-Box Retail</text>
+  <text x="46" y="636" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#93c5fd">• Tecsys / Terso Solutions RFID Consignment: Smart-Cabinet UHF RFID Implant &amp; High-Value Medical Device Tracking · Mandate: vmi_cons_r679_optim_409</text>
+</svg>

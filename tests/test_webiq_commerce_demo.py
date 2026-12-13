@@ -54765,6 +54765,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_vmi_consignment_consumption_billing_r679_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput,
+            evaluate_b2b_vmi_consignment_consumption_billing_r679_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "vmi_cons_r679_200",
+        )
+
+        fillup = evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput(
+                premature_consignment_fillup_invoice_or_price_mismatch_veto=True
+            )
+        )
+        self.assertEqual(fillup["status_code"], 422)
+        self.assertEqual(
+            fillup["decision"],
+            "PREMATURE_CONSIGNMENT_FILLUP_INVOICE_OR_PRICE_MISMATCH_VETO",
+        )
+
+        max_cap = evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput(
+                vmi_over_max_stuffing_or_fefo_aging_bypass_veto=True
+            )
+        )
+        self.assertEqual(max_cap["status_code"], 403)
+        self.assertEqual(
+            max_cap["decision"],
+            "VMI_OVER_MAX_STUFFING_OR_FEFO_AGING_BYPASS_VETO",
+        )
+
+        shrink = evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput(
+                unbilled_silent_consumption_or_shrinkage_breach=True
+            )
+        )
+        self.assertEqual(shrink["status_code"], 451)
+        self.assertEqual(
+            shrink["decision"],
+            "UNBILLED_SILENT_CONSUMPTION_OR_SHRINKAGE_BREACH",
+        )
+
+        optim = evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput(
+                quarterly_silent_shrinkage_stuffing_expiry_and_ers_pool_usd=550000.0,
+                b2b_vmi_consignment_r679_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 242000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 308000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "b2b_vmi_consignment_r679_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-vmi-consignment-consumption-billing-r679-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

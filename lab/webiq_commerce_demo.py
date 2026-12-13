@@ -62164,6 +62164,82 @@ def evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
 
 
 @dataclass(frozen=True)
+class B2bVmiConsignmentConsumptionBillingR679PolicyInput:
+    quarterly_silent_shrinkage_stuffing_expiry_and_ers_pool_usd: float = 550000.0
+    premature_consignment_fillup_invoice_or_price_mismatch_veto: bool = False
+    vmi_over_max_stuffing_or_fefo_aging_bypass_veto: bool = False
+    unbilled_silent_consumption_or_shrinkage_breach: bool = False
+    b2b_vmi_consignment_r679_ready: bool = False
+
+
+def evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+    policy_input: B2bVmiConsignmentConsumptionBillingR679PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_silent_shrinkage_stuffing_expiry_and_ers_pool_usd
+        ),
+    )
+    if policy_input.unbilled_silent_consumption_or_shrinkage_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNBILLED_SILENT_CONSUMPTION_OR_SHRINKAGE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.vmi_over_max_stuffing_or_fefo_aging_bypass_veto:
+        return {
+            "status_code": 403,
+            "decision": "VMI_OVER_MAX_STUFFING_OR_FEFO_AGING_BYPASS_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.premature_consignment_fillup_invoice_or_price_mismatch_veto:
+        return {
+            "status_code": 422,
+            "decision": "PREMATURE_CONSIGNMENT_FILLUP_INVOICE_OR_PRICE_MISMATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.b2b_vmi_consignment_r679_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "B2B_VMI_CONSIGNMENT_R679_CONFIRM",
+            "mandate_token": "vmi_cons_r679_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_VMI_CONSIGNMENT_AUTHORIZED",
+        "mandate_token": "vmi_cons_r679_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -90316,6 +90392,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_vmi_consignment_r679_guard = {
+        "authorized_200": evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput()
+        ),
+        "premature_fillup_422": evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput(
+                premature_consignment_fillup_invoice_or_price_mismatch_veto=True
+            )
+        ),
+        "over_max_fefo_403": evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput(
+                vmi_over_max_stuffing_or_fefo_aging_bypass_veto=True
+            )
+        ),
+        "silent_shrinkage_451": evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput(
+                unbilled_silent_consumption_or_shrinkage_breach=True
+            )
+        ),
+        "b2b_vmi_consignment_r679_409": evaluate_b2b_vmi_consignment_consumption_billing_r679_policy(
+            B2bVmiConsignmentConsumptionBillingR679PolicyInput(
+                b2b_vmi_consignment_r679_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -91123,6 +91225,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "high_heat_bot_defense_795th_guide_guard": high_heat_bot_defense_795th_guide_guard,
         "embedded_warranty_1120th_svg_guard": embedded_warranty_1120th_svg_guard,
         "gift_card_wallet_1675th_test_guard": gift_card_wallet_1675th_test_guard,
+        "b2b_vmi_consignment_r679_guard": b2b_vmi_consignment_r679_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -133871,6 +133974,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="gift1675-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 GIFT_CARD_WALLET_1675TH_TEST_CONFIRM · Mandate: gift_wallet_1675_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-vmi-consignment-consumption-billing-r679-sandbox" style="margin-top:12px;border-color:#3b82f6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">Round 679 · 企业 B2B 寄售库存与供应商管理库存 (VMI)、EDI 852 领用转 ERS 自开票与 RFID 盘亏追缴沙盒 (SAP Ariba SCC vs. E2open/Kinaxis vs. SPS Commerce vs. Tecsys RFID)</div>
+            <div class="finops-sub">针对供应商在铺货入仓 (Fill-Up) 时违规提前开票确收、季末向买方寄售仓超量塞货致临期报废、以及医院/车间紧急取用高值耗材忘扫码引发“幽灵库存”坏账，执行表外 Special Stock K 隔离与领用计价锁 (HTTP 422)、动态 Max_DoS 水位与 FEFO/180d 买断锁 (HTTP 403) 及 UHF RFID 3秒差量与盘亏转 ERS 锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="vmi679-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度寄售库存静默漏扫盘亏、季末超量塞货过期报废与三单对账争议损耗池 (USD)</span>
+            <input type="number" id="vmi679-gross-input" value="550000" min="0" step="10000" oninput="recalcB2bVmiConsignmentR679Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 铺货入仓表外隔离 (Special Stock K) 与实际领用时点 (201 K) ERS 计价门禁</span>
+            <select id="vmi679-title-select" onchange="recalcB2bVmiConsignmentR679Sandbox()">
+              <option value="enforced" selected>强制：铺货 $0 财务记账 + 仅在领用出库瞬间按当日生效合同价触发 MRKO ERS</option>
+              <option value="breach">阻断：货刚卸到寄售仓就开 EDI 810 发票违反 ASC 606 或按旧发货日高价强结 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 滚动 EDI 852 最大周转天数上限 (Max_DoS &lt;=28d)、FEFO 与 180天买断门禁</span>
+            <select id="vmi679-max-select" onchange="recalcB2bVmiConsignmentR679Sandbox()">
+              <option value="enforced" selected>强制：自动拒收超 28天 DoS 塞货 ASN + WMS 锁死 FEFO 拣货 + 180天超期自动结清</option>
+              <option value="breach">否决：供应商季末狂塞 6个月库存爆仓或买方只拣新批次致旧批次过期扯皮 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. UHF RFID 智能寄售柜 3秒差量盘点与静默领用 (&gt;0.2%) 自动转结算门禁</span>
+            <select id="vmi679-rfid-select" onchange="recalcB2bVmiConsignmentR679Sandbox()">
+              <option value="enforced" selected>强制：刷卡关门 3秒自动识别被取走 UDI 序列号 + 账实盘亏超 0.2% 自动转 ERS 补结</option>
+              <option value="breach">拦截：手术室/产线拿走 18 件高值耗材忘扫码导致年底爆发 $140k 幽灵坏账 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. B2B 寄售库存物权隔离与 RFID 消耗自开票受托控制面模式</span>
+            <select id="vmi679-opt-select" onchange="recalcB2bVmiConsignmentR679Sandbox()">
+              <option value="enabled" selected>开启：Special Stock K + 动态 Min-Max + RFID 差量转 ERS (-44% 盘亏与呆滞损耗)</option>
+              <option value="baseline">关闭：传统手工月度盘点表与纸质发票对账基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理寄售静默盘亏、塞货过期与对账敞口</div>
+            <div class="finops-kpi-val" id="vmi679-gross-kpi">$550,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">ERS 物权锁与 RFID 差量控制面介入后净损耗</div>
+            <div class="finops-kpi-val" id="vmi679-net-kpi">$308,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回漏结寄售货款与临期报废损失</div>
+            <div class="finops-kpi-val" id="vmi679-savings-kpi" style="color:#6ee7b7;">$242,000</div>
+          </div>
+        </div>
+        <div id="vmi679-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 B2B_VMI_CONSIGNMENT_R679_CONFIRM · Mandate: vmi_cons_r679_optim_409
         </div>
       </div>
 
@@ -187639,6 +187803,79 @@ function recalcGiftCardWallet1675thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_GIFT_CARD_STORED_VALUE_AUTHORIZED · Mandate: gift_wallet_1675_200';
+}}
+
+function recalcB2bVmiConsignmentR679Sandbox() {{
+  const grossInput = document.getElementById('vmi679-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '550000'));
+  const titleGate = document.getElementById('vmi679-title-select').value;
+  const maxGate = document.getElementById('vmi679-max-select').value;
+  const rfidGate = document.getElementById('vmi679-rfid-select').value;
+  const optMode = document.getElementById('vmi679-opt-select').value;
+
+  const grossKpi = document.getElementById('vmi679-gross-kpi');
+  const netKpi = document.getElementById('vmi679-net-kpi');
+  const savingsKpi = document.getElementById('vmi679-savings-kpi');
+  const statusKpi = document.getElementById('vmi679-status-kpi');
+  const banner = document.getElementById('vmi679-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (rfidGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNBILLED_SILENT_CONSUMPTION_OR_SHRINKAGE_BREACH · Mandate: null';
+    return;
+  }}
+  if (maxGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 VMI_OVER_MAX_STUFFING_OR_FEFO_AGING_BYPASS_VETO · Mandate: null';
+    return;
+  }}
+  if (titleGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PREMATURE_CONSIGNMENT_FILLUP_INVOICE_OR_PRICE_MISMATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 B2B_VMI_CONSIGNMENT_R679_CONFIRM · Mandate: vmi_cons_r679_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_VMI_CONSIGNMENT_AUTHORIZED · Mandate: vmi_cons_r679_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
