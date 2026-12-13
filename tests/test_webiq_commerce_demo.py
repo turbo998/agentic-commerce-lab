@@ -54126,6 +54126,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cloud_marketplace_macc_edp_r670_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CloudMarketplaceMaccEdpR670PolicyInput,
+            evaluate_cloud_marketplace_macc_edp_r670_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cloud_marketplace_macc_edp_r670_policy(
+            CloudMarketplaceMaccEdpR670PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cld_mkt_r670_200",
+        )
+
+        macc = evaluate_cloud_marketplace_macc_edp_r670_policy(
+            CloudMarketplaceMaccEdpR670PolicyInput(
+                macc_edp_ineligible_listing_or_past_expiry_schedule_veto=True
+            )
+        )
+        self.assertEqual(macc["status_code"], 422)
+        self.assertEqual(
+            macc["decision"],
+            "MACC_EDP_INELIGIBLE_LISTING_OR_PAST_EXPIRY_SCHEDULE_VETO",
+        )
+
+        met = evaluate_cloud_marketplace_macc_edp_r670_policy(
+            CloudMarketplaceMaccEdpR670PolicyInput(
+                cppo_net_below_72pct_floor_or_late_metering_drop_veto=True
+            )
+        )
+        self.assertEqual(met["status_code"], 403)
+        self.assertEqual(
+            met["decision"],
+            "CPPO_NET_BELOW_72PCT_FLOOR_OR_LATE_METERING_DROP_VETO",
+        )
+
+        act = evaluate_cloud_marketplace_macc_edp_r670_policy(
+            CloudMarketplaceMaccEdpR670PolicyInput(
+                browser_redirect_orphan_sub_or_stripe_double_bill_breach=True
+            )
+        )
+        self.assertEqual(act["status_code"], 451)
+        self.assertEqual(
+            act["decision"],
+            "BROWSER_REDIRECT_ORPHAN_SUB_OR_STRIPE_DOUBLE_BILL_BREACH",
+        )
+
+        optim = evaluate_cloud_marketplace_macc_edp_r670_policy(
+            CloudMarketplaceMaccEdpR670PolicyInput(
+                quarterly_failed_macc_late_metering_and_cppo_bleed_pool_usd=550000.0,
+                cloud_marketplace_macc_edp_r670_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 242000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 308000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "cloud_marketplace_macc_edp_r670_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cloud-marketplace-macc-edp-r670-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
