@@ -58896,6 +58896,82 @@ def evaluate_ecommerce_ai_shopping_bundle_round635_policy(
 
 
 @dataclass(frozen=True)
+class OtaTravelPlanning755thGuidePolicyInput:
+    quarterly_stranded_cancel_adm_uet_and_noshow_pool_usd: float = 520000.0
+    cancel_before_hold_or_negative_cat31_net_savings_veto: bool = False
+    pnr_churning_adm_risk_or_unredeemed_fefo_uet_veto: bool = False
+    voluntary_fee_on_irrops_or_hotel_night_audit_noshow_breach: bool = False
+    ota_travel_planning_755th_guide_ready: bool = False
+
+
+def evaluate_ota_travel_planning_755th_guide_policy(
+    policy_input: OtaTravelPlanning755thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_stranded_cancel_adm_uet_and_noshow_pool_usd
+        ),
+    )
+    if policy_input.voluntary_fee_on_irrops_or_hotel_night_audit_noshow_breach:
+        return {
+            "status_code": 451,
+            "decision": "VOLUNTARY_FEE_ON_IRROPS_OR_HOTEL_NIGHT_AUDIT_NOSHOW_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pnr_churning_adm_risk_or_unredeemed_fefo_uet_veto:
+        return {
+            "status_code": 403,
+            "decision": "PNR_CHURNING_ADM_RISK_OR_UNREDEEMED_FEFO_UET_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cancel_before_hold_or_negative_cat31_net_savings_veto:
+        return {
+            "status_code": 422,
+            "decision": "CANCEL_BEFORE_HOLD_OR_NEGATIVE_CAT31_NET_SAVINGS_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ota_travel_planning_755th_guide_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "OTA_TRAVEL_PLANNING_755TH_GUIDE_CONFIRM",
+            "mandate_token": "ota_travel_755_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_OTA_TRAVEL_PLANNING_AUTHORIZED",
+        "mandate_token": "ota_travel_755_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -85930,6 +86006,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ota_travel_planning_755th_guide_guard = {
+        "authorized_200": evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput()
+        ),
+        "cancel_or_emd_422": evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput(
+                cancel_before_hold_or_negative_cat31_net_savings_veto=True
+            )
+        ),
+        "adm_or_uet_403": evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput(
+                pnr_churning_adm_risk_or_unredeemed_fefo_uet_veto=True
+            )
+        ),
+        "irrops_or_noshow_451": evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput(
+                voluntary_fee_on_irrops_or_hotel_night_audit_noshow_breach=True
+            )
+        ),
+        "ota_travel_planning_755th_guide_409": evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput(
+                ota_travel_planning_755th_guide_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -86694,6 +86796,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "commercial_search_web_grounding_1630th_test_guard": commercial_search_web_grounding_1630th_test_guard,
         "commercial_agent_platform_75th_p1_guard": commercial_agent_platform_75th_p1_guard,
         "ecommerce_ai_shopping_bundle_round635_guard": ecommerce_ai_shopping_bundle_round635_guard,
+        "ota_travel_planning_755th_guide_guard": ota_travel_planning_755th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -126819,6 +126922,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="shp635-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 ECOMMERCE_AI_SHOPPING_BUNDLE_ROUND635_CONFIRM · Mandate: shop_bundle_r635_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ota-travel-planning-755th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 755 篇双语决策指南里程碑：OTA 机酒差旅智能规划、Hold-Before-Cancel 降价重订与 IRROPs 跨机酒改签沙盒 (Amadeus NDC vs. Sabre vs. Navan vs. Concur + Duffel)</div>
+            <div class="finops-sub">针对先退旧票导致低价舱被抢无座滞留、高频占座触发航司 $250 ADM 罚单与 UET 退票金过期、以及航班延误过午夜被酒店当 No-Show 砍房，执行两阶段 Hold-Before-Cancel 与 EMD-A 平移锁 (HTTP 422)、&lt;=2次 Hold 与 FEFO UET 核销锁 (HTTP 403) 及 Cat-33 免费改签与酒店 PMS 晚到保房锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="ota755-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度先退后订无座滞留、航司 $250 ADM 罚单/UET 过期与午夜酒店 No-Show 罚没综合损耗池 (USD)</span>
+            <input type="number" id="ota755-gross-input" value="520000" min="0" step="10000" oninput="recalcOtaTravelPlanning755thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 降价重订两阶段 Hold-Before-Cancel、Cat-31 净省 &gt;=$25 与 EMD-A 平移门禁</span>
+            <select id="ota755-hold-select" onchange="recalcOtaTravelPlanning755thGuideSandbox()">
+              <option value="enforced" selected>强制：先锁新票 HK 确认 + 扣 Cat-31 罚金净省 &gt;=$25 + 原子平移 EMD-A 选座行李</option>
+              <option value="breach">阻断：先退旧票后买新票致无座滞留、罚金倒挂或弄丢已购付费选座 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 无状态比价 (&lt;=2次 PNR Hold 防 $250 ADM) 与出票前 FEFO UET 退票金核销门禁</span>
+            <select id="ota755-adm-select" onchange="recalcOtaTravelPlanning755thGuideSandbox()">
+              <option value="enforced" selected>强制：100% 无状态 Shopping 比价 (&lt;=2次 Hold) + 出票前自动按 FEFO 冲抵 UET 退票池</option>
+              <option value="breach">否决：轮询 CreatePNR 占座招致 $250/张 ADM 罚单或放任到期 UET 抵用金作废 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 航变延误 &gt;=3h 自动挂载 ATPCO Cat-33 $0 改签与目的地酒店 Opera PMS 晚到保房门禁</span>
+            <select id="ota755-irrops-select" onchange="recalcOtaTravelPlanning755thGuideSandbox()">
+              <option value="enforced" selected>强制：延误 &gt;=3h 自动挂 Cat-33 INVOL $0 豁免 + 23:59 前向酒店 PMS 下发晚到保房锁</option>
+              <option value="breach">拦截：航变误按自愿改签收高额差价或跨午夜未通知酒店被按 No-Show 砍房罚没 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. OTA 机酒差旅规划、降价重订与跨模态 IRROPs 受托控制面模式</span>
+            <select id="ota755-opt-select" onchange="recalcOtaTravelPlanning755thGuideSandbox()">
+              <option value="enabled" selected>开启：先锁后退 + FEFO UET 核销 + 机酒 IRROPs 联动 (-44% 差旅损耗)</option>
+              <option value="baseline">关闭：传统先退后订与机酒孤岛无保护基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理重订滞留、ADM 罚单与酒店砍房敞口</div>
+            <div class="finops-kpi-val" id="ota755-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">机酒联动控制面介入后净票务与改签成本</div>
+            <div class="finops-kpi-val" id="ota755-net-kpi">$291,200</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省重买差价、ADM 罚金与退票金浪费</div>
+            <div class="finops-kpi-val" id="ota755-savings-kpi" style="color:#6ee7b7;">$228,800</div>
+          </div>
+        </div>
+        <div id="ota755-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 OTA_TRAVEL_PLANNING_755TH_GUIDE_CONFIRM · Mandate: ota_travel_755_optim_409
         </div>
       </div>
 
@@ -177448,6 +177612,79 @@ function recalcEcommerceAiShoppingBundleRound635Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_ECOMMERCE_AI_SHOPPING_BUNDLE_AUTHORIZED · Mandate: shop_bundle_r635_200';
+}}
+
+function recalcOtaTravelPlanning755thGuideSandbox() {{
+  const grossInput = document.getElementById('ota755-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const holdGate = document.getElementById('ota755-hold-select').value;
+  const admGate = document.getElementById('ota755-adm-select').value;
+  const irropsGate = document.getElementById('ota755-irrops-select').value;
+  const optMode = document.getElementById('ota755-opt-select').value;
+
+  const grossKpi = document.getElementById('ota755-gross-kpi');
+  const netKpi = document.getElementById('ota755-net-kpi');
+  const savingsKpi = document.getElementById('ota755-savings-kpi');
+  const statusKpi = document.getElementById('ota755-status-kpi');
+  const banner = document.getElementById('ota755-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (irropsGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 VOLUNTARY_FEE_ON_IRROPS_OR_HOTEL_NIGHT_AUDIT_NOSHOW_BREACH · Mandate: null';
+    return;
+  }}
+  if (admGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 PNR_CHURNING_ADM_RISK_OR_UNREDEEMED_FEFO_UET_VETO · Mandate: null';
+    return;
+  }}
+  if (holdGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 CANCEL_BEFORE_HOLD_OR_NEGATIVE_CAT31_NET_SAVINGS_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 OTA_TRAVEL_PLANNING_755TH_GUIDE_CONFIRM · Mandate: ota_travel_755_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_OTA_TRAVEL_PLANNING_AUTHORIZED · Mandate: ota_travel_755_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

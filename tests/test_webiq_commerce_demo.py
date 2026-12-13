@@ -51712,6 +51712,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ota_travel_planning_755th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OtaTravelPlanning755thGuidePolicyInput,
+            evaluate_ota_travel_planning_755th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "ota_travel_755_200",
+        )
+
+        hold = evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput(
+                cancel_before_hold_or_negative_cat31_net_savings_veto=True
+            )
+        )
+        self.assertEqual(hold["status_code"], 422)
+        self.assertEqual(
+            hold["decision"],
+            "CANCEL_BEFORE_HOLD_OR_NEGATIVE_CAT31_NET_SAVINGS_VETO",
+        )
+
+        adm = evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput(
+                pnr_churning_adm_risk_or_unredeemed_fefo_uet_veto=True
+            )
+        )
+        self.assertEqual(adm["status_code"], 403)
+        self.assertEqual(
+            adm["decision"],
+            "PNR_CHURNING_ADM_RISK_OR_UNREDEEMED_FEFO_UET_VETO",
+        )
+
+        irrops = evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput(
+                voluntary_fee_on_irrops_or_hotel_night_audit_noshow_breach=True
+            )
+        )
+        self.assertEqual(irrops["status_code"], 451)
+        self.assertEqual(
+            irrops["decision"],
+            "VOLUNTARY_FEE_ON_IRROPS_OR_HOTEL_NIGHT_AUDIT_NOSHOW_BREACH",
+        )
+
+        optim = evaluate_ota_travel_planning_755th_guide_policy(
+            OtaTravelPlanning755thGuidePolicyInput(
+                quarterly_stranded_cancel_adm_uet_and_noshow_pool_usd=520000.0,
+                ota_travel_planning_755th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 228800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 291200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "ota_travel_planning_755th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ota-travel-planning-755th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
