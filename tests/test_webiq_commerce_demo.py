@@ -53700,6 +53700,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_global_sales_tax_vat_100th_p6_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            GlobalSalesTaxVat100thP6PolicyInput,
+            evaluate_global_sales_tax_vat_100th_p6_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_global_sales_tax_vat_100th_p6_policy(
+            GlobalSalesTaxVat100thP6PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "glb_tax_p6_100_200",
+        )
+
+        vies = evaluate_global_sales_tax_vat_100th_p6_policy(
+            GlobalSalesTaxVat100thP6PolicyInput(
+                invalid_vies_vat_exemption_or_5digit_zip_misrate_veto=True
+            )
+        )
+        self.assertEqual(vies["status_code"], 422)
+        self.assertEqual(
+            vies["decision"],
+            "INVALID_VIES_VAT_EXEMPTION_OR_5DIGIT_ZIP_MISRATE_VETO",
+        )
+
+        nex = evaluate_global_sales_tax_vat_100th_p6_policy(
+            GlobalSalesTaxVat100thP6PolicyInput(
+                missed_wayfair_hris_nexus_or_mfl_double_remit_veto=True
+            )
+        )
+        self.assertEqual(nex["status_code"], 403)
+        self.assertEqual(
+            nex["decision"],
+            "MISSED_WAYFAIR_HRIS_NEXUS_OR_MFL_DOUBLE_REMIT_VETO",
+        )
+
+        edge = evaluate_global_sales_tax_vat_100th_p6_policy(
+            GlobalSalesTaxVat100thP6PolicyInput(
+                tax_api_outage_zero_tax_or_rma_tax_date_drift_breach=True
+            )
+        )
+        self.assertEqual(edge["status_code"], 451)
+        self.assertEqual(
+            edge["decision"],
+            "TAX_API_OUTAGE_ZERO_TAX_OR_RMA_TAX_DATE_DRIFT_BREACH",
+        )
+
+        optim = evaluate_global_sales_tax_vat_100th_p6_policy(
+            GlobalSalesTaxVat100thP6PolicyInput(
+                quarterly_uncollected_nexus_fake_vies_and_mfl_pool_usd=540000.0,
+                global_sales_tax_vat_100th_p6_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 237600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "global_sales_tax_vat_100th_p6_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "global-sales-tax-vat-100th-p6-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
