@@ -58668,6 +58668,82 @@ def evaluate_agent_payment_five_protocols_1075th_svg_policy(
 
 
 @dataclass(frozen=True)
+class CommercialSearchWebGrounding1630thTestPolicyInput:
+    quarterly_stale_cache_dom_injection_and_token_burn_pool_usd: float = 490000.0
+    stale_search_cache_or_gtin14_accessory_mismatch_veto: bool = False
+    hidden_dom_prompt_injection_or_unverified_lei_vintage_veto: bool = False
+    unrouted_full_html_token_burn_or_tdmrep_copyright_breach: bool = False
+    commercial_search_web_grounding_1630th_test_ready: bool = False
+
+
+def evaluate_commercial_search_web_grounding_1630th_test_policy(
+    policy_input: CommercialSearchWebGrounding1630thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_stale_cache_dom_injection_and_token_burn_pool_usd
+        ),
+    )
+    if policy_input.unrouted_full_html_token_burn_or_tdmrep_copyright_breach:
+        return {
+            "status_code": 451,
+            "decision": "UNROUTED_FULL_HTML_TOKEN_BURN_OR_TDMREP_COPYRIGHT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.hidden_dom_prompt_injection_or_unverified_lei_vintage_veto:
+        return {
+            "status_code": 403,
+            "decision": "HIDDEN_DOM_PROMPT_INJECTION_OR_UNVERIFIED_LEI_VINTAGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.stale_search_cache_or_gtin14_accessory_mismatch_veto:
+        return {
+            "status_code": 422,
+            "decision": "STALE_SEARCH_CACHE_OR_GTIN14_ACCESSORY_MISMATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.commercial_search_web_grounding_1630th_test_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "COMMERCIAL_SEARCH_GROUNDING_1630TH_TEST_CONFIRM",
+            "mandate_token": "web_ground_1630_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_COMMERCIAL_SEARCH_WEB_GROUNDING_AUTHORIZED",
+        "mandate_token": "web_ground_1630_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -85624,6 +85700,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    commercial_search_web_grounding_1630th_test_guard = {
+        "authorized_200": evaluate_commercial_search_web_grounding_1630th_test_policy(
+            CommercialSearchWebGrounding1630thTestPolicyInput()
+        ),
+        "cache_or_gtin_422": evaluate_commercial_search_web_grounding_1630th_test_policy(
+            CommercialSearchWebGrounding1630thTestPolicyInput(
+                stale_search_cache_or_gtin14_accessory_mismatch_veto=True
+            )
+        ),
+        "dom_or_lei_403": evaluate_commercial_search_web_grounding_1630th_test_policy(
+            CommercialSearchWebGrounding1630thTestPolicyInput(
+                hidden_dom_prompt_injection_or_unverified_lei_vintage_veto=True
+            )
+        ),
+        "funnel_or_tdmrep_451": evaluate_commercial_search_web_grounding_1630th_test_policy(
+            CommercialSearchWebGrounding1630thTestPolicyInput(
+                unrouted_full_html_token_burn_or_tdmrep_copyright_breach=True
+            )
+        ),
+        "commercial_search_web_grounding_1630th_test_409": evaluate_commercial_search_web_grounding_1630th_test_policy(
+            CommercialSearchWebGrounding1630thTestPolicyInput(
+                commercial_search_web_grounding_1630th_test_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -86385,6 +86487,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "ecommerce_hybrid_site_search_round630_guard": ecommerce_hybrid_site_search_round630_guard,
         "enterprise_agentic_commerce_750th_guide_guard": enterprise_agentic_commerce_750th_guide_guard,
         "agent_payment_five_protocols_1075th_svg_guard": agent_payment_five_protocols_1075th_svg_guard,
+        "commercial_search_web_grounding_1630th_test_guard": commercial_search_web_grounding_1630th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -126327,6 +126430,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="pay1075-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 AGENT_PAYMENT_FIVE_PROTOCOLS_1075TH_SVG_CONFIRM · Mandate: pay_5proto_1075_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="commercial-search-web-grounding-1630th-test-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,630 项确定性单元测试重大里程碑：实时商业搜索与网页接地五大引擎选型与 85/12/3 漏斗沙盒 (Microsoft Web IQ vs. Perplexity Sonar vs. Tavily vs. Exa vs. Firecrawl)</div>
+            <div class="finops-sub">针对盲信 10 天前黑五缓存旧价与 $29 配件钓鱼自动退差价、评论区 0px 隐藏提示词注入与同名供应商乌龙停单、以及 100% 跑无头浏览器烧穿 7.1x Token 与违背 W3C TDMRep，执行 /v3/browse 实时 GTIN14 现货锁 (HTTP 422)、边缘 HTML AST 净化与 20位 LEI 锚定锁 (HTTP 403) 及 85/12/3 漏斗与版权锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="gnd1630-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度缓存旧价/$29配件错赔、评论区0px隐藏注入与全量抓整页HTML 7.1x算力损耗池 (USD)</span>
+            <input type="number" id="gnd1630-gross-input" value="490000" min="0" step="10000" oninput="recalcCommercialSearchWebGrounding1630thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 结账与价保前 /v3/browse 实时抓取及 14位 GTIN 全新现货门禁</span>
+            <select id="gnd1630-gtin-select" onchange="recalcCommercialSearchWebGrounding1630thTestSandbox()">
+              <option value="enforced" selected>强制：liveCrawlSucceeded=true + 14位 GTIN 精确匹配 + NewCondition + InStock</option>
+              <option value="breach">阻断：直接拿 10天前黑五搜索摘要缓存价或 $29 手机壳配件价给整机退差价 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 边缘 HTML AST 0px 隐藏节点剥离与 20位 GLEIF LEI 实体锚定门禁</span>
+            <select id="gnd1630-ast-select" onchange="recalcCommercialSearchWebGrounding1630thTestSandbox()">
+              <option value="enforced" selected>强制：物理删除 0px/opacity:0 注入节点 + 校验 20位 LEI 与原始 datePublished</option>
+              <option value="breach">否决：未清洗评论区隐藏提示词注入或因同名异地企业官司误杀核心供应商 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 85/12/3 三级 FinOps 接地漏斗 (削减 7.1x Token) 与 W3C TDMRep 版权门禁</span>
+            <select id="gnd1630-funnel-select" onchange="recalcCommercialSearchWebGrounding1630thTestSandbox()">
+              <option value="enforced" selected>强制：85% Web IQ Passage 切片 + 12% /v3/browse + 3% 动态提取 + 严守 TDMRep</option>
+              <option value="breach">拦截：100% 流量拉起无头浏览器塞 50KB 整页 HTML 或强爬 tdm-reservation:1 研报 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 五大实时商业搜索接地分级路由与受托控制面模式</span>
+            <select id="gnd1630-opt-select" onchange="recalcCommercialSearchWebGrounding1630thTestSandbox()">
+              <option value="enabled" selected>开启：85/12/3 漏斗 + /v3/browse GTIN14 锁 + AST 净化 (-44% 接地与错赔损耗)</option>
+              <option value="baseline">关闭：传统盲信搜索缓存摘要与全量无头爬虫基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理缓存错赔、DOM 注入与 7.1x 算力敞口</div>
+            <div class="finops-kpi-val" id="gnd1630-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">85/12/3 接地控制面介入后净 API 与运营成本</div>
+            <div class="finops-kpi-val" id="gnd1630-net-kpi">$274,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省价保错赔、停单损失与 Token 账单</div>
+            <div class="finops-kpi-val" id="gnd1630-savings-kpi" style="color:#6ee7b7;">$215,600</div>
+          </div>
+        </div>
+        <div id="gnd1630-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 COMMERCIAL_SEARCH_GROUNDING_1630TH_TEST_CONFIRM · Mandate: web_ground_1630_optim_409
         </div>
       </div>
 
@@ -176737,6 +176901,79 @@ function recalcAgentPaymentFiveProtocols1075thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_AGENT_PAYMENT_FIVE_PROTOCOLS_AUTHORIZED · Mandate: pay_5proto_1075_200';
+}}
+
+function recalcCommercialSearchWebGrounding1630thTestSandbox() {{
+  const grossInput = document.getElementById('gnd1630-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const gtinGate = document.getElementById('gnd1630-gtin-select').value;
+  const astGate = document.getElementById('gnd1630-ast-select').value;
+  const funnelGate = document.getElementById('gnd1630-funnel-select').value;
+  const optMode = document.getElementById('gnd1630-opt-select').value;
+
+  const grossKpi = document.getElementById('gnd1630-gross-kpi');
+  const netKpi = document.getElementById('gnd1630-net-kpi');
+  const savingsKpi = document.getElementById('gnd1630-savings-kpi');
+  const statusKpi = document.getElementById('gnd1630-status-kpi');
+  const banner = document.getElementById('gnd1630-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (funnelGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 UNROUTED_FULL_HTML_TOKEN_BURN_OR_TDMREP_COPYRIGHT_BREACH · Mandate: null';
+    return;
+  }}
+  if (astGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 HIDDEN_DOM_PROMPT_INJECTION_OR_UNVERIFIED_LEI_VINTAGE_VETO · Mandate: null';
+    return;
+  }}
+  if (gtinGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 STALE_SEARCH_CACHE_OR_GTIN14_ACCESSORY_MISMATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 COMMERCIAL_SEARCH_GROUNDING_1630TH_TEST_CONFIRM · Mandate: web_ground_1630_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_SEARCH_WEB_GROUNDING_AUTHORIZED · Mandate: web_ground_1630_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
