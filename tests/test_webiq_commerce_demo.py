@@ -52777,6 +52777,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_a2a_pay_by_bank_770th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            A2aPayByBank770thGuidePolicyInput,
+            evaluate_a2a_pay_by_bank_770th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_a2a_pay_by_bank_770th_guide_policy(
+            A2aPayByBank770thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "a2a_bank_770_200",
+        )
+
+        r01 = evaluate_a2a_pay_by_bank_770th_guide_policy(
+            A2aPayByBank770thGuidePolicyInput(
+                unverified_ach_pull_shipment_or_r01_nsf_bounce_veto=True
+            )
+        )
+        self.assertEqual(r01["status_code"], 422)
+        self.assertEqual(
+            r01["decision"],
+            "UNVERIFIED_ACH_PULL_SHIPMENT_OR_R01_NSF_BOUNCE_VETO",
+        )
+
+        oauth = evaluate_a2a_pay_by_bank_770th_guide_policy(
+            A2aPayByBank770thGuidePolicyInput(
+                screen_scraping_credentials_or_vop_mismatch_veto=True
+            )
+        )
+        self.assertEqual(oauth["status_code"], 403)
+        self.assertEqual(
+            oauth["decision"],
+            "SCREEN_SCRAPING_CREDENTIALS_OR_VOP_MISMATCH_VETO",
+        )
+
+        rebate = evaluate_a2a_pay_by_bank_770th_guide_policy(
+            A2aPayByBank770thGuidePolicyInput(
+                high_ticket_card_mdr_bleed_or_premature_ach_refund_breach=True
+            )
+        )
+        self.assertEqual(rebate["status_code"], 451)
+        self.assertEqual(
+            rebate["decision"],
+            "HIGH_TICKET_CARD_MDR_BLEED_OR_PREMATURE_ACH_REFUND_BREACH",
+        )
+
+        optim = evaluate_a2a_pay_by_bank_770th_guide_policy(
+            A2aPayByBank770thGuidePolicyInput(
+                quarterly_ach_r01_kiting_r10_clawback_and_card_mdr_pool_usd=530000.0,
+                a2a_pay_by_bank_770th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 233200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "a2a_pay_by_bank_770th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "a2a-pay-by-bank-770th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
