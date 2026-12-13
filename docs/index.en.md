@@ -2,12 +2,12 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`763` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`764` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (75 guides)](#platform-grounding)
-- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (89 guides)](#payments-mandates)
+- [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (90 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (265 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (163 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (74 guides)](#saas-finops-micropayments)
@@ -101,7 +101,7 @@
 | 75 | **🏆 75th Pillar-1 Guide Major Milestone: Commercial Agent Build-Path & 4-Platform Orchestration Selection Playbook (`Microsoft Copilot Studio + Dynamics 365 Connectors` vs. `Azure AI Foundry + Semantic Kernel / LangGraph` vs. `Salesforce Agentforce` vs. `Shopify Sidekick / Storefront MCP` · 🏆 75th Pillar-1 Guide Major Milestone!), Public Front-Door `15% Price-Epoch Semantic Cache + 80% Foundry Phi-4 SLM` Deflection (`$0.032/conv`), End-to-End `Entra ID OBO` Database `RLS` + `Power Platform DLP` Locks (`0` Shared Admin Key Leaks) & "Front-Store / Back-Factory" `MCP` Offload to 4-Step `Foundry LangGraph Outbox Sagas (<5s 0420)` (`-44%` TCO) FAQ** | [English](commercial-agent-platform-75th-p1-guide-faq.en.md) · [中文](commercial-agent-platform-75th-p1-guide-faq.md) |
 
 <a id="payments-mandates"></a>
-## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (89 Guides)
+## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (90 Guides)
 
 > Covers Google AP2, Stripe SPT, Visa VIC / TAP, Mastercard Agent Pay, PayPal, UCP/ACP interoperability, decoupled 3DS2, FIDO2/Passkey hardware binding, and payload-hash idempotency.
 
@@ -196,6 +196,7 @@
 | 87 | **🏆 735th Bilingual SA Decision Guide Milestone: Agent Payment & Checkout 5-Protocol Selection Playbook (`Stripe Agent Toolkit (Shared Payment Tokens)` vs. `Visa Intelligent Commerce (VIC + TAP)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `JIT Corporate Virtual Cards` · 🏆 735th Bilingual SA Decision Guide Major Milestone!), Zero-`PAN` Enclave + `1-Seller-1-Scoped-Sub-Token` (`Seller_MID + Max_Cents + <=900s TTL`) Partitioning (`0%` Pool Contention), Daytime `W3C FIDO2 SPC` `CIT` + `15-Digit Network Trace ID` 03:00 AM `MIT` Chaining (`98.6%` Approval) & Table-Driven `MCC 0%/+2%/+15%` Capture Drift Locks + `<5s ISO 8583 0420` Residual Zeroing (`-44%` Bleed) FAQ** | [English](agent-payment-five-protocols-spt-vic-735th-guide-faq.en.md) · [中文](agent-payment-five-protocols-spt-vic-735th-guide-faq.md) |
 | 88 | **Consumer `BNPL` (`Affirm / Klarna / Afterpay`) & Enterprise `B2B Trade Credit Net-30/60` (`Balance / Slope / Hokodo`) Checkout Orchestration, `2.2x MDR` Margin Floor, Host `A2UI TILA` Handover & Principal-First Partial-RMA Re-Amortization Playbook (Round 629), `Weighted_Margin >= 2.2x BNPL_MDR & AOV >= $75` Gates + Anti-Bracketing `$0-Down` Veto (`>=3 Sizes`), Isolated Host `A2UI CFPB Reg Z / TILA` Handover + Registered `D&B DUNS` Commercial Warehouse Locks & Carrier First-Scan `14-Day Autopay Snooze` + Principal-First `/adjust_principal` Re-Amortization (`-44%` Bleed) FAQ** | [English](bnpl-b2b-trade-credit-checkout-re-amortization-round629-faq.en.md) · [中文](bnpl-b2b-trade-credit-checkout-re-amortization-round629-faq.md) |
 | 89 | **🏆 1,075th Architecture SVG & 525th Interactive Policy Sandbox Dual Milestone: Agent Payment & Checkout 5-Protocol Selection & Tiered `HITL` Authorization Boundaries Playbook (`Stripe Agent Toolkit (Shared Payment Tokens)` vs. `Visa Intelligent Commerce (VIC + TAP)` vs. `Mastercard Agent Pay` vs. `PayPal Agentic Toolkit` vs. `JIT Corporate Virtual Cards` · 🏆 1,075th SVG & 525th Sandbox Dual Major Milestone!), Zero-`PAN` Enclave + `1-Seller-1-Scoped-Sub-Token` (`Seller_MID + Max_Cents + <=900s TTL`) Isolation (`0%` Pool Contention), 3-Tier Out-of-Band `W3C FIDO2 SPC HITL` + `15-Digit CIT-to-MIT Network Trace ID` Chaining (`98.6%` 3AM Approval) & Table-Driven `MCC 0%/+2%/+15%` Drift Corridors + `<5s ISO 8583 0420` Residual Reversal (`-44%` Bleed) FAQ** | [English](agent-payment-five-protocols-1075th-svg-525th-sandbox-faq.en.md) · [中文](agent-payment-five-protocols-1075th-svg-525th-sandbox-faq.md) |
+| 90 | **🏆 Round 645 & 90th Pillar-2 Guide Dual Milestone: Consumer `BNPL` (`Affirm / Klarna / Afterpay`) & Enterprise `B2B Trade Credit Net-30/60` (`Balance / Slope / Hokodo`) Checkout Orchestration, `2.2x MDR` Margin Floor, Host `A2UI TILA` Handover & Principal-First Partial-RMA Re-Amortization Playbook (🏆 Round 645 & 90th Pillar-2 Guide Dual Major Milestone!), `Weighted_Margin >= 2.2x BNPL_MDR & AOV >= $75` Gates + Anti-Bracketing `$0-Down` Veto (`>=3 Sizes`), Isolated Host `A2UI CFPB Reg Z / TILA` Handover + Registered `D&B DUNS` Commercial Warehouse Locks & Carrier First-Scan `14-Day Autopay Snooze` + Principal-First `/adjust_principal` Re-Amortization (`-44%` Bleed) FAQ** | [English](bnpl-b2b-trade-credit-90th-p2-round645-faq.en.md) · [中文](bnpl-b2b-trade-credit-90th-p2-round645-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
 ## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (265 Guides)
