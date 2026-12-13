@@ -54694,6 +54694,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_gift_card_stored_value_aml_breakage_1675th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput,
+            evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "gift_wallet_1675_200",
+        )
+
+        pin = evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput(
+                gift_card_pin_enumeration_or_stolen_funding_veto=True
+            )
+        )
+        self.assertEqual(pin["status_code"], 422)
+        self.assertEqual(
+            pin["decision"],
+            "GIFT_CARD_PIN_ENUMERATION_OR_STOLEN_FUNDING_VETO",
+        )
+
+        aml = evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput(
+                aml_prepaid_2k_cap_or_gift_for_gift_cashout_veto=True
+            )
+        )
+        self.assertEqual(aml["status_code"], 403)
+        self.assertEqual(
+            aml["decision"],
+            "AML_PREPAID_2K_CAP_OR_GIFT_FOR_GIFT_CASHOUT_VETO",
+        )
+
+        brk = evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput(
+                card_act_5yr_expiry_or_escheatment_domicile_breach=True
+            )
+        )
+        self.assertEqual(brk["status_code"], 451)
+        self.assertEqual(
+            brk["decision"],
+            "CARD_ACT_5YR_EXPIRY_OR_ESCHEATMENT_DOMICILE_BREACH",
+        )
+
+        optim = evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput(
+                quarterly_bot_draining_egift_chargeback_and_escheat_pool_usd=520000.0,
+                gift_card_wallet_1675th_test_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 234000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 286000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "gift_card_wallet_1675th_test_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "gift-card-stored-value-aml-breakage-1675th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

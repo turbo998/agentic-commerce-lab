@@ -62088,6 +62088,82 @@ def evaluate_embedded_warranty_shipping_protection_1120th_svg_policy(
 
 
 @dataclass(frozen=True)
+class GiftCardStoredValueAmlBreakage1675thTestPolicyInput:
+    quarterly_bot_draining_egift_chargeback_and_escheat_pool_usd: float = 520000.0
+    gift_card_pin_enumeration_or_stolen_funding_veto: bool = False
+    aml_prepaid_2k_cap_or_gift_for_gift_cashout_veto: bool = False
+    card_act_5yr_expiry_or_escheatment_domicile_breach: bool = False
+    gift_card_wallet_1675th_test_ready: bool = False
+
+
+def evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+    policy_input: GiftCardStoredValueAmlBreakage1675thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_bot_draining_egift_chargeback_and_escheat_pool_usd
+        ),
+    )
+    if policy_input.card_act_5yr_expiry_or_escheatment_domicile_breach:
+        return {
+            "status_code": 451,
+            "decision": "CARD_ACT_5YR_EXPIRY_OR_ESCHEATMENT_DOMICILE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.aml_prepaid_2k_cap_or_gift_for_gift_cashout_veto:
+        return {
+            "status_code": 403,
+            "decision": "AML_PREPAID_2K_CAP_OR_GIFT_FOR_GIFT_CASHOUT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.gift_card_pin_enumeration_or_stolen_funding_veto:
+        return {
+            "status_code": 422,
+            "decision": "GIFT_CARD_PIN_ENUMERATION_OR_STOLEN_FUNDING_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.gift_card_wallet_1675th_test_ready:
+        savings = round(gross_pool * 0.45, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "GIFT_CARD_WALLET_1675TH_TEST_CONFIRM",
+            "mandate_token": "gift_wallet_1675_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_GIFT_CARD_STORED_VALUE_AUTHORIZED",
+        "mandate_token": "gift_wallet_1675_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -90214,6 +90290,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    gift_card_wallet_1675th_test_guard = {
+        "authorized_200": evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput()
+        ),
+        "pin_enum_422": evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput(
+                gift_card_pin_enumeration_or_stolen_funding_veto=True
+            )
+        ),
+        "aml_cashout_403": evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput(
+                aml_prepaid_2k_cap_or_gift_for_gift_cashout_veto=True
+            )
+        ),
+        "escheat_breakage_451": evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput(
+                card_act_5yr_expiry_or_escheatment_domicile_breach=True
+            )
+        ),
+        "gift_card_wallet_1675th_test_409": evaluate_gift_card_stored_value_aml_breakage_1675th_test_policy(
+            GiftCardStoredValueAmlBreakage1675thTestPolicyInput(
+                gift_card_wallet_1675th_test_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -91020,6 +91122,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "subscription_cit_mit_r675_guard": subscription_cit_mit_r675_guard,
         "high_heat_bot_defense_795th_guide_guard": high_heat_bot_defense_795th_guide_guard,
         "embedded_warranty_1120th_svg_guard": embedded_warranty_1120th_svg_guard,
+        "gift_card_wallet_1675th_test_guard": gift_card_wallet_1675th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -133707,6 +133810,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="warr1120-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 EMBEDDED_WARRANTY_1120TH_SVG_CONFIRM · Mandate: emb_warr_1120_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="gift-card-stored-value-aml-breakage-1675th-test-sandbox" style="margin-top:12px;border-color:#f59e0b;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,675 个确定性单元测试重大里程碑：电商闭环礼品卡与储值钱包、防枚举刮码、FinCEN 反洗钱与 ASC 606 Breakage 沙盒 (Blackhawk/InComm vs. Rise.ai/Govalo vs. Adyen/Stripe vs. Talon.One)</div>
+            <div class="finops-sub">针对超市货架未激活礼品卡被提前抄码吸干、黑卡秒买电子卡套现、用礼品卡买新礼品卡或退货到借记卡洗钱、以及特拉华州将 5年沉淀余额 100% 没收充公，执行 8位独立 Scratch PIN 与 4-24h 冷静期锁 (HTTP 422)、FinCEN $2k 上限与退货原轨锁 (HTTP 403) 及 CARD Act 5年有效期与豁免州 GiftCo 锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="gift1675-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度礼品卡暴力枚举盗刷、黑卡买电子卡拒付、退货洗钱与州政府充公损耗池 (USD)</span>
+            <input type="number" id="gift1675-gross-input" value="520000" min="0" step="10000" oninput="recalcGiftCardWallet1675thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 128位卡号 + 8位独立刮码 PIN、货架预探测作废与高额电子卡 4-24h 冷静期门禁</span>
+            <select id="gift1675-pin-select" onchange="recalcGiftCardWallet1675thTestSandbox()">
+              <option value="enforced" selected>强制：查余额/核销必验 8位 Scratch PIN + 未激活前被查自动锁卡 + 电子卡 4h 延迟</option>
+              <option value="breach">阻断：规律卡号被爬虫每秒扫 5,000 次吸干或黑卡秒买 $500 电子卡 10分钟变现 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. FinCEN &lt;=$2,000 闭环豁免上限、严禁“以卡买卡”与退货原轨锁死门禁</span>
+            <select id="gift1675-aml-select" onchange="recalcGiftCardWallet1675thTestSandbox()">
+              <option value="enforced" selected>强制：单卡 &lt;=$2,000 + 禁买其他礼品卡/金条 + 退货 100% 强制退回原礼品卡账本</option>
+              <option value="breach">否决：用礼品卡套娃买新礼品卡洗白或买衣服后到门店退货刷进个人借记卡套现 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 联邦 CARD Act (&gt;=5年有效) 双子账本隔离与豁免州 GiftCo LLC 沉淀资金保护门禁</span>
+            <select id="gift1675-brk-select" onchange="recalcGiftCardWallet1675thTestSandbox()">
+              <option value="enforced" selected>强制：有偿卡永不过期与促销券分账 + 豁免州 GiftCo 发行留存 100% Breakage 纯利</option>
+              <option value="breach">拦截：将有偿礼品卡设为 1年过期违法或因特拉华州主体被 100% 没收沉淀余额 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 闭环礼品卡反欺诈与 ASC 606 Breakage 收益保护控制面模式</span>
+            <select id="gift1675-opt-select" onchange="recalcGiftCardWallet1675thTestSandbox()">
+              <option value="enabled" selected>开启：独立 PIN 防扫 + FinCEN 防套现 + 豁免州 GiftCo (-45% 盗刷与充公损耗)</option>
+              <option value="baseline">关闭：传统递增卡号秒发码与单一主体混账基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理礼品卡撞库盗刷、洗钱拒付与充公敞口</div>
+            <div class="finops-kpi-val" id="gift1675-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">独立 PIN、原轨退货与 GiftCo 控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="gift1675-net-kpi">$286,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回盗刷损失并留存 ASC 606 Breakage 纯利</div>
+            <div class="finops-kpi-val" id="gift1675-savings-kpi" style="color:#6ee7b7;">$234,000</div>
+          </div>
+        </div>
+        <div id="gift1675-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 GIFT_CARD_WALLET_1675TH_TEST_CONFIRM · Mandate: gift_wallet_1675_optim_409
         </div>
       </div>
 
@@ -187402,6 +187566,79 @@ function recalcEmbeddedWarranty1120thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_EMBEDDED_WARRANTY_AUTHORIZED · Mandate: emb_warr_1120_200';
+}}
+
+function recalcGiftCardWallet1675thTestSandbox() {{
+  const grossInput = document.getElementById('gift1675-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const pinGate = document.getElementById('gift1675-pin-select').value;
+  const amlGate = document.getElementById('gift1675-aml-select').value;
+  const brkGate = document.getElementById('gift1675-brk-select').value;
+  const optMode = document.getElementById('gift1675-opt-select').value;
+
+  const grossKpi = document.getElementById('gift1675-gross-kpi');
+  const netKpi = document.getElementById('gift1675-net-kpi');
+  const savingsKpi = document.getElementById('gift1675-savings-kpi');
+  const statusKpi = document.getElementById('gift1675-status-kpi');
+  const banner = document.getElementById('gift1675-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (brkGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 CARD_ACT_5YR_EXPIRY_OR_ESCHEATMENT_DOMICILE_BREACH · Mandate: null';
+    return;
+  }}
+  if (amlGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 AML_PREPAID_2K_CAP_OR_GIFT_FOR_GIFT_CASHOUT_VETO · Mandate: null';
+    return;
+  }}
+  if (pinGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 GIFT_CARD_PIN_ENUMERATION_OR_STOLEN_FUNDING_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.45);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 GIFT_CARD_WALLET_1675TH_TEST_CONFIRM · Mandate: gift_wallet_1675_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_GIFT_CARD_STORED_VALUE_AUTHORIZED · Mandate: gift_wallet_1675_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
