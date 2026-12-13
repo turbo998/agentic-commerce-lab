@@ -54055,6 +54055,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_ecommerce_fraud_insult_rescue_r669_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EcommerceFraudInsultRescueR669PolicyInput,
+            evaluate_ecommerce_fraud_insult_rescue_r669_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_ecommerce_fraud_insult_rescue_r669_policy(
+            EcommerceFraudInsultRescueR669PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "frd_rsc_r669_200",
+        )
+
+        tri = evaluate_ecommerce_fraud_insult_rescue_r669_policy(
+            EcommerceFraudInsultRescueR669PolicyInput(
+                triangulation_identity_mismatch_or_carrier_reroute_veto=True
+            )
+        )
+        self.assertEqual(tri["status_code"], 422)
+        self.assertEqual(
+            tri["decision"],
+            "TRIANGULATION_IDENTITY_MISMATCH_OR_CARRIER_REROUTE_VETO",
+        )
+
+        ind = evaluate_ecommerce_fraud_insult_rescue_r669_policy(
+            EcommerceFraudInsultRescueR669PolicyInput(
+                blanket_indemnity_overpay_or_unrescued_false_decline_veto=True
+            )
+        )
+        self.assertEqual(ind["status_code"], 403)
+        self.assertEqual(
+            ind["decision"],
+            "BLANKET_INDEMNITY_OVERPAY_OR_UNRESCUED_FALSE_DECLINE_VETO",
+        )
+
+        wms = evaluate_ecommerce_fraud_insult_rescue_r669_policy(
+            EcommerceFraudInsultRescueR669PolicyInput(
+                expired_indemnity_guarantee_ttl_or_unverified_address_edit_breach=True
+            )
+        )
+        self.assertEqual(wms["status_code"], 451)
+        self.assertEqual(
+            wms["decision"],
+            "EXPIRED_INDEMNITY_GUARANTEE_TTL_OR_UNVERIFIED_ADDRESS_EDIT_BREACH",
+        )
+
+        optim = evaluate_ecommerce_fraud_insult_rescue_r669_policy(
+            EcommerceFraudInsultRescueR669PolicyInput(
+                quarterly_false_decline_insult_triangulation_and_indemnity_pool_usd=540000.0,
+                ecommerce_fraud_insult_rescue_r669_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 232200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 307800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "ecommerce_fraud_insult_rescue_r669_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "ecommerce-fraud-insult-rescue-r669-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
