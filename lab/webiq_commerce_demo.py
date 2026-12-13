@@ -58744,6 +58744,82 @@ def evaluate_commercial_search_web_grounding_1630th_test_policy(
 
 
 @dataclass(frozen=True)
+class CommercialAgentPlatform75thP1PolicyInput:
+    quarterly_public_pack_burn_admin_key_and_erp_504_pool_usd: float = 540000.0
+    public_chitchat_message_pack_credit_burn_veto: bool = False
+    shared_admin_key_or_missing_entra_obo_rls_veto: bool = False
+    lowcode_direct_mutation_or_uncompensated_504_saga_breach: bool = False
+    commercial_agent_platform_75th_p1_ready: bool = False
+
+
+def evaluate_commercial_agent_platform_75th_p1_policy(
+    policy_input: CommercialAgentPlatform75thP1PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_public_pack_burn_admin_key_and_erp_504_pool_usd
+        ),
+    )
+    if policy_input.lowcode_direct_mutation_or_uncompensated_504_saga_breach:
+        return {
+            "status_code": 451,
+            "decision": "LOWCODE_DIRECT_MUTATION_OR_UNCOMPENSATED_504_SAGA_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.shared_admin_key_or_missing_entra_obo_rls_veto:
+        return {
+            "status_code": 403,
+            "decision": "SHARED_ADMIN_KEY_OR_MISSING_ENTRA_OBO_RLS_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.public_chitchat_message_pack_credit_burn_veto:
+        return {
+            "status_code": 422,
+            "decision": "PUBLIC_CHITCHAT_MESSAGE_PACK_CREDIT_BURN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.commercial_agent_platform_75th_p1_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "COMMERCIAL_AGENT_PLATFORM_75TH_P1_CONFIRM",
+            "mandate_token": "plat_4way_75p1_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_COMMERCIAL_AGENT_PLATFORM_AUTHORIZED",
+        "mandate_token": "plat_4way_75p1_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -85726,6 +85802,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    commercial_agent_platform_75th_p1_guard = {
+        "authorized_200": evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput()
+        ),
+        "pack_burn_422": evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput(
+                public_chitchat_message_pack_credit_burn_veto=True
+            )
+        ),
+        "admin_key_or_rls_403": evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput(
+                shared_admin_key_or_missing_entra_obo_rls_veto=True
+            )
+        ),
+        "saga_504_451": evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput(
+                lowcode_direct_mutation_or_uncompensated_504_saga_breach=True
+            )
+        ),
+        "commercial_agent_platform_75th_p1_409": evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput(
+                commercial_agent_platform_75th_p1_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -86488,6 +86590,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "enterprise_agentic_commerce_750th_guide_guard": enterprise_agentic_commerce_750th_guide_guard,
         "agent_payment_five_protocols_1075th_svg_guard": agent_payment_five_protocols_1075th_svg_guard,
         "commercial_search_web_grounding_1630th_test_guard": commercial_search_web_grounding_1630th_test_guard,
+        "commercial_agent_platform_75th_p1_guard": commercial_agent_platform_75th_p1_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -126491,6 +126594,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="gnd1630-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 COMMERCIAL_SEARCH_GROUNDING_1630TH_TEST_CONFIRM · Mandate: web_ground_1630_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="commercial-agent-platform-75th-p1-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第一架构域第 75 篇重大里程碑：商业 Agent 四大平台选型与“前店后厂”混合编排沙盒 (Copilot Studio + D365 vs. Azure AI Foundry + LangGraph vs. Agentforce vs. Shopify Sidekick)</div>
+            <div class="finops-sub">针对公网匿名游客闲聊烧穿 $2/会话消息包、共享管理员密钥跨租户泄露 B2B 协议底价、以及低代码线性流遇 SAP 504 单边吞钱无单或重试发两车货，执行 15% 价格纪元缓存与 80% Phi-4 SLM 分流锁 (HTTP 422)、Entra ID OBO 数据库 RLS 与 DLP 锁 (HTTP 403) 及后厂 LangGraph 四步 Outbox Saga 锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="plt75p1-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度公网消息包空耗、B2B 协议底价跨租户泄密与 ERP 504 单边吞钱/双发综合损耗池 (USD)</span>
+            <input type="number" id="plt75p1-gross-input" value="540000" min="0" step="10000" oninput="recalcCommercialAgentPlatform75thP1Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 公网入口 15% 价格纪元语义缓存与 80% Foundry Phi-4 SLM 分流门禁</span>
+            <select id="plt75p1-slm-select" onchange="recalcCommercialAgentPlatform75thP1Sandbox()">
+              <option value="enforced" selected>强制：15% Price-Epoch 隔离缓存 + 80% Phi-4 SLM ($0.07/1M) 消化问答 + 5% 交易升级</option>
+              <option value="breach">阻断：公网匿名闲聊直接打穿按 $2/会话或消息包计费的商业低代码 Agent (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 零共享管理员密钥、全链路 Entra ID OBO 透传与数据库 RLS 门禁</span>
+            <select id="plt75p1-obo-select" onchange="recalcCommercialAgentPlatform75thP1Sandbox()">
+              <option value="enforced" selected>强制：废除共享 Admin 密钥 + 透传 Entra ID OBO 触发数据库 RLS + Power Platform DLP</option>
+              <option value="breach">否决：连接器硬编码静态共享 Service Principal Admin 密钥导致跨经销商套取底价 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. “前店后厂” MCP 卸载至 Foundry LangGraph 四步 Outbox Saga 门禁</span>
+            <select id="plt75p1-saga-select" onchange="recalcCommercialAgentPlatform75thP1Sandbox()">
+              <option value="enforced" selected>强制：SAP Simulate -&gt; Hold -&gt; 504 先按 BSTKD 回读 -&gt; Capture / &lt;5s 0420 自动冲正</option>
+              <option value="breach">拦截：无状态低代码流直接串联扣款与建单，遇 SAP 504 吞钱无单或重试发两车货 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 四大商业 Agent 平台“前店后厂”混合受托控制面模式</span>
+            <select id="plt75p1-opt-select" onchange="recalcCommercialAgentPlatform75thP1Sandbox()">
+              <option value="enabled" selected>开启：前店低代码卡片 + 后厂 Foundry Saga + Entra OBO (-44% 平台与履约 TCO)</option>
+              <option value="baseline">关闭：单一低代码裸奔与共享密钥线性直写基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理消息包空耗、B2B 泄密与 504 错单敞口</div>
+            <div class="finops-kpi-val" id="plt75p1-gross-kpi">$540,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">前店后厂混合控制面介入后净平台与运营成本</div>
+            <div class="finops-kpi-val" id="plt75p1-net-kpi">$302,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省消息包账单、底价折让与孤儿扣款</div>
+            <div class="finops-kpi-val" id="plt75p1-savings-kpi" style="color:#6ee7b7;">$237,600</div>
+          </div>
+        </div>
+        <div id="plt75p1-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 COMMERCIAL_AGENT_PLATFORM_75TH_P1_CONFIRM · Mandate: plat_4way_75p1_optim_409
         </div>
       </div>
 
@@ -176974,6 +177138,79 @@ function recalcCommercialSearchWebGrounding1630thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_SEARCH_WEB_GROUNDING_AUTHORIZED · Mandate: web_ground_1630_200';
+}}
+
+function recalcCommercialAgentPlatform75thP1Sandbox() {{
+  const grossInput = document.getElementById('plt75p1-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '540000'));
+  const slmGate = document.getElementById('plt75p1-slm-select').value;
+  const oboGate = document.getElementById('plt75p1-obo-select').value;
+  const sagaGate = document.getElementById('plt75p1-saga-select').value;
+  const optMode = document.getElementById('plt75p1-opt-select').value;
+
+  const grossKpi = document.getElementById('plt75p1-gross-kpi');
+  const netKpi = document.getElementById('plt75p1-net-kpi');
+  const savingsKpi = document.getElementById('plt75p1-savings-kpi');
+  const statusKpi = document.getElementById('plt75p1-status-kpi');
+  const banner = document.getElementById('plt75p1-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (sagaGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 LOWCODE_DIRECT_MUTATION_OR_UNCOMPENSATED_504_SAGA_BREACH · Mandate: null';
+    return;
+  }}
+  if (oboGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SHARED_ADMIN_KEY_OR_MISSING_ENTRA_OBO_RLS_VETO · Mandate: null';
+    return;
+  }}
+  if (slmGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PUBLIC_CHITCHAT_MESSAGE_PACK_CREDIT_BURN_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 COMMERCIAL_AGENT_PLATFORM_75TH_P1_CONFIRM · Mandate: plat_4way_75p1_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_COMMERCIAL_AGENT_PLATFORM_AUTHORIZED · Mandate: plat_4way_75p1_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

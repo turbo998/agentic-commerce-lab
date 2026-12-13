@@ -51570,6 +51570,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_commercial_agent_platform_75th_p1_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CommercialAgentPlatform75thP1PolicyInput,
+            evaluate_commercial_agent_platform_75th_p1_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "plat_4way_75p1_200",
+        )
+
+        slm = evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput(
+                public_chitchat_message_pack_credit_burn_veto=True
+            )
+        )
+        self.assertEqual(slm["status_code"], 422)
+        self.assertEqual(
+            slm["decision"],
+            "PUBLIC_CHITCHAT_MESSAGE_PACK_CREDIT_BURN_VETO",
+        )
+
+        obo = evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput(
+                shared_admin_key_or_missing_entra_obo_rls_veto=True
+            )
+        )
+        self.assertEqual(obo["status_code"], 403)
+        self.assertEqual(
+            obo["decision"],
+            "SHARED_ADMIN_KEY_OR_MISSING_ENTRA_OBO_RLS_VETO",
+        )
+
+        saga = evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput(
+                lowcode_direct_mutation_or_uncompensated_504_saga_breach=True
+            )
+        )
+        self.assertEqual(saga["status_code"], 451)
+        self.assertEqual(
+            saga["decision"],
+            "LOWCODE_DIRECT_MUTATION_OR_UNCOMPENSATED_504_SAGA_BREACH",
+        )
+
+        optim = evaluate_commercial_agent_platform_75th_p1_policy(
+            CommercialAgentPlatform75thP1PolicyInput(
+                quarterly_public_pack_burn_admin_key_and_erp_504_pool_usd=540000.0,
+                commercial_agent_platform_75th_p1_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 237600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 302400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "commercial_agent_platform_75th_p1_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "commercial-agent-platform-75th-p1-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
