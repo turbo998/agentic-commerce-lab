@@ -52635,6 +52635,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_media_sponsored_agent_round649_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailMediaSponsoredAgentRound649PolicyInput,
+            evaluate_retail_media_sponsored_agent_round649_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_media_sponsored_agent_round649_policy(
+            RetailMediaSponsoredAgentRound649PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "rmn_gsp_r649_200",
+        )
+
+        rel = evaluate_retail_media_sponsored_agent_round649_policy(
+            RetailMediaSponsoredAgentRound649PolicyInput(
+                low_relevance_ad_cannibalization_or_lost_buybox_spend_veto=True
+            )
+        )
+        self.assertEqual(rel["status_code"], 422)
+        self.assertEqual(
+            rel["decision"],
+            "LOW_RELEVANCE_AD_CANNIBALIZATION_OR_LOST_BUYBOX_SPEND_VETO",
+        )
+
+        sivt = evaluate_retail_media_sponsored_agent_round649_policy(
+            RetailMediaSponsoredAgentRound649PolicyInput(
+                sivt_bot_click_billed_or_8am_budget_burnout_veto=True
+            )
+        )
+        self.assertEqual(sivt["status_code"], 403)
+        self.assertEqual(
+            sivt["decision"],
+            "SIVT_BOT_CLICK_BILLED_OR_8AM_BUDGET_BURNOUT_VETO",
+        )
+
+        ftc = evaluate_retail_media_sponsored_agent_round649_policy(
+            RetailMediaSponsoredAgentRound649PolicyInput(
+                covert_prompt_ad_pollution_or_sub50_cleanroom_leak_breach=True
+            )
+        )
+        self.assertEqual(ftc["status_code"], 451)
+        self.assertEqual(
+            ftc["decision"],
+            "COVERT_PROMPT_AD_POLLUTION_OR_SUB50_CLEANROOM_LEAK_BREACH",
+        )
+
+        optim = evaluate_retail_media_sponsored_agent_round649_policy(
+            RetailMediaSponsoredAgentRound649PolicyInput(
+                quarterly_lost_buybox_sivt_bot_and_gmv_cannibalization_pool_usd=520000.0,
+                retail_media_sponsored_agent_round649_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 228800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 291200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "retail_media_sponsored_agent_round649_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-media-sponsored-agent-round649-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
