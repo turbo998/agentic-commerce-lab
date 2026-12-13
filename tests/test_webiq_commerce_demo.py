@@ -52919,6 +52919,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_omnichannel_dom_bopis_1650th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            OmnichannelDomBopis1650thTestPolicyInput,
+            evaluate_omnichannel_dom_bopis_1650th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_omnichannel_dom_bopis_1650th_test_policy(
+            OmnichannelDomBopis1650thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "omni_dom_1650_200",
+        )
+
+        bopis = evaluate_omnichannel_dom_bopis_1650th_test_policy(
+            OmnichannelDomBopis1650thTestPolicyInput(
+                bopis_phantom_inventory_or_unpicked_qr_release_veto=True
+            )
+        )
+        self.assertEqual(bopis["status_code"], 422)
+        self.assertEqual(
+            bopis["decision"],
+            "BOPIS_PHANTOM_INVENTORY_OR_UNPICKED_QR_RELEASE_VETO",
+        )
+
+        sfs = evaluate_omnichannel_dom_bopis_1650th_test_policy(
+            OmnichannelDomBopis1650thTestPolicyInput(
+                sfs_excessive_split_shipment_negative_margin_veto=True
+            )
+        )
+        self.assertEqual(sfs["status_code"], 403)
+        self.assertEqual(
+            sfs["decision"],
+            "SFS_EXCESSIVE_SPLIT_SHIPMENT_NEGATIVE_MARGIN_VETO",
+        )
+
+        quota = evaluate_omnichannel_dom_bopis_1650th_test_policy(
+            OmnichannelDomBopis1650thTestPolicyInput(
+                zombie_bopis_lockup_or_store_quota_hoarding_breach=True
+            )
+        )
+        self.assertEqual(quota["status_code"], 451)
+        self.assertEqual(
+            quota["decision"],
+            "ZOMBIE_BOPIS_LOCKUP_OR_STORE_QUOTA_HOARDING_BREACH",
+        )
+
+        optim = evaluate_omnichannel_dom_bopis_1650th_test_policy(
+            OmnichannelDomBopis1650thTestPolicyInput(
+                quarterly_bopis_phantom_sfs_split_and_zombie_locker_pool_usd=510000.0,
+                omnichannel_dom_bopis_1650th_test_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 219300.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 290700.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "omnichannel_dom_bopis_1650th_test_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "omnichannel-dom-bopis-1650th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
