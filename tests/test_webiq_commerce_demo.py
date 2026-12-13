@@ -52138,6 +52138,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_three_way_match_1085th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bThreeWayMatch1085thSvgPolicyInput,
+            evaluate_b2b_three_way_match_1085th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_three_way_match_1085th_svg_policy(
+            B2bThreeWayMatch1085thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_ap_1085_200",
+        )
+
+        uom = evaluate_b2b_three_way_match_1085th_svg_policy(
+            B2bThreeWayMatch1085thSvgPolicyInput(
+                uom_pack_mismatch_or_cumulative_grn_exceeded_veto=True
+            )
+        )
+        self.assertEqual(uom["status_code"], 422)
+        self.assertEqual(
+            uom["decision"],
+            "UOM_PACK_MISMATCH_OR_CUMULATIVE_GRN_EXCEEDED_VETO",
+        )
+
+        bec = evaluate_b2b_three_way_match_1085th_svg_policy(
+            B2bThreeWayMatch1085thSvgPolicyInput(
+                bec_invoice_iban_override_or_fuzzy_duplicate_veto=True
+            )
+        )
+        self.assertEqual(bec["status_code"], 403)
+        self.assertEqual(
+            bec["decision"],
+            "BEC_INVOICE_IBAN_OVERRIDE_OR_FUZZY_DUPLICATE_VETO",
+        )
+
+        disc = evaluate_b2b_three_way_match_1085th_svg_policy(
+            B2bThreeWayMatch1085thSvgPolicyInput(
+                backdated_discount_baseline_or_premature_net60_pay_breach=True
+            )
+        )
+        self.assertEqual(disc["status_code"], 451)
+        self.assertEqual(
+            disc["decision"],
+            "BACKDATED_DISCOUNT_BASELINE_OR_PREMATURE_NET60_PAY_BREACH",
+        )
+
+        optim = evaluate_b2b_three_way_match_1085th_svg_policy(
+            B2bThreeWayMatch1085thSvgPolicyInput(
+                quarterly_uom_overpay_bec_iban_and_missed_discount_pool_usd=570000.0,
+                b2b_three_way_match_1085th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 250800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 319200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "b2b_three_way_match_1085th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-three-way-match-1085th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
