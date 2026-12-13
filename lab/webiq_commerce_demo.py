@@ -60644,6 +60644,82 @@ def evaluate_corporate_te_expense_1655th_test_policy(
 
 
 @dataclass(frozen=True)
+class RetailDynamicPricingR659PolicyInput:
+    quarterly_price_war_map_breach_and_bait_match_pool_usd: float = 520000.0
+    map_floor_breach_or_oos_refurb_bait_match_veto: bool = False
+    algorithmic_price_war_spiral_or_rogue_3p_match_veto: bool = False
+    fake_omnibus_30d_strikethrough_or_in_cart_price_hike_breach: bool = False
+    retail_dynamic_pricing_r659_ready: bool = False
+
+
+def evaluate_retail_dynamic_pricing_r659_policy(
+    policy_input: RetailDynamicPricingR659PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_price_war_map_breach_and_bait_match_pool_usd
+        ),
+    )
+    if policy_input.fake_omnibus_30d_strikethrough_or_in_cart_price_hike_breach:
+        return {
+            "status_code": 451,
+            "decision": "FAKE_OMNIBUS_30D_STRIKETHROUGH_OR_IN_CART_PRICE_HIKE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.algorithmic_price_war_spiral_or_rogue_3p_match_veto:
+        return {
+            "status_code": 403,
+            "decision": "ALGORITHMIC_PRICE_WAR_SPIRAL_OR_ROGUE_3P_MATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.map_floor_breach_or_oos_refurb_bait_match_veto:
+        return {
+            "status_code": 422,
+            "decision": "MAP_FLOOR_BREACH_OR_OOS_REFURB_BAIT_MATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.retail_dynamic_pricing_r659_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "DYNAMIC_PRICING_R659_CONFIRM",
+            "mandate_token": "dyn_prc_r659_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_DYNAMIC_PRICING_MAP_GUARD_AUTHORIZED",
+        "mandate_token": "dyn_prc_r659_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -88276,6 +88352,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    retail_dynamic_pricing_r659_guard = {
+        "authorized_200": evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput()
+        ),
+        "map_or_bait_422": evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput(
+                map_floor_breach_or_oos_refurb_bait_match_veto=True
+            )
+        ),
+        "spiral_or_3p_403": evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput(
+                algorithmic_price_war_spiral_or_rogue_3p_match_veto=True
+            )
+        ),
+        "omnibus_or_cart_451": evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput(
+                fake_omnibus_30d_strikethrough_or_in_cart_price_hike_breach=True
+            )
+        ),
+        "retail_dynamic_pricing_r659_409": evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput(
+                retail_dynamic_pricing_r659_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -89063,6 +89165,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_sanctions_775th_guide_guard": cross_border_sanctions_775th_guide_guard,
         "social_commerce_affiliate_1100th_svg_guard": social_commerce_affiliate_1100th_svg_guard,
         "corporate_te_expense_1655th_test_guard": corporate_te_expense_1655th_test_guard,
+        "retail_dynamic_pricing_r659_guard": retail_dynamic_pricing_r659_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -130591,6 +130694,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cte1655-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CORPORATE_TE_1655TH_TEST_CONFIRM · Mandate: corp_te_1655_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="retail-dynamic-pricing-r659-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">💼 零售电商实时动态调价 (Dynamic Pricing)、品牌最低广告价红线 (MAP Floor) 与防算法价格战沙盒 (Competera vs. Prisync/Minderest vs. Revionics vs. SellerSnap)</div>
+            <div class="finops-sub">针对被竞品缺货/官翻 $499 钓鱼链接诱骗改价亏 $400k 且违反品牌 MAP 协议、两家调价机器人互设低 $0.01 陷入死循环归零、以及先涨后降违背欧盟 Omnibus 指令，执行 MAP/COGS 底线与 14位 GTIN 现货锁 (HTTP 422)、博弈论防价格战阻尼与卖家白名单锁 (HTTP 403) 及 Omnibus 30d 最低价锚定与加购 15m 锁价 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="dyn659-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度算法价格战毛利蒸发、缺货钓鱼跟价亏损与违反 MAP 断供损耗池 (USD)</span>
+            <input type="number" id="dyn659-gross-input" value="520000" min="0" step="10000" oninput="recalcRetailDynamicPricingR659Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 双底线 max(Brand_MAP, 1.15x COGS) 与 14位 GTIN 全新现货核验门禁</span>
+            <select id="dyn659-map-select" onchange="recalcRetailDynamicPricingR659Sandbox()">
+              <option value="enforced" selected>强制：硬锁 MAP 与 1.15x 成本底线 + Web IQ 校验竞品同 GTIN 全新且在售</option>
+              <option value="breach">阻断：跌破品牌 MAP 被取消授权或误跟竞品缺货/官翻钓鱼低价被搬空 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 博弈论防算法螺旋价格战阻尼器与授权卖家白名单 (库存 &gt;=5) 门禁</span>
+            <select id="dyn659-spiral-select" onchange="recalcRetailDynamicPricingR659Sandbox()">
+              <option value="enforced" selected>强制：识别高频互砍死循环自动探顶重置 + 剔除库存 &lt;5件或好评 &lt;95% 散户</option>
+              <option value="breach">否决：两家 Bot 每分钟互降 1分钱杀光毛利或跟进 1件瑕疵黄牛价 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 欧盟 Omnibus Art. 6a 过去 30天最低价锚定与购物车 15m 锁价门禁</span>
+            <select id="dyn659-omn-select" onchange="recalcRetailDynamicPricingR659Sandbox()">
+              <option value="enforced" selected>强制：划线原价严格锚定过去 30天最低实售价 + 加购后 15分钟只降不涨</option>
+              <option value="breach">拦截：大促前先涨后降虚构原价遭 4% 营收罚款或顾客付款瞬间涨价 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 零售实时动态调价、MAP 红线与防螺旋价格战受托控制面模式</span>
+            <select id="dyn659-opt-select" onchange="recalcRetailDynamicPricingR659Sandbox()">
+              <option value="enabled" selected>开启：MAP/COGS 硬底线 + 博弈阻尼 + Omnibus 30d 锁 (-43% 定价毛利损耗)</option>
+              <option value="baseline">关闭：传统无护栏最低价爬虫自动跟价基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理价格战互砍、钓鱼跟价与 MAP 违约敞口</div>
+            <div class="finops-kpi-val" id="dyn659-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">动态调价与 MAP 护栏控制面介入后净让利成本</div>
+            <div class="finops-kpi-val" id="dyn659-net-kpi">$296,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回价格战毛利、钓鱼亏损与 Omnibus 罚单</div>
+            <div class="finops-kpi-val" id="dyn659-savings-kpi" style="color:#6ee7b7;">$223,600</div>
+          </div>
+        </div>
+        <div id="dyn659-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 DYNAMIC_PRICING_R659_CONFIRM · Mandate: dyn_prc_r659_optim_409
         </div>
       </div>
 
@@ -182899,6 +183063,79 @@ function recalcCorporateTeExpense1655thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CORPORATE_TE_EXPENSE_AUTHORIZED · Mandate: corp_te_1655_200';
+}}
+
+function recalcRetailDynamicPricingR659Sandbox() {{
+  const grossInput = document.getElementById('dyn659-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const mapGate = document.getElementById('dyn659-map-select').value;
+  const spiralGate = document.getElementById('dyn659-spiral-select').value;
+  const omnGate = document.getElementById('dyn659-omn-select').value;
+  const optMode = document.getElementById('dyn659-opt-select').value;
+
+  const grossKpi = document.getElementById('dyn659-gross-kpi');
+  const netKpi = document.getElementById('dyn659-net-kpi');
+  const savingsKpi = document.getElementById('dyn659-savings-kpi');
+  const statusKpi = document.getElementById('dyn659-status-kpi');
+  const banner = document.getElementById('dyn659-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (omnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 FAKE_OMNIBUS_30D_STRIKETHROUGH_OR_IN_CART_PRICE_HIKE_BREACH · Mandate: null';
+    return;
+  }}
+  if (spiralGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ALGORITHMIC_PRICE_WAR_SPIRAL_OR_ROGUE_3P_MATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (mapGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 MAP_FLOOR_BREACH_OR_OOS_REFURB_BAIT_MATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 DYNAMIC_PRICING_R659_CONFIRM · Mandate: dyn_prc_r659_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_DYNAMIC_PRICING_MAP_GUARD_AUTHORIZED · Mandate: dyn_prc_r659_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

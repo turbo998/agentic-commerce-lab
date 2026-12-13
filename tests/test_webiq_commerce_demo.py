@@ -53345,6 +53345,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_retail_dynamic_pricing_r659_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            RetailDynamicPricingR659PolicyInput,
+            evaluate_retail_dynamic_pricing_r659_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "dyn_prc_r659_200",
+        )
+
+        map_v = evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput(
+                map_floor_breach_or_oos_refurb_bait_match_veto=True
+            )
+        )
+        self.assertEqual(map_v["status_code"], 422)
+        self.assertEqual(
+            map_v["decision"],
+            "MAP_FLOOR_BREACH_OR_OOS_REFURB_BAIT_MATCH_VETO",
+        )
+
+        spiral = evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput(
+                algorithmic_price_war_spiral_or_rogue_3p_match_veto=True
+            )
+        )
+        self.assertEqual(spiral["status_code"], 403)
+        self.assertEqual(
+            spiral["decision"],
+            "ALGORITHMIC_PRICE_WAR_SPIRAL_OR_ROGUE_3P_MATCH_VETO",
+        )
+
+        omn = evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput(
+                fake_omnibus_30d_strikethrough_or_in_cart_price_hike_breach=True
+            )
+        )
+        self.assertEqual(omn["status_code"], 451)
+        self.assertEqual(
+            omn["decision"],
+            "FAKE_OMNIBUS_30D_STRIKETHROUGH_OR_IN_CART_PRICE_HIKE_BREACH",
+        )
+
+        optim = evaluate_retail_dynamic_pricing_r659_policy(
+            RetailDynamicPricingR659PolicyInput(
+                quarterly_price_war_map_breach_and_bait_match_pool_usd=520000.0,
+                retail_dynamic_pricing_r659_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 223600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "retail_dynamic_pricing_r659_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "retail-dynamic-pricing-r659-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

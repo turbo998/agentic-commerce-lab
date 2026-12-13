@@ -2,13 +2,13 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`777` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`778` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
 - [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (79 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (92 guides)](#payments-mandates)
-- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (268 guides)](#retail-ota-marketplace)
+- [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (269 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (165 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (75 guides)](#saas-finops-micropayments)
 - [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (98 guides)](#tax-fx-privacy-disputes)
@@ -205,7 +205,7 @@
 | 92 | **🏆 1,095th Architecture SVG & 545th Interactive Policy Sandbox Dual Milestone: Multi-PSP Payment Orchestration, `ISO 8583` Soft-Decline Smart Cascading & PSP-Agnostic Network-Token Vault Playbook (`Spreedly / Basis Theory` vs. `Primer / Gr4vy` vs. `Juspay (Hyperswitch)` vs. `Stripe + Adyen Dual-PSP Direct` · 🏆 1,095th SVG & 545th Sandbox Dual Major Milestone!), PSP-Agnostic `PCI L1` `EMVCo Network Token` Vaults + `Cancel-Before-Cascade` on `HTTP 504` Timeouts (`0%` Dual-PSP Double Charges), Soft-Decline-Only (`05/91/96`) `<150ms` Cascading (`3DS2 CAVV` Reuse + `0` Retries on Hard `04/14/43` Declines) & `8-Digit BIN` Domestic Entity `MID` + US `Durbin` PINless Debit Routing (`-44%` Bleed) FAQ** | [English](multi-psp-payment-orchestration-1095th-svg-545th-sandbox-faq.en.md) · [中文](multi-psp-payment-orchestration-1095th-svg-545th-sandbox-faq.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (268 Guides)
+## 3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (269 Guides)
 
 > Covers multi-merchant cart reservation sagas, Largest-Remainder marketplace split settlement, KYB rolling reserves, IATA NDC / OTA dynamic pricing, promo anti-arbitrage, DPP provenance, and anti-scalping ticketing.
 
@@ -479,6 +479,7 @@
 | 266 | **🏆 1,090th Architecture SVG & 540th Interactive Policy Sandbox Dual Milestone: End-to-End Commercial Agent Architecture — 5-State Cart State Machine (`Cart FSM & checkout_hash`), Tiered Out-of-Band `HITL` (`W3C FIDO2 SPC`) & Idempotent `ERP / CRM` Order Saga (`Shopify Plus / Dynamics 365 / SAP S/4HANA / Salesforce` · 🏆 1,090th SVG & 540th Sandbox Dual Major Milestone!), 5-State `Cart FSM` + Wake-Up `SHA-256 checkout_hash` Parity (`0.0%` `54%` Wrong-Size Purchases), Out-of-Band `W3C FIDO2 SPC` + `>$5k Entra ID SOD` Dual-Control (`0` Chat-Injection Approvals) & 4-Step `Simulate -> Pre-Auth -> BSTKD Readback -> Capture / <5s 0420 Reversal` `Outbox Saga` (`-44%` Bleed) FAQ** | [English](e2e-cart-fsm-tiered-hitl-erp-saga-1090th-svg-540th-sandbox-faq.en.md) · [中文](e2e-cart-fsm-tiered-hitl-erp-saga-1090th-svg-540th-sandbox-faq.md) |
 | 267 | **🏆 1,650th Deterministic Unit Test Major Milestone: Omnichannel Distributed Order Management (`DOM`), `BOPIS` Phantom-Inventory Protection & `Ship-from-Store (SFS)` Split-Shipment Margin Control Playbook (`Manhattan Active Omni` vs. `IBM Sterling OMS` vs. `Salesforce Order Management` vs. `Shopify Omnichannel + Fluent Commerce` · 🏆 1,650th Unit Test Major Milestone!), `Safety-Stock >= 3` (or `<4h UHF RFID`) + 2-Hour Associate Locker-Scan Before Releasing `Ready-for-Pickup` QR (`0%` Wasted Store Trips), `SFS` `Max_Splits <= 2` + `Post_Split_Net_Margin >= $0` Optimizer & `72h` Unclaimed Auto-Restock + `ISO 8583 0420` Void + `100%` Store Quota Credit (`-43%` Bleed) FAQ** | [English](omnichannel-dom-bopis-ship-from-store-1650th-test-faq.en.md) · [中文](omnichannel-dom-bopis-ship-from-store-1650th-test-faq.md) |
 | 268 | **🏆 Historic 1,100th Architecture SVG & 550th Interactive Policy Sandbox Dual Milestone: Social & Live-Stream Native Checkout, Creator Affiliate `RMA`-Window Escrow & Anti-Coupon-Poaching Playbook (`TikTok Shop Buy Direct (UCP)` vs. `Impact.com / Partnerize + Shopify Collabs` vs. `YouTube Shopping / Instagram Checkout` vs. `Amazon Creator Connections` · 🏆 Historic 1,100th SVG & 550th Sandbox Dual Major Milestone!), `vPOD + 30-Day RMA Window` Commission Vesting Escrow on Retained Net Revenue (`0%` Buy-and-Return Drain), Checkout-Stage Attribution Freeze Blocking Browser-Extension Last-Click Hijacking + Referrer-Bound Creator Codes & `FTC 16 CFR Part 255 #ad` Verification + Edge `Redis Lua` Live-Drop Token Buckets (`-44%` Bleed) FAQ** | [English](social-commerce-affiliate-escrow-1100th-svg-550th-sandbox-faq.en.md) · [中文](social-commerce-affiliate-escrow-1100th-svg-550th-sandbox-faq.md) |
+| 269 | **Retail Real-Time Dynamic Pricing, Brand `MAP` Floor Enforcement & Anti-Price-War Oscillation Dampening Playbook (`Competera / Intelligence Node` vs. `Prisync / Minderest` vs. `Revionics (Aptos) / Blue Yonder` vs. `Amazon Automated Pricing + Feedvisor` · Round 659), Hard `max(Brand_MAP_Floor, 1.15x COGS)` Gateway Floor + Live `14-Digit GTIN & Condition==NEW & InStock==True` Verification (`0%` OOS Bait Matching), Game-Theoretic Spiral Dampeners + Authorized-Seller Filters (`Rating >= 95% && Stock >= 5`) & `EU Omnibus Art. 6a` 30-Day Lowest-Price Anchors + `15m` In-Cart Price-Hike Immunity (`-43%` Bleed) FAQ** | [English](retail-dynamic-pricing-map-guard-anti-price-war-r659-faq.en.md) · [中文](retail-dynamic-pricing-map-guard-anti-price-war-r659-faq.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (165 Guides)
