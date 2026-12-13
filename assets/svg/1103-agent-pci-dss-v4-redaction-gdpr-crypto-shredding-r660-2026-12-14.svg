@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1103" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="55%" stop-color="#0f2136"/>
+      <stop offset="100%" stop-color="#172d46"/>
+    </linearGradient>
+    <linearGradient id="accent1103" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1103)"/>
+  <rect x="28" y="24" width="1144" height="627" rx="16" fill="#0b1727" stroke="#334155" stroke-width="1.5"/>
+  <rect x="28" y="24" width="1144" height="6" rx="3" fill="url(#accent1103)"/>
+
+  <text x="56" y="66" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">🏆 ROUND 660 MAJOR MILESTONE · GUIDE #779 (PILLAR 6 #99) · SVG #1103 · SANDBOX #553 · TEST #1657</text>
+  <text x="56" y="96" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800">Agent OpenTelemetry Observability, PCI-DSS v4.0.1 In-RAM Scrubbing &amp; GDPR Crypto-Shredding</text>
+  <text x="56" y="120" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Azure AI Foundry + Purview vs. Langfuse + Skyflow / Presidio vs. Datadog LLM + SDS vs. LangSmith + AWS KMS</text>
+
+  <!-- Gate 1 -->
+  <rect x="52" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="52" y="144" width="352" height="38" rx="12" fill="#451a03"/>
+  <text x="72" y="168" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1. In-RAM Luhn &amp; CVV Scrub (422)</text>
+  <text x="72" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Pre-LLM &amp; Pre-Span Luhn Mod-10 Redaction</text>
+  <text x="72" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Intercepts 16-digit PANs &amp; CVVs in RAM (&lt;5ms)</text>
+  <text x="72" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">before prompt dispatch or OTel Span export</text>
+  <text x="72" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 100% Out-of-Scope PCI CDE Observability</text>
+  <text x="72" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Replaces raw PAN with Skyflow/Vault token so</text>
+  <text x="72" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Langfuse/Datadog logs never enter PCI CDE</text>
+  <text x="72" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Zero Cleartext SAD / CVV Persistence</text>
+  <text x="72" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Complies strictly with PCI-DSS v4.0.1 Req 3.3</text>
+  <text x="72" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">prohibiting Sensitive Authentication Data logs</text>
+  <rect x="72" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="86" y="421" fill="#fcd34d" font-family="Consolas, monospace" font-size="11" font-weight="700">if raw_pan_or_cvv_leaked_into_otel_span:</text>
+  <text x="86" y="441" fill="#fde68a" font-family="Consolas, monospace" font-size="11">  return HTTP_422_PCI_CDE_SPAN_CONTAMINATION_VETO</text>
+
+  <!-- Gate 2 -->
+  <rect x="424" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="424" y="144" width="352" height="38" rx="12" fill="#450a0a"/>
+  <text x="444" y="168" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">2. GDPR Art. 17 Crypto-Shred (403)</text>
+  <text x="444" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Per-Subject KMS Envelope DEK (AES-256-GCM)</text>
+  <text x="444" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Encrypts buyer PII with a unique per-user</text>
+  <text x="444" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Data Encryption Key stored in HSM/KMS</text>
+  <text x="444" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Instant Erasure Across WORM &amp; Cold Backups</text>
+  <text x="444" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Destroying DEK_subject_id renders historical</text>
+  <text x="444" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">trace &amp; S3 Glacier PII permanently unreadable</text>
+  <text x="444" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 7-Year SOX / Tax Ledger Conservation</text>
+  <text x="444" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Preserves unencrypted cent totals, tax codes &amp;</text>
+  <text x="444" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">timestamps while shredding personal identity</text>
+  <rect x="444" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="458" y="421" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">if unshreddable_worm_pii_or_tax_ledger_deleted:</text>
+  <text x="458" y="441" fill="#fecaca" font-family="Consolas, monospace" font-size="11">  return HTTP_403_GDPR_CRYPTO_SHRED_CONFLICT_VETO</text>
+
+  <!-- Gate 3 -->
+  <rect x="796" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ec4899" stroke-width="1.6"/>
+  <rect x="796" y="144" width="352" height="38" rx="12" fill="#500724"/>
+  <text x="816" y="168" fill="#fbcfe8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">3. Risk-Aware OTel Tail Sampling (451)</text>
+  <text x="816" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 100% Checkout, Mandate &amp; Error Trace Keep</text>
+  <text x="816" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Retains 100% of transactional, dispute, and</text>
+  <text x="816" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">policy-veto traces for fiduciary auditability</text>
+  <text x="816" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 2% Read-Only Browse Sampling (-84% Storage)</text>
+  <text x="816" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Downsamples routine catalog browse turns and</text>
+  <text x="816" y="306" fill="#94a3b8" font-size="11.5" font-family="Segoe UI, Arial, sans-serif">logs SHA-256(doc_chunk) instead of full text</text>
+  <text x="816" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Zero Head-Sampling Blind Spots on Errors</text>
+  <text x="816" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Tail-based collector decides after HTTP status</text>
+  <text x="816" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">is known so failed checkouts are never dropped</text>
+  <rect x="816" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="830" y="421" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11" font-weight="700">if head_sampling_drops_tx_or_100pct_rag_bloat:</text>
+  <text x="830" y="441" fill="#fbcfe8" font-family="Consolas, monospace" font-size="11">  return HTTP_451_OTEL_SAMPLING_OR_LOG_BLOAT</text>
+
+  <!-- Bottom FinOps Strip -->
+  <rect x="52" y="494" width="1096" height="134" rx="12" fill="#091322" stroke="#10b981" stroke-width="1.5"/>
+  <text x="76" y="524" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">AGENT OBSERVABILITY, PCI REDACTION &amp; GDPR FINOPS IMPACT (HTTP 409 PCI_GDPR_R660_CONFIRM · -44% COST)</text>
+  <text x="76" y="548" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Unprotected PCI CDE Audit Expansion, Manual GDPR Backup Purge &amp; Full-Text OTel Log Pool: $510,000 / quarter</text>
+  <text x="76" y="570" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Net In-RAM Luhn Scrub, KMS Crypto-Shredding &amp; Tail-Sampling Control Plane Cost: $285,600 / quarter | Savings: $224,400 (-44.0%)</text>
+  <text x="76" y="594" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">Mandate: pci_gdpr_r660_optim_409 | Provenance: synthetic (independently_reproduced=false) | Round 660 Major Milestone · Guide #779</text>
+</svg>

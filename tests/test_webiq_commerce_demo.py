@@ -53416,6 +53416,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_agent_pci_gdpr_observability_r660_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            AgentPciGdprObservabilityR660PolicyInput,
+            evaluate_agent_pci_gdpr_observability_r660_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "pci_gdpr_r660_200",
+        )
+
+        pci = evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput(
+                pci_cde_cleartext_pan_cvv_span_contamination_veto=True
+            )
+        )
+        self.assertEqual(pci["status_code"], 422)
+        self.assertEqual(
+            pci["decision"],
+            "PCI_CDE_CLEARTEXT_PAN_CVV_SPAN_CONTAMINATION_VETO",
+        )
+
+        gdpr = evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput(
+                gdpr_art17_worm_residue_or_tax_ledger_mutation_veto=True
+            )
+        )
+        self.assertEqual(gdpr["status_code"], 403)
+        self.assertEqual(
+            gdpr["decision"],
+            "GDPR_ART17_WORM_RESIDUE_OR_TAX_LEDGER_MUTATION_VETO",
+        )
+
+        otel = evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput(
+                head_sampling_dropped_tx_or_fulltext_rag_log_bloat_breach=True
+            )
+        )
+        self.assertEqual(otel["status_code"], 451)
+        self.assertEqual(
+            otel["decision"],
+            "HEAD_SAMPLING_DROPPED_TX_OR_FULLTEXT_RAG_LOG_BLOAT_BREACH",
+        )
+
+        optim = evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput(
+                quarterly_pci_cde_expansion_gdpr_ops_and_log_bloat_pool_usd=510000.0,
+                agent_pci_gdpr_observability_r660_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 224400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 285600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "agent_pci_gdpr_observability_r660_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "agent-pci-gdpr-observability-r660-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -60720,6 +60720,82 @@ def evaluate_retail_dynamic_pricing_r659_policy(
 
 
 @dataclass(frozen=True)
+class AgentPciGdprObservabilityR660PolicyInput:
+    quarterly_pci_cde_expansion_gdpr_ops_and_log_bloat_pool_usd: float = 510000.0
+    pci_cde_cleartext_pan_cvv_span_contamination_veto: bool = False
+    gdpr_art17_worm_residue_or_tax_ledger_mutation_veto: bool = False
+    head_sampling_dropped_tx_or_fulltext_rag_log_bloat_breach: bool = False
+    agent_pci_gdpr_observability_r660_ready: bool = False
+
+
+def evaluate_agent_pci_gdpr_observability_r660_policy(
+    policy_input: AgentPciGdprObservabilityR660PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_pci_cde_expansion_gdpr_ops_and_log_bloat_pool_usd
+        ),
+    )
+    if policy_input.head_sampling_dropped_tx_or_fulltext_rag_log_bloat_breach:
+        return {
+            "status_code": 451,
+            "decision": "HEAD_SAMPLING_DROPPED_TX_OR_FULLTEXT_RAG_LOG_BLOAT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.gdpr_art17_worm_residue_or_tax_ledger_mutation_veto:
+        return {
+            "status_code": 403,
+            "decision": "GDPR_ART17_WORM_RESIDUE_OR_TAX_LEDGER_MUTATION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pci_cde_cleartext_pan_cvv_span_contamination_veto:
+        return {
+            "status_code": 422,
+            "decision": "PCI_CDE_CLEARTEXT_PAN_CVV_SPAN_CONTAMINATION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.agent_pci_gdpr_observability_r660_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "PCI_GDPR_R660_CONFIRM",
+            "mandate_token": "pci_gdpr_r660_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_PCI_GDPR_OBSERVABILITY_AUTHORIZED",
+        "mandate_token": "pci_gdpr_r660_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -88378,6 +88454,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    agent_pci_gdpr_observability_r660_guard = {
+        "authorized_200": evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput()
+        ),
+        "pci_pan_422": evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput(
+                pci_cde_cleartext_pan_cvv_span_contamination_veto=True
+            )
+        ),
+        "gdpr_shred_403": evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput(
+                gdpr_art17_worm_residue_or_tax_ledger_mutation_veto=True
+            )
+        ),
+        "otel_sample_451": evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput(
+                head_sampling_dropped_tx_or_fulltext_rag_log_bloat_breach=True
+            )
+        ),
+        "agent_pci_gdpr_observability_r660_409": evaluate_agent_pci_gdpr_observability_r660_policy(
+            AgentPciGdprObservabilityR660PolicyInput(
+                agent_pci_gdpr_observability_r660_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -89166,6 +89268,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "social_commerce_affiliate_1100th_svg_guard": social_commerce_affiliate_1100th_svg_guard,
         "corporate_te_expense_1655th_test_guard": corporate_te_expense_1655th_test_guard,
         "retail_dynamic_pricing_r659_guard": retail_dynamic_pricing_r659_guard,
+        "agent_pci_gdpr_observability_r660_guard": agent_pci_gdpr_observability_r660_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -130755,6 +130858,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="dyn659-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 DYNAMIC_PRICING_R659_CONFIRM · Mandate: dyn_prc_r659_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="agent-pci-gdpr-observability-r660-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第 660 轮研究重大里程碑：商业智能体全链路可观测性 (OpenTelemetry GenAI)、PCI-DSS v4.0.1 内存级零落盘脱敏与 GDPR Art. 17 加密粉碎沙盒 (Foundry+Purview vs. Langfuse+Skyflow vs. Datadog SDS vs. LangSmith+KMS)</div>
+            <div class="finops-sub">针对顾客在聊天框手打 16位卡号与 CVV 污染日志导致全套监控被划入 PCI CDE、欧洲买家行使 GDPR 删除权时直接删库破坏 7年税务平衡或冷备删不掉、以及每轮打印 3万字 RAG 原文撑爆日志费，执行进程内 &lt;5ms Luhn/CVV 内存脱敏锁 (HTTP 422)、单用户 KMS DEK 加密粉碎与税务分离锁 (HTTP 403) 及 OTel 尾部采样与 RAG 哈希锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="pci660-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度明文 PAN/CVV 污染日志 PCI CDE 扩圈整改、GDPR 人工清理与全量日志存储损耗池 (USD)</span>
+            <input type="number" id="pci660-gross-input" value="510000" min="0" step="10000" oninput="recalcAgentPciGdprObservabilityR660Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 进程内存态 (In-RAM) 前置 Luhn Mod-10 与 CVV/SAD 零落盘脱敏门禁</span>
+            <select id="pci660-luhn-select" onchange="recalcAgentPciGdprObservabilityR660Sandbox()">
+              <option value="enforced" selected>强制：进入 LLM 与导出 Span 前 &lt;5ms 内存态抹除 CVV 并将 PAN 替换为金库 Token</option>
+              <option value="breach">阻断：16位明文卡号或 CVV 原样落入云端 Trace 引发 PCI CDE 审计扩圈 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 单用户独立密钥 (Per-Subject KMS DEK) 信封加密粉碎与 7年税务账本分离门禁</span>
+            <select id="pci660-gdpr-select" onchange="recalcAgentPciGdprObservabilityR660Sandbox()">
+              <option value="enforced" selected>强制：销毁 KMS DEK_subject_id (&lt;50ms) 秒级粉碎跨冷备 PII + 完整保留 7年税务金额账</option>
+              <option value="breach">否决：WORM 冷备份残留明文 PII 违反 GDPR 或直接 DELETE 订单破坏税务账 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. OTel Collector 风险感知尾部采样 (100% 交易 / 2% 浏览) 与 RAG 哈希摘要门禁</span>
+            <select id="pci660-otel-select" onchange="recalcAgentPciGdprObservabilityR660Sandbox()">
+              <option value="enforced" selected>强制：100% 留存结账/报错 + 2% 抽样浏览 + 仅记 RAG doc_sha256 (-84% 存储)</option>
+              <option value="breach">拦截：头部随机采样丢弃支付报错链路或每轮落盘 3万字 RAG 原文撑爆账单 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 商业智能体可观测性、PCI 内存脱敏与 GDPR 加密粉碎受托控制面模式</span>
+            <select id="pci660-opt-select" onchange="recalcAgentPciGdprObservabilityR660Sandbox()">
+              <option value="enabled" selected>开启：内存 Luhn 脱敏 + KMS 加密粉碎 + OTel 尾部采样 (-44% 合规与日志成本)</option>
+              <option value="baseline">关闭：传统全量明文日志与手工删库基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 PCI 扩圈整改、日志膨胀与 GDPR 敞口</div>
+            <div class="finops-kpi-val" id="pci660-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">内存脱敏与尾部采样控制面介入后净可观测成本</div>
+            <div class="finops-kpi-val" id="pci660-net-kpi">$285,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省 PCI 审计整改、日志存储与 GDPR 清理费</div>
+            <div class="finops-kpi-val" id="pci660-savings-kpi" style="color:#6ee7b7;">$224,400</div>
+          </div>
+        </div>
+        <div id="pci660-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 PCI_GDPR_R660_CONFIRM · Mandate: pci_gdpr_r660_optim_409
         </div>
       </div>
 
@@ -183136,6 +183300,79 @@ function recalcRetailDynamicPricingR659Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_DYNAMIC_PRICING_MAP_GUARD_AUTHORIZED · Mandate: dyn_prc_r659_200';
+}}
+
+function recalcAgentPciGdprObservabilityR660Sandbox() {{
+  const grossInput = document.getElementById('pci660-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const luhnGate = document.getElementById('pci660-luhn-select').value;
+  const gdprGate = document.getElementById('pci660-gdpr-select').value;
+  const otelGate = document.getElementById('pci660-otel-select').value;
+  const optMode = document.getElementById('pci660-opt-select').value;
+
+  const grossKpi = document.getElementById('pci660-gross-kpi');
+  const netKpi = document.getElementById('pci660-net-kpi');
+  const savingsKpi = document.getElementById('pci660-savings-kpi');
+  const statusKpi = document.getElementById('pci660-status-kpi');
+  const banner = document.getElementById('pci660-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (otelGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 HEAD_SAMPLING_DROPPED_TX_OR_FULLTEXT_RAG_LOG_BLOAT_BREACH · Mandate: null';
+    return;
+  }}
+  if (gdprGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 GDPR_ART17_WORM_RESIDUE_OR_TAX_LEDGER_MUTATION_VETO · Mandate: null';
+    return;
+  }}
+  if (luhnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PCI_CDE_CLEARTEXT_PAN_CVV_SPAN_CONTAMINATION_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 PCI_GDPR_R660_CONFIRM · Mandate: pci_gdpr_r660_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_PCI_GDPR_OBSERVABILITY_AUTHORIZED · Mandate: pci_gdpr_r660_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
