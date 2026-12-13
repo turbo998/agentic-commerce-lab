@@ -53558,6 +53558,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_voice_commerce_ccaas_1105th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            VoiceCommerceCcaas1105thSvgPolicyInput,
+            evaluate_voice_commerce_ccaas_1105th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "voc_pci_1105_200",
+        )
+
+        dtmf = evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput(
+                voice_pci_cde_spoken_pan_or_unmasked_dtmf_veto=True
+            )
+        )
+        self.assertEqual(dtmf["status_code"], 422)
+        self.assertEqual(
+            dtmf["decision"],
+            "VOICE_PCI_CDE_SPOKEN_PAN_OR_UNMASKED_DTMF_VETO",
+        )
+
+        vad = evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput(
+                speculative_voice_charge_during_vad_barge_in_veto=True
+            )
+        )
+        self.assertEqual(vad["status_code"], 403)
+        self.assertEqual(
+            vad["decision"],
+            "SPECULATIVE_VOICE_CHARGE_DURING_VAD_BARGE_IN_VETO",
+        )
+
+        link = evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput(
+                voiceprint_only_high_value_auth_or_spoofed_ani_breach=True
+            )
+        )
+        self.assertEqual(link["status_code"], 451)
+        self.assertEqual(
+            link["decision"],
+            "VOICEPRINT_ONLY_HIGH_VALUE_AUTH_OR_SPOOFED_ANI_BREACH",
+        )
+
+        optim = evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput(
+                quarterly_voice_pci_scope_bargein_and_deepfake_pool_usd=500000.0,
+                voice_commerce_ccaas_1105th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 220000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "voice_commerce_ccaas_1105th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "voice-commerce-ccaas-1105th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

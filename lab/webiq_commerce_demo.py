@@ -60872,6 +60872,82 @@ def evaluate_loyalty_points_miles_780th_guide_policy(
 
 
 @dataclass(frozen=True)
+class VoiceCommerceCcaas1105thSvgPolicyInput:
+    quarterly_voice_pci_scope_bargein_and_deepfake_pool_usd: float = 500000.0
+    voice_pci_cde_spoken_pan_or_unmasked_dtmf_veto: bool = False
+    speculative_voice_charge_during_vad_barge_in_veto: bool = False
+    voiceprint_only_high_value_auth_or_spoofed_ani_breach: bool = False
+    voice_commerce_ccaas_1105th_svg_ready: bool = False
+
+
+def evaluate_voice_commerce_ccaas_1105th_svg_policy(
+    policy_input: VoiceCommerceCcaas1105thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_voice_pci_scope_bargein_and_deepfake_pool_usd
+        ),
+    )
+    if policy_input.voiceprint_only_high_value_auth_or_spoofed_ani_breach:
+        return {
+            "status_code": 451,
+            "decision": "VOICEPRINT_ONLY_HIGH_VALUE_AUTH_OR_SPOOFED_ANI_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.speculative_voice_charge_during_vad_barge_in_veto:
+        return {
+            "status_code": 403,
+            "decision": "SPECULATIVE_VOICE_CHARGE_DURING_VAD_BARGE_IN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.voice_pci_cde_spoken_pan_or_unmasked_dtmf_veto:
+        return {
+            "status_code": 422,
+            "decision": "VOICE_PCI_CDE_SPOKEN_PAN_OR_UNMASKED_DTMF_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.voice_commerce_ccaas_1105th_svg_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "VOICE_CCAAS_1105TH_SVG_CONFIRM",
+            "mandate_token": "voc_pci_1105_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_VOICE_COMMERCE_CCAAS_AUTHORIZED",
+        "mandate_token": "voc_pci_1105_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -88582,6 +88658,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    voice_commerce_ccaas_1105th_svg_guard = {
+        "authorized_200": evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput()
+        ),
+        "dtmf_or_pan_422": evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput(
+                voice_pci_cde_spoken_pan_or_unmasked_dtmf_veto=True
+            )
+        ),
+        "vad_bargein_403": evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput(
+                speculative_voice_charge_during_vad_barge_in_veto=True
+            )
+        ),
+        "deepfake_or_ani_451": evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput(
+                voiceprint_only_high_value_auth_or_spoofed_ani_breach=True
+            )
+        ),
+        "voice_commerce_ccaas_1105th_svg_409": evaluate_voice_commerce_ccaas_1105th_svg_policy(
+            VoiceCommerceCcaas1105thSvgPolicyInput(
+                voice_commerce_ccaas_1105th_svg_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -89372,6 +89474,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "retail_dynamic_pricing_r659_guard": retail_dynamic_pricing_r659_guard,
         "agent_pci_gdpr_observability_r660_guard": agent_pci_gdpr_observability_r660_guard,
         "loyalty_points_miles_780th_guide_guard": loyalty_points_miles_780th_guide_guard,
+        "voice_commerce_ccaas_1105th_svg_guard": voice_commerce_ccaas_1105th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -131083,6 +131186,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="loy780-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 LOYALTY_780TH_GUIDE_CONFIRM · Mandate: loy_mil_780_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="voice-commerce-ccaas-1105th-svg-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,105 幅架构 SVG、第 555 个交互式策略沙盒与第一架构域第 80 篇三重大里程碑：语音电商与智能客服中心 (Voice Commerce &amp; CCaaS)、SIP DTMF 边缘脱敏、VAD 打断撤单与防 AI 拟声克隆支付沙盒 (D365+Azure Realtime vs. Amazon Connect vs. Genesys+Sycurio vs. Twilio &lt;Pay&gt;)</div>
+            <div class="finops-sub">针对客户电话口述 16位卡号污染百万条 WAV 录音落入 PCI CDE、全双工语音模型在客户喊“等等别买”时投机抢跑扣款、以及黑客用 3秒克隆声音骗改地址，执行 SIP 边缘 RFC 4733 DTMF 剥离锁 (HTTP 422)、&lt;150ms VAD 打断撤单与复述确认锁 (HTTP 403) 及 STIR/SHAKEN 与带外 Pay-by-Link 生物识别锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="voc1105-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度通话录音含卡号 PCI CDE 整改、语音打断抢跑误扣款与 AI 拟声克隆盗刷损耗池 (USD)</span>
+            <input type="number" id="voc1105-gross-input" value="500000" min="0" step="10000" oninput="recalcVoiceCommerceCcaas1105thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 电信边缘 SBC RFC 4733 DTMF 按键音钳制与口述卡号静音掩码门禁</span>
+            <select id="voc1105-dtmf-select" onchange="recalcVoiceCommerceCcaas1105thSvgSandbox()">
+              <option value="enforced" selected>强制：SBC 边缘剥离 DTMF 直传 PSP 换取 Token + 录音与大模型 0% 卡号接触</option>
+              <option value="breach">阻断：引导客户口头念出 16位卡号与 CVV 落入 WAV 录音引发 PCI CDE 扩圈 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. &lt;150ms VAD Barge-In 语音打断投机撤单与两步复述确认门禁</span>
+            <select id="voc1105-vad-select" onchange="recalcVoiceCommerceCcaas1105thSvgSandbox()">
+              <option value="enforced" selected>强制：检测到客户开口打断 &lt;150ms 立即作废未决扣款调用 + 复述确认后提交</option>
+              <option value="breach">否决：客户喊“等等先别下单”时全双工模型已投机触发 POST /charge 扣款 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 运营商 STIR/SHAKEN 验真与 &gt;=$150 / 改地址带外 Pay-by-Link (Passkey) 门禁</span>
+            <select id="voc1105-link-select" onchange="recalcVoiceCommerceCcaas1105thSvgSandbox()">
+              <option value="enforced" selected>强制：校验 STIR/SHAKEN Level-A + 下发手机短信 Apple Pay / Passkey 链接确认</option>
+              <option value="breach">拦截：仅凭传统声纹与未验签来电显示放行 3秒 AI 克隆假声改地址盗刷 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 语音电商与智能客服中心 (Voice Commerce &amp; CCaaS) 受托控制面模式</span>
+            <select id="voc1105-opt-select" onchange="recalcVoiceCommerceCcaas1105thSvgSandbox()">
+              <option value="enabled" selected>开启：SIP DTMF 边缘脱敏 + VAD 打断撤单 + 带外 Pay-by-Link (-44% 语音商业损耗)</option>
+              <option value="baseline">关闭：传统口述卡号与投机直调语音基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理录音 PCI 污染、打断误扣与拟声盗刷敞口</div>
+            <div class="finops-kpi-val" id="voc1105-gross-kpi">$500,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">SIP 边缘脱敏与 VAD 控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="voc1105-net-kpi">$280,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省录音 PCI 整改、误扣退单与克隆盗刷</div>
+            <div class="finops-kpi-val" id="voc1105-savings-kpi" style="color:#6ee7b7;">$220,000</div>
+          </div>
+        </div>
+        <div id="voc1105-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 VOICE_CCAAS_1105TH_SVG_CONFIRM · Mandate: voc_pci_1105_optim_409
         </div>
       </div>
 
@@ -183610,6 +183774,79 @@ function recalcLoyaltyPointsMiles780thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_LOYALTY_POINTS_MILES_AUTHORIZED · Mandate: loy_mil_780_200';
+}}
+
+function recalcVoiceCommerceCcaas1105thSvgSandbox() {{
+  const grossInput = document.getElementById('voc1105-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '500000'));
+  const dtmfGate = document.getElementById('voc1105-dtmf-select').value;
+  const vadGate = document.getElementById('voc1105-vad-select').value;
+  const linkGate = document.getElementById('voc1105-link-select').value;
+  const optMode = document.getElementById('voc1105-opt-select').value;
+
+  const grossKpi = document.getElementById('voc1105-gross-kpi');
+  const netKpi = document.getElementById('voc1105-net-kpi');
+  const savingsKpi = document.getElementById('voc1105-savings-kpi');
+  const statusKpi = document.getElementById('voc1105-status-kpi');
+  const banner = document.getElementById('voc1105-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (linkGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 VOICEPRINT_ONLY_HIGH_VALUE_AUTH_OR_SPOOFED_ANI_BREACH · Mandate: null';
+    return;
+  }}
+  if (vadGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SPECULATIVE_VOICE_CHARGE_DURING_VAD_BARGE_IN_VETO · Mandate: null';
+    return;
+  }}
+  if (dtmfGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 VOICE_PCI_CDE_SPOKEN_PAN_OR_UNMASKED_DTMF_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 VOICE_CCAAS_1105TH_SVG_CONFIRM · Mandate: voc_pci_1105_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_VOICE_COMMERCE_CCAAS_AUTHORIZED · Mandate: voc_pci_1105_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
