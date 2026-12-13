@@ -61328,6 +61328,82 @@ def evaluate_ota_hotel_bedbank_vcc_1110th_svg_policy(
 
 
 @dataclass(frozen=True)
+class B2bTailSpendSpotBuy1665thTestPolicyInput:
+    quarterly_maverick_overpay_vmf_bloat_and_ghost_vendor_pool_usd: float = 520000.0
+    split_po_structuring_or_bypassed_punchout_catalog_veto: bool = False
+    single_bid_spot_buy_or_erp_vmf_bloat_veto: bool = False
+    employee_to_vendor_coi_collision_or_ghost_llc_breach: bool = False
+    b2b_tail_spend_spot_buy_1665th_test_ready: bool = False
+
+
+def evaluate_b2b_tail_spend_spot_buy_1665th_test_policy(
+    policy_input: B2bTailSpendSpotBuy1665thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_maverick_overpay_vmf_bloat_and_ghost_vendor_pool_usd
+        ),
+    )
+    if policy_input.employee_to_vendor_coi_collision_or_ghost_llc_breach:
+        return {
+            "status_code": 451,
+            "decision": "EMPLOYEE_TO_VENDOR_COI_COLLISION_OR_GHOST_LLC_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.single_bid_spot_buy_or_erp_vmf_bloat_veto:
+        return {
+            "status_code": 403,
+            "decision": "SINGLE_BID_SPOT_BUY_OR_ERP_VMF_BLOAT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.split_po_structuring_or_bypassed_punchout_catalog_veto:
+        return {
+            "status_code": 422,
+            "decision": "SPLIT_PO_STRUCTURING_OR_BYPASSED_PUNCHOUT_CATALOG_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.b2b_tail_spend_spot_buy_1665th_test_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "TAIL_SPEND_1665TH_TEST_CONFIRM",
+            "mandate_token": "b2b_tail_1665_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_B2B_TAIL_SPEND_SPOT_BUY_AUTHORIZED",
+        "mandate_token": "b2b_tail_1665_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -89194,6 +89270,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    b2b_tail_spend_spot_buy_1665th_test_guard = {
+        "authorized_200": evaluate_b2b_tail_spend_spot_buy_1665th_test_policy(
+            B2bTailSpendSpotBuy1665thTestPolicyInput()
+        ),
+        "split_or_punchout_422": evaluate_b2b_tail_spend_spot_buy_1665th_test_policy(
+            B2bTailSpendSpotBuy1665thTestPolicyInput(
+                split_po_structuring_or_bypassed_punchout_catalog_veto=True
+            )
+        ),
+        "rfq_or_vmf_403": evaluate_b2b_tail_spend_spot_buy_1665th_test_policy(
+            B2bTailSpendSpotBuy1665thTestPolicyInput(
+                single_bid_spot_buy_or_erp_vmf_bloat_veto=True
+            )
+        ),
+        "coi_or_ghost_451": evaluate_b2b_tail_spend_spot_buy_1665th_test_policy(
+            B2bTailSpendSpotBuy1665thTestPolicyInput(
+                employee_to_vendor_coi_collision_or_ghost_llc_breach=True
+            )
+        ),
+        "b2b_tail_spend_spot_buy_1665th_test_409": evaluate_b2b_tail_spend_spot_buy_1665th_test_policy(
+            B2bTailSpendSpotBuy1665thTestPolicyInput(
+                b2b_tail_spend_spot_buy_1665th_test_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -89990,6 +90092,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "headless_browser_checkout_r665_guard": headless_browser_checkout_r665_guard,
         "saas_pls_coterming_785th_guide_guard": saas_pls_coterming_785th_guide_guard,
         "ota_hotel_bedbank_vcc_1110th_svg_guard": ota_hotel_bedbank_vcc_1110th_svg_guard,
+        "b2b_tail_spend_spot_buy_1665th_test_guard": b2b_tail_spend_spot_buy_1665th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -132067,6 +132170,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="htl1110-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 HOTEL_BEDBANK_1110TH_SVG_CONFIRM · Mandate: htl_bed_1110_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="b2b-tail-spend-spot-buy-1665th-test-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,665 项确定性单元测试重大里程碑：企业 B2B 尾料与非目录零星采购 (Tail Spend &amp; Spot Buy)、自动三家询比价 (3-Bid RFQ)、防拆单逃审与内鬼空壳商排查沙盒 (Fairmarkit vs. SAP Ariba Spot Buy vs. Zip vs. Globality)</div>
+            <div class="finops-sub">针对手写自由文本请购绕过 65折协议目录高价野买、把 $13.5k 拆成 3 张 $4.5k 订单绕过 VP 审批、为一次性 $600 小商新建 SAP LFA1 主数据花掉 $1,400、以及员工用亲属注册空壳商套现，执行 PunchOut 重定向与 14d 防拆单锁 (HTTP 422)、自动 3-Bid RFQ 与 JIT VCN 免建档锁 (HTTP 403) 及 Workday HR &lt;-&gt; UBO 利益冲突碰撞锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="tail1665-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度目录外高价野买溢价、一次性供应商 ERP 建档虚耗与内鬼空壳商套现损耗池 (USD)</span>
+            <input type="number" id="tail1665-gross-input" value="520000" min="0" step="10000" oninput="recalcB2bTailSpendSpotBuy1665thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 自由文本向量拦截重定向 cXML PunchOut 协议目录与 14天滚动累计防拆单门禁</span>
+            <select id="tail1665-po-select" onchange="recalcB2bTailSpendSpotBuy1665thTestSandbox()">
+              <option value="enforced" selected>强制：已有品自动重定向 65折协议目录 + 按 14d (成本中心+供应商/品类) 累计防拆单</option>
+              <option value="breach">阻断：放任员工外部高价买目录已有品或把 $12k 拆成 3张 $4k 逃避 VP 审批 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. &gt;=$1,000 非标单自动并发 &gt;=3家竞标 (Autonomous RFQ) 与 JIT VCN 免建档门禁</span>
+            <select id="tail1665-rfq-select" onchange="recalcB2bTailSpendSpotBuy1665thTestSandbox()">
+              <option value="enforced" selected>强制：&gt;=$1k 自动派发 &gt;=3家密封竞标 (-14% 成本) + 单次 VCN/Master MoR 免建档付款</option>
+              <option value="breach">否决：单一指定高价直采或为一年只买 1次的小卖家新建 SAP LFA1 主数据 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. Workday HR 员工花名册与供应商 UBO / 地址 / 电话 / 银行卡利益冲突碰撞门禁</span>
+            <select id="tail1665-coi-select" onchange="recalcB2bTailSpendSpotBuy1665thTestSandbox()">
+              <option value="enforced" selected>强制：付款前交叉比对请购/审批人家庭住址、电话与配偶关联信息防内鬼空壳商</option>
+              <option value="breach">拦截：主管向注册在自己家庭住址的亲属空壳咨询部开具 45 张零星发票套现 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 企业 B2B 尾料与零星采购受托控制面模式</span>
+            <select id="tail1665-opt-select" onchange="recalcB2bTailSpendSpotBuy1665thTestSandbox()">
+              <option value="enabled" selected>开启：PunchOut 重定向 + 自动 3-Bid RFQ + HR 内鬼排查 (-43% 尾料采购损耗)</option>
+              <option value="baseline">关闭：传统手写自由文本请购与逐家 ERP 建档基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理目录外野买、ERP 建档膨胀与内鬼敞口</div>
+            <div class="finops-kpi-val" id="tail1665-gross-kpi">$520,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">尾料寻源与防拆单控制面介入后净采购成本</div>
+            <div class="finops-kpi-val" id="tail1665-net-kpi">$296,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省比价降本、免建档管理费与反舞弊挽回</div>
+            <div class="finops-kpi-val" id="tail1665-savings-kpi" style="color:#6ee7b7;">$223,600</div>
+          </div>
+        </div>
+        <div id="tail1665-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 TAIL_SPEND_1665TH_TEST_CONFIRM · Mandate: b2b_tail_1665_optim_409
         </div>
       </div>
 
@@ -185032,6 +185196,79 @@ function recalcOtaHotelBedbankVcc1110thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_OTA_HOTEL_BEDBANK_VCC_AUTHORIZED · Mandate: htl_bed_1110_200';
+}}
+
+function recalcB2bTailSpendSpotBuy1665thTestSandbox() {{
+  const grossInput = document.getElementById('tail1665-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '520000'));
+  const poGate = document.getElementById('tail1665-po-select').value;
+  const rfqGate = document.getElementById('tail1665-rfq-select').value;
+  const coiGate = document.getElementById('tail1665-coi-select').value;
+  const optMode = document.getElementById('tail1665-opt-select').value;
+
+  const grossKpi = document.getElementById('tail1665-gross-kpi');
+  const netKpi = document.getElementById('tail1665-net-kpi');
+  const savingsKpi = document.getElementById('tail1665-savings-kpi');
+  const statusKpi = document.getElementById('tail1665-status-kpi');
+  const banner = document.getElementById('tail1665-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (coiGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 EMPLOYEE_TO_VENDOR_COI_COLLISION_OR_GHOST_LLC_BREACH · Mandate: null';
+    return;
+  }}
+  if (rfqGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 SINGLE_BID_SPOT_BUY_OR_ERP_VMF_BLOAT_VETO · Mandate: null';
+    return;
+  }}
+  if (poGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SPLIT_PO_STRUCTURING_OR_BYPASSED_PUNCHOUT_CATALOG_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 TAIL_SPEND_1665TH_TEST_CONFIRM · Mandate: b2b_tail_1665_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_B2B_TAIL_SPEND_SPOT_BUY_AUTHORIZED · Mandate: b2b_tail_1665_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

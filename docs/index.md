@@ -2,14 +2,14 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`786` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`787` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（81 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（92 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（271 篇）](#retail-ota-marketplace)
-- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（166 篇）](#b2b-procurement-erp)
+- [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（167 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（76 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（100 篇）](#tax-fx-privacy-disputes)
 - [七、确定性领域架构蓝图（`docs/architecture/` · 21 份）](#architecture-blueprints)
@@ -486,7 +486,7 @@
 | 271 | **🏆 全库第 1,110 幅架构 SVG 与第 560 个交互式策略沙盒双重大里程碑：OTA 酒店批发床位银行（`Hotel Bedbank`）、渠道价格平价防破价（`Rate Parity Fencing`）、前台入住单次虚拟卡防混刷（`Single-Use Check-In VCC`）与到店无房自动改派托管（`Overbooking Relocation Escrow`）Agent 选型对比（`Hotelbeds (HBX Group)` vs. `Expedia Partner Solutions (EPS Rapid)` vs. `Sabre SynXis / Amadeus` vs. `WebBeds / RateHawk` · 🏆 全库第 1,110 幅 SVG 与第 560 个沙盒双重大里程碑！）、按 `GIATA Room ID` 对齐房型并隔离 `PACKAGE_ONLY` 批发底价且在入住前 `T-48h` 核验酒店原生 `Opera PMS HCN` 确认号（缺失则触发 `<=1.5km` 同级自动改派托管）、签发酒店本币精确到分单次虚拟卡（`VCC`）将激活窗硬锁在 `[CheckIn-24h, CheckOut+48h]` 杜绝前台混刷迷你吧与 `3.2%` 汇损及首屏全包展示美国 `FTC 16 CFR 464` 强制度假村费与 `UTC-6h` 取消时差缓冲净省 44% Agent 架构选型 FAQ** | [中文](ota-hotel-bedbank-vcc-relocation-1110th-svg-560th-sandbox-faq.md) · [English](ota-hotel-bedbank-vcc-relocation-1110th-svg-560th-sandbox-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
-## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（166 篇）
+## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（167 篇）
 
 > 覆盖 Ariba / Coupa / SAP 采购代理集成、PO-GRN-Invoice 三单匹配、Vickrey 密封反向竞价 RFQ、组织级审批委托链、动态现金折扣（2/10 Net 30）、应收账款保理防双押与电子提单（MLETR eBL）。
 
@@ -658,6 +658,7 @@
 | 164 | **企业 B2B 复杂产品配置报价（`Enterprise CPQ`）、5 层净到手毛利瀑布（`5-Layer Pocket-Margin Waterfall`）与 `Quote-to-Cash` 商机谈判 Copilot 选型对比（`Salesforce Revenue Cloud / CPQ` vs. `SAP CPQ + Variant Configuration` vs. `Oracle CPQ` vs. `PROS Smart CPQ / Conga` · Round 654）、生成报价单前强制运行 `CSP / SAT BOM` 约束满足求解器与 ERP `BAPI_SALESORDER_SIMULATE` 预仿真杜绝漏配必选维保/实施包（`0%` 不可交付错单）、逐层扣减票面折扣/渠道返点/免运费实施补贴与 `Net-90 WACC` 资金成本确保 5 层 `Pocket Margin >= 28.0%`（破底线强制 `VP Finance FIDO2` 签批并互斥 `Deal-Reg SPA` 折上折）及多年阶梯合同封堵 `Cancel-for-Convenience` 无责解约套利并锁死 `<=14天` 报价加密有效期净省 43% Agent 架构选型 FAQ** | [中文](enterprise-b2b-cpq-pocket-margin-waterfall-r654-faq.md) · [English](enterprise-b2b-cpq-pocket-margin-waterfall-r654-faq.en.md) |
 | 165 | **🏆 全库第 1,655 项确定性单元测试与第四架构域第 165 篇双重大里程碑：企业差旅与商务卡智能报销（`Corporate T&E & Expense Management`）、刷卡前 `<80ms ISO 8583` 差标硬拦截（`Pre-Swipe MCC & Per-Diem Gate`）、酒店水单 `Level-III / OCR` 迷你吧烟酒自动剥离与防 AI 伪造小票 Agent 选型对比（`Ramp` vs. `Brex` vs. `Navan Expense` vs. `SAP Concur + American Express` · 🏆 全库第 1,655 项测试与第四域第 165 篇双重大里程碑！）、按差旅行程动态签发 `JIT` 虚拟卡并在 POS 刷卡 `<80ms` 内当场拒付酒吧/赌场黑名单 `MCC` 与非差旅期消费（`0%` 离职追讨坏账）、`>=$75` 支出强制校验 `Visa/MC Level-III` 或退房逐行水单自动剥离迷你吧酒水/礼品卡并从员工个人卡 `Split-Debit` 扣回及建立“公务卡+现金”五元组去重哈希与市政税率算术/`C2PA` 防 GenAI 假票鉴伪净省 43% Agent 架构选型 FAQ** | [中文](corporate-te-expense-card-level3-1655th-test-faq.md) · [English](corporate-te-expense-card-level3-1655th-test-faq.en.md) |
 | 166 | **🏆 全库第 1,660 项确定性单元测试重大里程碑：企业 B2B 供应链贸易金融（`Supply-Chain Finance & Reverse Factoring`）、动态现金贴现跨栏路由（`Dynamic Discounting Hurdle APR`）、电子提单物权交割（`MLETR DCSA 3.0 eBL`）与防单据重复质押（`Anti-Double-Pledge Lien Registry`）Agent 选型对比（`SAP Taulia` vs. `C2FO` vs. `PrimeRevenue / Kyriba` vs. `WaveBL / CargoX eBL` · 🏆 全库第 1,660 项测试重大里程碑！）、强制在 `PO == Accepted GRN == Invoice` 三单匹配过账后才签发 `IPU` 并登记联邦质押唯一哈希锁死 `SAP F110` 保理专户（`0%` 一票两融双押）、按司库跨栏率 `Implied_APR >= 9.5%` 动态分流自有资金贴现与外部多银行保理池（严禁收取银行利差回扣防 `ASC 405-20` 负债重分类）及接入 `IG P&I` 认证 `DCSA 3.0 eBL` 实现 `<60s` 物权背书消除 `$3,500/天` 滞港费净省 43% Agent 架构选型 FAQ** | [中文](b2b-supply-chain-finance-reverse-factoring-1660th-test-faq.md) · [English](b2b-supply-chain-finance-reverse-factoring-1660th-test-faq.en.md) |
+| 167 | **🏆 全库第 1,665 项确定性单元测试重大里程碑：企业 B2B 尾料与非目录零星采购（`Tail Spend & Spot-Buy Automation`）、协议目录优先重定向（`cXML PunchOut Redirect`）、防拆单逃避审批（`Anti-Split-PO Structuring Lock`）与内鬼空壳商利益冲突碰撞（`Workday HR ↔ Vendor UBO COI Shield`）Agent 选型对比（`Fairmarkit` vs. `SAP Ariba Spot Buy + Amazon Business PunchOut` vs. `Coupa Advantage` vs. `Zip Intake-to-Pay / Globality` · 🏆 全库第 1,665 项测试重大里程碑！）、自由文本请购经向量检索强制重定向至 `65折` `cXML PunchOut` 协议目录并按 `14天` 滚动累计 `(Cost_Center + Vendor/UNSPSC)` 总额拦截拆单逃审、`>=$1,000` 非标单自动并发派发 `>=3家` 合格供应商竞标并通过 `Master MoR / 单次 JIT VCN` 免建档结算（省去 `$1,400/家` `SAP LFA1` 维护费）及执行 `Workday HR ↔ 供应商 UBO/地址/银行卡` 交叉碰撞揪出员工自建空壳商净省 43% Agent 架构选型 FAQ** | [中文](b2b-tail-spend-spot-buy-rfq-split-po-1665th-test-faq.md) · [English](b2b-tail-spend-spot-buy-rfq-split-po-1665th-test-faq.en.md) |
 
 <a id="saas-finops-micropayments"></a>
 ## 五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（76 篇）
