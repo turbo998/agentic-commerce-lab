@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1093" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="55%" stop-color="#0f2136"/>
+      <stop offset="100%" stop-color="#172c46"/>
+    </linearGradient>
+    <linearGradient id="accent1093" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1093)"/>
+  <rect x="28" y="24" width="1144" height="627" rx="16" fill="#0b1727" stroke="#334155" stroke-width="1.5"/>
+  <rect x="28" y="24" width="1144" height="6" rx="3" fill="url(#accent1093)"/>
+
+  <text x="56" y="66" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">🏆 HISTORIC ROUND 650 MAJOR MILESTONE · GUIDE #769 (PILLAR 1 #79) · SVG #1093 · SANDBOX #543 · TEST #1647</text>
+  <text x="56" y="96" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800">Agentic Commerce 6-Protocol Full-Stack Interoperability &amp; Multi-Rail Control Plane</text>
+  <text x="56" y="120" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Anthropic MCP x Google A2A x UCP / OpenAI ACP x Google AP2 Mandate x Stripe SPT / Visa VIC / JIT VCN / x402</text>
+
+  <!-- Gate 1 -->
+  <rect x="52" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="52" y="144" width="352" height="38" rx="12" fill="#451a03"/>
+  <text x="72" y="168" fill="#fde68a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1. Cross-Protocol Hash &amp; TAP (422)</text>
+  <text x="72" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• UCP == AP2 == ACP checkout_hash Lock</text>
+  <text x="72" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Verifies SHA-256(GTIN14, Qty, Net_Cents) is</text>
+  <text x="72" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">identical across catalog, mandate &amp; settlement</text>
+  <text x="72" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Ed25519 Visa TAP (RFC 9421) + AgentCard</text>
+  <text x="72" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Authenticates peer A2A agents via .well-known</text>
+  <text x="72" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">JWKS and 300s replay-protected nonces</text>
+  <text x="72" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Live /v3/browse Pre-Lock Verification</text>
+  <text x="72" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Confirms live stock &amp; price before sealing</text>
+  <text x="72" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">the cross-protocol UCP/ACP quote digest</text>
+  <rect x="72" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="86" y="421" fill="#fcd34d" font-family="Consolas, monospace" font-size="11" font-weight="700">if cross_protocol_hash_drift_or_unsigned_a2a:</text>
+  <text x="86" y="441" fill="#fde68a" font-family="Consolas, monospace" font-size="11">  return HTTP_422_PROTOCOL_HASH_OR_TAP_VETO</text>
+
+  <!-- Gate 2 -->
+  <rect x="424" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="424" y="144" width="352" height="38" rx="12" fill="#450a0a"/>
+  <text x="444" y="168" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">2. AP2 SD-JWT &amp; Scoped Tokens (403)</text>
+  <text x="444" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Google AP2 SD-JWT+kb Hardware Mandate</text>
+  <text x="444" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Binds W3C FIDO2 SPC signature to exact payee</text>
+  <text x="444" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">MID and cent ceiling outside the LLM loop</text>
+  <text x="444" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 1-Seller-1-Single-Use Scoped Sub-Token</text>
+  <text x="444" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Translates AP2 mandate into isolated Stripe</text>
+  <text x="444" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">SPT, Visa VIC or JIT VCN per merchant</text>
+  <text x="444" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 15-Digit CIT-to-MIT Network Trace Chain</text>
+  <text x="444" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Eliminates 03:00 AM 3DS2 SMS deadlocks on</text>
+  <text x="444" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">delegated price-drop &amp; restock triggers</text>
+  <rect x="444" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+  <text x="458" y="421" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">if unverified_ap2_kb_or_shared_token_pool:</text>
+  <text x="458" y="441" fill="#fecaca" font-family="Consolas, monospace" font-size="11">  return HTTP_403_AP2_MANDATE_OR_TOKEN_VETO</text>
+
+  <!-- Gate 3 -->
+  <rect x="796" y="144" width="352" height="332" rx="12" fill="#111e33" stroke="#ec4899" stroke-width="1.6"/>
+  <rect x="796" y="144" width="352" height="38" rx="12" fill="#500724"/>
+  <text x="816" y="168" fill="#fbcfe8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">3. 4-Tier Rail Router &amp; Saga (451)</text>
+  <text x="816" y="202" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 4-Tier Amount-Based Settlement Router</text>
+  <text x="816" y="222" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">&lt;$5 -&gt; HTTP 402 (x402/MPP); $5-$1.5k -&gt; SPT/</text>
+  <text x="816" y="240" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">VIC; &gt;=$1.5k -&gt; $5-cap FedNow A2A; B2B -&gt; VCN</text>
+  <text x="816" y="268" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• 4-Step ERP Outbox Saga (&lt;5s 0420 Void)</text>
+  <text x="816" y="288" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Simulate -&gt; Hold -&gt; BSTKD Readback -&gt; Capture</text>
+  <text x="816" y="306" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">or &lt;5s ISO 8583 0420 reversal on failure</text>
+  <text x="816" y="334" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">• Sub-100ms OMS Lock &amp; Visa CE 3.0 Vault</text>
+  <text x="816" y="354" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Seals 5-layer cryptographic audit trail for</text>
+  <text x="816" y="372" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">86.4% friendly-fraud representment win rate</text>
+  <rect x="816" y="400" width="312" height="54" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="830" y="421" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11" font-weight="700">if misrouted_rail_fee_or_uncompensated_504:</text>
+  <text x="830" y="441" fill="#fbcfe8" font-family="Consolas, monospace" font-size="11">  return HTTP_451_RAIL_ROUTER_OR_SAGA_BREACH</text>
+
+  <!-- Bottom FinOps Strip -->
+  <rect x="52" y="494" width="1096" height="134" rx="12" fill="#091322" stroke="#10b981" stroke-width="1.5"/>
+  <text x="76" y="524" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">HISTORIC ROUND 650 6-PROTOCOL FINOPS IMPACT (HTTP 409 ROUND650_MASTER_CONFIRM · -45% BLEED)</text>
+  <text x="76" y="548" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Unprotected Protocol Drift, Shared-Pool Drain, Misrouted Rail Fees &amp; ERP 504 Pool: $600,000 / quarter</text>
+  <text x="76" y="570" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Net 6-Protocol Fiduciary Control Plane Operating Cost: $330,000 / quarter | Quarterly Net Savings: $270,000 (-45.0%)</text>
+  <text x="76" y="594" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">Mandate: master_6proto_r650_optim_409 | Provenance: synthetic (independently_reproduced=false) | Historic Round 650 Milestone</text>
+</svg>

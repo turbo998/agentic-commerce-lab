@@ -52706,6 +52706,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_enterprise_agentic_commerce_round650_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EnterpriseAgenticCommerceRound650PolicyInput,
+            evaluate_enterprise_agentic_commerce_round650_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "master_6proto_r650_200",
+        )
+
+        hash_v = evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput(
+                cross_protocol_hash_drift_or_unsigned_a2a_tap_veto=True
+            )
+        )
+        self.assertEqual(hash_v["status_code"], 422)
+        self.assertEqual(
+            hash_v["decision"],
+            "CROSS_PROTOCOL_HASH_DRIFT_OR_UNSIGNED_A2A_TAP_VETO",
+        )
+
+        ap2 = evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput(
+                unverified_ap2_kb_mandate_or_shared_token_pool_veto=True
+            )
+        )
+        self.assertEqual(ap2["status_code"], 403)
+        self.assertEqual(
+            ap2["decision"],
+            "UNVERIFIED_AP2_KB_MANDATE_OR_SHARED_TOKEN_POOL_VETO",
+        )
+
+        rail = evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput(
+                misrouted_rail_fee_wipeout_or_uncompensated_erp_504_breach=True
+            )
+        )
+        self.assertEqual(rail["status_code"], 451)
+        self.assertEqual(
+            rail["decision"],
+            "MISROUTED_RAIL_FEE_WIPEOUT_OR_UNCOMPENSATED_ERP_504_BREACH",
+        )
+
+        optim = evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput(
+                quarterly_protocol_drift_shared_pool_and_rail_saga_pool_usd=600000.0,
+                enterprise_agentic_commerce_round650_master_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 270000.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 330000.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "enterprise_agentic_commerce_round650_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "enterprise-agentic-commerce-round650-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,11 +2,11 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`768` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`769` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
-- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（78 篇）](#platform-grounding)
+- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（79 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（90 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（266 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（163 篇）](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（78 篇）
+## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（79 篇）
 
 > 面向企业架构师的平台底座选型（Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify）、搜索接地（Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl）、目录同步屏障、A2UI 渲染隔离与可信 Bot 鉴权。
 
@@ -102,6 +102,7 @@
 | 76 | **🏆 全库第 765 篇双语决策指南重大里程碑：全渠道零售电商站内混合检索引擎（`Hybrid Lexical BM25 × Vector RRF`）、主商品类目锁与否定词 AST 编译（`Hard Filter AST`）、黄金尺码齐码率门禁（`Core Size-Curve >= 50%`）与扣除退货率净毛利精排（`Return-Adjusted Net-Profit LTR`）Agent 选型对比（`Constructor.io / Bloomreach` vs. `Algolia NeuralSearch` vs. `Coveo for Commerce` vs. `Azure AI Search + Vertex AI Search` · 🏆 全库第 765 篇双语指南重大里程碑！）、检索前将否定词/价格上限编译为 `Hard Filter AST` 并锁死主商品类目防 `$12` 手机壳霸屏再执行 `BM25 × Vector RRF (k=60)`、首屏前 12 位强制黄金尺码齐码率 `>=50%` 沉底 `XXS` 断码僵尸款并在服务端按 `Entra ACL` 裁剪 B2B 底价及二阶段 `LTR` 扣除 30天预测退货率与逆向运费按留存净毛利重排净省 44% Agent 架构选型 FAQ** | [中文](ecommerce-hybrid-site-search-rrf-profit-ltr-765th-guide-faq.md) · [English](ecommerce-hybrid-site-search-rrf-profit-ltr-765th-guide-faq.en.md) |
 | 77 | **🏆 全库第 1,645 项确定性单元测试重大里程碑：电商与企业级智能体宿主安全渲染（`Google UCP A2UI / WebMCP Declarative UI`）、防隐藏 `DOM` 间接提示词注入越权扣款（`Anti-Indirect-Prompt-Injection`）与支付金额双通道核验 Agent 选型对比（`Shopify Checkout UI Extensions + Storefront MCP` vs. `Google UCP Declarative A2UI` vs. `Stripe Payment Element + Radar` vs. `Microsoft Copilot Studio Adaptive Cards` · 🏆 全库第 1,645 项测试重大里程碑！）、边缘接地层物理剥离 `0px / opacity:0` 隐藏节点并将第三方评论隔离在零工具权限 `Spotlighting` 沙盒、废除大模型自由文本确认框强制由宿主原生 `A2UI` 直接读取签名 `Cart JSON` 渲染（`UI_Displayed_Cents === Signed_Mandate_Cents`）及启用严格 `CSP` 封堵 Markdown 图片外带窃密与强制付费附加项 `default_checked=false` 净省 44% Agent 架构选型 FAQ** | [中文](agent-declarative-a2ui-anti-dom-prompt-injection-1645th-test-faq.md) · [English](agent-declarative-a2ui-anti-dom-prompt-injection-1645th-test-faq.en.md) |
 | 78 | **零售媒体网络（`Retail Media Network, RMN`）与智能体原生赞助商推荐（`Sponsored Agentic Recommendations`）、自然转化相关性底线保护（`Organic Relevance Floor >= 0.78`）、广义二价拍卖（`GSP / VCG`）与防爬虫无效点击（`MRC IAB SIVT Shield`）Agent 选型对比（`Criteo Commerce Max` vs. `Moloco Commerce Media / Kevel` vs. `Koddi / CitrusAd` vs. `Amazon Retail Ad Service` · Round 649）、强制语义相关性 `>=0.78` 与 `<30s` 实时在库 `Buy-Box` 熔断并以总价值公式（`Bid*pCTR + 自然毛利`）防无关高价广告反噬自然 GMV、按 `MRC IAB SIVT` 零计费剥离比价爬虫与预加载点击并执行日内 `PID` 平滑及严禁付费权重污染 LLM Prompt 强制独立 `Sponsored` 徽章与 `k>=50` 洁净室归因净省 44% Agent 架构选型 FAQ** | [中文](retail-media-sponsored-agent-gsp-auction-sivt-round649-faq.md) · [English](retail-media-sponsored-agent-gsp-auction-sivt-round649-faq.en.md) |
+| 79 | **🏆 历史性第 650 轮研究重大里程碑：企业级智能体商业（`Enterprise Agentic Commerce`）六大开放协议全栈互操作与选型总纲——`MCP` 工具层 × `A2A` 多代理协作层 × `UCP / ACP` 目录与结账状态机层 × `Google AP2` 加密委托层 × `Stripe SPT / Visa VIC / MC / PayPal / JIT VCN / x402` 多轨清结算层（🏆 历史性第 650 轮研究重大里程碑！）、跨协议强校 `UCP.checkout_hash === AP2.checkout_hash === ACP.checkout_hash` 连续性锁并验证 `Ed25519 Visa TAP (RFC 9421)` 与 `A2A AgentCard` 身份、在模型外由宿主 `A2UI + W3C FIDO2 SPC` 签发 `AP2 SD-JWT+kb` 并派生跨商户 `1店1单次受限子令牌` 与 `15位 CIT-to-MIT` 追踪链及执行四阶金额感知多轨分流（`<$5 x402` / `$5-$1.5k SPT` / `>=$1.5k $5封顶 FedNow A2A` / `B2B VCN`）配四步 `ERP Outbox Saga` 全栈净省 45% Agent 架构选型 FAQ** | [中文](enterprise-agentic-commerce-round650-master-playbook-faq.md) · [English](enterprise-agentic-commerce-round650-master-playbook-faq.en.md) |
 
 <a id="payments-mandates"></a>
 ## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（90 篇）

@@ -59960,6 +59960,82 @@ def evaluate_retail_media_sponsored_agent_round649_policy(
 
 
 @dataclass(frozen=True)
+class EnterpriseAgenticCommerceRound650PolicyInput:
+    quarterly_protocol_drift_shared_pool_and_rail_saga_pool_usd: float = 600000.0
+    cross_protocol_hash_drift_or_unsigned_a2a_tap_veto: bool = False
+    unverified_ap2_kb_mandate_or_shared_token_pool_veto: bool = False
+    misrouted_rail_fee_wipeout_or_uncompensated_erp_504_breach: bool = False
+    enterprise_agentic_commerce_round650_master_ready: bool = False
+
+
+def evaluate_enterprise_agentic_commerce_round650_policy(
+    policy_input: EnterpriseAgenticCommerceRound650PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_protocol_drift_shared_pool_and_rail_saga_pool_usd
+        ),
+    )
+    if policy_input.misrouted_rail_fee_wipeout_or_uncompensated_erp_504_breach:
+        return {
+            "status_code": 451,
+            "decision": "MISROUTED_RAIL_FEE_WIPEOUT_OR_UNCOMPENSATED_ERP_504_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unverified_ap2_kb_mandate_or_shared_token_pool_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNVERIFIED_AP2_KB_MANDATE_OR_SHARED_TOKEN_POOL_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cross_protocol_hash_drift_or_unsigned_a2a_tap_veto:
+        return {
+            "status_code": 422,
+            "decision": "CROSS_PROTOCOL_HASH_DRIFT_OR_UNSIGNED_A2A_TAP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.enterprise_agentic_commerce_round650_master_ready:
+        savings = round(gross_pool * 0.45, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "ENTERPRISE_AGENTIC_COMMERCE_ROUND650_MASTER_CONFIRM",
+            "mandate_token": "master_6proto_r650_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_ENTERPRISE_6PROTOCOL_MASTER_AUTHORIZED",
+        "mandate_token": "master_6proto_r650_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -87358,6 +87434,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    enterprise_agentic_commerce_round650_guard = {
+        "authorized_200": evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput()
+        ),
+        "hash_or_tap_422": evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput(
+                cross_protocol_hash_drift_or_unsigned_a2a_tap_veto=True
+            )
+        ),
+        "ap2_or_pool_403": evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput(
+                unverified_ap2_kb_mandate_or_shared_token_pool_veto=True
+            )
+        ),
+        "rail_or_504_451": evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput(
+                misrouted_rail_fee_wipeout_or_uncompensated_erp_504_breach=True
+            )
+        ),
+        "enterprise_agentic_commerce_round650_409": evaluate_enterprise_agentic_commerce_round650_policy(
+            EnterpriseAgenticCommerceRound650PolicyInput(
+                enterprise_agentic_commerce_round650_master_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -88136,6 +88238,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "e2e_cart_fsm_erp_saga_1090th_svg_guard": e2e_cart_fsm_erp_saga_1090th_svg_guard,
         "agent_declarative_a2ui_1645th_test_guard": agent_declarative_a2ui_1645th_test_guard,
         "retail_media_sponsored_agent_round649_guard": retail_media_sponsored_agent_round649_guard,
+        "enterprise_agentic_commerce_round650_guard": enterprise_agentic_commerce_round650_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -129115,6 +129218,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rmn649-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 RETAIL_MEDIA_SPONSORED_AGENT_ROUND649_CONFIRM · Mandate: rmn_gsp_r649_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="enterprise-agentic-commerce-round650-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 历史性第 650 轮研究重大里程碑：企业级智能体商业六大开放协议全栈互操作与四阶多轨路由沙盒 (MCP × A2A × UCP/ACP × Google AP2 × SPT/VIC/VCN × x402)</div>
+            <div class="finops-sub">针对跨协议 (A2A-&gt;UCP-&gt;ACP) 价格被篡改与 54% 缺货买错、多店共用卡池串刷与凌晨 3DS2 死锁、以及 &lt;$5 微支付与 &gt;=$1.5k 大单全走信用卡倒赔手续费和 ERP 504 孤儿扣款，执行 UCP===AP2===ACP 哈希锁 (HTTP 422)、AP2 FIDO2 与 1店1受限令牌锁 (HTTP 403) 及四阶轨道路由与四步 Saga 锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="mst650-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度跨协议价格漂移/54%买错、共用卡池串刷/凌晨3DS2死锁与多轨手续费/ERP 504综合损耗池 (USD)</span>
+            <input type="number" id="mst650-gross-input" value="600000" min="0" step="10000" oninput="recalcEnterpriseAgenticCommerceRound650Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 跨协议 UCP === AP2 === ACP checkout_hash 连续性锁与 Visa TAP 边缘验签门禁</span>
+            <select id="mst650-hash-select" onchange="recalcEnterpriseAgenticCommerceRound650Sandbox()">
+              <option value="enforced" selected>强制：三层 SHA-256 checkout_hash 完全恒等 + Ed25519 Visa TAP 与 A2A AgentCard 验签</option>
+              <option value="breach">阻断：A2A 询价转 ACP 结账时价格/商户发生漂移或未验签假冒外部 Agent (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 模型外 Google AP2 SD-JWT+kb 硬件签名、1店1受限子令牌与 15位 CIT-to-MIT 门禁</span>
+            <select id="mst650-ap2-select" onchange="recalcEnterpriseAgenticCommerceRound650Sandbox()">
+              <option value="enforced" selected>强制：宿主 A2UI FIDO2 签 AP2 + 1店1单次 SPT/VIC/VCN + 15位 NTI 挂载凌晨 MIT</option>
+              <option value="breach">否决：相信聊天文本 YES、多店拆单共用同一张卡或凌晨 MIT 无追踪号死锁 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 四阶金额感知多轨分流 (x402 / SPT / FedNow A2A / VCN) 与四步 ERP Saga 门禁</span>
+            <select id="mst650-rail-select" onchange="recalcEnterpriseAgenticCommerceRound650Sandbox()">
+              <option value="enforced" selected>强制：&lt;$5 走 x402 + &gt;=$1.5k 走 $5封顶 A2A + Simulate-&gt;Hold-&gt;BSTKD回读-&gt;Capture/0420</option>
+              <option value="breach">拦截：$0.20 微支付与 $8k 大单全刷 2.9%+$0.30 卡或遇 ERP 504 吞钱/发双车货 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 企业级智能体商业六大开放协议全栈受托控制面模式</span>
+            <select id="mst650-opt-select" onchange="recalcEnterpriseAgenticCommerceRound650Sandbox()">
+              <option value="enabled" selected>开启：六协议哈希锁 + 1店1受限令牌 + 四阶多轨路由与 Saga (-45% 全栈综合损耗)</option>
+              <option value="baseline">关闭：传统协议混用与单一信用卡轨无补偿基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理跨层改价、串刷、卡费倒挂与 504 敞口</div>
+            <div class="finops-kpi-val" id="mst650-gross-kpi">$600,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">六协议全栈控制面介入后净通道与运营成本</div>
+            <div class="finops-kpi-val" id="mst650-net-kpi">$330,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度全栈净省错买、拒付、通道溢价与 504 坏账</div>
+            <div class="finops-kpi-val" id="mst650-savings-kpi" style="color:#6ee7b7;">$270,000</div>
+          </div>
+        </div>
+        <div id="mst650-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 ENTERPRISE_AGENTIC_COMMERCE_ROUND650_MASTER_CONFIRM · Mandate: master_6proto_r650_optim_409
         </div>
       </div>
 
@@ -180766,6 +180930,79 @@ function recalcRetailMediaSponsoredAgentRound649Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_RETAIL_MEDIA_SPONSORED_AGENT_AUTHORIZED · Mandate: rmn_gsp_r649_200';
+}}
+
+function recalcEnterpriseAgenticCommerceRound650Sandbox() {{
+  const grossInput = document.getElementById('mst650-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '600000'));
+  const hashGate = document.getElementById('mst650-hash-select').value;
+  const ap2Gate = document.getElementById('mst650-ap2-select').value;
+  const railGate = document.getElementById('mst650-rail-select').value;
+  const optMode = document.getElementById('mst650-opt-select').value;
+
+  const grossKpi = document.getElementById('mst650-gross-kpi');
+  const netKpi = document.getElementById('mst650-net-kpi');
+  const savingsKpi = document.getElementById('mst650-savings-kpi');
+  const statusKpi = document.getElementById('mst650-status-kpi');
+  const banner = document.getElementById('mst650-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (railGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 MISROUTED_RAIL_FEE_WIPEOUT_OR_UNCOMPENSATED_ERP_504_BREACH · Mandate: null';
+    return;
+  }}
+  if (ap2Gate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNVERIFIED_AP2_KB_MANDATE_OR_SHARED_TOKEN_POOL_VETO · Mandate: null';
+    return;
+  }}
+  if (hashGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 CROSS_PROTOCOL_HASH_DRIFT_OR_UNSIGNED_A2A_TAP_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.45);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 ENTERPRISE_AGENTIC_COMMERCE_ROUND650_MASTER_CONFIRM · Mandate: master_6proto_r650_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_ENTERPRISE_6PROTOCOL_MASTER_AUTHORIZED · Mandate: master_6proto_r650_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

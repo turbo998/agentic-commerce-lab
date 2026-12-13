@@ -2,11 +2,11 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`768` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`769` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
-- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (78 guides)](#platform-grounding)
+- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (79 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (90 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (266 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (163 guides)](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (78 Guides)
+## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (79 Guides)
 
 > Platform selection (Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify), real-time search grounding (Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl), catalog feed barriers, A2UI isolation, and Web Bot Auth vs WAF governance.
 
@@ -102,6 +102,7 @@
 | 76 | **🏆 765th Bilingual SA Decision Guide Major Milestone: Omnichannel E-Commerce Hybrid Site Search (`Lexical BM25 × Vector RRF`), Pre-Retrieval `Hard Filter AST`, Core Size-Curve Availability (`>=50%`) & Return-Adjusted Net-Profit `LTR` Merchandising Playbook (`Constructor.io / Bloomreach` vs. `Algolia NeuralSearch` vs. `Coveo for Commerce` vs. `Azure AI Search + Vertex AI Search` · 🏆 765th Bilingual SA Decision Guide Major Milestone!), Pre-ANN Negation/Price `Hard Filter AST` + Primary-Host Category Locks (`0` `$12` Case Pollution) + `BM25 × Vector RRF (k=60)`, Page-1 Core Size-Curve Availability (`>=50%`) Gates + Server-Side B2B `ACL` Trimming & Return-Adjusted Retained Net-Profit `LTR` (`-44%` Bleed) FAQ** | [English](ecommerce-hybrid-site-search-rrf-profit-ltr-765th-guide-faq.en.md) · [中文](ecommerce-hybrid-site-search-rrf-profit-ltr-765th-guide-faq.md) |
 | 77 | **🏆 1,645th Deterministic Unit Test Major Milestone: Commercial Agent Declarative Host UI (`Google UCP A2UI / WebMCP`), Anti-Indirect-`DOM`-Prompt-Injection & `WYSIWYS` Dual-Channel Payment Verification Playbook (`Shopify Checkout UI Extensions + Storefront MCP` vs. `Google UCP Declarative A2UI` vs. `Stripe Payment Element + Radar` vs. `Microsoft Copilot Studio Adaptive Cards` · 🏆 1,645th Unit Test Major Milestone!), Edge `0px / opacity:0` AST Stripping + `Zero-Tool` `Spotlighting` Sandboxes, Host-Native `A2UI` Bound to Signed `Cart JSON` (`UI_Displayed_Cents === Signed_Mandate_Cents`) & Strict `CSP img-src` Exfiltration Locks + `default_checked=false` Add-Ons (`-44%` Bleed) FAQ** | [English](agent-declarative-a2ui-anti-dom-prompt-injection-1645th-test-faq.en.md) · [中文](agent-declarative-a2ui-anti-dom-prompt-injection-1645th-test-faq.md) |
 | 78 | **Retail Media Network (`RMN`) & Sponsored Agentic Recommendations, Organic Relevance Floor (`>= 0.78`), Generalized Second-Price (`GSP / VCG`) Auctions & `MRC IAB SIVT` Bot-Click Shield Playbook (`Criteo Commerce Max` vs. `Moloco Commerce Media / Kevel` vs. `Koddi / CitrusAd` vs. `Amazon Retail Ad Service` · Round 649), Pre-Auction `Relevance >= 0.78` + `<30s Buy-Box` Auto-Pause + `Total-Value GSP` (`Bid*pCTR + Organic_Margin`), `MRC IAB SIVT` Bot Filtering (`$0` CPC) + `PID` Pacing & Zero Prompt Pollution + Host `Sponsored` Badges + `k >= 50` Clean-Room `iROAS` (`-44%` Bleed) FAQ** | [English](retail-media-sponsored-agent-gsp-auction-sivt-round649-faq.en.md) · [中文](retail-media-sponsored-agent-gsp-auction-sivt-round649-faq.md) |
+| 79 | **🏆 Historic Round 650 Major Milestone: Enterprise Agentic Commerce 6-Protocol Full-Stack Interoperability & Master Selection Playbook (`Anthropic MCP` × `Google A2A` × `Google/Shopify UCP & OpenAI/Stripe ACP` × `Google AP2 Mandate` × `Stripe SPT / Visa VIC / MC / PayPal / JIT VCN / x402` · 🏆 Historic Round 650 Major Milestone!), Cross-Protocol `UCP == AP2 == ACP checkout_hash` Continuity + `Ed25519 Visa TAP (RFC 9421)` & `A2A AgentCard` Attestation, Out-of-Loop `W3C FIDO2 SPC` `AP2 SD-JWT+kb` + `1-Seller-1-Scoped-Sub-Tokens` + `15-Digit CIT-to-MIT` Chaining & 4-Tier Amount-Aware Rail Routing (`<$5 x402` / `$5-$1.5k SPT` / `>=$1.5k $5-Cap A2A` / `B2B VCN`) + 4-Step `ERP Outbox Sagas` (`-45%` Full-Stack Bleed) FAQ** | [English](enterprise-agentic-commerce-round650-master-playbook-faq.en.md) · [中文](enterprise-agentic-commerce-round650-master-playbook-faq.md) |
 
 <a id="payments-mandates"></a>
 ## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (90 Guides)
