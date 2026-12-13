@@ -53629,6 +53629,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_supply_chain_finance_1660th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bSupplyChainFinance1660thTestPolicyInput,
+            evaluate_b2b_supply_chain_finance_1660th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_supply_chain_finance_1660th_test_policy(
+            B2bSupplyChainFinance1660thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_scf_1660_200",
+        )
+
+        ipu = evaluate_b2b_supply_chain_finance_1660th_test_policy(
+            B2bSupplyChainFinance1660thTestPolicyInput(
+                scf_pre_grn_ipu_or_double_pledged_invoice_veto=True
+            )
+        )
+        self.assertEqual(ipu["status_code"], 422)
+        self.assertEqual(
+            ipu["decision"],
+            "SCF_PRE_GRN_IPU_OR_DOUBLE_PLEDGED_INVOICE_VETO",
+        )
+
+        apr = evaluate_b2b_supply_chain_finance_1660th_test_policy(
+            B2bSupplyChainFinance1660thTestPolicyInput(
+                sub_hurdle_self_fund_or_asc405_debt_reclass_veto=True
+            )
+        )
+        self.assertEqual(apr["status_code"], 403)
+        self.assertEqual(
+            apr["decision"],
+            "SUB_HURDLE_SELF_FUND_OR_ASC405_DEBT_RECLASS_VETO",
+        )
+
+        ebl = evaluate_b2b_supply_chain_finance_1660th_test_policy(
+            B2bSupplyChainFinance1660thTestPolicyInput(
+                forged_pdf_bl_or_paper_demurrage_delay_breach=True
+            )
+        )
+        self.assertEqual(ebl["status_code"], 451)
+        self.assertEqual(
+            ebl["decision"],
+            "FORGED_PDF_BL_OR_PAPER_DEMURRAGE_DELAY_BREACH",
+        )
+
+        optim = evaluate_b2b_supply_chain_finance_1660th_test_policy(
+            B2bSupplyChainFinance1660thTestPolicyInput(
+                quarterly_double_pledge_missed_discount_and_demurrage_pool_usd=570000.0,
+                b2b_supply_chain_finance_1660th_test_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 245100.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 324900.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "b2b_supply_chain_finance_1660th_test_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-supply-chain-finance-1660th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
