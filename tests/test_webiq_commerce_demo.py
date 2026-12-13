@@ -54410,6 +54410,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_reverse_logistics_empty_box_returnless_refund_r674_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput,
+            evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "rev_log_r674_200",
+        )
+
+        ftid = evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput(
+                empty_box_weight_delta_or_ftid_routing_veto=True
+            )
+        )
+        self.assertEqual(ftid["status_code"], 422)
+        self.assertEqual(
+            ftid["decision"],
+            "EMPTY_BOX_WEIGHT_DELTA_OR_FTID_ROUTING_VETO",
+        )
+
+        nrv = evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput(
+                returnless_refund_abuse_or_unreturned_gwp_veto=True
+            )
+        )
+        self.assertEqual(nrv["status_code"], 403)
+        self.assertEqual(
+            nrv["decision"],
+            "RETURNLESS_REFUND_ABUSE_OR_UNRETURNED_GWP_VETO",
+        )
+
+        swap = evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput(
+                serial_swap_counterfeit_or_wardrobing_tag_breach=True
+            )
+        )
+        self.assertEqual(swap["status_code"], 451)
+        self.assertEqual(
+            swap["decision"],
+            "SERIAL_SWAP_COUNTERFEIT_OR_WARDROBING_TAG_BREACH",
+        )
+
+        optim = evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput(
+                quarterly_empty_box_ftid_returnless_and_swap_pool_usd=480000.0,
+                reverse_logistics_r674_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "reverse_logistics_empty_box_r674_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "reverse-logistics-empty-box-returnless-refund-r674-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

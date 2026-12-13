@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1117" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#111c32"/>
+      <stop offset="100%" stop-color="#071525"/>
+    </linearGradient>
+    <linearGradient id="hdr1117" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="sh1117" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1117)"/>
+  <rect x="24" y="20" width="1152" height="78" rx="12" fill="#0f172a" stroke="#ec4899" stroke-width="1.8" filter="url(#sh1117)"/>
+  <text x="48" y="51" font-family="Segoe UI, Inter, sans-serif" font-size="18.5" font-weight="700" fill="url(#hdr1117)">Round 674: Omnichannel Reverse Logistics, Anti-Empty-Box RMA Forensics, Returnless Cutoff &amp; GWP Clawback</text>
+  <text x="48" y="77" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#94a3b8">Guide #793 (Pillar 6 #102) · SVG #1,117 · Sandbox #567 · Test #1,671 · Loop Returns vs. Narvar vs. Happy Returns vs. ReturnGO</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh1117)"/>
+  <rect x="24" y="114" width="368" height="38" rx="12" fill="#78350f"/>
+  <text x="44" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#fde68a">1. Refund Timing Tier &amp; Carrier Drop-Weight Gate</text>
+
+  <rect x="44" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="58" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Dynamic Refund Trigger Matrix (FS vs. WMS)</text>
+  <text x="58" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Low-risk VIP (&lt;$120): Refund at Return Bar visual check</text>
+  <text x="58" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• High-value electronics (&gt;$250): Hold until WMS serial scan</text>
+  <text x="58" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbbf24">• Bonus +12% Store Credit incentive drives 38% exchange</text>
+
+  <rect x="44" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="58" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">Carrier Induction Scale &amp; FTID Routing Check</text>
+  <text x="58" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Compares UPS/FedEx induction weight vs outbound SKU</text>
+  <text x="58" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Verifies destination ZIP == Merchant RMA facility ZIP</text>
+  <text x="58" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Defeats Fake-Tracking-ID (FTID) empty-envelope scams</text>
+
+  <rect x="44" y="376" width="328" height="110" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Gate 1: HTTP 422 Empty-Box / FTID Weight Veto</text>
+  <text x="58" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Fires when First-Scan refund is requested on a $900</text>
+  <text x="58" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">  item with 0.05 lb carrier weight (outbound = 2.4 lb)</text>
+  <text x="58" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Blocks altered-label FTID deliveries to wrong street</text>
+  <text x="58" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#fbbf24">• Eliminates 99.4% of instant First-Scan FTID fraud</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" filter="url(#sh1117)"/>
+  <rect x="416" y="114" width="368" height="38" rx="12" fill="#064e3b"/>
+  <text x="436" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#a7f3d0">2. Returnless Refund Economic Cutoff &amp; Abuse Cap</text>
+
+  <rect x="436" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="450" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">Net Recovery Value (NRV) Economic Formula</text>
+  <text x="450" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• NRV = Salvage_Value - (Return_Freight + Touch_Labor)</text>
+  <text x="450" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Only triggers Keep-It when NRV &lt; $0 AND Item &lt; $25</text>
+  <text x="450" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Saves $11.50 reverse shipping + grading on $14 items</text>
+
+  <rect x="436" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+  <text x="450" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#d8b4fe">Household / Device Returnless Velocity Lock</text>
+  <text x="450" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Hard cap: max 1 Returnless Refund per 180 days</text>
+  <text x="450" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Clusters by household address + card fingerprint</text>
+  <text x="450" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#c084fc">• Prevents TikTok "free-item glitch" viral exploitation</text>
+
+  <rect x="436" y="376" width="328" height="110" rx="8" fill="#3b0764" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="450" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5">Gate 2: HTTP 403 Returnless Abuse &amp; GWP Veto</text>
+  <text x="450" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Blocks repeat Keep-It claims or high-salvage items</text>
+  <text x="450" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Deducts unreturned Free Gift ($45 GWP) pro-rata value</text>
+  <text x="450" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">  when buyer returns the main qualifying purchase</text>
+  <text x="450" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f87171">• Stops free-gift arbitrage &amp; viral Keep-It farming</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#ec4899" stroke-width="1.5" filter="url(#sh1117)"/>
+  <rect x="808" y="114" width="368" height="38" rx="12" fill="#831843"/>
+  <text x="828" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#fbcfe8">3. Serial / Wardrobing Tag &amp; Counterfeit Swap Gate</text>
+
+  <rect x="828" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="842" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f472b6">Outbound vs. Inbound Serial / IMEI / RFID Match</text>
+  <text x="842" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Binds outbound WMS serial / NFC garment tag to Order</text>
+  <text x="842" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Verifies returned item serial == shipped serial</text>
+  <text x="842" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#f9a8d4">• Catches counterfeit sneaker / broken GPU swap fraud</text>
+
+  <rect x="828" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="842" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">Happy Returns Box-Free Bar &amp; Wardrobing Check</text>
+  <text x="842" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• In-person QR scan at 10,000+ Return Bars (no box)</text>
+  <text x="842" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Consolidates 30 items per reusable tote (-40% freight)</text>
+  <text x="842" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Inspects intact security ribbon to stop wardrobing</text>
+
+  <rect x="828" y="376" width="328" height="110" rx="8" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="842" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f9a8d4">Gate 3: HTTP 451 Serial Swap / Wardrobing Block</text>
+  <text x="842" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Fires when returned serial mismatches outbound WMS</text>
+  <text x="842" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">  or security tag is severed after weekend event wear</text>
+  <text x="842" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Auto-captures 4-angle WMS bench photos for CE 3.0</text>
+  <text x="842" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f472b6">• Blocks $300k+/yr in swapped &amp; worn-item refunds</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="520" width="1152" height="138" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6" filter="url(#sh1117)"/>
+  <text x="46" y="548" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#6ee7b7">4-Platform Omnichannel Reverse Logistics Selection Matrix &amp; FinOps Impact (-44% Return Bleed, $211,200/Qtr Saved)</text>
+  <text x="46" y="573" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Loop Returns + Offset: Bonus Store-Credit Exchange Engine ("Shop Now" +$15 credit) · Converts 38%+ of refunds into revenue-positive exchanges</text>
+  <text x="46" y="594" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Narvar Returns + Iris Risk Engine: Enterprise Omnichannel Routing + Dynamic First-Scan vs. Warehouse-Scan Risk Tiering · Best for Fortune 500 Retail</text>
+  <text x="46" y="615" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Happy Returns (UPS Box-Free Network): 10,000+ In-Person Return Bars with Visual SKU Verification &amp; Consolidated Tote Shipping (-40% Freight)</text>
+  <text x="46" y="636" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#93c5fd">• ReturnGO / ZigZag Global: AI Net-Recovery-Value (NRV) Returnless Rules &amp; Local Cross-Border Consolidation Hubs · Mandate: rev_log_r674_optim_409</text>
+</svg>

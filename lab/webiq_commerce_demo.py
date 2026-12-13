@@ -61784,6 +61784,82 @@ def evaluate_b2b_distributor_rebate_ship_and_debit_1670th_test_policy(
 
 
 @dataclass(frozen=True)
+class ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput:
+    quarterly_empty_box_ftid_returnless_and_swap_pool_usd: float = 480000.0
+    empty_box_weight_delta_or_ftid_routing_veto: bool = False
+    returnless_refund_abuse_or_unreturned_gwp_veto: bool = False
+    serial_swap_counterfeit_or_wardrobing_tag_breach: bool = False
+    reverse_logistics_r674_ready: bool = False
+
+
+def evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+    policy_input: ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_empty_box_ftid_returnless_and_swap_pool_usd
+        ),
+    )
+    if policy_input.serial_swap_counterfeit_or_wardrobing_tag_breach:
+        return {
+            "status_code": 451,
+            "decision": "SERIAL_SWAP_COUNTERFEIT_OR_WARDROBING_TAG_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.returnless_refund_abuse_or_unreturned_gwp_veto:
+        return {
+            "status_code": 403,
+            "decision": "RETURNLESS_REFUND_ABUSE_OR_UNRETURNED_GWP_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.empty_box_weight_delta_or_ftid_routing_veto:
+        return {
+            "status_code": 422,
+            "decision": "EMPTY_BOX_WEIGHT_DELTA_OR_FTID_ROUTING_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.reverse_logistics_r674_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "REVERSE_LOGISTICS_R674_CONFIRM",
+            "mandate_token": "rev_log_r674_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_REVERSE_LOGISTICS_RMA_AUTHORIZED",
+        "mandate_token": "rev_log_r674_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -89806,6 +89882,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    reverse_logistics_empty_box_r674_guard = {
+        "authorized_200": evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput()
+        ),
+        "empty_box_ftid_422": evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput(
+                empty_box_weight_delta_or_ftid_routing_veto=True
+            )
+        ),
+        "returnless_gwp_403": evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput(
+                returnless_refund_abuse_or_unreturned_gwp_veto=True
+            )
+        ),
+        "serial_swap_451": evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput(
+                serial_swap_counterfeit_or_wardrobing_tag_breach=True
+            )
+        ),
+        "reverse_logistics_empty_box_r674_409": evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
+            ReverseLogisticsEmptyBoxReturnlessRefundR674PolicyInput(
+                reverse_logistics_r674_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -90608,6 +90710,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "cross_border_fx_treasury_790th_guide_guard": cross_border_fx_treasury_790th_guide_guard,
         "regulated_commerce_zkp_1115th_svg_guard": regulated_commerce_zkp_1115th_svg_guard,
         "b2b_distributor_rebate_1670th_test_guard": b2b_distributor_rebate_1670th_test_guard,
+        "reverse_logistics_empty_box_r674_guard": reverse_logistics_empty_box_r674_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -133051,6 +133154,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="reb1670-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 B2B_REBATE_1670TH_TEST_CONFIRM · Mandate: b2b_rebate_1670_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="reverse-logistics-empty-box-returnless-refund-r674-sandbox" style="margin-top:12px;border-color:#ec4899;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">Round 674 · 全渠道逆向物流、防 FTID 空包过磅核验、仅退款 NRV 阈值与 GWP 赠品倒扣沙盒 (Loop Returns vs. Narvar Iris vs. Happy Returns vs. ReturnGO)</div>
+            <div class="finops-sub">针对寄 0.05 lb 空信封改面单地址 (FTID) 骗取 $899 首扫秒退、羊毛党批量刷“仅退款不退货”及只退主商品白嫖 $49 满赠礼盒、以及华强北模型机调包正品序列号，执行分拣中心过磅容差与地址哈希锁 (HTTP 422)、NRV&lt;0 精算与赠品倒扣锁 (HTTP 403) 及出入库序列号与防蹭穿封条核验锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="rev674-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度逆向物流 FTID 空包骗退、仅退款滥用、赠品白嫖与纯退款毛利流失池 (USD)</span>
+            <input type="number" id="rev674-gross-input" value="480000" min="0" step="10000" oninput="recalcReverseLogisticsR674Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 快递分拣中心电子秤过磅容差 (&lt;=12%) 与防 FTID 收件仓库邮编哈希门禁</span>
+            <select id="rev674-ftid-select" onchange="recalcReverseLogisticsR674Sandbox()">
+              <option value="enforced" selected>强制：高值品锁入库检 + 首扫退必验 Hub 过磅重量吻合且收件地址未被篡改</option>
+              <option value="breach">阻断：寄 0.05 lb 空信封或篡改面单寄往同邮编快餐店 (FTID) 骗取秒退 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 仅退款净残值不等式 (NRV&lt;0 且 &lt;$25 + 180d首单) 与未退满赠品 (GWP) 自动倒扣门禁</span>
+            <select id="rev674-nrv-select" onchange="recalcReverseLogisticsR674Sandbox()">
+              <option value="enforced" selected>强制：仅 NRV&lt;0 低值品免寄且家庭 180天限 1次 + 未退赠品自动从退款中扣除</option>
+              <option value="breach">否决：高残值品滥发仅退款或退掉主商品却白留 $49 免费赠品不扣钱 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. WMS 4K 质检台出入库序列号 (Inbound==Outbound) 与礼服防蹭穿封条核验门禁</span>
+            <select id="rev674-serial-select" onchange="recalcReverseLogisticsR674Sandbox()">
+              <option value="enforced" selected>强制：扫码比对退回序列号与发货一致且防蹭穿封条完好 + 抓拍 CE 3.0 证据</option>
+              <option value="breach">拦截：拿坏旧机/高仿鞋调包正品序列号或剪断封条周末婚礼蹭穿后退货 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 全渠道逆向物流防欺诈与 Bonus Credit 换货留存控制面模式</span>
+            <select id="rev674-opt-select" onchange="recalcReverseLogisticsR674Sandbox()">
+              <option value="enabled" selected>开启：Hub 过磅锁 + NRV/GWP 精算 + 序列号核验 + 换货激励 (-44% 逆向损耗)</option>
+              <option value="baseline">关闭：传统无校验首扫秒退与无门槛仅退款基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理逆向物流空包欺诈与退货流失敞口</div>
+            <div class="finops-kpi-val" id="rev674-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">过磅核验与换货留存控制面介入后净损耗</div>
+            <div class="finops-kpi-val" id="rev674-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回退货欺诈损失与换货留存毛利</div>
+            <div class="finops-kpi-val" id="rev674-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="rev674-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 REVERSE_LOGISTICS_R674_CONFIRM · Mandate: rev_log_r674_optim_409
         </div>
       </div>
 
@@ -186454,6 +186618,79 @@ function recalcB2bDistributorRebate1670thTestSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_B2B_DISTRIBUTOR_REBATE_AUTHORIZED · Mandate: b2b_rebate_1670_200';
+}}
+
+function recalcReverseLogisticsR674Sandbox() {{
+  const grossInput = document.getElementById('rev674-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const ftidGate = document.getElementById('rev674-ftid-select').value;
+  const nrvGate = document.getElementById('rev674-nrv-select').value;
+  const serialGate = document.getElementById('rev674-serial-select').value;
+  const optMode = document.getElementById('rev674-opt-select').value;
+
+  const grossKpi = document.getElementById('rev674-gross-kpi');
+  const netKpi = document.getElementById('rev674-net-kpi');
+  const savingsKpi = document.getElementById('rev674-savings-kpi');
+  const statusKpi = document.getElementById('rev674-status-kpi');
+  const banner = document.getElementById('rev674-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (serialGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 SERIAL_SWAP_COUNTERFEIT_OR_WARDROBING_TAG_BREACH · Mandate: null';
+    return;
+  }}
+  if (nrvGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 RETURNLESS_REFUND_ABUSE_OR_UNRETURNED_GWP_VETO · Mandate: null';
+    return;
+  }}
+  if (ftidGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 EMPTY_BOX_WEIGHT_DELTA_OR_FTID_ROUTING_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 REVERSE_LOGISTICS_R674_CONFIRM · Mandate: rev_log_r674_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_REVERSE_LOGISTICS_RMA_AUTHORIZED · Mandate: rev_log_r674_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
