@@ -60796,6 +60796,82 @@ def evaluate_agent_pci_gdpr_observability_r660_policy(
 
 
 @dataclass(frozen=True)
+class LoyaltyPointsMiles780thGuidePolicyInput:
+    quarterly_ato_mileage_drain_earn_return_and_2pc_pool_usd: float = 490000.0
+    loyalty_ato_drain_or_instant_nominee_redemption_veto: bool = False
+    orphaned_point_burn_or_points_refunded_as_cash_veto: bool = False
+    earn_spend_return_arbitrage_or_asc606_cpp_breach: bool = False
+    loyalty_points_miles_780th_guide_ready: bool = False
+
+
+def evaluate_loyalty_points_miles_780th_guide_policy(
+    policy_input: LoyaltyPointsMiles780thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_ato_mileage_drain_earn_return_and_2pc_pool_usd
+        ),
+    )
+    if policy_input.earn_spend_return_arbitrage_or_asc606_cpp_breach:
+        return {
+            "status_code": 451,
+            "decision": "EARN_SPEND_RETURN_ARBITRAGE_OR_ASC606_CPP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.orphaned_point_burn_or_points_refunded_as_cash_veto:
+        return {
+            "status_code": 403,
+            "decision": "ORPHANED_POINT_BURN_OR_POINTS_REFUNDED_AS_CASH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.loyalty_ato_drain_or_instant_nominee_redemption_veto:
+        return {
+            "status_code": 422,
+            "decision": "LOYALTY_ATO_DRAIN_OR_INSTANT_NOMINEE_REDEMPTION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.loyalty_points_miles_780th_guide_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "LOYALTY_780TH_GUIDE_CONFIRM",
+            "mandate_token": "loy_mil_780_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_LOYALTY_POINTS_MILES_AUTHORIZED",
+        "mandate_token": "loy_mil_780_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -88480,6 +88556,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    loyalty_points_miles_780th_guide_guard = {
+        "authorized_200": evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput()
+        ),
+        "ato_or_nominee_422": evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput(
+                loyalty_ato_drain_or_instant_nominee_redemption_veto=True
+            )
+        ),
+        "2pc_or_rma_403": evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput(
+                orphaned_point_burn_or_points_refunded_as_cash_veto=True
+            )
+        ),
+        "earn_loop_or_cpp_451": evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput(
+                earn_spend_return_arbitrage_or_asc606_cpp_breach=True
+            )
+        ),
+        "loyalty_points_miles_780th_guide_409": evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput(
+                loyalty_points_miles_780th_guide_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -89269,6 +89371,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "corporate_te_expense_1655th_test_guard": corporate_te_expense_1655th_test_guard,
         "retail_dynamic_pricing_r659_guard": retail_dynamic_pricing_r659_guard,
         "agent_pci_gdpr_observability_r660_guard": agent_pci_gdpr_observability_r660_guard,
+        "loyalty_points_miles_780th_guide_guard": loyalty_points_miles_780th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -130919,6 +131022,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="pci660-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 PCI_GDPR_R660_CONFIRM · Mandate: pci_gdpr_r660_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="loyalty-points-miles-780th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 780 篇双语决策指南与第三架构域第 270 篇双重大里程碑：零售会员积分与常旅客里程 (Loyalty &amp; Miles)、防撞库洗分、Cash+Points 2PC 与 ASC 606 负债守恒沙盒 (Talon.One/Antavo vs. Salesforce Loyalty vs. Plusgrade vs. Yotpo)</div>
+            <div class="finops-sub">针对黑客撞库盗号 10秒内兑光电子礼品卡或加陌生受让人盗开免票、Cash+Points 结账时信用卡被拒导致积分被吞、以及买完秒花 10倍奖励分再退掉主单留负分，执行 FIDO2 兑奖核身与 72h 受让人冷静锁 (HTTP 422)、Cash+Points 2PC 软冻结与原路退分锁 (HTTP 403) 及 vPOD+30d 待生效积分托管与 ASC 606 CPP 上限锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="loy780-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度撞库盗号洗分、买退套分负余额坏账与混合支付吞分客诉损耗池 (USD)</span>
+            <input type="number" id="loy780-gross-input" value="490000" min="0" step="10000" oninput="recalcLoyaltyPointsMiles780thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 高价值兑奖 (&gt;=$50) W3C FIDO2 Passkey 强核身与新增受让人 72 小时冷静锁门禁</span>
+            <select id="loy780-ato-select" onchange="recalcLoyaltyPointsMiles780thGuideSandbox()">
+              <option value="enforced" selected>强制：兑奖 &gt;=$50 强制 FIDO2 生物识别签名 + 新增受让人锁死 72h 冷静期</option>
+              <option value="breach">阻断：仅凭密码登录秒兑电子礼品卡或刚加陌生人名字立即开商务舱免票 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. Cash + Points 双阶段软冻结 (2PC Soft-Hold) 与退货原路退分禁退现门禁</span>
+            <select id="loy780-2pc-select" onchange="recalcLoyaltyPointsMiles780thGuideSandbox()">
+              <option value="enforced" selected>强制：卡扣款失败 &lt;2s 自动解冻退回积分 + 退货严格按原比例退分/退现</option>
+              <option value="breach">否决：卡被拒后 20,000 积分被吞消失或退货时把积分抵扣额退成现金 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 新赚取积分 vPOD + 30天待生效托管 (Pending Escrow) 与 ASC 606 CPP 上限门禁</span>
+            <select id="loy780-esc-select" onchange="recalcLoyaltyPointsMiles780thGuideSandbox()">
+              <option value="enforced" selected>强制：新赚积分锁入 vPOD+30d 待生效池防买退套分 + 锁死单点价值 CPP &lt;=$0.015</option>
+              <option value="breach">拦截：下单立发 10倍分被当天兑奖后退掉主单留负分或击穿 ASC 606 准备金 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 零售会员积分与常旅客里程受托控制面模式</span>
+            <select id="loy780-opt-select" onchange="recalcLoyaltyPointsMiles780thGuideSandbox()">
+              <option value="enabled" selected>开启：FIDO2/72h 防盗刷 + Cash+Points 2PC + 30d 托管 (-44% 积分盗刷与套利损耗)</option>
+              <option value="baseline">关闭：传统无强核身与即时激活入账基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理撞库洗分、买退套分与吞分客诉敞口</div>
+            <div class="finops-kpi-val" id="loy780-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">积分防盗刷与 2PC 托管控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="loy780-net-kpi">$274,400</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省盗号洗分、负余额死账与 ASC 606 超支</div>
+            <div class="finops-kpi-val" id="loy780-savings-kpi" style="color:#6ee7b7;">$215,600</div>
+          </div>
+        </div>
+        <div id="loy780-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 LOYALTY_780TH_GUIDE_CONFIRM · Mandate: loy_mil_780_optim_409
         </div>
       </div>
 
@@ -183373,6 +183537,79 @@ function recalcAgentPciGdprObservabilityR660Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_PCI_GDPR_OBSERVABILITY_AUTHORIZED · Mandate: pci_gdpr_r660_200';
+}}
+
+function recalcLoyaltyPointsMiles780thGuideSandbox() {{
+  const grossInput = document.getElementById('loy780-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const atoGate = document.getElementById('loy780-ato-select').value;
+  const twopcGate = document.getElementById('loy780-2pc-select').value;
+  const escGate = document.getElementById('loy780-esc-select').value;
+  const optMode = document.getElementById('loy780-opt-select').value;
+
+  const grossKpi = document.getElementById('loy780-gross-kpi');
+  const netKpi = document.getElementById('loy780-net-kpi');
+  const savingsKpi = document.getElementById('loy780-savings-kpi');
+  const statusKpi = document.getElementById('loy780-status-kpi');
+  const banner = document.getElementById('loy780-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (escGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 EARN_SPEND_RETURN_ARBITRAGE_OR_ASC606_CPP_BREACH · Mandate: null';
+    return;
+  }}
+  if (twopcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ORPHANED_POINT_BURN_OR_POINTS_REFUNDED_AS_CASH_VETO · Mandate: null';
+    return;
+  }}
+  if (atoGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 LOYALTY_ATO_DRAIN_OR_INSTANT_NOMINEE_REDEMPTION_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 LOYALTY_780TH_GUIDE_CONFIRM · Mandate: loy_mil_780_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_LOYALTY_POINTS_MILES_AUTHORIZED · Mandate: loy_mil_780_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

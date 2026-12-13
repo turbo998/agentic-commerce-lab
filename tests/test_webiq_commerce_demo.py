@@ -53487,6 +53487,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_loyalty_points_miles_780th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            LoyaltyPointsMiles780thGuidePolicyInput,
+            evaluate_loyalty_points_miles_780th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "loy_mil_780_200",
+        )
+
+        ato = evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput(
+                loyalty_ato_drain_or_instant_nominee_redemption_veto=True
+            )
+        )
+        self.assertEqual(ato["status_code"], 422)
+        self.assertEqual(
+            ato["decision"],
+            "LOYALTY_ATO_DRAIN_OR_INSTANT_NOMINEE_REDEMPTION_VETO",
+        )
+
+        twopc = evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput(
+                orphaned_point_burn_or_points_refunded_as_cash_veto=True
+            )
+        )
+        self.assertEqual(twopc["status_code"], 403)
+        self.assertEqual(
+            twopc["decision"],
+            "ORPHANED_POINT_BURN_OR_POINTS_REFUNDED_AS_CASH_VETO",
+        )
+
+        esc = evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput(
+                earn_spend_return_arbitrage_or_asc606_cpp_breach=True
+            )
+        )
+        self.assertEqual(esc["status_code"], 451)
+        self.assertEqual(
+            esc["decision"],
+            "EARN_SPEND_RETURN_ARBITRAGE_OR_ASC606_CPP_BREACH",
+        )
+
+        optim = evaluate_loyalty_points_miles_780th_guide_policy(
+            LoyaltyPointsMiles780thGuidePolicyInput(
+                quarterly_ato_mileage_drain_earn_return_and_2pc_pool_usd=490000.0,
+                loyalty_points_miles_780th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 215600.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 274400.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "loyalty_points_miles_780th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "loyalty-points-miles-780th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
