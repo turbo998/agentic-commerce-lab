@@ -51783,6 +51783,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_b2b_rfq_sourcing_clm_1080th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            B2bRfqSourcingClm1080thSvgPolicyInput,
+            evaluate_b2b_rfq_sourcing_clm_1080th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_b2b_rfq_sourcing_clm_1080th_svg_policy(
+            B2bRfqSourcingClm1080thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "b2b_rfq_1080_200",
+        )
+
+        tco = evaluate_b2b_rfq_sourcing_clm_1080th_svg_policy(
+            B2bRfqSourcingClm1080thSvgPolicyInput(
+                unsealed_rfq_collusion_or_raw_exw_price_rank_veto=True
+            )
+        )
+        self.assertEqual(tco["status_code"], 422)
+        self.assertEqual(
+            tco["decision"],
+            "UNSEALED_RFQ_COLLUSION_OR_RAW_EXW_PRICE_RANK_VETO",
+        )
+
+        clm = evaluate_b2b_rfq_sourcing_clm_1080th_svg_policy(
+            B2bRfqSourcingClm1080thSvgPolicyInput(
+                stealth_ooxml_edit_or_liability_cap_breach_veto=True
+            )
+        )
+        self.assertEqual(clm["status_code"], 403)
+        self.assertEqual(
+            clm["decision"],
+            "STEALTH_OOXML_EDIT_OR_LIABILITY_CAP_BREACH_VETO",
+        )
+
+        erp = evaluate_b2b_rfq_sourcing_clm_1080th_svg_policy(
+            B2bRfqSourcingClm1080thSvgPolicyInput(
+                predatory_lowball_single_source_or_unsynced_erp_breach=True
+            )
+        )
+        self.assertEqual(erp["status_code"], 451)
+        self.assertEqual(
+            erp["decision"],
+            "PREDATORY_LOWBALL_SINGLE_SOURCE_OR_UNSYNCED_ERP_BREACH",
+        )
+
+        optim = evaluate_b2b_rfq_sourcing_clm_1080th_svg_policy(
+            B2bRfqSourcingClm1080thSvgPolicyInput(
+                quarterly_collusion_exw_tariff_stealth_clm_and_erp_leak_pool_usd=560000.0,
+                b2b_rfq_sourcing_clm_1080th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 246400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "b2b_rfq_sourcing_clm_1080th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "b2b-rfq-sourcing-clm-1080th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
