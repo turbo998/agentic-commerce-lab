@@ -61100,6 +61100,82 @@ def evaluate_global_sales_tax_vat_100th_p6_policy(
 
 
 @dataclass(frozen=True)
+class HeadlessBrowserCheckoutR665PolicyInput:
+    quarterly_dark_pattern_upsell_double_click_and_vision_pool_usd: float = 480000.0
+    axtree_dark_pattern_upsell_or_dom_total_mismatch_veto: bool = False
+    gui_spinner_double_submit_click_or_vision_bloat_veto: bool = False
+    llm_raw_pan_typing_or_unmasked_card_screenshot_breach: bool = False
+    headless_browser_checkout_r665_ready: bool = False
+
+
+def evaluate_headless_browser_checkout_r665_policy(
+    policy_input: HeadlessBrowserCheckoutR665PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_dark_pattern_upsell_double_click_and_vision_pool_usd
+        ),
+    )
+    if policy_input.llm_raw_pan_typing_or_unmasked_card_screenshot_breach:
+        return {
+            "status_code": 451,
+            "decision": "LLM_RAW_PAN_TYPING_OR_UNMASKED_CARD_SCREENSHOT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.gui_spinner_double_submit_click_or_vision_bloat_veto:
+        return {
+            "status_code": 403,
+            "decision": "GUI_SPINNER_DOUBLE_SUBMIT_CLICK_OR_VISION_BLOAT_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.axtree_dark_pattern_upsell_or_dom_total_mismatch_veto:
+        return {
+            "status_code": 422,
+            "decision": "AXTREE_DARK_PATTERN_UPSELL_OR_DOM_TOTAL_MISMATCH_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.headless_browser_checkout_r665_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "HEADLESS_GUI_R665_CONFIRM",
+            "mandate_token": "gui_chk_r665_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_HEADLESS_GUI_CHECKOUT_AUTHORIZED",
+        "mandate_token": "gui_chk_r665_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -88888,6 +88964,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    headless_browser_checkout_r665_guard = {
+        "authorized_200": evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput()
+        ),
+        "dark_pattern_422": evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput(
+                axtree_dark_pattern_upsell_or_dom_total_mismatch_veto=True
+            )
+        ),
+        "double_click_403": evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput(
+                gui_spinner_double_submit_click_or_vision_bloat_veto=True
+            )
+        ),
+        "enclave_vcn_451": evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput(
+                llm_raw_pan_typing_or_unmasked_card_screenshot_breach=True
+            )
+        ),
+        "headless_browser_checkout_r665_409": evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput(
+                headless_browser_checkout_r665_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -89681,6 +89783,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "voice_commerce_ccaas_1105th_svg_guard": voice_commerce_ccaas_1105th_svg_guard,
         "b2b_supply_chain_finance_1660th_test_guard": b2b_supply_chain_finance_1660th_test_guard,
         "global_sales_tax_vat_100th_p6_guard": global_sales_tax_vat_100th_p6_guard,
+        "headless_browser_checkout_r665_guard": headless_browser_checkout_r665_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -131575,6 +131678,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="tax100-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 GLOBAL_TAX_100TH_P6_CONFIRM · Mandate: glb_tax_p6_100_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="headless-browser-checkout-r665-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第 665 轮研究重大里程碑：无头浏览器与视觉 GUI 代购智能体 (Browser-Use / Playwright / Computer-Use) vs. 原生商业协议、AXTree 反暗黑加购与飞地单次虚拟卡沙盒</div>
+            <div class="finops-sub">针对视觉代购 Agent 被网页默认勾选的 $19.99/月 VIP 自动续费与延保陷阱坑钱、网页转圈 3秒连点三次提交按钮买下三份不可退订单、以及把明文卡号塞入 Prompt 打字或截图外泄，执行 AXTree 暗黑模式反选与总额锁 (HTTP 422)、CDP 单次提交硬件锁与 AXTree 压缩锁 (HTTP 403) 及隔离飞地直填单次 JIT VCN 与敏感框涂黑锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="gui665-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度网页暗黑模式诱导加购、转圈连点重复下单与全屏 4K 视觉 Token 烧钱损耗池 (USD)</span>
+            <input type="number" id="gui665-gross-input" value="480000" min="0" step="10000" oninput="recalcHeadlessBrowserCheckoutR665Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 提交前 AXTree 暗黑模式反选 (Sneak-into-Basket) 与 DOM 实付总额硬对齐门禁</span>
+            <select id="gui665-ax-select" onchange="recalcHeadlessBrowserCheckoutR665Sandbox()">
+              <option value="enforced" selected>强制：自动反选预勾选的延保/VIP月费陷阱 + 强校 DOM_Total === Mandate_Total</option>
+              <option value="breach">阻断：一路无脑点 Continue 被偷偷勾上 $19.99/月 VIP 续费或总额跳涨 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. CDP 级 One-Shot 单次提交硬件互斥锁与 AXTree 文本树压缩 (-82% Token) 门禁</span>
+            <select id="gui665-latch-select" onchange="recalcHeadlessBrowserCheckoutR665Sandbox()">
+              <option value="enforced" selected>强制：点下 Place Order 即锁死后续点击 (0% 重单) + AXTree 导航省 82% 视觉 Token</option>
+              <option value="breach">否决：页面转圈卡顿时连点 3 次下出三胞胎订单或每步传 4K 全屏截图烧钱 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 隔离安全飞地直填单次 JIT VCN、敏感输入框截图涂黑与 WebRTC 3DS2 接管门禁</span>
+            <select id="gui665-vcn-select" onchange="recalcHeadlessBrowserCheckoutR665Sandbox()">
+              <option value="enforced" selected>强制：飞地直填限额单次 VCN (LLM 零接触 PAN) + 截图涂黑卡号框 + WebRTC 真人接管</option>
+              <option value="breach">拦截：把真实卡号放进 Prompt 让 LLM 打字被注入窃取或未掩码截图发往云端 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 无头浏览器代购与原生商业协议混合受托控制面模式</span>
+            <select id="gui665-opt-select" onchange="recalcHeadlessBrowserCheckoutR665Sandbox()">
+              <option value="enabled" selected>开启：API 优先 + AXTree 反暗黑 + 单次提交锁 + 飞地 VCN (-44% 代购与 Token 损耗)</option>
+              <option value="baseline">关闭：传统裸跑纯视觉截图代购脚本基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理暗黑加购、连点重单与 4K 视觉 Token 敞口</div>
+            <div class="finops-kpi-val" id="gui665-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">AXTree 反暗黑与飞地 VCN 控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="gui665-net-kpi">$268,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省暗黑诱导扣费、重单退货与视觉 Token 费</div>
+            <div class="finops-kpi-val" id="gui665-savings-kpi" style="color:#6ee7b7;">$211,200</div>
+          </div>
+        </div>
+        <div id="gui665-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 HEADLESS_GUI_R665_CONFIRM · Mandate: gui_chk_r665_optim_409
         </div>
       </div>
 
@@ -184321,6 +184485,79 @@ function recalcGlobalSalesTaxVat100thP6Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_GLOBAL_SALES_TAX_VAT_AUTHORIZED · Mandate: glb_tax_p6_100_200';
+}}
+
+function recalcHeadlessBrowserCheckoutR665Sandbox() {{
+  const grossInput = document.getElementById('gui665-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const axGate = document.getElementById('gui665-ax-select').value;
+  const latchGate = document.getElementById('gui665-latch-select').value;
+  const vcnGate = document.getElementById('gui665-vcn-select').value;
+  const optMode = document.getElementById('gui665-opt-select').value;
+
+  const grossKpi = document.getElementById('gui665-gross-kpi');
+  const netKpi = document.getElementById('gui665-net-kpi');
+  const savingsKpi = document.getElementById('gui665-savings-kpi');
+  const statusKpi = document.getElementById('gui665-status-kpi');
+  const banner = document.getElementById('gui665-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (vcnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 LLM_RAW_PAN_TYPING_OR_UNMASKED_CARD_SCREENSHOT_BREACH · Mandate: null';
+    return;
+  }}
+  if (latchGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 GUI_SPINNER_DOUBLE_SUBMIT_CLICK_OR_VISION_BLOAT_VETO · Mandate: null';
+    return;
+  }}
+  if (axGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 AXTREE_DARK_PATTERN_UPSELL_OR_DOM_TOTAL_MISMATCH_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 HEADLESS_GUI_R665_CONFIRM · Mandate: gui_chk_r665_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_HEADLESS_GUI_CHECKOUT_AUTHORIZED · Mandate: gui_chk_r665_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

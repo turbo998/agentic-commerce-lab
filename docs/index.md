@@ -2,11 +2,11 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`783` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`784` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
-- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（80 篇）](#platform-grounding)
+- [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（81 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（92 篇）](#payments-mandates)
 - [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（270 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（166 篇）](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（80 篇）
+## 一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（81 篇）
 
 > 面向企业架构师的平台底座选型（Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify）、搜索接地（Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl）、目录同步屏障、A2UI 渲染隔离与可信 Bot 鉴权。
 
@@ -104,6 +104,7 @@
 | 78 | **零售媒体网络（`Retail Media Network, RMN`）与智能体原生赞助商推荐（`Sponsored Agentic Recommendations`）、自然转化相关性底线保护（`Organic Relevance Floor >= 0.78`）、广义二价拍卖（`GSP / VCG`）与防爬虫无效点击（`MRC IAB SIVT Shield`）Agent 选型对比（`Criteo Commerce Max` vs. `Moloco Commerce Media / Kevel` vs. `Koddi / CitrusAd` vs. `Amazon Retail Ad Service` · Round 649）、强制语义相关性 `>=0.78` 与 `<30s` 实时在库 `Buy-Box` 熔断并以总价值公式（`Bid*pCTR + 自然毛利`）防无关高价广告反噬自然 GMV、按 `MRC IAB SIVT` 零计费剥离比价爬虫与预加载点击并执行日内 `PID` 平滑及严禁付费权重污染 LLM Prompt 强制独立 `Sponsored` 徽章与 `k>=50` 洁净室归因净省 44% Agent 架构选型 FAQ** | [中文](retail-media-sponsored-agent-gsp-auction-sivt-round649-faq.md) · [English](retail-media-sponsored-agent-gsp-auction-sivt-round649-faq.en.md) |
 | 79 | **🏆 历史性第 650 轮研究重大里程碑：企业级智能体商业（`Enterprise Agentic Commerce`）六大开放协议全栈互操作与选型总纲——`MCP` 工具层 × `A2A` 多代理协作层 × `UCP / ACP` 目录与结账状态机层 × `Google AP2` 加密委托层 × `Stripe SPT / Visa VIC / MC / PayPal / JIT VCN / x402` 多轨清结算层（🏆 历史性第 650 轮研究重大里程碑！）、跨协议强校 `UCP.checkout_hash === AP2.checkout_hash === ACP.checkout_hash` 连续性锁并验证 `Ed25519 Visa TAP (RFC 9421)` 与 `A2A AgentCard` 身份、在模型外由宿主 `A2UI + W3C FIDO2 SPC` 签发 `AP2 SD-JWT+kb` 并派生跨商户 `1店1单次受限子令牌` 与 `15位 CIT-to-MIT` 追踪链及执行四阶金额感知多轨分流（`<$5 x402` / `$5-$1.5k SPT` / `>=$1.5k $5封顶 FedNow A2A` / `B2B VCN`）配四步 `ERP Outbox Saga` 全栈净省 45% Agent 架构选型 FAQ** | [中文](enterprise-agentic-commerce-round650-master-playbook-faq.md) · [English](enterprise-agentic-commerce-round650-master-playbook-faq.en.md) |
 | 80 | **🏆 全库第 1,105 幅架构 SVG、第 555 个交互式策略沙盒与第一架构域第 80 篇三重大里程碑：语音电商与智能客服中心（`Voice Commerce & AI CCaaS`）、`SIP RFC 4733 DTMF` 边缘按键掩码脱敏、打断词投机撤单（`VAD Barge-In Speculative Cancel`）与防 AI 拟声克隆支付（`Anti-Deepfake Pay-by-Link`）Agent 选型对比（`Microsoft Dynamics 365 Contact Center + Azure OpenAI Realtime` vs. `Amazon Connect + Lex` vs. `Genesys Cloud CX + Sycurio` vs. `Twilio Voice + Stripe Pay Connector` · 🏆 第 1,105 幅 SVG、第 555 个沙盒与第一域第 80 篇三重大里程碑！）、在电信 `SBC / SIP` 边缘直接剥离 `RFC 4733 DTMF` 按键音直传 PSP 换取令牌并向录音与语音大模型注入静音掩码（`100%` 脱离 `PCI CDE` 监管）、`<150ms VAD Barge-In` 捕获客户开口打断立即作废投机预执行的扣款指令并执行两步复述确认及校验 `STIR/SHAKEN Level-A` 并对 `>=$150` 扣款或改地址强制下发带外手机 `Pay-by-Link (Passkey/Apple Pay)` 防 3秒 AI 声纹克隆净省 44% Agent 架构选型 FAQ** | [中文](voice-commerce-ccaas-pci-dtmf-1105th-svg-555th-sandbox-faq.md) · [English](voice-commerce-ccaas-pci-dtmf-1105th-svg-555th-sandbox-faq.en.md) |
+| 81 | **🏆 第 665 轮研究重大里程碑：无头浏览器与视觉 GUI 代购智能体（`Browser-Use / Playwright / Computer-Use Checkout Agent`）vs. 原生商业协议（`UCP / ACP / WebMCP`）选型对比、防网页暗黑模式诱导加购（`Anti-Dark-Pattern AXTree Guard`）与飞地单次虚拟卡（`Enclave JIT VCN`）自动填表架构指南（🏆 第 665 轮研究重大里程碑！）、坚持“原生 `UCP/ACP/MCP` 协议优先、无头浏览器兜底”并在提交前解析 `AXTree` 自动反选默认勾选的 `$19.99/月 VIP 续费` 与延保陷阱（强校 `DOM_Total === Mandate_Total`）、在 `CDP` 层对下单按钮施加 `One-Shot` 单次硬件互斥锁防网页转圈连点下出三胞胎错单并采用 `AXTree` 压缩 `-82%` 视觉 Token 及通过隔离安全飞地将单次限额 `JIT VCN` 直填 `PCI iframe`（截图涂黑敏感框 + `3DS2` 切 `WebRTC` 真人接管）净省 44% Agent 架构选型 FAQ** | [中文](headless-browser-checkout-agent-dark-pattern-vcn-r665-faq.md) · [English](headless-browser-checkout-agent-dark-pattern-vcn-r665-faq.en.md) |
 
 <a id="payments-mandates"></a>
 ## 二、智能体支付协议、加密授权令牌（Mandates）与强核身（92 篇）

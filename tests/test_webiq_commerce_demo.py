@@ -53771,6 +53771,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_headless_browser_checkout_r665_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            HeadlessBrowserCheckoutR665PolicyInput,
+            evaluate_headless_browser_checkout_r665_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "gui_chk_r665_200",
+        )
+
+        ax = evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput(
+                axtree_dark_pattern_upsell_or_dom_total_mismatch_veto=True
+            )
+        )
+        self.assertEqual(ax["status_code"], 422)
+        self.assertEqual(
+            ax["decision"],
+            "AXTREE_DARK_PATTERN_UPSELL_OR_DOM_TOTAL_MISMATCH_VETO",
+        )
+
+        latch = evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput(
+                gui_spinner_double_submit_click_or_vision_bloat_veto=True
+            )
+        )
+        self.assertEqual(latch["status_code"], 403)
+        self.assertEqual(
+            latch["decision"],
+            "GUI_SPINNER_DOUBLE_SUBMIT_CLICK_OR_VISION_BLOAT_VETO",
+        )
+
+        vcn = evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput(
+                llm_raw_pan_typing_or_unmasked_card_screenshot_breach=True
+            )
+        )
+        self.assertEqual(vcn["status_code"], 451)
+        self.assertEqual(
+            vcn["decision"],
+            "LLM_RAW_PAN_TYPING_OR_UNMASKED_CARD_SCREENSHOT_BREACH",
+        )
+
+        optim = evaluate_headless_browser_checkout_r665_policy(
+            HeadlessBrowserCheckoutR665PolicyInput(
+                quarterly_dark_pattern_upsell_double_click_and_vision_pool_usd=480000.0,
+                headless_browser_checkout_r665_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 211200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 268800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "headless_browser_checkout_r665_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "headless-browser-checkout-r665-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

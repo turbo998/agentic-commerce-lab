@@ -2,11 +2,11 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`783` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`784` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
-- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (80 guides)](#platform-grounding)
+- [1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (81 guides)](#platform-grounding)
 - [2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (92 guides)](#payments-mandates)
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (270 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (166 guides)](#b2b-procurement-erp)
@@ -18,7 +18,7 @@
 ---
 
 <a id="platform-grounding"></a>
-## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (80 Guides)
+## 1. Agentic Platform Selection, Real-Time Web Grounding (Web IQ) & Edge Governance (81 Guides)
 
 > Platform selection (Copilot Studio vs Azure AI Foundry vs Agentforce/Shopify), real-time search grounding (Microsoft Web IQ vs Perplexity/Tavily/Exa/Firecrawl), catalog feed barriers, A2UI isolation, and Web Bot Auth vs WAF governance.
 
@@ -104,6 +104,7 @@
 | 78 | **Retail Media Network (`RMN`) & Sponsored Agentic Recommendations, Organic Relevance Floor (`>= 0.78`), Generalized Second-Price (`GSP / VCG`) Auctions & `MRC IAB SIVT` Bot-Click Shield Playbook (`Criteo Commerce Max` vs. `Moloco Commerce Media / Kevel` vs. `Koddi / CitrusAd` vs. `Amazon Retail Ad Service` · Round 649), Pre-Auction `Relevance >= 0.78` + `<30s Buy-Box` Auto-Pause + `Total-Value GSP` (`Bid*pCTR + Organic_Margin`), `MRC IAB SIVT` Bot Filtering (`$0` CPC) + `PID` Pacing & Zero Prompt Pollution + Host `Sponsored` Badges + `k >= 50` Clean-Room `iROAS` (`-44%` Bleed) FAQ** | [English](retail-media-sponsored-agent-gsp-auction-sivt-round649-faq.en.md) · [中文](retail-media-sponsored-agent-gsp-auction-sivt-round649-faq.md) |
 | 79 | **🏆 Historic Round 650 Major Milestone: Enterprise Agentic Commerce 6-Protocol Full-Stack Interoperability & Master Selection Playbook (`Anthropic MCP` × `Google A2A` × `Google/Shopify UCP & OpenAI/Stripe ACP` × `Google AP2 Mandate` × `Stripe SPT / Visa VIC / MC / PayPal / JIT VCN / x402` · 🏆 Historic Round 650 Major Milestone!), Cross-Protocol `UCP == AP2 == ACP checkout_hash` Continuity + `Ed25519 Visa TAP (RFC 9421)` & `A2A AgentCard` Attestation, Out-of-Loop `W3C FIDO2 SPC` `AP2 SD-JWT+kb` + `1-Seller-1-Scoped-Sub-Tokens` + `15-Digit CIT-to-MIT` Chaining & 4-Tier Amount-Aware Rail Routing (`<$5 x402` / `$5-$1.5k SPT` / `>=$1.5k $5-Cap A2A` / `B2B VCN`) + 4-Step `ERP Outbox Sagas` (`-45%` Full-Stack Bleed) FAQ** | [English](enterprise-agentic-commerce-round650-master-playbook-faq.en.md) · [中文](enterprise-agentic-commerce-round650-master-playbook-faq.md) |
 | 80 | **🏆 1,105th Architecture SVG, 555th Interactive Policy Sandbox & 80th Pillar-1 Guide Triple Milestone: Voice Commerce & AI Contact Center (`CCaaS`), `SIP RFC 4733 DTMF` Edge Masking, `VAD Barge-In` Speculative Cancel & Anti-Deepfake `Pay-by-Link` Playbook (`Microsoft Dynamics 365 Contact Center + Azure OpenAI Realtime` vs. `Amazon Connect + Lex` vs. `Genesys Cloud CX + Sycurio` vs. `Twilio Voice + Stripe Pay Connector` · 🏆 1,105th SVG, 555th Sandbox & 80th Pillar-1 Guide Triple Major Milestone!), SIP-Edge `RFC 4733 DTMF` Tone Clamping + Spoken-Digit Auto-Mute (`100%` Out of `PCI CDE` Scope), `<150ms VAD Barge-In` Speculative Tool-Call Abort + Two-Step Verbal Readback & `STIR/SHAKEN Level-A` + Out-of-Band Mobile `Pay-by-Link (Apple Pay / Passkey)` Step-Up (`-44%` Bleed) FAQ** | [English](voice-commerce-ccaas-pci-dtmf-1105th-svg-555th-sandbox-faq.en.md) · [中文](voice-commerce-ccaas-pci-dtmf-1105th-svg-555th-sandbox-faq.md) |
+| 81 | **🏆 Round 665 Major Milestone: Headless Browser & GUI Checkout Agents (`Browser-Use / Playwright / Computer-Use`) vs. Native Protocols (`UCP / ACP / WebMCP`), Anti-Dark-Pattern `AXTree` Guards & Enclave `JIT VCN` Auto-Fill Playbook (🏆 Round 665 Major Milestone!), API-First (`UCP/ACP/MCP`) Routing + Pre-Submit `AXTree` Dark-Pattern Unchecker & `DOM_Total === Mandate_Total` Parity (`0%` Sneak-into-Basket VIP Upsells), `CDP One-Shot Submit Mutex Latch` (`0%` Spinner Duplicate Orders) + `AXTree` Compression (`-82%` Vision Tokens) & Zero-LLM Enclave `JIT VCN` Iframe Injection + Masked Viewports + `WebRTC 3DS2` Handover (`-44%` Cost) FAQ** | [English](headless-browser-checkout-agent-dark-pattern-vcn-r665-faq.en.md) · [中文](headless-browser-checkout-agent-dark-pattern-vcn-r665-faq.md) |
 
 <a id="payments-mandates"></a>
 ## 2. Agent Payment Protocols, Cryptographic Mandates & Strong Authentication (92 Guides)
