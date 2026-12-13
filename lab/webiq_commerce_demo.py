@@ -60568,6 +60568,82 @@ def evaluate_social_commerce_affiliate_1100th_svg_policy(
 
 
 @dataclass(frozen=True)
+class CorporateTeExpense1655thTestPolicyInput:
+    quarterly_off_policy_swipe_minibar_and_fake_receipt_pool_usd: float = 480000.0
+    pre_swipe_restricted_mcc_or_per_diem_veto: bool = False
+    unitemized_hotel_folio_or_hidden_minibar_giftcard_veto: bool = False
+    card_cash_double_dip_or_synthetic_ai_receipt_breach: bool = False
+    corporate_te_expense_1655th_test_ready: bool = False
+
+
+def evaluate_corporate_te_expense_1655th_test_policy(
+    policy_input: CorporateTeExpense1655thTestPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_off_policy_swipe_minibar_and_fake_receipt_pool_usd
+        ),
+    )
+    if policy_input.card_cash_double_dip_or_synthetic_ai_receipt_breach:
+        return {
+            "status_code": 451,
+            "decision": "CARD_CASH_DOUBLE_DIP_OR_SYNTHETIC_AI_RECEIPT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unitemized_hotel_folio_or_hidden_minibar_giftcard_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNITEMIZED_HOTEL_FOLIO_OR_HIDDEN_MINIBAR_GIFTCARD_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pre_swipe_restricted_mcc_or_per_diem_veto:
+        return {
+            "status_code": 422,
+            "decision": "PRE_SWIPE_RESTRICTED_MCC_OR_PER_DIEM_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.corporate_te_expense_1655th_test_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "CORPORATE_TE_1655TH_TEST_CONFIRM",
+            "mandate_token": "corp_te_1655_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_CORPORATE_TE_EXPENSE_AUTHORIZED",
+        "mandate_token": "corp_te_1655_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -88174,6 +88250,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    corporate_te_expense_1655th_test_guard = {
+        "authorized_200": evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput()
+        ),
+        "pre_swipe_mcc_422": evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput(
+                pre_swipe_restricted_mcc_or_per_diem_veto=True
+            )
+        ),
+        "folio_or_minibar_403": evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput(
+                unitemized_hotel_folio_or_hidden_minibar_giftcard_veto=True
+            )
+        ),
+        "double_dip_or_ai_451": evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput(
+                card_cash_double_dip_or_synthetic_ai_receipt_breach=True
+            )
+        ),
+        "corporate_te_expense_1655th_test_409": evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput(
+                corporate_te_expense_1655th_test_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -88960,6 +89062,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "agent_slm_frontier_cascade_r655_guard": agent_slm_frontier_cascade_r655_guard,
         "cross_border_sanctions_775th_guide_guard": cross_border_sanctions_775th_guide_guard,
         "social_commerce_affiliate_1100th_svg_guard": social_commerce_affiliate_1100th_svg_guard,
+        "corporate_te_expense_1655th_test_guard": corporate_te_expense_1655th_test_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -130427,6 +130530,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="soc1100-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SOCIAL_AFFILIATE_1100TH_SVG_CONFIRM · Mandate: soc_aff_1100_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="corporate-te-expense-1655th-test-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,655 项确定性单元测试与第四架构域第 165 篇双重大里程碑：企业差旅与商务卡智能报销 (Corporate T&amp;E)、刷卡前 &lt;80ms ISO 8583 差标锁与 Level-III 水单剥离沙盒 (Ramp vs. Brex vs. Navan vs. SAP Concur)</div>
+            <div class="finops-sub">针对员工非差旅期刷夜店/赌场离职无法追回、只交 POS 总金额回单把 $260 迷你吧香槟与礼品卡混入房费、以及一顿饭公务卡+现金双报与 AI 伪造小票，执行刷卡前 &lt;80ms MCC/日餐标锁 (HTTP 422)、&gt;=$75 Level-III 水单剥离与个人自动补缴锁 (HTTP 403) 及跨轨五元组去重与税率/C2PA 鉴伪锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="cte1655-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度非差旅期违规刷卡坏账、酒店水单隐性烟酒礼品卡与一饭两报/AI假票损耗池 (USD)</span>
+            <input type="number" id="cte1655-gross-input" value="480000" min="0" step="10000" oninput="recalcCorporateTeExpense1655thTestSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 行程绑定 JIT 虚拟卡与刷卡前 &lt;80ms ISO 8583 DE 18 (MCC) 授权钩子门禁</span>
+            <select id="cte1655-mcc-select" onchange="recalcCorporateTeExpense1655thTestSandbox()">
+              <option value="enforced" selected>强制：卡片仅在差旅期与目的地生效，&lt;80ms 当场拒付酒吧 (5813)/赌场 (7995) 与超标刷卡</option>
+              <option value="breach">阻断：敞口卡周末刷夜店与奢侈品，月底审单时员工已离职形成死账 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. &gt;=$75 支出强制校验 Level-III 明细/退房水单与迷你吧烟酒个人自动分账门禁</span>
+            <select id="cte1655-folio-select" onchange="recalcCorporateTeExpense1655thTestSandbox()">
+              <option value="enforced" selected>强制：房税入公账，自动剥离迷你吧威士忌/SPA/超市礼品卡并从员工个人卡 ACH 代扣</option>
+              <option value="breach">否决：仅交一张 POS 刷卡总金额回单把 $260 酒水与 $500 礼品卡混入公账 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 跨轨 (公务卡+现金) 五元组唯一哈希去重与市政税率算术/C2PA 防 AI 假票门禁</span>
+            <select id="cte1655-dup-select" onchange="recalcCorporateTeExpense1655thTestSandbox()">
+              <option value="enforced" selected>强制：跨轨 SHA256(MID+Date+Cents+Auth) 防一饭两报 + 市政餐饮税率精确验算鉴伪</option>
+              <option value="breach">拦截：刷公务卡又拿纸质票提现双吃或上传生图大模型伪造的假餐厅小票 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 企业差旅与商务卡 (Corporate T&amp;E) 刷卡前拦截与水单审计控制面模式</span>
+            <select id="cte1655-opt-select" onchange="recalcCorporateTeExpense1655thTestSandbox()">
+              <option value="enabled" selected>开启：&lt;80ms 刷卡前 MCC 锁 + Level-III 分账 + 跨轨防双吃与假票鉴伪 (-43% 费用漏损)</option>
+              <option value="baseline">关闭：传统月底事后贴票人工抽检基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理违规刷卡、水单夹带酒水与假票双吃敞口</div>
+            <div class="finops-kpi-val" id="cte1655-gross-kpi">$480,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">刷卡前差标锁与 Level-III 控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="cte1655-net-kpi">$273,600</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省违规坏账、私人杂费混报与假票套现</div>
+            <div class="finops-kpi-val" id="cte1655-savings-kpi" style="color:#6ee7b7;">$206,400</div>
+          </div>
+        </div>
+        <div id="cte1655-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 CORPORATE_TE_1655TH_TEST_CONFIRM · Mandate: corp_te_1655_optim_409
         </div>
       </div>
 
@@ -182662,6 +182826,79 @@ function recalcSocialCommerceAffiliate1100thSvgSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SOCIAL_AFFILIATE_ESCROW_AUTHORIZED · Mandate: soc_aff_1100_200';
+}}
+
+function recalcCorporateTeExpense1655thTestSandbox() {{
+  const grossInput = document.getElementById('cte1655-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '480000'));
+  const mccGate = document.getElementById('cte1655-mcc-select').value;
+  const folioGate = document.getElementById('cte1655-folio-select').value;
+  const dupGate = document.getElementById('cte1655-dup-select').value;
+  const optMode = document.getElementById('cte1655-opt-select').value;
+
+  const grossKpi = document.getElementById('cte1655-gross-kpi');
+  const netKpi = document.getElementById('cte1655-net-kpi');
+  const savingsKpi = document.getElementById('cte1655-savings-kpi');
+  const statusKpi = document.getElementById('cte1655-status-kpi');
+  const banner = document.getElementById('cte1655-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (dupGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 CARD_CASH_DOUBLE_DIP_OR_SYNTHETIC_AI_RECEIPT_BREACH · Mandate: null';
+    return;
+  }}
+  if (folioGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNITEMIZED_HOTEL_FOLIO_OR_HIDDEN_MINIBAR_GIFTCARD_VETO · Mandate: null';
+    return;
+  }}
+  if (mccGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PRE_SWIPE_RESTRICTED_MCC_OR_PER_DIEM_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 CORPORATE_TE_1655TH_TEST_CONFIRM · Mandate: corp_te_1655_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_CORPORATE_TE_EXPENSE_AUTHORIZED · Mandate: corp_te_1655_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

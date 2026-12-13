@@ -53274,6 +53274,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_corporate_te_expense_1655th_test_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CorporateTeExpense1655thTestPolicyInput,
+            evaluate_corporate_te_expense_1655th_test_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "corp_te_1655_200",
+        )
+
+        mcc = evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput(
+                pre_swipe_restricted_mcc_or_per_diem_veto=True
+            )
+        )
+        self.assertEqual(mcc["status_code"], 422)
+        self.assertEqual(
+            mcc["decision"],
+            "PRE_SWIPE_RESTRICTED_MCC_OR_PER_DIEM_VETO",
+        )
+
+        folio = evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput(
+                unitemized_hotel_folio_or_hidden_minibar_giftcard_veto=True
+            )
+        )
+        self.assertEqual(folio["status_code"], 403)
+        self.assertEqual(
+            folio["decision"],
+            "UNITEMIZED_HOTEL_FOLIO_OR_HIDDEN_MINIBAR_GIFTCARD_VETO",
+        )
+
+        dup = evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput(
+                card_cash_double_dip_or_synthetic_ai_receipt_breach=True
+            )
+        )
+        self.assertEqual(dup["status_code"], 451)
+        self.assertEqual(
+            dup["decision"],
+            "CARD_CASH_DOUBLE_DIP_OR_SYNTHETIC_AI_RECEIPT_BREACH",
+        )
+
+        optim = evaluate_corporate_te_expense_1655th_test_policy(
+            CorporateTeExpense1655thTestPolicyInput(
+                quarterly_off_policy_swipe_minibar_and_fake_receipt_pool_usd=480000.0,
+                corporate_te_expense_1655th_test_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 273600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "corporate_te_expense_1655th_test_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "corporate-te-expense-1655th-test-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
