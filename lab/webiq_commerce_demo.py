@@ -61936,6 +61936,82 @@ def evaluate_subscription_cit_mit_network_token_r675_policy(
 
 
 @dataclass(frozen=True)
+class HighHeatFlashSaleBotDefense795thGuidePolicyInput:
+    quarterly_scalper_bot_vcn_sybil_and_oversell_fee_pool_usd: float = 510000.0
+    scalper_bot_bypass_or_missing_attestation_veto: bool = False
+    address_jigging_or_vcn_sybil_cluster_veto: bool = False
+    oversell_race_condition_or_expired_lease_breach: bool = False
+    high_heat_bot_defense_795th_guide_ready: bool = False
+
+
+def evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+    policy_input: HighHeatFlashSaleBotDefense795thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_scalper_bot_vcn_sybil_and_oversell_fee_pool_usd
+        ),
+    )
+    if policy_input.oversell_race_condition_or_expired_lease_breach:
+        return {
+            "status_code": 451,
+            "decision": "OVERSELL_RACE_CONDITION_OR_EXPIRED_LEASE_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.address_jigging_or_vcn_sybil_cluster_veto:
+        return {
+            "status_code": 403,
+            "decision": "ADDRESS_JIGGING_OR_VCN_SYBIL_CLUSTER_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.scalper_bot_bypass_or_missing_attestation_veto:
+        return {
+            "status_code": 422,
+            "decision": "SCALPER_BOT_BYPASS_OR_MISSING_ATTESTATION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.high_heat_bot_defense_795th_guide_ready:
+        savings = round(gross_pool * 0.45, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "HIGH_HEAT_DROP_BOT_795TH_GUIDE_CONFIRM",
+            "mandate_token": "drop_bot_795_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_HIGH_HEAT_FLASH_SALE_AUTHORIZED",
+        "mandate_token": "drop_bot_795_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -90010,6 +90086,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    high_heat_bot_defense_795th_guide_guard = {
+        "authorized_200": evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput()
+        ),
+        "scalper_bot_422": evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput(
+                scalper_bot_bypass_or_missing_attestation_veto=True
+            )
+        ),
+        "address_jig_vcn_403": evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput(
+                address_jigging_or_vcn_sybil_cluster_veto=True
+            )
+        ),
+        "oversell_lease_451": evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput(
+                oversell_race_condition_or_expired_lease_breach=True
+            )
+        ),
+        "high_heat_bot_defense_795th_guide_409": evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput(
+                high_heat_bot_defense_795th_guide_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -90814,6 +90916,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_distributor_rebate_1670th_test_guard": b2b_distributor_rebate_1670th_test_guard,
         "reverse_logistics_empty_box_r674_guard": reverse_logistics_empty_box_r674_guard,
         "subscription_cit_mit_r675_guard": subscription_cit_mit_r675_guard,
+        "high_heat_bot_defense_795th_guide_guard": high_heat_bot_defense_795th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -133379,6 +133482,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="mit675-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SUBSCRIPTION_CIT_MIT_R675_CONFIRM · Mandate: cit_mit_r675_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="high-heat-flash-sale-bot-defense-795th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 795 篇双语决策指南重大里程碑：限量潮鞋/显卡首发防黄牛 (Bot Defense)、CASS 地址/虚拟卡去重与 Redis Lua 零超卖沙盒 (Cloudflare Turnstile vs. Queue-it/Akamai vs. Shopify+EQL vs. HUMAN)</div>
+            <div class="finops-sub">针对 50万 QPS 下 CyberAIO 无头脚本绕过等候室直连 Checkout API、黄牛用 #Apt 乱码变形地址配 200 张虚拟卡包揽限购库存、以及高并发超卖 5,000 单白亏 $150k 不可退收单手续费，执行 PAT 硬件证明与过闸签名锁 (HTTP 422)、CASS 11位投递码与 PAR/VCN 聚类锁 (HTTP 403) 及 Redis Lua 300s 原子租约锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="bot795-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度高热度限量发售黄牛扫货拒付、超卖退款不可退通道费与源站崩溃损耗池 (USD)</span>
+            <input type="number" id="bot795-gross-input" value="510000" min="0" step="10000" oninput="recalcHighHeatBotDefense795thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 边缘等候室 HMAC 过闸令牌与 Apple/Android PAT 硬件芯片证明门禁</span>
+            <select id="bot795-pat-select" onchange="recalcHighHeatBotDefense795thGuideSandbox()">
+              <option value="enforced" selected>强制：Secure Enclave PAT 硬件证明 + 15分钟公平抽签 + 拦截绕过排队 API 请求</option>
+              <option value="breach">阻断：CyberAIO / Wrath 无头脚本绕过网页直接并发轰炸结账 GraphQL (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. USPS CASS 11位投递码地址脱敏还原与 EMVCo PAR / 虚拟卡 (VCN) 聚类门禁</span>
+            <select id="bot795-jig-select" onchange="recalcHighHeatBotDefense795thGuideSandbox()">
+              <option value="enforced" selected>强制：剥离 #Apt 乱码归一至 11位邮政码 + 识别同源 PAR/VCN 严守每户限购 1 件</option>
+              <option value="breach">否决：同一转运仓加随机房间号后缀并用 200 张一次性虚拟卡刷走 200 台显卡 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. “先拿 Redis Lua 300秒原子库存租约、再调支付预授权”零超卖门禁</span>
+            <select id="bot795-lease-select" onchange="recalcHighHeatBotDefense795thGuideSandbox()">
+              <option value="enforced" selected>强制：必须持有未过期 Redis Lua Lease_ID 才允许调支付网关 (0.00% 超卖)</option>
+              <option value="breach">拦截：无原子租约直接并发扣款导致超卖 5,000 单白亏 2.9% 收单退单费 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 限量首发公平抽签与边缘零超卖受托控制面模式</span>
+            <select id="bot795-opt-select" onchange="recalcHighHeatBotDefense795thGuideSandbox()">
+              <option value="enabled" selected>开启：PAT 硬件证明 + CASS/VCN 去重 + Redis 原子租约 (-45% 首发超卖与黄牛损耗)</option>
+              <option value="baseline">关闭：传统 FCFS 图形验证码与 SQL 行锁扣库存基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理限量首发黄牛扫货与超卖退费敞口</div>
+            <div class="finops-kpi-val" id="bot795-gross-kpi">$510,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">边缘硬件证明与原子租约控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="bot795-net-kpi">$280,500</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省不可退通道费、带宽与品牌客诉赔偿</div>
+            <div class="finops-kpi-val" id="bot795-savings-kpi" style="color:#6ee7b7;">$229,500</div>
+          </div>
+        </div>
+        <div id="bot795-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 HIGH_HEAT_DROP_BOT_795TH_GUIDE_CONFIRM · Mandate: drop_bot_795_optim_409
         </div>
       </div>
 
@@ -186928,6 +187092,79 @@ function recalcSubscriptionCitMitR675Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SUBSCRIPTION_CIT_MIT_AUTHORIZED · Mandate: cit_mit_r675_200';
+}}
+
+function recalcHighHeatBotDefense795thGuideSandbox() {{
+  const grossInput = document.getElementById('bot795-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '510000'));
+  const patGate = document.getElementById('bot795-pat-select').value;
+  const jigGate = document.getElementById('bot795-jig-select').value;
+  const leaseGate = document.getElementById('bot795-lease-select').value;
+  const optMode = document.getElementById('bot795-opt-select').value;
+
+  const grossKpi = document.getElementById('bot795-gross-kpi');
+  const netKpi = document.getElementById('bot795-net-kpi');
+  const savingsKpi = document.getElementById('bot795-savings-kpi');
+  const statusKpi = document.getElementById('bot795-status-kpi');
+  const banner = document.getElementById('bot795-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (leaseGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 OVERSELL_RACE_CONDITION_OR_EXPIRED_LEASE_BREACH · Mandate: null';
+    return;
+  }}
+  if (jigGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 ADDRESS_JIGGING_OR_VCN_SYBIL_CLUSTER_VETO · Mandate: null';
+    return;
+  }}
+  if (patGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 SCALPER_BOT_BYPASS_OR_MISSING_ATTESTATION_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.45);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 HIGH_HEAT_DROP_BOT_795TH_GUIDE_CONFIRM · Mandate: drop_bot_795_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_HIGH_HEAT_FLASH_SALE_AUTHORIZED · Mandate: drop_bot_795_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

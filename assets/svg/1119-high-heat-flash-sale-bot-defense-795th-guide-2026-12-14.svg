@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1119" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c18"/>
+      <stop offset="50%" stop-color="#111b31"/>
+      <stop offset="100%" stop-color="#051324"/>
+    </linearGradient>
+    <linearGradient id="hdr1119" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="sh1119" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1119)"/>
+  <rect x="24" y="20" width="1152" height="78" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.8" filter="url(#sh1119)"/>
+  <text x="48" y="51" font-family="Segoe UI, Inter, sans-serif" font-size="18.5" font-weight="700" fill="url(#hdr1119)">🏆 Round 676 · 795th Guide Milestone: High-Heat Flash-Sale Bot Defense, Fair-Queue &amp; VCN/Address Dedup</text>
+  <text x="48" y="77" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#94a3b8">Guide #795 (Pillar 3 #272) · SVG #1,119 · Sandbox #569 · Test #1,673 · Cloudflare Turnstile vs. Queue-it/Akamai vs. Shopify+EQL vs. HUMAN</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" filter="url(#sh1119)"/>
+  <rect x="24" y="114" width="368" height="38" rx="12" fill="#064e3b"/>
+  <text x="44" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#a7f3d0">1. Edge Hardware Attestation &amp; Fair-Raffle Gate</text>
+
+  <rect x="44" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="58" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">PAT / WebAuthn Hardware Enclave Proof</text>
+  <text x="58" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Verifies Apple/Android Private Access Token + Passkey</text>
+  <text x="58" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Distinguishes verified buyer Agent vs Sniper Botnet</text>
+  <text x="58" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Zero visual CAPTCHA friction for genuine fans</text>
+
+  <rect x="44" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="58" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">Time-Boxed Cryptographic Fair Raffle (EQL)</text>
+  <text x="58" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Replaces FCFS millisecond speed-race with 15m window</text>
+  <text x="58" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Absorbs 500,000 req/s at CDN edge without DB spikes</text>
+  <text x="58" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Boosts loyal fan win weight on prior loss streaks</text>
+
+  <rect x="44" y="376" width="328" height="110" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="58" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#a7f3d0">Gate 1: HTTP 422 Scalper Sniper Botnet Veto</text>
+  <text x="58" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#d1fae5">• Blocks headless TLS-spoofed sneaker bots (CyberAIO/</text>
+  <text x="58" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#d1fae5">  Wrath) bypassing waiting room via direct GraphQL</text>
+  <text x="58" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#d1fae5">• Rejects unsigned queue tokens missing HMAC nonce</text>
+  <text x="58" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">• Saves 92% of origin compute &amp; WAF bandwidth</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh1119)"/>
+  <rect x="416" y="114" width="368" height="38" rx="12" fill="#1e3a8a"/>
+  <text x="436" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#bfdbfe">2. CASS Address Jigging &amp; VCN Cluster Dedup</text>
+
+  <rect x="436" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="450" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">USPS CASS / Geo-Pin Address De-Jigging</text>
+  <text x="450" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Strips "APT 1A / #1-A / XYZ" prefix/suffix jigging</text>
+  <text x="450" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Resolves canonical 11-digit Delivery Point Barcode</text>
+  <text x="450" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Enforces strict 1-Unit-Per-Household Drop Limit</text>
+
+  <rect x="436" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+  <text x="450" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#d8b4fe">VCN Funding-Source &amp; PAR Token Graph</text>
+  <text x="450" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Clusters 200 virtual cards (Privacy/Slash/Extend) via</text>
+  <text x="450" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">  EMVCo Payment Account Reference (PAR) &amp; BIN velocity</text>
+  <text x="450" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#c084fc">• Defeats multi-card sybil attacks from 1 reselling LLC</text>
+
+  <rect x="436" y="376" width="328" height="110" rx="8" fill="#3b0764" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="450" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5">Gate 2: HTTP 403 Address-Jig / VCN Sybil Veto</text>
+  <text x="450" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Fires when scalper submits 50 orders to "123 Main St</text>
+  <text x="450" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">  Rm A..Z" using 50 disposable virtual cards</text>
+  <text x="450" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Cancels duplicate entries before payment auth</text>
+  <text x="450" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f87171">• Preserves 100% of limited inventory for real buyers</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh1119)"/>
+  <rect x="808" y="114" width="368" height="38" rx="12" fill="#78350f"/>
+  <text x="828" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#fde68a">3. Atomic Redis Lua Hold &amp; Zero-Oversell Gate</text>
+
+  <rect x="828" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="842" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Edge-to-Redis Lua Atomic Token Bucket</text>
+  <text x="842" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Single-threaded DECRBY with 300s checkout lease TTL</text>
+  <text x="842" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Eliminates PostgreSQL SELECT FOR UPDATE lock storms</text>
+  <text x="842" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbbf24">• Reclaims unpaid cart holds at T+300s for Wave-2 fans</text>
+
+  <rect x="828" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="842" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f472b6">Pre-Auth before Order-Creation Invariant</text>
+  <text x="842" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Captures payment auth ONLY while lease token valid</text>
+  <text x="842" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Prevents charging 5,000 cards for 1,000 GPUs</text>
+  <text x="842" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#f9a8d4">• Saves $150k+ in non-refundable PSP refund fees</text>
+
+  <rect x="828" y="376" width="328" height="110" rx="8" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="842" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f9a8d4">Gate 3: HTTP 451 Oversell / Expired-Lease Block</text>
+  <text x="842" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Fires when checkout submission arrives after 300s</text>
+  <text x="842" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">  lease expiry or attempts non-atomic SQL stock decrement</text>
+  <text x="842" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Guarantees 0.00% oversold cancellations</text>
+  <text x="842" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f472b6">• Eliminates PR crises &amp; $25 apology voucher bleed</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="520" width="1152" height="138" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6" filter="url(#sh1119)"/>
+  <text x="46" y="548" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#6ee7b7">4-Platform High-Heat Drop &amp; Flash-Sale Bot Defense Matrix &amp; FinOps Impact (-45% Scalper/Oversell Bleed, $229,500/Qtr Saved)</text>
+  <text x="46" y="573" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Cloudflare Waiting Room + Turnstile + Durable Objects: Edge-Native PAT Attestation &amp; Atomic Token Bucket · Best for High-Scale D2C &amp; Ticketing</text>
+  <text x="46" y="594" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Queue-it + Akamai Bot Manager: Battle-Tested Virtual Waiting Room &amp; Behavioral Telemetry · Best for Global Stadium Ticketing &amp; Luxury Drops</text>
+  <text x="46" y="615" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Shopify Checkout Extensibility + EQL (Run Fair): Fair-Raffle Launch Engine with CASS Address De-Jigging · Best for Sneaker, Toy &amp; GPU Launches</text>
+  <text x="46" y="636" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#93c5fd">• HUMAN (PerimeterX) Bot Defender + Fastly Edge: Deep GraphQL Checkout Shield &amp; Credential Stuffing Guard · Mandate: drop_bot_795_optim_409</text>
+</svg>

@@ -54552,6 +54552,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_high_heat_flash_sale_bot_defense_795th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput,
+            evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "drop_bot_795_200",
+        )
+
+        bot = evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput(
+                scalper_bot_bypass_or_missing_attestation_veto=True
+            )
+        )
+        self.assertEqual(bot["status_code"], 422)
+        self.assertEqual(
+            bot["decision"],
+            "SCALPER_BOT_BYPASS_OR_MISSING_ATTESTATION_VETO",
+        )
+
+        jig = evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput(
+                address_jigging_or_vcn_sybil_cluster_veto=True
+            )
+        )
+        self.assertEqual(jig["status_code"], 403)
+        self.assertEqual(
+            jig["decision"],
+            "ADDRESS_JIGGING_OR_VCN_SYBIL_CLUSTER_VETO",
+        )
+
+        lease = evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput(
+                oversell_race_condition_or_expired_lease_breach=True
+            )
+        )
+        self.assertEqual(lease["status_code"], 451)
+        self.assertEqual(
+            lease["decision"],
+            "OVERSELL_RACE_CONDITION_OR_EXPIRED_LEASE_BREACH",
+        )
+
+        optim = evaluate_high_heat_flash_sale_bot_defense_795th_guide_policy(
+            HighHeatFlashSaleBotDefense795thGuidePolicyInput(
+                quarterly_scalper_bot_vcn_sybil_and_oversell_fee_pool_usd=510000.0,
+                high_heat_bot_defense_795th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 229500.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 280500.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "high_heat_bot_defense_795th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "high-heat-flash-sale-bot-defense-795th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
