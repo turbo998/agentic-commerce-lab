@@ -61860,6 +61860,82 @@ def evaluate_reverse_logistics_empty_box_returnless_refund_r674_policy(
 
 
 @dataclass(frozen=True)
+class SubscriptionCitMitNetworkTokenR675PolicyInput:
+    quarterly_passive_churn_unlinked_mit_and_retry_fine_pool_usd: float = 530000.0
+    unlinked_mit_missing_cit_trace_id_veto: bool = False
+    expired_fpan_without_network_token_or_cau_veto: bool = False
+    hard_decline_mac_r0_or_15_retry_cap_breach: bool = False
+    subscription_cit_mit_r675_ready: bool = False
+
+
+def evaluate_subscription_cit_mit_network_token_r675_policy(
+    policy_input: SubscriptionCitMitNetworkTokenR675PolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_passive_churn_unlinked_mit_and_retry_fine_pool_usd
+        ),
+    )
+    if policy_input.hard_decline_mac_r0_or_15_retry_cap_breach:
+        return {
+            "status_code": 451,
+            "decision": "HARD_DECLINE_MAC_R0_OR_15_RETRY_CAP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.expired_fpan_without_network_token_or_cau_veto:
+        return {
+            "status_code": 403,
+            "decision": "EXPIRED_FPAN_WITHOUT_NETWORK_TOKEN_OR_CAU_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unlinked_mit_missing_cit_trace_id_veto:
+        return {
+            "status_code": 422,
+            "decision": "UNLINKED_MIT_MISSING_CIT_TRACE_ID_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.subscription_cit_mit_r675_ready:
+        savings = round(gross_pool * 0.45, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SUBSCRIPTION_CIT_MIT_R675_CONFIRM",
+            "mandate_token": "cit_mit_r675_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SUBSCRIPTION_CIT_MIT_AUTHORIZED",
+        "mandate_token": "cit_mit_r675_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -89908,6 +89984,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    subscription_cit_mit_r675_guard = {
+        "authorized_200": evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput()
+        ),
+        "unlinked_mit_422": evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput(
+                unlinked_mit_missing_cit_trace_id_veto=True
+            )
+        ),
+        "expired_fpan_403": evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput(
+                expired_fpan_without_network_token_or_cau_veto=True
+            )
+        ),
+        "hard_decline_retry_451": evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput(
+                hard_decline_mac_r0_or_15_retry_cap_breach=True
+            )
+        ),
+        "subscription_cit_mit_r675_409": evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput(
+                subscription_cit_mit_r675_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -90711,6 +90813,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "regulated_commerce_zkp_1115th_svg_guard": regulated_commerce_zkp_1115th_svg_guard,
         "b2b_distributor_rebate_1670th_test_guard": b2b_distributor_rebate_1670th_test_guard,
         "reverse_logistics_empty_box_r674_guard": reverse_logistics_empty_box_r674_guard,
+        "subscription_cit_mit_r675_guard": subscription_cit_mit_r675_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -133215,6 +133318,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="rev674-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 REVERSE_LOGISTICS_R674_CONFIRM · Mandate: rev_log_r674_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="subscription-cit-mit-network-token-r675-sandbox" style="margin-top:12px;border-color:#3b82f6;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 第 675 轮与第二大类第 95 篇双重大里程碑：全自动无人值守续费 (CIT-to-MIT)、EMVCo 网络令牌 (VTS/MDES) 与发薪日智能催收沙盒 (Stripe Adaptive vs. Adyen RevenueAccelerate vs. Butter/FlexPay vs. VTS/MDES Direct)</div>
+            <div class="finops-sub">针对凌晨 02:00 后台自动续费漏传首次 3DS2 CIT Trace_ID 被欧洲发卡行以 Code 65 软拒付、实体信用卡到期/补办新卡后沿用旧 16位卡号被拒、以及对 MAC R0/04 硬拒付盲目循环重试遭卡组织重罚，执行 CIT-to-MIT 溯源链锁 (HTTP 422)、EMVCo 网络令牌与实时 CAU 锁 (HTTP 403) 及硬拒付零重试与发薪日调度锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="mit675-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度订阅被动流失 (Involuntary Churn)、未关联 MIT 软拒付及违规重试罚金池 (USD)</span>
+            <input type="number" id="mit675-gross-input" value="530000" min="0" step="10000" oninput="recalcSubscriptionCitMitR675Sandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 首次用户在场 CIT 15位卡组织 Trace_ID 锚定与 PSD2 SCA 豁免链门禁</span>
+            <select id="mit675-cit-select" onchange="recalcSubscriptionCitMitR675Sandbox()">
+              <option value="enforced" selected>强制：每次后台 MIT 续费携带首次 3DS2 CIT Trace_ID + Recurring 标识 (+9.4% 通过率)</option>
+              <option value="breach">阻断：漏传首次 CIT 追踪号或错标为 CIT 导致凌晨触发 Code 65 验证失败 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. EMVCo 网络令牌 (Visa VTS / MC MDES DPAN + TAVV) 与实时 CAU 换卡门禁</span>
+            <select id="mit675-token-select" onchange="recalcSubscriptionCitMitR675Sandbox()">
+              <option value="enforced" selected>强制：绑定银行底层账户的网络令牌 + 单次动态 TAVV 密文 + 换新卡毫秒级同步</option>
+              <option value="breach">否决：实体卡过期重发后仍强刷旧 16位明文 FPAN 或重放过期 TAVV 密文 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 硬拒付 (MAC R0/R1/04) 零重试熔断、30天 15次上限与发薪日对齐门禁</span>
+            <select id="mit675-retry-select" onchange="recalcSubscriptionCitMitR675Sandbox()">
+              <option value="enforced" selected>强制：硬拒付立即停刷转 Apple Pay 换绑链接 + Code 51 对齐 1日/15日/周五发薪日</option>
+              <option value="breach">拦截：对挂失/撤权卡 (MAC R0) 暴力轮询或超 30天 15次上限遭卡组织罚款 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 无人值守续费网络令牌与发薪日 AI 催收受托控制面模式</span>
+            <select id="mit675-opt-select" onchange="recalcSubscriptionCitMitR675Sandbox()">
+              <option value="enabled" selected>开启：CIT-MIT 溯源链 + VTS/MDES 令牌 + 发薪日智能重试 (-45% 被动流失与罚金)</option>
+              <option value="baseline">关闭：传统明文卡 Token 与固定间隔 Cron 重试基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理订阅被动流失与卡组织违规重试敞口</div>
+            <div class="finops-kpi-val" id="mit675-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">网络令牌与发薪日智能催收控制面介入后净损耗</div>
+            <div class="finops-kpi-val" id="mit675-net-kpi">$291,500</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净挽回订阅 ARR 并免除卡组织重试罚金</div>
+            <div class="finops-kpi-val" id="mit675-savings-kpi" style="color:#6ee7b7;">$238,500</div>
+          </div>
+        </div>
+        <div id="mit675-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SUBSCRIPTION_CIT_MIT_R675_CONFIRM · Mandate: cit_mit_r675_optim_409
         </div>
       </div>
 
@@ -186691,6 +186855,79 @@ function recalcReverseLogisticsR674Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_REVERSE_LOGISTICS_RMA_AUTHORIZED · Mandate: rev_log_r674_200';
+}}
+
+function recalcSubscriptionCitMitR675Sandbox() {{
+  const grossInput = document.getElementById('mit675-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const citGate = document.getElementById('mit675-cit-select').value;
+  const tokenGate = document.getElementById('mit675-token-select').value;
+  const retryGate = document.getElementById('mit675-retry-select').value;
+  const optMode = document.getElementById('mit675-opt-select').value;
+
+  const grossKpi = document.getElementById('mit675-gross-kpi');
+  const netKpi = document.getElementById('mit675-net-kpi');
+  const savingsKpi = document.getElementById('mit675-savings-kpi');
+  const statusKpi = document.getElementById('mit675-status-kpi');
+  const banner = document.getElementById('mit675-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (retryGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 HARD_DECLINE_MAC_R0_OR_15_RETRY_CAP_BREACH · Mandate: null';
+    return;
+  }}
+  if (tokenGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 EXPIRED_FPAN_WITHOUT_NETWORK_TOKEN_OR_CAU_VETO · Mandate: null';
+    return;
+  }}
+  if (citGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 UNLINKED_MIT_MISSING_CIT_TRACE_ID_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.45);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SUBSCRIPTION_CIT_MIT_R675_CONFIRM · Mandate: cit_mit_r675_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SUBSCRIPTION_CIT_MIT_AUTHORIZED · Mandate: cit_mit_r675_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{

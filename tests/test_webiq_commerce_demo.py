@@ -54481,6 +54481,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_subscription_cit_mit_network_token_r675_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SubscriptionCitMitNetworkTokenR675PolicyInput,
+            evaluate_subscription_cit_mit_network_token_r675_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "cit_mit_r675_200",
+        )
+
+        cit = evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput(
+                unlinked_mit_missing_cit_trace_id_veto=True
+            )
+        )
+        self.assertEqual(cit["status_code"], 422)
+        self.assertEqual(
+            cit["decision"],
+            "UNLINKED_MIT_MISSING_CIT_TRACE_ID_VETO",
+        )
+
+        fpan = evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput(
+                expired_fpan_without_network_token_or_cau_veto=True
+            )
+        )
+        self.assertEqual(fpan["status_code"], 403)
+        self.assertEqual(
+            fpan["decision"],
+            "EXPIRED_FPAN_WITHOUT_NETWORK_TOKEN_OR_CAU_VETO",
+        )
+
+        retry = evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput(
+                hard_decline_mac_r0_or_15_retry_cap_breach=True
+            )
+        )
+        self.assertEqual(retry["status_code"], 451)
+        self.assertEqual(
+            retry["decision"],
+            "HARD_DECLINE_MAC_R0_OR_15_RETRY_CAP_BREACH",
+        )
+
+        optim = evaluate_subscription_cit_mit_network_token_r675_policy(
+            SubscriptionCitMitNetworkTokenR675PolicyInput(
+                quarterly_passive_churn_unlinked_mit_and_retry_fine_pool_usd=530000.0,
+                subscription_cit_mit_r675_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 238500.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 291500.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "subscription_cit_mit_r675_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "subscription-cit-mit-network-token-r675-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

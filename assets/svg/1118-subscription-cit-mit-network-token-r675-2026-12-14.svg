@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1118" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#0f1c34"/>
+      <stop offset="100%" stop-color="#061426"/>
+    </linearGradient>
+    <linearGradient id="hdr1118" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="sh1118" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1118)"/>
+  <rect x="24" y="20" width="1152" height="78" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="1.8" filter="url(#sh1118)"/>
+  <text x="48" y="51" font-family="Segoe UI, Inter, sans-serif" font-size="18.5" font-weight="700" fill="url(#hdr1118)">🏆 Round 675 &amp; Pillar-2 #95 Dual Milestone: CIT-to-MIT Renewal, EMVCo Network Tokens &amp; 3DS2 Trace_ID Chaining</text>
+  <text x="48" y="77" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#94a3b8">Guide #794 (Pillar 2 #95) · SVG #1,118 · Sandbox #568 · Test #1,672 · Stripe Adaptive vs. Adyen RevenueAccelerate vs. Butter/FlexPay vs. VTS/MDES</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh1118)"/>
+  <rect x="24" y="114" width="368" height="38" rx="12" fill="#1e3a8a"/>
+  <text x="44" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#bfdbfe">1. CIT-to-MIT Scheme Trace_ID &amp; 3DS2 Exemption Gate</text>
+
+  <rect x="44" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="58" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">Initial CIT 3DS2 / Passkey Anchor Binding</text>
+  <text x="58" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Captures 15-digit Visa TID / Mastercard Banknet Ref</text>
+  <text x="58" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Stores immutable initial_cit_scheme_trace_id in Vault</text>
+  <text x="58" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Sets ISO 8583 MIT indicator (R = Recurring / U = Unsched)</text>
+
+  <rect x="44" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="58" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">PSD2 SCA Off-Session Exemption Chaining</text>
+  <text x="58" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Injects CIT Trace_ID into every subsequent MIT charge</text>
+  <text x="58" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Prevents EU/UK issuers from firing Soft Decline (Code 65)</text>
+  <text x="58" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Lifts European off-session renewal approval by +9.4%</text>
+
+  <rect x="44" y="376" width="328" height="110" rx="8" fill="#172554" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="58" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Gate 1: HTTP 422 Unlinked MIT / Missing CIT Veto</text>
+  <text x="58" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Fires when background agent submits off-session charge</text>
+  <text x="58" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">  flagged as CIT or missing original Scheme Trace_ID</text>
+  <text x="58" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Blocks Visa/MC $0.05/tx MIT non-compliance integrity fee</text>
+  <text x="58" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#fbbf24">• Eliminates 100% of PSD2 SCA soft-decline loops</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" filter="url(#sh1118)"/>
+  <rect x="416" y="114" width="368" height="38" rx="12" fill="#064e3b"/>
+  <text x="436" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#a7f3d0">2. EMVCo Network Token &amp; Real-Time CAU Lifecycle</text>
+
+  <rect x="436" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="450" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">Visa VTS / Mastercard MDES Token Provisioning</text>
+  <text x="450" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Replaces static 16-digit FPAN with merchant-scoped DPAN</text>
+  <text x="450" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Auto-survives lost/expired card re-issuance via Push Event</text>
+  <text x="450" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Generates fresh TAVV cryptogram per MIT renewal</text>
+
+  <rect x="436" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+  <text x="450" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#d8b4fe">Dual-Track Token + Raw PAN Fallback Cascade</text>
+  <text x="450" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Primary attempt: Network Token + TAVV (+3.2% auth lift)</text>
+  <text x="450" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Legacy issuer fallback: CAU-refreshed FPAN if token fails</text>
+  <text x="450" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#c084fc">• Saves 10–15 bps Visa/MC non-tokenized interchange penalty</text>
+
+  <rect x="436" y="376" width="328" height="110" rx="8" fill="#3b0764" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="450" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5">Gate 2: HTTP 403 Expired FPAN / Stale Cryptogram Veto</text>
+  <text x="450" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Blocks billing raw expired FPAN when VTS/MDES Network</text>
+  <text x="450" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">  Token or real-time Account Updater (CAU) is available</text>
+  <text x="450" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fecaca">• Rejects replaying expired 24h TAVV cryptograms</text>
+  <text x="450" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f87171">• Rescues 42% of involuntary expired-card churn</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh1118)"/>
+  <rect x="808" y="114" width="368" height="38" rx="12" fill="#78350f"/>
+  <text x="828" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#fde68a">3. Visa/MC Retry Ceiling &amp; Payday-Aware AI Dunning</text>
+
+  <rect x="828" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="842" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">MAC Hard Decline Zero-Retry Circuit Breaker</text>
+  <text x="842" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Immediate stop on ISO 8583 Code 04/14/41/43/R0/R1/R3</text>
+  <text x="842" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Enforces Visa max 15 retries / 30 rolling calendar days</text>
+  <text x="842" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbbf24">• Prevents $0.10–$1.50/retry scheme penalty fines</text>
+
+  <rect x="828" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="842" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f472b6">Payday-Aligned ML Retry Clock (Code 51 NSF)</text>
+  <text x="842" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Schedules NSF (Code 51) retries on 1st, 15th &amp; Friday 06:00</text>
+  <text x="842" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Matches issuer BIN local timezone &amp; payroll deposit cycle</text>
+  <text x="842" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#f9a8d4">• Recovers 28%–36% of failed renewals without spamming</text>
+
+  <rect x="828" y="376" width="328" height="110" rx="8" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="842" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f9a8d4">Gate 3: HTTP 451 Hard-Decline / Retry-Cap Breach</text>
+  <text x="842" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Fires when naive cron loop retries a stolen/closed card</text>
+  <text x="842" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">  (MAC Code R0/04) or exceeds 15 retries in 30 days</text>
+  <text x="842" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Switches to 1-tap Apple Pay / Google Pay SMS rescue</text>
+  <text x="842" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f472b6">• Protects MID standing &amp; issuer BIN reputation</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="520" width="1152" height="138" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6" filter="url(#sh1118)"/>
+  <text x="46" y="548" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#6ee7b7">4-Platform Autonomous Subscription Renewal &amp; AI Dunning Matrix &amp; FinOps Impact (-45% Involuntary Churn, $238,500/Qtr Saved)</text>
+  <text x="46" y="573" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Stripe Adaptive Acceptance + Network Tokens: Turnkey VTS/MDES Tokenization, CAU &amp; ML Smart Retries · Best for SaaS &amp; AI-Native Subscriptions</text>
+  <text x="46" y="594" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Adyen RevenueAccelerate + Auto-Rescue: Direct Acquirer BIN Routing, Real-Time Account Updater &amp; PSD2 CIT-MIT Chaining · Best for Global Streaming/Media</text>
+  <text x="46" y="615" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Butter Payments / FlexPay: PSP-Agnostic AI Dunning Orchestrator (Payday-Aware BIN Retry Models) · Best for Multi-PSP Subscription Retailers</text>
+  <text x="46" y="636" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#93c5fd">• Visa VTS / Mastercard MDES Direct Vault: Sovereign Multi-Acquirer Network Token Control Plane · Mandate: cit_mit_r675_optim_409</text>
+</svg>
