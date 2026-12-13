@@ -54623,6 +54623,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_embedded_warranty_shipping_protection_1120th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            EmbeddedWarrantyShippingProtection1120thSvgPolicyInput,
+            evaluate_embedded_warranty_shipping_protection_1120th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_embedded_warranty_shipping_protection_1120th_svg_policy(
+            EmbeddedWarrantyShippingProtection1120thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "emb_warr_1120_200",
+        )
+
+        optin = evaluate_embedded_warranty_shipping_protection_1120th_svg_policy(
+            EmbeddedWarrantyShippingProtection1120thSvgPolicyInput(
+                prechecked_junk_fee_or_post_purchase_cracked_veto=True
+            )
+        )
+        self.assertEqual(optin["status_code"], 422)
+        self.assertEqual(
+            optin["decision"],
+            "PRECHECKED_JUNK_FEE_OR_POST_PURCHASE_CRACKED_VETO",
+        )
+
+        rma = evaluate_embedded_warranty_shipping_protection_1120th_svg_policy(
+            EmbeddedWarrantyShippingProtection1120thSvgPolicyInput(
+                orphaned_warranty_on_rma_or_tax_misclass_veto=True
+            )
+        )
+        self.assertEqual(rma["status_code"], 403)
+        self.assertEqual(
+            rma["decision"],
+            "ORPHANED_WARRANTY_ON_RMA_OR_TAX_MISCLASS_VETO",
+        )
+
+        lol = evaluate_embedded_warranty_shipping_protection_1120th_svg_policy(
+            EmbeddedWarrantyShippingProtection1120thSvgPolicyInput(
+                claim_exceeds_lol_cap_or_double_dnr_fraud_breach=True
+            )
+        )
+        self.assertEqual(lol["status_code"], 451)
+        self.assertEqual(
+            lol["decision"],
+            "CLAIM_EXCEEDS_LOL_CAP_OR_DOUBLE_DNR_FRAUD_BREACH",
+        )
+
+        optim = evaluate_embedded_warranty_shipping_protection_1120th_svg_policy(
+            EmbeddedWarrantyShippingProtection1120thSvgPolicyInput(
+                quarterly_prechecked_fine_cracked_adh_and_orphan_rma_pool_usd=470000.0,
+                embedded_warranty_1120th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 206800.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 263200.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "embedded_warranty_1120th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "embedded-warranty-shipping-protection-1120th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1120" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="50%" stop-color="#101d35"/>
+      <stop offset="100%" stop-color="#061527"/>
+    </linearGradient>
+    <linearGradient id="hdr1120" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <filter id="sh1120" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg1120)"/>
+  <rect x="24" y="20" width="1152" height="78" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.8" filter="url(#sh1120)"/>
+  <text x="48" y="51" font-family="Segoe UI, Inter, sans-serif" font-size="18.5" font-weight="700" fill="url(#hdr1120)">🏆 Round 677 · 1,120th SVG &amp; 570th Sandbox Milestone: Embedded Warranty, Shipping Protection &amp; Claims AI</text>
+  <text x="48" y="77" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" fill="#94a3b8">Guide #796 (Pillar 3 #273) · Test #1,674 · Extend vs. Mulberry / Clyde vs. Route / Corso vs. Assurant / Allstate</text>
+
+  <!-- Gate 1 -->
+  <rect x="24" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" filter="url(#sh1120)"/>
+  <rect x="24" y="114" width="368" height="38" rx="12" fill="#064e3b"/>
+  <text x="44" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#a7f3d0">1. Explicit Opt-In &amp; Post-Purchase Diagnostic Gate</text>
+
+  <rect x="44" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="58" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">FTC / CA SB-478 Anti-Prechecked Toggle Guard</text>
+  <text x="58" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Bans pre-checked $4.95 shipping protection switches</text>
+  <text x="58" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Requires explicit click event_hash bound to cart_id</text>
+  <text x="58" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#34d399">• Eliminates class-action "drip pricing" lawsuits</text>
+
+  <rect x="44" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="58" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">Post-Purchase Pre-Existing Damage Check</text>
+  <text x="58" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• For warranties bought &gt;48h after delivery: requires</text>
+  <text x="58" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">  live mirror-selfie screen test + IMEI telemetry</text>
+  <text x="58" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Enforces 30-day waiting period on post-delivery ADH</text>
+
+  <rect x="44" y="376" width="328" height="110" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="58" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#a7f3d0">Gate 1: HTTP 422 Pre-Checked / Cracked-Screen Veto</text>
+  <text x="58" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#d1fae5">• Blocks silent auto-injected shipping protection fees</text>
+  <text x="58" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#d1fae5">• Rejects buying Accidental Damage coverage 20 days</text>
+  <text x="58" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#d1fae5">  after delivery without hardware diagnostic pass</text>
+  <text x="58" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">• Cuts Day-1 broken-screen fraud claims by 96%</text>
+
+  <!-- Gate 2 -->
+  <rect x="416" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh1120)"/>
+  <rect x="416" y="114" width="368" height="38" rx="12" fill="#78350f"/>
+  <text x="436" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#fde68a">2. Co-Terminous RMA Refund &amp; Replacement Sync</text>
+
+  <rect x="436" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="450" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Linked Product-to-Warranty RMA Cascade</text>
+  <text x="450" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Returning the $1,200 TV within 30d auto-refunds</text>
+  <text x="450" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">  100% of the attached $149 3-year warranty</text>
+  <text x="450" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbbf24">• Mid-term cancel: exact daily pro-rata statutory refund</text>
+
+  <rect x="436" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1"/>
+  <text x="450" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#d8b4fe">Serial-Swap Continuity on Warranty Replacement</text>
+  <text x="450" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Hot-swaps covered_serial_number when OEM replaces</text>
+  <text x="450" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">  defective unit during Year-1 manufacturer warranty</text>
+  <text x="450" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#c084fc">• Prevents Year-2 claim denial due to serial mismatch</text>
+
+  <rect x="436" y="376" width="328" height="110" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="450" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Gate 2: HTTP 403 Orphaned Warranty / Tax Veto</text>
+  <text x="450" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Fires when main hardware SKU is refunded without</text>
+  <text x="450" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">  refunding the attached warranty contract</text>
+  <text x="450" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fef3c7">• Blocks charging sales tax on exempt service contracts</text>
+  <text x="450" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#fbbf24">• Zeroes out orphaned-warranty chargebacks</text>
+
+  <!-- Gate 3 -->
+  <rect x="808" y="114" width="368" height="390" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh1120)"/>
+  <rect x="808" y="114" width="368" height="38" rx="12" fill="#1e3a8a"/>
+  <text x="828" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#bfdbfe">3. Porch-Piracy GPS Photo &amp; Double-Claim Lock</text>
+
+  <rect x="828" y="168" width="328" height="88" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="842" y="191" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">Carrier GPS Pod + Subrogation Dedup Ledger</text>
+  <text x="842" y="212" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Verifies FedEx/UPS delivery photo &amp; GPS distance</text>
+  <text x="842" y="230" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Locks order against simultaneous Carrier + PSP claim</text>
+  <text x="842" y="247" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#60a5fa">• Requires police report / ID on stolen claims &gt;$300</text>
+
+  <rect x="828" y="270" width="328" height="92" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+  <text x="842" y="293" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f472b6">Replacement-Order vs. Cash Payout Routing</text>
+  <text x="842" y="314" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Underwriter buys replacement SKU from merchant</text>
+  <text x="842" y="332" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#cbd5e1">• Generates 2nd sale for merchant (+12% incremental GMV)</text>
+  <text x="842" y="350" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#f9a8d4">• Caps lifetime benefit at original purchase price</text>
+
+  <rect x="828" y="376" width="328" height="110" rx="8" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
+  <text x="842" y="399" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#f9a8d4">Gate 3: HTTP 451 Claim Limit / DNR Fraud Block</text>
+  <text x="842" y="420" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Fires when cumulative repair + replacement payouts</text>
+  <text x="842" y="438" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">  exceed Limit of Liability (100% of item price)</text>
+  <text x="842" y="456" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" fill="#fbcfe8">• Blocks repeat DNR ("Did Not Receive") ring claims</text>
+  <text x="842" y="474" font-family="Segoe UI, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f472b6">• Protects loss ratio &amp; merchant 50% revenue share</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="520" width="1152" height="138" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.6" filter="url(#sh1120)"/>
+  <text x="46" y="548" font-family="Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#6ee7b7">4-Platform Embedded Warranty &amp; Shipping Protection Matrix &amp; FinOps Impact (-44% Bleed, $206,800/Qtr Saved)</text>
+  <text x="46" y="573" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Extend (Product &amp; Shipping Protection): API-First Underwriting, 90s AI Claims &amp; Replacement-Order Flywheel · Best for Electronics, Appliances &amp; Auto</text>
+  <text x="46" y="594" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Mulberry / Clyde: Furniture, Jewelry &amp; Lifestyle Embedded Warranty with High-Converting PDP/Cart Modals · Best for Mid-Market D2C Brands</text>
+  <text x="46" y="615" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#e2e8f0">• Route / Corso Green Shipping Protection: Visual Package Tracking + Instant Porch-Piracy / Damaged-in-Transit Reorders · Best for Apparel &amp; Beauty</text>
+  <text x="46" y="636" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#93c5fd">• Assurant / Allstate Protection Plans: Global Fortune 500 Licensed Insurer &amp; Physical Depot Repair Network · Mandate: emb_warr_1120_optim_409</text>
+</svg>

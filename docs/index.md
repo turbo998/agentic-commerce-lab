@@ -2,13 +2,13 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`795` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 本目录汇集 **`796` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
 
 ## 快速导航
 
 - [一、智能体商业平台选型、实时网页接地（Web IQ）与入口治理（81 篇）](#platform-grounding)
 - [二、智能体支付协议、加密授权令牌（Mandates）与强核身（95 篇）](#payments-mandates)
-- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（272 篇）](#retail-ota-marketplace)
+- [三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（273 篇）](#retail-ota-marketplace)
 - [四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（168 篇）](#b2b-procurement-erp)
 - [五、SaaS 订阅生命周期、用量计费（Usage Metering）与机器微支付（77 篇）](#saas-finops-micropayments)
 - [六、跨境税务（MoR）、外汇资金池、隐私脱敏与拒付抗辩（CE 3.0）（102 篇）](#tax-fx-privacy-disputes)
@@ -210,7 +210,7 @@
 | 95 | **🏆 第 675 轮与第二大类（智能体支付与授权）第 95 篇双重大里程碑：全自动周期性代扣与无人值守续费（`CIT-to-MIT Unattended Renewal`）、`EMVCo` 网络令牌自动换卡（`Network Token Account Updater`）与 `PSD2 SCA / 3DS2` 豁免链（`Scheme Trace_ID Chaining`）Agent 选型对比（`Stripe Adaptive Acceptance + Network Tokens` vs. `Adyen RevenueAccelerate + Auto-Rescue` vs. `Butter Payments / FlexPay` vs. `Visa VTS / Mastercard MDES Direct` · 🏆 第 675 轮与第二大类第 95 篇双重大里程碑！）、持久化首次用户在场 `3DS2 CIT` 的 15位 `Visa TID / Mastercard Banknet Ref` 并在每次后台 `MIT` 续费时强制注入免除欧洲 `PSD2 Code 65` 软拒付（`+9.4%` 通过率）、升级为绑定底层银行账户的 `VTS/MDES` 网络令牌（`DPAN + 单次 TAVV 密文`）在实体卡挂失换新时毫秒级无感续扣及对 `MAC R0/04` 硬拒付零重试熔断并按当地发薪日（1日/15日/周五清晨）重发 `Code 51` 软拒付净省 45% Agent 架构选型 FAQ** | [中文](subscription-cit-mit-network-token-r675-faq.md) · [English](subscription-cit-mit-network-token-r675-faq.en.md) |
 
 <a id="retail-ota-marketplace"></a>
-## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（272 篇）
+## 三、多商户零售编排、平台分账清结算与酒旅航司（OTA / NDC）（273 篇）
 
 > 聚焦跨商户购物车两阶段预留 Saga、平台分账美分守恒、滚动保证金（Rolling Reserve）、航司 IATA NDC 退改签动态定价、促销防套利、二手数字产品护照（DPP）与防黄牛票务。
 
@@ -488,6 +488,7 @@
 | 270 | **🏆 全库第 780 篇双语决策指南与第三架构域第 270 篇双重大里程碑：零售会员积分与航司酒店常旅客里程（`Loyalty Points & Frequent-Flyer Miles`）、防撞库盗号洗分（`Anti-ATO Mileage Broker Drain`）、`Cash + Points` 双轨原子清算与 `ASC 606` 递延负债守恒 Agent 选型对比（`Talon.One / Antavo` vs. `Salesforce Loyalty Management` vs. `Amadeus / Points.com (Plusgrade)` vs. `Yotpo / Smile.io + Shopify Plus` · 🏆 全库第 780 篇与第三域第 270 篇双重大里程碑！）、兑奖 `>=$50` 强制拉起 `W3C FIDO2 Passkey` 硬件签名并对新增受让人（`Nominee`）锁死 `72小时` 冷静期（`0%` 撞库盗号洗分）、`Cash+Points` 结账采用 `15m Soft-Hold` 两阶段预留（伴随信用卡拒付 `<2s` 自动退分且退货强制 `Like-for-Like` 原路退分禁退现）及新赚多倍积分锁入 `vPOD+30d Pending` 托管池与 `ASC 606 CPP <= $0.015` 守恒净省 44% Agent 架构选型 FAQ** | [中文](loyalty-points-miles-asc606-anti-ato-780th-guide-faq.md) · [English](loyalty-points-miles-asc606-anti-ato-780th-guide-faq.en.md) |
 | 271 | **🏆 全库第 1,110 幅架构 SVG 与第 560 个交互式策略沙盒双重大里程碑：OTA 酒店批发床位银行（`Hotel Bedbank`）、渠道价格平价防破价（`Rate Parity Fencing`）、前台入住单次虚拟卡防混刷（`Single-Use Check-In VCC`）与到店无房自动改派托管（`Overbooking Relocation Escrow`）Agent 选型对比（`Hotelbeds (HBX Group)` vs. `Expedia Partner Solutions (EPS Rapid)` vs. `Sabre SynXis / Amadeus` vs. `WebBeds / RateHawk` · 🏆 全库第 1,110 幅 SVG 与第 560 个沙盒双重大里程碑！）、按 `GIATA Room ID` 对齐房型并隔离 `PACKAGE_ONLY` 批发底价且在入住前 `T-48h` 核验酒店原生 `Opera PMS HCN` 确认号（缺失则触发 `<=1.5km` 同级自动改派托管）、签发酒店本币精确到分单次虚拟卡（`VCC`）将激活窗硬锁在 `[CheckIn-24h, CheckOut+48h]` 杜绝前台混刷迷你吧与 `3.2%` 汇损及首屏全包展示美国 `FTC 16 CFR 464` 强制度假村费与 `UTC-6h` 取消时差缓冲净省 44% Agent 架构选型 FAQ** | [中文](ota-hotel-bedbank-vcc-relocation-1110th-svg-560th-sandbox-faq.md) · [English](ota-hotel-bedbank-vcc-relocation-1110th-svg-560th-sandbox-faq.en.md) |
 | 272 | **🏆 全库第 795 篇双语决策指南重大里程碑：电商限量潮鞋/显卡/票务首发防黄牛（`High-Heat Drop & Flash-Sale Bot Defense`）、设备硬件证明抽签（`WebAuthn / PAT Fair-Queue`）、地址变形与虚拟卡同源去重（`CASS Address De-Jigging & VCN Dedup`）与秒杀零超卖护栏（`Redis Lua Reservation`）Agent 选型对比（`Cloudflare Waiting Room + Turnstile` vs. `Queue-it + Akamai` vs. `Shopify + EQL (Run Fair)` vs. `HUMAN (PerimeterX) + Fastly` · 🏆 全库第 795 篇双语指南重大里程碑！）、用 Apple/Android `PAT` 安全芯片硬件证明与等候室 `HMAC Token` 封死绕过前端直连 `Checkout GraphQL` 的无头抢购脚本、通过 `USPS CASS 11位投递码` 剥离 `#Apt` 乱码变形并结合 `EMVCo PAR / VCN BIN` 聚类清退同一仓库 200 张虚拟卡女巫囤货及强制“先拿 `Redis Lua 300s` 库存租约再调支付预授权”实现 `0.00%` 超卖与 `$0` 冤枉退单通道费净省 45% Agent 架构选型 FAQ** | [中文](high-heat-flash-sale-bot-defense-795th-guide-faq.md) · [English](high-heat-flash-sale-bot-defense-795th-guide-faq.en.md) |
+| 273 | **🏆 全库第 1,120 幅架构 SVG 与第 570 个交互式策略沙盒双重大里程碑：电商嵌入式延保与碎屏意外险（`Embedded Extended Warranty & ADH`）、包裹丢件护航险（`Shipping Protection`）、防摔坏后补买骗保（`Post-Purchase IMEI Diagnostic Lock`）与主商品退货连带退保（`Co-Terminous Pro-Rata Refund`）Agent 选型对比（`Extend` vs. `Mulberry / Clyde` vs. `Route / Corso` vs. `Assurant / Allstate Protection Plans` · 🏆 全库第 1,120 幅 SVG 与第 570 个沙盒双重大里程碑！）、全面禁用购物车默认勾选运费险强制存证 `explicit_opt_in_event_hash` 并对收货 `>48h` 后补买意外险强制执行镜面自拍屏幕检测与 `30天` 等待期、通过父子订单行绑定在主商品 `RMA` 退货时 `100%` 自动连带退还延保（且原厂首年换新自动热过户序列号）及由核保商出资在商家店铺自动下替换新单（商家拿 `50%` 保费分润再赚第 2 次销售毛利）净省 44% Agent 架构选型 FAQ** | [中文](embedded-warranty-shipping-protection-1120th-svg-570th-sandbox-faq.md) · [English](embedded-warranty-shipping-protection-1120th-svg-570th-sandbox-faq.en.md) |
 
 <a id="b2b-procurement-erp"></a>
 ## 四、B2B 企业采购寻源、ERP 三单匹配与供应链贸易金融（168 篇）
