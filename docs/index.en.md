@@ -2,7 +2,7 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`789` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> Complete catalog of **`790` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
 
 ## Quick Navigation
 
@@ -11,7 +11,7 @@
 - [3. Multi-Merchant Retail Sagas, Marketplace Split Settlement & Travel / OTA (NDC) (271 guides)](#retail-ota-marketplace)
 - [4. Enterprise B2B Procurement, ERP 3-Way Match & Supply-Chain Trade Finance (167 guides)](#b2b-procurement-erp)
 - [5. SaaS Subscription Lifecycle, Usage Metering & Machine Micropayments (77 guides)](#saas-finops-micropayments)
-- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (100 guides)](#tax-fx-privacy-disputes)
+- [6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (101 guides)](#tax-fx-privacy-disputes)
 - [7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 specs)](#architecture-blueprints)
 - [8. Deep-Dive Research & Industry Trend Reports (`docs/research/`)](#deep-dive-research)
 
@@ -747,7 +747,7 @@
 | 77 | **🏆 Round 670 Major Milestone: Cloud Marketplace (`Microsoft Commercial Marketplace / AWS / GCP`) `Private Offers`, `MACC / EDP` Commit Drawdown, Channel `CPPO / MPO` Splits & `45-Minute` Metering Outbox Playbook (`Tackle.io` vs. `Suger.io` vs. `Clazar` vs. `WorkSpan / Labra` · 🏆 Round 670 Major Milestone!), Pre-Publish `Azure IP Co-Sell / AWS EDP` `100%` Badge + Master Billing Tenant + `Invoice_Date <= Commit_Expiry_Date` Locks, `CPPO / MPO` `ISV_Net >= 72% List` Floors + `45-Minute` Durable `BatchMeterUsage` Outboxes (`$0` Late-Metering Drops) & Backend `EventGrid / SNS` Zero-Redirect Provisioning + Atomic Legacy `Stripe` Freeze (`-44%` Bleed) FAQ** | [English](cloud-marketplace-private-offer-macc-edp-r670-faq.en.md) · [中文](cloud-marketplace-private-offer-macc-edp-r670-faq.md) |
 
 <a id="tax-fx-privacy-disputes"></a>
-## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (100 Guides)
+## 6. Cross-Border Tax / MoR, Treasury FX, Privacy Redaction & Chargeback Defense (101 Guides)
 
 > Covers Merchant of Record (MoR) vs DIY PSP, HS-code DDP landed cost & VAT/Sales Tax nexus, FX quote collars & ISO 20022 netting, ZK eligibility / PCI redaction / GDPR crypto-shredding, and Visa CE 3.0 / VAMP dispute defense.
 
@@ -853,6 +853,7 @@
 | 98 | **🏆 775th Bilingual SA Decision Guide Major Milestone: Cross-Border Sanctions Screening (`OFAC SDN / EU / UN`), `50%` Aggregate Beneficial Ownership (`UBO`) Graph Traversal & `BIS EAR ECCN` Export Control Playbook (`Dow Jones Risk & Compliance + Sayari` vs. `LSEG World-Check + Moody's Orbis` vs. `SAP GTS (Global Trade Services)` vs. `Descartes Visual Compliance / E2open` · 🏆 775th Bilingual SA Decision Guide Major Milestone!), Multi-Hop `Sayari / Orbis` Ownership Traversal Blocking `Aggregate_SDN_Equity >= 50.0%` Unlisted Subsidiaries, `(SKU_ECCN, Country_Chart, End_User, Freight_Forwarder)` Matrix + Signed `BIS-711 EUC` Locks & `20-Char LEI / DOB` Auto-Disambiguation (`-92%` False Positives) + Pre-Shipment `WMS` Delta Sanctions Re-Screening (`-44%` Bleed) FAQ** | [English](cross-border-sanctions-ubo-eccn-export-775th-guide-faq.en.md) · [中文](cross-border-sanctions-ubo-eccn-export-775th-guide-faq.md) |
 | 99 | **🏆 Round 660 Major Milestone: Commercial Agent Observability (`OpenTelemetry GenAI`), `PCI-DSS v4.0.1` In-Memory `Luhn & CVV` Scrubbing & `GDPR Art. 17` `Crypto-Shredding` Playbook (`Azure AI Foundry Tracing + Microsoft Purview` vs. `Langfuse + Skyflow / Presidio` vs. `Datadog LLM Observability + Sensitive Data Scanner` vs. `LangSmith + AWS Macie / KMS` · 🏆 Round 660 Major Milestone!), In-RAM Pre-LLM & Pre-Export `<5ms Luhn Mod-10 & CVV` Scrubbing (`0%` `PCI CDE` Expansion), Per-Subject `KMS DEK_subject_id` Envelope Encryption (`<50ms` `Crypto-Shredding` Across `WORM` Backups While Preserving 7-Year `SOX` Ledgers) & Risk-Aware `OTel Collector` Tail Sampling (`100%` Tx/Err + `2%` Browse + `RAG doc_sha256`, `-84%` Storage, `-44%` Cost) FAQ** | [English](agent-pci-dss-v4-redaction-gdpr-crypto-shredding-r660-faq.en.md) · [中文](agent-pci-dss-v4-redaction-gdpr-crypto-shredding-r660-faq.md) |
 | 100 | **🏆 Historic 100th Pillar-6 Guide Milestone: Global Real-Time Sales Tax & EU `VAT` Determination, `Wayfair` Economic/Physical Nexus Radar, Live `EU VIES` Reverse-Charge Verification & `<800ms` Signed Edge Fallback Playbook (`Avalara AvaTax` vs. `Anrok (SaaS Tax)` vs. `Vertex O Series` vs. `Stripe Tax / TaxJar` · 🏆 Historic 100th Pillar-6 Guide Major Milestone!), `USPS CASS 9-Digit ZIP+4` Rooftop Geocoding + Line-Item `PTC` (`SW052000` Texas `80%` SaaS Base) + Live `EU VIES` Consultation Archival, Rolling 12m `80% Wayfair` + `Workday HRIS` Remote-Employee Nexus Radar + `Marketplace Facilitator (MFL)` Exclusion & `<800ms` Signed Edge `(ZIP+4 × PTC)` Failover + Pinned `Original_Invoice_Tax_Date` Refunds (`-44%` Bleed) FAQ** | [English](global-sales-tax-vat-vies-nexus-100th-p6-guide-faq.en.md) · [中文](global-sales-tax-vat-vies-nexus-100th-p6-guide-faq.md) |
+| 101 | **🏆 790th Bilingual SA Decision Guide Major Milestone: Cross-Border Multi-Currency Treasury, `Like-for-Like vIBAN` Natural Netting, `LockFX` Quote Collars (`±60 bps`) & Historical-Rate RMA FX Shield Playbook (`Airwallex / Wise Platform` vs. `Adyen Multi-Currency` vs. `Stripe Adaptive Pricing + FX Quotes` vs. `J.P. Morgan Kinexys / Citi FX Pulse` · 🏆 790th Bilingual SA Decision Guide Major Milestone!), `Like-for-Like vIBAN` Natural Netting (`0 bps` FX) + Table-Driven `ISO 4217 (10^0/10^2/10^3)` Scaling (`0` `100x JPY` Bug), `300s/24h LockFX` Collars (`±60 bps`) + Pinned `Original_Auth_FX_Rate_ID` Refunds (`0%` Return FX Arbitrage) & Workday `13:00–16:00 UTC` London–NY Overlap Sweeps + `EU CBPR2 Art. 3a` `ECB` Spread Badges (`-44%` Cost) FAQ** | [English](cross-border-fx-treasury-viban-lockfx-790th-guide-faq.en.md) · [中文](cross-border-fx-treasury-viban-lockfx-790th-guide-faq.md) |
 
 <a id="architecture-blueprints"></a>
 ## 7. Deterministic Domain Architecture Blueprints (`docs/architecture/` · 21 Specs)

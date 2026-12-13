@@ -54197,6 +54197,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_cross_border_fx_treasury_790th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            CrossBorderFxTreasury790thGuidePolicyInput,
+            evaluate_cross_border_fx_treasury_790th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "fx_trsy_790_200",
+        )
+
+        vib = evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput(
+                forced_roundtrip_fx_or_iso4217_jpy_100x_veto=True
+            )
+        )
+        self.assertEqual(vib["status_code"], 422)
+        self.assertEqual(
+            vib["decision"],
+            "FORCED_ROUNDTRIP_FX_OR_ISO4217_JPY_100X_VETO",
+        )
+
+        lfx = evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput(
+                unhedged_fx_slippage_or_spot_rate_rma_arbitrage_veto=True
+            )
+        )
+        self.assertEqual(lfx["status_code"], 403)
+        self.assertEqual(
+            lfx["decision"],
+            "UNHEDGED_FX_SLIPPAGE_OR_SPOT_RATE_RMA_ARBITRAGE_VETO",
+        )
+
+        win = evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput(
+                weekend_fx_spread_markup_or_missing_cbpr2_bop_breach=True
+            )
+        )
+        self.assertEqual(win["status_code"], 451)
+        self.assertEqual(
+            win["decision"],
+            "WEEKEND_FX_SPREAD_MARKUP_OR_MISSING_CBPR2_BOP_BREACH",
+        )
+
+        optim = evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput(
+                quarterly_roundtrip_fx_rma_arbitrage_and_weekend_spread_pool_usd=530000.0,
+                cross_border_fx_treasury_790th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 233200.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 296800.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "cross_border_fx_treasury_790th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "cross-border-fx-treasury-790th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

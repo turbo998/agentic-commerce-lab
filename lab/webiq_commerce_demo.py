@@ -61556,6 +61556,82 @@ def evaluate_cloud_marketplace_macc_edp_r670_policy(
 
 
 @dataclass(frozen=True)
+class CrossBorderFxTreasury790thGuidePolicyInput:
+    quarterly_roundtrip_fx_rma_arbitrage_and_weekend_spread_pool_usd: float = 530000.0
+    forced_roundtrip_fx_or_iso4217_jpy_100x_veto: bool = False
+    unhedged_fx_slippage_or_spot_rate_rma_arbitrage_veto: bool = False
+    weekend_fx_spread_markup_or_missing_cbpr2_bop_breach: bool = False
+    cross_border_fx_treasury_790th_guide_ready: bool = False
+
+
+def evaluate_cross_border_fx_treasury_790th_guide_policy(
+    policy_input: CrossBorderFxTreasury790thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_roundtrip_fx_rma_arbitrage_and_weekend_spread_pool_usd
+        ),
+    )
+    if policy_input.weekend_fx_spread_markup_or_missing_cbpr2_bop_breach:
+        return {
+            "status_code": 451,
+            "decision": "WEEKEND_FX_SPREAD_MARKUP_OR_MISSING_CBPR2_BOP_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unhedged_fx_slippage_or_spot_rate_rma_arbitrage_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNHEDGED_FX_SLIPPAGE_OR_SPOT_RATE_RMA_ARBITRAGE_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.forced_roundtrip_fx_or_iso4217_jpy_100x_veto:
+        return {
+            "status_code": 422,
+            "decision": "FORCED_ROUNDTRIP_FX_OR_ISO4217_JPY_100X_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.cross_border_fx_treasury_790th_guide_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "FX_TREASURY_790TH_GUIDE_CONFIRM",
+            "mandate_token": "fx_trsy_790_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_CROSS_BORDER_FX_TREASURY_AUTHORIZED",
+        "mandate_token": "fx_trsy_790_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -89500,6 +89576,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    cross_border_fx_treasury_790th_guide_guard = {
+        "authorized_200": evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput()
+        ),
+        "viban_or_jpy_422": evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput(
+                forced_roundtrip_fx_or_iso4217_jpy_100x_veto=True
+            )
+        ),
+        "lockfx_or_rma_403": evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput(
+                unhedged_fx_slippage_or_spot_rate_rma_arbitrage_veto=True
+            )
+        ),
+        "weekend_or_cbpr2_451": evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput(
+                weekend_fx_spread_markup_or_missing_cbpr2_bop_breach=True
+            )
+        ),
+        "cross_border_fx_treasury_790th_guide_409": evaluate_cross_border_fx_treasury_790th_guide_policy(
+            CrossBorderFxTreasury790thGuidePolicyInput(
+                cross_border_fx_treasury_790th_guide_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -90299,6 +90401,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_tail_spend_spot_buy_1665th_test_guard": b2b_tail_spend_spot_buy_1665th_test_guard,
         "ecommerce_fraud_insult_rescue_r669_guard": ecommerce_fraud_insult_rescue_r669_guard,
         "cloud_marketplace_macc_edp_r670_guard": cloud_marketplace_macc_edp_r670_guard,
+        "cross_border_fx_treasury_790th_guide_guard": cross_border_fx_treasury_790th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -132559,6 +132662,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="cmkt670-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 CLOUD_MKT_R670_CONFIRM · Mandate: cld_mkt_r670_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="cross-border-fx-treasury-790th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 790 篇双语决策指南重大里程碑：跨境多币种财资管理 (Multi-Currency Treasury)、Like-for-Like vIBAN 原币对冲、LockFX 锁汇与历史退货汇率沙盒 (Airwallex/Wise vs. Adyen vs. Stripe FX Quotes vs. JPM Kinexys)</div>
+            <div class="finops-sub">针对欧元收款强转美元再换回欧元付仓库白亏 450 bps 双重汇损、硬编码 *100 把日元订单放大 100倍、黄牛趁汇率升值退货按实时现汇套利、以及周六凌晨顶着 150 bps 宽点差换汇，执行 Like-for-Like vIBAN 与 ISO 4217 查表锁 (HTTP 422)、LockFX ±60bps 走廊与退货原汇率锁 (HTTP 403) 及 13:00-16:00 UTC 伦纽重叠窗与 CBPR2/BoP 锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="fx790-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度往返双重换汇 450 bps、跨期退货现汇套利与周末休市宽点差损耗池 (USD)</span>
+            <input type="number" id="fx790-gross-input" value="530000" min="0" step="10000" oninput="recalcCrossBorderFxTreasury790thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. Like-for-Like vIBAN 原币入账自然对冲与表驱动 ISO 4217 指数 (0/2/3) 门禁</span>
+            <select id="fx790-vib-select" onchange="recalcCrossBorderFxTreasury790thGuideSandbox()">
+              <option value="enforced" selected>强制：EUR/GBP/JPY 原币入池自然对冲当地开支 (0 bps) + ISO 4217 查表防日元百倍错扣</option>
+              <option value="breach">阻断：收款强转 USD 再换回 EUR 亏 450 bps 或把 ¥15,000 错扣成 ¥1,500,000 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 结账 LockFX 锁汇令牌 (±60 bps 走廊) 与退货锚定原单历史汇率 ID 门禁</span>
+            <select id="fx790-lfx-select" onchange="recalcCrossBorderFxTreasury790thGuideSandbox()">
+              <option value="enforced" selected>强制：绑定 LockFX 锁汇走廊 + 退货严格按 Original_Auth_FX_Rate_ID 原率原币冲回</option>
+              <option value="breach">否决：敞口延迟实扣汇损穿仓或退货按当天现汇结算遭黄牛无风险套利 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 工作日 13:00-16:00 UTC 伦纽重叠高流动性换汇与欧盟 CBPR2 / BoP 门禁</span>
+            <select id="fx790-win-select" onchange="recalcCrossBorderFxTreasury790thGuideSandbox()">
+              <option value="enforced" selected>强制：排队至伦纽重叠窗 (&lt;10 bps) 换汇 + 展示 ECB 加点百分比与印度/巴西 BoP 码</option>
+              <option value="breach">拦截：周六休市顶着 150 bps 点差换汇或漏填央行 BoP 申报码导致电汇退票 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. 跨境多币种财资管理与自然对冲受托控制面模式</span>
+            <select id="fx790-opt-select" onchange="recalcCrossBorderFxTreasury790thGuideSandbox()">
+              <option value="enabled" selected>开启：Like-for-Like vIBAN + LockFX 走廊 + 伦纽重叠窗 (-44% 汇损与清分成本)</option>
+              <option value="baseline">关闭：传统强制美元结汇与实时现汇退货基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理往返双换汇、退货套利与周末点差敞口</div>
+            <div class="finops-kpi-val" id="fx790-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">原币 vIBAN 对冲与 LockFX 控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="fx790-net-kpi">$296,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省双重换汇费、退货汇差与周末点差</div>
+            <div class="finops-kpi-val" id="fx790-savings-kpi" style="color:#6ee7b7;">$233,200</div>
+          </div>
+        </div>
+        <div id="fx790-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 FX_TREASURY_790TH_GUIDE_CONFIRM · Mandate: fx_trsy_790_optim_409
         </div>
       </div>
 
@@ -185743,6 +185907,79 @@ function recalcCloudMarketplaceMaccEdpR670Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_CLOUD_MARKETPLACE_MACC_AUTHORIZED · Mandate: cld_mkt_r670_200';
+}}
+
+function recalcCrossBorderFxTreasury790thGuideSandbox() {{
+  const grossInput = document.getElementById('fx790-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const vibGate = document.getElementById('fx790-vib-select').value;
+  const lfxGate = document.getElementById('fx790-lfx-select').value;
+  const winGate = document.getElementById('fx790-win-select').value;
+  const optMode = document.getElementById('fx790-opt-select').value;
+
+  const grossKpi = document.getElementById('fx790-gross-kpi');
+  const netKpi = document.getElementById('fx790-net-kpi');
+  const savingsKpi = document.getElementById('fx790-savings-kpi');
+  const statusKpi = document.getElementById('fx790-status-kpi');
+  const banner = document.getElementById('fx790-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (winGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 WEEKEND_FX_SPREAD_MARKUP_OR_MISSING_CBPR2_BOP_BREACH · Mandate: null';
+    return;
+  }}
+  if (lfxGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNHEDGED_FX_SLIPPAGE_OR_SPOT_RATE_RMA_ARBITRAGE_VETO · Mandate: null';
+    return;
+  }}
+  if (vibGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 FORCED_ROUNDTRIP_FX_OR_ISO4217_JPY_100X_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 FX_TREASURY_790TH_GUIDE_CONFIRM · Mandate: fx_trsy_790_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_CROSS_BORDER_FX_TREASURY_AUTHORIZED · Mandate: fx_trsy_790_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
