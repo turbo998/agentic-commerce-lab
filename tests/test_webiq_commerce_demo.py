@@ -52493,6 +52493,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_e2e_cart_fsm_erp_saga_1090th_svg_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            E2eCartFsmErpSaga1090thSvgPolicyInput,
+            evaluate_e2e_cart_fsm_erp_saga_1090th_svg_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_e2e_cart_fsm_erp_saga_1090th_svg_policy(
+            E2eCartFsmErpSaga1090thSvgPolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "e2e_saga_1090_200",
+        )
+
+        fsm = evaluate_e2e_cart_fsm_erp_saga_1090th_svg_policy(
+            E2eCartFsmErpSaga1090thSvgPolicyInput(
+                cart_fsm_wrong_variant_or_wakeup_hash_drift_veto=True
+            )
+        )
+        self.assertEqual(fsm["status_code"], 422)
+        self.assertEqual(
+            fsm["decision"],
+            "CART_FSM_WRONG_VARIANT_OR_WAKEUP_HASH_DRIFT_VETO",
+        )
+
+        hitl = evaluate_e2e_cart_fsm_erp_saga_1090th_svg_policy(
+            E2eCartFsmErpSaga1090thSvgPolicyInput(
+                in_chat_text_yes_or_self_approved_sod_veto=True
+            )
+        )
+        self.assertEqual(hitl["status_code"], 403)
+        self.assertEqual(
+            hitl["decision"],
+            "IN_CHAT_TEXT_YES_OR_SELF_APPROVED_SOD_VETO",
+        )
+
+        saga = evaluate_e2e_cart_fsm_erp_saga_1090th_svg_policy(
+            E2eCartFsmErpSaga1090thSvgPolicyInput(
+                blind_504_retry_twin_order_or_unreversed_hold_breach=True
+            )
+        )
+        self.assertEqual(saga["status_code"], 451)
+        self.assertEqual(
+            saga["decision"],
+            "BLIND_504_RETRY_TWIN_ORDER_OR_UNREVERSED_HOLD_BREACH",
+        )
+
+        optim = evaluate_e2e_cart_fsm_erp_saga_1090th_svg_policy(
+            E2eCartFsmErpSaga1090thSvgPolicyInput(
+                quarterly_wrong_variant_chat_yes_and_erp_504_pool_usd=560000.0,
+                e2e_cart_fsm_erp_saga_1090th_svg_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 246400.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 313600.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "e2e_cart_fsm_erp_saga_1090th_svg_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "e2e-cart-fsm-erp-saga-1090th-svg-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
