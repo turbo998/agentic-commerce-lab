@@ -61252,6 +61252,82 @@ def evaluate_saas_pls_coterming_785th_guide_policy(
 
 
 @dataclass(frozen=True)
+class OtaHotelBedbankVcc1110thSvgPolicyInput:
+    quarterly_walkin_relocation_vcc_minibar_and_utc_cancel_pool_usd: float = 530000.0
+    bedbank_rate_parity_leak_or_missing_t48h_pms_hcn_veto: bool = False
+    hotel_vcc_minibar_overcharge_or_cross_currency_fx_veto: bool = False
+    hidden_ftc_resort_fee_or_timezone_cancel_penalty_breach: bool = False
+    ota_hotel_bedbank_vcc_1110th_svg_ready: bool = False
+
+
+def evaluate_ota_hotel_bedbank_vcc_1110th_svg_policy(
+    policy_input: OtaHotelBedbankVcc1110thSvgPolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_walkin_relocation_vcc_minibar_and_utc_cancel_pool_usd
+        ),
+    )
+    if policy_input.hidden_ftc_resort_fee_or_timezone_cancel_penalty_breach:
+        return {
+            "status_code": 451,
+            "decision": "HIDDEN_FTC_RESORT_FEE_OR_TIMEZONE_CANCEL_PENALTY_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.hotel_vcc_minibar_overcharge_or_cross_currency_fx_veto:
+        return {
+            "status_code": 403,
+            "decision": "HOTEL_VCC_MINIBAR_OVERCHARGE_OR_CROSS_CURRENCY_FX_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.bedbank_rate_parity_leak_or_missing_t48h_pms_hcn_veto:
+        return {
+            "status_code": 422,
+            "decision": "BEDBANK_RATE_PARITY_LEAK_OR_MISSING_T48H_PMS_HCN_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.ota_hotel_bedbank_vcc_1110th_svg_ready:
+        savings = round(gross_pool * 0.44, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "HOTEL_BEDBANK_1110TH_SVG_CONFIRM",
+            "mandate_token": "htl_bed_1110_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_OTA_HOTEL_BEDBANK_VCC_AUTHORIZED",
+        "mandate_token": "htl_bed_1110_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -89092,6 +89168,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    ota_hotel_bedbank_vcc_1110th_svg_guard = {
+        "authorized_200": evaluate_ota_hotel_bedbank_vcc_1110th_svg_policy(
+            OtaHotelBedbankVcc1110thSvgPolicyInput()
+        ),
+        "parity_or_hcn_422": evaluate_ota_hotel_bedbank_vcc_1110th_svg_policy(
+            OtaHotelBedbankVcc1110thSvgPolicyInput(
+                bedbank_rate_parity_leak_or_missing_t48h_pms_hcn_veto=True
+            )
+        ),
+        "vcc_minibar_or_fx_403": evaluate_ota_hotel_bedbank_vcc_1110th_svg_policy(
+            OtaHotelBedbankVcc1110thSvgPolicyInput(
+                hotel_vcc_minibar_overcharge_or_cross_currency_fx_veto=True
+            )
+        ),
+        "ftc_or_utc_451": evaluate_ota_hotel_bedbank_vcc_1110th_svg_policy(
+            OtaHotelBedbankVcc1110thSvgPolicyInput(
+                hidden_ftc_resort_fee_or_timezone_cancel_penalty_breach=True
+            )
+        ),
+        "ota_hotel_bedbank_vcc_1110th_svg_409": evaluate_ota_hotel_bedbank_vcc_1110th_svg_policy(
+            OtaHotelBedbankVcc1110thSvgPolicyInput(
+                ota_hotel_bedbank_vcc_1110th_svg_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -89887,6 +89989,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "global_sales_tax_vat_100th_p6_guard": global_sales_tax_vat_100th_p6_guard,
         "headless_browser_checkout_r665_guard": headless_browser_checkout_r665_guard,
         "saas_pls_coterming_785th_guide_guard": saas_pls_coterming_785th_guide_guard,
+        "ota_hotel_bedbank_vcc_1110th_svg_guard": ota_hotel_bedbank_vcc_1110th_svg_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -131903,6 +132006,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="pls785-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 SAAS_PLS_785TH_GUIDE_CONFIRM · Mandate: pls_ela_785_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="ota-hotel-bedbank-vcc-1110th-svg-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 1,110 幅架构 SVG 与第 560 个交互式策略沙盒双重大里程碑：OTA 酒店批发床位银行 (Bedbank)、渠道价格平价、单次入住虚拟卡 (VCC) 与无房改派沙盒 (Hotelbeds vs. Expedia EPS vs. Sabre SynXis vs. RateHawk)</div>
+            <div class="finops-sub">针对二道贩子漏单导致旅客半夜到店无房、酒店前台在 OTA 虚拟卡上顺手混刷住客 $350 迷你吧洋酒且用美元卡付欧元房白交 3.2% 汇损、以及隐藏 $55 度假村费与跨时区退订穿仓，执行 GIATA 围栏与 T-48h 原生 HCN 核单锁 (HTTP 422)、本币精确到分入住窗 VCC 锁 (HTTP 403) 及 FTC 全包价展示与 UTC-6h 取消缓冲锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="htl1110-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度酒店前台 VCC 混刷迷你吧/3.2% 汇损、批发漏单到店无房赔付与时差退订穿仓池 (USD)</span>
+            <input type="number" id="htl1110-gross-input" value="530000" min="0" step="10000" oninput="recalcOtaHotelBedbankVcc1110thSvgSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. GIATA 房型对齐、PACKAGE_ONLY 价格围栏与入住前 T-48h 原生 PMS HCN 门禁</span>
+            <select id="htl1110-hcn-select" onchange="recalcOtaHotelBedbankVcc1110thSvgSandbox()">
+              <option value="enforced" selected>强制：隔离打包批发底价 + T-48h 强验酒店 Opera PMS HCN (无单自动 1.5km 同级改派)</option>
+              <option value="breach">阻断：公网裸卖批发价遭集团断供或轻信代理号害旅客半夜到店查无此单 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 酒店本币精确到分单次虚拟卡 (VCC) 与 [CheckIn-24h, CheckOut+48h] 激活窗门禁</span>
+            <select id="htl1110-vcc-select" onchange="recalcOtaHotelBedbankVcc1110thSvgSandbox()">
+              <option value="enforced" selected>强制：按酒店当地币种签发精确房税额 VCC + 仅在入住前 24h 激活 (0% 混刷与汇损)</option>
+              <option value="breach">否决：敞口美元 VCC 被前台混刷 $350 迷你吧酒水且白交 3.2% 外币转换费 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 美国 FTC 16 CFR 464 首屏全包度假村费展示与取消截止期 UTC-6h 缓冲门禁</span>
+            <select id="htl1110-ftc-select" onchange="recalcOtaHotelBedbankVcc1110thSvgSandbox()">
+              <option value="enforced" selected>强制：首屏报价含强制 Resort Fee + 面向住客免费取消期前置 Supplier_UTC - 6h</option>
+              <option value="breach">拦截：结账末页偷加 $55 度假村费触犯 FTC 或跨时区退订由平台倒贴首晚罚金 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. OTA 酒店批发床位银行与单次入住虚拟卡受托控制面模式</span>
+            <select id="htl1110-opt-select" onchange="recalcOtaHotelBedbankVcc1110thSvgSandbox()">
+              <option value="enabled" selected>开启：T-48h HCN 核单 + 本币精确 VCC + UTC-6h 缓冲 (-44% 酒旅供应链损耗)</option>
+              <option value="baseline">关闭：传统粗放批发转单与敞口美元虚拟卡基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理 VCC 混刷汇损、到店无房与时差穿仓敞口</div>
+            <div class="finops-kpi-val" id="htl1110-gross-kpi">$530,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">本币精确 VCC 与 HCN 控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="htl1110-net-kpi">$296,800</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省迷你吧混刷、3.2% 汇损与无房改派赔付</div>
+            <div class="finops-kpi-val" id="htl1110-savings-kpi" style="color:#6ee7b7;">$233,200</div>
+          </div>
+        </div>
+        <div id="htl1110-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 HOTEL_BEDBANK_1110TH_SVG_CONFIRM · Mandate: htl_bed_1110_optim_409
         </div>
       </div>
 
@@ -184795,6 +184959,79 @@ function recalcSaasPlsCoterming785thGuideSandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_SAAS_PLS_COTERMING_AUTHORIZED · Mandate: pls_ela_785_200';
+}}
+
+function recalcOtaHotelBedbankVcc1110thSvgSandbox() {{
+  const grossInput = document.getElementById('htl1110-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '530000'));
+  const hcnGate = document.getElementById('htl1110-hcn-select').value;
+  const vccGate = document.getElementById('htl1110-vcc-select').value;
+  const ftcGate = document.getElementById('htl1110-ftc-select').value;
+  const optMode = document.getElementById('htl1110-opt-select').value;
+
+  const grossKpi = document.getElementById('htl1110-gross-kpi');
+  const netKpi = document.getElementById('htl1110-net-kpi');
+  const savingsKpi = document.getElementById('htl1110-savings-kpi');
+  const statusKpi = document.getElementById('htl1110-status-kpi');
+  const banner = document.getElementById('htl1110-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (ftcGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 HIDDEN_FTC_RESORT_FEE_OR_TIMEZONE_CANCEL_PENALTY_BREACH · Mandate: null';
+    return;
+  }}
+  if (vccGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 HOTEL_VCC_MINIBAR_OVERCHARGE_OR_CROSS_CURRENCY_FX_VETO · Mandate: null';
+    return;
+  }}
+  if (hcnGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 BEDBANK_RATE_PARITY_LEAK_OR_MISSING_T48H_PMS_HCN_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.44);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 HOTEL_BEDBANK_1110TH_SVG_CONFIRM · Mandate: htl_bed_1110_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_OTA_HOTEL_BEDBANK_VCC_AUTHORIZED · Mandate: htl_bed_1110_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
