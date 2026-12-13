@@ -53842,6 +53842,77 @@ class WebIQCommerceScenariosTest(unittest.TestCase):
             html_zh,
         )
 
+    def test_saas_pls_coterming_785th_guide_selection(self) -> None:
+        from lab.webiq_commerce_demo import (
+            SaasPlsCoterming785thGuidePolicyInput,
+            evaluate_saas_pls_coterming_785th_guide_policy,
+            render_webiq_live_demo_html,
+            run_webiq_commerce_benchmark_suite,
+        )
+
+        base = evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput()
+        )
+        self.assertEqual(base["status_code"], 200)
+        self.assertEqual(
+            base["mandate_token"],
+            "pls_ela_785_200",
+        )
+
+        cut = evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput(
+                pls_uncancelled_self_serve_card_or_forfeited_prorata_veto=True
+            )
+        )
+        self.assertEqual(cut["status_code"], 422)
+        self.assertEqual(
+            cut["decision"],
+            "PLS_UNCANCELLED_SELF_SERVE_CARD_OR_FORFEITED_PRORATA_VETO",
+        )
+
+        cot = evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput(
+                unaligned_coterm_date_or_sdr_spam_collision_veto=True
+            )
+        )
+        self.assertEqual(cot["status_code"], 403)
+        self.assertEqual(
+            cot["decision"],
+            "UNALIGNED_COTERM_DATE_OR_SDR_SPAM_COLLISION_VETO",
+        )
+
+        tru = evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput(
+                accidental_guest_seat_bill_or_plg_commission_double_count_breach=True
+            )
+        )
+        self.assertEqual(tru["status_code"], 451)
+        self.assertEqual(
+            tru["decision"],
+            "ACCIDENTAL_GUEST_SEAT_BILL_OR_PLG_COMMISSION_DOUBLE_COUNT_BREACH",
+        )
+
+        optim = evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput(
+                quarterly_dual_billing_guest_seat_and_commission_pool_usd=490000.0,
+                saas_pls_coterming_785th_guide_ready=True,
+            )
+        )
+        self.assertEqual(optim["status_code"], 409)
+        self.assertAlmostEqual(optim["quarterly_savings_usd"], 210700.0)
+        self.assertAlmostEqual(optim["net_Execution_cost_usd"], 279300.0)
+
+        suite = run_webiq_commerce_benchmark_suite()
+        self.assertIn(
+            "saas_pls_coterming_785th_guide_guard",
+            suite,
+        )
+        html_zh = render_webiq_live_demo_html(suite, lang="zh")
+        self.assertIn(
+            "saas-pls-coterming-785th-guide-sandbox",
+            html_zh,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -61176,6 +61176,82 @@ def evaluate_headless_browser_checkout_r665_policy(
 
 
 @dataclass(frozen=True)
+class SaasPlsCoterming785thGuidePolicyInput:
+    quarterly_dual_billing_guest_seat_and_commission_pool_usd: float = 490000.0
+    pls_uncancelled_self_serve_card_or_forfeited_prorata_veto: bool = False
+    unaligned_coterm_date_or_sdr_spam_collision_veto: bool = False
+    accidental_guest_seat_bill_or_plg_commission_double_count_breach: bool = False
+    saas_pls_coterming_785th_guide_ready: bool = False
+
+
+def evaluate_saas_pls_coterming_785th_guide_policy(
+    policy_input: SaasPlsCoterming785thGuidePolicyInput,
+) -> dict[str, Any]:
+    gross_pool = max(
+        0.0,
+        float(
+            policy_input.quarterly_dual_billing_guest_seat_and_commission_pool_usd
+        ),
+    )
+    if policy_input.accidental_guest_seat_bill_or_plg_commission_double_count_breach:
+        return {
+            "status_code": 451,
+            "decision": "ACCIDENTAL_GUEST_SEAT_BILL_OR_PLG_COMMISSION_DOUBLE_COUNT_BREACH",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.unaligned_coterm_date_or_sdr_spam_collision_veto:
+        return {
+            "status_code": 403,
+            "decision": "UNALIGNED_COTERM_DATE_OR_SDR_SPAM_COLLISION_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.pls_uncancelled_self_serve_card_or_forfeited_prorata_veto:
+        return {
+            "status_code": 422,
+            "decision": "PLS_UNCANCELLED_SELF_SERVE_CARD_OR_FORFEITED_PRORATA_VETO",
+            "mandate_token": None,
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": round(gross_pool, 2),
+            "quarterly_savings_usd": 0.0,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    if policy_input.saas_pls_coterming_785th_guide_ready:
+        savings = round(gross_pool * 0.43, 2)
+        net_cost = round(gross_pool - savings, 2)
+        return {
+            "status_code": 409,
+            "decision": "SAAS_PLS_785TH_GUIDE_CONFIRM",
+            "mandate_token": "pls_ela_785_optim_409",
+            "gross_quarterly_pool_usd": round(gross_pool, 2),
+            "net_Execution_cost_usd": net_cost,
+            "quarterly_savings_usd": savings,
+            "provenance": "synthetic",
+            "independently_reproduced": False,
+        }
+    return {
+        "status_code": 200,
+        "decision": "VERIFIED_SAAS_PLS_COTERMING_AUTHORIZED",
+        "mandate_token": "pls_ela_785_200",
+        "gross_quarterly_pool_usd": round(gross_pool, 2),
+        "net_Execution_cost_usd": round(gross_pool, 2),
+        "quarterly_savings_usd": 0.0,
+        "provenance": "synthetic",
+        "independently_reproduced": False,
+    }
+
+
+@dataclass(frozen=True)
 class ServiceBooking690thGuidePolicyInput:
     quarterly_noshow_idle_chair_equipment_clash_and_double_dip_pool_usd: float = 460000.0
     expired_7d_preauth_on_future_booking_without_cit_setupintent: bool = False
@@ -88990,6 +89066,32 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         ),
     }
 
+    saas_pls_coterming_785th_guide_guard = {
+        "authorized_200": evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput()
+        ),
+        "cutover_or_prorata_422": evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput(
+                pls_uncancelled_self_serve_card_or_forfeited_prorata_veto=True
+            )
+        ),
+        "coterm_or_sdr_403": evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput(
+                unaligned_coterm_date_or_sdr_spam_collision_veto=True
+            )
+        ),
+        "trueup_or_arr_451": evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput(
+                accidental_guest_seat_bill_or_plg_commission_double_count_breach=True
+            )
+        ),
+        "saas_pls_coterming_785th_guide_409": evaluate_saas_pls_coterming_785th_guide_policy(
+            SaasPlsCoterming785thGuidePolicyInput(
+                saas_pls_coterming_785th_guide_ready=True
+            )
+        ),
+    }
+
     return {
         "benchmark_id": "agentic-commerce-webiq-grounding-demo-bench",
         "benchmark_version": DEMO_VERSION,
@@ -89784,6 +89886,7 @@ def run_webiq_commerce_benchmark_suite() -> dict[str, Any]:
         "b2b_supply_chain_finance_1660th_test_guard": b2b_supply_chain_finance_1660th_test_guard,
         "global_sales_tax_vat_100th_p6_guard": global_sales_tax_vat_100th_p6_guard,
         "headless_browser_checkout_r665_guard": headless_browser_checkout_r665_guard,
+        "saas_pls_coterming_785th_guide_guard": saas_pls_coterming_785th_guide_guard,
         "scenarios": scenarios,
         "perturbation_checks": [
             {
@@ -131739,6 +131842,67 @@ def render_webiq_live_demo_html(
         </div>
         <div id="gui665-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
           HTTP 409 HEADLESS_GUI_R665_CONFIRM · Mandate: gui_chk_r665_optim_409
+        </div>
+      </div>
+
+      <div class="finops-box" id="saas-pls-coterming-785th-guide-sandbox" style="margin-top:12px;border-color:#10b981;">
+        <div class="finops-hdr">
+          <div>
+            <div class="finops-title">🏆 全库第 785 篇双语决策指南重大里程碑：B2B SaaS 产品驱动销售 (PLS)、秒级共期折算 (Co-Terming) 与自助升企业年框 (ELA) 原子切流沙盒 (Pocus+Salesforce vs. HubSpot+Stripe vs. Gainsight+Zuora vs. Amplitude+Chargebee)</div>
+            <div class="finops-sub">针对采购部签完 $150k 企业年框后 15 个研发小组的个人信用卡仍被自动扣款、年中增购生成 12 张碎片到期日、以及员工误拉外部访客秒扣全年席位费，执行自助升 ELA 原子停卡与预付余额冲抵锁 (HTTP 422)、秒级共期对齐与 DUNS 唯一 Owner 锁 (HTTP 403) 及 14天 True-Up 席位审核窗与 Net-New ARR 提成剥离锁 (HTTP 451)</div>
+          </div>
+          <span class="finops-badge" id="pls785-status-kpi" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">HTTP 409</span>
+        </div>
+        <div class="finops-ctrl-grid">
+          <label class="finops-ctrl">
+            <span>季度对公+信用卡双重扣款退费、误邀访客席位争议与存量流水重发销售提成损耗池 (USD)</span>
+            <input type="number" id="pls785-gross-input" value="490000" min="0" step="10000" oninput="recalcSaasPlsCoterming785thGuideSandbox()" />
+          </label>
+          <label class="finops-ctrl">
+            <span>1. 自助刷卡升企业年框 (Self-Serve-to-ELA) 原子停卡与预付净值冲抵门禁</span>
+            <select id="pls785-cut-select" onchange="recalcSaasPlsCoterming785thGuideSandbox()">
+              <option value="enforced" selected>强制：同一事务终止全部部门信用卡订阅 + 剩余未用预付额 100% 冲抵首张对公发票</option>
+              <option value="breach">阻断：签完 ELA 后继续扣员工信用卡或吞没存量自助年费剩余预付余额 (HTTP 422)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>2. 中途增购秒级共期折算 (Exact-Second Co-Terming) 与 DUNS 唯一 Owner 门禁</span>
+            <select id="pls785-cot-select" onchange="recalcSaasPlsCoterming785thGuideSandbox()">
+              <option value="enforced" selected>强制：中途增购按秒对齐 Master_End_Date + 法人树级归集锁定唯一跟进销售</option>
+              <option value="breach">否决：每次加人新建独立 12个月周期导致到期日碎片化或 5 个 SDR 撞单骚扰 (HTTP 403)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>3. 14天 True-Up 管理员席位审核宽限窗与 Net-New Expansion ARR 提成剥离门禁</span>
+            <select id="pls785-tru-select" onchange="recalcSaasPlsCoterming785thGuideSandbox()">
+              <option value="enforced" selected>强制：14天内管理员移除误邀访客 $0 扣费 + 扣除存量自助基线后仅按净增 ARR 发提成</option>
+              <option value="breach">拦截：误邀外部访客 10分钟即硬扣全年席位费或把存量自助流水当新签发提成 (HTTP 451)</option>
+            </select>
+          </label>
+          <label class="finops-ctrl">
+            <span>4. B2B SaaS 产品驱动销售 (PLS) 与企业共期受托控制面模式</span>
+            <select id="pls785-opt-select" onchange="recalcSaasPlsCoterming785thGuideSandbox()">
+              <option value="enabled" selected>开启：原子切流停卡 + 秒级共期折算 + 14d True-Up (-43% 计费纠纷与提成漏损)</option>
+              <option value="baseline">关闭：传统割裂双轨计费与即刻硬扣基线 (HTTP 200)</option>
+            </select>
+          </label>
+        </div>
+        <div class="finops-kpi-grid">
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">未治理双轨重扣、误邀争议与佣金重发敞口</div>
+            <div class="finops-kpi-val" id="pls785-gross-kpi">$490,000</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">PLS 原子切流与共期控制面介入后净成本</div>
+            <div class="finops-kpi-val" id="pls785-net-kpi">$279,300</div>
+          </div>
+          <div class="finops-kpi">
+            <div class="finops-kpi-label">季度净省双扣退款、席位争议与虚发销售佣金</div>
+            <div class="finops-kpi-val" id="pls785-savings-kpi" style="color:#6ee7b7;">$210,700</div>
+          </div>
+        </div>
+        <div id="pls785-decision-banner" style="margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;font-family:monospace;font-size:0.8rem;">
+          HTTP 409 SAAS_PLS_785TH_GUIDE_CONFIRM · Mandate: pls_ela_785_optim_409
         </div>
       </div>
 
@@ -184558,6 +184722,79 @@ function recalcHeadlessBrowserCheckoutR665Sandbox() {{
   banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
   banner.style.color = '#bfdbfe';
   banner.textContent = 'HTTP 200 VERIFIED_HEADLESS_GUI_CHECKOUT_AUTHORIZED · Mandate: gui_chk_r665_200';
+}}
+
+function recalcSaasPlsCoterming785thGuideSandbox() {{
+  const grossInput = document.getElementById('pls785-gross-input');
+  if (!grossInput) return;
+  const gross = Math.max(0, parseFloat(grossInput.value || '490000'));
+  const cutGate = document.getElementById('pls785-cut-select').value;
+  const cotGate = document.getElementById('pls785-cot-select').value;
+  const truGate = document.getElementById('pls785-tru-select').value;
+  const optMode = document.getElementById('pls785-opt-select').value;
+
+  const grossKpi = document.getElementById('pls785-gross-kpi');
+  const netKpi = document.getElementById('pls785-net-kpi');
+  const savingsKpi = document.getElementById('pls785-savings-kpi');
+  const statusKpi = document.getElementById('pls785-status-kpi');
+  const banner = document.getElementById('pls785-decision-banner');
+
+  grossKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+
+  if (truGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 451';
+    statusKpi.style.color = '#f472b6';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(236, 72, 153, 0.16)';
+    banner.style.borderColor = 'rgba(236, 72, 153, 0.45)';
+    banner.style.color = '#fbcfe8';
+    banner.textContent = 'HTTP 451 ACCIDENTAL_GUEST_SEAT_BILL_OR_PLG_COMMISSION_DOUBLE_COUNT_BREACH · Mandate: null';
+    return;
+  }}
+  if (cotGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 403';
+    statusKpi.style.color = '#f87171';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(239, 68, 68, 0.16)';
+    banner.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+    banner.style.color = '#fecaca';
+    banner.textContent = 'HTTP 403 UNALIGNED_COTERM_DATE_OR_SDR_SPAM_COLLISION_VETO · Mandate: null';
+    return;
+  }}
+  if (cutGate === 'breach') {{
+    statusKpi.textContent = 'HTTP 422';
+    statusKpi.style.color = '#fbbf24';
+    netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+    savingsKpi.textContent = '$0';
+    banner.style.background = 'rgba(245, 158, 11, 0.16)';
+    banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    banner.style.color = '#fde68a';
+    banner.textContent = 'HTTP 422 PLS_UNCANCELLED_SELF_SERVE_CARD_OR_FORFEITED_PRORATA_VETO · Mandate: null';
+    return;
+  }}
+  if (optMode === 'enabled') {{
+    const savings = Math.round(gross * 0.43);
+    const net = Math.round(gross - savings);
+    statusKpi.textContent = 'HTTP 409';
+    statusKpi.style.color = '#6ee7b7';
+    netKpi.textContent = '$' + net.toLocaleString('en-US');
+    savingsKpi.textContent = '$' + savings.toLocaleString('en-US');
+    banner.style.background = 'rgba(16, 185, 129, 0.14)';
+    banner.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+    banner.style.color = '#a7f3d0';
+    banner.textContent = 'HTTP 409 SAAS_PLS_785TH_GUIDE_CONFIRM · Mandate: pls_ela_785_optim_409';
+    return;
+  }}
+  statusKpi.textContent = 'HTTP 200';
+  statusKpi.style.color = '#93c5fd';
+  netKpi.textContent = '$' + Math.round(gross).toLocaleString('en-US');
+  savingsKpi.textContent = '$0';
+  banner.style.background = 'rgba(59, 130, 246, 0.14)';
+  banner.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+  banner.style.color = '#bfdbfe';
+  banner.textContent = 'HTTP 200 VERIFIED_SAAS_PLS_COTERMING_AUTHORIZED · Mandate: pls_ela_785_200';
 }}
 
 function recalcSocialCreatorAffiliate725thGuideSandbox() {{
