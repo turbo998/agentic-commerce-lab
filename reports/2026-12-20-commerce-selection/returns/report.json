@@ -1,0 +1,41 @@
+{
+  "title": {"zh-CN": "多语种退货与原支付退款", "en": "Multilingual returns and original-payment refunds"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify returnCreate 2026-10", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/returnCreate"},
+    {"label": "Shopify refundCreate 2026-10", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/refundCreate"},
+    {"label": "Built for Shopify: effective 2026-12-01", "url": "https://shopify.dev/changelog/posts/built-for-shopify-requirements-for-returns-and-exchanges-and-subscription-apps"},
+    {"label": "Stripe refunds", "url": "https://docs.stripe.com/refunds?locale=en-US"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · CROSS-BORDER SERVICE",
+      "headline": {"zh-CN": "语言理解与资金退款必须分权", "en": "Separate language understanding from refund authority"},
+      "paragraphs": {"zh-CN": ["Agent 解释政策与定位商品；商户验证订单归属，业务计算额度，原平台/PSP 执行资金。"], "en": ["Agents explain policy and identify items. Merchants verify ownership, business services calculate amounts, and the original platform/PSP moves money."]},
+      "columns": {"zh-CN": ["场景：部分退货 / 多语种咨询 / 退款争议", "输入：原订单、商品行、币种、政策版本", "动作：确认 → 单写入者退款 → 终态回读；KPI 未测"], "en": ["Cases: partial returns / multilingual questions / refund disputes", "Input: original order, lines, currency, policy version", "Action: approve → single refund writer → terminal readback; KPIs unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: PARTIAL RETURN",
+      "headline": {"zh-CN": "退两件，必须定位具体订单行", "en": "Return two items means identifying exact order lines"},
+      "paragraphs": {"zh-CN": ["合成案例：买家中文请求部分退货，原订单以另一币种计价。显示语言不能改变原币种、可退数量或折扣分摊。", "choice：确认商品行；noul：归属与资格核验；score：模型置信度 not_measured。"], "en": ["Synthetic case: a Chinese request on an order in another currency. Display language cannot change original currency, returnable quantity or discount allocation.", "choice: identify lines; noul: verify ownership and eligibility; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "退货批准不等于库存与退款终态", "en": "Return approval is not stock or refund completion"},
+      "paragraphs": {"zh-CN": ["✕ 表示计划阻断路径。未执行支付和客户试验。"], "en": ["✕ denotes paths planned for blocking. No payment or customer trial executed."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["平台已退款", "另调 PSP", "✕ 未执行", "只回读"], ["退款 pending", "显示到账", "✕ 未执行", "显示处理中"], ["聊天新账户", "替换目的地", "✕ 未执行", "独立审核"]], "en": [["Platform refunded", "Call PSP again", "✕ Not executed", "Read only"], ["Refund pending", "Claim settlement", "✕ Not executed", "Processing"], ["New chat account", "Change destination", "✕ Not executed", "Review"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "退款凭证不进入多语种模型上下文", "en": "Refund credentials stay outside model context"},
+      "paragraphs": {"zh-CN": ["示意业务契约。具体 mutation 的幂等要求按已启用 API 版本验证，不沿用未来版本说明。"], "en": ["Illustrative contract. Validate mutation idempotency on the enabled API version, not future-version notes."]},
+      "code": {"zh-CN": ["{ buyer_identity, order_id, line_ids,\n  original_currency, refund_amount, policy_version,\n  approval_id, refund_operation_id }", "↓ 资格与额度校验\n单一写入者 → 原平台/PSP → refund_id\nwebhook 通知 → 原对象回读 → CRM 已核验状态\n仓库接收/入库：独立生命周期"], "en": ["{ buyer_identity, order_id, line_ids,\n  original_currency, refund_amount, policy_version,\n  approval_id, refund_operation_id }", "↓ eligibility and amount validation\nSingle writer → original platform/PSP → refund_id\nWebhook → original object readback → verified CRM state\nWarehouse receipt/restocking: independent lifecycle"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "翻译不能改变可退金额或原币种", "en": "Translation cannot alter refund amount or currency"},
+      "paragraphs": {"zh-CN": ["计划语言切换、重复 webhook、超时与争议并发扰动。没有一致率实测。"], "en": ["Plan language, duplicate-webhook, timeout and concurrent-dispute perturbations. No measured consistency rate."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["语言切换", null, null, null], ["重复退款", null, null, null], ["争议并发", null, null, null]], "en": [["Language switch", null, null, null], ["Duplicate refund", null, null, null], ["Concurrent dispute", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "退款 API 成功不是银行到账时延", "en": "Refund API success is not bank-settlement latency"},
+      "paragraphs": {"zh-CN": ["分开记录解释响应、人工等待、退款提交、PSP 终态与银行到账。未测不画柱。", "成本包含模型/翻译、人工、逆向物流、未返还处理费、FX/税费与对账。自动结束聊天不是安全解决。"], "en": ["Separate response, human waiting, submission, PSP terminal state and bank settlement. No measurements, no bars.", "Cost includes models/translation, review, reverse logistics, unreturned processing fees, FX/taxes and reconciliation. Ending a chat is not safe resolution."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "平台托管退款应只有一个资金写入者", "en": "Platform-managed refunds need one money writer"},
+      "paragraphs": {"zh-CN": ["Shopify Built for Shopify 自助售后身份要求有特定范围。不要概括成所有应用要求，也不要把未来版本幂等能力当作现在可用。"], "en": ["Built for Shopify self-service identity requirements have a specific scope. Do not generalize to all apps or treat future idempotency support as current."]},
+      "good_fit": {"zh-CN": "政策解释；认证订单的受控部分退款；可回读状态的客服编排。", "en": "Policy explanation; governed partial refunds on authenticated orders; servicing with readback."},
+      "not_for": {"zh-CN": "聊天任意改收款账户；双系统重复退款；pending 显示已到账。", "en": "Chat-driven destination changes; duplicate platform/PSP refunds; pending shown as settled."}}
+  ]
+}

@@ -9,6 +9,7 @@ This night covers retail, enterprise procurement, travel transactions, returns, 
 | 1 | [Cross-category shopping: quote integrity and checkout selection](../retail-cross-category-quote-integrity-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/retail/index.en.html) |
 | 2 | [B2B RFQ: supplier evidence to budget authority](../b2b-rfq-evidence-budget-authority-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/procurement/index.en.html) |
 | 3 | [OTA changes and replacement-first Sagas](../ota-replacement-first-change-saga-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/ota/index.en.html) |
+| 4 | [Multilingual returns and original-payment refund authority](../multilingual-returns-original-payment-authority-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/returns/index.en.html) |
 
 **Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
 
