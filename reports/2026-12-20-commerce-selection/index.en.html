@@ -6,7 +6,7 @@
 <meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'">
 <title>Commercial agents: selection and transaction authority</title>
 <style>
-body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Calibri,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}.topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:24px;margin:20px 0}a{color:#1D4ED8}.tag{font:14px Consolas,monospace;color:#334155}h2{font-size:24px}
+body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Calibri,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}.topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:24px;margin:20px 0}a{color:#1D4ED8}.tag{font:14px Consolas,monospace;color:#334155}h2{font-size:24px}.filters{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:16px}.filters label{display:inline-block;margin:8px 16px 8px 4px}.filters legend{font-weight:700}.filters input:focus-visible+label{outline:2px solid #1D4ED8;outline-offset:4px}.filter-fallback{display:none}main:has(#filter-commerce:checked) .topic:not([data-category='commerce']){display:none}main:has(#filter-enterprise:checked) .topic:not([data-category='enterprise']){display:none}main:has(#filter-payments:checked) .topic:not([data-category='payments']){display:none}main:has(#filter-saas:checked) .topic:not([data-category='saas']){display:none}main:has(#filter-grounding:checked) .topic:not([data-category='grounding']){display:none}main:has(#filter-platform:checked) .topic:not([data-category='platform']){display:none}@supports not selector(:has(*)){.filters{display:none}.filter-fallback{display:block}}
 </style>
 </head>
 <body>
@@ -14,61 +14,62 @@ body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Ca
 <h1>Commercial agents: selection and transaction authority</h1>
 <p>2026-12-20 BJT · <a href='index.html'>中文 / English</a> · <a href='../../docs/research/2026-12-20-commercial-agent-selection-index.en.md'>FAQ catalog / 双语目录</a></p>
 <aside><strong>Evidence / 证据口径</strong><p>Cases are synthetic; commercial KPIs are not_measured. These are not model benchmarks. Distinguish official prices, synthetic budgets and actual bills.</p></aside>
-<article class='topic' data-round='1'>
+<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>All (10)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>Retail / travel / returns (4)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>Enterprise / procurement (2)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>Payments / finance (1)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS lifecycle (1)</label><input type='radio' name='topic-category' id='filter-grounding'><label for='filter-grounding'>Commercial grounding (1)</label><input type='radio' name='topic-category' id='filter-platform'><label for='filter-platform'>Platform / production access (1)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
+<article class='topic' data-round='1' data-category='commerce'>
 <span class='tag'>ROUND 1 · RETAIL</span>
 <h2>Approve a transaction only after the bundle qualifies</h2>
 <p>Avoid stockouts, incompatible variants and total drift, not merely a faster claim of order success. This is an architecture study, not a model evaluation.</p>
 <a href='retail/index.en.html'>Read seven cards</a> · <a href='../../docs/retail-cross-category-quote-integrity-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='2'>
+<article class='topic' data-round='2' data-category='enterprise'>
 <span class='tag'>ROUND 2 · PROCUREMENT</span>
 <h2>The lowest quote is not purchase approval</h2>
 <p>Separate enterprise approval, budget reservation and payment execution. ERP remains purchasing authority; agents supply traceable evidence.</p>
 <a href='procurement/index.en.html'>Read seven cards</a> · <a href='../../docs/b2b-rfq-evidence-budget-authority-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='3'>
+<article class='topic' data-round='3' data-category='commerce'>
 <span class='tag'>ROUND 3 · OTA</span>
 <h2>A cheaper fare is not safe rebooking authority</h2>
 <p>Prefer supplier-native changes. Independent rebooking requires permissive policy, fare rules and funding.</p>
 <a href='ota/index.en.html'>Read seven cards</a> · <a href='../../docs/ota-replacement-first-change-saga-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='4'>
+<article class='topic' data-round='4' data-category='commerce'>
 <span class='tag'>ROUND 4 · RETURNS</span>
 <h2>Separate language understanding from refund authority</h2>
 <p>Agents explain policy and identify items. Merchants verify ownership, business services calculate amounts, and the original platform/PSP moves money.</p>
 <a href='returns/index.en.html'>Read seven cards</a> · <a href='../../docs/multilingual-returns-original-payment-authority-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='5'>
+<article class='topic' data-round='5' data-category='saas'>
 <span class='tag'>ROUND 5 · RETENTION</span>
 <h2>Viewing an offer is not renewal consent</h2>
 <p>Agents explain approved offers; customers accept explicitly; billing and entitlement services verify outcomes. Preserve cancellation.</p>
 <a href='retention/index.en.html'>Read seven cards</a> · <a href='../../docs/saas-retention-renewal-authority-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='6'>
+<article class='topic' data-round='6' data-category='grounding'>
 <span class='tag'>ROUND 6 · GROUNDING</span>
 <h2>Choose the output contract before comparing unit prices</h2>
 <p>Discovery, extraction, synthesis and final transaction checks are different workloads. Search never replaces an executable merchant quote.</p>
 <a href='grounding/index.en.html'>Read seven cards</a> · <a href='../../docs/commerce-grounding-freshness-cost-contract-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='7'>
+<article class='topic' data-round='7' data-category='platform'>
 <span class='tag'>ROUND 7 · LAUNCH</span>
 <h2>A discoverable tool is not production transaction authority</h2>
 <p>Independently verify identity, downstream authority, merchant support, buyer approval, program eligibility and money receipts. Unknown gates never auto-pass.</p>
 <a href='launch/index.en.html'>Read seven cards</a> · <a href='../../docs/commercial-agent-production-enrollment-release-gates-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='8'>
+<article class='topic' data-round='8' data-category='enterprise'>
 <span class='tag'>ROUND 8 · QUOTE-ORDER</span>
 <h2>A CRM win is not an ERP order or collection</h2>
 <p>Customers accept complete terms. Quote conversion verifies price authority, entity, currency, tax, fulfillment and payment terms.</p>
 <a href='quote-order/index.en.html'>Read seven cards</a> · <a href='../../docs/enterprise-approved-quote-to-order-saga-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='9'>
+<article class='topic' data-round='9' data-category='commerce'>
 <span class='tag'>ROUND 9 · INVENTORY</span>
 <h2>Goods and funds holds are not a completed order</h2>
 <p>Separate inventory, authorization, order and fulfillment. Prefer native checkout; verify interfaces before a custom dual hold.</p>
 <a href='inventory/index.en.html'>Read seven cards</a> · <a href='../../docs/retail-inventory-payment-hold-contract-selection-faq.en.md'>Read the FAQ</a>
 </article>
-<article class='topic' data-round='10'>
+<article class='topic' data-round='10' data-category='payments'>
 <span class='tag'>ROUND 10 · MOR</span>
 <h2>Lemon Squeezy processing ends March 31, 2027</h2>
 <p>The official guide sets a migration deadline. New projects compare eligible MP, Paddle or alternatives, not legacy rates as long-term choices.</p>

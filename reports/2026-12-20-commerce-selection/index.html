@@ -6,7 +6,7 @@
 <meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'">
 <title>商业智能体：选型与交易授权工作台</title>
 <style>
-body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Calibri,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}.topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:24px;margin:20px 0}a{color:#1D4ED8}.tag{font:14px Consolas,monospace;color:#334155}h2{font-size:24px}
+body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Calibri,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}.topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:24px;margin:20px 0}a{color:#1D4ED8}.tag{font:14px Consolas,monospace;color:#334155}h2{font-size:24px}.filters{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:16px}.filters label{display:inline-block;margin:8px 16px 8px 4px}.filters legend{font-weight:700}.filters input:focus-visible+label{outline:2px solid #1D4ED8;outline-offset:4px}.filter-fallback{display:none}main:has(#filter-commerce:checked) .topic:not([data-category='commerce']){display:none}main:has(#filter-enterprise:checked) .topic:not([data-category='enterprise']){display:none}main:has(#filter-payments:checked) .topic:not([data-category='payments']){display:none}main:has(#filter-saas:checked) .topic:not([data-category='saas']){display:none}main:has(#filter-grounding:checked) .topic:not([data-category='grounding']){display:none}main:has(#filter-platform:checked) .topic:not([data-category='platform']){display:none}@supports not selector(:has(*)){.filters{display:none}.filter-fallback{display:block}}
 </style>
 </head>
 <body>
@@ -14,61 +14,62 @@ body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Ca
 <h1>商业智能体：选型与交易授权工作台</h1>
 <p>2026-12-20 BJT · <a href='index.en.html'>中文 / English</a> · <a href='../../docs/research/2026-12-20-commercial-agent-selection-index.md'>FAQ catalog / 双语目录</a></p>
 <aside><strong>Evidence / 证据口径</strong><p>案例为 synthetic；商业 KPI 为 not_measured。卡片不是模型 benchmark。官方价格、合成预算与真实账单必须区分。</p></aside>
-<article class='topic' data-round='1'>
+<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>全部 (10)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>零售 / 差旅 / 售后 (4)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>企业流程 / 采购 (2)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>支付 / 金融 (1)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS 生命周期 (1)</label><input type='radio' name='topic-category' id='filter-grounding'><label for='filter-grounding'>商业接地 (1)</label><input type='radio' name='topic-category' id='filter-platform'><label for='filter-platform'>平台 / 生产准入 (1)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
+<article class='topic' data-round='1' data-category='commerce'>
 <span class='tag'>ROUND 1 · RETAIL</span>
 <h2>搭配成立后，才进入交易授权</h2>
 <p>目标不是让 Agent 更快说“已下单”，而是避免缺货、规格不符和金额漂移。此报告为架构研究，不是模型评测。</p>
 <a href='retail/index.html'>阅读 7-Card</a> · <a href='../../docs/retail-cross-category-quote-integrity-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='2'>
+<article class='topic' data-round='2' data-category='enterprise'>
 <span class='tag'>ROUND 2 · PROCUREMENT</span>
 <h2>报价最低，不等于采购已批准</h2>
 <p>企业批准、预算预留和付款执行分层。ERP 保留采购权威；Agent 提供可追溯证据。</p>
 <a href='procurement/index.html'>阅读 7-Card</a> · <a href='../../docs/b2b-rfq-evidence-budget-authority-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='3'>
+<article class='topic' data-round='3' data-category='commerce'>
 <span class='tag'>ROUND 3 · OTA</span>
 <h2>低价发现，不等于可安全退旧买新</h2>
 <p>优先供应商原生改签。独立重订仅适用于政策、票规与资金条件允许的场景。</p>
 <a href='ota/index.html'>阅读 7-Card</a> · <a href='../../docs/ota-replacement-first-change-saga-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='4'>
+<article class='topic' data-round='4' data-category='commerce'>
 <span class='tag'>ROUND 4 · RETURNS</span>
 <h2>语言理解与资金退款必须分权</h2>
 <p>Agent 解释政策与定位商品；商户验证订单归属，业务计算额度，原平台/PSP 执行资金。</p>
 <a href='returns/index.html'>阅读 7-Card</a> · <a href='../../docs/multilingual-returns-original-payment-authority-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='5'>
+<article class='topic' data-round='5' data-category='saas'>
 <span class='tag'>ROUND 5 · RETENTION</span>
 <h2>查看优惠，不等于同意恢复续费</h2>
 <p>Agent 解释已批准方案；客户明确接受；Billing 与权益服务回读真实结果。保留原取消路径。</p>
 <a href='retention/index.html'>阅读 7-Card</a> · <a href='../../docs/saas-retention-renewal-authority-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='6'>
+<article class='topic' data-round='6' data-category='grounding'>
 <span class='tag'>ROUND 6 · GROUNDING</span>
 <h2>先选输出契约，再比每千次价格</h2>
 <p>搜索发现、内容提取、生成回答与最终交易校验是不同工作量。任何搜索工具都不替代商户实时可执行报价。</p>
 <a href='grounding/index.html'>阅读 7-Card</a> · <a href='../../docs/commerce-grounding-freshness-cost-contract-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='7'>
+<article class='topic' data-round='7' data-category='platform'>
 <span class='tag'>ROUND 7 · LAUNCH</span>
 <h2>工具可发现，不代表生产交易获准</h2>
 <p>独立验证身份、下游权限、商户能力、买方批准、支付计划资格和资金收据。任何一项未知都不自动放行。</p>
 <a href='launch/index.html'>阅读 7-Card</a> · <a href='../../docs/commercial-agent-production-enrollment-release-gates-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='8'>
+<article class='topic' data-round='8' data-category='enterprise'>
 <span class='tag'>ROUND 8 · QUOTE-ORDER</span>
 <h2>CRM 赢单不等于 ERP 订单与收款</h2>
 <p>客户接受完整商业报价。Agent 转单需验证价格权威、主体、币种、税费、交付与付款条件。</p>
 <a href='quote-order/index.html'>阅读 7-Card</a> · <a href='../../docs/enterprise-approved-quote-to-order-saga-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='9'>
+<article class='topic' data-round='9' data-category='commerce'>
 <span class='tag'>ROUND 9 · INVENTORY</span>
 <h2>锁商品与锁资金不是订单完成</h2>
 <p>库存、授权、订单与履约使用独立状态。原生 checkout 优先；自建双 Hold 先核验接口支持。</p>
 <a href='inventory/index.html'>阅读 7-Card</a> · <a href='../../docs/retail-inventory-payment-hold-contract-selection-faq.md'>阅读全文</a>
 </article>
-<article class='topic' data-round='10'>
+<article class='topic' data-round='10' data-category='payments'>
 <span class='tag'>ROUND 10 · MOR</span>
 <h2>Lemon Squeezy 停止交易期限为 2027-03-31</h2>
 <p>官方指南给出迁移期限。新项目比较合格 Managed Payments、Paddle 或其他方案，不把旧平台费率当长期选择。</p>

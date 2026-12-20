@@ -167,6 +167,15 @@ def render_workbench(
         raise ValueError("Workbench requires a supported language and YYYY-MM-DD shift date")
     if not topics:
         raise ValueError("Workbench requires at least one completed topic")
+    category_labels = {
+        "commerce": ("零售 / 差旅 / 售后", "Retail / travel / returns"),
+        "enterprise": ("企业流程 / 采购", "Enterprise / procurement"),
+        "payments": ("支付 / 金融", "Payments / finance"),
+        "saas": ("SaaS 生命周期", "SaaS lifecycle"),
+        "grounding": ("商业接地", "Commercial grounding"),
+        "platform": ("平台 / 生产准入", "Platform / production access"),
+    }
+    category_counts = {category: 0 for category in category_labels}
     keys = []
     articles = []
     for index, topic in enumerate(topics, 1):
@@ -178,6 +187,10 @@ def render_workbench(
         if key in keys:
             raise ValueError(f"Duplicate workbench topic key: {key}")
         keys.append(key)
+        category = topic["category"]
+        if not isinstance(category, str) or category not in category_labels:
+            raise ValueError("Workbench topics require a reviewed business category")
+        category_counts[category] += 1
         faq = _mapping(topic["faq"], "faq")[language]
         if not isinstance(faq, str) or not re.fullmatch(
             r"docs/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.en)?\.md", faq
@@ -187,7 +200,7 @@ def render_workbench(
         card_label = "阅读 7-Card" if language == "zh-CN" else "Read seven cards"
         faq_label = "阅读全文" if language == "zh-CN" else "Read the FAQ"
         articles.append(
-            f"<article class='topic' data-round='{index}'>\n"
+            f"<article class='topic' data-round='{index}' data-category='{category}'>\n"
             f"<span class='tag'>ROUND {index} · {key.upper()}</span>\n"
             f"<h2>{_localized(topic['headline'], language, 'headline')}</h2>\n"
             f"<p>{_localized(topic['summary'], language, 'summary')}</p>\n"
@@ -208,6 +221,26 @@ def render_workbench(
     peer = "index.en.html" if language == "zh-CN" else "index.html"
     suffix = "" if language == "zh-CN" else ".en"
     catalog = f"../../docs/research/{shift_date}-commercial-agent-selection-index{suffix}.md"
+    all_label = "全部" if language == "zh-CN" else "All"
+    filters = (
+        "<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend>"
+        "<input type='radio' name='topic-category' id='filter-all' checked>"
+        f"<label for='filter-all'>{all_label} ({len(topics)})</label>"
+    )
+    filter_css = ""
+    for category, labels in category_labels.items():
+        label = labels[0] if language == "zh-CN" else labels[1]
+        count = category_counts[category]
+        disabled = " disabled" if count == 0 else ""
+        filters += (
+            f"<input type='radio' name='topic-category' id='filter-{category}'{disabled}>"
+            f"<label for='filter-{category}'>{label} ({count})</label>"
+        )
+        filter_css += (
+            f"main:has(#filter-{category}:checked) .topic:not([data-category='{category}'])"
+            "{display:none}"
+        )
+    filters += "</fieldset>"
     return (
         f"<!doctype html>\n<html lang='{language}'>\n<head>\n<meta charset='utf-8'>\n"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>\n"
@@ -220,10 +253,19 @@ def render_workbench(
         ".topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;"
         "padding:24px;margin:20px 0}a{color:#1D4ED8}"
         ".tag{font:14px Consolas,monospace;color:#334155}h2{font-size:24px}"
+        ".filters{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:16px}"
+        ".filters label{display:inline-block;margin:8px 16px 8px 4px}.filters legend{font-weight:700}"
+        ".filters input:focus-visible+label{outline:2px solid #1D4ED8;outline-offset:4px}"
+        ".filter-fallback{display:none}"
+        + filter_css
+        + "@supports not selector(:has(*)){.filters{display:none}.filter-fallback{display:block}}"
         "\n</style>\n</head>\n<body>\n<main>\n"
         f"<h1>{title}</h1>\n<p>{shift_date} BJT · <a href='{peer}'>中文 / English</a> · "
         f"<a href='{catalog}'>FAQ catalog / 双语目录</a></p>\n"
         f"<aside><strong>Evidence / 证据口径</strong><p>{evidence}</p></aside>\n"
+        + filters
+        + "<p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 "
+        "This browser shows the complete catalog; filters are unavailable.</p>\n"
         + "".join(articles)
         + f"<aside><strong>Launch boundary / 上线边界</strong><p>{boundary}</p></aside>\n"
         "</main>\n</body>\n</html>\n"

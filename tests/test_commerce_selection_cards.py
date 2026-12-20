@@ -110,6 +110,7 @@ class CommerceSelectionCardsTests(unittest.TestCase):
     def test_workbench_has_balanced_unique_round_entries_in_both_languages(self):
         topics = [{
             "round": index, "key": key,
+            "category": "commerce" if key == "retail" else "enterprise",
             "headline": {"zh-CN": key, "en": key},
             "summary": {"zh-CN": "not_measured", "en": "not_measured"},
             "faq": {"zh-CN": f"docs/{key}-faq.md", "en": f"docs/{key}-faq.en.md"},
@@ -135,15 +136,30 @@ class CommerceSelectionCardsTests(unittest.TestCase):
                 self.assertEqual(reader.asides, 2)
 
     def test_workbench_rejects_duplicate_rounds_and_invalid_keys(self):
-        topic = {"round": 1, "key": "retail",
+        topic = {"round": 1, "key": "retail", "category": "commerce",
                  "headline": {"en": "Retail"}, "summary": {"en": "not_measured"},
                  "faq": {"en": "docs/retail-faq.en.md"}}
         for topics in [
             [], [topic, topic], [topic, dict(topic, round=2)],
             [dict(topic, key="../retail")],
+            [dict(topic, category="unreviewed")],
         ]:
             with self.subTest(topics=topics), self.assertRaises(ValueError):
                 render_workbench(topics, "en", shift_date="2026-12-20")
+
+    def test_native_filters_use_actual_topic_categories_without_scripts(self):
+        topic = {"round": 1, "key": "retail", "category": "commerce",
+                 "headline": {"en": "Retail"}, "summary": {"en": "not_measured"},
+                 "faq": {"en": "docs/retail-faq.en.md"}}
+        rendered = render_workbench([topic], "en", shift_date="2026-12-20")
+        self.assertIn("All (1)", rendered)
+        self.assertIn("Retail / travel / returns (1)", rendered)
+        self.assertIn("data-category='commerce'", rendered)
+        self.assertIn("main:has(#filter-commerce:checked)", rendered)
+        self.assertIn("id='filter-enterprise' disabled", rendered)
+        self.assertIn("<fieldset", rendered)
+        self.assertNotIn("<script", rendered)
+        self.assertIn("filters are unavailable", rendered)
 
 
 if __name__ == "__main__":
