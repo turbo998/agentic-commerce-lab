@@ -1,0 +1,42 @@
+{
+  "title": {"zh-CN": "商业消息同意、窗口与计费", "en": "Commercial message consent, windows and billing"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "cost_illustration": {"provenance": "official_list_price_plus_synthetic_tokens", "category": "Meta Business Agent", "delivered": true, "input_output_tokens": 20000, "usd_per_million_tokens": "2.00", "illustrative_usd": "0.04", "actual_billed_cost": null},
+  "sources": [
+    {"label": "Dynamics contact-point consent", "url": "https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/real-time-marketing-email-text-consent"},
+    {"label": "Twilio concepts and older fee descriptions", "url": "https://www.twilio.com/docs/whatsapp/key-concepts"},
+    {"label": "Meta current October 2026 pricing", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md/"},
+    {"label": "Salesforce consent sync: indexed", "url": "https://help.salesforce.com/s/articleView?id=005386642&language=en_US&type=1"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · COMMERCIAL MESSAGING",
+      "headline": {"zh-CN": "24h 窗口不是同意，也不是免费保证", "en": "A 24-hour window is neither consent nor a free-message guarantee"},
+      "paragraphs": {"zh-CN": ["渠道可发送、客户/公司许可与费用分开。模型拟稿不修改同意策略或模板分类。"], "en": ["Separate channel support, consent/company permission and cost. Drafting does not change consent or category policy."]},
+      "columns": {"zh-CN": ["场景：服务 / 挽留 / 营销 / 追踪", "输入：contact point、purpose/topic、窗口与类别", "动作：核验 → 有限发送 → delivered/账单回读；未测"], "en": ["Cases: service / retention / marketing / tracking", "Input: contact point, purpose/topic, window/category", "Action: verify → bounded send → delivered/bill readback; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: SAAS CUSTOMER",
+      "headline": {"zh-CN": "订阅已付款，不等于营销同意", "en": "A paid subscription is not marketing consent"},
+      "paragraphs": {"zh-CN": ["合成案例：客户询问服务，Agent 想追加促销。核验目的、当前同意与类别，不能按窗口默认免费或获准。", "choice：目的/类别；noul：许可核验；score：模型置信度 not_measured。"], "en": ["Synthetic: service question followed by a promotion. Check purpose, current consent/category; not default free or allowed.", "choice: purpose/category; noul: permission verified; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "Will send 是技术结果，不是法律批准", "en": "Will send is technical evaluation, not legal approval"},
+      "paragraphs": {"zh-CN": ["✕ 标记不成立的推论，未发送实际消息。"], "en": ["✕ marks invalid inference; no actual messages sent."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["窗口开放", "任意营销", "✕ 未执行", "同意/目的"], ["技术 Will send", "视为合法许可", "✕ 无依据", "政策审查"], ["第三方 AI", "套原生 token 费", "✕ 无依据", "类别/账单"]], "en": [["Open window", "Any marketing", "✕ Not executed", "Consent/purpose"], ["Will send", "Legal approval", "✕ Unsupported", "Policy review"], ["Third-party AI", "Native token fee", "✕ Unsupported", "Category/bill"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "发送前重新核验 contact point 与目的", "en": "Recheck contact point and purpose immediately before sending"},
+      "paragraphs": {"zh-CN": ["示意业务契约；平台时间记录、模板与同意是不同证据。"], "en": ["Illustrative contract; platform times, templates and consent are different evidence."]},
+      "code": {"zh-CN": ["{ contact_point_reference, purpose, topic,\n  consent_version, last_inbound, category,\n  messaging_account, template, send_budget }", "↓ 公司政策 + 渠道规则 + 当前同意\n窗口不替代许可或费用核验\n有限发送 → delivered 与账户/类别账单\n未知/失效 → 阻断或人工"], "en": ["{ contact_point_reference, purpose, topic,\n  consent_version, last_inbound, category,\n  messaging_account, template, send_budget }", "↓ policy + channel rules + current consent\nWindow does not replace permission/cost checks\nBounded send → delivered/account/category bill\nUnknown/invalid → block/human"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "旧免费描述不能覆盖当前账户计费", "en": "Old free-message descriptions do not override current billing"},
+      "paragraphs": {"zh-CN": ["当前 Meta 与部分 Twilio 概念页费用描述不同。按目标账户当前 rate card 核验，未知不记零。"], "en": ["Current Meta differs from some Twilio fee descriptions. Verify current account/rate cards; unknown is not zero."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["同意更新", null, null, null], ["窗口过期", null, null, null], ["类别/账户", null, null, null]], "en": [["Consent update", null, null, null], ["Window expiry", null, null, null], ["Category/account", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · OFFICIAL PRICE / SYNTHETIC TOKENS",
+      "headline": {"zh-CN": "原生 Meta Agent 的合成 20K tokens 为 $0.04", "en": "Synthetic 20K native Meta-agent tokens cost $0.04"},
+      "paragraphs": {"zh-CN": ["按官方 $2/M input+output tokens，仅用于已 delivered 的对应原生类别。不是实测用量、实际账单或所有 Bot 费率。", "真实时延未测，不画柱；第三方模型、BSP、CRM、治理与人工另计。"], "en": ["At official $2/M input+output tokens for the delivered native category only. Not observed usage, invoices or every bot's rate.", "No measured latency bars; separate third-party models, BSP, CRM, governance and review."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "同意策略属于业务控制面，不属于模型", "en": "Consent policy belongs to business control, not the model"},
+      "paragraphs": {"zh-CN": ["跨 CRM/营销/渠道同步需核验；产品默认设置不是法律建议，模板批准不是购买/退款权限。"], "en": ["Verify CRM/marketing/channel sync; defaults are not legal advice and templates do not grant purchase/refund authority."]},
+      "good_fit": {"zh-CN": "受控拟稿；明确同意与模板；可回读状态和费用的编排。", "en": "Governed drafting; known consent/templates; state/cost readback."},
+      "not_for": {"zh-CN": "绕过退订；按语言猜市场/同意；窗口开放默认零费用。", "en": "Opt-out bypass; language-based market/consent assumptions; open-window zero fees."}}
+  ]
+}
