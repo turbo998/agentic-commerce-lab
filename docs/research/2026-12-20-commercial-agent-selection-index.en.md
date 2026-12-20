@@ -28,6 +28,7 @@ This night covers retail, enterprise procurement, travel transactions, returns, 
 | 20 | [B2B catalog contract prices: customer permissions](../b2b-catalog-tenant-permission-price-grounding-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/catalog-access/index.en.html) |
 | 21 | [Enterprise SaaS usage: contracts, duplicates and invoices](../enterprise-saas-usage-metering-invoice-authority-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/usage-billing/index.en.html) |
 | 22 | [Procure to pay: invoice extraction and three-way matching](../procure-to-pay-invoice-capture-three-way-match-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/invoice-match/index.en.html) |
+| 23 | [Agent payments: authority objects and step-up](../agent-payment-authority-step-up-protocol-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/payment-authority/index.en.html) |
 
 **Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
 
