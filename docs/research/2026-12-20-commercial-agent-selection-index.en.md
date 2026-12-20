@@ -21,6 +21,7 @@ This night covers retail, enterprise procurement, travel transactions, returns, 
 | 13 | [Retail disputes: evidence, refunds and money authority](../retail-payment-dispute-refund-evidence-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/fund-disputes/index.en.html) |
 | 14 | [Commercial messages: consent, windows and channel billing](../commercial-messaging-consent-window-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/messaging-consent/index.en.html) |
 | 15 | [Retail hybrid search: recommendations, variants and eligibility](../retail-hybrid-catalog-recommendation-eligibility-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/hybrid-catalog/index.en.html) |
+| 16 | [Commercial agent platform meters, licensing and full TCO](../commercial-agent-platform-credit-tco-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/platform-tco/index.en.html) |
 
 **Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
 

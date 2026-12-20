@@ -21,6 +21,7 @@
 | 13 | [零售支付争议：证据、退款与资金权限](../retail-payment-dispute-refund-evidence-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/fund-disputes/index.html) |
 | 14 | [商业消息 Agent：同意、窗口与渠道计费](../commercial-messaging-consent-window-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/messaging-consent/index.html) |
 | 15 | [零售混合检索：推荐、变体与可买资格](../retail-hybrid-catalog-recommendation-eligibility-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/hybrid-catalog/index.html) |
+| 16 | [商业 Agent 平台：meter、许可与完整 TCO](../commercial-agent-platform-credit-tco-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/platform-tco/index.html) |
 
 **阅读口径**：案例为 `synthetic`；来源为官方文档。商业转化、延迟、模型能力与生产支付结果未测即写 `not_measured`。官方价格使用 `official_list_price`，按计费单位、地域与检索日期解释，不冒充客户报价。
 

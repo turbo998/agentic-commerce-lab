@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "商业 Agent 平台 meter 与 TCO", "en": "Commercial agent meters and TCO"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "cost_illustration": {"provenance": "official_rates_plus_synthetic_work", "flex_rate_status": "official_list_price", "workload_status": "synthetic", "generative_answers": 1, "credits_per_answer": "2", "billed_reasoning_tokens": 10000, "premium_credits_per_1000_tokens": "10", "copilot_credit_subtotal": "102", "copilot_current_cash_rate": null, "flex_usd_per_100000": "500", "credits_per_standard_action": "20", "standard_action_usd": "0.10", "synthetic_actions": 1000, "synthetic_action_cost_usd": "100.00", "actual_total_cost": null},
+  "sources": [
+    {"label": "Copilot standard-harness licensing", "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing"},
+    {"label": "Copilot feature/reasoning/flow meters", "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management"},
+    {"label": "Foundry compute/tools/model scope", "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/manage-hosted-agent-costs"},
+    {"label": "Agentforce official USD pricing", "url": "https://www.salesforce.com/agentforce/pricing/"},
+    {"label": "Sidekick merchant role", "url": "https://help.shopify.com/en/manual/ai-powered-tools/sidekick.md"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · PLATFORM SELECTION",
+      "headline": {"zh-CN": "一次对话不是一个 credit、action 或 model call", "en": "A conversation is not one credit, action or model call"},
+      "paragraphs": {"zh-CN": ["从实际业务步骤映射 meter；低代码、专业代码与原生生态可组合，交易服务保留权限。"], "en": ["Map business steps to meters; combine low-code, custom and native ecosystems while retaining business authority."]},
+      "columns": {"zh-CN": ["场景：Copilot / Foundry / Agentforce / Sidekick", "输入：harness、身份、触发、工作量与资源", "动作：许可/meter核验 → 商业提案 → 交易服务；未测"], "en": ["Cases: Copilot / Foundry / Agentforce / Sidekick", "Input: harness, identity, triggers, work/resources", "Action: licensing/meter → proposal → business service; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: REASONING RESPONSE",
+      "headline": {"zh-CN": "Reasoning premium 可与 feature credits 同时计费", "en": "Reasoning premium can coexist with feature credits"},
+      "paragraphs": {"zh-CN": ["合成小计：1个generative answer与10K billed reasoning tokens为102credits。其他步骤和现金报价不包含。", "choice：构建路径；noul：meter/许可范围核验；score：模型置信度 not_measured。"], "en": ["Synthetic subtotal: one generative answer plus 10K billed reasoning tokens gives 102 credits. Other work/cash quote excluded.", "choice: build path; noul: licensing/meter scope; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "许可、费用和资金操作权威分开", "en": "Licensing, charges and money authority are separate"},
+      "paragraphs": {"zh-CN": ["✕ 标记不成立的推论，未部署账户或运行实际Agent。"], "en": ["✕ marks invalid inference; no actual accounts/agents deployed."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["M365许可", "全部自主免费", "✕ 无依据", "harness/触发"], ["Model cost cap", "全部成本受限", "✕ 无依据", "compute/tool"], ["平台可调用", "任意ERP付款", "✕ 未执行", "商业门禁"]], "en": [["M365 license", "All autonomy free", "✕ Unsupported", "Harness/trigger"], ["Model cap", "All cost capped", "✕ Unsupported", "Compute/tools"], ["Platform access", "Any ERP payment", "✕ Not executed", "Business gates"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "平台预算不替代购买批准与下游权限", "en": "Platform budgets do not replace purchase approval or downstream access"},
+      "paragraphs": {"zh-CN": ["示意业务与成本契约，不是Azure或Salesforce API payload。"], "en": ["Illustrative business/cost contract, not Azure/Salesforce API payload."]},
+      "code": {"zh-CN": ["{ harness, identity, trigger, feature_count,\n  billed_tokens, tool_meters, session_compute,\n  business_approval, downstream_permission }", "↓ 实际meter核验，不把工作量强行等价\n许可/费用 ≠ 交易权威\n报价/批准/幂等 → ERP/商户/PSP回读\n全部资源/provider invoice → 完整TCO"], "en": ["{ harness, identity, trigger, feature_count,\n  billed_tokens, tool_meters, session_compute,\n  business_approval, downstream_permission }", "↓ actual meters, not forced work equivalence\nLicensing/charges are not transaction authority\nQuote/approval/idempotency → business readback\nAll resources/provider invoices → full TCO"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "事件触发和用户交互可有不同许可范围", "en": "Event-triggered and user-interactive work can have different inclusion"},
+      "paragraphs": {"zh-CN": ["计划harness、身份、trigger、BYOM与工具差异。现金占位符不当作零；没有实际费用一致率。"], "en": ["Plan harness/identity/trigger/BYOM/tool differences. Cash placeholders are not zero; no measured cost consistency."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["trigger", null, null, null], ["harness/身份", null, null, null], ["BYOM/tool", null, null, null]], "en": [["Trigger", null, null, null], ["Harness/identity", null, null, null], ["BYOM/tool", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · OFFICIAL METER / SYNTHETIC WORK",
+      "headline": {"zh-CN": "102 Copilot Credits 与 $0.10 action 不是同任务比较", "en": "102 Copilot Credits and a $0.10 action are not equivalent work"},
+      "paragraphs": {"zh-CN": ["官方Flex为$500/100K credits、标准action20credits，合成1000actions为$100。Copilot现金rate未完整核验。", "无实际时延柱。Foundry model view不包括所有compute/tool，idle至挂起也可能计费；不重复已包含模型项。"], "en": ["Official Flex $500/100K, standard action 20; synthetic 1000 actions $100. Copilot cash rate unverified.", "No measured latency bars. Foundry model view excludes compute/tools; idle before suspension can bill. No duplicate included-model items."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先明确业务权威，再选择入口与计费模式", "en": "Define business authority before entry points and billing models"},
+      "paragraphs": {"zh-CN": ["混合方案可兼顾现有生态与交易控制。公开价格不等于账户合同，预警不等于总成本硬上限。"], "en": ["Hybrid paths can combine ecosystems and transaction control. Public rates are not contracts; alerts are not total caps."]},
+      "good_fit": {"zh-CN": "现有生态入口；明确meter；独立交易服务与完整成本视图。", "en": "Existing ecosystem entry; known meters; independent business services/full costs."},
+      "not_for": {"zh-CN": "对话/action/token强等价；$-视为零；平台许可当付款批准。", "en": "Forced conversation/action/token equivalence; placeholders as zero; licenses as approval."}}
+  ]
+}
