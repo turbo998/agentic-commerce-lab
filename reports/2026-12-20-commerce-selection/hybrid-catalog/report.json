@@ -1,0 +1,41 @@
+{
+  "title": {"zh-CN": "零售混合检索与可买资格", "en": "Retail hybrid retrieval and purchase eligibility"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Azure hybrid, updated 2026-11-17", "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview"},
+    {"label": "Algolia relaxed/strict event semantics", "url": "https://www.algolia.com/doc/guides/algolia-recommend/overview"},
+    {"label": "Algolia recommendation filters", "url": "https://www.algolia.com/doc/guides/algolia-recommend/how-to/set-up"},
+    {"label": "Shopify unavailable product/variant policies", "url": "https://shopify.dev/docs/storefronts/themes/navigation-search/search.md"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · RETAIL CATALOGS",
+      "headline": {"zh-CN": "发现候选，不等于此刻可买", "en": "Discovering candidates is not current purchase eligibility"},
+      "paragraphs": {"zh-CN": ["检索分数、共购与 indexed stock 不批准付款；可信资格服务和商户当前报价独立。"], "en": ["Scores, co-purchase and indexed stock do not approve payment; trusted eligibility and live quotes remain separate."]},
+      "columns": {"zh-CN": ["场景：Azure / Algolia / Shopify / 跨目录", "输入：SKU、variant、权限、市场与版本", "动作：发现 → 资格 → 当前确认 → checkout；未测"], "en": ["Cases: Azure / Algolia / Shopify / catalogs", "Input: SKU, variant, access, market and versions", "Action: discover → qualify → approve → checkout; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: UNAVAILABLE SIZE",
+      "headline": {"zh-CN": "产品现货，不代表用户尺码有货", "en": "Product stock does not establish the requested size"},
+      "paragraphs": {"zh-CN": ["合成案例：product inStock=true，具体 variant 缺货。复核变体与商户状态，不直接付款。", "choice：候选/变体；noul：资格核验；score：模型置信度 not_measured。"], "en": ["Synthetic: product inStock=true but requested variant unavailable. Recheck merchant/variant state, not payment.", "choice: candidate/variant; noul: eligibility verified; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "共购、兼容和交易资格分开验收", "en": "Co-purchase, compatibility and eligibility need separate acceptance"},
+      "paragraphs": {"zh-CN": ["✕ 标记不成立推论，未测模型或商户。"], "en": ["✕ marks invalid inference; no models/merchants tested."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["共购关系", "当兼容证明", "✕ 无依据", "权威属性"], ["高排名分数", "批准付款", "✕ 未执行", "交易门禁"], ["索引超时", "等于零库存", "✕ 无依据", "Unknown处理"]], "en": [["Co-purchase", "Compatibility proof", "✕ Unsupported", "Authority"], ["High score", "Payment approval", "✕ Not executed", "Transaction gate"], ["Index timeout", "Zero inventory", "✕ Unsupported", "Unknown handling"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "目录权限与变体资格由可信后端执行", "en": "Trusted backends enforce catalog access and variant eligibility"},
+      "paragraphs": {"zh-CN": ["示意业务契约；内部目录不通过公共 grounding 扩大可见范围。"], "en": ["Illustrative contract; public grounding does not widen private-catalog access."]},
+      "code": {"zh-CN": ["{ product_id, variant_id, merchant_id,\n  tenant_scope, market, index_version,\n  compatibility_evidence, quote_version }", "↓ 发现不等于付款\n可信权限/变体/兼容 → 商户实时复核\n当前报价 → 买家批准 → 支持的 checkout\n缺失/过期/未知 → 明确补证或人工"], "en": ["{ product_id, variant_id, merchant_id,\n  tenant_scope, market, index_version,\n  compatibility_evidence, quote_version }", "↓ discovery is not payment\nTrusted access/variant/compatibility → live checks\nCurrent quote → buyer approval → checkout\nMissing/stale/unknown → evidence or human"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "Relaxed 共购可推断未直接共购的组合", "en": "Relaxed co-purchase can infer pairs not directly purchased together"},
+      "paragraphs": {"zh-CN": ["Strict 取决于训练事件；加购不等于购买。计划语言、顺序、相似 SKU 与事件类别扰动。"], "en": ["Strict depends on events; carts are not purchases. Plan language/order/similar-SKU/event perturbations."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["相似SKU", null, null, null], ["加购/购买", null, null, null], ["变体缺货", null, null, null]], "en": [["Similar SKU", null, null, null], ["Cart/purchase", null, null, null], ["Variant stockout", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "检索耗时与下单正确性不是同一指标", "en": "Retrieval latency and purchase correctness are different metrics"},
+      "paragraphs": {"zh-CN": ["分别记录检索、资格、商户复核、确认与 checkout；没有实测柱。", "完整 TCO 包含索引/同步/embedding、rank、模型、API、人工与运维；不借用厂商 benchmark 当本次结果。"], "en": ["Separate retrieval, eligibility, live checks, approval and checkout; no measured bars.", "Include indexes/sync/embeddings/rank/models/APIs/review/operations; vendor benchmarks are not this run."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "相关性优化必须保留交易资格门禁", "en": "Relevance optimization must retain transaction eligibility gates"},
+      "paragraphs": {"zh-CN": ["先按现有目录和数据选择平台；冷启动、未知与索引滞后显式处理，不制造事件。"], "en": ["Choose by catalog/data; handle cold starts, unknowns and stale indexes without fabricated events."]},
+      "good_fit": {"zh-CN": "精确编号+意图；受控行为推荐；变体与商户复核。", "en": "Exact IDs/intent; governed recommendations; variant/live checks."},
+      "not_for": {"zh-CN": "分数当成功概率；共购当兼容；索引现货直接扣款。", "en": "Scores as success probabilities; co-purchase as compatibility; paying from indexed stock."}}
+  ]
+}
