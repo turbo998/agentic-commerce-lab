@@ -11,6 +11,7 @@
 | 3 | [OTA 改签与降价重订：替代履约优先 Saga](../ota-replacement-first-change-saga-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/ota/index.html) |
 | 4 | [跨境多语种售后：退货与原支付退款授权](../multilingual-returns-original-payment-authority-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/returns/index.html) |
 | 5 | [SaaS 挽留：优惠、暂停与续费授权](../saas-retention-renewal-authority-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/retention/index.html) |
+| 6 | [商业搜索接地：证据新鲜度与完整计费契约](../commerce-grounding-freshness-cost-contract-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/grounding/index.html) |
 
 **阅读口径**：案例为 `synthetic`；来源为官方文档。商业转化、延迟、模型能力与生产支付结果未测即写 `not_measured`。官方价格使用 `official_list_price`，按计费单位、地域与检索日期解释，不冒充客户报价。
 

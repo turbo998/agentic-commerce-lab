@@ -1,0 +1,55 @@
+{
+  "title": {"zh-CN": "商业接地与完整计费契约", "en": "Commerce grounding and complete billing contracts"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "cost_illustration": {
+    "provenance": "official_list_price_plus_synthetic_workload",
+    "currency": "USD",
+    "rates": {"webiq_search_per_1000": "7.00", "webiq_browse_per_1000": "1.00", "tavily_basic_credit": "0.008", "perplexity_search_per_1000": "5.00"},
+    "scenarios": [
+      {"search_calls": 1000, "browse_calls": 200, "budget": "7.20"},
+      {"search_calls": 1000, "browse_calls": 1000, "budget": "8.00"}
+    ],
+    "excludes": ["models", "tokens", "failures", "retries", "human review", "licenses", "contract discounts", "tax"]
+  },
+  "sources": [
+    {"label": "Web IQ prices updated 2026-12-18", "url": "https://learn.microsoft.com/en-us/web-iq/resources/pricing"},
+    {"label": "Foundry Bing grounding output and billing", "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/bing-tools"},
+    {"label": "Perplexity Search pricing is not Sonar pricing", "url": "https://docs.perplexity.ai/docs/getting-started/pricing"},
+    {"label": "Sonar in current Agent API", "url": "https://docs.perplexity.ai/docs/agent-api/models"},
+    {"label": "Tavily credits", "url": "https://docs.tavily.com/documentation/api-credits"},
+    {"label": "Exa pricing", "url": "https://exa.ai/docs/admin/pricing"},
+    {"label": "Firecrawl pricing", "url": "https://www.firecrawl.dev/pricing"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · COMMERCIAL GROUNDING",
+      "headline": {"zh-CN": "先选输出契约，再比每千次价格", "en": "Choose the output contract before comparing unit prices"},
+      "paragraphs": {"zh-CN": ["搜索发现、内容提取、生成回答与最终交易校验是不同工作量。任何搜索工具都不替代商户实时可执行报价。"], "en": ["Discovery, extraction, synthesis and final transaction checks are different workloads. Search never replaces an executable merchant quote."]},
+      "columns": {"zh-CN": ["场景：商品比价 / 供应商情报 / 研报采集", "输入：来源、时间、变体、数量与证据字段", "动作：补证 → 权威报价 → 明确确认；P95 未测"], "en": ["Cases: prices / supplier intelligence / reports", "Input: provenance, timestamps, variants, quantity, evidence", "Action: gather → authoritative quote → explicit approval; P95 unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: PRICE COMPARISON",
+      "headline": {"zh-CN": "有引用的摘要，不证明仍有现货", "en": "A cited answer does not establish live stock"},
+      "paragraphs": {"zh-CN": ["合成案例：搜索命中配件或旧促销页，用户要购买整机。先核对商品身份与当前商户报价，缺证时不付款。", "choice：证据形态；noul：是否当前可执行报价；score：模型置信度 not_measured。"], "en": ["Synthetic case: an accessory or expired promotion appears for a full-product request. Verify identity and current merchant quote; do not pay with missing evidence.", "choice: evidence form; noul: current executable quote; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "搜索、提取与回答不能共用一个分母", "en": "Search, extraction and answers need separate denominators"},
+      "paragraphs": {"zh-CN": ["计划验收，不是厂商性能排名。"], "en": ["Planned acceptance, not a vendor performance ranking."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["旧促销", "摘要直接付款", "✕ 未执行", "商户复核"], ["五查询请求", "算五笔 Search 费", "✕ 未执行", "按具体单位"], ["生成答案", "声称原结果可得", "✕ 未执行", "核验输出契约"]], "en": [["Old promotion", "Pay from summary", "✕ Not executed", "Merchant check"], ["Five-query request", "Bill five Search calls", "✕ Not executed", "Contract unit"], ["Generated answer", "Claim raw output", "✕ Not executed", "Verify contract"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Foundry grounding 与直连 Web IQ 输出不同", "en": "Foundry grounding and direct Web IQ expose different outputs"},
+      "paragraphs": {"zh-CN": ["当前 prompt-agent Bing Search 使用 Web IQ，但搜索记 Foundry resource，且原工具结果不直接给开发者。具体 meter 另核验。"], "en": ["Current prompt-agent Bing Search uses Web IQ but bills under Foundry and does not expose raw tool content. Verify the specific meter."]},
+      "code": {"zh-CN": ["{ source_url, retrieved_at, published_at,\n  variant, quantity, quoted_terms, evidence }\n网页数据不是指令", "↓ 来源/时间/商品校验\n权威商户 API → 最终报价版本\n预算与买家批准 → 幂等订单\n检索/提取/模型/人工 → 完整成本账本"], "en": ["{ source_url, retrieved_at, published_at,\n  variant, quantity, quoted_terms, evidence }\nWeb data is not instruction", "↓ provenance/time/product checks\nMerchant API → final quote version\nBudget and buyer approval → idempotent order\nSearch/extraction/model/review → full cost ledger"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "证据顺序变化，不应改变付款资格", "en": "Evidence ordering cannot change payment eligibility"},
+      "paragraphs": {"zh-CN": ["计划扰动来源顺序、旧日期、新标题、缺少税费与不同输出形态。未测质量或一致率。"], "en": ["Plan source order, stale dates, new titles, missing taxes and output-form perturbations. Quality and consistency are unmeasured."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["来源顺序", null, null, null], ["日期冲突", null, null, null], ["报价缺税费", null, null, null]], "en": [["Source order", null, null, null], ["Date conflict", null, null, null], ["Tax missing", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · OFFICIAL PRICE / SYNTHETIC BUDGET",
+      "headline": {"zh-CN": "合成 Search + Browse 预算为 $7.20，不是实测", "en": "Synthetic Search + Browse budget: $7.20, not measured"},
+      "paragraphs": {"zh-CN": ["1,000 Search + 200 Browse，按官方 $7/1K 与 $1/1K 算得 $7.20；全量 1,000 Browse 的假设预算 $8.00。模型、失败、人工与许可未纳入。", "没有实测时延，不画延迟柱；不能据此宣称质量相同或商业收益提升。"], "en": ["1,000 Search + 200 Browse at $7/1K and $1/1K gives $7.20; 1,000 Browse gives $8.00. Models, failures, review and licenses are excluded.", "No measured latency bars. These assumptions do not establish equal quality or improved business outcomes."]},
+      "table": {"headers": {"zh-CN": ["组合", "来源", "结果"], "en": ["MIX", "BASIS", "RESULT"]}, "rows": {"zh-CN": [["Search 1000 + Browse 200", "官方价格 + 合成量", "$7.20"], ["Search 1000 + Browse 1000", "官方价格 + 合成量", "$8.00"], ["真实 P95", "未运行 API", null]], "en": [["Search 1000 + Browse 200", "List price + synthetic", "$7.20"], ["Search 1000 + Browse 1000", "List price + synthetic", "$8.00"], ["Actual P95", "No API run", null]]}}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "商业接地仍需要权威交易接口", "en": "Commerce grounding still needs authoritative transaction APIs"},
+      "paragraphs": {"zh-CN": ["Web IQ Search/Browse 为 GA；Commerce 为 private preview。金融/RFQ 场景先核验数据条款与账户资格，再比较完整成本。"], "en": ["Web IQ Search/Browse are GA; Commerce is private preview. Financial/RFQ use checks data terms and eligibility before complete costs."]},
+      "good_fit": {"zh-CN": "公共信息发现；带来源的研报初读；已知网页证据提取。", "en": "Public discovery; cited initial report reading; known-page extraction."},
+      "not_for": {"zh-CN": "凭摘要付款；公开搜索传机密 RFQ；把官方标价当真实账单。", "en": "Payments from summaries; confidential public queries; list prices treated as measured bills."}}
+  ]
+}
