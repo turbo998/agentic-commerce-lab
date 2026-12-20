@@ -14,6 +14,7 @@ This night covers retail, enterprise procurement, travel transactions, returns, 
 | 6 | [Commerce grounding freshness and billing contracts](../commerce-grounding-freshness-cost-contract-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/grounding/index.en.html) |
 | 7 | [Production access: connectors, checkout and networks](../commercial-agent-production-enrollment-release-gates-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/launch/index.en.html) |
 | 8 | [Approved quote conversion and CRM–ERP price authority](../enterprise-approved-quote-to-order-saga-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/quote-order/index.en.html) |
+| 9 | [Retail inventory and funds dual-hold architecture](../retail-inventory-payment-hold-contract-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/inventory/index.en.html) |
 
 **Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
 
