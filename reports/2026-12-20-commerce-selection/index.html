@@ -1,26 +1,56 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang='zh-CN'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>2026-12-20 商业智能体选型工作台</title>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'">
+<title>商业智能体：选型与交易授权工作台</title>
 <style>
-body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 "Segoe UI",Aptos,Calibri,sans-serif}
-main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}
-article,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:24px;margin:20px 0}
-a{color:#1D4ED8}.tag{font:14px Consolas,monospace;color:#334155}h2{font-size:24px}
+body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Calibri,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}.topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:24px;margin:20px 0}a{color:#1D4ED8}.tag{font:14px Consolas,monospace;color:#334155}h2{font-size:24px}
 </style>
 </head>
-<body><main>
+<body>
+<main>
 <h1>商业智能体：选型与交易授权工作台</h1>
-<p>2026-12-20 → 2026-12-21 BJT · <a href="index.en.html">English</a> · <a href="../../docs/research/2026-12-20-commercial-agent-selection-index.md">双语 FAQ 目录</a></p>
-<aside><strong>先读证据口径</strong><p>案例为 synthetic；商业 KPI 为 not_measured。卡片不是模型 benchmark，没有支付实测、虚构百分比或延迟坐标。官方价格须按具体接口与计费单位解释。</p></aside>
-<article><span class="tag">ROUND 1 · RETAIL</span><h2>跨品类导购先保障完整报价，再执行付款</h2><p>单店保留商户结账；跨商户分单用独立 Saga。商品、金额或配送变化需要重新确认。</p><a href="retail/index.html">阅读 7-Card</a> · <a href="../../docs/retail-cross-category-quote-integrity-selection-faq.md">阅读全文</a></article>
-<article><span class="tag">ROUND 2 · PROCUREMENT</span><h2>报价最低，不等于企业采购已获批准</h2><p>复用 ERP 审批；企业预算原子预留；SPT、卡网络、Toolkit 与虚拟卡按层组合。</p><a href="procurement/index.html">阅读 7-Card</a> · <a href="../../docs/b2b-rfq-evidence-budget-authority-selection-faq.md">阅读全文</a></article>
-<aside><strong>上线边界</strong><p>模型可以推荐、解释与提出结构化交易；确定性服务校验权限、预算、报价、幂等和终态。没有商户/发卡机构资格，不能因“工具可调用”就宣布生产可用。</p></aside>
-<article><span class="tag">ROUND 3 · TRAVEL</span><h2>低价不等于能安全退旧买新</h2><p>原生改签优先；独立重订核验替代履约、资金峰值与退款目的地。</p><a href="ota/index.html">阅读 7-Card</a> · <a href="../../docs/ota-replacement-first-change-saga-selection-faq.md">阅读全文</a></article><p>模型可以推荐、解释与提出结构化交易；确定性服务校验权限、预算、报价、幂等和终态。没有商户/发卡机构资格，不能因“工具可调用”就宣布生产可用。</p></aside>
-<article><span class="tag">ROUND 4 · RETURNS</span><h2>退货、入库和原支付退款不是同一终态</h2><p>语言层不持有退款权限；平台托管退款由单一写入者执行，CRM 只显示已核验状态。</p><a href="returns/index.html">阅读 7-Card</a> · <a href="../../docs/multilingual-returns-original-payment-authority-selection-faq.md">阅读全文</a></article><h2>低价不等于能安全退旧买新</h2><p>原生改签优先；独立重订核验替代履约、资金峰值与退款目的地。</p><a href="ota/index.html">阅读 7-Card</a> · <a href="../../docs/ota-replacement-first-change-saga-selection-faq.md">阅读全文</a></article><p>模型可以推荐、解释与提出结构化交易；确定性服务校验权限、预算、报价、幂等和终态。没有商户/发卡机构资格，不能因“工具可调用”就宣布生产可用。</p></aside>
-<article><span class="tag">ROUND 5 · SAAS</span><h2>查看优惠，不代表恢复续费同意</h2><p>区分暂停收款、暂停订阅和取消；优惠资格、账单与权益由独立服务核验。</p><a href="retention/index.html">阅读 7-Card</a> · <a href="../../docs/saas-retention-renewal-authority-selection-faq.md">阅读全文</a></article><h2>退货、入库和原支付退款不是同一终态</h2><p>语言层不持有退款权限；平台托管退款由单一写入者执行，CRM 只显示已核验状态。</p><a href="returns/index.html">阅读 7-Card</a> · <a href="../../docs/multilingual-returns-original-payment-authority-selection-faq.md">阅读全文</a></article><h2>低价不等于能安全退旧买新</h2><p>原生改签优先；独立重订核验替代履约、资金峰值与退款目的地。</p><a href="ota/index.html">阅读 7-Card</a> · <a href="../../docs/ota-replacement-first-change-saga-selection-faq.md">阅读全文</a></article><p>模型可以推荐、解释与提出结构化交易；确定性服务校验权限、预算、报价、幂等和终态。没有商户/发卡机构资格，不能因“工具可调用”就宣布生产可用。</p></aside>
-<article><span class="tag">ROUND 6 · GROUNDING</span><h2>先选输出契约，再比较真实调用成本</h2><p>Web IQ、Bing Grounding、Sonar、Tavily、Exa、Firecrawl 与 Browser-use 分层选型；官方价格与合成预算不冒充实测。</p><a href="grounding/index.html">阅读 7-Card</a> · <a href="../../docs/commerce-grounding-freshness-cost-contract-selection-faq.md">阅读全文</a></article><h2>查看优惠，不代表恢复续费同意</h2><p>区分暂停收款、暂停订阅和取消；优惠资格、账单与权益由独立服务核验。</p><a href="retention/index.html">阅读 7-Card</a> · <a href="../../docs/saas-retention-renewal-authority-selection-faq.md">阅读全文</a></article><h2>退货、入库和原支付退款不是同一终态</h2><p>语言层不持有退款权限；平台托管退款由单一写入者执行，CRM 只显示已核验状态。</p><a href="returns/index.html">阅读 7-Card</a> · <a href="../../docs/multilingual-returns-original-payment-authority-selection-faq.md">阅读全文</a></article><h2>低价不等于能安全退旧买新</h2><p>原生改签优先；独立重订核验替代履约、资金峰值与退款目的地。</p><a href="ota/index.html">阅读 7-Card</a> · <a href="../../docs/ota-replacement-first-change-saga-selection-faq.md">阅读全文</a></article><p>模型可以推荐、解释与提出结构化交易；确定性服务校验权限、预算、报价、幂等和终态。没有商户/发卡机构资格，不能因“工具可调用”就宣布生产可用。</p></aside>
-</main></body></html>
+<p>2026-12-20 BJT · <a href='index.en.html'>中文 / English</a> · <a href='../../docs/research/2026-12-20-commercial-agent-selection-index.md'>FAQ catalog / 双语目录</a></p>
+<aside><strong>Evidence / 证据口径</strong><p>案例为 synthetic；商业 KPI 为 not_measured。卡片不是模型 benchmark。官方价格、合成预算与真实账单必须区分。</p></aside>
+<article class='topic' data-round='1'>
+<span class='tag'>ROUND 1 · RETAIL</span>
+<h2>搭配成立后，才进入交易授权</h2>
+<p>目标不是让 Agent 更快说“已下单”，而是避免缺货、规格不符和金额漂移。此报告为架构研究，不是模型评测。</p>
+<a href='retail/index.html'>阅读 7-Card</a> · <a href='../../docs/retail-cross-category-quote-integrity-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='2'>
+<span class='tag'>ROUND 2 · PROCUREMENT</span>
+<h2>报价最低，不等于采购已批准</h2>
+<p>企业批准、预算预留和付款执行分层。ERP 保留采购权威；Agent 提供可追溯证据。</p>
+<a href='procurement/index.html'>阅读 7-Card</a> · <a href='../../docs/b2b-rfq-evidence-budget-authority-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='3'>
+<span class='tag'>ROUND 3 · OTA</span>
+<h2>低价发现，不等于可安全退旧买新</h2>
+<p>优先供应商原生改签。独立重订仅适用于政策、票规与资金条件允许的场景。</p>
+<a href='ota/index.html'>阅读 7-Card</a> · <a href='../../docs/ota-replacement-first-change-saga-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='4'>
+<span class='tag'>ROUND 4 · RETURNS</span>
+<h2>语言理解与资金退款必须分权</h2>
+<p>Agent 解释政策与定位商品；商户验证订单归属，业务计算额度，原平台/PSP 执行资金。</p>
+<a href='returns/index.html'>阅读 7-Card</a> · <a href='../../docs/multilingual-returns-original-payment-authority-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='5'>
+<span class='tag'>ROUND 5 · RETENTION</span>
+<h2>查看优惠，不等于同意恢复续费</h2>
+<p>Agent 解释已批准方案；客户明确接受；Billing 与权益服务回读真实结果。保留原取消路径。</p>
+<a href='retention/index.html'>阅读 7-Card</a> · <a href='../../docs/saas-retention-renewal-authority-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='6'>
+<span class='tag'>ROUND 6 · GROUNDING</span>
+<h2>先选输出契约，再比每千次价格</h2>
+<p>搜索发现、内容提取、生成回答与最终交易校验是不同工作量。任何搜索工具都不替代商户实时可执行报价。</p>
+<a href='grounding/index.html'>阅读 7-Card</a> · <a href='../../docs/commerce-grounding-freshness-cost-contract-selection-faq.md'>阅读全文</a>
+</article>
+<aside><strong>Launch boundary / 上线边界</strong><p>模型提出方案；确定性服务核验权限、预算、报价、幂等与终态。工具可调用不等于生产交易获准。</p></aside>
+</main>
+</body>
+</html>

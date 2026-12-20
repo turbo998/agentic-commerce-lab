@@ -6,6 +6,7 @@ import argparse
 import html
 import json
 import logging
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -155,6 +156,77 @@ def render_report(payload: Mapping[str, object], language: str) -> str:
         "<p>Architecture study, not a measured model benchmark. No payment API was executed.</p>"
         f"</nav>{''.join(sections)}<details><summary>Official evidence / 官方证据</summary>"
         f"<ul>{''.join(sources)}</ul></details></main></body></html>\n"
+    )
+
+
+def render_workbench(
+    topics: list[Mapping[str, object]], language: str, *, shift_date: str
+) -> str:
+    """Rebuild a complete directory from ordered topic data, never old HTML fragments."""
+    if language not in LANGUAGES or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", shift_date):
+        raise ValueError("Workbench requires a supported language and YYYY-MM-DD shift date")
+    if not topics:
+        raise ValueError("Workbench requires at least one completed topic")
+    keys = []
+    articles = []
+    for index, topic in enumerate(topics, 1):
+        if type(topic["round"]) is not int or topic["round"] != index:
+            raise ValueError("Workbench rounds must be unique and ordered from one")
+        key = topic["key"]
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+            raise ValueError("Workbench topic keys must be lowercase URL slugs")
+        if key in keys:
+            raise ValueError(f"Duplicate workbench topic key: {key}")
+        keys.append(key)
+        faq = _mapping(topic["faq"], "faq")[language]
+        if not isinstance(faq, str) or not re.fullmatch(
+            r"docs/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.en)?\.md", faq
+        ):
+            raise ValueError("Workbench FAQ links must identify a root docs Markdown file")
+        card_file = LANGUAGES[language]
+        card_label = "阅读 7-Card" if language == "zh-CN" else "Read seven cards"
+        faq_label = "阅读全文" if language == "zh-CN" else "Read the FAQ"
+        articles.append(
+            f"<article class='topic' data-round='{index}'>\n"
+            f"<span class='tag'>ROUND {index} · {key.upper()}</span>\n"
+            f"<h2>{_localized(topic['headline'], language, 'headline')}</h2>\n"
+            f"<p>{_localized(topic['summary'], language, 'summary')}</p>\n"
+            f"<a href='{key}/{card_file}'>{card_label}</a> · "
+            f"<a href='../../{faq}'>{faq_label}</a>\n"
+            "</article>\n"
+        )
+    title = ("商业智能体：选型与交易授权工作台" if language == "zh-CN"
+             else "Commercial agents: selection and transaction authority")
+    evidence = ("案例为 synthetic；商业 KPI 为 not_measured。卡片不是模型 benchmark。"
+                "官方价格、合成预算与真实账单必须区分。" if language == "zh-CN"
+                else "Cases are synthetic; commercial KPIs are not_measured. These are not model "
+                "benchmarks. Distinguish official prices, synthetic budgets and actual bills.")
+    boundary = ("模型提出方案；确定性服务核验权限、预算、报价、幂等与终态。"
+                "工具可调用不等于生产交易获准。" if language == "zh-CN"
+                else "Models propose; deterministic services verify authority, budget, quotes, "
+                "idempotency and terminal states. Callable tools are not production approval.")
+    peer = "index.en.html" if language == "zh-CN" else "index.html"
+    suffix = "" if language == "zh-CN" else ".en"
+    catalog = f"../../docs/research/{shift_date}-commercial-agent-selection-index{suffix}.md"
+    return (
+        f"<!doctype html>\n<html lang='{language}'>\n<head>\n<meta charset='utf-8'>\n"
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>\n"
+        "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
+        "style-src 'unsafe-inline'\">\n"
+        f"<title>{title}</title>\n<style>\n"
+        "body{margin:0;background:#F8FAFC;color:#0F172A;"
+        "font:18px/1.6 'Segoe UI',Aptos,Calibri,sans-serif}"
+        "main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}"
+        ".topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;"
+        "padding:24px;margin:20px 0}a{color:#1D4ED8}"
+        ".tag{font:14px Consolas,monospace;color:#334155}h2{font-size:24px}"
+        "\n</style>\n</head>\n<body>\n<main>\n"
+        f"<h1>{title}</h1>\n<p>{shift_date} BJT · <a href='{peer}'>中文 / English</a> · "
+        f"<a href='{catalog}'>FAQ catalog / 双语目录</a></p>\n"
+        f"<aside><strong>Evidence / 证据口径</strong><p>{evidence}</p></aside>\n"
+        + "".join(articles)
+        + f"<aside><strong>Launch boundary / 上线边界</strong><p>{boundary}</p></aside>\n"
+        "</main>\n</body>\n</html>\n"
     )
 
 

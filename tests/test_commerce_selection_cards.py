@@ -1,9 +1,34 @@
 """Evidence-preservation tests for the synthetic architecture card renderer."""
 
 import copy
+import re
 import unittest
+from html.parser import HTMLParser
+from pathlib import Path
 
-from scripts.commerce_selection_cards import KINDS, METRICS, render_report
+from scripts.commerce_selection_cards import KINDS, METRICS, render_report, render_workbench
+
+
+class MarkupStructure(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.rounds = []
+        self.headings = 0
+        self.asides = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "article":
+            self.rounds.append(int(dict(attrs)["data-round"]))
+        self.headings += tag == "h2"
+        self.asides += tag == "aside"
+        if tag not in {"meta", "link", "br", "hr", "img", "input", "source", "wbr"}:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1] != tag:
+            raise ValueError(f"Unbalanced HTML: closing {tag}, stack {self.stack}")
+        self.stack.pop()
 
 
 def report_fixture():
@@ -80,6 +105,45 @@ class CommerceSelectionCardsTests(unittest.TestCase):
             payload["sources"][0]["url"] = url
             with self.assertRaises(ValueError):
                 render_report(payload, "en")
+
+
+    def test_workbench_has_balanced_unique_round_entries_in_both_languages(self):
+        topics = [{
+            "round": index, "key": key,
+            "headline": {"zh-CN": key, "en": key},
+            "summary": {"zh-CN": "not_measured", "en": "not_measured"},
+            "faq": {"zh-CN": f"docs/{key}-faq.md", "en": f"docs/{key}-faq.en.md"},
+        } for index, key in enumerate(("retail", "procurement"), 1)]
+        root = Path(__file__).resolve().parents[1]
+        for language, filename, suffix in [
+            ("zh-CN", "index.html", ""), ("en", "index.en.html", ".en"),
+        ]:
+            catalog = root / "docs" / "research" / (
+                f"2026-12-20-commercial-agent-selection-index{suffix}.md"
+            )
+            rounds = re.findall(r"^\|\s*(\d+)\s*\|", catalog.read_text(encoding="utf-8"), re.M)
+            for content, expected in [
+                (render_workbench(topics, language, shift_date="2026-12-20"), [1, 2]),
+                ((root / "reports" / "2026-12-20-commerce-selection" / filename).read_text(
+                    encoding="utf-8"), [int(item) for item in rounds]),
+            ]:
+                reader = MarkupStructure()
+                reader.feed(content)
+                self.assertEqual(reader.stack, [])
+                self.assertEqual(reader.rounds, expected)
+                self.assertEqual(reader.headings, len(expected))
+                self.assertEqual(reader.asides, 2)
+
+    def test_workbench_rejects_duplicate_rounds_and_invalid_keys(self):
+        topic = {"round": 1, "key": "retail",
+                 "headline": {"en": "Retail"}, "summary": {"en": "not_measured"},
+                 "faq": {"en": "docs/retail-faq.en.md"}}
+        for topics in [
+            [], [topic, topic], [topic, dict(topic, round=2)],
+            [dict(topic, key="../retail")],
+        ]:
+            with self.subTest(topics=topics), self.assertRaises(ValueError):
+                render_workbench(topics, "en", shift_date="2026-12-20")
 
 
 if __name__ == "__main__":
