@@ -26,6 +26,7 @@ This night covers retail, enterprise procurement, travel transactions, returns, 
 | 18 | [B2B receivables: settlement, cash and adjustments](../b2b-invoice-collections-cash-reconciliation-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/receivables/index.en.html) |
 | 19 | [OTA hotel cancellation: deadlines, waivers and refunds](../ota-hotel-cancellation-deadline-refund-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/hotel-cancel/index.en.html) |
 | 20 | [B2B catalog contract prices: customer permissions](../b2b-catalog-tenant-permission-price-grounding-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/catalog-access/index.en.html) |
+| 21 | [Enterprise SaaS usage: contracts, duplicates and invoices](../enterprise-saas-usage-metering-invoice-authority-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/usage-billing/index.en.html) |
 
 **Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
 

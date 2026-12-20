@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "企业SaaS用量与发票权威", "en": "Enterprise SaaS usage and invoice authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "billing_illustration": {"provenance": "synthetic", "rate_status": "synthetic_contract", "currency": "USD", "first_sealed_units": "100", "corrected_units": "120", "difference_units": "20", "invalid_added_units": "220", "price_per_unit": "1", "intended_value": "120", "difference_value": "20", "actual_provider_receipt": null, "actual_invoice": null, "actual_cash": null},
+  "sources": [
+    {"label": "Metronome new/legacy compatibility", "url": "https://docs.stripe.com/billing/subscriptions/usage-based/compare-metronome?locale=en-GB"},
+    {"label": "Stripe acceptance/invoice cutoffs", "url": "https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage-api?locale=en-GB"},
+    {"label": "Microsoft hours/plans/individual records", "url": "https://learn.microsoft.com/partner-center/marketplace-offers/marketplace-metering-service-apis"},
+    {"label": "AWS current API/license/time limits", "url": "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-metering_BatchMeterUsage.md"},
+    {"label": "AWS SaaS/Agentic Commerce distinction", "url": "https://docs.aws.amazon.com/marketplace/latest/userguide/metering-for-usage.html"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · SAAS USAGE BILLING",
+      "headline": {"zh-CN": "用量Accepted不等于正确发票或收款", "en": "Accepted usage is not correct invoicing or cash"},
+      "paragraphs": {"zh-CN": ["模型解释合同，确定性账本负责真实用量与收费；Metronome、现有Meters和市场渠道不同。"], "en": ["Models explain; deterministic ledgers bill real usage. Metronome, existing meters and marketplaces differ."]},
+      "columns": {"zh-CN": ["场景：Metronome / Meters / Microsoft / AWS", "输入：客户合同、allowance、周期和原用量", "动作：去重封账 → 逐记录 → invoice/cash回读；未测"], "en": ["Cases: Metronome / Meters / Microsoft / AWS", "Input: contracts/allowances/period/source usage", "Action: close/dedup → individual records → invoice/cash; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: LATE USAGE CORRECTION",
+      "headline": {"zh-CN": "合成100修正120，不能相加成220", "en": "Synthetic100 revised to120 must not become220"},
+      "paragraphs": {"zh-CN": ["最终overage120、首次已封100、差异20。重试不代表覆盖，差异按provider/合同处理。", "choice：计费路径；noul：合同/时间/结果；score：实际计费准确率 not_measured。"], "en": ["Final overage120, first sealed100, difference20. Retry is not overwrite; correct under provider/contracts.", "choice: billing path; noul: contracts/time/results; score: accuracy not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "批次200、单条Accepted和invoice各有边界", "en": "Batch200, accepted records and invoices have distinct boundaries"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论，未上报实际客户用量。"], "en": ["✕ marks invalid inference; no customer usage submitted."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Batch200", "全部计费", "✕ 不充分", "逐条结果"], ["迟到Accepted", "invoice必更新", "✕ 不保证", "finalization"], ["Duplicate120", "覆盖100", "✕ 不推出", "已记录量"]], "en": [["Batch200", "All billed", "✕ Insufficient", "Per record"], ["Late accepted", "Invoice updated", "✕ Not guaranteed", "Finalization"], ["Duplicate120", "Overwrite100", "✕ Not implied", "Recorded quantity"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "客户、license、plan与周期决定可收费量", "en": "Customer, license, plan and period determine billable work"},
+      "paragraphs": {"zh-CN": ["业务示意，不是provider payload；包含量、聚合和价格由受权合同决定。"], "en": ["Business contract, not provider payload; trusted contracts determine allowances/aggregation/prices."]},
+      "code": {"zh-CN": ["{ original_event, customer, agreement,\n  plan, dimension, period, real_usage,\n  allowance, price_version, provider_receipt }", "↓ 原用量去重/合同计量/封账\n单一路线Outbox → 逐记录验收\n重复/迟到不改时间造成功；差异转财务\n实际summary/invoice/cash各自核验"], "en": ["{ original_event, customer, agreement,\n  plan, dimension, period, real_usage,\n  allowance, price_version, provider_receipt }", "↓ dedup/contracts/close\nSingle outbox route → individual acceptance\nNo fake timestamps; differences to finance\nRead actual summary/invoice/cash separately"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "24小时、月末6小时、退订1小时不能混同", "en": "24h, month-end6h and unsubscribe1h are not interchangeable"},
+      "paragraphs": {"zh-CN": ["按AWS当前产品/协议区分；Microsoft plan-history与event窗口也不同。测试均未执行。"], "en": ["Use current AWS product contracts; Microsoft plan-history/event windows also differ. No executed tests."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["重复/数量", null, null, null], ["迟到/计划", null, null, null], ["license/退订", null, null, null]], "en": [["Duplicates/quantity", null, null, null], ["Late/plan", null, null, null], ["License/unsubscribe", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · BILLING LIFECYCLE NOT MEASURED",
+      "headline": {"zh-CN": "合成$1/unit下120与差异20，不是实际账单", "en": "Synthetic$1/unit yields120 and difference20, not an invoice"},
+      "paragraphs": {"zh-CN": ["这是synthetic_contract，不是vendor定价；实际现金与时延均未测。", "API同步validation不等于聚合/付款。TCO含市场/平台、支付/税、运行与财务更正。"], "en": ["Synthetic_contract, not vendor pricing; cash/latency unmeasured.", "Synchronous validation is not aggregation/payment. TCO includes platforms/markets/payment/tax/operations/corrections."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先锁定商业合同与真实用量，再选择计费平台", "en": "Define contracts and real usage before billing platforms"},
+      "paragraphs": {"zh-CN": ["推荐新Metronome不等于强制迁移旧Meters。AWS正式Agentic Commerce产品与普通Agent SaaS分开。"], "en": ["New Metronome guidance does not force existing-meter migration. Formal Agentic Commerce types differ from AI SaaS."]},
+      "good_fit": {"zh-CN": "确定性用量/合同、单一路线、逐记录与资金对账。", "en": "Deterministic usage/contracts/single routes/per-record/funds reconciliation."},
+      "not_for": {"zh-CN": "LLM生成收费数量；重复当覆盖；改时间补账；Accepted当paid。", "en": "LLM billable quantities; duplicate as overwrite; fake timestamps; accepted as paid."}}
+  ]
+}
