@@ -103,7 +103,7 @@ sequenceDiagram
 | Foundry + LangGraph / Semantic Kernel | 跨商户与自定义事务 | 较高；团队承担状态、部署与运维 | 把资金控制放在独立服务，显式逐操作批准 | ERP / CRM / PSP 定制适配 | 模型 + 检索 + 编排 + 运维，`not_measured` |
 | Stripe 卖家范围 SPT | 已接入卖家范围授权 | 需商户 profile 与支付集成 | 绑定卖家、币种、金额上限与到期；仍需处理挑战 [S5] | 官方列明国家与卖家接入，不是全球通用 | 与收单合同分开核验 |
 
-这里的接入成本是架构工作量判断，不是工期或报价承诺。Shopify Sidekick 是商户辅助产品，不应直接视为面向所有消费者的跨商户支付 Agent。
+这里的接入成本是架构工作量判断，不是工期或报价承诺。Shopify Sidekick 是商户辅助产品，不应直接视为面向所有消费者的跨商户支付 Agent。[S6]
 
 ## ⑤ 🧪 转化率、成本测算与 7-Card
 
@@ -113,10 +113,13 @@ sequenceDiagram
 
 ```text
 有效订单率 = 成立且符合验收定义的订单数 / 合格实验会话数
-退货后贡献 = 实收净额 - 商品成本 - 履约 - 支付 - 退款/拒付 - Agent 服务成本
+退货后贡献 = 销售收款（退款与费用扣除前） - 实际退款/拒付损失
+           - 商品净成本 - 履约 - 支付服务费 - Agent 服务成本
 每有效订单服务成本 = 全部实验服务成本 / 有效订单数
 若分母缺失或为 0：结果未定义，不记成 0
 ```
+
+退款与拒付损失按唯一资金事件去重，同一损失只计一次；若使用已扣退款的净收款口径，不再扣一次退款。
 
 [七张 4:5 卡片](../reports/2026-12-20-commerce-selection/retail/index.html)展示架构、案例、计划验收矩阵、授权契约、扰动计划、未测时延与上线边界；**不是模型 benchmark，也不声称生产已验证**。
 
@@ -131,12 +134,13 @@ sequenceDiagram
 - [ ] 跟踪退款后毛利，而非只看点击率与加购率。
 - [ ] 商户合同、国家范围、数据最小化与运营责任已评审。
 
-**官方来源（检索于 2026-12-20 BJT）**
+**官方来源（检索于 2026-12-20 / 21 BJT）**
 
 - [S1 Shopify：Carts and checkout for agents](https://shopify.dev/docs/agents/carts-and-checkout)；页面未提供已核验的更新日期。
 - [S2 Shopify：Cart delivery groups can include pickup](https://shopify.dev/changelog/posts/cart-delivery-groups-can-include-a-pickup-group)；公告 2026-12-02，生效 2026-12-07。
 - [S3 Microsoft：Use Power Platform connectors](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors)。
 - [S4 Stripe：Refund and cancel payments](https://docs.stripe.com/refunds?locale=en-US)。
 - [S5 Stripe：Shared payment tokens — agents](https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent&locale=en-US)。
+- [S6 Shopify：Getting started with Sidekick](https://help.shopify.com/en/manual/ai-powered-tools/sidekick/set-up)；官方检索摘要说明其在商户后台使用，不能代表商户与客户交谈。直接页面读取 403。
 
 AI 辅助研究；架构建议不是法律意见、商户可用性承诺或支付认证。

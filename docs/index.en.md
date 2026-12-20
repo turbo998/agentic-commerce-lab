@@ -2,7 +2,9 @@
 
 🌐 **Language / 语言切换**: **[中文总目录 (`docs/index.md`)](index.md)** | **English Full Catalog (Current)** | **[Back to Repository Home (`README.en.md`)](../README.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](../live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](../benchmark-cards.en.html)**
 
-> Complete catalog of **`800` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across the 6 core Enterprise Agentic Commerce architectural pillars.
+> The base catalog contains **`800` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across six core architectural pillars. New nightly research is indexed separately from historical counts.
+
+**Latest commercial selection research**: [Night-of-2026-12-20 bilingual FAQs](research/2026-12-20-commercial-agent-selection-index.en.md) · [Self-contained H5 / seven-card workbench](../reports/2026-12-20-commerce-selection/index.en.html). Retail, procurement, travel, returns, SaaS, grounding and production eligibility; unmeasured commercial outcomes remain `not_measured`.
 
 ## Quick Navigation
 

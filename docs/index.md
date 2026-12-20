@@ -2,7 +2,9 @@
 
 🌐 **语言切换 / Language**: **中文总目录 (当前)** | **[English Full Catalog (`docs/index.en.md`)](index.en.md)** | **[返回仓库首页 (`README.md`)](../README.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](../live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](../benchmark-cards.html)**
 
-> 本目录汇集 **`800` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，全部围绕企业级智能体商业的六大核心架构域组织，提供清晰的技术对比矩阵、Mermaid 架构图与生产落地清单。
+> 既有目录汇集 **`800` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，按企业级智能体商业六大架构域组织。新增当班研究单独索引，避免混淆历史计数与新专题。
+
+**最新商业选型研究**：[2026-12-20 当班双语 FAQ](research/2026-12-20-commercial-agent-selection-index.md) · [自包含 H5 / 七卡工作台](../reports/2026-12-20-commerce-selection/index.html)。聚焦零售、企业采购、差旅、售后、SaaS、接地与生产准入；未测商业结果标记 `not_measured`。
 
 ## 快速导航
 

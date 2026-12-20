@@ -1,0 +1,109 @@
+{
+  "report_type": "initial_document_observation_not_runtime_validation",
+  "commercial_measurement_status": "not_measured",
+  "full_night_observation": false,
+  "source_watch_is_nonblocking_input": true,
+  "raw_document_bodies_archived": false,
+  "snapshot": {
+    "started_at_bjt": "2026-12-21T00:44:03.848613+08:00",
+    "finished_at_bjt": "2026-12-21T00:44:09.345280+08:00",
+    "observations": [
+      {
+        "id": "webiq-pricing",
+        "url": "https://learn.microsoft.com/en-us/web-iq/resources/pricing",
+        "fetched_url": "https://learn.microsoft.com/en-us/web-iq/resources/pricing",
+        "status": "ok",
+        "sha256": "1a2d148f3ea92382bb6c3fd8175e56c619055b4938839e05f458ed4f210cb56d",
+        "change": "baseline",
+        "error": null,
+        "policy_facts": null,
+        "policy_change": null,
+        "policy_error": null
+      },
+      {
+        "id": "foundry-identity",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/identity-access-overview",
+        "fetched_url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/identity-access-overview",
+        "status": "ok",
+        "sha256": "f4b0f9e2e21812e19edcafe091c21f29e2970e51107accf88f783df38ccc8d1c",
+        "change": "baseline",
+        "error": null,
+        "policy_facts": null,
+        "policy_change": null,
+        "policy_error": null
+      },
+      {
+        "id": "copilot-connectors",
+        "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors",
+        "fetched_url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors",
+        "status": "ok",
+        "sha256": "f7b7643cc55d09aa6fb7e0ec4317467af7c4f7899ba3ccde81ff5dba29fe4686",
+        "change": "baseline",
+        "error": null,
+        "policy_facts": null,
+        "policy_change": null,
+        "policy_error": null
+      },
+      {
+        "id": "stripe-agentic-preview",
+        "url": "https://docs.stripe.com/agentic-commerce/concepts/agentic-tokens?locale=en-US",
+        "fetched_url": "https://docs.stripe.com/agentic-commerce/concepts/agentic-tokens.md?locale=en-US",
+        "status": "ok",
+        "sha256": "f2393a5c132d1f032293a646b4440332447b33910da3a9e49948bf5c069c1d99",
+        "change": "baseline",
+        "error": null,
+        "policy_facts": null,
+        "policy_change": null,
+        "policy_error": null
+      },
+      {
+        "id": "stripe-seller-grant",
+        "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent&locale=en-US",
+        "fetched_url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent&locale=en-US",
+        "status": "ok",
+        "sha256": "3f65ffb262cdb15ba8e4808dc5013879f037fe4b6aeefb95d8b31320f2633a97",
+        "change": "baseline",
+        "error": null,
+        "policy_facts": null,
+        "policy_change": null,
+        "policy_error": null
+      },
+      {
+        "id": "visa-onboarding",
+        "url": "https://developer.visa.com/docs/visa-intelligent-commerce",
+        "fetched_url": "https://developer.visa.com/docs/visa-intelligent-commerce",
+        "status": "ok",
+        "sha256": "21f88db4dc87ff76566849050f1938b729e0f46e9081ed8a8acffd947a0998c5",
+        "change": "baseline",
+        "error": null,
+        "policy_facts": null,
+        "policy_change": null,
+        "policy_error": null
+      },
+      {
+        "id": "stripe-retention",
+        "url": "https://docs.stripe.com/billing/retention/rules?locale=en-US",
+        "fetched_url": "https://docs.stripe.com/billing/retention/rules.md?locale=en-US",
+        "status": "ok",
+        "sha256": "eae8bafe41bfac0d4190711925c4b2c089d8a52fc769cff891ca286531c2b8c7",
+        "change": "baseline",
+        "error": null,
+        "policy_facts": null,
+        "policy_change": null,
+        "policy_error": null
+      },
+      {
+        "id": "paypal-toolkit",
+        "url": "https://raw.githubusercontent.com/paypal/agent-toolkit/main/README.md",
+        "fetched_url": "https://raw.githubusercontent.com/paypal/agent-toolkit/main/README.md",
+        "status": "ok",
+        "sha256": "94692b31dcb28b6bbb5d46eee9385430b245df4b7bf44338414cf37529428997",
+        "change": "baseline",
+        "error": null,
+        "policy_facts": null,
+        "policy_change": null,
+        "policy_error": null
+      }
+    ]
+  }
+}

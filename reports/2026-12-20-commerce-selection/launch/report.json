@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "商业 Agent 生产准入门禁", "en": "Commercial agent production-access gates"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "document_observation_status": "initial_narrow_snapshot_sealed_further_watch_nonblocking",
+  "sources": [
+    {"label": "Foundry identity boundaries", "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/identity-access-overview"},
+    {"label": "Copilot Studio connector credentials", "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors"},
+    {"label": "Visa production onboarding", "url": "https://developer.visa.com/docs/visa-intelligent-commerce"},
+    {"label": "Stripe network tokens: private preview", "url": "https://docs.stripe.com/agentic-commerce/concepts/agentic-tokens?locale=en-US"},
+    {"label": "PayPal official Toolkit", "url": "https://github.com/paypal/agent-toolkit"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · PRODUCTION ACCESS",
+      "headline": {"zh-CN": "工具可发现，不代表生产交易获准", "en": "A discoverable tool is not production transaction authority"},
+      "paragraphs": {"zh-CN": ["独立验证身份、下游权限、商户能力、买方批准、支付计划资格和资金收据。任何一项未知都不自动放行。"], "en": ["Independently verify identity, downstream authority, merchant support, buyer approval, program eligibility and money receipts. Unknown gates never auto-pass."]},
+      "columns": {"zh-CN": ["场景：零售辅助 / 企业采购 / 网络支付", "输入：主体、权限、账户/地区、批准版本", "动作：证据核验 → 有权批准 → 受限灰度；生产 KPI 未测"], "en": ["Cases: retail assistance / procurement / network payments", "Input: principals, permissions, account/region, approval version", "Action: verify → authorized approval → bounded canary; production KPIs unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: PUBLIC TOOLKIT",
+      "headline": {"zh-CN": "公开 SDK 不能替代支付网络准入", "en": "A public SDK does not replace payment-network enrollment"},
+      "paragraphs": {"zh-CN": ["合成案例：开发者能看到付款工具，但没有商户/网络生产资格。保留建议或 sandbox，不谎报真实执行。", "choice：参与方接入路径；noul：资格是否核验；score：模型置信度 not_measured。"], "en": ["Synthetic case: payment tools are visible without merchant/network production access. Remain in assistance or sandbox; do not claim execution.", "choice: participant access model; noul: eligibility verified; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · EVIDENCE LAYERS",
+      "headline": {"zh-CN": "文档、模拟、sandbox 与生产证据分层", "en": "Documents, simulation, sandbox and production are distinct evidence"},
+      "paragraphs": {"zh-CN": ["离线检查不证明卡网络认证。✕ 标记应拒绝的推论，不是实测失败率。"], "en": ["Offline checks do not certify a network integration. ✕ marks an invalid inference, not a measured failure rate."]},
+      "table": {"headers": {"zh-CN": ["证据", "推论", "结果", "动作"], "en": ["EVIDENCE", "INFERENCE", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["文档可读", "本租户生产可用", "✕ 无依据", "核验账户"], ["单元通过", "真实付款成功", "✕ 无依据", "分层验收"], ["sandbox", "全部地区可用", "✕ 无依据", "核验生产范围"]], "en": [["Readable docs", "Tenant production access", "✕ Unsupported", "Verify account"], ["Unit tests", "Live payment success", "✕ Unsupported", "Layered evidence"], ["Sandbox", "All regions enabled", "✕ Unsupported", "Verify scope"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "所有生产门禁都必须有独立证据", "en": "Every production gate needs independent evidence"},
+      "paragraphs": {"zh-CN": ["示意业务契约；文档变化不能自动扩大工具或资金权限。"], "en": ["Illustrative contract. Documentation changes cannot automatically expand tool or payment authority."]},
+      "code": {"zh-CN": ["{ caller, represented_principal, merchant,\n  downstream_permission, approved_quote,\n  payment_program, region, operation_id }", "↓ 所有门禁满足，不计算模型概率\n未核验 → 辅助 / sandbox / 人工\n获准灰度 → 原订单/资金对象回读\n异常 → 停新交易，保留补偿与对账"], "en": ["{ caller, represented_principal, merchant,\n  downstream_permission, approved_quote,\n  payment_program, region, operation_id }", "↓ all gates satisfied, not a model probability\nUnverified → assistance / sandbox / human\nApproved canary → original order/fund readback\nException → stop new trades, preserve recovery"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "读取失败应保留 unknown，不当作未变化", "en": "Failed reads remain unknown, not unchanged"},
+      "paragraphs": {"zh-CN": ["文档观测保留最后成功指纹；文本变化只触发复核。计划检查账户、地区与资格缺失，不声称实时支付验证。"], "en": ["Document observation retains the last successful fingerprint; text changes trigger review only. Plan missing-account/region/eligibility checks, not live payment validation."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["账户资格", null, null, null], ["地区限制", null, null, null], ["买方批准", null, null, null]], "en": [["Account access", null, null, null], ["Region limit", null, null, null], ["Buyer approval", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · DOCUMENT OBSERVATION ONLY",
+      "headline": {"zh-CN": "文档读取不能成为支付时延或成功率", "en": "Document access is not payment latency or success"},
+      "paragraphs": {"zh-CN": ["本轮封存初始窄范围文档观测，仅保存时点、状态和文本指纹，见 source-observations.json。后续监测不阻塞独立专题。没有调用付款或模型 API。", "接入成本包含资格、认证、开发、平台、人工与对账。没有真实成本或时延，不绘制性能柱。"], "en": ["This round seals initial narrow document observations: timestamps, status and text fingerprints in source-observations.json. Further monitoring does not block independent topics. No payment or model API invoked.", "Integration costs include eligibility, certification, development, platform, review and reconciliation. No measured cost/latency bars."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "缺少生产资格时，退回可信辅助", "en": "Without production eligibility, stay in trustworthy assistance"},
+      "paragraphs": {"zh-CN": ["优先商户结账与既有 ERP 审批。网络支付先验证参与方与账户资格，不将 preview 或模拟包装为生产验收。"], "en": ["Prefer merchant checkout and existing ERP approvals. Verify network participants and account eligibility; preview or simulation is not production acceptance."]},
+      "good_fit": {"zh-CN": "有来源的辅助；明确批准的 sandbox；具备真实收据的受限生产灰度。", "en": "Sourced assistance; approved sandbox; bounded production with real receipts."},
+      "not_for": {"zh-CN": "把 SDK 可见当扣款权限；自动扩大地区；凭文档读取宣称认证完成。", "en": "SDK visibility as payment authority; automatic geography expansion; document reads as certification."}}
+  ]
+}

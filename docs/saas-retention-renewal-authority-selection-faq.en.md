@@ -113,12 +113,15 @@ No platform retention rates were measured. There is no established universal pri
 ## ⑤ 🧪 Retention, cost and seven cards
 
 ```text
-Net retention contribution = comparable treatment/control contribution difference
-                           - incremental incentive and agent/review/operations cost
+Net retention contribution = comparable after-discount treatment contribution
+                           - comparable after-discount control contribution
+                           - incremental agent/review/operations cost
 Valid acceptance = explicitly accepted, applied offers / eligible offer exposures
 Cancellation completion = terminations meeting user intent / eligible cancel requests
 Unfinished observation window or unknown denominator: not_measured, never prefilled zero
 ```
+
+Discounts are already reflected in after-discount contribution; do not subtract incentive cost again. Use matching cost definitions and observation periods.
 
 Randomize by customer account to avoid contamination across subscriptions. Preregister an observation period and report contribution after discounts, cancellation friction, later recancellation, payment failure and escalation—not only “keep” clicks. Measure customer waiting separately from billing service latency.
 

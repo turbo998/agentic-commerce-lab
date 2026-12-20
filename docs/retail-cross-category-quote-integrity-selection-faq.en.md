@@ -103,7 +103,7 @@ sequenceDiagram
 | Foundry + LangGraph / Semantic Kernel | Multi-merchant custom transactions | Higher; own deployment, state and operations | Independent payment controls and explicit operation approval | Custom ERP / CRM / PSP adapters | Model + retrieval + orchestration + operations, `not_measured` |
 | Seller-scoped Stripe SPT | Integrated seller payment grants | Seller profile and payment integration | Bind seller, currency, spending cap and expiry; handle challenges [S5] | Documented countries and seller enrollment, not global acceptance | Verify separately from acquiring fees |
 
-Effort labels describe architecture work, not delivery-time commitments. Shopify Sidekick is merchant assistance, not automatically a cross-merchant consumer payment agent.
+Effort labels describe architecture work, not delivery-time commitments. Shopify Sidekick is merchant assistance, not automatically a cross-merchant consumer payment agent.[S6]
 
 ## ⑤ 🧪 Conversion, cost and seven cards
 
@@ -113,11 +113,13 @@ Preregister buyer/account randomization with price and promotion stratification.
 
 ```text
 Valid-order rate = qualifying accepted orders / eligible experiment sessions
-Contribution = net collections - goods - fulfillment - payment
-               - refunds/disputes - agent service cost
+Contribution = sales collections before refunds/fees - actual refund/dispute losses
+               - net goods cost - fulfillment - payment fees - agent service cost
 Service cost per valid order = all experiment service cost / valid orders
 Missing or zero denominator: undefined, not zero
 ```
+
+Deduplicate refund/dispute losses by money event. If collections are already net of refunds, do not subtract refunds again.
 
 The [seven 4:5 cards](../reports/2026-12-20-commerce-selection/retail/index.en.html) cover architecture, a case, planned acceptance, an authority contract, perturbation plans, unmeasured latency and launch boundaries. **This is not a model benchmark or evidence of production validation.**
 
@@ -132,12 +134,13 @@ The [seven 4:5 cards](../reports/2026-12-20-commerce-selection/retail/index.en.h
 - [ ] Evaluate margin after returns rather than clicks alone.
 - [ ] Review merchant contracts, geographic eligibility, data minimization and operational ownership.
 
-**Official sources, retrieved 2026-12-20 BJT**
+**Official sources, retrieved December 20/21, 2026 BJT**
 
 - [S1 Shopify: Carts and checkout for agents](https://shopify.dev/docs/agents/carts-and-checkout); update date not independently established.
 - [S2 Shopify: Cart delivery groups can include pickup](https://shopify.dev/changelog/posts/cart-delivery-groups-can-include-a-pickup-group); published December 2, effective December 7, 2026.
 - [S3 Microsoft: Use Power Platform connectors](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors).
 - [S4 Stripe: Refund and cancel payments](https://docs.stripe.com/refunds?locale=en-US).
 - [S5 Stripe: Shared payment tokens, agents](https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent&locale=en-US).
+- [S6 Shopify: Getting started with Sidekick](https://help.shopify.com/en/manual/ai-powered-tools/sidekick/set-up); official indexed excerpt establishes merchant-admin use and inability to talk to customers on the merchant's behalf. Direct fetch returned 403.
 
 AI-assisted research; not legal advice, an availability guarantee or payment certification.
