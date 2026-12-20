@@ -30,6 +30,7 @@
 | 22 | [企业采购付款：发票识别与三单匹配](../procure-to-pay-invoice-capture-three-way-match-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/invoice-match/index.html) |
 | 23 | [Agent 支付协议：授权对象与Step-up](../agent-payment-authority-step-up-protocol-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/payment-authority/index.html) |
 | 24 | [零售礼卡混合支付：余款与退款分配](../retail-gift-card-split-tender-refund-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/split-tender/index.html) |
+| 25 | [零售促销：优惠组合、价格基数与毛利](../retail-promotion-combinability-price-authority-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/discount-stack/index.html) |
 
 **阅读口径**：案例为 `synthetic`；来源为官方文档。商业转化、延迟、模型能力与生产支付结果未测即写 `not_measured`。官方价格使用 `official_list_price`，按计费单位、地域与检索日期解释，不冒充客户报价。
 

@@ -14,7 +14,7 @@ body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Ca
 <h1>商业智能体：选型与交易授权工作台</h1>
 <p>2026-12-20 BJT · <a href='index.en.html'>中文 / English</a> · <a href='../../docs/research/2026-12-20-commercial-agent-selection-index.md'>FAQ catalog / 双语目录</a></p>
 <aside><strong>Evidence / 证据口径</strong><p>案例为 synthetic；商业 KPI 为 not_measured。卡片不是模型 benchmark。官方价格、合成预算与真实账单必须区分。</p></aside>
-<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>全部 (24)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>零售 / 差旅 / 售后 (8)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>企业流程 / 采购 (6)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>支付 / 金融 (3)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS 生命周期 (4)</label><input type='radio' name='topic-category' id='filter-grounding'><label for='filter-grounding'>商业接地 (1)</label><input type='radio' name='topic-category' id='filter-platform'><label for='filter-platform'>平台 / 生产准入 (2)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
+<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>全部 (25)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>零售 / 差旅 / 售后 (9)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>企业流程 / 采购 (6)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>支付 / 金融 (3)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS 生命周期 (4)</label><input type='radio' name='topic-category' id='filter-grounding'><label for='filter-grounding'>商业接地 (1)</label><input type='radio' name='topic-category' id='filter-platform'><label for='filter-platform'>平台 / 生产准入 (2)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
 <article class='topic' data-round='1' data-category='commerce'>
 <span class='tag'>ROUND 1 · RETAIL</span>
 <h2>搭配成立后，才进入交易授权</h2>
@@ -158,6 +158,12 @@ body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Ca
 <h2>礼卡是支付储值，不是商品折扣或现金到账</h2>
 <p>原tender、实际余款、退款目的地与客户选择分层。不同平台成功语义不强等价。</p>
 <a href='split-tender/index.html'>阅读 7-Card</a> · <a href='../../docs/retail-gift-card-split-tender-refund-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='25' data-category='commerce'>
+<span class='tag'>ROUND 25 · DISCOUNT-STACK</span>
+<h2>20%与10%可为72或70，类别和基数决定</h2>
+<p>Agent推荐促销，商户引擎确认资格与最终报价；manual override有独立权限。</p>
+<a href='discount-stack/index.html'>阅读 7-Card</a> · <a href='../../docs/retail-promotion-combinability-price-authority-selection-faq.md'>阅读全文</a>
 </article>
 <aside><strong>Launch boundary / 上线边界</strong><p>模型提出方案；确定性服务核验权限、预算、报价、幂等与终态。工具可调用不等于生产交易获准。</p></aside>
 </main>

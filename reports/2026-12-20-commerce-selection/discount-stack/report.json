@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "零售促销组合与价格权威", "en": "Retail promotion combinability and price authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "discount_illustration": {"provenance": "synthetic", "currency": "USD", "base": "100", "product_discount_pct": "20", "order_discount_pct": "10", "sequential_price": "72", "common_base_order_price": "70", "difference": "2", "actual_checkout": null, "actual_margin": null},
+  "sources": [
+    {"label": "Shopify classes/bases/combinations", "url": "https://help.shopify.com/en/manual/discounts/discount-combinations.md"},
+    {"label": "Commerce bases/override/settings", "url": "https://learn.microsoft.com/dynamics365/commerce/price-settings"},
+    {"label": "Commerce concurrency model", "url": "https://learn.microsoft.com/dynamics365/commerce/dev-itpro/apply-multiple-retail-discounts"},
+    {"label": "Salesforce official indexed priority; direct Loading", "url": "https://help.salesforce.com/s/articleView?id=cc.b2c_promotion_priority_rules.htm&language=en_US&type=5"},
+    {"label": "Salesforce official indexed compatibility", "url": "https://help.salesforce.com/s/articleView?id=cc.b2c_promotion_compatibility.htm&language=en_US&type=5"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · RETAIL PROMOTIONS",
+      "headline": {"zh-CN": "20%与10%可为72或70，类别和基数决定", "en": "20% and10% can yield72 or70: classes and bases decide"},
+      "paragraphs": {"zh-CN": ["Agent推荐促销，商户引擎确认资格与最终报价；manual override有独立权限。"], "en": ["Agents recommend; merchant engines validate eligibility/quotes; manual overrides have separate authority."]},
+      "columns": {"zh-CN": ["场景：Shopify / Dynamics / Salesforce", "输入：客户/cart、class/base、mode/priority", "动作：资格/组合 → 实际报价 → 确认；未测"], "en": ["Cases: Shopify / Dynamics / Salesforce", "Input: customer/cart/class/base/mode/priority", "Action: eligibility/rules → quote → approval; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: SAME PERCENT, DIFFERENT BASE",
+      "headline": {"zh-CN": "合成product20%再order10%实付72，非70", "en": "Synthetic product20% then order10% gives72, not70"},
+      "paragraphs": {"zh-CN": ["Base100先到80再到72；two-order/common-base可为70。算例不是实际checkout。", "choice：商户引擎；noul：class/base/资格；score：转化/毛利 not_measured。"], "en": ["Base100 becomes80 then72; common-base order offers can give70. Not actual checkout.", "choice: engine; noul: class/base/eligibility; score: conversion/margin not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "禁止discount不等于禁止price override", "en": "Discount prohibition is not price-override prohibition"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论，未操作真实商户优惠。"], "en": ["✕ marks unsupported inference; no live promotions modified."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["任意20+10", "统一70", "✕ 不成立", "class/base"], ["best discount", "全局最优", "✕ 不保证", "引擎规则"], ["discount block", "禁止改价", "✕ 不推出", "独立权限"]], "en": [["Any20+10", "Always70", "✕ Invalid", "Class/base"], ["Best discount", "Global optimum", "✕ Not guaranteed", "Engine rules"], ["Discount block", "No override", "✕ Not implied", "Separate access"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "全局concurrency model不是单项discount mode", "en": "Global concurrency model is not a per-discount mode"},
+      "paragraphs": {"zh-CN": ["业务示意，不是provider payload；权威结果与原line分配保持一致。"], "en": ["Business contract, not provider payload; preserve authoritative results/allocations."]},
+      "code": {"zh-CN": ["{ customer_scope, cart_version, discount_sources,\n  classes, bases, global_model, modes, priorities,\n  manual_override_approval, final_quote }", "↓ 当前资格与组合配置\n商户引擎实际报价，不保证全局穷举\nmanual override → 独立reason/role/批准\n价格/购买范围确认 → 幂等交易"], "en": ["{ customer_scope, cart_version, discount_sources,\n  classes, bases, global_model, modes, priorities,\n  manual_override_approval, final_quote }", "↓ current eligibility/combinations\nMerchant quote, no exhaustive optimum promise\nManual override → separate reason/role/approval\nPrice/scope approval → transaction"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK · SYNTHETIC RULE ARITHMETIC",
+      "headline": {"zh-CN": "改变class/base让合成价从72变70，不是性能差异", "en": "Changed class/base moves synthetic72 to70, not performance"},
+      "paragraphs": {"zh-CN": ["声明规则算例与确定性公式，不是运行模型/商户后的结果；真实一致率为空。"], "en": ["Declared deterministic formulas, not model/merchant execution; actual consistency unknown."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "规则扰动", "差USD"], "en": ["QUESTION", "ORIGINAL", "RULE CHANGE", "DELTA USD"]}, "rows": {"zh-CN": [["class/base算例", "72", "70", "-2"], ["真实checkout", null, null, null]], "en": [["Class/base illustration", "72", "70", "-2"], ["Actual checkout", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · COMMERCIAL OUTCOMES UNMEASURED",
+      "headline": {"zh-CN": "便宜2的合成报价不证明转化或毛利提高", "en": "Synthetic2 cheaper does not prove conversion or margin gain"},
+      "paragraphs": {"zh-CN": ["没有实际时延柱。折后收入已含折扣，不再重复减；费用与ROI未测。", "不同Experiment客户可能有不同优惠资格。TCO包含平台、集成、营销、退款与人工。"], "en": ["No latency bars. Discounted revenue already includes discounts; costs/ROI unmeasured.", "Experiment eligibility can differ. TCO includes platforms/integration/marketing/refunds/review."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "展示真实商户规则与结果，不许诺通用优惠算法", "en": "Explain merchant rules/results, not universal promotion algorithms"},
+      "paragraphs": {"zh-CN": ["客户scope、优惠来源与权限明确；Salesforce为官方索引证据，部署需另验。"], "en": ["Known scope/sources/access; Salesforce uses official indexed evidence, not deployed acceptance."]},
+      "good_fit": {"zh-CN": "可信优惠、当前cart、商户price engine与批准改价。", "en": "Trusted offers/current carts/merchant engines/approved overrides."},
+      "not_for": {"zh-CN": "所有percent相加/相乘；虚构coupon；折扣成本重复减；全局最优承诺。", "en": "Universal percent math; invented coupons; double subtraction; global optimum promises."}}
+  ]
+}
