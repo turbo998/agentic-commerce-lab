@@ -1,0 +1,41 @@
+{
+  "title": {"zh-CN": "企业报价转单与价格权威", "en": "Enterprise quote conversion and price authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Dynamics dual-write, updated 2026-09-01", "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/dual-write-prospect-to-cash"},
+    {"label": "Dynamics origin and ownership", "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/data-entities/add-efficiency-in-quote-to-cash-concept"},
+    {"label": "Salesforce CPQ: indexed official evidence", "url": "https://help.salesforce.com/s/articleView?id=sf.cpq_guidelines_create_orders.htm&language=en_US&type=5"},
+    {"label": "SAP simulation: indexed official evidence", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/19d48293097f4a2589433856b034dfa5/b64937ce2692427594ee794ad033b8b3.html"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · QUOTE TO ORDER",
+      "headline": {"zh-CN": "CRM 赢单不等于 ERP 订单与收款", "en": "A CRM win is not an ERP order or collection"},
+      "paragraphs": {"zh-CN": ["客户接受完整商业报价。Agent 转单需验证价格权威、主体、币种、税费、交付与付款条件。"], "en": ["Customers accept complete terms. Quote conversion verifies price authority, entity, currency, tax, fulfillment and payment terms."]},
+      "columns": {"zh-CN": ["场景：Dynamics / CPQ + ERP / SAP", "输入：接受版本、定价权威、商业条件", "动作：复核 → 幂等建单 → 回读；转化未测"], "en": ["Cases: Dynamics / CPQ + ERP / SAP", "Input: accepted version, price authority, terms", "Action: revalidate → idempotent order → readback; conversion unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: APPROVED PRICE",
+      "headline": {"zh-CN": "两套系统算价，不能自动取较低值", "en": "Two pricing engines do not justify choosing the lower result"},
+      "paragraphs": {"zh-CN": ["合成案例：CRM 接受价与 ERP 税费/折扣计算不同。确定最终价格权威，实质变化重新确认。", "choice：权威系统；noul：是否匹配接受版本；score：模型置信度 not_measured。"], "en": ["Synthetic case: CRM acceptance differs from ERP taxes/discounts. Establish authority and reapprove material changes.", "choice: authority; noul: accepted version matches; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "模拟、激活和付款是不同证据", "en": "Simulation, activation and payment are different evidence"},
+      "paragraphs": {"zh-CN": ["计划验收；✕ 为应拒绝的推论，不是实测失败。"], "en": ["Planned checks; ✕ marks invalid inference, not measured failure."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["ERP 模拟", "认定订单存在", "✕ 无依据", "正式建单回读"], ["CPQ 激活", "认定已收款", "✕ 无依据", "资金回读"], ["创建超时", "新建另一单", "✕ 未执行", "原键回读"]], "en": [["ERP simulation", "Order exists", "✕ Unsupported", "Actual-order readback"], ["CPQ activation", "Payment collected", "✕ Unsupported", "Money readback"], ["Create timeout", "Create another", "✕ Not executed", "Original-key readback"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Origin 与 Ownership 控制不同问题", "en": "Origin and Ownership answer different questions"},
+      "paragraphs": {"zh-CN": ["Dynamics 来源、生命周期权威与系统状态独立。下面为示意业务契约。"], "en": ["Dynamics origin, lifecycle ownership and system statuses are distinct. Illustrative contract below."]},
+      "code": {"zh-CN": ["{ accepted_quote_version, legal_entity, currency,\n  final_terms, price_authority, operation_id }", "↓ 定价与接受证据核验\n实质变化 → 重新确认\n创建 → 原 ERP 订单回读\n预付款 / 账期应收 → 独立资金流程"], "en": ["{ accepted_quote_version, legal_entity, currency,\n  final_terms, price_authority, operation_id }", "↓ price/acceptance verification\nMaterial change → reapprove\nCreate → original ERP order readback\nPrepayment / receivables → separate money flow"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "状态同名不代表商业含义相同", "en": "Identical status names need not mean identical business states"},
+      "paragraphs": {"zh-CN": ["计划扰动状态映射、批准后税费变化、重复建单与超时。没有生产集成实测。"], "en": ["Plan status mapping, changed tax, duplicate creation and timeout cases. No production integration measured."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["状态映射", null, null, null], ["价格变化", null, null, null], ["重复建单", null, null, null]], "en": [["Status mapping", null, null, null], ["Price change", null, null, null], ["Duplicate order", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "转单时延与回款时间分别衡量", "en": "Order-conversion latency and collection time are separate"},
+      "paragraphs": {"zh-CN": ["测量报价复核、客户等待、ERP 创建、对账与异常。未测不画时延柱。", "完整成本包含连接器许可、模型/API、人工、运维与补偿。不能只用成功 API 次数作为分母。"], "en": ["Measure quote checks, customer waiting, ERP creation, reconciliation and exceptions. No measured bars.", "Include connector licenses, models/APIs, review, operations and compensation. Successful API calls are not the denominator."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "优先沿用已有 CRM–ERP 商业权威", "en": "Reuse established CRM–ERP business authority"},
+      "paragraphs": {"zh-CN": ["异构平台采用受控转换服务与 Saga。原生同步不自动保证跨系统原子事务；具体版本和资格仍需核验。"], "en": ["Use governed conversion services and Sagas across systems. Native sync is not automatic cross-system atomicity; verify versions and eligibility."]},
+      "good_fit": {"zh-CN": "已批准报价转换；有价格权威的双系统；可回读订单。", "en": "Approved conversion; defined price authority; readback-capable orders."},
+      "not_for": {"zh-CN": "模型任意改价；未知结果重建订单；把模拟当履约。", "en": "Model-generated price overrides; duplicate orders on unknown outcomes; simulation as fulfillment."}}
+  ]
+}
