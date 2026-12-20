@@ -1,0 +1,41 @@
+{
+  "title": {"zh-CN": "企业续费、预算与采购卡", "en": "Enterprise renewal, budgets and P-cards"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Dynamics commitment and requisition distinction", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-agreements"},
+    {"label": "Ramp funds and spend programs", "url": "https://support.ramp.com/ramp-card-management/"},
+    {"label": "Brex P-cards and feature limitations", "url": "https://www.brex.com/support/brex-card-overview.md"},
+    {"label": "Stripe Issuing control semantics", "url": "https://docs.stripe.com/issuing/controls/spending-controls?locale=en-US"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · ENTERPRISE RENEWAL",
+      "headline": {"zh-CN": "卡能扣款，不代表软件续费获准", "en": "A chargeable card is not software-renewal approval"},
+      "paragraphs": {"zh-CN": ["采购批准、企业预算与卡控制分层；绑定供应商、周期、合同、席位和金额范围。"], "en": ["Separate purchasing approval, budgets and card controls; bind supplier, period, contract, seats and amount."]},
+      "columns": {"zh-CN": ["场景：发票 / 采购卡 / shared funds", "输入：有效批准、合同、预算与付款路径", "动作：核验 → 预留 → 支付/发票回读；未测"], "en": ["Cases: invoice / P-card / shared funds", "Input: valid authority, contract, budget and payment path", "Action: verify → reserve → payment/invoice readback; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: ANNUAL RENEWAL",
+      "headline": {"zh-CN": "去年批准不自动覆盖今年范围变化", "en": "Last year's approval does not automatically cover changed scope"},
+      "paragraphs": {"zh-CN": ["合成案例：席位、价格或收款主体变更。仅在有效常设批准范围内执行，超范围交采购/财务。", "choice：采购权威；noul：范围匹配；score：模型置信度 not_measured。"], "en": ["Synthetic: seats, price or payee changes. Execute only within valid standing authority; escalate outside scope.", "choice: authority; noul: scope match; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "采购申请、预算预留与卡限额不是同一对象", "en": "Requisition, reservation and card limit are different objects"},
+      "paragraphs": {"zh-CN": ["✕ 标记不成立的推论，未操作真实企业账户。"], "en": ["✕ marks invalid inference; no actual enterprise account operated."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["申请继承价格", "认定协议额度已占", "✕ 无依据", "PO/预算校验"], ["卡额度足够", "任意涨价续费", "✕ 未执行", "批准核验"], ["员工离职", "一律停所有续费", "✕ 无依据", "部门 owner"]], "en": [["Inherited price", "Commitment reserved", "✕ Unsupported", "PO/budget check"], ["Card capacity", "Any increase allowed", "✕ Not executed", "Approval check"], ["Offboarding", "Stop all renewals", "✕ Unsupported", "Department owner"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "常设批准需要明确周期与收款主体", "en": "Standing approval needs explicit period and payee"},
+      "paragraphs": {"zh-CN": ["示意业务契约；卡级控制不扩大企业采购授权。"], "en": ["Illustrative contract; card controls do not expand purchasing authority."]},
+      "code": {"zh-CN": ["{ supplier_entity, agreement_version, period,\n  seats, currency, amount_scope, approval_id,\n  reservation_id, payment_operation }", "↓ 批准 + 合同 + 预算分别核验\n范围内 → 有限续费\n超范围 → 采购/财务再批准\n未知付款 → 原订阅/发票/资金回读"], "en": ["{ supplier_entity, agreement_version, period,\n  seats, currency, amount_scope, approval_id,\n  reservation_id, payment_operation }", "↓ verify approval, contract and budget separately\nIn scope → bounded renewal\nOutside → procurement/finance reapproval\nUnknown → original subscription/invoice/money readback"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "员工权限变化不等于公司合同终止", "en": "Employee access changes do not terminate corporate contracts"},
+      "paragraphs": {"zh-CN": ["计划 owner 更换、周期变化、MCC/主体差异和重复付款；没有实际成功率。"], "en": ["Plan ownership, period, MCC/entity and duplicate-payment cases; no measured success rates."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["owner 变更", null, null, null], ["周期/席位", null, null, null], ["MCC/主体", null, null, null]], "en": [["Owner change", null, null, null], ["Period/seats", null, null, null], ["MCC/entity", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "卡聚合延迟不能作为原子预算保障", "en": "Delayed card aggregation is not an atomic budget guarantee"},
+      "paragraphs": {"zh-CN": ["Stripe 官方描述 best-effort 支出聚合；Brex P-card 文档有 Budgets 限制。平台概念不能直接等同企业账本。", "未测时延不画柱；TCO 包含卡/FX/资金、人工、集成和失败续费中断。"], "en": ["Stripe documents best-effort aggregation; Brex P-card docs limit Budgets. Platform terms are not enterprise ledgers.", "No measured bars. TCO includes card/FX/funding, review, integration and failed-renewal interruption."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "续费连续性与采购权限都要有 owner", "en": "Continuity and purchasing authority both need ownership"},
+      "paragraphs": {"zh-CN": ["先按公司合同与批准设计，再挑合格 ERP/卡平台。不自动提额、换供应商或扩大周期。"], "en": ["Design from contracts and approval before selecting eligible ERP/cards. No automatic limit, supplier or period expansion."]},
+      "good_fit": {"zh-CN": "有效常设批准；专用 operational spend；可核验预算和发票。", "en": "Valid standing approval; dedicated operational spend; verifiable budgets/invoices."},
+      "not_for": {"zh-CN": "把卡限额当采购许可；依赖离职员工登录；未知付款再买。", "en": "Card caps as approval; departed-user dependency; repurchasing unknown payments."}}
+  ]
+}

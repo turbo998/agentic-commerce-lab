@@ -17,6 +17,7 @@
 | 9 | [零售库存预留与资金授权：双重 Hold](../retail-inventory-payment-hold-contract-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/inventory/index.html) |
 | 10 | [跨境数字产品 MoR：Managed Payments vs Paddle](../cross-border-digital-mor-managed-payments-paddle-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/mor/index.html) |
 | 11 | [SaaS 平台迁移：权益连续与防双重续费](../saas-platform-migration-renewal-cutover-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/subscription-migration/index.html) |
+| 12 | [企业 SaaS 续费：采购批准、预算与虚拟卡](../enterprise-saas-renewal-budget-virtual-card-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/enterprise-renewal/index.html) |
 
 **阅读口径**：案例为 `synthetic`；来源为官方文档。商业转化、延迟、模型能力与生产支付结果未测即写 `not_measured`。官方价格使用 `official_list_price`，按计费单位、地域与检索日期解释，不冒充客户报价。
 
