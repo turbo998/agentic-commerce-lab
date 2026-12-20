@@ -33,6 +33,7 @@
 | 25 | [零售促销：优惠组合、价格基数与毛利](../retail-promotion-combinability-price-authority-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/discount-stack/index.html) |
 | 26 | [企业供应商付款：收款人、账户变更与批准](../enterprise-supplier-beneficiary-onboarding-payment-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/beneficiary/index.html) |
 | 27 | [商业人工批准：持久恢复与框架选型](../commercial-human-approval-durable-orchestration-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/durable-approval/index.html) |
+| 28 | [跨境企业付款：FX报价、净收与转账](../cross-border-business-fx-quote-transfer-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/fx-transfer/index.html) |
 
 **阅读口径**：案例为 `synthetic`；来源为官方文档。商业转化、延迟、模型能力与生产支付结果未测即写 `not_measured`。官方价格使用 `official_list_price`，按计费单位、地域与检索日期解释，不冒充客户报价。
 

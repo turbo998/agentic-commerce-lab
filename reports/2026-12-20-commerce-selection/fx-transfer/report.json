@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "跨境企业FX与净收款权威", "en": "Business FX and recipient-net authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "fx_illustration": {"provenance": "synthetic", "source_currency": "USD", "target_currency": "EUR", "payer_budget": "100", "fee_taken_within_budget": "2", "rate": "0.9", "net": "88.20", "target_required": "90", "shortfall": "1.80", "scope": "hypothetical_fee_before_conversion_not_vendor_universal_formula", "actual_quote": null, "actual_receipt": null},
+  "sources": [
+    {"label": "Wise display/auth/fees/expiry", "url": "https://docs.wise.com/guides/product/send-money/quotes"},
+    {"label": "Air rate versus indicative amounts", "url": "https://www.airwallex.com/docs/transactional-fx/get-started/choose-your-fx-solution/quotes"},
+    {"label": "Air payer/net/approval", "url": "https://www.airwallex.com/docs/payouts/transfers/create-a-transfer"},
+    {"label": "Connect regions/model", "url": "https://docs.stripe.com/connect/connect-cross-border-payouts?locale=en-GB"},
+    {"label": "Wise sent not bank credit, indexed", "url": "https://docs.wise.com/guides/product/send-money/tracking/transfer-statuses"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · CROSS-BORDER BUSINESS",
+      "headline": {"zh-CN": "锁汇rate不等于保证金额或银行已入账", "en": "Locked rates do not guarantee amounts or bank credit"},
+      "paragraphs": {"zh-CN": ["Payer总支出与recipient净收双约束。报价、conversion、transfer和银行收款分层。"], "en": ["Constrain payer total and recipient net; separate quotes/conversion/transfers/receipts."]},
+      "columns": {"zh-CN": ["场景：Wise / Air FX与transfer / Connect", "输入：金额两侧、fees、recipient与expiry", "动作：完整报价 → 有界批准 → 资金回读；未测"], "en": ["Cases: Wise/Air FX-transfers/Connect", "Input: amount sides/fees/recipient/expiry", "Action: quote → bounded approval → funds; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: NET AMOUNT SHORTFALL",
+      "headline": {"zh-CN": "合成100预算内扣2、rate0.9，净收88.20而非90", "en": "Synthetic100 less fee2 at.9 yields88.20, not90"},
+      "paragraphs": {"zh-CN": ["假设费用先扣，不是vendor通用公式；实际执行取provider净收与总支出。", "choice：跨境渠道；noul：quote/fees/expiry；score：实际到账率 not_measured。"], "en": ["Hypothetical preconversion fee, not universal vendor math; use actual provider payer/net amounts.", "choice: channel; noul: quotes/fees/expiry; score: receipt rate not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "Display quote、rate保证与sent各有边界", "en": "Display quotes, rate guarantees and sent states differ"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论，未请求真实FX/transfer。"], "en": ["✕ marks unsupported inference; no actual FX/transfers requested."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Display", "可transfer", "✕ 不成立", "auth quote"], ["Rate guarantee", "金额全锁", "✕ 不推出", "actual amounts"], ["Wise sent", "银行credit", "✕ 不保证", "资金语义"]], "en": [["Display", "Executable transfer", "✕ Invalid", "Auth quote"], ["Rate guarantee", "Amounts locked", "✕ Not implied", "Amounts"], ["Wise sent", "Bank credit", "✕ Not guaranteed", "Funds semantics"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Source cap与target net必须同属本次批准", "en": "Source caps and target net must belong to this approval"},
+      "paragraphs": {"zh-CN": ["业务示意，不是provider payload；未知费用不补零。"], "en": ["Business contract, not provider payload; unknown fees are not zero."]},
+      "code": {"zh-CN": ["{ recipient_version, quote, payin_option,\n  source_total, target_net, fee_side, expiry,\n  approval_scope, original_transfer }", "↓ 可执行quote/当前实际金额\n变更/tentative/过期 → 重验，不超预算\n幂等conversion/transfer → 原状态/净金额\nsent/payout/credit/退回分别对账"], "en": ["{ recipient_version, quote, payin_option,\n  source_total, target_net, fee_side, expiry,\n  approval_scope, original_transfer }", "↓ executable quote/actual amounts\nChanged/tentative/expired → revalidate, not overrun\nIdempotent conversion/transfer → original state/net\nSeparate sent/payout/credit/returns"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "费用责任、fixed side与审批延迟需重验", "en": "Fee responsibility, fixed sides and approval delays need checks"},
+      "paragraphs": {"zh-CN": ["计划source/target、fee side、expiry与recipient变化。所有真实交易指标为空。"], "en": ["Plan amount sides/fees/expiry/recipient changes; actual transaction metrics absent."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["fees/fixed side", null, null, null], ["expiry/审批", null, null, null], ["recipient/sent", null, null, null]], "en": [["Fees/fixed side", null, null, null], ["Expiry/approval", null, null, null], ["Recipient/sent", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · FX/RECEIPTS UNMEASURED",
+      "headline": {"zh-CN": "合成净收差1.80不是实际汇差或到账延迟", "en": "Synthetic1.80 shortfall is not actual FX loss or latency"},
+      "paragraphs": {"zh-CN": ["Source100、fee2、rate0.9、net88.20与target90均为合成输入，无时延柱。", "完整TCO包括FX/平台/转账/税与人工；已含fees不重复加，provider状态不强等价。"], "en": ["Source100/fee2/rate.9/net88.20/target90 are synthetic; no latency bars.", "Include FX/platform/transfer/tax/review; no double fees or forced state equivalence."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "完整双币种报价比孤立汇率更可审", "en": "Complete two-currency quotes are more auditable than isolated rates"},
+      "paragraphs": {"zh-CN": ["当前recipient、费用、期限与资金语义明确；不建议投机换汇或声称付款保证。"], "en": ["Known recipient/fees/expiry/funds semantics; no speculative FX or payment guarantees."]},
+      "good_fit": {"zh-CN": "真实quote、双金额批准、幂等原transfer与ERP对账。", "en": "Executable quotes/two-amount approval/original transfers/ERP."},
+      "not_for": {"zh-CN": "Display当锁汇；rate×金额当净收；sent当credit；旧quote超预算补发。", "en": "Display as lock; gross math as net; sent as credit; duplicate budget overruns."}}
+  ]
+}
