@@ -1,0 +1,40 @@
+{
+  "title": {"zh-CN": "OTA 改签与替代履约 Saga", "en": "OTA changes and replacement-fulfillment Saga"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Duffel order changes", "url": "https://duffel.com/docs/api/v2/order-changes"},
+    {"label": "Duffel change offers", "url": "https://duffel.com/docs/api/v2/order-change-offers"},
+    {"label": "Duffel cancellation and agency refund", "url": "https://duffel.com/docs/api/v2/order-cancellations"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · TRAVEL TRANSACTIONS",
+      "headline": {"zh-CN": "低价发现，不等于可安全退旧买新", "en": "A cheaper fare is not safe rebooking authority"},
+      "paragraphs": {"zh-CN": ["优先供应商原生改签。独立重订仅适用于政策、票规与资金条件允许的场景。"], "en": ["Prefer supplier-native changes. Independent rebooking requires permissive policy, fare rules and funding."]},
+      "columns": {"zh-CN": ["场景：原生交换 / 独立重订 / 机酒组合", "输入：可执行报价、退款目的地、有效期、票证", "动作：确认 → 执行 → 票证回读；收益与时延未测"], "en": ["Cases: native exchange / rebooking / flight-hotel bundle", "Input: executable quote, refund destination, expiry, ticket evidence", "Action: approve → execute → ticket readback; savings and latency unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: REBOOKING",
+      "headline": {"zh-CN": "付款成功，仍不证明替代票证已出", "en": "Payment success does not prove a replacement ticket"},
+      "paragraphs": {"zh-CN": ["合成案例：新航单付款成功但票证未知。保留原行程、冻结取消并交人工。不要因支付成功就宣称改签完成。", "choice：原生变更或独立重订；noul：替代履约已核验；score：模型置信度 not_measured。"], "en": ["Synthetic case: replacement paid but ticket evidence unknown. Preserve the original, freeze cancellation and escalate. Payment success is not a completed itinerary change.", "choice: native change or rebooking; noul: replacement verified; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "订单取消与旅客退款是不同终态", "en": "Cancellation and traveler refund are distinct states"},
+      "paragraphs": {"zh-CN": ["以下为计划验收。✕ 标记应阻断的路径，无通过率。"], "en": ["Planned acceptance only. ✕ marks paths to block, not measured failures."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["新票未知", "取消旧票", "✕ 未执行", "保留旧单"], ["退款未知", "当作现金节省", "✕ 未执行", "未定义"], ["balance 退款", "宣称旅客到账", "✕ 未执行", "PSP 对账"]], "en": [["Ticket unknown", "Cancel original", "✕ Not executed", "Preserve original"], ["Refund unknown", "Claim cash saving", "✕ Not executed", "Undefined"], ["Balance refund", "Claim card settled", "✕ Not executed", "PSP reconcile"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "原生变更与独立重订使用不同 Saga", "en": "Native exchange and independent rebooking differ"},
+      "paragraphs": {"zh-CN": ["示意业务契约；不把原生交换拆成未经批准的新购与取消。"], "en": ["Illustrative business contract; do not split native exchange into unapproved purchase and cancellation."]},
+      "code": {"zh-CN": ["{ original_order, change_offer, expiry,\n  net_change_amount, currency, refund_destination,\n  buyer_approval, operation_id }", "↓ 原生变更：报价 → 批准 → 创建 → 确认 → 回读\n↓ 独立重订：批准资金峰值 → 核验替代履约\n  → 最新取消报价 → 供应商退款 → 旅客退款"], "en": ["{ original_order, change_offer, expiry,\n  net_change_amount, currency, refund_destination,\n  buyer_approval, operation_id }", "↓ Native: quote → approve → create → confirm → readback\n↓ Rebooking: approve peak funding → verify replacement\n  → latest cancellation → supplier refund → traveler refund"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "退款目的地改变，必须重新评估收益", "en": "A changed refund destination changes the economics"},
+      "paragraphs": {"zh-CN": ["计划扰动报价过期、现金改票券、航段排序与取消超时。未运行航空公司或支付 API。"], "en": ["Plan expired-quote, cash-to-voucher, slice-order and cancellation-timeout perturbations. No airline or payment API was invoked."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["报价有效期", null, null, null], ["现金 / 票券", null, null, null], ["重复取消", null, null, null]], "en": [["Quote expiry", null, null, null], ["Cash / voucher", null, null, null], ["Repeat cancellation", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "服务时延与退款等待不能混算", "en": "Service latency and refund waiting are not one metric"},
+      "paragraphs": {"zh-CN": ["分别记录报价、确认、票证核验、供应商退款和旅客退款。所有数值未测，不绘制延迟柱。", "完整成本含变更净额、明确未包含的费用、酒店、FX、资金峰值与人工。已包含的罚金不能重复相加。"], "en": ["Separate quotes, confirmation, ticket checks, supplier refunds and traveler refunds. All values are unmeasured; no latency bars.", "Complete cost includes net change, explicitly excluded fees, hotels, FX, peak funding and human work. Do not count included penalties twice."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "供应商不支持的变更，应交人工", "en": "Unsupported supplier changes need human servicing"},
+      "paragraphs": {"zh-CN": ["编排平台不自动获得出票资质。生产前核验订单能力、退款路径、重复预订规则和异常责任。"], "en": ["Orchestration does not grant ticketing qualification. Verify order capability, refund paths, duplicate-booking rules and exception ownership."]},
+      "good_fit": {"zh-CN": "支持的原生变更；明确可退款的政策内重订；受控差旅辅助。", "en": "Supported native changes; permitted rebooking with evaluable refunds; governed assistance."},
+      "not_for": {"zh-CN": "盲目先退旧票；把票券当现金；跨机酒原子事务承诺。", "en": "Cancelling originals blindly; treating vouchers as cash; atomic flight-hotel promises."}}
+  ]
+}
