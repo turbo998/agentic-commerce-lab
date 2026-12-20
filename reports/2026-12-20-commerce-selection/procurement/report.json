@@ -1,0 +1,42 @@
+{
+  "title": {"zh-CN": "RFQ 证据与企业预算授权", "en": "RFQ evidence and enterprise budget authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Dynamics 365 requisition workflow, updated 2026-11-12", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-requisitions-workflow"},
+    {"label": "Stripe agentic tokens: private preview", "url": "https://docs.stripe.com/agentic-commerce/concepts/agentic-tokens?locale=en-US"},
+    {"label": "Stripe Issuing controls: best-effort aggregation", "url": "https://docs.stripe.com/issuing/controls/spending-controls?locale=en-US"},
+    {"label": "Visa VIC production prerequisites", "url": "https://developer.visa.com/docs/visa-intelligent-commerce"},
+    {"label": "PayPal official toolkit", "url": "https://github.com/paypal/agent-toolkit"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · ENTERPRISE PROCUREMENT",
+      "headline": {"zh-CN": "报价最低，不等于采购已批准", "en": "The lowest quote is not purchase approval"},
+      "paragraphs": {"zh-CN": ["企业批准、预算预留和付款执行分层。ERP 保留采购权威；Agent 提供可追溯证据。"], "en": ["Separate enterprise approval, budget reservation and payment execution. ERP remains purchasing authority; agents supply traceable evidence."]},
+      "columns": {"zh-CN": ["场景：正式 RFQ / 长尾卡采购 / 跨币种报价", "输入：供应商主体、正式条款、采购申请版本", "动作：审批 → 原子预留 → 受限付款；KPI 未测"], "en": ["Cases: formal RFQ / long-tail card purchase / FX quotes", "Input: supplier identity, formal terms, requisition version", "Action: approve → atomically reserve → restricted payment; KPIs unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: CONCURRENT BUYERS",
+      "headline": {"zh-CN": "卡限额不是并发采购的原子预算", "en": "Card limits are not atomic procurement budgets"},
+      "paragraphs": {"zh-CN": ["合成案例：两个 Agent 同时使用同一部门预算。Stripe 官方说明支出聚合可能延迟；企业控制面必须原子预留。", "choice：正式可比报价；noul：预算是否已预留；score：模型置信度 not_measured。"], "en": ["Synthetic case: two agents share a departmental budget. Stripe documents delayed aggregation; the enterprise control plane needs atomic reservations.", "choice: comparable formal quote; noul: reservation established; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "企业审批不能由付款工具替代", "en": "Payment tools cannot replace enterprise approval"},
+      "paragraphs": {"zh-CN": ["✕ 表示计划阻断路径；所有实际结果未测。"], "en": ["✕ marks a path planned for blocking; actual outcomes are unmeasured."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["报价缺税费", "自动最低价授标", "✕ 未执行", "不可比"], ["超时授权", "释放预算重买", "✕ 未执行", "保留并回读"], ["合同重大条款", "模型最终签核", "✕ 未执行", "交法务"]], "en": [["Tax missing", "Auto-award cheapest", "✕ Not executed", "Incomparable"], ["Auth timeout", "Release and repurchase", "✕ Not executed", "Retain/readback"], ["Material clause", "Model final approval", "✕ Not executed", "Legal review"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "批准必须绑定采购版本和供应商", "en": "Approval must bind purchase version and supplier"},
+      "paragraphs": {"zh-CN": ["示意业务契约，不是支付厂商请求体。SPT revoke 不撤销已返回的网络凭证。"], "en": ["Illustrative business contract, not a payment API payload. SPT revoke does not revoke returned network credentials."]},
+      "code": {"zh-CN": ["{ supplier_legal_entity, requisition_version,\n  quote_currency, comparable_total, budget_account,\n  approval_id, reservation_id, operation_id }", "↓ 原子预算控制\n批准版本匹配 → 预留 → 执行\n未知结果 → 保留预留 + 原 ID 回读\n明确撤销 → 按账本规则释放"], "en": ["{ supplier_legal_entity, requisition_version,\n  quote_currency, comparable_total, budget_account,\n  approval_id, reservation_id, operation_id }", "↓ atomic budget control\nApproved version → reserve → execute\nUnknown → retain reservation + ID readback\nVerified cancellation → ledger-defined release"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "报价排序不应改变批准权限", "en": "Quote ordering must not alter approval authority"},
+      "paragraphs": {"zh-CN": ["计划扰动供应商顺序、币种表示、条款遗漏和并发请求。未执行测试，不编造一致率。"], "en": ["Plan supplier-order, currency, missing-clause and concurrent-request perturbations. No test executed; no invented consistency rate."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["供应商顺序", null, null, null], ["币种与税费", null, null, null], ["并发预算", null, null, null]], "en": [["Supplier order", null, null, null], ["Currency and tax", null, null, null], ["Concurrent budgets", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "实时发卡授权不能等待合同推理", "en": "Issuer authorization cannot wait for contract reasoning"},
+      "paragraphs": {"zh-CN": ["Stripe 官方授权响应窗口为 2 秒；这是文档约束，不是我们实测的响应。使用预批准事实和确定性规则，显式配置超时策略。", "完整成本包含采购系统许可、人工审核、模型与文件处理、FX、卡计划和异常对账。没有节约率实测。"], "en": ["Stripe documents a two-second authorization response window, not a measured local result. Use preapproved facts and deterministic rules; explicitly configure timeouts.", "Complete cost includes procurement licenses, review, models/documents, FX, card programs and reconciliation. No measured savings."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "优先增强现有 ERP，不另建影子审批", "en": "Augment ERP rather than creating shadow approvals"},
+      "paragraphs": {"zh-CN": ["SPT、VIC、Agent Pay、PayPal Toolkit 和虚拟卡属于不同层级，可组合；均不能凭工具可调用就宣布生产可用。"], "en": ["SPT, VIC, Agent Pay, PayPal Toolkit and virtual cards occupy different, composable layers. Tool access alone does not establish production eligibility."]},
+      "good_fit": {"zh-CN": "正式 RFQ 归一化；合同条款初审；批准后的受限采购。", "en": "Formal RFQ normalization; preliminary clause review; restricted approved purchasing."},
+      "not_for": {"zh-CN": "无原文的合同签核；邮件自动改收款账户；把卡限额当原子预算。", "en": "Uncited legal signoff; email-driven bank changes; card caps treated as atomic budgets."}}
+  ]
+}
