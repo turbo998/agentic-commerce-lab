@@ -1,0 +1,60 @@
+{
+  "title": {"zh-CN": "跨品类导购：报价与结账", "en": "Cross-category shopping: quote and checkout"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify carts and checkout", "url": "https://shopify.dev/docs/agents/carts-and-checkout"},
+    {"label": "Shopify delivery groups: effective 2026-12-07", "url": "https://shopify.dev/changelog/posts/cart-delivery-groups-can-include-a-pickup-group"},
+    {"label": "Stripe seller-scoped SPT", "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent&locale=en-US"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · RETAIL ARCHITECTURE",
+      "headline": {"zh-CN": "搭配成立后，才进入交易授权", "en": "Approve a transaction only after the bundle qualifies"},
+      "paragraphs": {"zh-CN": ["目标不是让 Agent 更快说“已下单”，而是避免缺货、规格不符和金额漂移。此报告为架构研究，不是模型评测。"], "en": ["Avoid stockouts, incompatible variants and total drift, not merely a faster claim of order success. This is an architecture study, not a model evaluation."]},
+      "columns": {"zh-CN": ["场景：单店搭配 / 跨商户分单 / 邮寄与自提", "输入：变体、数量、配送组、含税报价版本", "动作：合格提案 → 人工确认 → 幂等执行；时延 not_measured"], "en": ["Cases: single-store bundles / merchant splits / ship and pickup", "Input: variants, quantities, fulfillment groups, final quote version", "Action: eligible proposal → buyer approval → idempotent execution; latency not_measured"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: SHIP + PICKUP",
+      "headline": {"zh-CN": "只读第一配送组，会漏掉自提条件", "en": "Reading one delivery group misses pickup conditions"},
+      "paragraphs": {"zh-CN": ["合成案例：主商品邮寄、配件自提。Shopify 近期公开支持购物车返回多个配送组，包括自提。上线前验证目标商店，不把发布说明当作实测。", "choice：配送兼容与库存完整 → 提案；noul：报价是否变化 → 重新确认；score：模型置信度 not_measured，不用于放款。"], "en": ["Synthetic case: ship the main item and collect an accessory. Shopify documents multiple cart delivery groups, including pickup. Verify the target store; an announcement is not a live test.", "choice: fulfillment and stock eligibility → proposal; noul: quote changed → reapprove; score: model confidence not_measured, never a payment approval."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "验收必须区分报价、授权和终态", "en": "Acceptance must distinguish quote, approval and terminal state"},
+      "paragraphs": {"zh-CN": ["以下是计划验收，不是通过率。✕ 标记应被阻断的假设路径，不表示已实测失败。"], "en": ["These are planned checks, not pass rates. ✕ marks a path that should be blocked, not a measured failure."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "任务", "结果状态", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["配件替换", "旧授权沿用", "✕ 未执行", "重新确认"], ["支付超时", "创建新交易", "✕ 未执行", "原 ID 回读"], ["双配送组", "保存自提信息", "not_measured", "集成验证"]], "en": [["Substitution", "Reuse old approval", "✕ Not executed", "Reapprove"], ["Payment timeout", "Create new purchase", "✕ Not executed", "Read existing ID"], ["Two groups", "Preserve pickup", "not_measured", "Integration check"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "模型提案与资金控制使用不同权限", "en": "Proposal and payment control use different authority"},
+      "paragraphs": {"zh-CN": ["下面是示意业务契约，不是 Shopify 或 Stripe API 请求体。"], "en": ["Illustrative business contract, not a Shopify or Stripe API payload."]},
+      "code": {"zh-CN": ["{ purchase_intent, merchant, quote_version,\n  variants, fulfillment, currency, final_total }\n模型仅提交结构化提案", "↓ 确定性校验\n权威报价 == 人工确认的当前版本\n同一操作幂等执行 → 原订单/PSP ID 回读\n任何实质变化 → 废止旧确认"], "en": ["{ purchase_intent, merchant, quote_version,\n  variants, fulfillment, currency, final_total }\nModel submits a proposal only", "↓ deterministic verification\nAuthoritative quote == approved current version\nIdempotent operation → merchant/PSP ID readback\nMaterial change → invalidate approval"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "商品顺序变化不能改变付款授权", "en": "Item order cannot change payment authority"},
+      "paragraphs": {"zh-CN": ["计划对报价顺序、语言、配送组顺序和过期报价进行扰动。还未调用模型或商户；没有一致率或概率坐标。"], "en": ["Plan perturbations of item order, language, group order and expired quotes. No model or merchant was invoked; no consistency score or probability bars exist."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["商品排序", null, null, null], ["语言切换", null, null, null], ["配送组排序", null, null, null]], "en": [["Item ordering", null, null, null], ["Language", null, null, null], ["Group ordering", null, null, null]]}}
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "无实测延迟，就不绘制延迟柱", "en": "No measured latency means no latency bars"},
+      "paragraphs": {"zh-CN": ["分别记录检索、实时报价、买家确认等待、商户执行和退款处理。不能把人工等待混入服务延迟，也不能用厂商宣传值替代 P95。", "完整服务成本包含模型、搜索、编排、连接器许可、人工复核与失败补偿；所有商业结果 not_measured。"], "en": ["Measure retrieval, live quotes, buyer waiting, merchant execution and refunds separately. Do not mix human waiting into service latency or replace P95 with vendor claims.", "Complete service cost includes models, search, orchestration, connector licensing, review and failed compensation. Commercial outcomes remain not_measured."]},
+      "table": {"headers": {"zh-CN": ["指标", "单店", "跨商户"], "en": ["METRIC", "SINGLE STORE", "MULTI-MERCHANT"]}, "rows": {"zh-CN": [["服务 P95", null, null], ["有效订单成本", null, null], ["退货后贡献", null, null]], "en": [["Service P95", null, null], ["Cost per valid order", null, null], ["Contribution after returns", null, null]]}}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先保留商户结账，再扩大自动化", "en": "Keep merchant checkout before expanding autonomy"},
+      "paragraphs": {"zh-CN": ["默认先做可信导购与预填购物车。上线自动交易需要商户资格、精确状态映射、授权复核与可恢复运维。"], "en": ["Start with trustworthy assistance and cart prefill. Automated transactions require merchant eligibility, accurate lifecycle mapping, approval checks and recoverable operations."]},
+      "good_fit": {"zh-CN": "单商户辅助购买；有权威兼容数据的搭配；受控员工下单。", "en": "Single-merchant assistance; bundles with authoritative compatibility; governed staff orders."},
+      "not_for": {"zh-CN": "未经确认的替换与涨价；凭搜索摘要扣款；承诺跨商户原子回滚。", "en": "Unapproved substitutions or increases; charging from snippets; promising atomic cross-merchant rollback."}
+    }
+  ]
+}

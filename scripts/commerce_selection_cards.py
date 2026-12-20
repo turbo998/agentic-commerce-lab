@@ -1,0 +1,175 @@
+"""Render bilingual, unmeasured architecture-readiness cards without network access."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import logging
+from collections.abc import Mapping
+from pathlib import Path
+from urllib.parse import urlsplit
+
+KINDS = ("overview", "case", "matrix", "contract", "robustness", "latency", "readiness")
+LANGUAGES = {"zh-CN": "index.html", "en": "index.en.html"}
+METRICS = ("conversion_lift_pct", "p95_latency_ms", "payment_success_pct")
+CSS = """
+*{box-sizing:border-box}body{margin:0;background:#E2E8F0;color:#0F172A;
+font-family:"Segoe UI",Aptos,Calibri,sans-serif}main{max-width:932px;margin:auto;padding:16px}
+a{color:#1D4ED8}nav{padding:16px;background:white;border-radius:12px}
+.card{width:900px;height:1125px;background:#F8FAFC;margin:24px auto;
+border:1px solid #CBD5E1;overflow:hidden;position:relative}
+.accent{height:10px;background:linear-gradient(90deg,#2563EB,#4F46E5)}
+.inner{padding:44px;display:flex;flex-direction:column;height:1115px}
+.eyebrow{color:#4338CA;font-size:14px;font-weight:700;letter-spacing:.08em}
+h1{font-size:28px}h2{font-size:38px;line-height:1.15;margin:20px 0}
+.subtitle{font-size:18px;line-height:1.5;color:#334155}
+.content{flex:1;font-size:19px;line-height:1.6}
+.content p{background:#EEF2F6;padding:20px;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:17px;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:14px 8px;border-bottom:1px solid #CBD5E1;
+overflow-wrap:anywhere}th{font-size:14px;color:#334155}
+pre{background:#0F172A;color:#F8FAFC;padding:24px;border-radius:12px;
+font:17px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.workbench{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.workbench div{padding:16px;background:white;border:1px solid #CBD5E1;border-radius:12px}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.good{background:#DCFCE7;padding:20px}.bad{background:#FEE2E2;padding:20px}
+footer{border-top:1px solid #CBD5E1;padding-top:18px;font-size:14px;display:flex;
+justify-content:space-between;gap:16px}details{background:white;padding:24px}
+@media(max-width:940px){main{padding:8px}.card{width:100%;height:auto;min-height:1125px}
+.inner{height:auto;min-height:1115px;padding:24px}h2{font-size:30px}
+.content{font-size:17px}.workbench,.fit{grid-template-columns:1fr}table{font-size:14px}}
+@media print{@page{size:900px 1125px;margin:0}main{padding:0}nav,details{display:none}
+.card{margin:0;border:0;break-after:page}.inner{padding:44px}}
+"""
+
+
+def _mapping(value: object, label: str) -> Mapping[str, object]:
+    if not isinstance(value, dict) or not all(isinstance(key, str) for key in value):
+        raise ValueError(f"{label} must be an object with string keys")
+    return value
+
+
+def _text(value: object, label: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{label} must be a nonempty string")
+    return html.escape(value, quote=True)
+
+
+def _list(value: object, label: str) -> list[object]:
+    if not isinstance(value, list):
+        raise ValueError(f"{label} must be an array")
+    return value
+
+
+def _localized(value: object, language: str, label: str) -> str:
+    return _text(_mapping(value, label)[language], label)
+
+
+def _table(value: object, language: str) -> str:
+    table = _mapping(value, "table")
+    headers = _list(_mapping(table["headers"], "headers")[language], "headers")
+    rows = _list(_mapping(table["rows"], "rows")[language], "rows")
+    head = "".join(f"<th scope='col'>{_text(cell, 'header')}</th>" for cell in headers)
+    body = []
+    for row in rows:
+        cells = _list(row, "row")
+        if len(cells) != len(headers):
+            raise ValueError("Table row length does not match the headers")
+        body.append("<tr>" + "".join(
+            f"<td>{'not_measured' if cell is None else _text(cell, 'cell')}</td>"
+            for cell in cells
+        ) + "</tr>")
+    return f"<table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>"
+
+
+def render_report(payload: Mapping[str, object], language: str) -> str:
+    """Render exactly seven synthetic architecture cards; reject measured KPI claims."""
+    if language not in LANGUAGES:
+        raise ValueError(f"Unsupported report language: {language}")
+    if payload["report_type"] != "architecture_readiness":
+        raise ValueError("This renderer is not a model or production benchmark renderer")
+    if payload["provenance"] != "synthetic" or payload["independently_reproduced"] is not False:
+        raise ValueError("Architecture scenarios must be synthetic and not independently reproduced")
+    if payload["measurement_status"] != "not_measured":
+        raise ValueError("Commercial outcomes must remain not_measured in this report")
+    metrics = _mapping(payload["metrics"], "metrics")
+    if set(metrics) != set(METRICS) or any(value is not None for value in metrics.values()):
+        raise ValueError("Unmeasured commercial KPI values must be explicit nulls")
+    cards = _list(payload["cards"], "cards")
+    if len(cards) != 7:
+        raise ValueError("A visual report must contain exactly seven cards")
+    title = _localized(payload["title"], language, "title")
+    sections = []
+    for index, (raw, expected_kind) in enumerate(zip(cards, KINDS), 1):
+        card = _mapping(raw, "card")
+        if card["kind"] != expected_kind:
+            raise ValueError(f"Card {index} must have kind {expected_kind}")
+        paragraphs = _list(_mapping(card["paragraphs"], "paragraphs")[language], "paragraphs")
+        content = "".join(f"<p>{_text(p, 'paragraph')}</p>" for p in paragraphs)
+        if "columns" in card:
+            columns = _list(_mapping(card["columns"], "columns")[language], "columns")
+            content += "<div class='workbench'>" + "".join(
+                f"<div>{_text(c, 'column')}</div>" for c in columns
+            ) + "</div>"
+        if "table" in card:
+            content += _table(card["table"], language)
+        if "code" in card:
+            blocks = _list(_mapping(card["code"], "code")[language], "code")
+            content += "".join(f"<pre>{_text(code, 'code')}</pre>" for code in blocks)
+        if "good_fit" in card:
+            good = _localized(card["good_fit"], language, "good_fit")
+            bad = _localized(card["not_for"], language, "not_for")
+            content += (f"<div class='fit'><div class='good'><strong>Good fit</strong><p>{good}</p>"
+                        f"</div><div class='bad'><strong>Not for</strong><p>{bad}</p></div></div>")
+        sections.append(
+            f"<article class='card' id='card-{index}'><div class='accent'></div><div class='inner'>"
+            f"<header><div class='eyebrow'>{_text(card['eyebrow'], 'eyebrow')}</div>"
+            f"<h2>{_localized(card['headline'], language, 'headline')}</h2>"
+            "<div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · "
+            "independently_reproduced=false</div></header>"
+            f"<div class='content'>{content}</div><footer><span>{title}</span>"
+            f"<span>{index} / 7</span></footer></div></article>"
+        )
+    sources = []
+    for raw in _list(payload["sources"], "sources"):
+        source = _mapping(raw, "source")
+        url = source["url"]
+        if not isinstance(url, str):
+            raise ValueError("Source URL must be a string")
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError("Source URLs must use HTTPS without embedded credentials")
+        sources.append(f"<li><a href='{html.escape(url, quote=True)}'>"
+                       f"{_text(source['label'], 'source label')}</a></li>")
+    peer = "index.en.html" if language == "zh-CN" else "index.html"
+    return (
+        f"<!doctype html><html lang='{language}'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
+        "style-src 'unsafe-inline'\">"
+        f"<title>{title}</title><style>{CSS}</style></head><body><main>"
+        f"<nav><h1>{title}</h1><a href='{peer}'>中文 / English</a> · "
+        "<a href='../index.html'>Nightly workbench</a>"
+        "<p>Architecture study, not a measured model benchmark. No payment API was executed.</p>"
+        f"</nav>{''.join(sections)}<details><summary>Official evidence / 官方证据</summary>"
+        f"<ul>{''.join(sources)}</ul></details></main></body></html>\n"
+    )
+
+
+def main() -> None:
+    """Read one report JSON and write its two local HTML outputs."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    args = parser.parse_args()
+    payload = _mapping(json.loads(args.source.read_text(encoding="utf-8")), "report")
+    rendered = {name: render_report(payload, language) for language, name in LANGUAGES.items()}
+    for name, content in rendered.items():
+        args.source.with_name(name).write_text(content, encoding="utf-8", newline="\n")
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    logging.info("Rendered seven unmeasured architecture cards in both languages: %s", args.source)
+
+
+if __name__ == "__main__":
+    main()

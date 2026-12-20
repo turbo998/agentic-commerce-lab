@@ -7,6 +7,8 @@
 
 ---
 
+**2026-12-20 当班新专题**：[商业智能体双语选型 FAQ](docs/research/2026-12-20-commercial-agent-selection-index.md) · [商业选型 H5 工作台](reports/2026-12-20-commerce-selection/index.html)。此系列显式区分官方文档、合成架构案例与 `not_measured` 商业结果。
+
 ## 1. 核心价值与架构师视角（Executive Overview）
 
 当企业从“对话式导购助手（Copilot）”迈向“可代客寻源、锁价、审批与结算的自主商业智能体（Transactional Agent）”时，传统三层 Web 架构（前端表单 + 无状态服务 + 数据库）面临三大根本挑战：

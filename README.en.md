@@ -7,6 +7,8 @@
 
 ---
 
+**New night-of-2026-12-20 research**: [Bilingual commercial-agent selection FAQs](docs/research/2026-12-20-commercial-agent-selection-index.en.md) · [Selection workbench](reports/2026-12-20-commerce-selection/index.en.html). This series separates official documentation, synthetic architecture cases and `not_measured` commercial outcomes.
+
 ## 1. Executive Overview: Why Agentic Commerce Needs a Fiduciary Control Plane
 
 When enterprises evolve from read-only shopping assistants to **transactional AI agents** capable of sourcing, locking quotes, routing approvals, and settling funds across organizational boundaries, classic 3-tier web assumptions break down:

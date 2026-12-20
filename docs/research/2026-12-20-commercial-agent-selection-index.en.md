@@ -1,0 +1,15 @@
+# Commercial agent selection research: night of December 20, 2026
+
+**Language**: English | [中文](2026-12-20-commercial-agent-selection-index.md)
+
+This night covers retail, enterprise procurement, travel transactions, returns, SaaS and commercial grounding. Each independent round explains the business bottleneck, transaction authority, platform trade-offs and complete cost basis. Industrial maintenance topics are excluded.
+
+| Round | Completed independent topic | Visual report |
+|---|---|---|
+| 1 | [Cross-category shopping: quote integrity and checkout selection](../retail-cross-category-quote-integrity-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/retail/index.en.html) |
+
+**Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
+
+**Publication discipline**: Local commits only before 05:15 BJT. Consolidated integration between 05:15 and 05:45. Homepage publication belongs to the single writer; remote publication is not claimed before verification.
+
+[Full catalog](../index.en.md) · [Repository home](../../README.en.md)

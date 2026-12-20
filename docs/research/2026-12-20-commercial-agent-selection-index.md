@@ -1,0 +1,15 @@
+# 2026-12-20 夜间商业智能体选型研究
+
+**语言**：中文 | [English](2026-12-20-commercial-agent-selection-index.en.md)
+
+本夜只研究零售电商、企业采购、差旅交易、售后、SaaS 与商业搜索接地。各轮独立回答业务痛点、交易授权边界、平台取舍与完整成本口径，不继承工业设备维保选题。
+
+| 轮次 | 已完成独立专题 | 视觉报告 |
+|---|---|---|
+| 1 | [跨品类 AI 导购：报价完整性与结账路径](../retail-cross-category-quote-integrity-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/retail/index.html) |
+
+**阅读口径**：案例为 `synthetic`；来源为官方文档。商业转化、延迟、模型能力与生产支付结果未测即写 `not_measured`。官方价格使用 `official_list_price`，按计费单位、地域与检索日期解释，不冒充客户报价。
+
+**发布纪律**：05:15 BJT 前仅本地提交；05:15–05:45 BJT 统一整合。主页交单写入者，未取得远端验收前不宣称已发布。
+
+[返回完整指南目录](../index.md) · [返回仓库主页](../../README.md)
