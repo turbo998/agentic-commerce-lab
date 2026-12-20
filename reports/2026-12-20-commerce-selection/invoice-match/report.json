@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "采购发票与三单匹配权威", "en": "Procurement invoice and matching authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "procurement_illustration": {"provenance": "synthetic", "scenario": "office_supplies", "currency": "USD", "po_quantity": 10, "receipt_quantity": 8, "invoice_quantity": 10, "unit_price": "100", "invoice_value": "1000", "unreceived_quantity": 2, "unreceived_value": "200", "quantity_tolerance": 0, "actual_savings": null, "actual_payment": null},
+  "sources": [
+    {"label": "Finance matching/workflow/payment stages", "url": "https://learn.microsoft.com/dynamics365/finance/accounts-payable/auto-vendr-invc-process"},
+    {"label": "Capture historical GA overview", "url": "https://learn.microsoft.com/dynamics365/guidance/techtalks/finance-invoice-capture-ga-features-functionality"},
+    {"label": "SAP official indexed exception actions", "url": "https://help.sap.com/docs/buying-invoicing/reconciling-invoices/invoice-exception-handling-actions?locale=ja-jp"},
+    {"label": "Odoo advisory matching", "url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html"},
+    {"label": "Azure invoice extraction", "url": "https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · PROCURE TO PAY",
+      "headline": {"zh-CN": "识别、匹配、批准与付款不是一个状态", "en": "Extraction, matching, approval and payment are separate"},
+      "paragraphs": {"zh-CN": ["Dynamics、Ariba、Odoo和自建提取各有边界。确定性采购/验收规则与财务权限负责付款。"], "en": ["Dynamics/Ariba/Odoo/custom extraction differ. Deterministic procurement rules and finance authority control payments."]},
+      "columns": {"zh-CN": ["场景：办公采购发票/服务/预付", "输入：原invoice、PO/receipt、主数据与政策", "动作：提取 → 匹配/例外 → 批准/资金；未测"], "en": ["Cases: office invoices/services/prepayments", "Input: invoices/PO/receipt/masters/policy", "Action: extraction → match/exception → approval/funds; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: PARTIAL RECEIPT",
+      "headline": {"zh-CN": "合成发票10件、收货8件，差额2件不是已收货", "en": "Synthetic invoice10/receipt8 leaves2 unreceived units"},
+      "paragraphs": {"zh-CN": ["零数量差异三单政策下需处理；$100/件对应$200未验收，不是实测节省。预付等例外另批准。", "choice：采购平台；noul：主数据/匹配/政策；score：OCR准确率 not_measured。"], "en": ["Declared zero-tolerance three-way policy requires handling; $100/unit gives$200 unaccepted, not savings. Exceptions need approval.", "choice: platform; noul: masters/matching/policy; score: OCR accuracy not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "ERP Exception或workflow submission不是付款批准", "en": "ERP exceptions or workflow submission are not payment approval"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论，未上传真实发票。Odoo Exception可编辑；Finance设置影响Failed submission。"], "en": ["✕ marks unsupported inference; no actual invoices uploaded. Odoo exceptions are editable; Finance settings affect Failed submission."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["高OCR", "自动付款", "✕ 不充分", "业务批准"], ["Exception", "硬阻断", "✕ 不保证", "支付门禁"], ["Simulation", "已记账", "✕ 不成立", "实际posting"]], "en": [["High OCR", "Payment authorized", "✕ Insufficient", "Business approval"], ["Exception", "Hard block", "✕ Not guaranteed", "Payment gates"], ["Simulation", "Posted", "✕ Invalid", "Actual posting"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "批准例外不由LLM自行改变tolerance", "en": "LLMs do not autonomously widen matching tolerances"},
+      "paragraphs": {"zh-CN": ["业务示意，不是provider payload；合法服务/预付与当地short-pay规则保留。"], "en": ["Business contract, not provider payload; preserve lawful service/prepayment/short-pay rules."]},
+      "code": {"zh-CN": ["{ original_invoice, vendor_master, entity,\n  currency, PO_line, receipt_line, policy,\n  tolerance, exception_approval, payment_ref }", "↓ 提取不生成已收货事实\n匹配/合法例外 → 配置的workflow/批准\nposting/simulation/proposal/付款分开\n幂等原invoice与实际资金回读"], "en": ["{ original_invoice, vendor_master, entity,\n  currency, PO_line, receipt_line, policy,\n  tolerance, exception_approval, payment_ref }", "↓ extraction does not invent receipts\nMatch/lawful exception → workflow/approval\nSeparate posting/simulation/proposal/payment\nIdempotent invoice/funds readback"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "两单、三单、服务和预付不能用同一自动批准规则", "en": "Two/three-way, service and prepayment rules differ"},
+      "paragraphs": {"zh-CN": ["计划不同数量/币种、例外和配置。实际识别/匹配/付款均未测。"], "en": ["Plan quantities/currencies/exceptions/configuration. Extraction/matching/payment unmeasured."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["收货/数量", null, null, null], ["政策/例外", null, null, null], ["主数据/币种", null, null, null]], "en": [["Receipt/quantity", null, null, null], ["Policy/exception", null, null, null], ["Masters/currency", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · MATCHING COSTS UNMEASURED",
+      "headline": {"zh-CN": "合成$200未验收差异，不是已经节省$200", "en": "Synthetic$200 unaccepted value is not$200 saved"},
+      "paragraphs": {"zh-CN": ["不自动推导欺诈、partial pay或支付成功。无时延柱。", "TCO含提取/许可、ERP/集成、审核、调整与资金；真实批准分母缺失即未测。"], "en": ["No inferred fraud/partial pay/payment success or latency bars.", "TCO includes extraction/licenses/ERP/integration/review/adjustment/funds; valid-approval denominator absent."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "交易权威在主数据、政策与批准，不在OCR标签", "en": "Masters, policy and approval—not OCR badges—hold authority"},
+      "paragraphs": {"zh-CN": ["复用ERP自动化但验证具体配置。SAP为官方索引证据，法规/实际部署需另验。"], "en": ["Reuse ERP automation with configuration checks. SAP uses official indexed evidence; verify law/deployment."]},
+      "good_fit": {"zh-CN": "可审原发票、确定性匹配、授权例外和实际资金回读。", "en": "Auditable originals/deterministic matching/approved exceptions/funds."},
+      "not_for": {"zh-CN": "OCR当批准；Exception当硬阻断；模型自动减价/改收款账户。", "en": "OCR as approval; exceptions as hard blocks; autonomous price/payee changes."}}
+  ]
+}
