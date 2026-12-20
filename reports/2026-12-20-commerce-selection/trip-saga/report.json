@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "企业机酒跨供应商Saga", "en": "Enterprise air/hotel supplier Sagas"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "trip_illustration": {"provenance": "synthetic", "currency": "USD", "air_plan": "300", "hotel_plan": "200", "trip_plan": "500", "required_legs": 2, "confirmed_legs_in_scenario": 1, "actual_trip": null, "actual_payment": null, "actual_refund": null},
+  "sources": [
+    {"label": "Demand preview/create/payment scopes", "url": "https://developers.booking.com/demand/docs/orders-api/order-preview-create"},
+    {"label": "Duffel order/hold/payment/documents", "url": "https://duffel.com/docs/api/orders"},
+    {"label": "Rapid booking/hold/retrieve", "url": "https://developers.expediagroup.com/rapid/lodging?locale=en_US"},
+    {"label": "Duffel prospective/confirmed/cash-credit cancellation", "url": "https://duffel.com/docs/api/v2/order-cancellations"},
+    {"label": "Hotel cancellation semantics", "url": "https://developers.booking.com/demand/docs/orders-api/cancel-order"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · ENTERPRISE TRAVEL",
+      "headline": {"zh-CN": "一张机酒行程卡不是一个原子交易", "en": "One air/hotel itinerary card is not an atomic transaction"},
+      "paragraphs": {"zh-CN": ["供应商各有确认/资金/取消/退款。持久Saga保留partial、unknown与有界补偿。"], "en": ["Suppliers own confirmations/funds/cancellations/refunds; durable Sagas expose partial/unknown/recovery."]},
+      "columns": {"zh-CN": ["场景：独立机酒 / 企业差旅 / Saga", "输入：各leg报价、政策、原对象与批准", "动作：各方确认 → 全部/partial → 补偿回读；未测"], "en": ["Cases: independent trips/corporate/Saga", "Input: quotes/policies/originals/approvals", "Action: provider facts → complete/partial → recovery; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: ONE OF TWO LEGS",
+      "headline": {"zh-CN": "合成1/2确认，不是完整500行程保障", "en": "Synthetic1 of2 confirmed is not a guaranteed500 itinerary"},
+      "paragraphs": {"zh-CN": ["Flight300、hotel200同USD计划；一个满足声明确认条件，不证明实际付款或全部履约。", "choice：渠道；noul：原对象/政策/补偿；score：预订成功率 not_measured。"], "en": ["Same-USD flight300/hotel200 plan; one declared confirmation proves no actual cash/full fulfillment.", "choice: channel; noul: originals/policies/recovery; score: booking success not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "Preview、hold、退款quote与实际现金分开", "en": "Preview, hold, refund quotes and cash are separate"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论，未预订真实旅客。"], "en": ["✕ marks unsupported inference; no real travellers booked."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Hotel preview", "已有reservation", "✕ 不成立", "create"], ["Flight hold", "已付ticket", "✕ 不推出", "payment/docs"], ["Mixed refund", "全cash", "✕ 不保证", "credit/原渠道"]], "en": [["Hotel preview", "Reserved", "✕ Invalid", "Create"], ["Flight hold", "Paid ticket", "✕ Not implied", "Payment/docs"], ["Mixed refund", "All cash", "✕ Not guaranteed", "Credits/originals"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "补偿Saga不能制造供应商可逆性", "en": "Compensation Sagas cannot create supplier reversibility"},
+      "paragraphs": {"zh-CN": ["业务示意，不是provider payload；未知原结果不盲重订。"], "en": ["Business contract, not provider payload; unknown originals do not justify replacements."]},
+      "code": {"zh-CN": ["{ itinerary, required_legs, original_supplier_ids,\n  quotes, policies, scopes, confirmation_facts,\n  payment_refs, compensation_approval }", "↓ 当前报价/总与各leg预算\n各supplier真实确认 → complete/partial/unknown\n有权替代/补偿决定，不atomic rollback\n原资金/airline credits/客户现金分别回读"], "en": ["{ itinerary, required_legs, original_supplier_ids,\n  quotes, policies, scopes, confirmation_facts,\n  payment_refs, compensation_approval }", "↓ current quotes/total-leg budgets\nProvider confirmations → complete/partial/unknown\nApproved alternatives/recovery, not atomic rollback\nSeparate funds/credits/customer cash"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "部分确认、过期报价与混合credit退款同验", "en": "Test partial confirmation, expired quotes and mixed-credit refunds"},
+      "paragraphs": {"zh-CN": ["计划supplier未知、币种、政策与补偿变化。所有真实预订/资金指标为空。"], "en": ["Plan unknown suppliers/currencies/policies/recovery; real bookings/funds unmeasured."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["leg/unknown", null, null, null], ["quote/政策", null, null, null], ["refund/credits", null, null, null]], "en": [["Leg/unknown", null, null, null], ["Quote/policy", null, null, null], ["Refund/credits", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · SUPPLIER TRANSACTIONS UNMEASURED",
+      "headline": {"zh-CN": "300+200的合成500，不证明已付或补偿成本", "en": "Synthetic300+200=500 proves no payment or recovery cost"},
+      "paragraphs": {"zh-CN": ["没有时延柱。1/2是声明状态，不是测得预订率。总价使用有效同币种金额。", "TCO含渠道、交易、运行、人工、罚金、FX、退款与资金占用；unknown不补0。"], "en": ["No latency bars;1 of2 is declared state, not success rate. Use valid common currency.", "TCO includes channels/transactions/operations/review/penalties/FX/refunds/funding; unknown not zero."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "完整行程要各leg事实与一致批准，不只一个ID", "en": "Complete trips need leg facts and consistent approval, not one ID"},
+      "paragraphs": {"zh-CN": ["统一体验与供应商责任分开；清晰解释partial/unknown并保留人工决定。"], "en": ["Separate unified UX/supplier responsibility; explain partial/unknown and preserve review."]},
+      "good_fit": {"zh-CN": "当前leg报价、持久原对象、明确预算与资金/credit回读。", "en": "Current quotes/durable originals/budgets/funds-credit readback."},
+      "not_for": {"zh-CN": "Preview当预订；partial当complete；未知盲重订；credit当现金退款。", "en": "Preview as booking; partial as complete; blind replacement; credits as cash."}}
+  ]
+}

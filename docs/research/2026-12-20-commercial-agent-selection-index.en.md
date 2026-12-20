@@ -35,6 +35,7 @@ This night covers retail, enterprise procurement, travel transactions, returns, 
 | 27 | [Commercial human approval: durable orchestration](../commercial-human-approval-durable-orchestration-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/durable-approval/index.en.html) |
 | 28 | [Business FX: quotes, recipient net and transfers](../cross-border-business-fx-quote-transfer-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/fx-transfer/index.en.html) |
 | 29 | [SaaS failures: retries, arrears and renewals](../saas-failed-payment-recovery-renewal-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/dunning/index.en.html) |
+| 30 | [Enterprise air/hotel multi-supplier Sagas](../enterprise-air-hotel-itinerary-multi-supplier-saga-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/trip-saga/index.en.html) |
 
 **Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
 
