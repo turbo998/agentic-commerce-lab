@@ -18,6 +18,7 @@ This night covers retail, enterprise procurement, travel transactions, returns, 
 | 10 | [Digital MoR: Managed Payments versus Paddle](../cross-border-digital-mor-managed-payments-paddle-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/mor/index.en.html) |
 | 11 | [SaaS migration: continuity and duplicate-renewal control](../saas-platform-migration-renewal-cutover-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/subscription-migration/index.en.html) |
 | 12 | [Enterprise SaaS renewal: approval, budgets and virtual cards](../enterprise-saas-renewal-budget-virtual-card-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/enterprise-renewal/index.en.html) |
+| 13 | [Retail disputes: evidence, refunds and money authority](../retail-payment-dispute-refund-evidence-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/fund-disputes/index.en.html) |
 
 **Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
 

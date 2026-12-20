@@ -1,0 +1,41 @@
+{
+  "title": {"zh-CN": "支付争议、证据与退款协调", "en": "Payment disputes, evidence and refund coordination"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe response and deadlines", "url": "https://docs.stripe.com/disputes/responding?locale=en-US"},
+    {"label": "Smart Disputes and auto-respond", "url": "https://docs.stripe.com/disputes/smart-disputes?locale=en-US"},
+    {"label": "PayPal: indexed official evidence", "url": "https://developer.paypal.com/api/disputes/"},
+    {"label": "Refund/dispute double reimbursement", "url": "https://docs.stripe.com/refunds?locale=en-US"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · RETAIL PAYMENT OPERATIONS",
+      "headline": {"zh-CN": "证据助手不拥有退款或最终提交权限", "en": "Evidence assistance is not refund or final-response authority"},
+      "paragraphs": {"zh-CN": ["模型汇编真实引用，资金动作独立批准，平台回读案件、原付款与退款。"], "en": ["Models assemble real references; approve money actions separately; read case, original payment and refund states."]},
+      "columns": {"zh-CN": ["场景：Stripe / PayPal / MoR", "输入：案件 ID、证据、截止时间与原退款", "动作：核验 → 批准 → 回读；胜诉与成本未测"], "en": ["Cases: Stripe / PayPal / MoR", "Input: case ID, evidence, deadline, original refund", "Action: verify → approve → readback; wins/costs unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: PENDING REFUND",
+      "headline": {"zh-CN": "退款等待时争议发生，不应再退一遍", "en": "A dispute during pending refund is not a second refund request"},
+      "paragraphs": {"zh-CN": ["合成案例：退款 pending 又收到争议。核验原资金状态，避免双重补偿，不凭客户聊天宣称案件关闭。", "choice：允许动作；noul：资金状态核验；score：模型置信度 not_measured。"], "en": ["Synthetic: pending refund plus dispute. Verify money state, avoid duplicate compensation, and do not close from chat claims.", "choice: allowed action; noul: money verified; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "Under review 不是胜诉，消息不是证据完成", "en": "Under review is not a win; a message is not complete evidence"},
+      "paragraphs": {"zh-CN": ["✕ 为应阻断推论，未操作真实案件。"], "en": ["✕ marks invalid inference; no actual case operated."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["客户说撤诉", "停止提交证据", "✕ 无依据", "平台核验"], ["AI 摘要", "直接最终提交", "✕ 未执行", "事实/权限审核"], ["pending退款", "重复退款", "✕ 未执行", "资金协调"]], "en": [["Withdrawal claim", "Skip evidence", "✕ Unsupported", "Platform check"], ["AI summary", "Final submission", "✕ Not executed", "Fact/authority review"], ["Pending refund", "Refund again", "✕ Not executed", "Money coordination"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "按案件 ID 操作，按唯一资金事件记账", "en": "Operate by case ID; account by unique money event"},
+      "paragraphs": {"zh-CN": ["示意业务契约。同一付款的多个合法争议不能被合并抹掉。"], "en": ["Illustrative contract. Do not discard legitimate multiple disputes on one payment."]},
+      "code": {"zh-CN": ["{ dispute_id, original_payment, refunds,\n  due_by, allowed_actions, evidence_references,\n  approved_action, operation_id }", "↓ 真实证据 + 权限 + 截止时间\n草稿 ≠ 最终提交\n未知 → 原案件回读，不重复退款\n真实扣款/退款/追回 → 唯一事件账本"], "en": ["{ dispute_id, original_payment, refunds,\n  due_by, allowed_actions, evidence_references,\n  approved_action, operation_id }", "↓ real evidence + authority + deadline\nDraft is not final submission\nUnknown → original case readback, no duplicate refund\nActual debit/refund/recovery → unique-event ledger"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "不同平台的争议阶段不能硬映射", "en": "Dispute lifecycles cannot be blindly mapped across platforms"},
+      "paragraphs": {"zh-CN": ["计划重复事件、部分争议、缺证据与截止时间变化。未测胜诉或一致率。"], "en": ["Plan duplicate events, partial disputes, missing facts and deadline changes. No measured wins/consistency."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["重复通知", null, null, null], ["部分争议", null, null, null], ["证据缺失", null, null, null]], "en": [["Duplicate notice", null, null, null], ["Partial dispute", null, null, null], ["Missing evidence", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "响应截止时间与案件裁决时长不同", "en": "Response deadlines differ from adjudication duration"},
+      "paragraphs": {"zh-CN": ["使用实际案件期限；没有实测服务时延或裁决周期，不画柱。Smart Disputes 不保证发行方裁决。", "完整成本包含案件/预防/提交工具、人工、真实资金损失与追回。重复通知去重不隐藏真实两笔损失。"], "en": ["Use actual deadlines; no measured service/adjudication bars. Smart Disputes does not guarantee issuer decisions.", "Include cases/prevention/submission, review, actual losses and recovery. Notification deduplication does not hide two real losses."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "真实证据与资金动作批准都不能省略", "en": "Real evidence and money-action approval cannot be skipped"},
+      "paragraphs": {"zh-CN": ["平台可能主动处理 MoR 争议。模型保持草稿/建议角色，接受和提交有独立责任人。"], "en": ["Platforms may handle MoR cases themselves. Models remain drafting/advice; acceptance/submission needs accountable authority."]},
+      "good_fit": {"zh-CN": "真实记录汇编；明确缺项；有批准与回读的财务协作。", "en": "Real-record assembly; omissions; approved/readback-enabled operations."},
+      "not_for": {"zh-CN": "伪造签收/授权；凭情绪接受争议；pending重复补偿。", "en": "False delivery/authorization; sentiment-based acceptance; duplicate compensation."}}
+  ]
+}
