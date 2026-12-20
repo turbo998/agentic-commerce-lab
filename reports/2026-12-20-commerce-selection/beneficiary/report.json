@@ -1,0 +1,42 @@
+{
+  "title": {"zh-CN": "企业供应商收款与账户批准", "en": "Supplier beneficiary and bank approval"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "recipient_illustration": {"provenance": "synthetic", "resource_created": true, "verification_outcome": "PARTIAL_FAILURE", "requires_customer_acceptance": true, "accepted_outcomes": false, "actual_account": null, "actual_transfer": null, "actual_cost": null},
+  "sources": [
+    {"label": "Airwallex validity/name/scope", "url": "https://www.airwallex.com/docs/payouts/beneficiaries/verify-a-beneficiary-account"},
+    {"label": "Wise verification/risk acceptance", "url": "https://docs.wise.com/guides/product/send-money/recipients/recipient-verification"},
+    {"label": "Dynamics bank proposals/import/approval", "url": "https://learn.microsoft.com/dynamics365/finance/accounts-payable/vendor-bank-account-workflow"},
+    {"label": "Connect payout model/status", "url": "https://docs.stripe.com/connect/manage-connected-account-payouts?locale=en-GB"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · ENTERPRISE PAYEES",
+      "headline": {"zh-CN": "收款人创建、银行有效、名称、批准和到账是五个状态", "en": "Recipient creation, bank validity, name, approval and receipt are five states"},
+      "paragraphs": {"zh-CN": ["企业Agent解释差异，不用技术ready代替客户接受或采购付款批准。"], "en": ["Agents explain differences; technical readiness is not risk acceptance or purchasing approval."]},
+      "columns": {"zh-CN": ["场景：Airwallex / Wise / Dynamics / Connect", "输入：检查scope、主数据版本与所需接受", "动作：校验 → 真批准 → 幂等资金回读；未测"], "en": ["Cases: Airwallex/Wise/Dynamics/Connect", "Input: check scope/master version/acceptance", "Action: checks → approval → funds readback; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: CREATED WITH REQUIRED ACCEPTANCE",
+      "headline": {"zh-CN": "Created且requiresAcceptance=true，不等于已获付款许可", "en": "Created with required acceptance is not permission to pay"},
+      "paragraphs": {"zh-CN": ["合成PARTIAL_FAILURE、accepted=false。先让客户明示风险决定，不由LLM补true。", "choice：付款模型；noul：验证scope/批准；score：误付率 not_measured。"], "en": ["Synthetic partial failure/accepted false requires actual risk decision, not LLM true.", "choice: payment model; noul: checks/approval; score: mispayment rate not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "VERIFIED不是名称保证，旧Approved不是新值批准", "en": "VERIFIED is not name guarantee; old Approved is not new-detail approval"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论，未读真实账户。Airwallex可有部分name match；Dynamics import配置独立。"], "en": ["✕ marks unsupported inference; no actual accounts read. Name matches/import configuration differ."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["VERIFIED", "名称必匹配", "✕ 不成立", "details"], ["旧Approved", "pending新bank", "✕ 不推出", "版本批准"], ["payout created", "已到账", "✕ 不成立", "资金回读"]], "en": [["VERIFIED", "Name guarantee", "✕ Invalid", "Details"], ["Old approved", "New bank approved", "✕ Not implied", "Version"], ["Payout created", "Receipt", "✕ Invalid", "Funds"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "技术确认API不能替客户接受付款风险", "en": "Confirmation APIs cannot impersonate customer risk acceptance"},
+      "paragraphs": {"zh-CN": ["业务示意，不是provider payload，不含bank或个人信息。"], "en": ["Business contract, not provider payload; no bank/personal data."]},
+      "code": {"zh-CN": ["{ supplier_scope, account_version, check_type,\n  outcome, requires_acceptance, actual_acceptance,\n  purchase_approval, amount_currency, transfer_ref }", "↓ 支持地区/完整details与主数据\n所需接受 → 真实客户决定，不补true\n选定已批准账户版本 → 有界付款\n创建/验证/批准/pending/paid分别回读"], "en": ["{ supplier_scope, account_version, check_type,\n  outcome, requires_acceptance, actual_acceptance,\n  purchase_approval, amount_currency, transfer_ref }", "↓ supported checks/details/masters\nRequired acceptance → real decision, not default true\nApproved account version → bounded payment\nSeparate created/checked/approved/pending/paid"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "币种检查、import与pending变更分别验收", "en": "Currency checks, imports and pending changes require separate tests"},
+      "paragraphs": {"zh-CN": ["计划name mismatch、无接受要求、旧/新账户与API导入。非所有结果强制人工；所有实测为空。"], "en": ["Plan mismatch/no-acceptance/old-new/imports. Not every result needs manual action; measurements absent."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["name/地区", null, null, null], ["接受/版本", null, null, null], ["import/payout", null, null, null]], "en": [["Name/region", null, null, null], ["Acceptance/version", null, null, null], ["Import/payout", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · BANK/PAYMENT CHECKS UNMEASURED",
+      "headline": {"zh-CN": "实时检查能力不证明跨境秒到账或零误付", "en": "Real-time checks do not prove instant cross-border receipt or zero errors"},
+      "paragraphs": {"zh-CN": ["没有实际验证/transfer或延迟柱。覆盖和name检查内容按币种/地区核验。", "TCO含校验/FX/转账、ERP、运行、人工与追回损失；没有统一全球价。"], "en": ["No actual checks/transfers/latency bars. Verify coverage/check types per currency/region.", "TCO includes checks/FX/transfers/ERP/operations/review/recovery; no global fee quote."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "账户版本与真实批准，比单一ready标签可靠", "en": "Account versions and actual approval are clearer than one ready badge"},
+      "paragraphs": {"zh-CN": ["保留合法旧账户与无额外接受场景，不扩张pending新值或伪造风险接受。"], "en": ["Preserve legitimate old accounts/no-extra-acceptance flows, not pending new details/fabricated consent."]},
+      "good_fit": {"zh-CN": "明确检查scope、受权主数据、客户/财务批准与资金回读。", "en": "Known check scope/masters/customer-finance approval/funds."},
+      "not_for": {"zh-CN": "VERIFIED当name guarantee；自动accept=true；创建当paid；邮件覆盖bank。", "en": "Verified as name guarantee; automatic acceptance; created as paid; email bank overwrite."}}
+  ]
+}
