@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "酒店取消时间与资金权威", "en": "Hotel cancellation time and funds authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "time_illustration": {"provenance": "synthetic", "supplier_deadline": "2026-12-23T18:00:00+09:00", "bjt_deadline": "2026-12-23T17:00:00+08:00", "utc_deadline": "2026-12-23T09:00:00+00:00", "actual_cancellation": null, "actual_fee": null, "actual_refund": null, "measured_network_buffer_ms": null},
+  "sources": [
+    {"label": "Rapid authoritative offsets/refundability", "url": "https://developers.expediagroup.com/rapid/lodging/shopping/constructing-cancellation-policies?locale=en_US"},
+    {"label": "Rapid price/booking path", "url": "https://developers.expediagroup.com/rapid/lodging?locale=en_US"},
+    {"label": "Demand policy stages/UTC", "url": "https://developers.booking.com/demand/docs/orders-api/cancellation-policies"},
+    {"label": "Demand hotel synchronous cancellation", "url": "https://developers.booking.com/demand/docs/orders-api/cancel-order"},
+    {"label": "Waiver approval/current doc ambiguity", "url": "https://developers.booking.com/demand/docs/orders-api/3.2/cancel-for-less"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · OTA HOTEL CANCELLATION",
+      "headline": {"zh-CN": "取消成功不等于全额退款或豁免批准", "en": "Cancellation success is not full refund or waiver approval"},
+      "paragraphs": {"zh-CN": ["读取当前房间/预订、时间、罚金与原收款。普通同步取消和异步豁免分别处理。"], "en": ["Read current reservation, time, penalty and original funds. Separate normal cancellation and waiver approval."]},
+      "columns": {"zh-CN": ["场景：Rapid / Demand普通 / Cancel for Less", "输入：原offset、完整政策、范围与授权", "动作：当前事实 → 有界取消 → 资金回读；未测"], "en": ["Cases: Rapid / normal Demand / waiver", "Input: offsets, complete policies, scope/approval", "Action: current facts → bounded cancellation → funds readback; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: DEADLINE OFFSET",
+      "headline": {"zh-CN": "合成18:00+09截止对应BJT17:00，不是18:00", "en": "Synthetic18:00+09 deadline is17:00 BJT, not18:00"},
+      "paragraphs": {"zh-CN": ["响应offset是权威，不按酒店地址重建。缺offset不猜，未知网络缓冲不编造。", "choice：供应商路径；noul：当前政策/范围/豁免；score：实际退款成功率 not_measured。"], "en": ["Returned offset is authoritative, not inferred geography. Missing offset/buffers stay unknown.", "choice: supplier path; noul: policy/scope/waiver; score: refund success not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "允许请求豁免，不代表酒店批准", "en": "Allowed waiver requests do not mean property approval"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论；没有真实旅客订单。Cancel for Less批准字段文档存在窄歧义。"], "en": ["✕ marks unsupported inference; no real bookings. Cancel for Less approval fields have narrow doc ambiguity."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["refundable布尔", "全额退款", "✕ 不充分", "三态/日期"], ["豁免资格", "免费已批", "✕ 不成立", "实际批准/费用"], ["取消成功", "卡到账", "✕ 未测", "资金回读"]], "en": [["Boolean", "Full refund", "✕ Insufficient", "Tri-state/dates"], ["Waiver eligibility", "Free approved", "✕ Invalid", "Approval/fees"], ["Cancelled", "Card receipt", "✕ Unmeasured", "Funds readback"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "普通酒店取消同步成功，豁免审批另有边界", "en": "Normal hotel success confirms cancellation; waiver review differs"},
+      "paragraphs": {"zh-CN": ["业务示意，不是供应商payload；本地门禁不能声称供应商原子fee cap。"], "en": ["Business contract, not supplier payload; local checks are not atomic supplier fee caps."]},
+      "code": {"zh-CN": ["{ reservation, room_scope, policy_version,\n  deadline_with_offset, current_fee, currency,\n  buyer_approval, waiver_status, original_funds }", "↓ 重验当前政策/费用/范围\n普通Demand酒店同步success → 已取消\n豁免资格/请求 ≠ 批准；歧义转人工\n原收款/实际退款独立，不盲重试或重订"], "en": ["{ reservation, room_scope, policy_version,\n  deadline_with_offset, current_fee, currency,\n  buyer_approval, waiver_status, original_funds }", "↓ current policy/fee/scope\nNormal synchronous hotel success → cancelled\nWaiver eligibility/request is not approval\nSeparate funds; no blind retries/rebookings"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "不可退日期、房间聚合与币种需要独立核验", "en": "Nonrefundable dates, room aggregation and currencies need separate checks"},
+      "paragraphs": {"zh-CN": ["计划offset边界、部分不可退与豁免未知。UTC不被重解为当地时间；未测一致率。"], "en": ["Plan offset boundaries, partial nonrefundability and unknown waiver. Do not reinterpret UTC; no measured consistency."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["offset/边界", null, null, null], ["日期/房间", null, null, null], ["豁免/币种", null, null, null]], "en": [["Offset/boundary", null, null, null], ["Dates/rooms", null, null, null], ["Waiver/currency", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · TIMEZONE, NOT PERFORMANCE",
+      "headline": {"zh-CN": "18:00+09、17:00BJT与09:00UTC是同一合成时刻", "en": "18:00+09,17:00 BJT and09:00 UTC are one synthetic instant"},
+      "paragraphs": {"zh-CN": ["这是时间换算，不是API时延。无真实取消/罚金/退款或延迟柱。", "TCO含平台、接口、人工、罚金和汇差；到店未收款不产生凭空退款。"], "en": ["Time conversion, not API latency. No actual cancellation/fees/refunds/latency bars.", "TCO includes APIs/review/penalties/FX; uncollected pay-at-property does not create refunds."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "当前政策与客户批准，比旧搜索标签更可靠", "en": "Current policies and approval are clearer than old search badges"},
+      "paragraphs": {"zh-CN": ["保留supplier offset与成功语义；不存在的审批字段不被补造。未验证酒店渠道不借用车/活动能力。"], "en": ["Preserve supplier offsets/success semantics; invent no approval fields. Do not borrow car/activity capabilities for hotels."]},
+      "good_fit": {"zh-CN": "当前预订、明确罚金授权、真实取消与退款回读。", "en": "Current booking, bounded fee approval, actual cancellation/refund readback."},
+      "not_for": {"zh-CN": "全球24小时假设；豁免请求当批准；取消响应当退款到账。", "en": "Universal24-hour assumptions; waiver request as approval; cancellation as refund receipt."}}
+  ]
+}
