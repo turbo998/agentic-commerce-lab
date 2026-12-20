@@ -32,6 +32,7 @@ This night covers retail, enterprise procurement, travel transactions, returns, 
 | 24 | [Retail gift/card split tender and refund allocation](../retail-gift-card-split-tender-refund-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/split-tender/index.en.html) |
 | 25 | [Retail promotions: combinations, price bases and margin](../retail-promotion-combinability-price-authority-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/discount-stack/index.en.html) |
 | 26 | [Supplier payments: beneficiaries, bank changes and approval](../enterprise-supplier-beneficiary-onboarding-payment-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/beneficiary/index.en.html) |
+| 27 | [Commercial human approval: durable orchestration](../commercial-human-approval-durable-orchestration-selection-faq.en.md) | [7-card report](../../reports/2026-12-20-commerce-selection/durable-approval/index.en.html) |
 
 **Evidence convention**: Cases are `synthetic`; references are official documentation. Unmeasured conversion, latency, model capability and production payment outcomes remain `not_measured`. Official prices are `official_list_price`, with billing units, geography and retrieval dates, not customer quotes.
 

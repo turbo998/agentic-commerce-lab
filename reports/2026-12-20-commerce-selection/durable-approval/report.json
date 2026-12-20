@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "商业人工批准与持久恢复", "en": "Commercial approval and durable resumption"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "approval_illustration": {"provenance": "synthetic", "approved_quote": "q1", "current_quote": "q2", "decision": "yes", "current_scope_revalidated": false, "actual_workflow": null, "actual_payment": null},
+  "sources": [
+    {"label": "LangGraph persistence/resume/schema", "url": "https://docs.langchain.com/oss/python/langgraph/interrupts"},
+    {"label": "Copilot native HITL harness scope", "url": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-human-in-the-loop"},
+    {"label": "Agent-flow async/channel scope", "url": "https://learn.microsoft.com/microsoft-copilot-studio/flow-asynchronous-response"},
+    {"label": "Durable human events/timers", "url": "https://learn.microsoft.com/azure/durable-task/common/durable-task-human-interaction"},
+    {"label": "SK experimental timeout/cancel", "url": "https://learn.microsoft.com/semantic-kernel/frameworks/agent/agent-orchestration/advanced-topics"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · DURABLE COMMERCIAL APPROVAL",
+      "headline": {"zh-CN": "暂停/恢复不是有效批准，timeout不是支付停止", "en": "Pause/resume is not approval; timeout is not stopped payment"},
+      "paragraphs": {"zh-CN": ["批准绑定原request/quote/scope、身份/角色与期限；真实交易由业务服务核验。"], "en": ["Bind requests/quotes/scopes/identity/roles/expiry; business services verify transactions."]},
+      "columns": {"zh-CN": ["场景：LangGraph / Copilot / Durable / SK", "输入：持久快照、真实decision与当前交易", "动作：恢复 → 重验 → 幂等资金；未测"], "en": ["Cases: LangGraph/Copilot/Durable/SK", "Input: durable snapshot/decision/current state", "Action: resume → revalidate → funds; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: APPROVED Q1, CURRENT Q2",
+      "headline": {"zh-CN": "q1的yes不能直接批准q2付款", "en": "A q1 yes does not directly authorize q2 payment"},
+      "paragraphs": {"zh-CN": ["合成快照变化，standing范围内仍需重验；过期/越界/拒绝不自动付款。", "choice：runtime；noul：批准snapshot/身份；score：实际恢复成功率 not_measured。"], "en": ["Synthetic snapshot changed; revalidate standing scope, not expired/outside/rejected payment.", "choice: runtime; noul: snapshots/identity; score: resumption success not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "表单schema、callback和resume都不是资金批准", "en": "Schemas, callbacks and resume are not funds approval"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论，未启动真实workflow。普通JSON Schema字典不执行LangGraph验证。"], "en": ["✕ marks unsupported inference; no actual workflow. Dictionary schemas do not perform LangGraph validation."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["yes旧请求", "当前交易已批", "✕ 不成立", "快照"], ["result timeout", "后台已停", "✕ 不保证", "生命周期"], ["schema表单", "身份/金额合法", "✕ 不推出", "业务验证"]], "en": [["Old yes", "Current approved", "✕ Invalid", "Snapshot"], ["Timeout", "Background stopped", "✕ Not guaranteed", "Lifecycle"], ["Schema form", "Identity/amount valid", "✕ Not implied", "Domain checks"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "LangGraph重跑interrupt前代码，副作用必须隔离", "en": "LangGraph reruns pre-interrupt code; isolate side effects"},
+      "paragraphs": {"zh-CN": ["业务示意，不是SDK/provider payload。生产需要durable checkpointer与交易账。"], "en": ["Business contract, not SDK/provider payload; production requires durable checkpoints/transaction ledgers."]},
+      "code": {"zh-CN": ["{ approval_request, quote_version, scope,\n  authorized_reviewer, decision, expires_at,\n  instance, original_transaction }", "↓ 暂停前持久快照，不提前扣款\n正确request/instance恢复 + 身份/期限/当前重验\n拒绝/过期/未知 → 不执行\n幂等业务服务 → PSP/ERP原对象回读"], "en": ["{ approval_request, quote_version, scope,\n  authorized_reviewer, decision, expires_at,\n  instance, original_transaction }", "↓ persist snapshot, no premature charge\nCorrect instance/request + identity/expiry/current checks\nRejected/expired/unknown → no execution\nIdempotent service → original PSP/ERP readback"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "旧decision、重启、重复与late callback需同验", "en": "Test old decisions, restarts, duplicates and late callbacks"},
+      "paragraphs": {"zh-CN": ["计划恢复/期限/角色/报价扰动。渠道与harness不同，不把timeout作cancel。未实测。"], "en": ["Plan persistence/expiry/roles/quotes. Channels/harnesses differ; timeout is not cancel. Unmeasured."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["quote/期限", null, null, null], ["restart/重复", null, null, null], ["角色/channel", null, null, null]], "en": [["Quote/expiry", null, null, null], ["Restart/duplicate", null, null, null], ["Roles/channel", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · APPROVAL EXECUTION UNMEASURED",
+      "headline": {"zh-CN": "长等待能力不是零成本或真实p95", "en": "Long-wait capability is not zero cost or measured p95"},
+      "paragraphs": {"zh-CN": ["Copilot新infra async与正常two-minute契约不同，Teams/其他渠道callback范围分开。", "无时延柱。SK experimental timeout/cancel与runtime不同；TCO含hosting/DB/model/tools/review。"], "en": ["Copilot new-infra async differs from normal two-minute flow; callback channels are scoped.", "No latency bars. SK experimental timeout/cancel differs from runtime; include hosting/DB/models/tools/review."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "有效批准快照与交易幂等，比聊天yes可靠", "en": "Valid snapshots and idempotent transactions are clearer than chat yes"},
+      "paragraphs": {"zh-CN": ["保留合法预授权自主处理，不伪造用户同意；不宣称exactly-once支付。"], "en": ["Preserve legitimate delegated autonomy, not fabricated consent or exactly-once payment claims."]},
+      "good_fit": {"zh-CN": "有权decision、durable实例、当前重验与资金回读。", "en": "Authorized decisions/durable instances/current checks/funds."},
+      "not_for": {"zh-CN": "内存演示当持久层；schema当auth；timeout盲重扣；旧yes套新报价。", "en": "Memory demos as durability; schemas as auth; blind retries; old yes/new quotes."}}
+  ]
+}
