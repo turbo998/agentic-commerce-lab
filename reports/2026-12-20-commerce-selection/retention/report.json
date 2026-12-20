@@ -1,0 +1,41 @@
+{
+  "title": {"zh-CN": "SaaS 挽留与续费授权", "en": "SaaS retention and renewal authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe retention rules", "url": "https://docs.stripe.com/billing/retention/rules?locale=en-US"},
+    {"label": "Stripe pause collection", "url": "https://docs.stripe.com/billing/subscriptions/pause-payment?locale=en-US"},
+    {"label": "Stripe pause subscription", "url": "https://docs.stripe.com/billing/subscriptions/pause?locale=en-US"},
+    {"label": "Stripe pending updates and resumption exception", "url": "https://docs.stripe.com/billing/subscriptions/pending-updates?locale=en-US"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · SAAS LIFECYCLE",
+      "headline": {"zh-CN": "查看优惠，不等于同意恢复续费", "en": "Viewing an offer is not renewal consent"},
+      "paragraphs": {"zh-CN": ["Agent 解释已批准方案；客户明确接受；Billing 与权益服务回读真实结果。保留原取消路径。"], "en": ["Agents explain approved offers; customers accept explicitly; billing and entitlement services verify outcomes. Preserve cancellation."]},
+      "columns": {"zh-CN": ["场景：折扣 / 降级 / 暂停 / 取消", "输入：价格版本、期限、权益、下一次计费", "动作：确认 → 受控变更 → 回读；留存与时延未测"], "en": ["Cases: discount / downgrade / pause / cancel", "Input: price version, duration, entitlements, next billing", "Action: accept → governed change → readback; retention and latency unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: PAUSE OR CANCEL",
+      "headline": {"zh-CN": "暂停收款与暂停服务不是一回事", "en": "Paused collection is not paused service"},
+      "paragraphs": {"zh-CN": ["合成案例：客户暂时不用产品。pause_collection 保留 active 与发票生成；pause subscription 暂停服务与新发票，并有适用条件。", "choice：确认客户目标；noul：是否接受新方案；score：模型置信度 not_measured。"], "en": ["Synthetic case: temporary product nonuse. pause_collection retains active status and invoices; subscription pause suspends service and new invoices, subject to eligibility.", "choice: establish user goal; noul: new offer accepted; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "推荐失败时，取消流程仍应可完成", "en": "Cancellation must survive recommendation failure"},
+      "paragraphs": {"zh-CN": ["计划验收，无真实客户 A/B 或生产试验。"], "en": ["Planned acceptance; no customer A/B or production trial."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["查看优惠", "撤销取消", "✕ 未执行", "等待接受"], ["暂停收款", "停用服务", "✕ 未执行", "按真实契约"], ["负比例分摊", "声称现金退款", "✕ 未执行", "独立退款核验"]], "en": [["View offer", "Reverse cancellation", "✕ Not executed", "Await acceptance"], ["Pause collection", "Stop service", "✕ Not executed", "Respect contract"], ["Negative proration", "Claim cash refund", "✕ Not executed", "Verify separately"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "权益开放要联合核验账单与订阅", "en": "Entitlements need joint billing and subscription checks"},
+      "paragraphs": {"zh-CN": ["pending update 并非所有变更都适用；恢复暂停订阅存在付款未成功也应用的例外。以下为示意契约。"], "en": ["Pending updates do not cover every change; paused resumption has a documented unpaid-application exception. Illustrative contract below."]},
+      "code": {"zh-CN": ["{ subscription_id, plan_version, offer_policy,\n  accepted_terms, next_billing, operation_id }", "↓ 明确接受 + 优惠资格/预算\nBilling 操作 → 订阅版本与发票回读\n付款结果 + 权益政策 → 实际开放服务\n未知/未应用 → 不擅自改取消意图"], "en": ["{ subscription_id, plan_version, offer_policy,\n  accepted_terms, next_billing, operation_id }", "↓ explicit acceptance + eligibility/budget\nBilling operation → subscription/invoice readback\nPayment + entitlement policy → service access\nUnknown/unapplied → preserve cancellation intent"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "语言变化不能改变优惠资格与同意", "en": "Language changes cannot alter eligibility or consent"},
+      "paragraphs": {"zh-CN": ["计划语言切换、重复接受、优惠过期与并发取消扰动。还未执行，不编造留存或一致率。"], "en": ["Plan language, duplicate acceptance, expired offers and concurrent cancellation perturbations. Not executed; no invented retention or consistency."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["语言切换", null, null, null], ["优惠过期", null, null, null], ["取消并发", null, null, null]], "en": [["Language", null, null, null], ["Offer expiry", null, null, null], ["Concurrent cancel", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY",
+      "headline": {"zh-CN": "留存收益要扣优惠与人工成本", "en": "Retention economics must include incentives and review"},
+      "paragraphs": {"zh-CN": ["测量推荐服务、客户等待、Billing、权益同步与异常。未测就不绘制延迟柱。", "观察折扣后的贡献、再次取消、支付失败和取消阻碍。点击保留不等于净留存收益；完整成本包含平台许可与运营。"], "en": ["Measure recommendations, customer waiting, billing, entitlement sync and exceptions. No measured latency, no bars.", "Observe contribution after discounts, recancellation, payment failure and cancellation friction. Keep clicks are not net contribution; include licenses and operations."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "保留客户的取消权，才可扩大挽留自动化", "en": "Preserve cancellation choice before scaling retention"},
+      "paragraphs": {"zh-CN": ["优先受控 portal 与价格目录。复杂跨产品权益用专业服务，模型不生成新的价格承诺。"], "en": ["Prefer a governed portal and catalog. Custom services handle complex entitlements; models do not invent price commitments."]},
+      "good_fit": {"zh-CN": "已批准优惠解释；自愿方案比较；真实账单与权益回读。", "en": "Approved-offer explanation; voluntary comparisons; verified billing and entitlements."},
+      "not_for": {"zh-CN": "以调查阻碍取消；默认为用户恢复续费；暂停收款自动停服务。", "en": "Survey-gated cancellation; assumed renewal consent; collection pause automatically stopping service."}}
+  ]
+}
