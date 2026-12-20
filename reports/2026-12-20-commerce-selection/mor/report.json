@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "跨境数字产品 MoR 选型", "en": "Cross-border digital MoR selection"},
+  "report_type": "architecture_readiness", "provenance": "synthetic",
+  "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "official_timeline": {"lemon_new_signups_stop": "2026-11-16", "migration_tooling_listed": "2026-12-02", "processing_stop": "2027-03-31", "eligible_promotion_end": "2027-12-01"},
+  "cost_illustration": {"provenance": "official_list_price_plus_synthetic_fee_base", "fee_base_usd": "100.00", "managed_payments_standard_rate": "0.035", "eligible_migration_rate": "0.015", "paddle_rate": "0.05", "paddle_fixed_usd": "0.50", "standard_addon_usd": "3.50", "promotion_addon_usd": "1.50", "paddle_fee_usd": "5.50", "actual_total_cost": null},
+  "sources": [
+    {"label": "Stripe MP eligibility and integration limits", "url": "https://docs.stripe.com/payments/managed-payments/eligibility?locale=en-US"},
+    {"label": "Lemon Squeezy official migration timeline", "url": "https://docs.lemonsqueezy.com/migration"},
+    {"label": "Official MP pricing and migration comparison", "url": "https://docs.lemonsqueezy.com/migration/comparison"},
+    {"label": "Paddle official pricing", "url": "https://www.paddle.com/pricing"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · CROSS-BORDER DIGITAL SALES",
+      "headline": {"zh-CN": "Lemon Squeezy 停止交易期限为 2027-03-31", "en": "Lemon Squeezy processing ends March 31, 2027"},
+      "paragraphs": {"zh-CN": ["官方指南给出迁移期限。新项目比较合格 Managed Payments、Paddle 或其他方案，不把旧平台费率当长期选择。"], "en": ["The official guide sets a migration deadline. New projects compare eligible MP, Paddle or alternatives, not legacy rates as long-term choices."]},
+      "columns": {"zh-CN": ["场景：新 SaaS / 存量迁移 / 不适用 MoR", "输入：商户、客户、产品、付款与税务范围", "动作：资格 → 商业批准 → checkout/权益回读；未测"], "en": ["Cases: new SaaS / migration / MoR-ineligible", "Input: merchant, customer, product, payment/tax scope", "Action: qualify → approve → checkout/entitlement readback; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: SOFTWARE + CONSULTING",
+      "headline": {"zh-CN": "AI SaaS 标签不自动满足数字产品资格", "en": "An AI SaaS label does not establish digital-product eligibility"},
+      "paragraphs": {"zh-CN": ["合成案例：自动化软件与人工咨询套餐。Managed Payments 排除专业人工服务、实体商品与平台集成，需分类核验。", "choice：产品/集成路径；noul：资格已确认；score：模型置信度 not_measured。"], "en": ["Synthetic case: automated software bundled with consulting. MP excludes professional services, physical goods and platform integrations; verify classification.", "choice: product/integration path; noul: eligibility verified; score: model confidence not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "买方地区、商户资格与税务范围分开", "en": "Buyer country, merchant access and tax scope are separate"},
+      "paragraphs": {"zh-CN": ["✕ 标记不成立的推论，未执行账户迁移或付款。"], "en": ["✕ marks invalid inference; no account migration/payment executed."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["客户可付款", "商户可注册", "✕ 无依据", "核验资格"], ["新 MoR", "沿用旧主体批准", "✕ 未执行", "政策复核"], ["MOR 付款", "自动交付许可", "✕ 无依据", "权益服务"]], "en": [["Buyer method", "Merchant eligible", "✕ Unsupported", "Verify"], ["New MoR", "Reuse old payee scope", "✕ Not executed", "Policy review"], ["MoR payment", "License delivered", "✕ Unsupported", "Entitlement service"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "MoR 交易责任与产品交付分层", "en": "MoR transactions and product fulfillment are separate"},
+      "paragraphs": {"zh-CN": ["示意业务契约。Link 交易支持不替代产品层支持；企业批准按实际合同与主体核验。"], "en": ["Illustrative contract. Link transaction support does not replace product support; enterprise approval checks entity and terms."]},
+      "code": {"zh-CN": ["{ product_type, merchant_location, customer_country,\n  payment_method, mor_entity, approved_terms,\n  checkout_id, subscription_id, entitlement_version }", "↓ 资格 + 购买/迁移批准\nMoR checkout → 真实交易事件 → 产品交付/权益\n平台退款/争议 → 统一回读与对账\n不支持的付款方式 → 客户行动或替代"], "en": ["{ product_type, merchant_location, customer_country,\n  payment_method, mor_entity, approved_terms,\n  checkout_id, subscription_id, entitlement_version }", "↓ qualification + purchase/migration approval\nMoR checkout → actual event → fulfillment/entitlement\nPlatform refunds/disputes → readback/reconcile\nUnsupported method → customer action/alternative"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "迁移不能假设所有付款方式可平移", "en": "Migration cannot assume every payment method is portable"},
+      "paragraphs": {"zh-CN": ["官方指南列出 PayPal、印度发行卡与 Cash App Pay 的不同路径。账户实际资格与结果未测。"], "en": ["Official guidance distinguishes PayPal, India-issued cards and Cash App Pay. Actual account eligibility/outcomes are unmeasured."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["付款方式", null, null, null], ["商户地区", null, null, null], ["交付/许可", null, null, null]], "en": [["Payment method", null, null, null], ["Merchant location", null, null, null], ["Fulfillment/license", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · OFFICIAL PRICE / SYNTHETIC BASE",
+      "headline": {"zh-CN": "$100 基数下 3.5% 是 $3.50 附加费，不是总费", "en": "On a $100 base, 3.5% is a $3.50 add-on, not total cost"},
+      "paragraphs": {"zh-CN": ["合成算例：标准 MP 附加费 $3.50；合格迁移促销 $1.50；Paddle 标准 checkout $5.50。基数、地区、合同与额外费用需核验。", "未知处理费不记零；不重复加 Paddle 已包含的处理项。无实测时延，不绘制延迟柱。"], "en": ["Synthetic: standard MP add-on $3.50; eligible promotion $1.50; Paddle standard checkout $5.50. Verify bases, countries, contracts and extras.", "Unknown processing is not zero; do not double-add included Paddle processing. No measured latency bars."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "新项目先看资格，存量项目先看迁移差异", "en": "New projects check eligibility; existing projects check migration gaps"},
+      "paragraphs": {"zh-CN": ["官方建议迁移最迟在 2027 年 1 月中旬开始；具体工具与账户本轮未验证。促销不是永久通用定价。"], "en": ["The guide recommends starting by mid-January 2027; tooling/accounts were not tested. Promotions are not permanent universal rates."]},
+      "good_fit": {"zh-CN": "合格自动化数字产品；明确交付和权益；有合同与资格审查的迁移。", "en": "Eligible automated digital products; defined delivery/entitlements; reviewed migrations."},
+      "not_for": {"zh-CN": "实体/人工服务误分类；把 PSP 当 MoR；未知费用置零或盲目迁移。", "en": "Misclassified physical/human services; PSP as MoR; zeroed unknown fees/blind migration."}}
+  ]
+}
