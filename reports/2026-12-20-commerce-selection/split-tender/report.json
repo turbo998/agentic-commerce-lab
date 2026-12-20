@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "零售礼卡与混合退款权威", "en": "Retail gift cards and split-refund authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "split_illustration": {"provenance": "synthetic", "currency": "USD", "order_total": "100", "gift_payment": "40", "card_payment": "60", "refund_requested": "30", "allocation_policy": "modeled_Shopify_default_gift_first", "modeled_gift_refund": "30", "modeled_card_refund": "0", "remaining_gift_refundable": "10", "remaining_card_refundable": "60", "actual_gift_balance": null, "actual_refund": null},
+  "sources": [
+    {"label": "Shopify official indexed refund allocation; direct403", "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders"},
+    {"label": "Shopify indexed gift value/currency/fees", "url": "https://help.shopify.com/en/manual/products/gift-card-products/overview"},
+    {"label": "Square partial authorization/PayOrder", "url": "https://developer.squareup.com/docs/web-payments/gift-card-walkthrough"},
+    {"label": "Square refund states/cross-method", "url": "https://developer.squareup.com/docs/payments-api/refund-payments"},
+    {"label": "Adyen flow/order/recovery semantics", "url": "https://docs.adyen.com/online-payments/partial-payments/"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · RETAIL SPLIT TENDER",
+      "headline": {"zh-CN": "礼卡是支付储值，不是商品折扣或现金到账", "en": "Gift cards are tender/value, not discounts or cash receipts"},
+      "paragraphs": {"zh-CN": ["原tender、实际余款、退款目的地与客户选择分层。不同平台成功语义不强等价。"], "en": ["Separate tenders, remaining amounts, destinations and choice. Vendor success semantics differ."]},
+      "columns": {"zh-CN": ["场景：Shopify / Square / Adyen", "输入：原tender、实际amount、状态和同意", "动作：partial → completion → 有限退款回读；未测"], "en": ["Cases: Shopify / Square / Adyen", "Input: tenders/actual amounts/status/consent", "Action: partial → completion → bounded refunds/readback; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: GIFT FIRST REFUND",
+      "headline": {"zh-CN": "合成40gift+60card退30，可为gift30/card0", "en": "Synthetic gift40/card60 refund30 can be gift30/card0"},
+      "paragraphs": {"zh-CN": ["声明Shopify默认示例，0是明确分配而非实际未知补零。客户选择/权限后可按支持范围调整。", "choice：支付平台；noul：原tender/目的地；score：退款成功率 not_measured。"], "en": ["Declared Shopify default; modeled zero is not unknown actual funds. Supported changes need choice/access.", "choice: platform; noul: tender/destination; score: refund success not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "Requested、authorized、closed与settled不等价", "en": "Requested, authorized, closed and settled are not equivalent"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论，未操作真实礼卡/支付。Adyen文档允许在全额authorization close后履约。"], "en": ["✕ marks unsupported inference; no real cards/payments. Adyen permits fulfillment after authorized close."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["请求100授权40", "已付100", "✕ 不成立", "余款60"], ["Refund PENDING", "已到账", "✕ 不成立", "状态回读"], ["ORDER_CLOSED false", "补偿settled", "✕ 不推出", "已安排/回读"]], "en": [["Request100/auth40", "Paid100", "✕ Invalid", "Remaining60"], ["Refund pending", "Received", "✕ Invalid", "Read status"], ["Closed false", "Recovery settled", "✕ Not implied", "Scheduled/readback"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "每个tender有自己的可退额和目的地", "en": "Each tender has its own refundable amount and destination"},
+      "paragraphs": {"zh-CN": ["业务示意，不是provider payload；cash转储值或over-refund是批准例外。"], "en": ["Business contract, not provider payload; value conversion/over-refund needs explicit exception approval."]},
+      "code": {"zh-CN": ["{ order_version, tender_references,\n  actual_amounts, remaining, refundable_amounts,\n  destination, customer_choice, refund_status }", "↓ 原payment/储值权威回读\n实际partial → 真实余款 → 平台completion\n原tender/客户同意/可退額 → 幂等退款\n状态未知不双重退，gift/value/cash分账"], "en": ["{ order_version, tender_references,\n  actual_amounts, remaining, refundable_amounts,\n  destination, customer_choice, refund_status }", "↓ original payment/value readback\nActual partial → remaining → provider completion\nTenders/choice/availability → idempotent refund\nNo duplicate unknown refunds; separate ledgers"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "不同currency、flow与cross-method规则单独核验", "en": "Currencies, flows and cross-method rules need independent verification"},
+      "paragraphs": {"zh-CN": ["计划partial余额、客户选择、过期补偿与API版本。Shopify索引证据不冒充部署验证。"], "en": ["Plan partial balances/choice/expiry/recovery/version. Shopify indexed evidence is not deployed validation."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["partial/余款", null, null, null], ["币种/目的地", null, null, null], ["flow/补偿", null, null, null]], "en": [["Partial/remaining", null, null, null], ["Currency/destination", null, null, null], ["Flow/recovery", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · REFUND RECEIPTS UNMEASURED",
+      "headline": {"zh-CN": "退30储值不等于退30现金，延迟未测", "en": "Refund30 in value is not cash30; latency unmeasured"},
+      "paragraphs": {"zh-CN": ["合成分配有gift30/card0，实际余额/资金为空。礼卡充值和兑换不重复算新现金。", "Adyen取消失败close不发每笔补偿webhook；Square completed与银行显示时间分层，无时延柱。"], "en": ["Modeled gift30/card0; actual balances/funds absent. No double-counted loading/redemption cash.", "Adyen canceled-close has no per-leg recovery webhook; Square completed/bank display differ. No latency bars."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "按原tender与客户选择处理，不用一个总金额替代", "en": "Use original tenders and customer choice, not one blended total"},
+      "paragraphs": {"zh-CN": ["支持合法cross-method和明确over-refund例外，但不自动把现金换储值。未访问真实礼卡。"], "en": ["Support lawful cross-method/approved exceptions, not automatic cash-to-value conversion. No real gift cards accessed."]},
+      "good_fit": {"zh-CN": "实际partial、明确flow、可审分配与资金/储值回读。", "en": "Actual partials/known flows/auditable allocations/funds/value readback."},
+      "not_for": {"zh-CN": "Gift当折扣；requested当paid；PENDING时另退；一套规则套所有PSP。", "en": "Gift as discount; requested as paid; duplicate pending refunds; one rule for all PSPs."}}
+  ]
+}
