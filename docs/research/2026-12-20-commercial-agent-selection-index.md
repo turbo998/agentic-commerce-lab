@@ -25,6 +25,7 @@
 | 17 | [跨境零售：到岸成本、DDP 与税务权威](../cross-border-retail-landed-cost-tax-duty-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/landed-cost/index.html) |
 | 18 | [B2B 应收：发票结清、真实现金与调整](../b2b-invoice-collections-cash-reconciliation-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/receivables/index.html) |
 | 19 | [OTA 酒店取消：截止时间、豁免与退款](../ota-hotel-cancellation-deadline-refund-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/hotel-cancel/index.html) |
+| 20 | [B2B 目录合同价：客户权限与搜索接地](../b2b-catalog-tenant-permission-price-grounding-selection-faq.md) | [7-Card](../../reports/2026-12-20-commerce-selection/catalog-access/index.html) |
 
 **阅读口径**：案例为 `synthetic`；来源为官方文档。商业转化、延迟、模型能力与生产支付结果未测即写 `not_measured`。官方价格使用 `official_list_price`，按计费单位、地域与检索日期解释，不冒充客户报价。
 

@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "B2B合同价与客户权限接地", "en": "B2B price and customer permission grounding"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "catalog_illustration": {"provenance": "synthetic", "currency": "USD", "customer_A_price": "100", "customer_B_price": "120", "actual_disclosure_rate": null, "actual_permissions_verified": false, "actual_TCO": null},
+  "sources": [
+    {"label": "Azure GA/source/permission boundaries", "url": "https://learn.microsoft.com/azure/search/search-document-level-access-overview"},
+    {"label": "Caller/delegated-user/revocation", "url": "https://learn.microsoft.com/azure/search/search-query-access-control-rbac-enforcement"},
+    {"label": "Elastic DLS/FLS role union", "url": "https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level"},
+    {"label": "OpenSearch DLS/version/roles/writes", "url": "https://docs.opensearch.org/latest/security/access-control/document-level-security/"},
+    {"label": "Amazon FGAC boundaries", "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · B2B CATALOG ACCESS",
+      "headline": {"zh-CN": "能查询索引，不等于客户能读所有合同价", "en": "Query access does not mean every customer can read every price"},
+      "paragraphs": {"zh-CN": ["可信商业scope先限制证据，ERP再核验当前价格/库存/购买批准。"], "en": ["Trusted commercial scopes constrain evidence; ERP validates current prices/stock/approval."]},
+      "columns": {"zh-CN": ["场景：Azure原生/应用过滤、Elastic、OpenSearch", "输入：可信身份、权限来源、合同与chunk", "动作：权限筛选 → 受控提案 → 交易重验；未测"], "en": ["Cases: Azure native/app filters, Elastic, OpenSearch", "Input: identity/source/contract/chunks", "Action: permissions → scoped proposal → transaction checks; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: SAME SKU, DIFFERENT CONTRACTS",
+      "headline": {"zh-CN": "合成A价100、B价120，价差不是可自动选的折扣", "en": "Synthetic A100/B120 is not a model-selectable discount"},
+      "paragraphs": {"zh-CN": ["客户B只读被授予的B证据。Entra身份不自动等于商业客户scope；可读价格也需实时重验。", "choice：权限路径；noul：来源/角色/客户范围；score：泄露与匹配率 not_measured。"], "en": ["B receives granted B evidence. Entra identity is not automatically commercial scope; readable prices need current validation.", "choice: path; noul: source/roles/scope; score: disclosure/match rates not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED, NOT EXECUTED",
+      "headline": {"zh-CN": "新增限制角色不一定收紧已有广泛授权", "en": "A restrictive added role need not tighten existing broad grants"},
+      "paragraphs": {"zh-CN": ["✕ 是无依据推论；平台角色合并语义不同，未实际部署查询。"], "en": ["✕ marks unsupported inference; vendors merge roles differently; no deployed queries."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Search caller", "全客户可读", "✕ 不成立", "subject/scope"], ["撤一个ACL", "全部撤权", "✕ 不保证", "替代grants"], ["DLS读", "写也保护", "✕ 不推出", "独立权限"]], "en": [["Search caller", "All customers", "✕ Invalid", "Subject/scope"], ["Remove one ACL", "Full revocation", "✕ Not guaranteed", "Other grants"], ["DLS read", "Writes protected", "✕ Not implied", "Separate access"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "身份与权限来源要可信，不能从正文猜授权", "en": "Identity and permission sources must be trusted, not inferred from content"},
+      "paragraphs": {"zh-CN": ["业务示意，不是Azure/Elastic API payload。原生caller与user token流程分开。"], "en": ["Business contract, not vendor payload. Native caller and user-token roles differ."]},
+      "code": {"zh-CN": ["{ authenticated_actor, commercial_scope,\n  trusted_permission_source, catalog_version,\n  scoped_chunks, citations, cache_scope }", "↓ 选支持的原生用户flow或可信应用filter\n权限错误 → 显式拒绝，不elevated救场\n同scope证据 → Agent提案\nERP当前客户/价格/库存/批准 → 交易服务"], "en": ["{ authenticated_actor, commercial_scope,\n  trusted_permission_source, catalog_version,\n  scoped_chunks, citations, cache_scope }", "↓ supported native user flow or trusted app filters\nPermission error → reject, not elevated fallback\nScoped evidence → proposal\nCurrent ERP customer/price/stock/approval → transaction"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "缓存、引用、角色并集和撤权都要覆盖", "en": "Cover caches, citations, role unions and revocation"},
+      "paragraphs": {"zh-CN": ["计划不同客户/角色/撤权/查询表面。刷新间隔不当撤权SLA；全部实测指标为空。"], "en": ["Plan customers/roles/revocation/query surfaces. Refresh intervals are not SLAs; all measurements absent."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["客户/缓存", null, null, null], ["角色/撤权", null, null, null], ["引用/权限源", null, null, null]], "en": [["Customer/cache", null, null, null], ["Roles/revocation", null, null, null], ["Citations/source", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · PERMISSION PATHS UNMEASURED",
+      "headline": {"zh-CN": "原生权限GA不等于SDK就绪或零额外时延", "en": "Native GA is not SDK readiness or zero permission latency"},
+      "paragraphs": {"zh-CN": ["当前Azure相关REST2026-10-01 GA，部分labels仍preview；实际token/source/API/SDK分别核验。", "没有延迟柱。TCO包含搜索/许可、embedding、权限同步、治理与应用运维；OSS非零运营费。"], "en": ["Related Azure REST2026-10-01 is GA; some labels remain preview. Verify tokens/sources/API/SDK independently.", "No latency bars. TCO includes search/license/embedding/permissions/governance/operations; OSS is not zero operating cost."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先限定客户证据，再生成与执行商业提案", "en": "Scope customer evidence before commercial generation and execution"},
+      "paragraphs": {"zh-CN": ["可读、相关与当前可买是不同门禁；权限metadata与角色组合由专业人员验收。未做安全认证。"], "en": ["Readable, relevant and currently purchasable differ; verify permissions/role combinations. No security certification."]},
+      "good_fit": {"zh-CN": "可信scope、受权publisher、受控引用与ERP重验。", "en": "Trusted scopes/publishers/citations/current ERP checks."},
+      "not_for": {"zh-CN": "Prompt当ACL；任意字段当授权；广泛身份/升权作失败兜底。", "en": "Prompts as ACLs; arbitrary fields as grants; broad/elevated fallback."}}
+  ]
+}
