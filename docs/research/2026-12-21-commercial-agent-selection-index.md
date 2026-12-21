@@ -24,5 +24,6 @@
 | 16 | [企业财务研报：Web IQ、现行Perplexity与原始取证](../business-financial-research-web-grounding-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/financial-grounding/workbench.html) |
 | 17 | [AI SaaS：预付credits、充值与运行时硬限额](../ai-saas-prepaid-credits-runtime-spending-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/saas-prepaid/workbench.html) |
 | 18 | [企业服务采购：SOW、工时/里程碑验收与发票](../b2b-services-sow-milestone-invoice-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/service-procurement/workbench.html) |
+| 19 | [商家AI渠道：Feed、ACP/UCP、cart与checkout](../retail-merchant-ai-channel-feeds-checkout-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/merchant-ai-channels/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
