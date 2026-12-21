@@ -17,5 +17,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 9 | [Business travel: seats, bags and policy budgets](../business-travel-seat-baggage-ancillary-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/travel-ancillary/workbench.html) |
 | 10 | [Retail outfits: components, availability and purchase options](../retail-outfit-bundle-components-availability-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/retail-bundles/workbench.html) |
 | 11 | [Marketplace: onboarding, charge and payout capabilities](../marketplace-seller-onboarding-charge-payout-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/marketplace-sellers/workbench.html) |
+| 12 | [B2B e-invoices: processing, clearance, delivery and funds](../b2b-electronic-invoice-clearance-delivery-payment-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/electronic-invoice/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.
