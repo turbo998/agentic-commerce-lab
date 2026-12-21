@@ -1,0 +1,36 @@
+{
+  "title": {"zh-CN": "B2B合同签署与采购执行", "en": "B2B signing and purchasing execution"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Docusign recipient versus envelope", "url": "https://developers.docusign.com/platform/webhooks/connect/event-triggers/"},
+    {"label": "Adobe agreement and downloadable versions", "url": "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/apiusage"},
+    {"label": "Ariba publication and effective dates", "url": "https://learning.sap.com/courses/sap-ariba-contracts-overview/finalizing-contracts_b2f95cf3-2d1a-43b3-9266-6071399478bb"},
+    {"label": "Dynamics procurement lifecycle", "url": "https://learn.microsoft.com/dynamics365/supply-chain/procurement/purchase-order-overview"},
+    {"label": "Early-access payments extension", "url": "https://developers.docusign.com/extension-apps/extension-apps-101/supported-extensions/payments/"}
+  ],
+  "workbench": {
+    "title": "签署完成之后 / After signing",
+    "finding": "签署、合同生效、采购PO与资金分别核验。 Signing is not one aggregate paid-order state.",
+    "provenance": "synthetic", "measurement_status": "not_measured",
+    "icon_product": "Microsoft Dynamics 365 Supply Chain Management",
+    "boundary": "图标仅为参考采购ERP，不是签署引擎。执行需当前版本有效授权；没有真实合同或交易。 ERP reference only; valid scoped authority required.",
+    "scenarios": [
+      {"label": "A · Recipient / 单人完成", "input": "recipient-completed=true; all_recipients_completed=false.", "decision": "信封仍待其他人 / Envelope still pending.", "reason": "收件人完成动作不代表所有人完成；可能不总是签名。 Recipient action is not the whole envelope."},
+      {"label": "B · Future date / 未来生效", "input": "envelope-completed=true; effective_date=future; current_PO_authority=false.", "decision": "签署完成，采购执行待满足条件 / Signing done, execution pending.", "reason": "按政策可准备草稿，不宣称已生效/已付款。 Drafts may be allowed; do not invent effectiveness or funds."},
+      {"label": "C · Save only / 仅保存方式", "input": "Integrated billing_method=save_only; envelope=completed; capture=not_requested.", "decision": "不标付款失败，也不另扣一次 / No invented failed or extra charge.", "reason": "仅保存方式本就不立即收费。当前扩展early access，支付动作按原契约。 Save-only intentionally has no immediate charge."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · B2B CONTRACTS", "headline": {"zh-CN": "签署、合同生效、PO和资金是四种业务事实", "en": "Signing, effectiveness, PO and funds are separate facts"}, "paragraphs": {"zh-CN": ["Docusign/Adobe签署、Ariba合同控制面、ERP执行可组合，不是同层五选一。"], "en": ["Combine signing engines, Ariba lifecycle and ERP execution; they occupy different layers."]}, "columns": {"zh-CN": ["场景：企业合同到采购", "输入：文档版本/法人/权限/有效日", "动作：原状态→有效授权→幂等执行；未测"], "en": ["Case: contract to procurement", "Input: version/entity/authority/date", "Action: original facts→authority→execution; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: FUTURE EFFECTIVE DATE", "headline": {"zh-CN": "全部签完，也可能仍待有效日和采购授权", "en": "All signed can still mean date and purchasing authority pending"}, "paragraphs": {"zh-CN": ["合成：完成签署，下月生效，采购授权未覆盖新金额；不放行未授权PO。", "choice：控制面；noul：版本/主体/权限；score：商业转化not_measured。"], "en": ["Synthetic: signed, starts next month, amount outside PO authority; keep execution pending.", "choice: control plane; noul: version/entity/authority; score: conversion not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "单人完成、PDF下载和Approved不能相互代替", "en": "Recipient completion, PDF download and Approved are not interchangeable"}, "paragraphs": {"zh-CN": ["✕标记无依据推论；未做真实签署/采购。"], "en": ["✕ marks unsupported inference; no real signing or procurement."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["单人完成", "全信封完成", "✕不充分", "原状态"], ["PDF下载", "全部签完", "✕不充分", "版本/状态"], ["PO Approved", "必经人工", "✕不成立", "实际审批流"]], "en": [["Recipient done", "All complete", "✕Insufficient", "Original"], ["PDF download", "All signed", "✕Insufficient", "Version/state"], ["PO Approved", "Human approved", "✕Not implied", "Actual flow"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "原签署证据与当前版本执行权限一起过门", "en": "Gate original signing evidence with current execution authority"}, "paragraphs": {"zh-CN": ["业务示意，不是vendor payload；签署/付款权限不交给文本推断。"], "en": ["Business illustration, not vendor payload; text does not confer authority."]}, "code": {"zh-CN": ["{ agreement_id, document_version, entity,\n  recipient_state, envelope_state, effective_date,\n  approved_scope, ERP_PO, payment_state }", "↓ 原状态/条件/去重\n有效预授权→范围内执行；否则pending\n集成支付唯一owner，不旁路另扣"], "en": ["{ agreement_id, document_version, entity,\n  recipient_state, envelope_state, effective_date,\n  approved_scope, ERP_PO, payment_state }", "↓ original facts/conditions/dedup\nValid preauthorization→scoped action; else pending\nOne payment owner; no parallel extra charge"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "更正版、未来生效和重复回调要分别验", "en": "Test corrected versions, future dates and duplicate callbacks"}, "paragraphs": {"zh-CN": ["计划场景，不是模型稳定性或生产故障率。"], "en": ["Planned cases, not model stability or production failure rates."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["版本/授权", null, null, null], ["重复/有效日", null, null, null]], "en": [["Version/authority", null, null, null], ["Duplicates/date", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · OUTCOMES UNMEASURED", "headline": {"zh-CN": "签署等待、PO处理与资金耗时不能合成一条延迟", "en": "Signing wait, PO processing and funds timing are distinct"}, "paragraphs": {"zh-CN": ["无时延柱；TCO含签署/API、身份、合同/ERP运行、归档、复核与异常。", "1000×5%×10/60=8.33小时只是合成复核预算算术，不是节约实测。"], "en": ["No bars; TCO includes signing/API, identity, CLM/ERP, archive, review and exceptions.", "1000×5%×10/60=8.33h is synthetic review-budget arithmetic, not measured savings."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "保留合法自动化，但不把签完等同生效与付款", "en": "Keep authorized automation without equating signed with effective-and-paid"}, "paragraphs": {"zh-CN": ["支付扩展仍early access；只保存方式是合法分支，不是失败。"], "en": ["Payments extension remains early access; save-only is a legitimate branch, not failure."]}, "good_fit": {"zh-CN": "版本/主体/授权固定，原始回执，幂等与人工异常闭环。", "en": "Fixed versions/entities/authority, original readback, idempotency and review."}, "not_for": {"zh-CN": "PDF当签完、邮件当授权、重复回调重下PO或另扣款。", "en": "PDF as signed, email as authority, duplicate POs or parallel charges."}}
+  ]
+}

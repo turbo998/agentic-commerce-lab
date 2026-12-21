@@ -12,5 +12,6 @@
 | 4 | [企业SaaS：SCIM、席位与账单权威](../enterprise-saas-seat-scim-billing-authority-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/seat-provision/workbench.html) |
 | 5 | [商业财务：数据同意与付款发起](../business-financial-data-consent-payment-initiation-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/financial-data/workbench.html) |
 | 6 | [企业Marketplace：购买、激活与服务权益](../enterprise-marketplace-saas-purchase-activation-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/marketplace-activate/workbench.html) |
+| 7 | [B2B合同：电子签署、有效日与采购执行](../b2b-contract-esign-envelope-order-authority-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/esign/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
