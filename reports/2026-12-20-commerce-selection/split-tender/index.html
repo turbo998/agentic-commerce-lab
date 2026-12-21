@@ -2,31 +2,29 @@
 *{box-sizing:border-box}body{margin:0;background:#E2E8F0;color:#0F172A;
 font-family:"Segoe UI",Aptos,Calibri,sans-serif}main{max-width:932px;margin:auto;padding:16px}
 a{color:#1D4ED8}nav{padding:16px;background:white;border-radius:12px}
-.card{width:900px;height:1125px;background:#F8FAFC;margin:24px auto;
-border:1px solid #CBD5E1;overflow:hidden;position:relative}
-.accent{height:10px;background:linear-gradient(90deg,#2563EB,#4F46E5)}
-.inner{padding:44px;display:flex;flex-direction:column;height:1115px}
-.eyebrow{color:#4338CA;font-size:14px;font-weight:700;letter-spacing:.08em}
-h1{font-size:28px}h2{font-size:38px;line-height:1.15;margin:20px 0}
-.subtitle{font-size:18px;line-height:1.5;color:#334155}
-.content{flex:1;font-size:19px;line-height:1.6}
-.content p{background:#EEF2F6;padding:20px;border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:17px;table-layout:fixed}
-th,td{text-align:left;vertical-align:top;padding:14px 8px;border-bottom:1px solid #CBD5E1;
-overflow-wrap:anywhere}th{font-size:14px;color:#334155}
-pre{background:#0F172A;color:#F8FAFC;padding:24px;border-radius:12px;
-font:17px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.workbench{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.workbench div{padding:16px;background:white;border:1px solid #CBD5E1;border-radius:12px}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.good{background:#DCFCE7;padding:20px}.bad{background:#FEE2E2;padding:20px}
-footer{border-top:1px solid #CBD5E1;padding-top:18px;font-size:14px;display:flex;
+.card{width:900px;max-width:100%;aspect-ratio:4/5;background:#F8FAFC;margin:24px auto;
+border:1px solid #CBD5E1;overflow:hidden;position:relative;container-type:inline-size}
+.accent{height:1.111111cqw;background:linear-gradient(90deg,#2563EB,#4F46E5)}
+.inner{padding:4.888889cqw;display:flex;flex-direction:column;height:calc(100% - 1.111111cqw)}
+.eyebrow{color:#4338CA;font-size:1.555556cqw;font-weight:700;letter-spacing:.08em}
+h1{font-size:28px}h2{font-size:4.222222cqw;line-height:1.15;margin:2.222222cqw 0}
+.subtitle{font-size:2cqw;line-height:1.5;color:#334155}
+.content{flex:1;min-height:0;min-width:0;font-size:2.111111cqw;line-height:1.6;overflow-wrap:anywhere}
+.content p{background:#EEF2F6;padding:2.222222cqw;border-radius:1.333333cqw}
+table{width:100%;border-collapse:collapse;font-size:1.888889cqw;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:1.555556cqw .888889cqw;border-bottom:1px solid #CBD5E1;
+overflow-wrap:anywhere}th{font-size:1.555556cqw;color:#334155}
+pre{background:#0F172A;color:#F8FAFC;padding:2.666667cqw;border-radius:1.333333cqw;
+font:1.888889cqw/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.workbench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.333333cqw}
+.workbench div{padding:1.777778cqw;background:white;border:1px solid #CBD5E1;border-radius:1.333333cqw}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:1.777778cqw}
+.good{background:#DCFCE7;padding:2.222222cqw}.bad{background:#FEE2E2;padding:2.222222cqw}
+footer{border-top:1px solid #CBD5E1;padding-top:2cqw;font-size:1.555556cqw;display:flex;
 justify-content:space-between;gap:16px}details{background:white;padding:24px}
-@media(max-width:940px){main{padding:8px}.card{width:100%;height:auto;min-height:1125px}
-.inner{height:auto;min-height:1115px;padding:24px}h2{font-size:30px}
-.content{font-size:17px}.workbench,.fit{grid-template-columns:1fr}table{font-size:14px}}
+@media(max-width:940px){main{padding:8px}}
 @media print{@page{size:900px 1125px;margin:0}main{padding:0}nav,details{display:none}
-.card{margin:0;border:0;break-after:page}.inner{padding:44px}}
+.card{margin:0;break-after:page}}
 </style></head><body><main><nav><h1>零售礼卡与混合退款权威</h1><a href='index.en.html'>中文 / English</a> · <a href='../index.html'>Nightly workbench</a><p>Architecture study, not a measured model benchmark. No payment API was executed.</p></nav><article class='card' id='card-1'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>HANDS-ON · RETAIL SPLIT TENDER</div><h2>礼卡是支付储值，不是商品折扣或现金到账</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>原tender、实际余款、退款目的地与客户选择分层。不同平台成功语义不强等价。</p><div class='workbench'><div>场景：Shopify / Square / Adyen</div><div>输入：原tender、实际amount、状态和同意</div><div>动作：partial → completion → 有限退款回读；未测</div></div></div><footer><span>零售礼卡与混合退款权威</span><span>1 / 7</span></footer></div></article><article class='card' id='card-2'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>SCENARIO: GIFT FIRST REFUND</div><h2>合成40gift+60card退30，可为gift30/card0</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>声明Shopify默认示例，0是明确分配而非实际未知补零。客户选择/权限后可按支持范围调整。</p><p>choice：支付平台；noul：原tender/目的地；score：退款成功率 not_measured。</p></div><footer><span>零售礼卡与混合退款权威</span><span>2 / 7</span></footer></div></article><article class='card' id='card-3'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>WHAT I TESTED · PLANNED, NOT EXECUTED</div><h2>Requested、authorized、closed与settled不等价</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>✕ 是无依据推论，未操作真实礼卡/支付。Adyen文档允许在全额authorization close后履约。</p><table><thead><tr><th scope='col'>场景</th><th scope='col'>任务</th><th scope='col'>结果</th><th scope='col'>动作</th></tr></thead><tbody><tr><td>请求100授权40</td><td>已付100</td><td>✕ 不成立</td><td>余款60</td></tr><tr><td>Refund PENDING</td><td>已到账</td><td>✕ 不成立</td><td>状态回读</td></tr><tr><td>ORDER_CLOSED false</td><td>补偿settled</td><td>✕ 不推出</td><td>已安排/回读</td></tr></tbody></table></div><footer><span>零售礼卡与混合退款权威</span><span>3 / 7</span></footer></div></article><article class='card' id='card-4'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>UNDER THE HOOD</div><h2>每个tender有自己的可退额和目的地</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>业务示意，不是provider payload；cash转储值或over-refund是批准例外。</p><pre>{ order_version, tender_references,
   actual_amounts, remaining, refundable_amounts,
   destination, customer_choice, refund_status }</pre><pre>↓ 原payment/储值权威回读

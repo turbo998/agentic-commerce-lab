@@ -23,7 +23,7 @@
 
 ## 2. 交互式架构工作台与 7-Card 基准测试集（Live Workbenches & Benchmarks）
 
-七卡报告是零外部依赖的自包含产物（`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`）。12月21日原生场景工作台额外允许 `img-src data:` 以嵌入官方SVG；不加载外部脚本、字体或网络资源。
+七卡报告是零外部依赖的自包含产物（`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`），窄屏保持4:5并同比缩放卡内排版；需要连续大字阅读时使用对应FAQ。12月21日原生场景工作台额外允许 `img-src data:` 以嵌入官方SVG；不加载外部脚本、字体或网络资源。
 
 | 资产类型 | 中文版入口 | English Entry | 面向架构师的核心演示与评测内容 |
 |---|---|---|---|

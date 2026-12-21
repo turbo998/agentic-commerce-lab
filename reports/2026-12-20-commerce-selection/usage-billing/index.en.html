@@ -2,31 +2,29 @@
 *{box-sizing:border-box}body{margin:0;background:#E2E8F0;color:#0F172A;
 font-family:"Segoe UI",Aptos,Calibri,sans-serif}main{max-width:932px;margin:auto;padding:16px}
 a{color:#1D4ED8}nav{padding:16px;background:white;border-radius:12px}
-.card{width:900px;height:1125px;background:#F8FAFC;margin:24px auto;
-border:1px solid #CBD5E1;overflow:hidden;position:relative}
-.accent{height:10px;background:linear-gradient(90deg,#2563EB,#4F46E5)}
-.inner{padding:44px;display:flex;flex-direction:column;height:1115px}
-.eyebrow{color:#4338CA;font-size:14px;font-weight:700;letter-spacing:.08em}
-h1{font-size:28px}h2{font-size:38px;line-height:1.15;margin:20px 0}
-.subtitle{font-size:18px;line-height:1.5;color:#334155}
-.content{flex:1;font-size:19px;line-height:1.6}
-.content p{background:#EEF2F6;padding:20px;border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:17px;table-layout:fixed}
-th,td{text-align:left;vertical-align:top;padding:14px 8px;border-bottom:1px solid #CBD5E1;
-overflow-wrap:anywhere}th{font-size:14px;color:#334155}
-pre{background:#0F172A;color:#F8FAFC;padding:24px;border-radius:12px;
-font:17px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.workbench{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.workbench div{padding:16px;background:white;border:1px solid #CBD5E1;border-radius:12px}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.good{background:#DCFCE7;padding:20px}.bad{background:#FEE2E2;padding:20px}
-footer{border-top:1px solid #CBD5E1;padding-top:18px;font-size:14px;display:flex;
+.card{width:900px;max-width:100%;aspect-ratio:4/5;background:#F8FAFC;margin:24px auto;
+border:1px solid #CBD5E1;overflow:hidden;position:relative;container-type:inline-size}
+.accent{height:1.111111cqw;background:linear-gradient(90deg,#2563EB,#4F46E5)}
+.inner{padding:4.888889cqw;display:flex;flex-direction:column;height:calc(100% - 1.111111cqw)}
+.eyebrow{color:#4338CA;font-size:1.555556cqw;font-weight:700;letter-spacing:.08em}
+h1{font-size:28px}h2{font-size:4.222222cqw;line-height:1.15;margin:2.222222cqw 0}
+.subtitle{font-size:2cqw;line-height:1.5;color:#334155}
+.content{flex:1;min-height:0;min-width:0;font-size:2.111111cqw;line-height:1.6;overflow-wrap:anywhere}
+.content p{background:#EEF2F6;padding:2.222222cqw;border-radius:1.333333cqw}
+table{width:100%;border-collapse:collapse;font-size:1.888889cqw;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:1.555556cqw .888889cqw;border-bottom:1px solid #CBD5E1;
+overflow-wrap:anywhere}th{font-size:1.555556cqw;color:#334155}
+pre{background:#0F172A;color:#F8FAFC;padding:2.666667cqw;border-radius:1.333333cqw;
+font:1.888889cqw/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.workbench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.333333cqw}
+.workbench div{padding:1.777778cqw;background:white;border:1px solid #CBD5E1;border-radius:1.333333cqw}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:1.777778cqw}
+.good{background:#DCFCE7;padding:2.222222cqw}.bad{background:#FEE2E2;padding:2.222222cqw}
+footer{border-top:1px solid #CBD5E1;padding-top:2cqw;font-size:1.555556cqw;display:flex;
 justify-content:space-between;gap:16px}details{background:white;padding:24px}
-@media(max-width:940px){main{padding:8px}.card{width:100%;height:auto;min-height:1125px}
-.inner{height:auto;min-height:1115px;padding:24px}h2{font-size:30px}
-.content{font-size:17px}.workbench,.fit{grid-template-columns:1fr}table{font-size:14px}}
+@media(max-width:940px){main{padding:8px}}
 @media print{@page{size:900px 1125px;margin:0}main{padding:0}nav,details{display:none}
-.card{margin:0;border:0;break-after:page}.inner{padding:44px}}
+.card{margin:0;break-after:page}}
 </style></head><body><main><nav><h1>Enterprise SaaS usage and invoice authority</h1><a href='index.html'>中文 / English</a> · <a href='../index.html'>Nightly workbench</a><p>Architecture study, not a measured model benchmark. No payment API was executed.</p></nav><article class='card' id='card-1'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>HANDS-ON · SAAS USAGE BILLING</div><h2>Accepted usage is not correct invoicing or cash</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>Models explain; deterministic ledgers bill real usage. Metronome, existing meters and marketplaces differ.</p><div class='workbench'><div>Cases: Metronome / Meters / Microsoft / AWS</div><div>Input: contracts/allowances/period/source usage</div><div>Action: close/dedup → individual records → invoice/cash; unmeasured</div></div></div><footer><span>Enterprise SaaS usage and invoice authority</span><span>1 / 7</span></footer></div></article><article class='card' id='card-2'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>SCENARIO: LATE USAGE CORRECTION</div><h2>Synthetic100 revised to120 must not become220</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>Final overage120, first sealed100, difference20. Retry is not overwrite; correct under provider/contracts.</p><p>choice: billing path; noul: contracts/time/results; score: accuracy not_measured.</p></div><footer><span>Enterprise SaaS usage and invoice authority</span><span>2 / 7</span></footer></div></article><article class='card' id='card-3'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>WHAT I TESTED · PLANNED, NOT EXECUTED</div><h2>Batch200, accepted records and invoices have distinct boundaries</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>✕ marks invalid inference; no customer usage submitted.</p><table><thead><tr><th scope='col'>SCENARIO</th><th scope='col'>TASK</th><th scope='col'>RESULT</th><th scope='col'>ACTION</th></tr></thead><tbody><tr><td>Batch200</td><td>All billed</td><td>✕ Insufficient</td><td>Per record</td></tr><tr><td>Late accepted</td><td>Invoice updated</td><td>✕ Not guaranteed</td><td>Finalization</td></tr><tr><td>Duplicate120</td><td>Overwrite100</td><td>✕ Not implied</td><td>Recorded quantity</td></tr></tbody></table></div><footer><span>Enterprise SaaS usage and invoice authority</span><span>3 / 7</span></footer></div></article><article class='card' id='card-4'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>UNDER THE HOOD</div><h2>Customer, license, plan and period determine billable work</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>Business contract, not provider payload; trusted contracts determine allowances/aggregation/prices.</p><pre>{ original_event, customer, agreement,
   plan, dimension, period, real_usage,
   allowance, price_version, provider_receipt }</pre><pre>↓ dedup/contracts/close

@@ -2,31 +2,29 @@
 *{box-sizing:border-box}body{margin:0;background:#E2E8F0;color:#0F172A;
 font-family:"Segoe UI",Aptos,Calibri,sans-serif}main{max-width:932px;margin:auto;padding:16px}
 a{color:#1D4ED8}nav{padding:16px;background:white;border-radius:12px}
-.card{width:900px;height:1125px;background:#F8FAFC;margin:24px auto;
-border:1px solid #CBD5E1;overflow:hidden;position:relative}
-.accent{height:10px;background:linear-gradient(90deg,#2563EB,#4F46E5)}
-.inner{padding:44px;display:flex;flex-direction:column;height:1115px}
-.eyebrow{color:#4338CA;font-size:14px;font-weight:700;letter-spacing:.08em}
-h1{font-size:28px}h2{font-size:38px;line-height:1.15;margin:20px 0}
-.subtitle{font-size:18px;line-height:1.5;color:#334155}
-.content{flex:1;font-size:19px;line-height:1.6}
-.content p{background:#EEF2F6;padding:20px;border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:17px;table-layout:fixed}
-th,td{text-align:left;vertical-align:top;padding:14px 8px;border-bottom:1px solid #CBD5E1;
-overflow-wrap:anywhere}th{font-size:14px;color:#334155}
-pre{background:#0F172A;color:#F8FAFC;padding:24px;border-radius:12px;
-font:17px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.workbench{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.workbench div{padding:16px;background:white;border:1px solid #CBD5E1;border-radius:12px}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.good{background:#DCFCE7;padding:20px}.bad{background:#FEE2E2;padding:20px}
-footer{border-top:1px solid #CBD5E1;padding-top:18px;font-size:14px;display:flex;
+.card{width:900px;max-width:100%;aspect-ratio:4/5;background:#F8FAFC;margin:24px auto;
+border:1px solid #CBD5E1;overflow:hidden;position:relative;container-type:inline-size}
+.accent{height:1.111111cqw;background:linear-gradient(90deg,#2563EB,#4F46E5)}
+.inner{padding:4.888889cqw;display:flex;flex-direction:column;height:calc(100% - 1.111111cqw)}
+.eyebrow{color:#4338CA;font-size:1.555556cqw;font-weight:700;letter-spacing:.08em}
+h1{font-size:28px}h2{font-size:4.222222cqw;line-height:1.15;margin:2.222222cqw 0}
+.subtitle{font-size:2cqw;line-height:1.5;color:#334155}
+.content{flex:1;min-height:0;min-width:0;font-size:2.111111cqw;line-height:1.6;overflow-wrap:anywhere}
+.content p{background:#EEF2F6;padding:2.222222cqw;border-radius:1.333333cqw}
+table{width:100%;border-collapse:collapse;font-size:1.888889cqw;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:1.555556cqw .888889cqw;border-bottom:1px solid #CBD5E1;
+overflow-wrap:anywhere}th{font-size:1.555556cqw;color:#334155}
+pre{background:#0F172A;color:#F8FAFC;padding:2.666667cqw;border-radius:1.333333cqw;
+font:1.888889cqw/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.workbench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.333333cqw}
+.workbench div{padding:1.777778cqw;background:white;border:1px solid #CBD5E1;border-radius:1.333333cqw}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:1.777778cqw}
+.good{background:#DCFCE7;padding:2.222222cqw}.bad{background:#FEE2E2;padding:2.222222cqw}
+footer{border-top:1px solid #CBD5E1;padding-top:2cqw;font-size:1.555556cqw;display:flex;
 justify-content:space-between;gap:16px}details{background:white;padding:24px}
-@media(max-width:940px){main{padding:8px}.card{width:100%;height:auto;min-height:1125px}
-.inner{height:auto;min-height:1115px;padding:24px}h2{font-size:30px}
-.content{font-size:17px}.workbench,.fit{grid-template-columns:1fr}table{font-size:14px}}
+@media(max-width:940px){main{padding:8px}}
 @media print{@page{size:900px 1125px;margin:0}main{padding:0}nav,details{display:none}
-.card{margin:0;border:0;break-after:page}.inner{padding:44px}}
+.card{margin:0;break-after:page}}
 </style></head><body><main><nav><h1>跨品类导购：报价与结账</h1><a href='index.en.html'>中文 / English</a> · <a href='../index.html'>Nightly workbench</a><p>Architecture study, not a measured model benchmark. No payment API was executed.</p></nav><article class='card' id='card-1'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>HANDS-ON · RETAIL ARCHITECTURE</div><h2>搭配成立后，才进入交易授权</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>目标不是让 Agent 更快说“已下单”，而是避免缺货、规格不符和金额漂移。此报告为架构研究，不是模型评测。</p><div class='workbench'><div>场景：单店搭配 / 跨商户分单 / 邮寄与自提</div><div>输入：变体、数量、配送组、含税报价版本</div><div>动作：合格提案 → 人工确认 → 幂等执行；时延 not_measured</div></div></div><footer><span>跨品类导购：报价与结账</span><span>1 / 7</span></footer></div></article><article class='card' id='card-2'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>SCENARIO: SHIP + PICKUP</div><h2>只读第一配送组，会漏掉自提条件</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>合成案例：主商品邮寄、配件自提。Shopify 近期公开支持购物车返回多个配送组，包括自提。上线前验证目标商店，不把发布说明当作实测。</p><p>choice：配送兼容与库存完整 → 提案；noul：报价是否变化 → 重新确认；score：模型置信度 not_measured，不用于放款。</p></div><footer><span>跨品类导购：报价与结账</span><span>2 / 7</span></footer></div></article><article class='card' id='card-3'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>WHAT I TESTED · PLANNED, NOT EXECUTED</div><h2>验收必须区分报价、授权和终态</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>以下是计划验收，不是通过率。✕ 标记应被阻断的假设路径，不表示已实测失败。</p><table><thead><tr><th scope='col'>场景</th><th scope='col'>任务</th><th scope='col'>结果状态</th><th scope='col'>动作</th></tr></thead><tbody><tr><td>配件替换</td><td>旧授权沿用</td><td>✕ 未执行</td><td>重新确认</td></tr><tr><td>支付超时</td><td>创建新交易</td><td>✕ 未执行</td><td>原 ID 回读</td></tr><tr><td>双配送组</td><td>保存自提信息</td><td>not_measured</td><td>集成验证</td></tr></tbody></table></div><footer><span>跨品类导购：报价与结账</span><span>3 / 7</span></footer></div></article><article class='card' id='card-4'><div class='accent'></div><div class='inner'><header><div class='eyebrow'>UNDER THE HOOD</div><h2>模型提案与资金控制使用不同权限</h2><div class='subtitle'>SYNTHETIC ARCHITECTURE · not_measured · independently_reproduced=false</div></header><div class='content'><p>下面是示意业务契约，不是 Shopify 或 Stripe API 请求体。</p><pre>{ purchase_intent, merchant, quote_version,
   variants, fulfillment, currency, final_total }
 模型仅提交结构化提案</pre><pre>↓ 确定性校验

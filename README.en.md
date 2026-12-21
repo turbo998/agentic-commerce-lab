@@ -23,7 +23,7 @@ When enterprises evolve from read-only shopping assistants to **transactional AI
 
 ## 2. Interactive Workbenches & 7-Card Benchmark Suites
 
-Seven-card reports are self-contained (`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`). The December21 native scenario workbenches additionally allow `img-src data:` for embedded official SVG icons. They load no external scripts, fonts or network resources.
+Seven-card reports are self-contained (`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`). Narrow screens retain the4:5 portrait ratio with proportionally scaled contents; use the corresponding FAQ for larger continuous text. December21 scenario workbenches additionally allow `img-src data:` for embedded official SVG icons. They load no external scripts, fonts or network resources.
 
 | Deliverable | English Entry | 中文入口 | Architectural Scope & Key Findings |
 |---|---|---|---|
