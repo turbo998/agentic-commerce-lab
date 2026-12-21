@@ -1,0 +1,33 @@
+{
+  "title": {"zh-CN": "企业PunchOut与正式PO权威", "en": "Enterprise PunchOut and formal PO authority"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Dynamics quote not order", "url": "https://learn.microsoft.com/dynamics365/supply-chain/procurement/set-up-external-catalog-for-punchout"},
+    {"label": "Requisition workflow", "url": "https://learn.microsoft.com/dynamics365/supply-chain/procurement/use-external-catalogs-for-punchout"},
+    {"label": "Coupa official indexed workflow", "url": "https://docs.coupa.com/en/supplier-documentation/coupa-for-suppliers/supplier-integration-resources/cxml-examples/purchase-orders-and-punchouts/punchout-ordering"},
+    {"label": "SAP official indexed UI", "url": "https://help.sap.com/docs/SAP_COMMERCE_COMPOSABLE_STOREFRONT/d1ca9a1517f847a5b57b4e08400807c1/5313a1c045424e5497a98067b38059f2.html"},
+    {"label": "PO delivery and acknowledgement", "url": "https://learn.microsoft.com/dynamics365/supply-chain/procurement/purchasing-cxml-enhancements"}
+  ],
+  "workbench": {
+    "title": "PunchOut采购权威 / Procurement authority",
+    "finding": "供应商Checkout可只是回传申请，不是正式下单。 Supplier checkout can return a requisition, not place an order.",
+    "provenance": "synthetic", "measurement_status": "not_measured",
+    "boundary": "采购批准、预算和付款独立。 Unknown results require readback, not duplicate orders. No real transaction.",
+    "scenarios": [
+      {"label": "A · Cart returned / 待批准", "input": "10 × 100 = 1000 synthetic; cart=true; approved=false.", "decision": "待批准，不发PO / Await approval, no PO.", "reason": "目录回传只是申请准备。 Returned catalog cart is not purchase authority."},
+      {"label": "B · Expired quote / 报价过期", "input": "approved=true; quote_expired=true; current_scope_verified=false.", "decision": "重验/重批，不自动发单 / Revalidate/reapprove.", "reason": "旧批准不自动扩展至未知新条款。 Original scope and current terms must match."},
+      {"label": "C · Delivery unknown / 投递未知", "input": "approved=true; PO submitted; supplier_acceptance=unknown.", "decision": "查原PO/人工，不换ID重发 / Read originals, no blind new-ID retry.", "reason": "投递确认、接单与履约分开。 Delivery acknowledgement is not shipment or payment."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · ENTERPRISE PROCUREMENT", "headline": {"zh-CN": "供应商Checkout不等于正式PO", "en": "Supplier checkout is not a formal PO"}, "paragraphs": {"zh-CN": ["选择现有采购权威：Dynamics、Coupa或已验SAP链路。Agent准备证据，不自造批准。"], "en": ["Use Dynamics, Coupa or validated SAP procurement. Agents prepare evidence, not approvals."]}, "columns": {"zh-CN": ["场景：目录/申请/PO", "输入：客户主体、品类、当前报价", "动作：回传→批准→PO→真实结果；未测"], "en": ["Cases: catalogs/requisitions/POs", "Input: entity/category/current quote", "Action: return→approve→PO→facts; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: RETURNED CART", "headline": {"zh-CN": "合成1000购物车未批准，不能发PO", "en": "Synthetic1000 cart unapproved: no PO"}, "paragraphs": {"zh-CN": ["10办公商品×100，仅为声明金额。cart=true与approved=false，显示待批准。", "choice：采购生态；noul：条款/权限；score：真实成功率not_measured。"], "en": ["Ten office items×100, declared only. Returned/unapproved means pending.", "choice: ecosystem; noul: terms/access; score: success not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "回传、批准、投递与接单分别核验", "en": "Return, approval, delivery and acceptance are separate"}, "paragraphs": {"zh-CN": ["✕为无依据推论，未执行采购或模型测试。"], "en": ["✕ marks unsupported inference; no purchases/model tests."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Cart回传", "下单成功", "✕不成立", "申请批准"], ["Acknowledged", "已发货", "✕不充分", "Supplier事实"], ["本地取消", "已退款", "✕未测", "原资金"]], "en": [["Cart return", "Ordered", "✕Invalid", "Approval"], ["Acknowledged", "Shipped", "✕Insufficient", "Supplier facts"], ["Local cancel", "Refunded", "✕Unmeasured", "Original funds"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "PO绑定原批准、法律主体与有效报价", "en": "Bind POs to approval, entity and valid quotes"}, "paragraphs": {"zh-CN": ["示意业务契约，非cXML或vendor payload。"], "en": ["Business contract, not vendor payload."]}, "code": {"zh-CN": ["{ cart_ref, requester, entity, supplier,\n  units, currency, quote_expiry, approved_scope,\n  PO_version, delivery_ref, supplier_order }", "↓ 原生采购批准/预算重验\n报价变化或未知→更正/重批\n幂等PO投递→投递/接单/履约/资金分层"], "en": ["{ cart_ref, requester, entity, supplier,\n  units, currency, quote_expiry, approved_scope,\n  PO_version, delivery_ref, supplier_order }", "↓ native purchase/budget checks\nChanged/unknown quote→correct/reapprove\nIdempotent PO→delivery/acceptance/funds"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "报价过期、主体变化与重复回传需单验", "en": "Test expiry, changed entities and duplicate returns"}, "paragraphs": {"zh-CN": ["计划场景，不是实测一致率。Coupa/SAP部分证据为官方索引。"], "en": ["Planned cases, not measured consistency. Some Coupa/SAP evidence is indexed."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["期限/主体", null, null, null], ["重复/取消", null, null, null]], "en": [["Expiry/entity", null, null, null], ["Duplicate/cancel", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · COMMERCIAL OUTCOMES UNMEASURED", "headline": {"zh-CN": "Cart次数不是有效PO分母，TCO未测", "en": "Cart counts are not valid PO denominators; TCO unmeasured"}, "paragraphs": {"zh-CN": ["无时延柱。TCO含许可、适配、运行、人工与有依据补偿；不报未核验统一API价。", "当日未建立新PunchOut发布/热度证据，公开release索引不当新launch。"], "en": ["No latency bars. Include licenses/integration/operations/review/evidenced recovery; no invented API rates.", "No same-day PunchOut launch/popularity established; release indexes are not launches."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "原生采购权威优先，不用Agent替代批准", "en": "Retain procurement authority, not agent-created approvals"}, "paragraphs": {"zh-CN": ["选择实际ERP生态与已验supplier支持，失败保留人工闭环。"], "en": ["Choose actual ecosystems/validated suppliers; preserve human exception closure."]}, "good_fit": {"zh-CN": "目录寻源、完整申请、真实批准与PO回读。", "en": "Sourcing/complete requisitions/actual approvals/PO readback."}, "not_for": {"zh-CN": "Checkout当下单、Acknowledged当履约、未知盲重订。", "en": "Checkout as order, acknowledgement as delivery, blind retries."}}
+  ]
+}

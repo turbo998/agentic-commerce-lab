@@ -7,7 +7,9 @@
 
 ---
 
-**2026-12-20 当班新专题**：[商业智能体双语选型 FAQ](docs/research/2026-12-20-commercial-agent-selection-index.md) · [商业选型 H5 工作台](reports/2026-12-20-commerce-selection/index.html)。此系列显式区分官方文档、合成架构案例与 `not_measured` 商业结果。
+**2026-12-21 当班新专题**：[双语商业选型 FAQ](docs/research/2026-12-21-commercial-agent-selection-index.md) · [本班 H5 目录](reports/2026-12-21-commerce-selection/index.html)。每轮附原生交互场景、官方产品图标与明确的未测量口径；旧班成果单列。
+
+**2026-12-20 历史专题**：[商业智能体双语选型 FAQ](docs/research/2026-12-20-commercial-agent-selection-index.md) · [商业选型 H5 工作台](reports/2026-12-20-commerce-selection/index.html)。此系列显式区分官方文档、合成架构案例与 `not_measured` 商业结果。
 
 ## 1. 核心价值与架构师视角（Executive Overview）
 
@@ -21,7 +23,7 @@
 
 ## 2. 交互式架构工作台与 7-Card 基准测试集（Live Workbenches & Benchmarks）
 
-本仓库所有 HTML 演示台与 7-Card（`4:5` 竖版卡片流）评测报告均为零外部依赖的自包含产物（严格遵循 `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`）：
+七卡报告是零外部依赖的自包含产物（`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`）。12月21日原生场景工作台额外允许 `img-src data:` 以嵌入官方SVG；不加载外部脚本、字体或网络资源。
 
 | 资产类型 | 中文版入口 | English Entry | 面向架构师的核心演示与评测内容 |
 |---|---|---|---|

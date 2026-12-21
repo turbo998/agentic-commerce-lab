@@ -4,7 +4,7 @@
 
 > 既有目录汇集 **`800` 篇中英双语 AI Solution Architect 架构选型与决策指南（FAQ）**、**`21` 份确定性架构蓝图** 与 **核心专题研究**，按企业级智能体商业六大架构域组织。新增当班研究单独索引，避免混淆历史计数与新专题。
 
-**最新商业选型研究**：[2026-12-20 当班双语 FAQ](research/2026-12-20-commercial-agent-selection-index.md) · [自包含 H5 / 七卡工作台](../reports/2026-12-20-commerce-selection/index.html)。聚焦零售、企业采购、差旅、售后、SaaS、接地与生产准入；未测商业结果标记 `not_measured`。
+**最新商业选型研究**：[2026-12-21 当班双语 FAQ](research/2026-12-21-commercial-agent-selection-index.md) · [本班 H5 目录](../reports/2026-12-21-commerce-selection/index.html)。[12月20日历史30轮](research/2026-12-20-commercial-agent-selection-index.md)单列，不重复计数；未测商业结果标记 `not_measured`。
 
 ## 快速导航
 

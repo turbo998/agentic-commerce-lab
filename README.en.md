@@ -7,7 +7,9 @@
 
 ---
 
-**New night-of-2026-12-20 research**: [Bilingual commercial-agent selection FAQs](docs/research/2026-12-20-commercial-agent-selection-index.en.md) · [Selection workbench](reports/2026-12-20-commerce-selection/index.en.html). This series separates official documentation, synthetic architecture cases and `not_measured` commercial outcomes.
+**New night-of-2026-12-21 research**: [Bilingual selection FAQs](docs/research/2026-12-21-commercial-agent-selection-index.en.md) · [Current H5 catalog](reports/2026-12-21-commerce-selection/index.en.html). Native scenario controls, official product icons and explicit unknown measurements; previous research remains separate.
+
+**Historical night-of-2026-12-20 research**: [Bilingual commercial-agent selection FAQs](docs/research/2026-12-20-commercial-agent-selection-index.en.md) · [Selection workbench](reports/2026-12-20-commerce-selection/index.en.html). This series separates official documentation, synthetic architecture cases and `not_measured` commercial outcomes.
 
 ## 1. Executive Overview: Why Agentic Commerce Needs a Fiduciary Control Plane
 
@@ -21,7 +23,7 @@ When enterprises evolve from read-only shopping assistants to **transactional AI
 
 ## 2. Interactive Workbenches & 7-Card Benchmark Suites
 
-All HTML workbenches and `4:5` 7-Card visual benchmark decks are 100% self-contained (`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`) with zero external scripts or network calls:
+Seven-card reports are self-contained (`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`). The December21 native scenario workbenches additionally allow `img-src data:` for embedded official SVG icons. They load no external scripts, fonts or network resources.
 
 | Deliverable | English Entry | 中文入口 | Architectural Scope & Key Findings |
 |---|---|---|---|

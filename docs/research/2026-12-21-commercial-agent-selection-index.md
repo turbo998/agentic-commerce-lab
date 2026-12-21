@@ -1,0 +1,11 @@
+# 2026-12-21 商业 Agent 应用与架构选型
+
+[English](2026-12-21-commercial-agent-selection-index.en.md)
+
+本班新成果单独计数，不把2026-12-20的30轮当新产出。官方文档与索引证据分开；未知商业指标保持 `not_measured`。
+
+| 轮次 | 独立应用专题 | H5 |
+|---|---|---|
+| 1 | [企业PunchOut：购物车、申请与PO](../enterprise-punchout-cart-requisition-po-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/punchout/workbench.html) |
+
+05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。

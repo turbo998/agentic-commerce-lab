@@ -1,0 +1,14 @@
+{
+  "asset": "SupplyChainManagement.svg",
+  "product": "Microsoft Dynamics 365 Supply Chain Management",
+  "vendor": "Microsoft",
+  "official_source": "https://learn.microsoft.com/en-us/dynamics365/get-started/icons",
+  "download": "https://download.microsoft.com/download/498606aa-6d27-4f13-aa5c-1401078c153b/Dynamics-365-icons-scalable.zip",
+  "archive_entry": "Dynamics 365 App Icons/SupplyChainManagement_scalable.svg",
+  "sha256": "4590d6037d9ff7b2eb255b90d36547a4e29cfd1690444de741a29a1a9057d8a6",
+  "bytes": 4977,
+  "retrieved_bjt_date": "2026-12-21",
+  "modified": false,
+  "permitted_use": "Architectural diagrams, training materials and documentation; no endorsement or product substitution.",
+  "trademark_notice": "Microsoft retains all rights; use the unchanged product icon with its product name."
+}
