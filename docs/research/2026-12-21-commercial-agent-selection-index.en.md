@@ -14,5 +14,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 6 | [Enterprise marketplace: purchase, activation and entitlements](../enterprise-marketplace-saas-purchase-activation-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/marketplace-activate/workbench.html) |
 | 7 | [B2B contracts: signing, effectiveness and purchasing execution](../b2b-contract-esign-envelope-order-authority-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/esign/workbench.html) |
 | 8 | [B2B sourcing: entity lists, research and page extraction](../b2b-supplier-discovery-websets-research-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/supplier-discovery/workbench.html) |
+| 9 | [Business travel: seats, bags and policy budgets](../business-travel-seat-baggage-ancillary-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/travel-ancillary/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.

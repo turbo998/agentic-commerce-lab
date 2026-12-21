@@ -1,0 +1,33 @@
+{
+  "title": {"zh-CN": "企业差旅选座与行李", "en": "Corporate travel seats and bags"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Duffel offer-scoped seats", "url": "https://duffel.com/docs/guides/adding-seats"},
+    {"label": "Duffel included versus purchased bags", "url": "https://duffel.com/docs/guides/adding-extra-bags"},
+    {"label": "Selection events are not booking", "url": "https://duffel.com/docs/guides/ancillaries-component"},
+    {"label": "Travelport conditional seat workflows", "url": "https://support.travelport.com/webhelp/jsonapis/airv11/content/air11/Seats/APIRef_SeatBook.htm"},
+    {"label": "Official platform fee units", "url": "https://duffel.com/pricing"},
+    {"label": "Current Amadeus access notice", "url": "https://developers.amadeus.com/"}
+  ],
+  "workbench": {
+    "title": "机票之外 / Beyond the flight ticket",
+    "finding": "座位/行李按旅客与航段回读；UI选中不等于已买到。 Read actual service facts, not selection UI.",
+    "provenance": "synthetic", "measurement_status": "not_measured", "icon_product": "Duffel Flights",
+    "boundary": "仅合成选择，不搜索/订票/收费。航司与内容源能力、企业预算和当前授权均需核验。 No real bookings, traveler data or paid API calls.",
+    "scenarios": [
+      {"label": "A · Two events / 两次选择", "input": "onPayloadReady emitted for bags, then seats; final booking confirmation absent.", "decision": "只更新草稿，不创建两张订单 / Draft updates only.", "reason": "组件可多次发事件，须等明确预订确认。 Multiple selection events are not purchase authority."},
+      {"label": "B · Extra bags / 增购行李", "input": "Included bag shown in segment; purchased bag exists in order.services.", "decision": "合并权益展示，不漏掉或再买 / Combine without rebuying.", "reason": "增购服务不只在included baggages中。 Purchased services have a separate order field."},
+      {"label": "C · Workbench / 待提交", "input": "Seat Book added selection; workbench commit/payment outcome unknown.", "decision": "显示待确认，不标出票含座位 / Explicit pending seat.", "reason": "按GDS/NDC/航司/流程回读；不因座位未知重买机票。 Source-specific commit and documents matter."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · BUSINESS TRAVEL", "headline": {"zh-CN": "机票成功不保证每人每段的座位和行李", "en": "A flight booking does not guarantee every seat and bag"}, "paragraphs": {"zh-CN": ["Duffel、Travelport、Amadeus Enterprise与TMC按内容源、售后能力和政策选，不只比座位图。"], "en": ["Select Duffel, Travelport, Amadeus Enterprise or TMC by content, servicing and policy, not maps alone."]}, "columns": {"zh-CN": ["场景：企业差旅附加服务", "输入：旅客/航段/已含与增购/预算", "动作：最终确认→原服务回执；未测"], "en": ["Case: corporate ancillaries", "Input: traveler/segment/allowance/services/budget", "Action: final consent→actual service; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: MULTIPLE SELECTION EVENTS", "headline": {"zh-CN": "行李、座位两次选择事件不能生成两张票", "en": "Bag and seat selection events must not create two tickets"}, "paragraphs": {"zh-CN": ["合成：先选袋后选座，最终确认未发生，只更新草稿。", "choice：渠道；noul：旅客/航段/服务；score：转化not_measured。"], "en": ["Synthetic: bags then seats, no final confirmation; update only the draft.", "choice: channel; noul: traveler/segment/service; score: conversion not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "服务事件、已含行李和workbench各有边界", "en": "Selection events, included bags and workbenches have separate boundaries"}, "paragraphs": {"zh-CN": ["✕为无依据推论；未实订。"], "en": ["✕ marks unsupported inference; no bookings."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["UI事件", "直接下单", "✕不成立", "最终确认"], ["只看baggages", "全部权益", "✕不充分", "合并services"], ["Seat Book", "都已完成", "✕不充分", "提交/票证"]], "en": [["UI event", "Book now", "✕Not implied", "Consent"], ["Only baggages", "All allowance", "✕Insufficient", "Services"], ["Seat Book", "All complete", "✕Insufficient", "Commit/docs"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "服务ID绑定旅客/航段与当前确认总价", "en": "Bind service IDs to traveler, segment and confirmed total"}, "paragraphs": {"zh-CN": ["业务示意，不是vendor payload；座位偏好不是库存锁定。"], "en": ["Business illustration, not vendor payload; preference is not an inventory hold."]}, "code": {"zh-CN": ["{ offer, source, traveler, segment,\n  included_allowance, selected_service_ids,\n  total_currency, approved_total, workbench, documents }", "↓ 当前支持/核价/授权/去重\n选中→确认→按契约提交→逐项回读\n未知座位不重买机票；异常交TMC"], "en": ["{ offer, source, traveler, segment,\n  included_allowance, selected_service_ids,\n  total_currency, approved_total, workbench, documents }", "↓ capability/price/authority/dedup\nSelect→confirm→contracted commit→per-item facts\nUnknown seat is not a new flight purchase"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "混合航司、不支持服务与差额支付分别验", "en": "Test mixed carriers, unsupported services and add-collect"}, "paragraphs": {"zh-CN": ["计划场景，不是实测覆盖率。"], "en": ["Planned cases, not measured coverage."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["旅客/航段", null, null, null], ["GDS/NDC/差额", null, null, null]], "en": [["Traveler/segment", null, null, null], ["GDS/NDC/add-collect", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · OUTCOMES UNMEASURED", "headline": {"zh-CN": "每单、Managed、付费附加与超额搜索都要预算", "en": "Budget orders, Managed Content, paid ancillaries and excess searches"}, "paragraphs": {"zh-CN": ["官方单位$3/order、Managed1%、$2/paid ancillary及超额$0.005/search。", "FAQ合成月例平台费$1250，不含机票/航司服务本价；无虚构时延柱。"], "en": ["Official units:$3/order, Managed1%, $2/paid ancillary and excess$0.005/search.", "FAQ synthetic month:$1250 platform fees, excluding fares/carrier services; no latency bars."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "按当前企业渠道准入，不照抄旧Self-Service路径", "en": "Use current enterprise access, not outdated Self-Service onboarding"}, "paragraphs": {"zh-CN": ["已实读Amadeus当前关闭公告；Travelport条件能力不扩写成全渠道保证。"], "en": ["Amadeus's current closure notice read live; conditional capabilities are not universal guarantees."]}, "good_fit": {"zh-CN": "最终确认、逐项服务事实、透明费用、明确TMC接管。", "en": "Final consent/per-item facts/transparent fees/explicit TMC handoff."}, "not_for": {"zh-CN": "UI事件直接买、座位未知重订票、全航司覆盖承诺。", "en": "Booking from UI events, rebuying for unknown seats, universal coverage."}}
+  ]
+}

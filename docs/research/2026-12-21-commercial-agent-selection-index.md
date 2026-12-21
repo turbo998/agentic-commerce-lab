@@ -14,5 +14,6 @@
 | 6 | [企业Marketplace：购买、激活与服务权益](../enterprise-marketplace-saas-purchase-activation-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/marketplace-activate/workbench.html) |
 | 7 | [B2B合同：电子签署、有效日与采购执行](../b2b-contract-esign-envelope-order-authority-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/esign/workbench.html) |
 | 8 | [B2B寻源：实体清单、深度研究与网页抽取](../b2b-supplier-discovery-websets-research-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/supplier-discovery/workbench.html) |
+| 9 | [企业差旅：座位、行李与政策预算](../business-travel-seat-baggage-ancillary-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/travel-ancillary/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
