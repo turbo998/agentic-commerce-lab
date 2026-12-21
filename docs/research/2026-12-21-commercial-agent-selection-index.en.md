@@ -20,5 +20,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 12 | [B2B e-invoices: processing, clearance, delivery and funds](../b2b-electronic-invoice-clearance-delivery-payment-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/electronic-invoice/workbench.html) |
 | 13 | [B2B service: order status, end-user identity and platform selection](../b2b-order-status-agent-end-user-permissions-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/order-status-auth/workbench.html) |
 | 14 | [Retail BNPL: eligibility, buyer consent, orders and capture](../retail-bnpl-approval-capture-consent-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/bnpl-checkout/workbench.html) |
+| 15 | [B2B replenishment: agreements, releases and budgets](../b2b-purchase-agreement-calloff-release-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/procurement-calloff/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.
