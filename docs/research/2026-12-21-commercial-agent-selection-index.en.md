@@ -22,5 +22,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 14 | [Retail BNPL: eligibility, buyer consent, orders and capture](../retail-bnpl-approval-capture-consent-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/bnpl-checkout/workbench.html) |
 | 15 | [B2B replenishment: agreements, releases and budgets](../b2b-purchase-agreement-calloff-release-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/procurement-calloff/workbench.html) |
 | 16 | [Financial business research: Web IQ, current Perplexity and primary evidence](../business-financial-research-web-grounding-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/financial-grounding/workbench.html) |
+| 17 | [AI SaaS: prepaid credits, recharges and runtime caps](../ai-saas-prepaid-credits-runtime-spending-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/saas-prepaid/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.
