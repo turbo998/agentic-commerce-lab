@@ -7,7 +7,7 @@
 
 ---
 
-**New night-of-2026-12-21 research**: [Bilingual selection FAQs](docs/research/2026-12-21-commercial-agent-selection-index.en.md) · [Current H5 catalog](reports/2026-12-21-commerce-selection/index.en.html). Native scenario controls, official product icons and explicit unknown measurements; previous research remains separate.
+**New night-of-2026-12-21 research**: [Bilingual selection FAQs](docs/research/2026-12-21-commercial-agent-selection-index.en.md) · [Current H5 catalog](reports/2026-12-21-commerce-selection/index.en.html). Native scenario controls and explicit unknown measurements; icons appear only when an applicable official resource is verified, never as invented substitutes. Previous research remains separate.
 
 **Historical night-of-2026-12-20 research**: [Bilingual commercial-agent selection FAQs](docs/research/2026-12-20-commercial-agent-selection-index.en.md) · [Selection workbench](reports/2026-12-20-commerce-selection/index.en.html). This series separates official documentation, synthetic architecture cases and `not_measured` commercial outcomes.
 
