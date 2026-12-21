@@ -1,0 +1,33 @@
+{
+  "title": {"zh-CN": "零售自提承诺与交付权威", "en": "Retail pickup promise and handover"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify official indexed pickup", "url": "https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/pickup-in-store"},
+    {"label": "Phased fulfillment roadmap, not new today", "url": "https://shopify.dev/changelog/blog/next-gen-fulfillment"},
+    {"label": "Dynamics BOPIS architecture", "url": "https://learn.microsoft.com/dynamics365/guidance/reference-architectures/supply-chain-commerce-bopis-architecture"},
+    {"label": "Quick pickup/payment/unpick", "url": "https://learn.microsoft.com/dynamics365/commerce/process-order-pickup-pos"},
+    {"label": "Adobe ready side effects/API edition", "url": "https://github.com/AdobeDocs/commerce-webapi/blob/main/src/pages/rest/inventory/in-store-pickup.md"}
+  ],
+  "workbench": {
+    "title": "门店自提承诺 / Pickup promise",
+    "finding": "可选pickup不是现在ready，通知、交付与付款分别核验。 Selectable pickup is not ready now.",
+    "provenance": "synthetic", "measurement_status": "not_measured",
+    "boundary": "订单line/门店/数量与真实备货决定ready；Store actions and payment/identity remain authorized. No real API executed.",
+    "scenarios": [
+      {"label": "A · Partial stock / 部分库存", "input": "Synthetic need2; storeA on_hand1; transfer1; prepared=unknown.", "decision": "显示预计/处理中，不报2件ready / No full-ready claim.", "reason": "展示库存、预留和实际备货不是同一事实。 Availability is not preparation."},
+      {"label": "B · Transfer in transit / 调拨在途", "input": "transfer_created=true; transfer_arrived=false; ready=false.", "decision": "不发ready，跟踪原调拨 / Track original transfer.", "reason": "计划到货不等于已到店。 Transfer creation is not physical arrival."},
+      {"label": "C · Ready, not collected / 已备未取", "input": "prepared=true; authorized_ready=true; pickup_completed=false; payment_status=unknown.", "decision": "可说明ready，但不报交付/付款完成 / Ready is not collected or paid.", "reason": "实际领取身份、数量和资金需另验。 Verify handover and money independently."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · RETAIL PICKUP", "headline": {"zh-CN": "可选自提不等于现在可取", "en": "Selectable pickup does not mean ready now"}, "paragraphs": {"zh-CN": ["Shopify、Dynamics和Adobe保留不同source/transfer/ready/交付契约。"], "en": ["Shopify/Dynamics/Adobe differ in stock, transfer, ready and handover contracts."]}, "columns": {"zh-CN": ["场景：店仓与混合履约", "输入：当前line、门店、数量与付款", "动作：预留→备货→ready→交付；未测"], "en": ["Cases: stores/mixed fulfillment", "Input: current lines/store/quantity/funds", "Action: reserve→prepare→ready→handover; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: PARTIAL STORE STOCK", "headline": {"zh-CN": "合成需求2件、现场1件，不证明2件ready", "en": "Synthetic need2/on-hand1 does not prove2 ready"}, "paragraphs": {"zh-CN": ["另一件调拨在途；部分交付能力按实际平台核验，金额与等待未测。", "choice：商户生态；noul：line/门店/权限；score：真实成功率not_measured。"], "en": ["One in transit; verify partial capability. Wait/money unmeasured.", "choice: ecosystem; noul: line/store/access; score: success not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "Ready通知可能创建shipment，不是只发文案", "en": "Ready notification can create a shipment, not just text"}, "paragraphs": {"zh-CN": ["✕为无依据推论，未访问真实门店。"], "en": ["✕ marks unsupported inference; no stores accessed."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Transfer", "立即可取", "✕不充分", "备货事实"], ["Quick pickup", "跳过资金", "✕不成立", "付款条件"], ["Unpick", "已退款", "✕不推出", "原资金"]], "en": [["Transfer", "Ready now", "✕Insufficient", "Preparation"], ["Quick pickup", "No funds", "✕Invalid", "Payment checks"], ["Unpick", "Refunded", "✕Not implied", "Funds"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "按line/数量/门店核验交付与原资金", "en": "Verify handover by line, quantity, store and original funds"}, "paragraphs": {"zh-CN": ["业务示意，不是vendor payload；Agent不自授ready/交付权限。"], "en": ["Business contract, not vendor payload; no agent-created fulfillment authority."]}, "code": {"zh-CN": ["{ order, lines, store, quantities, method,\n  transfer_status, prepared, ready_authority,\n  pickup_identity, original_payment }", "↓ 原履约事实，不用indexed stock当ready\n受权通知→实际身份/领取→资金/posting\nunpick/cancel/return/refund各自回读"], "en": ["{ order, lines, store, quantities, method,\n  transfer_status, prepared, ready_authority,\n  pickup_identity, original_payment }", "↓ fulfillment facts, not indexed readiness\nAuthorized notice→handover→funds/posting\nSeparate unpick/cancel/return/refund"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "调拨、错店、重复领取与混合履约要同验", "en": "Test transfers, wrong stores, duplicates and mixed delivery"}, "paragraphs": {"zh-CN": ["计划场景，不是实测一致率。"], "en": ["Planned cases, not measured consistency."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["库存/调拨", null, null, null], ["门店/重复/资金", null, null, null]], "en": [["Stock/transfer", null, null, null], ["Store/duplicate/funds", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · PICKUP OUTCOMES UNMEASURED", "headline": {"zh-CN": "预计可取不是等待SLA，TCO需算调拨与店员", "en": "Pickup estimates are not wait SLAs; include transfers/staff"}, "paragraphs": {"zh-CN": ["无时延柱。实际交付line才是成本分母，不是候选店点击数。", "Shopify路线/默认迁移是分阶段能力，不宣称本日新launch或全部商户已支持。"], "en": ["No latency bars; use actual handovers, not store clicks.", "Shopify phased rollout is not a same-day launch or universal support."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "原生履约事实优先，Agent只解释真实承诺", "en": "Native fulfillment facts drive agent promises"}, "paragraphs": {"zh-CN": ["Quick pickup仍处理资金；Adobe Cloud查询与传统REST不同。"], "en": ["Quick pickup still handles funds; Adobe Cloud differs from REST."]}, "good_fit": {"zh-CN": "当前line、真实备货、受权ready与交付回读。", "en": "Current lines/actual preparation/authorized readiness/readback."}, "not_for": {"zh-CN": "Transfer当ready、整单误交付、unpick当refund。", "en": "Transfer as ready, mixed-order completion, unpick as refund."}}
+  ]
+}

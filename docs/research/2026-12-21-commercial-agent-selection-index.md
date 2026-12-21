@@ -7,5 +7,6 @@
 | 轮次 | 独立应用专题 | H5 |
 |---|---|---|
 | 1 | [企业PunchOut：购物车、申请与PO](../enterprise-punchout-cart-requisition-po-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/punchout/workbench.html) |
+| 2 | [零售自提：库存承诺、调拨与交付](../retail-pickup-promise-routing-fulfillment-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/pickup/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
