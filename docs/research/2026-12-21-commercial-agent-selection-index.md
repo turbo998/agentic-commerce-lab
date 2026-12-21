@@ -21,5 +21,6 @@
 | 13 | [B2B客服：订单查询、终端身份与平台选型](../b2b-order-status-agent-end-user-permissions-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/order-status-auth/workbench.html) |
 | 14 | [零售BNPL：资格、客户批准、建单与capture](../retail-bnpl-approval-capture-consent-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/bnpl-checkout/workbench.html) |
 | 15 | [B2B补货：采购协议、分批释放与预算](../b2b-purchase-agreement-calloff-release-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/procurement-calloff/workbench.html) |
+| 16 | [企业财务研报：Web IQ、现行Perplexity与原始取证](../business-financial-research-web-grounding-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/financial-grounding/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
