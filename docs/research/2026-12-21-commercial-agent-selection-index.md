@@ -19,5 +19,6 @@
 | 11 | [Marketplace：卖家入驻、收款与出款能力](../marketplace-seller-onboarding-charge-payout-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/marketplace-sellers/workbench.html) |
 | 12 | [B2B电子发票：处理、税务核准、交付与资金](../b2b-electronic-invoice-clearance-delivery-payment-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/electronic-invoice/workbench.html) |
 | 13 | [B2B客服：订单查询、终端身份与平台选型](../b2b-order-status-agent-end-user-permissions-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/order-status-auth/workbench.html) |
+| 14 | [零售BNPL：资格、客户批准、建单与capture](../retail-bnpl-approval-capture-consent-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/bnpl-checkout/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
