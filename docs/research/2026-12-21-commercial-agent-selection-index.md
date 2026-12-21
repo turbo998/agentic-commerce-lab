@@ -10,5 +10,6 @@
 | 2 | [零售自提：库存承诺、调拨与交付](../retail-pickup-promise-routing-fulfillment-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/pickup/workbench.html) |
 | 3 | [零售预售：超卖、订金与交付同意](../retail-preorder-backorder-deposit-consent-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/preorder/workbench.html) |
 | 4 | [企业SaaS：SCIM、席位与账单权威](../enterprise-saas-seat-scim-billing-authority-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/seat-provision/workbench.html) |
+| 5 | [商业财务：数据同意与付款发起](../business-financial-data-consent-payment-initiation-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/financial-data/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。

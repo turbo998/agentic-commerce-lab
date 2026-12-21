@@ -1,0 +1,32 @@
+{
+  "title": {"zh-CN": "商业财务数据同意与付款", "en": "Commercial financial data and payments"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe data consent", "url": "https://docs.stripe.com/financial-connections/fundamentals?locale=en-GB"},
+    {"label": "Refresh status/as_of", "url": "https://docs.stripe.com/financial-connections/balances?locale=en-GB"},
+    {"label": "Plaid pending/posted updates", "url": "https://plaid.com/docs/transactions/transactions-data/"},
+    {"label": "Separate Transfer POA/risk/create", "url": "https://plaid.com/docs/transfer/creating-transfers/"},
+    {"label": "TrueLayer current Data v3", "url": "https://docs.truelayer.com/docs/enable-your-users-to-connect-their-bank-account"}
+  ],
+  "workbench": {
+    "title": "财务数据同意 / Financial data consent",
+    "finding": "可读银行数据不是付款权。 Read access does not authorize or reserve money.",
+    "provenance": "synthetic", "measurement_status": "not_measured",
+    "boundary": "保持只读最小scope，付款需独立授权与实际回读。 No real financial account accessed.",
+    "scenarios": [
+      {"label": "A · Data only / 仅数据同意", "input": "Data consent=true; payment_POA=false; synthetic displayed balance1000.", "decision": "可按scope解释数据，不执行debit / No payment.", "reason": "Data scope不是付款mandate或企业购买批准。 Linked account is not buying authority."},
+      {"label": "B · Failed refresh / 刷新失败", "input": "account_active=true; refresh_status=failed; latest_balance=unknown.", "decision": "明确未知，不报最新可用资金 / State unknown.", "reason": "Active/webhook不证明refresh成功或freshness。 No cached value promoted to current."},
+      {"label": "C · Pending replaced / 交易替换", "input": "Synthetic matched pending100 removed; posted110 added.", "decision": "posted视图110，不累计210 / Posted110, not210.", "reason": "按完整added/removed/modified与cursor处理，不把新ID当新一笔现金。 Apply actual sync semantics."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · COMMERCIAL FINANCIAL DATA", "headline": {"zh-CN": "读到银行数据不等于可付款或资金已预留", "en": "Bank data access does not authorize or reserve funds"}, "paragraphs": {"zh-CN": ["FC、Plaid和TrueLayer数据层与付款轨独立，ERP保留原事件/币种/时间。"], "en": ["FC/Plaid/TrueLayer data and payments differ; preserve events/currency/time."]}, "columns": {"zh-CN": ["场景：现金视图/对账", "输入：同意、scope、as_of与状态", "动作：只读接地→解释；付款另验，未测"], "en": ["Cases: visibility/reconciliation", "Input: consent/scopes/as_of/states", "Action: read→explain; payments separate/unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: PENDING TO POSTED", "headline": {"zh-CN": "合成pending100替换posted110，不是支出210", "en": "Synthetic pending100 replaced by posted110 is not210 expense"}, "paragraphs": {"zh-CN": ["已声明匹配成立，真实关联缺失则保持未知；没有银行访问。", "choice：数据产品；noul：scope/状态；score：匹配率not_measured。"], "en": ["Declared match only; actual unknown linking stays unknown. No bank access.", "choice: data product; noul: scope/state; score: match rate not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "Active、refresh事件和Transfer approved都有边界", "en": "Active, refresh events and transfer approvals have boundaries"}, "paragraphs": {"zh-CN": ["✕为无依据推论，未访问账户/发起付款。"], "en": ["✕ marks unsupported inference; no account/payment APIs."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Data consent", "可debit", "✕无授权", "POA"], ["Refresh事件", "最新成功", "✕不充分", "status/as_of"], ["Posted", "永不变", "✕不保证", "完整增量"]], "en": [["Data consent", "Debit allowed", "✕Unauthorized", "POA"], ["Refresh event", "Fresh success", "✕Insufficient", "Status/as_of"], ["Posted", "Immutable", "✕Not guaranteed", "Updates"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "数据scope与付款授权使用独立原对象", "en": "Data scopes and payment authority use separate objects"}, "paragraphs": {"zh-CN": ["示意，不是vendor payload；不含金融资料。"], "en": ["Illustrative contract, no actual financial data."]}, "code": {"zh-CN": ["{ consent, connection_scope, product_version,\n  refresh_status, as_of, currency, sync_cursor,\n  transaction_updates, separate_payment_POA }", "↓ 有效同意/完整增量/真实freshness\n未知→明确状态，不扩权或用缓存救场\n只读解释；有界付款轨独立核验"], "en": ["{ consent, connection_scope, product_version,\n  refresh_status, as_of, currency, sync_cursor,\n  transaction_updates, separate_payment_POA }", "↓ consent/complete updates/freshness\nUnknown→explicit, not wider access/stale fallback\nRead-only explanations; separate payment gates"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "撤销同意、跨页移除与陈旧余额需验证", "en": "Test revocation, paged removals and stale balances"}, "paragraphs": {"zh-CN": ["计划场景，不是实测财务准确率。"], "en": ["Planned cases, not measured financial accuracy."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["同意/freshness", null, null, null], ["pending/currency", null, null, null]], "en": [["Consent/freshness", null, null, null], ["Pending/currency", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · BANK DATA OUTCOMES UNMEASURED", "headline": {"zh-CN": "Refresh时延、银行as_of与settlement不是一个指标", "en": "Refresh latency, bank as_of and settlement are different"}, "paragraphs": {"zh-CN": ["没有时延柱。TCO含数据/调用、支付、合规/存储、运行与人工对账。", "当前TrueLayer v3 UK/尚开发reconfirmation不外推v1覆盖或同日launch。"], "en": ["No bars; include data/calls/payments/compliance/storage/operations/review.", "Current v3 UK/developing reconfirmation is not v1 coverage or a same-day launch."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "最小只读接地优先，付款需真实独立权威", "en": "Minimal read-only grounding; payments need independent authority"}, "paragraphs": {"zh-CN": ["不作信用/投资自动判断，不采集真实银行凭证。"], "en": ["No automated credit/investment decisions or real bank credentials."]}, "good_fit": {"zh-CN": "有效scope、真实时间/状态、完整增量与独立付款轨。", "en": "Valid scopes/time/states/updates/separate payments."}, "not_for": {"zh-CN": "余额当预留、data consent当POA、pending+posted双计。", "en": "Balances as reservations, data as POA, double-counted pending/posted."}}
+  ]
+}

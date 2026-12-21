@@ -14,7 +14,7 @@
 <h1>商业智能体：选型与交易授权工作台</h1>
 <p>2026-12-21 BJT · <a href='index.en.html'>中文 / English</a> · <a href='../../docs/research/2026-12-21-commercial-agent-selection-index.md'>FAQ catalog / 双语目录</a></p>
 <aside><strong>Evidence / 证据口径</strong><p>案例为 synthetic；商业 KPI 为 not_measured。卡片不是模型 benchmark。官方价格、合成预算与真实账单必须区分。</p></aside>
-<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>全部 (4)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>零售 / 差旅 / 售后 (2)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>企业流程 / 采购 (1)</label><input type='radio' name='topic-category' id='filter-payments' disabled><label for='filter-payments'>支付 / 金融 (0)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS 生命周期 (1)</label><input type='radio' name='topic-category' id='filter-grounding' disabled><label for='filter-grounding'>商业接地 (0)</label><input type='radio' name='topic-category' id='filter-platform' disabled><label for='filter-platform'>平台 / 生产准入 (0)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
+<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>全部 (5)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>零售 / 差旅 / 售后 (2)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>企业流程 / 采购 (1)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>支付 / 金融 (1)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS 生命周期 (1)</label><input type='radio' name='topic-category' id='filter-grounding' disabled><label for='filter-grounding'>商业接地 (0)</label><input type='radio' name='topic-category' id='filter-platform' disabled><label for='filter-platform'>平台 / 生产准入 (0)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
 <article class='topic' data-round='1' data-category='enterprise'>
 <span class='tag'>ROUND 1 · PUNCHOUT</span>
 <h2>供应商Checkout不等于正式PO</h2>
@@ -38,6 +38,12 @@
 <h2>用户、访问、许可、账单和现金是五个状态</h2>
 <p>Entra是身份层，Slack/Atlassian与自建Stripe方案各有目标与计费契约。</p>
 <a href='seat-provision/index.html'>阅读 7-Card</a> · <a href='../../docs/enterprise-saas-seat-scim-billing-authority-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='5' data-category='payments'>
+<span class='tag'>ROUND 5 · FINANCIAL-DATA</span>
+<h2>读到银行数据不等于可付款或资金已预留</h2>
+<p>FC、Plaid和TrueLayer数据层与付款轨独立，ERP保留原事件/币种/时间。</p>
+<a href='financial-data/index.html'>阅读 7-Card</a> · <a href='../../docs/business-financial-data-consent-payment-initiation-selection-faq.md'>阅读全文</a>
 </article>
 <aside><strong>Launch boundary / 上线边界</strong><p>模型提出方案；确定性服务核验权限、预算、报价、幂等与终态。工具可调用不等于生产交易获准。</p></aside>
 </main>

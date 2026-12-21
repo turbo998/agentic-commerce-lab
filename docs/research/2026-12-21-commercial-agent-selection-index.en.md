@@ -10,5 +10,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 2 | [Retail pickup: promises, transfers and handover](../retail-pickup-promise-routing-fulfillment-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/pickup/workbench.html) |
 | 3 | [Retail preorders: backorders, deposits and consent](../retail-preorder-backorder-deposit-consent-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/preorder/workbench.html) |
 | 4 | [Enterprise SaaS: SCIM, seats and billing](../enterprise-saas-seat-scim-billing-authority-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/seat-provision/workbench.html) |
+| 5 | [Commercial finance: data consent and payment initiation](../business-financial-data-consent-payment-initiation-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/financial-data/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.
