@@ -27,5 +27,6 @@
 | 19 | [商家AI渠道：Feed、ACP/UCP、cart与checkout](../retail-merchant-ai-channel-feeds-checkout-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/merchant-ai-channels/workbench.html) |
 | 20 | [企业采购付款：预算虚拟卡、Issuer控制与SPT](../enterprise-agent-virtual-card-spend-controls-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/procurement-virtual-cards/workbench.html) |
 | 21 | [零售换货：换出件、补差价、退款与履约](../retail-exchange-replacement-price-difference-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/retail-exchanges/workbench.html) |
+| 22 | [企业酒店：预付、到店费用、币种与担保](../business-hotel-prepaid-property-collect-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/hotel-payment-schedules/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
