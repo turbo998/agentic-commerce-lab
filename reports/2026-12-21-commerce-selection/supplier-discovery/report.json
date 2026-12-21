@@ -1,0 +1,34 @@
+{
+  "title": {"zh-CN": "B2B供应商发现选型", "en": "B2B supplier discovery selection"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Websets entity lists and count target", "url": "https://exa.ai/docs/websets/quickstart"},
+    {"label": "Usage-based versus legacy pricing", "url": "https://exa.ai/docs/websets/pricing.md"},
+    {"label": "Tavily research/schema/source semantics", "url": "https://docs.tavily.com/documentation/api-reference/endpoint/research"},
+    {"label": "Tavily credit rates", "url": "https://docs.tavily.com/documentation/api-credits"},
+    {"label": "Firecrawl source groups and scrape", "url": "https://docs.firecrawl.dev/features/search"},
+    {"label": "Firecrawl billing modifiers", "url": "https://docs.firecrawl.dev/billing"}
+  ],
+  "workbench": {
+    "title": "发现不等于准入 / Discovery is not onboarding",
+    "finding": "实体清单、研究报告、网页抽取按下游数据模型选择。 Choose lists, reports or page extraction.",
+    "provenance": "synthetic", "measurement_status": "not_measured",
+    "icon_product": "Microsoft Dynamics 365 Supply Chain Management",
+    "boundary": "图标仅为下游参考采购ERP。公开发现不授RFQ/开户/下PO/付款权限；未调用付费服务。 ERP reference only; no paid calls or procurement actions.",
+    "scenarios": [
+      {"label": "A · Short list / 少于目标", "input": "Requested companies=50; verified public matches=32; unknowns remain.", "decision": "显示32与缺证据，不造18家 / Expose32 and unknowns.", "reason": "Websets count是目标非保证；不得静默放宽硬条件。 Count is a target, not a guarantee."},
+      {"label": "B · Soft domains / 软域名偏好", "input": "Research include_domains set; final sources include another domain.", "decision": "执行来源验收，不称硬白名单 / Validate sources, not assumed confinement.", "reason": "Tavily Research将include_domains定义为软偏好。 Research include_domains is soft."},
+      {"label": "C · JSON cost / 结构化成本", "input": "1000 searches×10 ordinary URLs; scrape all; JSON requested for each.", "decision": "合成预算52000 credits，非美元 / Synthetic52000 credits, not dollars.", "reason": "2000 search + 10000 base + 40000 JSON；其他选项/实体质量不在其中。 Rates are official; workload synthetic."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · SUPPLIER DISCOVERY", "headline": {"zh-CN": "实体清单、研究答案和网页字段不是同一个输出", "en": "Entity lists, research answers and page fields are different outputs"}, "paragraphs": {"zh-CN": ["按采购下游模型选择Websets、Research或Search/scrape，不把URL数当供应商数。"], "en": ["Choose Websets, Research or Search/scrape by downstream model, not URL count."]}, "columns": {"zh-CN": ["场景：企业零售实施商寻源", "输入：公开条件/实体/schema/预算", "动作：证据验收→独立准入；未测"], "en": ["Case: retail implementation sourcing", "Input: public criteria/entities/schema/budget", "Action: evidence→separate onboarding; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: SHORT ENTITY LIST", "headline": {"zh-CN": "目标50、找到32，不等于可以补造18家", "en": "A target of50 and32 matches does not authorize18 inventions"}, "paragraphs": {"zh-CN": ["合成计数，不是实测召回率。公开匹配、未知与准入分别保存。", "choice：输出模型；noul：逐字段来源；score：候选质量not_measured。"], "en": ["Synthetic counts, not measured recall. Preserve matches, unknowns and onboarding separately.", "choice: output model; noul: field provenance; score: quality not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "schema、count与include_domains都需读真实契约", "en": "Read actual contracts for schema, count and include_domains"}, "paragraphs": {"zh-CN": ["✕为无依据推论；没有付费调用/供应商联系。"], "en": ["✕ marks unsupported inference; no paid calls or supplier contact."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["count", "保证足额", "✕不成立", "真实数量"], ["Research", "只能文章", "✕不成立", "schema"], ["include domains", "硬白名单", "✕不成立", "来源验收"]], "en": [["count", "Guaranteed", "✕Not implied", "Actual count"], ["Research", "Text only", "✕Incorrect", "Schema"], ["Include domains", "Hard allowlist", "✕Incorrect", "Sources"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "公开字段证据进入候选池，不直接写合格供应商", "en": "Public field evidence enters candidates, not approved vendor masters"}, "paragraphs": {"zh-CN": ["业务示意；外部文本不改变权限或预算。"], "en": ["Business illustration; external text cannot change authority or budgets."]}, "code": {"zh-CN": ["{ task_id, company_candidate, domain,\n  criterion_evidence, field_sources, retrieved_at,\n  unknowns, usage, onboarding_state }", "↓ 实体归并/来源/预算验收\n候选→独立准入→授权RFQ\nPO/银行/付款不由检索清单直接发起"], "en": ["{ task_id, company_candidate, domain,\n  criterion_evidence, field_sources, retrieved_at,\n  unknowns, usage, onboarding_state }", "↓ entity/source/budget acceptance\nCandidate→separate onboarding→authorized RFQ\nNo PO/bank/payment from a search list"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "同名、集团子公司和缺证明比排序分数更关键", "en": "Namesakes, subsidiaries and missing evidence matter beyond ranking"}, "paragraphs": {"zh-CN": ["扰动计划未执行，不虚报准确率。"], "en": ["Perturbation plan not executed; no accuracy claims."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["实体/集团", null, null, null], ["缺证据/少结果", null, null, null]], "en": [["Entity/group", null, null, null], ["Unknown/short list", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · OUTCOMES UNMEASURED", "headline": {"zh-CN": "请求、内部search、网页和实体不是同一成本分母", "en": "Requests, internal searches, pages and entities have different cost denominators"}, "paragraphs": {"zh-CN": ["官方单位：Websets $0.10/ACU+$0.005/search；Research按credits；Firecrawl JSON另加4/page。", "无时延柱。相同合成抓取工作量：普通12000与加JSON52000 credits，不是美元/质量比较。"], "en": ["Official units: Websets$0.10/ACU+$0.005/search; Research credits; Firecrawl JSON+4/page.", "No bars. Synthetic normal12000 versus JSON52000 credits is not dollars or quality."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "让采购验收实体与证据，再决定准入和联系", "en": "Procurement accepts entities and evidence before onboarding or contact"}, "paragraphs": {"zh-CN": ["当前API/计费与旧计划分开，不伪造当日发布或实测。"], "en": ["Separate current APIs/billing from legacy plans; no invented launch or measurements."]}, "good_fit": {"zh-CN": "公开条件、来源追溯、unknown、预算账本与独立准入。", "en": "Public criteria/provenance/unknowns/budgets/separate onboarding."}, "not_for": {"zh-CN": "凑数、软偏好冒充白名单、网页直接授采购付款。", "en": "Invented matches, soft preference as allowlist, search granting payment."}}
+  ]
+}
