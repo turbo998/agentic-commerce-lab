@@ -23,5 +23,6 @@
 | 15 | [B2B补货：采购协议、分批释放与预算](../b2b-purchase-agreement-calloff-release-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/procurement-calloff/workbench.html) |
 | 16 | [企业财务研报：Web IQ、现行Perplexity与原始取证](../business-financial-research-web-grounding-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/financial-grounding/workbench.html) |
 | 17 | [AI SaaS：预付credits、充值与运行时硬限额](../ai-saas-prepaid-credits-runtime-spending-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/saas-prepaid/workbench.html) |
+| 18 | [企业服务采购：SOW、工时/里程碑验收与发票](../b2b-services-sow-milestone-invoice-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/service-procurement/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
