@@ -28,5 +28,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 20 | [Enterprise procurement: virtual cards, issuer controls and SPTs](../enterprise-agent-virtual-card-spend-controls-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/procurement-virtual-cards/workbench.html) |
 | 21 | [Retail exchanges: replacements, balance collection, refunds and fulfillment](../retail-exchange-replacement-price-difference-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/retail-exchanges/workbench.html) |
 | 22 | [Corporate hotels: prepaid, property charges, currencies and guarantees](../business-hotel-prepaid-property-collect-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/hotel-payment-schedules/workbench.html) |
+| 23 | [SaaS retention: send eligibility, exits and consent](../saas-renewal-send-time-suppression-journey-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/renewal-journeys/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.
