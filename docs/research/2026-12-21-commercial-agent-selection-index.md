@@ -33,6 +33,7 @@
 | 25 | [供应商银行变更：提案、原审批与付款版本](../b2b-supplier-bank-change-approval-payment-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/supplier-bank-change/workbench.html) |
 | 26 | [供应商Credit Note：类型、原发票核销与现金](../b2b-supplier-credit-note-invoice-application-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/payables-credit-notes/workbench.html) |
 | 27 | [PO变更：重审批、供应商确认与生效版本](../b2b-purchase-order-change-reapproval-confirmation-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/po-changes/workbench.html) |
+| 28 | [SaaS经销：委派运维、采购权与账单转移](../enterprise-saas-reseller-admin-billing-transfer-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/reseller-authority/workbench.html) |
 
 **当日发布核验**：Amazon × Instinct公告原始metadata发布时间为2026-12-21T13:30:16.021Z（BJT21:30），已读正文。已证实美国iMessage/RCS免关联发现、转Amazon账户内购买；未证明公众Shopping MCP API或Instinct在该合作中代扣款。热度/转化未测，详见Round24。
 
