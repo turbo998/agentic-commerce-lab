@@ -25,6 +25,8 @@ When enterprises evolve from read-only shopping assistants to **transactional AI
 
 Seven-card reports are self-contained (`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`). Narrow screens retain the4:5 portrait ratio with proportionally scaled contents; use the corresponding FAQ for larger continuous text. December21 scenario workbenches additionally allow `img-src data:` for embedded official SVG icons. They load no external scripts, fonts or network resources.
 
+Icons identify only the named product. Duffel Flights uses the unchanged official SVG with source/hash provenance; its embedded bitmap is accepted only for the pinned asset bytes, without relaxing external-resource restrictions for arbitrary SVGs. No vendor endorsement is implied.
+
 | Deliverable | English Entry | 中文入口 | Architectural Scope & Key Findings |
 |---|---|---|---|
 | **Interactive SA Commerce Workbench** | [`live-demo.en.html`](live-demo.en.html) | [`live-demo.html`](live-demo.html) | Microsoft Web IQ grounding + Google AP2 circuit breaker + Stripe SPT / `x402` dual-rail checkout + **searchable Explorer of 574 Enterprise Policy Sandboxes** |

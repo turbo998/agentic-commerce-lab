@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import html
 import json
 from pathlib import Path
 from xml.etree import ElementTree
+
+_DUFFEL_ASSET_SHA256: str = "927eb2959a7df22cfb02f4d8372ca5a6fdfacd1b7edb7afbc57d3ea5a884bfdd"
 
 
 def _text(value: object) -> str:
@@ -18,14 +21,21 @@ def _text(value: object) -> str:
 
 def render_workbench(payload: dict[str, object], icon: bytes) -> str:
     """Render declared scenarios, preserving unknown metrics and official icon bytes."""
+    product = payload.get("icon_product")
+    duffel_asset = product == "Duffel Flights"
+    if duffel_asset and hashlib.sha256(icon).hexdigest() != _DUFFEL_ASSET_SHA256:
+        raise ValueError("Duffel Flights requires its unchanged official product asset")
     root = ElementTree.fromstring(icon)
     if root.tag != "{http://www.w3.org/2000/svg}svg":
         raise ValueError("The official product asset must be an SVG")
     for node in root.iter():
-        if node.tag.rsplit("}", 1)[-1] in {"script", "foreignObject", "image"}:
+        if node.tag.rsplit("}", 1)[-1] in {"script", "foreignObject"}:
             raise ValueError("The product SVG must not contain executable or external content")
+        if node.tag.rsplit("}", 1)[-1] == "image" and not duffel_asset:
+            raise ValueError("Only the pinned official Duffel asset may contain its embedded bitmap")
         for key, value in node.attrib.items():
-            if key.lower().startswith("on") or key.rsplit("}", 1)[-1] == "href":
+            local_duffel_reference = duffel_asset and value.startswith(("#", "data:image/png;base64,"))
+            if key.lower().startswith("on") or (key.rsplit("}", 1)[-1] == "href" and not local_duffel_reference):
                 raise ValueError("The product SVG must be self-contained")
     if payload["provenance"] != "synthetic" or payload["measurement_status"] != "not_measured":
         raise ValueError("Workbench scenarios are synthetic, not measured commercial outcomes")
@@ -46,20 +56,31 @@ def render_workbench(payload: dict[str, object], icon: bytes) -> str:
     icon_markup = ""
     icon_notice = "No vendor icon displayed on this page. No endorsement."
     if "icon_product" in payload:
-        if payload["icon_product"] != "Microsoft Dynamics 365 Supply Chain Management":
-            raise ValueError("This asset can only represent its actual Microsoft product")
+        if product not in {"Microsoft Dynamics 365 Supply Chain Management", "Duffel Flights"}:
+            raise ValueError("The asset must represent a supported, explicitly named product")
         icon_data = base64.b64encode(icon).decode("ascii")
-        icon_markup = (
-            f"<div class='product'><img src='data:image/svg+xml;base64,{icon_data}' "
-            "alt='Dynamics 365 Supply Chain Management'>"
-            "<small>Reference integration / 参考集成<br>"
-            "Microsoft Dynamics 365<br>Supply Chain Management</small></div>"
-        )
-        icon_notice = (
-            "Product icon: Microsoft, unchanged official SVG; architecture/training use only. "
-            "No endorsement. <a href='https://learn.microsoft.com/dynamics365/get-started/icons'>"
-            "Official source and terms</a>"
-        )
+        if duffel_asset:
+            icon_markup = (
+                f"<div class='product'><img src='data:image/svg+xml;base64,{icon_data}' "
+                "alt='Duffel Flights'><small>Reference integration / 参考集成<br>Duffel Flights</small></div>"
+            )
+            icon_notice = (
+                "Product asset: Duffel, unchanged official SVG; reference identification only. "
+                "Rights retained by its owner. No endorsement. "
+                "<a href='https://duffel.com/pricing'>Official source</a>"
+            )
+        else:
+            icon_markup = (
+                f"<div class='product'><img src='data:image/svg+xml;base64,{icon_data}' "
+                "alt='Dynamics 365 Supply Chain Management'>"
+                "<small>Reference integration / 参考集成<br>"
+                "Microsoft Dynamics 365<br>Supply Chain Management</small></div>"
+            )
+            icon_notice = (
+                "Product icon: Microsoft, unchanged official SVG; architecture/training use only. "
+                "No endorsement. <a href='https://learn.microsoft.com/dynamics365/get-started/icons'>"
+                "Official source and terms</a>"
+            )
     return (
         "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"

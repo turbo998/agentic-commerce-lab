@@ -25,6 +25,8 @@
 
 七卡报告是零外部依赖的自包含产物（`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`），窄屏保持4:5并同比缩放卡内排版；需要连续大字阅读时使用对应FAQ。12月21日原生场景工作台额外允许 `img-src data:` 以嵌入官方SVG；不加载外部脚本、字体或网络资源。
 
+图标只表示标注的真实产品。Duffel Flights使用官方原始SVG及来源/哈希记录；其内嵌位图仅在资产字节与固定哈希一致时允许，不放宽任意SVG的外部资源限制。图标不代表厂商背书。
+
 | 资产类型 | 中文版入口 | English Entry | 面向架构师的核心演示与评测内容 |
 |---|---|---|---|
 | **旗舰交互式架构工作台** | [`live-demo.html`](live-demo.html) | [`live-demo.en.html`](live-demo.en.html) | Microsoft Web IQ 实时网页接地 + Google AP2 熔断器 + Stripe SPT / x402 双轨结算 + **574 个企业业务场景策略沙盒（含实时搜索筛选）** |

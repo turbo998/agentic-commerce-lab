@@ -2,6 +2,7 @@
 
 import copy
 import unittest
+from pathlib import Path
 
 from scripts.commerce_decision_workbench import render_workbench
 
@@ -48,3 +49,14 @@ class DecisionWorkbenchTests(unittest.TestCase):
             icon = b"<svg xmlns='http://www.w3.org/2000/svg'>" + body + b"</svg>"
             with self.subTest(body=body), self.assertRaises(ValueError):
                 render_workbench(self.payload, icon)
+
+    def test_duffel_product_uses_only_unchanged_official_asset(self):
+        payload = copy.deepcopy(self.payload)
+        payload["icon_product"] = "Duffel Flights"
+        path = Path(__file__).resolve().parents[1] / "reports" / "2026-12-21-commerce-selection" / "assets" / "DuffelFlights.svg"
+        result = render_workbench(payload, path.read_bytes())
+        self.assertIn("alt='Duffel Flights'", result)
+        self.assertIn("https://duffel.com/pricing", result)
+        self.assertNotIn("alt='Dynamics 365", result)
+        with self.assertRaises(ValueError):
+            render_workbench(payload, self.icon)

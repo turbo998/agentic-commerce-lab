@@ -1,0 +1,12 @@
+{
+  "product": "Duffel Flights",
+  "official_page": "https://duffel.com/pricing",
+  "asset_url": "https://assets.duffel.com/img/hq-assets/product-logos/flights-api.svg",
+  "filename": "DuffelFlights.svg",
+  "sha256": "927eb2959a7df22cfb02f4d8372ca5a6fdfacd1b7edb7afbc57d3ea5a884bfdd",
+  "bytes": 108936,
+  "downloaded_bjt": "2026-12-22",
+  "modified": false,
+  "use": "Reference product identification in technical comparison; not endorsement or an open-license claim.",
+  "offline_resources": "Local fragment references and an embedded data:image/png bitmap; no external resources."
+}
