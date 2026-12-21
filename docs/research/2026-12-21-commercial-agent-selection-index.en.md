@@ -30,6 +30,7 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 22 | [Corporate hotels: prepaid, property charges, currencies and guarantees](../business-hotel-prepaid-property-collect-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/hotel-payment-schedules/workbench.html) |
 | 23 | [SaaS retention: send eligibility, exits and consent](../saas-renewal-send-time-suppression-journey-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/renewal-journeys/workbench.html) |
 | 24 | [Daily launch: Amazon × Instinct Shopping MCP and purchase authority](../retail-partner-shopping-mcp-handoff-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/partner-shopping-bridge/workbench.html) |
+| 25 | [Supplier bank changes: proposals, native approval and payment revisions](../b2b-supplier-bank-change-approval-payment-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/supplier-bank-change/workbench.html) |
 
 **Dated capability watch**: Official Amazon metadata gives 2026-12-21T13:30:16.021Z (21:30 BJT), with the body read. Verified scope is US iMessage/RCS discovery without linking, followed by Amazon-account purchasing, not a verified public Shopping MCP API or Instinct charging authority in this partnership. Popularity/conversion unmeasured; see Round24.
 

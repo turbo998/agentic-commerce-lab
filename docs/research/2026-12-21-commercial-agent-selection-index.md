@@ -30,6 +30,7 @@
 | 22 | [企业酒店：预付、到店费用、币种与担保](../business-hotel-prepaid-property-collect-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/hotel-payment-schedules/workbench.html) |
 | 23 | [SaaS续费挽留：发送资格、退出与同意](../saas-renewal-send-time-suppression-journey-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/renewal-journeys/workbench.html) |
 | 24 | [当日突破：Amazon × Instinct Shopping MCP与代购授权](../retail-partner-shopping-mcp-handoff-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/partner-shopping-bridge/workbench.html) |
+| 25 | [供应商银行变更：提案、原审批与付款版本](../b2b-supplier-bank-change-approval-payment-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/supplier-bank-change/workbench.html) |
 
 **当日发布核验**：Amazon × Instinct公告原始metadata发布时间为2026-12-21T13:30:16.021Z（BJT21:30），已读正文。已证实美国iMessage/RCS免关联发现、转Amazon账户内购买；未证明公众Shopping MCP API或Instinct在该合作中代扣款。热度/转化未测，详见Round24。
 
