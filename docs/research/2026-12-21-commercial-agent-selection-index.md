@@ -36,6 +36,7 @@
 | 28 | [SaaS经销：委派运维、采购权与账单转移](../enterprise-saas-reseller-admin-billing-transfer-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/reseller-authority/workbench.html) |
 | 29 | [B2B邮箱接单：客户范围、报价/地址与原订单](../b2b-email-sales-order-agent-quote-review-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/email-order-intake/workbench.html) |
 | 30 | [SaaS暂停/恢复：停回收、旧账与实际权益](../saas-subscription-pause-collection-invoice-entitlement-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/subscription-pauses/workbench.html) |
+| 31 | [零售配送售后：拆单、Delivered与可用POD](../retail-tracking-delivered-split-fulfillment-evidence-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/delivery-evidence/workbench.html) |
 
 **当日发布核验**：Amazon × Instinct公告原始metadata发布时间为2026-12-21T13:30:16.021Z（BJT21:30），已读正文。已证实美国iMessage/RCS免关联发现、转Amazon账户内购买；未证明公众Shopping MCP API或Instinct在该合作中代扣款。热度/转化未测，详见Round24。
 

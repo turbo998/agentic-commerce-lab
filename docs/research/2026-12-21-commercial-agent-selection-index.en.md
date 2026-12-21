@@ -36,6 +36,7 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 28 | [SaaS resellers: delegated administration, purchasing and billing transfer](../enterprise-saas-reseller-admin-billing-transfer-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/reseller-authority/workbench.html) |
 | 29 | [B2B email intake: customer scope, quotes, destinations and native orders](../b2b-email-sales-order-agent-quote-review-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/email-order-intake/workbench.html) |
 | 30 | [SaaS pause/resume: collection holds, invoices and actual access](../saas-subscription-pause-collection-invoice-entitlement-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/subscription-pauses/workbench.html) |
+| 31 | [Retail delivery support: split orders, delivered states and available POD](../retail-tracking-delivered-split-fulfillment-evidence-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/delivery-evidence/workbench.html) |
 
 **Dated capability watch**: Official Amazon metadata gives 2026-12-21T13:30:16.021Z (21:30 BJT), with the body read. Verified scope is US iMessage/RCS discovery without linking, followed by Amazon-account purchasing, not a verified public Shopping MCP API or Instinct charging authority in this partnership. Popularity/conversion unmeasured; see Round24.
 
