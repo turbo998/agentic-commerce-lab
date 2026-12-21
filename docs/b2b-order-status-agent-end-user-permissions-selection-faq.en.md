@@ -87,7 +87,7 @@ sequenceDiagram
     Tool->>OMS: Scoped order/field lookup
     alt Unauthorized or connection unavailable
         OMS-->>Tool: Explicit denial/connection failure
-        Tool-->>Buyer: No private order; recovery/human route
+        Tool-->>Buyer: No private order, recovery/human route
     else Authorized
         OMS-->>Tool: Current status/source time/visible fields
         Tool-->>Agent: Minimum necessary result
