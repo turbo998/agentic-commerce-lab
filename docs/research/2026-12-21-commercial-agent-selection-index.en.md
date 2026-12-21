@@ -34,6 +34,7 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 26 | [Supplier credits: document types, original invoice application and cash](../b2b-supplier-credit-note-invoice-application-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/payables-credit-notes/workbench.html) |
 | 27 | [PO changes: reapproval, supplier confirmation and active revisions](../b2b-purchase-order-change-reapproval-confirmation-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/po-changes/workbench.html) |
 | 28 | [SaaS resellers: delegated administration, purchasing and billing transfer](../enterprise-saas-reseller-admin-billing-transfer-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/reseller-authority/workbench.html) |
+| 29 | [B2B email intake: customer scope, quotes, destinations and native orders](../b2b-email-sales-order-agent-quote-review-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/email-order-intake/workbench.html) |
 
 **Dated capability watch**: Official Amazon metadata gives 2026-12-21T13:30:16.021Z (21:30 BJT), with the body read. Verified scope is US iMessage/RCS discovery without linking, followed by Amazon-account purchasing, not a verified public Shopping MCP API or Instinct charging authority in this partnership. Popularity/conversion unmeasured; see Round24.
 
