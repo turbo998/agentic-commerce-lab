@@ -8,5 +8,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 |---|---|---|
 | 1 | [Enterprise PunchOut: carts, requisitions and POs](../enterprise-punchout-cart-requisition-po-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/punchout/workbench.html) |
 | 2 | [Retail pickup: promises, transfers and handover](../retail-pickup-promise-routing-fulfillment-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/pickup/workbench.html) |
+| 3 | [Retail preorders: backorders, deposits and consent](../retail-preorder-backorder-deposit-consent-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/preorder/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.

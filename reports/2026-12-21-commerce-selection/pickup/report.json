@@ -11,6 +11,7 @@
     {"label": "Adobe ready side effects/API edition", "url": "https://github.com/AdobeDocs/commerce-webapi/blob/main/src/pages/rest/inventory/in-store-pickup.md"}
   ],
   "workbench": {
+    "icon_product": "Microsoft Dynamics 365 Supply Chain Management",
     "title": "门店自提承诺 / Pickup promise",
     "finding": "可选pickup不是现在ready，通知、交付与付款分别核验。 Selectable pickup is not ready now.",
     "provenance": "synthetic", "measurement_status": "not_measured",

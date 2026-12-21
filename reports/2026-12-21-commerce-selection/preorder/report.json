@@ -1,0 +1,31 @@
+{
+  "title": {"zh-CN": "零售预售、订金与延后同意", "en": "Retail preorders, deposits and consent"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify selling-plan policies/scopes", "url": "https://shopify.dev/docs/apps/build/purchase-options"},
+    {"label": "Shopify checkout consent/deposits", "url": "https://help.shopify.com/en/manual/products/purchase-options/pre-orders/setup"},
+    {"label": "Adobe backorder quantities", "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/configuration/backorders"},
+    {"label": "commercetools modes/reservations", "url": "https://docs.commercetools.com/commerce/inventory-overview"}
+  ],
+  "workbench": {
+    "title": "预售与欠货 / Preorder versus backorder",
+    "finding": "库存可售不等于立即发货或尾款同意。 Inventory eligibility is not delivery or payment consent.",
+    "provenance": "synthetic", "measurement_status": "not_measured",
+    "boundary": "库存控制与购买/资金协议分开。 A saved method is not unlimited authority. No real API executed.",
+    "scenarios": [
+      {"label": "A · Deposit / 订金", "input": "Synthetic total100=deposit20+balance80; purchase_option_consent=false.", "decision": "不执行付款 / No payment.", "reason": "展示订金或保存method不产生真实purchase-option同意。 Disclosure is not acceptance."},
+      {"label": "B · Backorder quantity / 可售量", "input": "Declared physical25; threshold-50; modeled salable75.", "decision": "可售容量不是75件现货 / Salable is not physical75.", "reason": "允许欠货不保证交付时间，也不决定订金。 Inventory settings do not establish money terms."},
+      {"label": "C · Delay / 延期", "input": "Original plan agreed; delivery promise no longer supported; revised_consent=unknown.", "decision": "明示修订与取消/退款选择 / Explain revised terms/options.", "reason": "按原授权/实际政策处理，不自动补扣或发假交付通知。 No invented payment or delivery facts."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · RETAIL PREORDERS", "headline": {"zh-CN": "允许缺货下单不产生订金与交付同意", "en": "Overselling does not create deposit or delivery consent"}, "paragraphs": {"zh-CN": ["Shopify selling plans、Adobe backorders与commercetools库存模式解决不同问题。"], "en": ["Selling plans, backorders and inventory modes solve different problems."]}, "columns": {"zh-CN": ["场景：预售/欠货/订金", "输入：库存、条款、尾款与交付依据", "动作：资格→同意→原资金/履约；未测"], "en": ["Cases: preorders/backorders/deposits", "Input: inventory/terms/balance/delivery", "Action: qualify→consent→funds; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: DEPOSIT IS NOT DISCOUNT", "headline": {"zh-CN": "合成100=订金20+尾款80，不是20%折扣", "en": "Synthetic100=deposit20+balance80, not20% discount"}, "paragraphs": {"zh-CN": ["没有真实扣款或交付。原purchase-option同意与后续条件需核验。", "choice：平台；noul：库存/同意；score：成功率not_measured。"], "en": ["No real charges/delivery; verify purchase-option scope and conditions.", "choice: platform; noul: stock/consent; score: success not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "Salable、physical、reserve与purchase agreement分开", "en": "Separate salable, physical, reserved and purchase agreements"}, "paragraphs": {"zh-CN": ["✕为无依据推论，未操作库存。"], "en": ["✕ marks unsupported inference; no inventory operations."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Salable75", "现货75", "✕不成立", "原库存"], ["Saved method", "任意尾款", "✕无授权", "原同意"], ["Reserve expired", "必可下单", "✕不保证", "重验"]], "en": [["Salable75", "Physical75", "✕Invalid", "Stock"], ["Saved method", "Any balance charge", "✕Unauthorized", "Consent"], ["Expired reserve", "Guaranteed order", "✕Not guaranteed", "Recheck"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "原条款绑定总价、订金、尾款与日期", "en": "Bind original price, deposit, balance and dates"}, "paragraphs": {"zh-CN": ["业务示意，非provider payload。"], "en": ["Business contract, not provider payload."]}, "code": {"zh-CN": ["{ product, plan, inventory_mode, units,\n  total, deposit, balance, billing_terms,\n  delivery_evidence, consent, original_payment }", "↓ 原生checkout/同意与支持方式\n库存资格不生成交付/资金授权\n延期→真实选择；幂等原资金/履约回读"], "en": ["{ product, plan, inventory_mode, units,\n  total, deposit, balance, billing_terms,\n  delivery_evidence, consent, original_payment }", "↓ checkout/consent/supported methods\nInventory not delivery/payment authority\nDelay→choices; original funds/fulfillment"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "聚合到期日、延期和expired reservation需验证", "en": "Test combined due dates, delays and expired reservations"}, "paragraphs": {"zh-CN": ["计划场景，真实一致率为空。"], "en": ["Planned cases, actual consistency unknown."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["due-date/同意", null, null, null], ["stock/延期", null, null, null]], "en": [["Due/consent", null, null, null], ["Stock/delay", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · PREORDER OUTCOMES UNMEASURED", "headline": {"zh-CN": "订金现金与收入不混记，交付速度未测", "en": "Deposits are not revenue shortcuts; delivery unmeasured"}, "paragraphs": {"zh-CN": ["没有时延柱。TCO含平台、支付、资金占用、客服与延期补偿。", "现行文档能力不等同12月21日新launch或热度排名。"], "en": ["No latency bars; include platforms/payments/funding/review/delay recovery.", "Current capabilities are not same-day launches/popularity."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "库存可售与商业承诺双门禁，不让模型补事实", "en": "Inventory and commercial promises need separate gates"}, "paragraphs": {"zh-CN": ["商户/客户协议与真实补货依据优先。"], "en": ["Use actual agreements and restock evidence."]}, "good_fit": {"zh-CN": "明确总价/时点、同意、库存模式与延期选择。", "en": "Known terms/consent/modes/delay choices."}, "not_for": {"zh-CN": "欠货当现货、订金当折扣、保存method当任意授权。", "en": "Backorders as stock, deposits as discounts, methods as unlimited consent."}}
+  ]
+}

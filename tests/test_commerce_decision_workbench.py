@@ -12,6 +12,7 @@ class DecisionWorkbenchTests(unittest.TestCase):
             "title": "采购 / Procurement", "finding": "Cart is not a PO",
             "provenance": "synthetic", "measurement_status": "not_measured",
             "boundary": "Approval and payment are separate",
+            "icon_product": "Microsoft Dynamics 365 Supply Chain Management",
             "scenarios": [{"label": "Pending", "input": "cart=true; approved=false",
                            "decision": "No PO", "reason": "Await actual approval"}],
         }
@@ -34,6 +35,12 @@ class DecisionWorkbenchTests(unittest.TestCase):
         payload["measurement_status"] = "measured"
         with self.assertRaises(ValueError):
             render_workbench(payload, self.icon)
+        payload = copy.deepcopy(self.payload)
+        payload["icon_product"] = "Some other vendor"
+        with self.assertRaises(ValueError):
+            render_workbench(payload, self.icon)
+        payload.pop("icon_product")
+        self.assertNotIn("<img ", render_workbench(payload, self.icon))
 
     def test_product_asset_rejects_executable_or_external_content(self):
         for body in (b"<script/>", b"<image href='https://example.com'/>",

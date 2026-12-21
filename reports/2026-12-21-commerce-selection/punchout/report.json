@@ -11,6 +11,7 @@
     {"label": "PO delivery and acknowledgement", "url": "https://learn.microsoft.com/dynamics365/supply-chain/procurement/purchasing-cxml-enhancements"}
   ],
   "workbench": {
+    "icon_product": "Microsoft Dynamics 365 Supply Chain Management",
     "title": "PunchOut采购权威 / Procurement authority",
     "finding": "供应商Checkout可只是回传申请，不是正式下单。 Supplier checkout can return a requisition, not place an order.",
     "provenance": "synthetic", "measurement_status": "not_measured",

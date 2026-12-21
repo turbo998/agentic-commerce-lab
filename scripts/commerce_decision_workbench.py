@@ -43,7 +43,23 @@ def render_workbench(payload: dict[str, object], icon: bytes) -> str:
                       f"<p>{_text(item['input'])}</p><strong>{_text(item['decision'])}</strong>"
                       f"<p>{_text(item['reason'])}</p></article>")
         rules.append(f"main:has(#s{number}:checked) #p{number}{{display:block}}")
-    icon_data = base64.b64encode(icon).decode("ascii")
+    icon_markup = ""
+    icon_notice = "No vendor icon displayed on this page. No endorsement."
+    if "icon_product" in payload:
+        if payload["icon_product"] != "Microsoft Dynamics 365 Supply Chain Management":
+            raise ValueError("This asset can only represent its actual Microsoft product")
+        icon_data = base64.b64encode(icon).decode("ascii")
+        icon_markup = (
+            f"<div class='product'><img src='data:image/svg+xml;base64,{icon_data}' "
+            "alt='Dynamics 365 Supply Chain Management'>"
+            "<small>Reference integration / 参考集成<br>"
+            "Microsoft Dynamics 365<br>Supply Chain Management</small></div>"
+        )
+        icon_notice = (
+            "Product icon: Microsoft, unchanged official SVG; architecture/training use only. "
+            "No endorsement. <a href='https://learn.microsoft.com/dynamics365/get-started/icons'>"
+            "Official source and terms</a>"
+        )
     return (
         "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -56,14 +72,15 @@ def render_workbench(payload: dict[str, object], icon: bytes) -> str:
         "main{max-width:980px;margin:auto;padding:32px}header,.scenario,aside,fieldset{"
         "background:var(--surface);border:1px solid var(--border);border-radius:16px;"
         "padding:24px;margin:20px 0}h1{font-size:32px}a{color:var(--accent)}"
-        "img{width:64px;height:64px;object-fit:contain;float:right}"
+        ".product{display:flex;align-items:center;gap:12px;margin-bottom:16px}"
+        "img{width:64px;height:64px;object-fit:contain}"
         "label{display:inline-block;padding:10px}input:focus-visible+label{"
         "outline:2px solid var(--accent)}.scenario{display:none}strong{color:var(--accent)}"
         ".fallback{display:none}footer{color:var(--muted);font-size:15px}"
         + "".join(rules)
         + "@supports not selector(:has(*)){fieldset{display:none}.scenario,.fallback{display:block}}"
         "</style></head><body><main><header>"
-        f"<img src='data:image/svg+xml;base64,{icon_data}' alt='Dynamics 365 Supply Chain Management'>"
+        + icon_markup +
         f"<h1>{_text(payload['title'])}</h1><p>{_text(payload['finding'])}</p>"
         "<p>SYNTHETIC · not_measured · No production API or payment executed.</p>"
         "<a href='index.html'>中文七卡</a> · <a href='index.en.html'>English cards</a>"
@@ -73,9 +90,7 @@ def render_workbench(payload: dict[str, object], icon: bytes) -> str:
         + "".join(panels)
         + "<aside><h2>商业上线边界 / Launch boundary</h2>"
         f"<p>{_text(payload['boundary'])}</p></aside><footer>"
-        "Product icon: Microsoft, unchanged official SVG; architecture/training use only. "
-        "No endorsement. <a href='https://learn.microsoft.com/dynamics365/get-started/icons'>"
-        "Official source and terms</a></footer></main></body></html>\n"
+        + icon_notice + "</footer></main></body></html>\n"
     )
 
 
