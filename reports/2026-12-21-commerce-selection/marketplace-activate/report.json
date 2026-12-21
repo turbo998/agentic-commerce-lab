@@ -1,0 +1,33 @@
+{
+  "title": {"zh-CN": "企业Marketplace购买与激活", "en": "Enterprise marketplace purchase and activation"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Microsoft plan auto/manual contracts", "url": "https://learn.microsoft.com/partner-center/marketplace-offers/create-new-saas-offer-plans"},
+    {"label": "Lifecycle and trial distinction", "url": "https://learn.microsoft.com/partner-center/marketplace-offers/pc-saas-fulfillment-life-cycle"},
+    {"label": "AWS registration/license/events", "url": "https://docs.aws.amazon.com/marketplace/latest/userguide/saas-product-customer-setup.html"},
+    {"label": "AWS contract entitlements", "url": "https://docs.aws.amazon.com/marketplace/latest/userguide/saas-integrate-contract.html"},
+    {"label": "Checkout actual fulfillment", "url": "https://docs.stripe.com/checkout/fulfillment.md?ui=full-page"},
+    {"label": "LMA per-package license records", "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/lma-license-details.html"}
+  ],
+  "workbench": {
+    "title": "市场购买与激活 / Marketplace activation",
+    "finding": "平台订阅状态、ISV服务ready与现金分别回读。 Subscription is not provisioning or cash.",
+    "provenance": "synthetic", "measurement_status": "not_measured",
+    "boundary": "按实际auto/manual plan、license/entitlement与目标tenant核验。 No real purchase or customer account.",
+    "scenarios": [
+      {"label": "A · Manual plan / 手动激活", "input": "Purchased=true; auto_activation=false; PendingFulfillmentStart; service_ready=false.", "decision": "按真实流程配置/激活，不报Subscribed-ready / Follow manual contract.", "reason": "Resolve/Activate适用手动plan，不把浏览器返回当激活。 Page visit is not activation."},
+      {"label": "B · Activated trial / 已激活试用", "input": "Auto plan; Subscribed=true; trial=true; ISV_ready=false; cash=unknown.", "decision": "试用已激活，服务待配置 / Trial activated, setup pending.", "reason": "Trial、service-ready与现金不同；不造已付费或服务完成。 Separate lifecycle states."},
+      {"label": "C · No entitlement / 权益缺失", "input": "AWS registration resolved; license_known=true; required_entitlement=unknown.", "decision": "回读contract/事件/数量，不授无限权限 / Verify actual entitlement.", "reason": "注册上下文不能替代具体agreement权益。 Identity is not unlimited entitlement."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · ENTERPRISE MARKETPLACE", "headline": {"zh-CN": "购买、平台激活、服务ready与现金不是一个状态", "en": "Purchase, activation, service ready and cash are separate"}, "paragraphs": {"zh-CN": ["Microsoft、AWS、Stripe direct与AppExchange有不同商业生命周期，ISV不靠Agent猜状态。"], "en": ["Microsoft/AWS/Stripe/AppExchange lifecycles differ; ISVs use original facts."]}, "columns": {"zh-CN": ["场景：企业SaaS商店/直接销售", "输入：offer/plan、license、tenant与trial", "动作：渠道事实→服务权益→账单/资金；未测"], "en": ["Cases: enterprise SaaS/direct", "Input: plans/licenses/tenants/trials", "Action: channel→service→bills/funds; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: AUTO-ACTIVATED TRIAL", "headline": {"zh-CN": "Subscribed且trial，不证明付现金或服务ready", "en": "Subscribed trial does not prove cash or service readiness"}, "paragraphs": {"zh-CN": ["合成试用已激活、ISV未ready，明确显示配置待完成。", "choice：渠道；noul：契约/tenant/权益；score：开通率not_measured。"], "en": ["Synthetic trial activated/service pending; expose setup status.", "choice: channel; noul: contract/tenant/entitlement; score: success not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "手动plan、自动plan和安装license不能统一", "en": "Manual plans, auto plans and installed licenses differ"}, "paragraphs": {"zh-CN": ["✕为无依据推论，未购买或创建账户。"], "en": ["✕ marks unsupported inference; no purchases/accounts."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["Auto plan", "必需Activate", "✕不成立", "实际配置"], ["Resolve", "无限权益", "✕不充分", "Entitlement"], ["LMA记录", "现金付款", "✕不推出", "原账单"]], "en": [["Auto plan", "Always Activate", "✕Invalid", "Config"], ["Resolve", "Unlimited access", "✕Insufficient", "Entitlement"], ["LMA record", "Paid cash", "✕Not implied", "Bills"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "客户、订阅/License、目标tenant与原权益精确映射", "en": "Map customer, subscription/license, tenant and entitlement"}, "paragraphs": {"zh-CN": ["业务示意，非vendor payload；真实token不进模型。"], "en": ["Business illustration; no real tokens in models."]}, "code": {"zh-CN": ["{ channel, offer, plan, auto_activation,\n  subscription_or_license, tenant_approval,\n  quantity, trial, service_state, invoice, cash }", "↓ 原渠道/contract回读与幂等\n按plan实际激活契约，不重复买/开通\n权益政策满足→真实ready；资金状态独立"], "en": ["{ channel, offer, plan, auto_activation,\n  subscription_or_license, tenant_approval,\n  quantity, trial, service_state, invoice, cash }", "↓ original channel/contract/dedup\nActual activation flow, no duplicate purchase\nPolicy-valid entitlement→ready; cash separate"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "重复Subscribe、错tenant与多agreement要单验", "en": "Test duplicate subscriptions, wrong tenants and agreements"}, "paragraphs": {"zh-CN": ["计划场景，不是实测渠道准确率。"], "en": ["Planned cases, not measured channel accuracy."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["plan/trial", null, null, null], ["license/tenant", null, null, null]], "en": [["Plan/trial", null, null, null], ["License/tenant", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · ACTIVATION OUTCOMES UNMEASURED", "headline": {"zh-CN": "平台激活时间、服务耗时与资金settlement分开", "en": "Separate channel activation, service latency and settlement"}, "paragraphs": {"zh-CN": ["无时延柱。TCO含渠道合同、ISV运行、身份、开通与支持/补偿。", "Auto activation GA为5月18日，AWS新seller事件边界为7月15日，不伪称当日launch。"], "en": ["No bars; include channel contracts/ISV hosting/identity/setup/support.", "May18 auto GA/July15 seller-event changes are not same-day launches."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "保留合法trial/账期，原权益与服务事实优先", "en": "Preserve legitimate trials/net terms; original entitlements rule"}, "paragraphs": {"zh-CN": ["不一刀切cash-first，也不根据成功页或安装数授付费权益。"], "en": ["Not universal cash-first or success-page/install-count entitlements."]}, "good_fit": {"zh-CN": "实际渠道契约、tenant批准、幂等开通与资金回读。", "en": "Actual contracts/tenant approval/idempotent provisioning/funds."}, "not_for": {"zh-CN": "Landing当paid、auto硬套manual、每package当新客户。", "en": "Landing as paid, forced manual auto-plans, packages as customers."}}
+  ]
+}
