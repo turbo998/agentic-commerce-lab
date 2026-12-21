@@ -18,5 +18,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 10 | [Retail outfits: components, availability and purchase options](../retail-outfit-bundle-components-availability-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/retail-bundles/workbench.html) |
 | 11 | [Marketplace: onboarding, charge and payout capabilities](../marketplace-seller-onboarding-charge-payout-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/marketplace-sellers/workbench.html) |
 | 12 | [B2B e-invoices: processing, clearance, delivery and funds](../b2b-electronic-invoice-clearance-delivery-payment-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/electronic-invoice/workbench.html) |
+| 13 | [B2B service: order status, end-user identity and platform selection](../b2b-order-status-agent-end-user-permissions-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/order-status-auth/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.
