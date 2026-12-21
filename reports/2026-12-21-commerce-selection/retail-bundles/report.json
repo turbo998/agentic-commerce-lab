@@ -1,0 +1,33 @@
+{
+  "title": {"zh-CN": "零售搭配组合与组件库存", "en": "Retail outfit bundles and component stock"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false, "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify fixed/customized bundles", "url": "https://shopify.dev/docs/apps/build/product-merchandising/bundles"},
+    {"label": "Static parent/component modeling", "url": "https://docs.commercetools.com/guides/product-bundles"},
+    {"label": "Adobe bundle pricing/tax/source", "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/products/types/product-create-bundle"},
+    {"label": "2027-01 release candidate", "url": "https://shopify.dev/changelog/release-notes/2027-01"},
+    {"label": "Function/group/webhook eligibility", "url": "https://shopify.dev/changelog/posts/selling-plans-x-bundles"}
+  ],
+  "workbench": {
+    "title": "一套推荐到完整订单 / Recommendation to complete bundle",
+    "finding": "父行、组件、总价与履约必须描述同一套商品。 Parent, components, price and fulfillment must agree.",
+    "provenance": "synthetic", "measurement_status": "not_measured",
+    "icon_product": "Microsoft Dynamics 365 Supply Chain Management",
+    "boundary": "图标仅为参考ERP库存侧；不表示现成连接器。组件缺货不授静默替换/拆组/下单权限。 No real carts, payment or production APIs.",
+    "scenarios": [
+      {"label": "A · Parent only / 只有父行", "input": "commercetools parent added; component Line Items and inventory modes absent.", "decision": "不能声称组件已检查或预留 / No component stock guarantee.", "reason": "官方静态bundle指南明确父行不自动处理组件库存。 Parent-only is not component reservation."},
+      {"label": "B · Together / 跨来源", "input": "Adobe bundle Together; required components assigned to different sources.", "decision": "未满足一起发条件，给出明确方案 / Same-source condition not met.", "reason": "Together要求组件同source；不能静默改配送/拆组。 Revalidate fulfillment and consent."},
+      {"label": "C · RC versions / 版本边界", "input": "Admin GraphQL=2027-01; dynamic Function=2026-10; group opt-in=false.", "decision": "不能宣告订阅组合已启用 / Not enabled by Admin upgrade alone.", "reason": "Function、组opt-in、webhook及rollout独立；2027-01仍RC。 Separate versions, consent and eligibility."}
+    ]
+  },
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · RETAIL BUNDLES", "headline": {"zh-CN": "搭配候选不是库存、价格与履约一致的组合", "en": "An outfit candidate is not a consistent purchasable bundle"}, "paragraphs": {"zh-CN": ["Shopify fixed/customized、Adobe原生bundle、commercetools父子行的责任不同。"], "en": ["Shopify fixed/customized, Adobe bundles and commercetools parent/components assign different responsibilities."]}, "columns": {"zh-CN": ["场景：服装搭配与套装", "输入：组件variant/规格/数量/版本", "动作：可售核验→明确确认；未测"], "en": ["Case: apparel outfits/sets", "Input: component variants/options/quantities/version", "Action: validate→confirm; unmeasured"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: COMPLETE SET QUANTITY", "headline": {"zh-CN": "每套2衬衫1腰带，40/12库存只能组成12套", "en": "Two shirts and one belt from40/12 stock make12 complete sets"}, "paragraphs": {"zh-CN": ["合成且不超卖：min(floor(40/2),12)=12；同仓等条件还可能降低。", "choice：组合模型；noul：组件来源/模式；score：AOV提升not_measured。"], "en": ["Synthetic/no oversell:min(floor(40/2),12)=12; source constraints may reduce it.", "choice: bundle model; noul: component/source/mode; score: AOV lift not_measured."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED", "headline": {"zh-CN": "父行可买、组件有货和同仓发货不是同义词", "en": "A parent line, stocked components and same-source shipping differ"}, "paragraphs": {"zh-CN": ["✕为无依据推论；未建真实购物车。"], "en": ["✕ marks unsupported inference; no real carts."]}, "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]}, "rows": {"zh-CN": [["父行", "组件已预留", "✕不充分", "库存模式"], ["全网有货", "Together", "✕不充分", "同source"], ["Admin升级", "全部启用", "✕不成立", "Function/资格"]], "en": [["Parent", "Reserved parts", "✕Insufficient", "Modes"], ["Global stock", "Together", "✕Insufficient", "Source"], ["Admin upgrade", "All enabled", "✕Incorrect", "Function/eligibility"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD", "headline": {"zh-CN": "父子数量、购买选项与实际收费共同绑定", "en": "Bind parent/component quantities, purchase options and actual charges"}, "paragraphs": {"zh-CN": ["业务示意；0价组件不自动定义退款价值。"], "en": ["Business illustration; zero-price components do not define refund value automatically."]}, "code": {"zh-CN": ["{ bundle_version, parent, component_variants,\n  selected_options, quantities, inventory_modes,\n  source, purchase_options, total, approval }", "↓ 原库存/价格/税与组合规则\n一致父子行→客户确认→幂等订单\n履约/退货保留组件与财务分摊"], "en": ["{ bundle_version, parent, component_variants,\n  selected_options, quantities, inventory_modes,\n  source, purchase_options, total, approval }", "↓ original facts/rules/tax\nConsistent lines→consent→idempotent order\nKeep components and financial allocation"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK", "headline": {"zh-CN": "缺件、改尺码、部分退货和订阅版本分别验", "en": "Test missing parts, option changes, partial returns and subscription versions"}, "paragraphs": {"zh-CN": ["计划场景，不是实测转化或库存准确率。"], "en": ["Planned cases, not measured conversion or inventory accuracy."]}, "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE"]}, "rows": {"zh-CN": [["组件/数量", null, null, null], ["source/订阅", null, null, null]], "en": [["Components/quantity", null, null, null], ["Source/subscription", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · OUTCOMES UNMEASURED", "headline": {"zh-CN": "完整组合而非父子行数，才是转化与成本分母", "en": "Complete bundles, not parent/child line counts, define conversion denominators"}, "paragraphs": {"zh-CN": ["无收益/时延柱。TCO含平台、组合逻辑、库存仓配、税/优惠/退款与异常。", "父价/动态价/组件0价按平台语义处理，不重复收费。"], "en": ["No gain/latency bars; include platform, bundle logic, stock/warehouse, tax/refunds/recovery.", "Use actual parent/dynamic/component pricing semantics without double charges."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE", "headline": {"zh-CN": "2027-01仍RC，升级请求版本不升级已部署Function", "en": "2027-01 remains RC; request versions do not upgrade deployed Functions"}, "paragraphs": {"zh-CN": ["保留资格、组opt-in、Function与webhook独立门禁，不宣布全店GA。"], "en": ["Keep eligibility/group opt-in/Function/webhook boundaries; no universal GA claim."]}, "good_fit": {"zh-CN": "清晰组件模型、可售核验、当前总价与售后映射。", "en": "Explicit components/purchasability/current totals/returns mapping."}, "not_for": {"zh-CN": "漂亮搭配图当可售、父行当预留、缺件静默替代。", "en": "Images as availability, parents as reservations, silent substitutions."}}
+  ]
+}
