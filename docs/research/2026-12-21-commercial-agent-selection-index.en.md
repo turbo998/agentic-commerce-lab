@@ -25,5 +25,6 @@ New-shift outputs only. Previous30 rounds are historical. Official bodies/indexe
 | 17 | [AI SaaS: prepaid credits, recharges and runtime caps](../ai-saas-prepaid-credits-runtime-spending-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/saas-prepaid/workbench.html) |
 | 18 | [Services procurement: SOW, time/milestone acceptance and invoices](../b2b-services-sow-milestone-invoice-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/service-procurement/workbench.html) |
 | 19 | [Merchant AI channels: feeds, ACP/UCP, carts and checkout](../retail-merchant-ai-channel-feeds-checkout-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/merchant-ai-channels/workbench.html) |
+| 20 | [Enterprise procurement: virtual cards, issuer controls and SPTs](../enterprise-agent-virtual-card-spend-controls-selection-faq.en.md) | [Interactive workbench](../../reports/2026-12-21-commerce-selection/procurement-virtual-cards/workbench.html) |
 
 Local commits before05:15; one closing publication, not an unverified homepage promise.

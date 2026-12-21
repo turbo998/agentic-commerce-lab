@@ -25,5 +25,6 @@
 | 17 | [AI SaaS：预付credits、充值与运行时硬限额](../ai-saas-prepaid-credits-runtime-spending-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/saas-prepaid/workbench.html) |
 | 18 | [企业服务采购：SOW、工时/里程碑验收与发票](../b2b-services-sow-milestone-invoice-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/service-procurement/workbench.html) |
 | 19 | [商家AI渠道：Feed、ACP/UCP、cart与checkout](../retail-merchant-ai-channel-feeds-checkout-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/merchant-ai-channels/workbench.html) |
+| 20 | [企业采购付款：预算虚拟卡、Issuer控制与SPT](../enterprise-agent-virtual-card-spend-controls-selection-faq.md) | [交互工作台](../../reports/2026-12-21-commerce-selection/procurement-virtual-cards/workbench.html) |
 
 05:15前仅本地提交，收官统一发布；不承诺尚未验收的主页URL。
