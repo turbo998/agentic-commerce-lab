@@ -130,5 +130,11 @@
     "headline": {"zh-CN": "PO占款重建、预算结转和总账年结分别授权对账", "en": "Authorize and reconcile PO reencumbrance, budget carry-forward and GL close separately"},
     "summary": {"zh-CN": "D365 Finance两种POYE选项、部分已开票与原生排除诊断；不把预算释放当节省或重新采购。", "en": "D365 Finance POYE options, partial invoicing and native exclusion diagnostics; released budget is neither savings nor a new purchase."},
     "faq": {"zh-CN": "docs/b2b-fiscal-year-po-encumbrance-rollover-budget-selection-faq.md", "en": "docs/b2b-fiscal-year-po-encumbrance-rollover-budget-selection-faq.en.md"}
+  },
+  {
+    "round": 23, "key": "privacy-request-fulfillment", "category": "commerce",
+    "headline": {"zh-CN": "零售隐私收妥、下游履行和法定保留分别取证", "en": "Retail privacy receipt, downstream fulfillment and lawful retention need separate evidence"},
+    "summary": {"zh-CN": "Shopify合规topic、卸载/请求不同时钟、全部Merchant Data范围和真实处理商回执；不把API脱敏当删除。", "en": "Shopify compliance topics, separate uninstall/request clocks, all-Merchant-Data scope and actual processor receipts; API redaction is not erasure."},
+    "faq": {"zh-CN": "docs/retail-app-privacy-request-erasure-receipt-retention-selection-faq.md", "en": "docs/retail-app-privacy-request-erasure-receipt-retention-selection-faq.en.md"}
   }
 ]

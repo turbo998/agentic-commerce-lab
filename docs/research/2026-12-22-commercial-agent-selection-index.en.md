@@ -28,6 +28,7 @@ Only new independent topics count for this shift. Cases are `synthetic`; unknown
 | 20 | [B2B payables: draft versus auto-approved creation, funding debit, bill/payment ERP export and vendor delivery](../b2b-payables-draft-approval-funding-export-vendor-delivery-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/payables-export-delivery/index.en.html) |
 | 21 | [SaaS compensation: invoice balance, grant-funded credit notes, replacement grants and actual cash refunds](../saas-invoice-balance-credit-grant-restoration-refund-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/credit-ledger-destinations/index.en.html) |
 | 22 | [Fiscal-year procurement: existing-PO encumbrance rollover, conditional budget carry-forward and separate GL close](../b2b-fiscal-year-po-encumbrance-rollover-budget-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/fiscal-po-rollover/index.en.html) |
+| 23 | [Retail app privacy: webhook receipt, store-scoped export/erasure, uninstall clocks and lawful retention evidence](../retail-app-privacy-request-erasure-receipt-retention-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/privacy-request-fulfillment/index.en.html) |
 
 **Current capability check:** official documentation describes SPT referral fees as private preview, with no automatic fee reversal on refunds and outside-resolution restrictions even at zero percent. Exact release date and daily popularity were not established.
 

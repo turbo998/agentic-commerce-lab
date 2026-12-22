@@ -1,0 +1,64 @@
+{
+  "title": {"zh-CN": "零售隐私请求履行证据", "en": "Retail privacy-request fulfillment evidence"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify privacy compliance; accessed 2026-12-23", "url": "https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance"},
+    {"label": "Shopify protected customer data; accessed 2026-12-23", "url": "https://shopify.dev/docs/apps/launch/protected-customer-data"},
+    {"label": "Shopify API terms, updated 2026-10-07; accessed 2026-12-23", "url": "https://www.shopify.com/legal/api-terms"},
+    {"label": "Shopify webhook deliveries; accessed 2026-12-23", "url": "https://shopify.dev/docs/apps/build/webhooks/verify-deliveries"},
+    {"label": "Shopify privacy requirements; accessed 2026-12-23", "url": "https://shopify.dev/docs/apps/launch/privacy-requirements"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · RETAIL PRIVACY FULFILLMENT",
+      "headline": {"zh-CN": "HTTP收妥不证明客户导出已交付或副本已删", "en": "HTTP receipt proves neither export delivery nor copy deletion"},
+      "paragraphs": {"zh-CN": ["Shopify App Store应用须实现三类合规topic，即使称不采集PII。合成研究，无客户数据操作。"], "en": ["Shopify App Store apps require three compliance topics even when claiming no PII collection. Synthetic study; no customer-data operations."]},
+      "columns": {"zh-CN": ["场景：客服应用与真实下游存储", "输入：店铺、请求、触发、保留政策", "输出：各去向完成/例外证据"], "en": ["Case: support app and actual downstream stores", "Input: store, request, trigger, retention policy", "Output: per-destination completion/exceptions"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: UNINSTALL AND STORED COPIES",
+      "headline": {"zh-CN": "48小时事件不能重启卸载后30天的合同计时", "en": "A 48-hour event does not restart the uninstall-based 30-day clock"},
+      "paragraphs": {"zh-CN": ["客户redact五天后发送，定时礼品卡另有条件；这些是平台投递语义，不是应用性能。", "Shop cleanup覆盖全部Merchant Data；法定保留需限定与责任审核。"], "en": ["Customer redact is sent after five days, with a scheduled-gift-card condition. These are delivery semantics, not app performance.", "Shop cleanup covers all Merchant Data; lawful retention needs bounded scope and accountable review."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "收妥、API脱敏与投递去重分别有边界", "en": "Receipt, API redaction and delivery deduplication have separate boundaries"},
+      "paragraphs": {"zh-CN": ["✕为错误推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["200响应", "已删除", "✕仅收妥", "核下游"], ["API null加errors", "无客户数据", "✕可能没批准", "查访问与副本"], ["投递已见", "义务已完", "✕可能worker失败", "核请求台账"]], "en": [["200 response", "Deleted", "✕Receipt only", "Verify downstream"], ["API null plus errors", "No customer data", "✕May lack approval", "Check access/copies"], ["Delivery seen", "Work completed", "✕Worker may fail", "Read request ledger"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "按店铺解析请求，导出不放webhook响应", "en": "Resolve requests within the store; keep exports out of webhook responses"},
+      "paragraphs": {"zh-CN": ["仅邮箱的customer也可能合法；不跨租户搜人。保留投递ID与业务请求/处理回执的区别。"], "en": ["Email-only customer payloads can be valid; no cross-tenant matching. Separate delivery IDs from business requests and completion receipts."]},
+      "code": {"zh-CN": ["{ shop, topic, request_identity, delivery_id,\n  customer_order_scope, contractual_trigger,\n  received_at, applicable_due_at,\n  retention_decision, destination_receipts,\n  backup_restore_policy, unresolved_work }", "↓ 既定验证→持久inbox→仅收妥\n范围/法律判断→下游幂等履行\n核真实回执→completed / partial / held / unknown"], "en": ["{ shop, topic, request_identity, delivery_id,\n  customer_order_scope, contractual_trigger,\n  received_at, applicable_due_at,\n  retention_decision, destination_receipts,\n  backup_restore_policy, unresolved_work }", "↓ Established verification→durable inbox→receipt only\nScope/legal decision→idempotent downstream work\nVerify receipts→completed / partial / held / unknown"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "仅邮箱、保留例外及备份恢复分别规划", "en": "Plan email-only identity, retention exceptions and restores separately"},
+      "paragraphs": {"zh-CN": ["用例未执行；没有合规率、删除延迟或模型准确率实测。"], "en": ["Cases unexecuted; no measured compliance rate, deletion latency or model accuracy."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["相同邮箱出现在不同店铺", null, null, null], ["部分记录法定保留", null, null, null], ["恢复副本含已删数据", null, null, null]], "en": [["Same email in different stores", null, null, null], ["Specific records legally retained", null, null, null], ["Restore contains previously deleted data", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "平台响应要求不等于删除SLA或实测性能", "en": "Platform response requirements are not deletion SLAs or measured performance"},
+      "paragraphs": {"zh-CN": ["C=平台托管+inbox+盘点适配+受保护导出+处理商删除+保留审核+备份恢复+审计。", "未验证数字价目，请求量/时长未知；不归零、不画性能条。"], "en": ["C=platform/hosting+inbox+inventory/adapters+protected export+processor deletion+retention review+backup/restore+audit.", "No numeric prices verified; request volume/time unknown. Not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "证明真实履行和限定保留，不发未经证实的删除证明", "en": "Prove actual fulfillment and bounded retention, not unsupported deletion certificates"},
+      "paragraphs": {"zh-CN": ["核应用分发、真实scopes、协议及法律责任；原创合成，未独立复现。"], "en": ["Verify app distribution, actual scopes, agreements and legal ownership. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "店铺范围请求、持久义务、最小数据、处理商回执与诚实例外。", "en": "Store-scoped requests, durable obligations, minimized data, processor receipts and honest exceptions."},
+      "not_for": {"zh-CN": "跨店邮箱匹配、收妥当删除、仅删PII、把备份和模型副本排除盘点。", "en": "Cross-store email matching, receipt as deletion, PII-only cleanup or excluding backups and model-held copies."}
+    }
+  ]
+}
