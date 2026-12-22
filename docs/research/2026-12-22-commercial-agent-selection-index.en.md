@@ -1,0 +1,11 @@
+# Commercial agent application and architecture selection — 2026-12-22
+
+[中文](2026-12-22-commercial-agent-selection-index.md) · [Offline seven-card directory](../../reports/2026-12-22-commerce-selection/index.en.html)
+
+Only new independent topics count for this shift. Cases are `synthetic`; unknown commercial outcomes remain `not_measured`. Vendor capabilities, negotiated contracts, official list prices and synthetic budgets are distinguished. Search crawl dates are not launch dates.
+
+| Round | Independent topic | Visual summary |
+|---|---|---|
+| 1 | [Shopping referral fees: SPT invoices, Connect fees and fulfillment-approved commissions](../shopping-agent-referral-fee-invoice-vs-connect-commission-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/referral-fees/index.en.html) |
+
+**Current capability check:** official documentation describes SPT referral fees as private preview, with no automatic fee reversal on refunds and outside-resolution restrictions even at zero percent. Exact release date and daily popularity were not established.

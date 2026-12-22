@@ -1,0 +1,63 @@
+{
+  "title": {"zh-CN": "导购推荐费：付款、应计与回款分开", "en": "Shopping referral fees: separate payment, accrual and collection"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe SPT referral fees — private preview", "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens/referral-fees"},
+    {"label": "Stripe Connect application fees", "url": "https://docs.stripe.com/connect/marketplace/tasks/app-fees"},
+    {"label": "Stripe marketplace refunds", "url": "https://docs.stripe.com/connect/marketplace/tasks/refunds-disputes"},
+    {"label": "impact.com open-ended locking", "url": "https://help.impact.com/brand/what-would-you-like-to-learn-about/platform-features/actions-and-payouts/open-ended-locking-explained"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · SHOPPING AGENT REVENUE",
+      "headline": {"zh-CN": "买家退款不自动冲回SPT推荐费", "en": "A buyer refund does not reverse an SPT referral fee"},
+      "paragraphs": {"zh-CN": ["官方当前为private preview；独立月结账单，不是买家付款内直接抽佣。"], "en": ["Current official status: private preview. Separate monthly invoicing, not a deduction from buyer proceeds."]},
+      "columns": {"zh-CN": ["场景：导购获客与取消", "输入：合同/实际capture/承担企业", "输出：成交、费用、发票、回款分别核销"], "en": ["Case: referrals/cancellations", "Input: contract/captures/business payer", "Output: reconcile sales, fees, invoices and collection separately"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: ZERO PERCENT IS NOT OMITTED",
+      "headline": {"zh-CN": "带0%推荐条款的SPT仍不能转外部PSP", "en": "Zero-percent fee terms still prevent outside-Stripe resolution"},
+      "paragraphs": {"zh-CN": ["0%须明确一个账单对象；省略referral_fee_details才是没有条款。", "接收端可见费率，不可见账单Customer/Account；需另核承担主体。"], "en": ["Zero percent still requires a billing object. Omission, not zero, means no fee terms.", "Recipients see the rate, not the billing Customer/Account; independently verify the business payer."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三种机制分别解决推荐开票、平台抽佣与履约佣金", "en": "Three mechanisms solve referral invoices, platform fees and fulfillment commissions"},
+      "paragraphs": {"zh-CN": ["✕表示不成立的推论，不是运行中的模型失误。"], "en": ["✕ marks unsupported inference, not an observed model error."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["费率不符", "照常支付", "✕不成立", "重发正确条款"], ["退款", "推荐费自动归零", "✕不支持", "独立补偿"], ["履约后佣金", "无限期挂起", "✕非无限", "核locking条款"]], "en": [["Rate mismatch", "Proceed", "✕Unsupported", "Replace terms"], ["Refund", "Auto reverse fee", "✕Unsupported", "Separate remedy"], ["Fulfillment fee", "Hold forever", "✕Not unlimited", "Verify locking"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Seller profile不决定推荐费发票的付款企业", "en": "The seller profile does not determine the referral-invoice payer"},
+      "paragraphs": {"zh-CN": ["合同核验先于使用令牌；原买家金额不为企业补偿而改变。"], "en": ["Verify the business agreement before using the token; never alter buyer amounts to recover business costs."]},
+      "code": {"zh-CN": ["{ contract_version, issuer, seller_profile,\n  fee_payer_business, granted_rate,\n  currency, capture_ids, buyer_refund_ids,\n  referral_entries, invoice, collections }", "↓ 买家授权 + 企业合同双重核验\n逐capture应计 → 独立发票 → 实际收款\n买家退款 → 不自动冲回推荐费"], "en": ["{ contract_version, issuer, seller_profile,\n  fee_payer_business, granted_rate,\n  currency, capture_ids, buyer_refund_ids,\n  referral_entries, invoice, collections }", "↓ buyer authority + business agreement\nPer-capture accrual → invoice → collection\nBuyer refund → no automatic fee reversal"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "分别验0%/省略、部分capture与账单对象错配", "en": "Test zero/omitted terms, partial captures and payer mismatches separately"},
+      "paragraphs": {"zh-CN": ["计划验收，尚无真实令牌、capture或推荐费发票。"], "en": ["Planned acceptance cases; no real token, capture or referral invoice."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["条款/承担主体", null, null, null], ["退款/分次舍入", null, null, null]], "en": [["Terms/payer", null, null, null], ["Refund/per-capture rounding", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "付款成功时延不能替代月结推荐费回款周期", "en": "Payment latency cannot stand in for monthly referral-invoice collection"},
+      "paragraphs": {"zh-CN": ["无实测柱图。分别测报价、确认、capture、费用入账与月结回款。", "合成100.00×5%=5.00；退40.00不自动退佣，非官方报价。"], "en": ["No fabricated bars. Measure quote, confirmation, capture, fee posting and invoice collection separately.", "Synthetic 100.00 × 5% = 5.00; a 40.00 refund does not auto-claw back commission. Not list pricing."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "合同、承担主体与补偿运营获批后再接预览", "en": "Approve contract, payer and reimbursement operations before adopting the preview"},
+      "paragraphs": {"zh-CN": ["原创合成架构；无生产交易，非模型benchmark，无厂商背书。"], "en": ["Original synthetic architecture; no production transactions, model benchmark or vendor endorsement."]},
+      "good_fit": {"zh-CN": "已获准入、能独立开票回款、接受预览退款语义的企业。", "en": "Approved participants with separate invoice reconciliation and acceptable preview semantics."},
+      "not_for": {"zh-CN": "把0%当无条款、买家付款当推荐费已收、退款必自动退佣。", "en": "Zero as omission, buyer success as collected fees, or assumed automatic commission clawback."}
+    }
+  ]
+}

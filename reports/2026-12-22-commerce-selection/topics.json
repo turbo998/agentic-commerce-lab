@@ -1,0 +1,8 @@
+[
+  {
+    "round": 1, "key": "referral-fees", "category": "payments",
+    "headline": {"zh-CN": "买家退款不自动冲回SPT推荐费", "en": "A buyer refund does not reverse an SPT referral fee"},
+    "summary": {"zh-CN": "区分企业推荐合同、Connect平台抽佣与履约后佣金；当前私有预览，不是GA或生产实测。", "en": "Separate business referral contracts, Connect fees and fulfillment-approved commissions. Private preview, not GA or production measurement."},
+    "faq": {"zh-CN": "docs/shopping-agent-referral-fee-invoice-vs-connect-commission-selection-faq.md", "en": "docs/shopping-agent-referral-fee-invoice-vs-connect-commission-selection-faq.en.md"}
+  }
+]

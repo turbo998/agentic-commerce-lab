@@ -7,7 +7,9 @@
 
 ---
 
-**2026-12-21 当班新专题**：[双语商业选型 FAQ](docs/research/2026-12-21-commercial-agent-selection-index.md) · [本班 H5 目录](reports/2026-12-21-commerce-selection/index.html)。每轮附原生交互场景与明确的未测量口径；有适用且已核实的官方产品图标时才展示，不绘制替身；旧班成果单列。
+**2026-12-22 当班新专题**：[双语商业选型 FAQ](docs/research/2026-12-22-commercial-agent-selection-index.md) · [离线七卡目录](reports/2026-12-22-commerce-selection/index.html)。只计新独立商业应用专题；官方能力、协商合同与合成算例分开，商业结果未测不补零。
+
+**2026-12-21 历史专题**：[双语商业选型 FAQ](docs/research/2026-12-21-commercial-agent-selection-index.md) · [历史 H5 目录](reports/2026-12-21-commerce-selection/index.html)。每轮附原生交互场景与明确的未测量口径；有适用且已核实的官方产品图标时才展示，不绘制替身；旧班成果单列。
 
 **2026-12-20 历史专题**：[商业智能体双语选型 FAQ](docs/research/2026-12-20-commercial-agent-selection-index.md) · [商业选型 H5 工作台](reports/2026-12-20-commerce-selection/index.html)。此系列显式区分官方文档、合成架构案例与 `not_measured` 商业结果。
 

@@ -1,0 +1,11 @@
+# 2026-12-22 商业 Agent 应用与架构选型
+
+[English](2026-12-22-commercial-agent-selection-index.en.md) · [离线七卡目录](../../reports/2026-12-22-commerce-selection/index.html)
+
+本班仅计新独立专题；全部案例为 `synthetic`，未测商业结果保持 `not_measured`。官方产品能力、协商合同、官方价目与合成预算分别标注。不会把搜索索引日期当产品首发日。
+
+| 轮次 | 独立专题 | 视觉摘要 |
+|---|---|---|
+| 1 | [导购推荐费：SPT独立开票、Connect抽佣与履约后佣金](../shopping-agent-referral-fee-invoice-vs-connect-commission-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/referral-fees/index.html) |
+
+**当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。

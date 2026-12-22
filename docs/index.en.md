@@ -4,7 +4,7 @@
 
 > The base catalog contains **`800` bilingual AI Solution Architect Decision Guides (FAQs)**, **`21` Deterministic Architecture Blueprints**, and **Research Deep Dives**, organized across six core architectural pillars. New nightly research is indexed separately from historical counts.
 
-**Latest commercial selection research**: [Night-of-2026-12-21 bilingual FAQs](research/2026-12-21-commercial-agent-selection-index.en.md) · [Current H5 catalog](../reports/2026-12-21-commerce-selection/index.en.html). [Previous30 rounds](research/2026-12-20-commercial-agent-selection-index.en.md) remain historical, not double-counted. Unknown commercial outcomes stay `not_measured`.
+**Latest commercial selection research**: [Night-of-2026-12-22 bilingual FAQs](research/2026-12-22-commercial-agent-selection-index.en.md) · [Current offline seven-card directory](../reports/2026-12-22-commerce-selection/index.en.html). [December21 topics](research/2026-12-21-commercial-agent-selection-index.en.md) and [December20's30 rounds](research/2026-12-20-commercial-agent-selection-index.en.md) remain historical, not double-counted. Unknown commercial outcomes stay `not_measured`.
 
 ## Quick Navigation
 
