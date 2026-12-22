@@ -179,4 +179,11 @@
     "summary": {"zh-CN": "Stripe payment-plan公开预览资格、稳定分期ID/FIFO重分配、InvoicePayment实际额及独立提醒设置。", "en": "Stripe payment-plan public-preview eligibility, stable installment IDs/FIFO reallocation, actual InvoicePayment amounts and separate reminder configuration."},
     "faq": {"zh-CN": "docs/saas-invoice-payment-plan-installment-allocation-collection-selection-faq.md", "en": "docs/saas-invoice-payment-plan-installment-allocation-collection-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 31, "key": "marketplace-change-operations", "category": "saas",
+    "headline": {"zh-CN": "Marketplace变更operation、Subscribed与实际权益分别闭环", "en": "Reconcile Marketplace change operations, Subscribed and actual entitlements separately"},
+    "summary": {"zh-CN": "v2准确批准、可选套餐、套餐/席位分步、十秒自动接受窗口与CSP/转移限制；不是激活研究重命名。", "en": "v2 exact approvals, eligible plans, separate plan/seat operations, ten-second auto-acceptance window and CSP/transfer restrictions; distinct from activation."},
+    "faq": {"zh-CN": "docs/saas-marketplace-plan-quantity-operation-entitlement-selection-faq.md", "en": "docs/saas-marketplace-plan-quantity-operation-entitlement-selection-faq.en.md"}
+  }
 ]
