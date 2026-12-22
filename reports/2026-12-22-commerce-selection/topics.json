@@ -76,5 +76,11 @@
     "headline": {"zh-CN": "PayPal订单COMPLETED仍须核验capture与refund资源", "en": "PayPal order COMPLETED still requires capture and refund resource checks"},
     "summary": {"zh-CN": "官方OpenAPI的订单完成警告、批准/授权/请款/退款分层，幂等恢复及DECLINED/DENIED文档差异。", "en": "Official OpenAPI order-completion warning, approval/auth/capture/refund layers, idempotent recovery and disclosed DECLINED/DENIED documentation differences."},
     "faq": {"zh-CN": "docs/paypal-order-approved-capture-refund-state-selection-faq.md", "en": "docs/paypal-order-approved-capture-refund-state-selection-faq.en.md"}
+  },
+  {
+    "round": 14, "key": "contract-trigger-schedules", "category": "saas",
+    "headline": {"zh-CN": "合同日期、计费触发与计划终止不能互相代替", "en": "Contract dates, billing triggers and schedule termination are not interchangeable"},
+    "summary": {"zh-CN": "D365参考日期/首票限制、Zuora动作日期和Stripe release/cancel；未来变更按协议及证据映射。", "en": "D365 informational dates/invoice restrictions, Zuora action dates and Stripe release/cancel, mapped from approved agreements and evidence."},
+    "faq": {"zh-CN": "docs/saas-contract-amendment-trigger-dates-billing-schedules-selection-faq.md", "en": "docs/saas-contract-amendment-trigger-dates-billing-schedules-selection-faq.en.md"}
   }
 ]

@@ -1,0 +1,66 @@
+{
+  "title": {"zh-CN": "SaaS 合同变更与计费计划", "en": "SaaS amendments and billing schedules"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "D365 billing schedules; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/sb-billing-schedules"},
+    {"label": "D365 schedule termination; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/terminate-billing-schedule"},
+    {"label": "Zuora trigger dates; accessed 2026-12-23", "url": "https://docs.zuora.com/en-us/zuora-billing/subscriptions-and-orders/common-subscription-information/order-subscription-and-amendment-dates"},
+    {"label": "Zuora term-change tutorial; accessed 2026-12-23", "url": "https://docs.zuora.com/en/zuora-billing/subscriptions-and-orders/orders/order-actions-tutorials/updating-terms-and-conditions-of-subscriptions-by-order-creation"},
+    {"label": "Stripe schedules; accessed 2026-12-23", "url": "https://docs.stripe.com/billing/subscriptions/subscription-schedules"},
+    {"label": "Stripe release schedule; accessed 2026-12-23", "url": "https://docs.stripe.com/api/subscription_schedules/release"},
+    {"label": "Stripe cancel schedule; accessed 2026-12-23", "url": "https://docs.stripe.com/api/subscription_schedules/cancel"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · CONTRACT TO BILLING",
+      "headline": {"zh-CN": "合同参考日期不一定驱动计费", "en": "Contract reference dates do not necessarily drive billing"},
+      "paragraphs": {"zh-CN": ["D365合同日期仅参考；Zuora按动作/费用触发；Stripe按未来phase。官方正文已读，非租户执行。"], "en": ["D365 contract dates are informational; Zuora uses action/charge triggers; Stripe uses future phases. Official bodies read, no tenant execution."]},
+      "columns": {"zh-CN": ["场景：未来变更，验收未齐", "输入：协议版本、动作、日期来源", "路径：批准→映射→执行→重读"], "en": ["Case: future change, pending acceptance", "Input: agreement, action, date evidence", "Path: approve→map→apply→read back"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: FUTURE AMENDMENT",
+      "headline": {"zh-CN": "默认相等的日期不能证明独立验收", "en": "Defaulted equal dates do not prove independent acceptance"},
+      "paragraphs": {"zh-CN": ["Zuora未使用的触发日期可默认等于其他日期。按租户设置、action type与charge trigger解释。", "已签条款、已激活、已验收、开始计费和已付款分别取证。"], "en": ["Unused Zuora triggers can default to other dates. Interpret tenant settings, action type and charge trigger.", "Evidence signed terms, activation, acceptance, billing start and paid money separately."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三个相似操作有不同商业后果", "en": "Three similar-looking operations have different commercial effects"},
+      "paragraphs": {"zh-CN": ["✕是不成立推论，不是执行分数。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["D365合同日期", "已修改账期", "✕仅参考", "读计费明细"], ["Stripe release", "服务已取消", "✕保留订阅", "查关联状态"], ["终止with refund", "银行已到账", "✕需分证据", "贷项/现金核对"]], "en": [["D365 contract date", "Billing changed", "✕Informational", "Read details"], ["Stripe release", "Service cancelled", "✕Keeps subscription", "Inspect association"], ["Terminate with refund", "Bank received", "✕Separate evidence", "Credit/cash reconcile"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "动作专属日期和协议版本共同约束执行", "en": "Action-specific dates and agreement versions jointly constrain execution"},
+      "paragraphs": {"zh-CN": ["以下为应用记录，不是跨厂商通用API。Stripe当前更新/未来转换proration分别审批。"], "en": ["Application record, not a universal vendor API. Approve current-update and future-transition proration separately."]},
+      "code": {"zh-CN": ["{ agreement_version, legal_entity,\n  operation_kind, action_specific_date,\n  date_source, timezone, provider_version,\n  subscription_ref, schedule_ref,\n  intended_state, invoice_credit_refs }", "↓ 批准证据→当前版本→厂商动作→重读\nrelease≠cancel；贷项≠现金\n历史应收和服务权限另走批准流程"], "en": ["{ agreement_version, legal_entity,\n  operation_kind, action_specific_date,\n  date_source, timezone, provider_version,\n  subscription_ref, schedule_ref,\n  intended_state, invoice_credit_refs }", "↓ evidence→current version→operation→read\nrelease≠cancel; credit≠cash\nExisting AR and access need separate approval"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "缺验收、并发变更和阶段覆盖需独立演练", "en": "Missing acceptance, competing changes and phase overwrite need separate exercises"},
+      "paragraphs": {"zh-CN": ["计划用例，未执行；D365 header/line措辞差异公开保留。"], "en": ["Planned, unexecuted cases; D365 header/line wording difference remains disclosed."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["默认日期但未验收", null, null, null], ["当前改动被未来phase覆盖", null, null, null], ["release/cancel与终票", null, null, null]], "en": [["Defaulted date without acceptance", null, null, null], ["Current edit overwritten next phase", null, null, null], ["Release/cancel and final invoice", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "合同日期和phase边界不是处理SLA", "en": "Contract dates and phase boundaries are not processing SLAs"},
+      "paragraphs": {"zh-CN": ["未测延迟或成功率，不画柱图。分别观察审批、计划生效、开票、收款和权限。", "C=许可+集成+协议映射+审核+单据调整+对账+例外；未知费不写零。"], "en": ["No measured latency/success bars. Observe approval, effective schedule, invoice, collection and access separately.", "C=licenses+integration+mapping+review+document adjustments+reconciliation+exceptions. Unknown fees are not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先确定法律与业务动作，再修改可执行计划", "en": "Identify the approved business action before editing its executable schedule"},
+      "paragraphs": {"zh-CN": ["官方资料不等于所有租户准入或法律意见；原创合成，未独立复现。"], "en": ["Official documentation is not all-tenant admission or legal advice; original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "证据化日期、动作映射、版本约束、完整未来条款和单据核对。", "en": "Evidence-backed dates, action mapping, version checks, complete future terms and document reconciliation."},
+      "not_for": {"zh-CN": "参考日期当执行、默认日期当验收、release当取消、贷项当到账。", "en": "Reference dates as execution, defaults as acceptance, release as cancellation or credits as bank receipt."}
+    }
+  ]
+}
