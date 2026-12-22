@@ -70,5 +70,11 @@
     "headline": {"zh-CN": "结账完成与现金收到都不单独授权B2B发货", "en": "Neither checkout completion nor received cash alone authorizes B2B fulfillment"},
     "summary": {"zh-CN": "Shopify/Stripe ACH异步状态、买家push现金分配、订单释放与迟到退回应收，官方资格和费用分列。", "en": "Shopify/Stripe ACH async states, push-payment allocation, fulfillment release and late-return receivables, with scoped eligibility and fees."},
     "faq": {"zh-CN": "docs/b2b-async-bank-payment-cash-application-fulfillment-selection-faq.md", "en": "docs/b2b-async-bank-payment-cash-application-fulfillment-selection-faq.en.md"}
+  },
+  {
+    "round": 13, "key": "paypal-resource-states", "category": "payments",
+    "headline": {"zh-CN": "PayPal订单COMPLETED仍须核验capture与refund资源", "en": "PayPal order COMPLETED still requires capture and refund resource checks"},
+    "summary": {"zh-CN": "官方OpenAPI的订单完成警告、批准/授权/请款/退款分层，幂等恢复及DECLINED/DENIED文档差异。", "en": "Official OpenAPI order-completion warning, approval/auth/capture/refund layers, idempotent recovery and disclosed DECLINED/DENIED documentation differences."},
+    "faq": {"zh-CN": "docs/paypal-order-approved-capture-refund-state-selection-faq.md", "en": "docs/paypal-order-approved-capture-refund-state-selection-faq.en.md"}
   }
 ]

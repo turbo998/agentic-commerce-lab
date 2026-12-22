@@ -18,6 +18,7 @@ Only new independent topics count for this shift. Cases are `synthetic`; unknown
 | 10 | [B2B order eligibility: quantity rules, pack units, line tiers and unit-dependent charges](../b2b-quantity-tier-pack-unit-charge-eligibility-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/quantity-pack-eligibility/index.en.html) |
 | 11 | [Cross-border refund accounting: buyer currency, settlement FX and platform remainder responsibility](../cross-border-refund-presentment-settlement-remainder-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/refund-fx-reconciliation/index.en.html) |
 | 12 | [Asynchronous B2B bank payments: cash application, order release and late-return receivables](../b2b-async-bank-payment-cash-application-fulfillment-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/async-bank-fulfillment/index.en.html) |
+| 13 | [PayPal resource states: buyer approval, order completion, capture, void and refund evidence](../paypal-order-approved-capture-refund-state-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/paypal-resource-states/index.en.html) |
 
 **Current capability check:** official documentation describes SPT referral fees as private preview, with no automatic fee reversal on refunds and outside-resolution restrictions even at zero percent. Exact release date and daily popularity were not established.
 

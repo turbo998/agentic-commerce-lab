@@ -1,0 +1,66 @@
+{
+  "title": {"zh-CN": "PayPal 批准、请款与退款资源", "en": "PayPal approval, capture and refund resources"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Orders OpenAPI info.version 2.36; accessed 2026-12-23", "url": "https://developer.paypal.com/api/orders/v2/schema.json"},
+    {"label": "Payments OpenAPI info.version 2.12; accessed 2026-12-23", "url": "https://developer.paypal.com/api/payments/v2/schema.json"},
+    {"label": "PayPal Checkout integration; accessed 2026-12-23", "url": "https://developer.paypal.com/checkout/integrate.md"},
+    {"label": "Authorization and honor period; accessed 2026-12-23", "url": "https://developer.paypal.com/payment-methods/auth-honor.md"},
+    {"label": "PayPal idempotency; accessed 2026-12-23", "url": "https://developer.paypal.com/api/rest/reference/idempotency.md"},
+    {"label": "PayPal webhook event names; accessed 2026-12-23", "url": "https://developer.paypal.com/api/rest/webhooks/event-names.md"},
+    {"label": "APM checkout webhooks; accessed 2026-12-23", "url": "https://developer.paypal.com/payment-methods/webhooks.md"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · PAYPAL RESOURCE CONTRACTS",
+      "headline": {"zh-CN": "Order COMPLETED 仍不足以证明已收款", "en": "Order COMPLETED still does not prove captured funds"},
+      "paragraphs": {"zh-CN": ["官方Orders schema明确要求履约前检查capture状态。访问时Orders 2.36 / Payments 2.12；合成研究，无交易。"], "en": ["Official Orders schema requires capture-state checks before fulfillment. Observed Orders 2.36 / Payments 2.12; synthetic study, no transactions."]},
+      "columns": {"zh-CN": ["场景：批准、延迟发货与取消", "输入：intent、资源ID、金额、状态、批准", "路径：读资源→单次动作→核对"], "en": ["Case: approval, delayed shipment, cancellation", "Input: intent, resource IDs, amount, state, approval", "Path: read resource→one operation→reconcile"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: APPROVED ORDER AND LATER CANCEL",
+      "headline": {"zh-CN": "买家同意、资金冻结、已收和返还是不同事实", "en": "Consent, held funds, captured funds and restitution are different facts"},
+      "paragraphs": {"zh-CN": ["APPROVED不是capture；capture COMPLETED是payee PayPal账户入款，不是银行payout。", "未capture走支持的void；已capture退款关联capture，再查Refund状态。"], "en": ["APPROVED is not capture; capture COMPLETED credits the payee's PayPal account, not their bank payout.", "Uncaptured funds use supported void paths; captured funds need capture-linked refunds and Refund-state checks."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三个成功标签都不能独立证明履约或到账", "en": "Three success labels cannot independently prove fulfillment or receipt"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["Order COMPLETED", "支付必成功", "✕schema警告", "读capture"], ["Capture PENDING", "可立即发货", "✕未credited", "保持hold"], ["Refund HTTP 201", "银行已收到", "✕响应非到账", "读Refund"]], "en": [["Order COMPLETED", "Payment succeeded", "✕Schema warns", "Read capture"], ["Capture PENDING", "Ship now", "✕Not credited", "Keep hold"], ["Refund HTTP 201", "Bank received", "✕Response≠receipt", "Read Refund"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Order、auth、capture、refund与请求身份分别保存", "en": "Keep order, auth, capture, refund and request identities separate"},
+      "paragraphs": {"zh-CN": ["幂等支持/保留按API；返回当前状态。重试原动作不换身份，应用唯一性不依赖无限保留。"], "en": ["Idempotency support/retention is API-specific; results show current status. Keep retry identity; business uniqueness cannot assume infinite retention."]},
+      "code": {"zh-CN": ["{ internal_order, paypal_order, intent,\n  authorization_ref, capture_ref, refund_ref,\n  operation_request_id, amount, currency,\n  current_resource_state, approval_ref,\n  fulfillment_ref, outstanding_obligation }", "↓ 批准→服务端校验→唯一动作→资源核对\n超时未知≠失败；void≠refund\nDECLINED/DENIED按实际API/方式验证"], "en": ["{ internal_order, paypal_order, intent,\n  authorization_ref, capture_ref, refund_ref,\n  operation_request_id, amount, currency,\n  current_resource_state, approval_ref,\n  fulfillment_ref, outstanding_obligation }", "↓ approval→server validation→operation→query\nUnknown timeout≠failure; void≠refund\nValidate DECLINED/DENIED by actual API/method"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "计划扰动资源状态、并发重试和退款事件", "en": "Plan resource-state, concurrent-retry and refund-event perturbations"},
+      "paragraphs": {"zh-CN": ["未发API请求、未计分；没有支付成功率或避免损失实测。"], "en": ["No API payment calls or scores; no measured success rate or prevented loss."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["Order完成但capture非成功", null, null, null], ["超时/同ID并发重试", null, null, null], ["部分退/待定/拼写差异", null, null, null]], "en": [["Order complete, capture not successful", null, null, null], ["Timeout/concurrent same-ID retry", null, null, null], ["Partial/pending refund / event spelling", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "授权期限和幂等保留期不是支付响应SLA", "en": "Authorization and idempotency periods are not payment-response SLAs"},
+      "paragraphs": {"zh-CN": ["批准、capture、履约、refund完成和客户可见分测；未测不画柱图。", "C=真实合同动作费+集成+查询/事件+审核+对账+例外；未知费不写零。"], "en": ["Time approval, capture, fulfillment, refund completion and customer visibility separately. Unmeasured: no bars.", "C=actual contracted operations+integration+queries/events+review+reconciliation+exceptions. Unknown fees are not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "用资源证据批准动作，不用订单级成功布尔值", "en": "Authorize actions from resource evidence, not an order-level success boolean"},
+      "paragraphs": {"zh-CN": ["官方schema/markdown已读；非所有账户准入或法律保证。原创合成，未独立复现。"], "en": ["Official schema/markdown read; not all-account admission or legal guarantees. Original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "资源ID映射、当前金额/状态、稳定重试、幂等履约和未结退款义务。", "en": "Resource mappings, current amounts/states, stable retries, idempotent fulfillment and unresolved refund obligations."},
+      "not_for": {"zh-CN": "批准当收款、Order完成就发货、退款创建当到账、超时换ID重复操作。", "en": "Approval as funds, ship-on-order-complete, refund-created as receipt or new-ID retries after unknown timeouts."}
+    }
+  ]
+}

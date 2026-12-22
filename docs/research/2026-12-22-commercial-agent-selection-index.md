@@ -18,6 +18,7 @@
 | 10 | [B2B下单资格：数量规则、包装单位、行阶梯与单位附加费](../b2b-quantity-tier-pack-unit-charge-eligibility-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/quantity-pack-eligibility/index.html) |
 | 11 | [跨境退款会计：买家币种、结算汇损与平台余差责任](../cross-border-refund-presentment-settlement-remainder-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/refund-fx-reconciliation/index.html) |
 | 12 | [异步B2B银行支付：款项分配、订单释放与迟到退回应收](../b2b-async-bank-payment-cash-application-fulfillment-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/async-bank-fulfillment/index.html) |
+| 13 | [PayPal资源状态：买家批准、订单完成、capture、void与退款证据](../paypal-order-approved-capture-refund-state-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/paypal-resource-states/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 
