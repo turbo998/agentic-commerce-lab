@@ -1,0 +1,66 @@
+{
+  "title": {"zh-CN": "RFQ评估成本、有效期与授标权限", "en": "RFQ evaluated cost, validity and authority"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "D365 RFQs; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/request-quotations"},
+    {"label": "D365 compare and award; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/enter-compare-rfq-bids-award-contracts"},
+    {"label": "D365 PO approval/confirmation; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation"},
+    {"label": "Oracle 26D negotiation lines; accessed 2026-12-23", "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/negotiation-lines.html"},
+    {"label": "Oracle 26D cost factors; accessed 2026-12-23", "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/cost-factors-and-cost-factor-lists.html"},
+    {"label": "Oracle 26D negotiation controls; accessed 2026-12-23", "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/negotiation-controls.html"},
+    {"label": "Oracle 26D supplier negotiations; accessed 2026-12-23", "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/oracle-supplier-negotiations.html"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · RFQ COST AND VALIDITY",
+      "headline": {"zh-CN": "评估排名不等于供应商应收价或有效承诺", "en": "Evaluated rank is not supplier payable or a valid commitment"},
+      "paragraphs": {"zh-CN": ["D365输出由采购类型决定；Oracle内部factor影响评估，不是供应商发票。合成研究，无RFQ操作。"], "en": ["D365 output depends on purchase type; Oracle internal factors affect evaluation, not supplier invoices. Synthetic study, no RFQ operations."]},
+      "columns": {"zh-CN": ["场景：包装/办公耗材报价", "输入：范围、费用、有效期和权限", "路径：归一→核证→批准准确单据"], "en": ["Case: packaging/office-supply quotes", "Input: scope, costs, validity, authority", "Path: normalize→verify→approve document"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: STALE LOW-PRICE OFFER",
+      "headline": {"zh-CN": "报价数量不同或费用未知时不能直接排最低价", "en": "Different offered quantity or unknown charges prevent a complete lowest-cost claim"},
+      "paragraphs": {"zh-CN": ["D365报价数量可不同于RFQ；附加费、交付日期与原单位需显式归一。未知不是零。", "原报价、可比经济成本、内部评估调整分三层；不声称实际节省。"], "en": ["D365 offered quantity can differ from RFQ; normalize charges, delivery and units explicitly. Unknown is not zero.", "Keep raw quote, comparable economic cost and internal evaluation adjustments separate; no realized savings claimed."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三个工作流标签都不提供通用采购授权", "en": "Three workflow labels do not grant universal purchasing authority"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["Oracle award date", "系统强制有效期", "✕仅参考", "读供应商条款"], ["D365接受报价", "必有PO", "✕按purchase type", "读实际输出"], ["PO Approved", "必有人工批准", "✕可自动", "查政策证据"]], "en": [["Oracle award date", "Enforced validity", "✕Informational", "Read offer terms"], ["D365 accept", "Always a PO", "✕By purchase type", "Read output"], ["PO Approved", "Human approved", "✕Can be automatic", "Read policy evidence"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "报价证据、成本假设和承诺身份各自版本化", "en": "Version offer evidence, cost assumptions and commitment identity separately"},
+      "paragraphs": {"zh-CN": ["建议应用字段非通用API；RFQ截止、award和supplier有效期不互换。"], "en": ["Proposed application fields, not a universal API; RFQ deadline, award date and supplier validity are distinct."]},
+      "code": {"zh-CN": ["{ supplier_offer_version, lines, quantity,\n  unit, destination, quoted_currency,\n  included_quoted_estimated_unknown_costs,\n  evaluation_fx, internal_adjustments,\n  validity_evidence, approval, output_type }", "↓ 原报价→完整性→有效期→预算权限→授标\n未知响应先读生成单据，不重复承诺\nPro-forma报告不替代confirmation journal"], "en": ["{ supplier_offer_version, lines, quantity,\n  unit, destination, quoted_currency,\n  included_quoted_estimated_unknown_costs,\n  evaluation_fx, internal_adjustments,\n  validity_evidence, approval, output_type }", "↓ offer→complete→valid→authorized→award\nUnknown response: inspect generated documents\nPro-forma report is not confirmation journal"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "费用缺口、报价过期和不同输出分别演练", "en": "Exercise cost gaps, expired offers and alternative outputs separately"},
+      "paragraphs": {"zh-CN": ["用例仅规划，未执行；没有节省、授标质量或采购时长实测。"], "en": ["Planned, unexecuted; no measured savings, award quality or procurement duration."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["运费未知或已包含", null, null, null], ["award时供应商报价过期", null, null, null], ["接受后输出协议非PO", null, null, null]], "en": [["Freight unknown or already included", null, null, null], ["Supplier validity expires before award", null, null, null], ["Acceptance yields agreement, not PO", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "报价有效期不是采购API或交付SLA", "en": "Quote validity is not a procurement API or delivery SLA"},
+      "paragraphs": {"zh-CN": ["分别观察澄清、审批、授标、单据生成和供应商确认；本轮未测不画图。", "C=平台+集成+归一+FX/条款证据+审核+重确认+对账+例外；未知非零。"], "en": ["Observe clarification, approval, award, document generation and supplier confirmation separately; unmeasured, no bars.", "C=platform+integration+normalization+FX/terms evidence+review+reconfirmation+reconciliation+exceptions. Unknown is not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "按完整成本和当前条款授权，不用低单价替代证据", "en": "Authorize from complete costs and current terms, not low unit price alone"},
+      "paragraphs": {"zh-CN": ["Oracle 26D不保证租户rollout；D365按配置。原创合成，未独立复现，非法律意见。"], "en": ["Oracle 26D does not guarantee tenant rollout; D365 is configuration-dependent. Original synthetic study, not independently reproduced or legal advice."]},
+      "good_fit": {"zh-CN": "原报价可追溯、费用分类、有效期来源、预算及准确输出单据。", "en": "Traceable offers, classified costs, sourced validity, budget and exact output documents."},
+      "not_for": {"zh-CN": "未知费当零、内部factor当发票、award date当保价、自动Approved当人工同意。", "en": "Unknown cost as zero, internal factor as invoice, award date as price guarantee or auto-Approved as human consent."}
+    }
+  ]
+}

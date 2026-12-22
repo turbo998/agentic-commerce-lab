@@ -106,5 +106,11 @@
     "headline": {"zh-CN": "促销预算恢复、客户退款和出资结算分三本账", "en": "Promotion budget restoration, customer refunds and funding settlement need separate ledgers"},
     "summary": {"zh-CN": "Talon.One当前规则重算/保留创建券，Voucherify回滚政策与Shopify原分摊；不虚构原生出资责任。", "en": "Talon.One current-rule reevaluation/retained coupons, Voucherify rollback policy and Shopify original allocations, without inventing native sponsor liability."},
     "faq": {"zh-CN": "docs/retail-promotion-funding-return-allocation-redemption-rollback-selection-faq.md", "en": "docs/retail-promotion-funding-return-allocation-redemption-rollback-selection-faq.en.md"}
+  },
+  {
+    "round": 19, "key": "rfq-evaluated-validity", "category": "enterprise",
+    "headline": {"zh-CN": "RFQ评估成本、供应商有效期和采购承诺分别取证", "en": "RFQ evaluated cost, supplier validity and purchasing commitment need separate evidence"},
+    "summary": {"zh-CN": "D365数量/输出/自动批准与Oracle26D内外部factor、仅参考award date；未知成本不归零。", "en": "D365 quantities/output/automatic approval and Oracle 26D external/internal factors and informational award dates; unknown costs never become zero."},
+    "faq": {"zh-CN": "docs/b2b-rfq-evaluated-cost-quote-validity-award-authority-selection-faq.md", "en": "docs/b2b-rfq-evaluated-cost-quote-validity-award-authority-selection-faq.en.md"}
   }
 ]
