@@ -1,0 +1,64 @@
+{
+  "title": {"zh-CN": "商家Payout批次与银行对账", "en": "Merchant payout batches and bank reconciliation"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe payout reconciliation; accessed 2026-12-23", "url": "https://docs.stripe.com/payouts/reconciliation"},
+    {"label": "Stripe payout report; accessed 2026-12-23", "url": "https://docs.stripe.com/reports/payout-reconciliation"},
+    {"label": "Stripe balance report; accessed 2026-12-23", "url": "https://docs.stripe.com/reports/balance"},
+    {"label": "Stripe Payout object; accessed 2026-12-23", "url": "https://docs.stripe.com/api/payouts/object"},
+    {"label": "Stripe Balance Transaction object; accessed 2026-12-23", "url": "https://docs.stripe.com/api/balance_transactions/object"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · MERCHANT PAYOUT RECONCILIATION",
+      "headline": {"zh-CN": "Payout报表按余额影响时间，不按银行到达日归组", "en": "Payout reports group by balance-effect time, not bank arrival"},
+      "paragraphs": {"zh-CN": ["Standard automatic可有原生组成；manual/instant不同。合成商家资金研究，无账户、报表或支付操作。"], "en": ["Standard automatic payouts can have native constituents; manual/instant routes differ. Synthetic treasury study, no account/report/payment operations."]},
+      "columns": {"zh-CN": ["场景：月末存款不同于checkout收据", "输入：路径、账户、窗口与真实账本", "输出：批次/余额/银行三层证据"], "en": ["Case: month-end deposit differs from receipts", "Input: route, account, window, actual ledgers", "Output: batch/balance/bank evidence separately"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: CROSS-PERIOD SETTLEMENT",
+      "headline": {"zh-CN": "Payout自身available_on不同于组成行和预期arrival", "en": "The payout's own available_on differs from row availability and expected arrival"},
+      "paragraphs": {"zh-CN": ["Reporting API用payout balance transaction的时间纳入左闭右开窗口。", "Timezone只格式化，不改API边界；按automatic_payout_id匹配，不按日期猜。"], "en": ["Reporting API uses the payout balance transaction timestamp in a start-inclusive/end-exclusive window.", "Timezone formats output, not API boundaries. Match automatic_payout_id, not guessed dates."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "组成已知、paid和报表就绪都不等同银行入账", "en": "Known constituents, paid status and report readiness are not identical to bank receipt"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["reconciliation completed", "银行已收", "✕可列组成", "查银行"], ["manual/instant", "同样原生批次", "✕调用方对账", "查余额历史"], ["paid", "永不失败", "✕可能后失败", "监测冲回"]], "en": [["Reconciliation completed", "Bank received", "✕Can list constituents", "Read bank evidence"], ["Manual/instant", "Same native batch", "✕Caller reconciles", "Read balance history"], ["Paid", "Cannot later fail", "✕May later fail", "Monitor return"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "API最小单位与报表主单位必须确定性归一", "en": "Normalize API minor units and report major units deterministically"},
+      "paragraphs": {"zh-CN": ["API net=amount-fee；已net不再扣费。按账户、balance、币种和报表版本保留来源。"], "en": ["API net=amount-fee; do not subtract fees twice. Preserve account, balance, currency, report version and provenance."]},
+      "code": {"zh-CN": ["{ account, balance_type, payout, method,\n  automatic, reconciliation_status,\n  payout_balance_transaction, report_version,\n  interval_start, interval_end, row_source,\n  normalized_units, bank_match, failure_return }", "↓ 路径资格→完整分页/实际余额历史\n准确窗口及单位→原生或标明内部归属\n独立银行证据→对账/异常；不再出款补报表"], "en": ["{ account, balance_type, payout, method,\n  automatic, reconciliation_status,\n  payout_balance_transaction, report_version,\n  interval_start, interval_end, row_source,\n  normalized_units, bank_match, failure_return }", "↓ Route eligibility→all pages/actual balance history\nExact windows/units→native or labelled internal allocation\nIndependent bank evidence→match/exception; no repair payout"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "跨月、报表滞后和paid转failed分别规划", "en": "Plan cross-month windows, report lag and paid-to-failed changes separately"},
+      "paragraphs": {"zh-CN": ["规划用例未执行；没有对账成功率、关账节省或延迟实测。"], "en": ["Planned cases unexecuted; no measured reconciliation success, close savings or latency."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["余额影响与银行跨月", null, null, null], ["银行先到报表未就绪", null, null, null], ["Paid后失败并返余额", null, null, null]], "en": [["Balance effect and bank in different months", null, null, null], ["Bank receipt before report readiness", null, null, null], ["Paid later fails and returns balance", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "报表处理时钟不是资金SLA，更不是模型性能", "en": "Report processing time is not a funds SLA or model performance"},
+      "paragraphs": {"zh-CN": ["C=平台银行条款+报表API存储+单位币种归一+订单银行匹配+审核+例外。", "未验证数字价目，量/耗时未知；不归零、不画性能条。"], "en": ["C=platform/bank terms+report API/storage+unit/currency normalization+order/bank match+review+exceptions.", "No numeric prices verified; volume/time unknown. Not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先选真实结算路径，再把处理商与银行账对上", "en": "Identify the actual settlement route before matching processor and bank ledgers"},
+      "paragraphs": {"zh-CN": ["核账户权限、路径及报告版本；原创合成，未独立复现。"], "en": ["Verify account permissions, route and report version. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "原生资格、分页source、准确窗口单位、独立银行证据和失败返还监控。", "en": "Native eligibility, paginated sources, exact windows/units, independent bank evidence and failure-return monitoring."},
+      "not_for": {"zh-CN": "到账日筛销售当批次、手工payout臆造原生归属、报表空就再出款。", "en": "Arrival-day sales as batches, invented native manual-payout membership or another payout because a report is empty."}
+    }
+  ]
+}

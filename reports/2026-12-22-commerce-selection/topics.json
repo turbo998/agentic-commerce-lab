@@ -154,5 +154,11 @@
     "headline": {"zh-CN": "SaaS混合账期可分发票，但取消与催收共享订阅范围", "en": "SaaS mixed intervals can split invoices while cancellation and recovery remain shared"},
     "summary": {"zh-CN": "Stripe flexible逐item期间、共享失败域、取消日期/portal路径和单向迁移；不假设Checkout创建受支持。", "en": "Stripe flexible item periods, shared failure domain, cancellation/portal paths and one-way migration, without assuming Checkout support."},
     "faq": {"zh-CN": "docs/saas-mixed-interval-item-period-invoice-failure-domain-selection-faq.md", "en": "docs/saas-mixed-interval-item-period-invoice-failure-domain-selection-faq.en.md"}
+  },
+  {
+    "round": 27, "key": "payout-batch-reconciliation", "category": "payments",
+    "headline": {"zh-CN": "商家payout批次、报表纳入时钟与真实银行入账分别核对", "en": "Reconcile merchant payout batches, report inclusion clocks and actual bank receipt separately"},
+    "summary": {"zh-CN": "Stripe standard automatic归属、manual/instant边界、payout自身available_on、主/最小单位及paid后失败。", "en": "Stripe standard automatic membership, manual/instant boundaries, payout-owned available_on, major/minor units and later paid-to-failed changes."},
+    "faq": {"zh-CN": "docs/merchant-payout-batch-report-window-bank-reconciliation-selection-faq.md", "en": "docs/merchant-payout-batch-report-window-bank-reconciliation-selection-faq.en.md"}
   }
 ]
