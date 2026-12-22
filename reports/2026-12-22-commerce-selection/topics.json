@@ -242,4 +242,11 @@
     "summary": {"zh-CN": "D365商业header/交付行身份、数量守恒、copy-gross与quantity allocation及真实收货开票；排程不等于履行。", "en": "D365 commercial-header/delivery identities, quantity conservation, copy-gross versus quantity allocation and actual receipt/invoice evidence; scheduling is not fulfillment."},
     "faq": {"zh-CN": "docs/b2b-po-delivery-schedule-commercial-line-charge-allocation-selection-faq.md", "en": "docs/b2b-po-delivery-schedule-commercial-line-charge-allocation-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 40, "key": "order-cancel-sideeffects", "category": "commerce",
+    "headline": {"zh-CN": "取消job、停用地点库存及授权退款副作用分别闭环", "en": "Reconcile cancellation jobs, inactive-location stock and authorization/refund side effects separately"},
+    "summary": {"zh-CN": "Shopify2026-10异步status/errors、已付/未付restock分支、授权自动void、write-off及Admin/API差异。", "en": "Shopify 2026-10 async status/errors, paid/unpaid restock branches, automatic authorization void, write-offs and Admin/API differences."},
+    "faq": {"zh-CN": "docs/retail-order-cancel-job-restock-financial-sideeffects-selection-faq.md", "en": "docs/retail-order-cancel-job-restock-financial-sideeffects-selection-faq.en.md"}
+  }
 ]
