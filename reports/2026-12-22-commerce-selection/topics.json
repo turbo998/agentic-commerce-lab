@@ -221,4 +221,11 @@
     "summary": {"zh-CN": "Stripe限定订阅Public preview、整列表custom_fields、credit-note禁限、latest链与原票付款竞态；不造重复应收。", "en": "Stripe scoped subscription Public preview, whole-list custom_fields, credit-note restrictions, latest chains and original-payment races, without duplicate debt."},
     "faq": {"zh-CN": "docs/saas-finalized-invoice-revision-chain-collection-race-selection-faq.md", "en": "docs/saas-finalized-invoice-revision-chain-collection-race-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 37, "key": "sepa-core-servicing", "category": "payments",
+    "headline": {"zh-CN": "企业用SDD Core不变B2B scheme，商家退款不阻银行credit", "en": "Business use does not turn SDD Core into B2B, and merchant refunds do not stop bank credits"},
+    "summary": {"zh-CN": "Stripe Core-only、EPC方案差别、mandate可用状态、独立退款争议及无卡式证据申诉；不保证跨银行互斥。", "en": "Stripe Core-only support, EPC scheme distinctions, usable mandates, separate refund/dispute credits and no card-style appeal, without cross-bank exclusion guarantees."},
+    "faq": {"zh-CN": "docs/sepa-core-business-payer-mandate-refund-dispute-selection-faq.md", "en": "docs/sepa-core-business-payer-mandate-refund-dispute-selection-faq.en.md"}
+  }
 ]
