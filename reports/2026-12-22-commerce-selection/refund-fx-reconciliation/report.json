@@ -1,0 +1,67 @@
+{
+  "title": {"zh-CN": "退款币种、结算影响与平台余差", "en": "Refund currencies, settlement effects and platform remainders"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify local-currency refunds; accessed 2026-12-23", "url": "https://help.shopify.com/en/manual/international/pricing/refunds.md"},
+    {"label": "Shopify local-currency fees; accessed 2026-12-23", "url": "https://help.shopify.com/en/manual/international/pricing/fees.md"},
+    {"label": "Stripe currency roles; accessed 2026-12-23", "url": "https://docs.stripe.com/currencies"},
+    {"label": "Stripe Adaptive Pricing hosted variant; accessed 2026-12-23", "url": "https://docs.stripe.com/payments/currencies/localize-prices/adaptive-pricing.md?payment-ui=stripe-hosted"},
+    {"label": "Stripe accounting FX examples; accessed 2026-12-23", "url": "https://docs.stripe.com/revenue-recognition/examples/currency"},
+    {"label": "Adyen platform conversion pilot; accessed 2026-12-23", "url": "https://docs.adyen.com/platforms/online-payments/currency-conversion/refunds.md"},
+    {"label": "Adyen platform remainder; accessed 2026-12-23", "url": "https://docs.adyen.com/platforms/online-payments/currency-conversion/refunds/your-platform"},
+    {"label": "Adyen balance accounting report; accessed 2026-12-23", "url": "https://docs.adyen.com/platforms/reports-and-fees/balance-platform-accounting-report"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · CROSS-BORDER REFUND ACCOUNTING",
+      "headline": {"zh-CN": "相同买家退款不保证相同商户结算扣款", "en": "The same buyer refund does not guarantee the same merchant settlement debit"},
+      "paragraphs": {"zh-CN": ["按具体产品核验换汇；Adyen所引功能为pilot。合成零售案例，无退款操作。"], "en": ["Verify the exact conversion product; the cited Adyen feature is a pilot. Synthetic retail case; no refunds executed."]},
+      "columns": {"zh-CN": ["场景：买家金额相同，财务扣款不同", "输入：原产品、币种角色、费用、责任", "路径：批准→原方退款→分账核对"], "en": ["Case: same buyer amount, different finance debit", "Input: product, currency roles, fees, liability", "Path: approve→original owner→separate ledgers"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: REFUND AFTER SETTLEMENT",
+      "headline": {"zh-CN": "现汇与原率退款都是产品限定，不是通用规则", "en": "Current-rate and original-rate refunds are product rules, not universal defaults"},
+      "paragraphs": {"zh-CN": ["Shopify需要时按当前汇率；合格Adaptive Pricing按原交易率退买家币种。", "Adyen平台试点余差可记平台或user；技术默认不是卖家承担损失的授权。"], "en": ["Shopify converts at current rates when needed; eligible Adaptive Pricing refunds use the original rate for buyer currency.", "Adyen's platform pilot allocates a remainder to platform or user. A default is not authority to charge a seller."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "退款金额、汇损和会计入账不能用同一成功标志", "en": "Refund amount, FX impact and booked accounting need separate evidence"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["买家同额", "商户无汇损", "✕不成立", "核结算账"], ["Adaptive规则", "全部Stripe同率", "✕不可外推", "查具体产品"], ["退款Transfer Id", "关联原capture", "✕新流程", "保留引用"]], "en": [["Same buyer amount", "No merchant FX loss", "✕Unsupported", "Reconcile settlement"], ["Adaptive rule", "All Stripe same rate", "✕Not universal", "Identify product"], ["Refund Transfer Id", "Joins capture", "✕New flow", "Keep references"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "买家义务、商户结算、平台余差分账", "en": "Separate buyer obligation, merchant settlement and platform remainder"},
+      "paragraphs": {"zh-CN": ["发卡行费用不受商户提供方控制；不承诺客户账户币种完全相同。"], "en": ["Issuer fees are outside merchant-provider control; do not promise identical customer-account-currency results."]},
+      "code": {"zh-CN": ["{ payment_owner, conversion_product,\n  presentment_amount_currency,\n  integration_amount_currency,\n  settlement_amount_currency,\n  approved_refund, fee_basis, remainder_owner,\n  refund_ref, transfer_ref, booked_transaction_ref }", "↓ 原交易→产品规则→批准→单路退款\n当前状态 / 已入账余额 / 银行可见分开\n净原收入已含费用，不重复加原费"], "en": ["{ payment_owner, conversion_product,\n  presentment_amount_currency,\n  integration_amount_currency,\n  settlement_amount_currency,\n  approved_refund, fee_basis, remainder_owner,\n  refund_ref, transfer_ref, booked_transaction_ref }", "↓ original→product rule→approval→one refund\nSeparate status / booked balance / bank visibility\nNet original receipts already reflect original fees"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "计划覆盖部分退款、汇变与余差责任变化", "en": "Plan partial refunds, rate changes and changed remainder ownership"},
+      "paragraphs": {"zh-CN": ["未发请求、未计分；没有汇损减少或到账率实测。"], "en": ["No requests or scores; no measured FX-loss reduction or receipt rate."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["部分退款/汇率变化", null, null, null], ["集成币≠结算币", null, null, null], ["平台/user余差及缺关联", null, null, null]], "en": [["Partial refund / rate change", null, null, null], ["Integration≠settlement currency", null, null, null], ["Platform/user remainder / missing correlation", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "退款响应、余额入账和客户可见必须分时钟", "en": "Refund response, booked balance and customer visibility need separate clocks"},
+      "paragraphs": {"zh-CN": ["未测，不画时延柱图；每日会计报告不是客户到账SLA。", "官方价目与合成用量分列；汇率含markup时不重计，原净收入中的费用不重复加。"], "en": ["Unmeasured: no latency bars. A daily accounting report is not a customer-receipt SLA.", "Separate official list terms from synthetic usage; do not count embedded markup or fees in net receipts twice."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先确定产品规则和承担方，再解释退款经济性", "en": "Establish product rules and liability before explaining refund economics"},
+      "paragraphs": {"zh-CN": ["官方一手证据，不是通用GA/费率/法律认证。原创合成，未独立复现。"], "en": ["Official primary evidence, not universal GA, fees or legal certification. Original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "币种角色清楚、原支付路由、批准余差承担、报表与事件核对。", "en": "Explicit currency roles, original payment route, approved remainder ownership, report/event reconciliation."},
+      "not_for": {"zh-CN": "原率锁泛化、现汇泛化、少退保利润、默认分摊当授权或假设FX零损。", "en": "Universal rate-lock/spot assumptions, reduced restitution for margin, default allocation as authority or guaranteed zero FX loss."}
+    }
+  ]
+}

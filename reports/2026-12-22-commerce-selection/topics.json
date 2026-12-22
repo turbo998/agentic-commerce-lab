@@ -58,5 +58,11 @@
     "headline": {"zh-CN": "低单价不证明可订数量、包装和完整费用正确", "en": "A lower unit price does not prove valid quantity, packs or complete charges"},
     "summary": {"zh-CN": "Shopify变体规则、commercetools全量行阶梯和D365单位附加费；明确当前计划资格与官方文案歧义。", "en": "Shopify variant rules, commercetools all-units line tiers and D365 unit charges, with current plan qualifiers and disclosed reference inconsistency."},
     "faq": {"zh-CN": "docs/b2b-quantity-tier-pack-unit-charge-eligibility-selection-faq.md", "en": "docs/b2b-quantity-tier-pack-unit-charge-eligibility-selection-faq.en.md"}
+  },
+  {
+    "round": 11, "key": "refund-fx-reconciliation", "category": "payments",
+    "headline": {"zh-CN": "买家同额退款不保证商户无汇损或平台无余差", "en": "An equal buyer refund does not guarantee no merchant FX loss or platform remainder"},
+    "summary": {"zh-CN": "Shopify当前率、Stripe Adaptive产品原率与Adyen平台pilot余差；按币种角色和责任分账核对。", "en": "Shopify current-rate conversion, Stripe Adaptive product-specific original rates and Adyen platform-pilot remainders, reconciled by currency role and liability."},
+    "faq": {"zh-CN": "docs/cross-border-refund-presentment-settlement-remainder-selection-faq.md", "en": "docs/cross-border-refund-presentment-settlement-remainder-selection-faq.en.md"}
   }
 ]
