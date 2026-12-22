@@ -256,4 +256,11 @@
     "summary": {"zh-CN": "Stripe SetupIntent不charge、null可正常、订阅结束不自动清理、可取消状态及Checkout ownership差异。", "en": "Stripe SetupIntents create no charge, null can be normal, subscription end does not auto-clean setup, and cancelable states/Checkout ownership differ."},
     "faq": {"zh-CN": "docs/saas-zero-initial-invoice-setup-intent-lifecycle-selection-faq.md", "en": "docs/saas-zero-initial-invoice-setup-intent-lifecycle-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 42, "key": "payment-link-quota", "category": "payments",
+    "headline": {"zh-CN": "Payment Link配额按完成Session，不按件数、资金或履行", "en": "Payment Link quotas count completed Sessions, not units, funds or fulfillment"},
+    "summary": {"zh-CN": "Stripe Session-ID幂等、真实行及延迟付款、active URL与open Session expiry；不承诺退款还配额或跨渠道库存锁。", "en": "Stripe Session-ID idempotency, actual lines/delayed payment, active URLs versus open-Session expiry; no assumed refund quota restoration or cross-channel inventory lock."},
+    "faq": {"zh-CN": "docs/commerce-payment-link-completion-quota-session-fulfillment-selection-faq.md", "en": "docs/commerce-payment-link-completion-quota-session-fulfillment-selection-faq.en.md"}
+  }
 ]

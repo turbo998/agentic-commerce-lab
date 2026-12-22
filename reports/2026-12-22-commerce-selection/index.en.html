@@ -14,7 +14,7 @@
 <h1>Commercial agents: selection and transaction authority</h1>
 <p>2026-12-22 BJT · <a href='index.html'>中文 / English</a> · <a href='../../docs/research/2026-12-22-commercial-agent-selection-index.en.md'>FAQ catalog / 双语目录</a></p>
 <aside><strong>Evidence / 证据口径</strong><p>Cases are synthetic; commercial KPIs are not_measured. These are not model benchmarks. Distinguish official prices, synthetic budgets and actual bills.</p></aside>
-<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>All (41)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>Retail / travel / returns (12)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>Enterprise / procurement (10)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>Payments / finance (8)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS lifecycle (8)</label><input type='radio' name='topic-category' id='filter-grounding'><label for='filter-grounding'>Commercial grounding (1)</label><input type='radio' name='topic-category' id='filter-platform'><label for='filter-platform'>Platform / production access (2)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
+<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>All (42)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>Retail / travel / returns (12)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>Enterprise / procurement (10)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>Payments / finance (9)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS lifecycle (8)</label><input type='radio' name='topic-category' id='filter-grounding'><label for='filter-grounding'>Commercial grounding (1)</label><input type='radio' name='topic-category' id='filter-platform'><label for='filter-platform'>Platform / production access (2)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
 <article class='topic' data-round='1' data-category='payments'>
 <span class='tag'>ROUND 1 · REFERRAL-FEES</span>
 <h2>A buyer refund does not reverse an SPT referral fee</h2>
@@ -260,6 +260,12 @@
 <h2>Zero-initial invoices, pending setup and future cash collection need separate completion facts</h2>
 <p>Stripe SetupIntents create no charge, null can be normal, subscription end does not auto-clean setup, and cancelable states/Checkout ownership differ.</p>
 <a href='zero-initial-setup/index.en.html'>Read seven cards</a> · <a href='../../docs/saas-zero-initial-invoice-setup-intent-lifecycle-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='42' data-category='payments'>
+<span class='tag'>ROUND 42 · PAYMENT-LINK-QUOTA</span>
+<h2>Payment Link quotas count completed Sessions, not units, funds or fulfillment</h2>
+<p>Stripe Session-ID idempotency, actual lines/delayed payment, active URLs versus open-Session expiry; no assumed refund quota restoration or cross-channel inventory lock.</p>
+<a href='payment-link-quota/index.en.html'>Read seven cards</a> · <a href='../../docs/commerce-payment-link-completion-quota-session-fulfillment-selection-faq.en.md'>Read the FAQ</a>
 </article>
 <aside><strong>Launch boundary / 上线边界</strong><p>Models propose; deterministic services verify authority, budget, quotes, idempotency and terminal states. Callable tools are not production approval.</p></aside>
 </main>
