@@ -38,6 +38,7 @@
 | 30 | [SaaS实施发票：payment-plan预览、可变分期分配、真实InvoicePayment及独立提醒配置](../saas-invoice-payment-plan-installment-allocation-collection-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/invoice-plan-allocations/index.html) |
 | 31 | [Marketplace SaaS变更：客户准确批准、异步operation、自动接受窗口及真实服务权益](../saas-marketplace-plan-quantity-operation-entitlement-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/marketplace-change-operations/index.html) |
 | 32 | [商业税额对账：自动/手工舍入粒度、原生行分摊、PDF净价及申报货币注意事项](../commerce-tax-rounding-allocation-net-display-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/tax-rounding-allocation/index.html) |
+| 33 | [供应商预付：真实付款settlement、手工/导入应用策略、首票超额失败及显式bypass/撤销证据](../b2b-vendor-prepayment-application-import-blocking-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/vendor-prepayment-application/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 

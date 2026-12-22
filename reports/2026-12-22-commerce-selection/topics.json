@@ -193,4 +193,11 @@
     "summary": {"zh-CN": "Stripe自动/手工舍入不同契约、Tax API折后税基、定稿税率与申报币种注意事项；不自动核销尾差。", "en": "Stripe automatic/manual rounding contracts, discounted Tax API bases, finalization rates and filing-currency caveats, without automatic variance write-offs."},
     "faq": {"zh-CN": "docs/commerce-tax-rounding-allocation-net-display-selection-faq.md", "en": "docs/commerce-tax-rounding-allocation-net-display-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 33, "key": "vendor-prepayment-application", "category": "enterprise",
+    "headline": {"zh-CN": "供应商预付应用、收货匹配和导入失败阻断分别核验", "en": "Verify supplier advance application, goods matching and import-failure blocking separately"},
+    "summary": {"zh-CN": "D365已付settlement、手工/导入独立策略、首票超额失败、显式bypass与不同撤销；不重复付毛额。", "en": "D365 paid settlement, separate manual/import controls, first-invoice excess failures, explicit bypass and distinct reversals, without duplicate gross payments."},
+    "faq": {"zh-CN": "docs/b2b-vendor-prepayment-application-import-blocking-selection-faq.md", "en": "docs/b2b-vendor-prepayment-application-import-blocking-selection-faq.en.md"}
+  }
 ]
