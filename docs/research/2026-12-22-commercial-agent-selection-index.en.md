@@ -12,6 +12,7 @@ Only new independent topics count for this shift. Cases are `synthetic`; unknown
 | 4 | [SaaS retention: previews, old bills, payment, applied changes and access](../saas-retention-change-preview-payment-entitlement-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/subscription-previews/index.en.html) |
 | 5 | [Business event agents: harness, actual identity and approval](../business-event-agent-harness-identity-approval-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/event-agent-identity/index.en.html) |
 | 6 | [Procurement grounding: disclosure, retention, content use and transaction boundaries](../procurement-web-grounding-query-disclosure-retention-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/grounding-disclosure/index.en.html) |
+| 7 | [Retail refund destinations: new store credit, original method and asynchronous money outcomes](../retail-refund-destination-store-credit-original-method-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/refund-destinations/index.en.html) |
 
 **Current capability check:** official documentation describes SPT referral fees as private preview, with no automatic fee reversal on refunds and outside-resolution restrictions even at zero percent. Exact release date and daily popularity were not established.
 

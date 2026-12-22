@@ -34,5 +34,11 @@
     "headline": {"zh-CN": "公开网页不代表query中的RFQ、预算与客户身份可公开", "en": "Public pages do not make RFQs, budgets and customer identities public"},
     "summary": {"zh-CN": "Bing/Web IQ、Perplexity、Tavily、Exa、Firecrawl与Browser Use的数据流、retention、内容用途与成本单位。", "en": "Bing/Web IQ, Perplexity, Tavily, Exa, Firecrawl and Browser Use disclosure, retention, reuse and billing units."},
     "faq": {"zh-CN": "docs/procurement-web-grounding-query-disclosure-retention-selection-faq.md", "en": "docs/procurement-web-grounding-query-disclosure-retention-selection-faq.en.md"}
+  },
+  {
+    "round": 7, "key": "refund-destinations", "category": "commerce",
+    "headline": {"zh-CN": "退款记录、店铺余额与现金返还不是同一状态", "en": "A refund record, store credit and returned cash are different states"},
+    "summary": {"zh-CN": "Shopify新发余额/原路退款与Stripe、Adyen异步结果；已发余额改现金须独立批准、分账和补偿。", "en": "Shopify new credit/original-method refunds and Stripe/Adyen async outcomes; credit-to-cash needs separate approval, ledgers and compensation."},
+    "faq": {"zh-CN": "docs/retail-refund-destination-store-credit-original-method-selection-faq.md", "en": "docs/retail-refund-destination-store-credit-original-method-selection-faq.en.md"}
   }
 ]
