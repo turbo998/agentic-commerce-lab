@@ -249,4 +249,11 @@
     "summary": {"zh-CN": "Shopify2026-10异步status/errors、已付/未付restock分支、授权自动void、write-off及Admin/API差异。", "en": "Shopify 2026-10 async status/errors, paid/unpaid restock branches, automatic authorization void, write-offs and Admin/API differences."},
     "faq": {"zh-CN": "docs/retail-order-cancel-job-restock-financial-sideeffects-selection-faq.md", "en": "docs/retail-order-cancel-job-restock-financial-sideeffects-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 41, "key": "zero-initial-setup", "category": "saas",
+    "headline": {"zh-CN": "首票零应付、pending setup与未来现金收款不共用完成标志", "en": "Zero-initial invoices, pending setup and future cash collection need separate completion facts"},
+    "summary": {"zh-CN": "Stripe SetupIntent不charge、null可正常、订阅结束不自动清理、可取消状态及Checkout ownership差异。", "en": "Stripe SetupIntents create no charge, null can be normal, subscription end does not auto-clean setup, and cancelable states/Checkout ownership differ."},
+    "faq": {"zh-CN": "docs/saas-zero-initial-invoice-setup-intent-lifecycle-selection-faq.md", "en": "docs/saas-zero-initial-invoice-setup-intent-lifecycle-selection-faq.en.md"}
+  }
 ]

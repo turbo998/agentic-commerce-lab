@@ -46,6 +46,7 @@
 | 38 | [零售履行hold：app/order作用域身份、明确选择性释放、逐原因事件及旧视图限制](../retail-fulfillment-multiple-holds-selective-release-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/fulfillment-hold-scope/index.html) |
 | 39 | [PO交付计划：commercial-header/child身份、数量守恒、复制或分摊charge及原生收货发票证据](../b2b-po-delivery-schedule-commercial-line-charge-allocation-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/po-delivery-charge-scope/index.html) |
 | 40 | [零售取消：异步status/errors、停用地点已付/未付restock、授权void及退款write-off联动](../retail-order-cancel-job-restock-financial-sideeffects-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/order-cancel-sideeffects/index.html) |
+| 41 | [SaaS首票零应付：null pending正常语义、SetupIntent不charge、未来许可及状态/ownership清理](../saas-zero-initial-invoice-setup-intent-lifecycle-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/zero-initial-setup/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 
