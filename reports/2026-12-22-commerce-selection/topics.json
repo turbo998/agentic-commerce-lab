@@ -200,4 +200,11 @@
     "summary": {"zh-CN": "D365已付settlement、手工/导入独立策略、首票超额失败、显式bypass与不同撤销；不重复付毛额。", "en": "D365 paid settlement, separate manual/import controls, first-invoice excess failures, explicit bypass and distinct reversals, without duplicate gross payments."},
     "faq": {"zh-CN": "docs/b2b-vendor-prepayment-application-import-blocking-selection-faq.md", "en": "docs/b2b-vendor-prepayment-application-import-blocking-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 34, "key": "b2b-deposit-review", "category": "commerce",
+    "headline": {"zh-CN": "B2B复核草稿、定金实收和尾款到期收取分开", "en": "Separate B2B review drafts, collected deposits and balance maturity/collection"},
+    "summary": {"zh-CN": "Shopify Plus草稿subtotal定金、review不立即扣、Payments存卡、到期不自动扣及独立Flow路径。", "en": "Shopify Plus draft subtotal deposits, uncaptured review checkout, Payments vaulting, no charge from maturity alone and separately configured Flow."},
+    "faq": {"zh-CN": "docs/b2b-deposit-review-payment-term-collection-selection-faq.md", "en": "docs/b2b-deposit-review-payment-term-collection-selection-faq.en.md"}
+  }
 ]
