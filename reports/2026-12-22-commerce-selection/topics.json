@@ -235,4 +235,11 @@
     "summary": {"zh-CN": "Shopify2026-10作用域handle、原生ID、多hold事件与旧视图限制；解决地址不解除库存或其他复核。", "en": "Shopify 2026-10 scoped handles, native IDs, multi-hold events and legacy-view limits; fixing an address does not resolve stock or other reviews."},
     "faq": {"zh-CN": "docs/retail-fulfillment-multiple-holds-selective-release-selection-faq.md", "en": "docs/retail-fulfillment-multiple-holds-selective-release-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 39, "key": "po-delivery-charge-scope", "category": "enterprise",
+    "headline": {"zh-CN": "PO交付子行会改总量，逐批复制charge不同于分摊原费", "en": "PO delivery children change totals, and copied charges differ from original-charge allocation"},
+    "summary": {"zh-CN": "D365商业header/交付行身份、数量守恒、copy-gross与quantity allocation及真实收货开票；排程不等于履行。", "en": "D365 commercial-header/delivery identities, quantity conservation, copy-gross versus quantity allocation and actual receipt/invoice evidence; scheduling is not fulfillment."},
+    "faq": {"zh-CN": "docs/b2b-po-delivery-schedule-commercial-line-charge-allocation-selection-faq.md", "en": "docs/b2b-po-delivery-schedule-commercial-line-charge-allocation-selection-faq.en.md"}
+  }
 ]

@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "PO交付行数量与附加费范围", "en": "PO delivery-line quantity and charge scope"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "D365 PO delivery-schedule procedure; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/create-purchase-order-delivery-schedule"},
+    {"label": "D365 delivery schedules; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/delivery-schedules"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · PO DELIVERY CHARGE SCOPE",
+      "headline": {"zh-CN": "商业行是header，收货开票按delivery lines处理", "en": "The commercial line is a header; delivery lines drive receipts and invoices"},
+      "paragraphs": {"zh-CN": ["合成零售包装分批采购；未改PO、收货、开票或发消息。非call-off或通用版本研究。"], "en": ["Synthetic retail-packaging phased purchase; no PO, receipt, invoice or message operations. Distinct from call-offs or generic revisions."]},
+      "columns": {"zh-CN": ["场景：批准数量内调期拆分", "输入：父子身份、单位及收费模型", "输出：数量守恒与真实charge合计"], "en": ["Case: delivery split within approved quantity", "Input: hierarchy, units and charge model", "Output: quantity conservation and native charges"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: RESCHEDULE WITHOUT EXPANDING PURCHASE",
+      "headline": {"zh-CN": "Child改量会更新parent，旧总量不是硬上限", "en": "Child quantity edits update the parent; the old total is not a hard cap"},
+      "paragraphs": {"zh-CN": ["Header与children不可重复计量。仅调期必须前后核同单位总量和范围。", "总量不变不代表收费不变；复制gross与分配原费须独立批准。"], "en": ["Do not double-count header and children. Timing-only changes require pre/post unit-consistent checks.", "Unchanged quantity does not prove unchanged charges; copy-gross and allocation need explicit review."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "Copy gross会逐批复制，Allocate按数量分原费", "en": "Copy gross repeats the charge; Allocate divides it by delivery quantity"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {"headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["多交付固定费", "Copy保持原总额", "✕每批复制", "核合同"], ["数量分摊", "等于承运成本", "✕只是数量基数", "核charge"], ["计划交付日", "已收货", "✕需原生receipt", "独立匹配"]], "en": [["Fixed charge/many deliveries", "Copy preserves total", "✕Repeated per delivery", "Read contract"], ["Quantity allocation", "Carrier cost basis", "✕Quantity basis only", "Read charge"], ["Scheduled date", "Goods received", "✕Native receipt needed", "Match separately"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "排程中性需显式数量及费用不变校验", "en": "A neutral schedule change needs explicit quantity and cost checks"},
+      "paragraphs": {"zh-CN": ["官方demo不是价格或GA；核实际租户配置、单位与PO批准。"], "en": ["Official demo data is neither pricing nor GA; verify tenant setup, units and PO authority."]},
+      "code": {"zh-CN": ["{ legal_entity, supplier, commercial_header,\n  native_delivery_lines, compatible_units,\n  approved_quantity_scope, dates_destinations,\n  charge_contract, copy_or_allocate,\n  actual_totals, receipt_invoice_mapping }", "↓ 原义务→准确排程与charge批准→原生更新\n读child之和及最终费用→核delta\n计划不当receipt，付款另授权"], "en": ["{ legal_entity, supplier, commercial_header,\n  native_delivery_lines, compatible_units,\n  approved_quantity_scope, dates_destinations,\n  charge_contract, copy_or_allocate,\n  actual_totals, receipt_invoice_mapping }", "↓ Obligation→schedule/charge approval→native update\nRead child sum and actual charges→review delta\nSchedule is not receipt; payment separately authorized"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "Child加量、复制收费及父子重复计分别规划", "en": "Plan extra child quantity, repeated charges and hierarchy double-counting separately"},
+      "paragraphs": {"zh-CN": ["规划用例未执行；没有节省、交付准确率或处理时间实测。"], "en": ["Planned cases unexecuted; no measured savings, delivery accuracy or processing time."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["调期时child量增加", null, null, null], ["一次费被copy到每批", null, null, null], ["Header及children一起求和", null, null, null]], "en": [["Child quantity increases during reschedule", null, null, null], ["One-time fee copied to every delivery", null, null, null], ["Header and children both summed", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "拆分布局不是降本，真实收费模型才影响义务", "en": "A split layout is not savings; actual charge terms determine the obligation"},
+      "paragraphs": {"zh-CN": ["C=实际货款+最终交付charge+税调整+集成+对账+例外。", "价目、用量、时长未核；不画性能条。"], "en": ["C=actual goods terms+resulting delivery charges+tax/adjustments+integration+reconciliation+exceptions.", "Prices, usage and time unverified; no performance bars."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "批准管总义务，原生delivery身份管收货与开票", "en": "Approval governs total obligation; native delivery identity governs receipts and invoices"},
+      "paragraphs": {"zh-CN": ["折扣依实际协议条件，不能只看总件数。原创合成，未独立复现。"], "en": ["Discounts depend on actual agreement conditions, not unit totals alone. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "父子映射、同单位守恒、明确收费模型及真实单据对账。", "en": "Parent/child mapping, unit-consistent conservation, explicit charge terms and native-document reconciliation."},
+      "not_for": {"zh-CN": "Header硬限额假设、父子双计、默认复制一次费或计划当已收货。", "en": "Assumed header caps, hierarchy double-counting, copied one-time fees or scheduled as received."}}
+  ]
+}
