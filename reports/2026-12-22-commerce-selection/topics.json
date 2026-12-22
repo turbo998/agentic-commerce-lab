@@ -172,5 +172,11 @@
     "headline": {"zh-CN": "B2B早付折扣、尾差容差和债务减免分别授权核算", "en": "Authorize and account for B2B early discounts, residual tolerance and debt concessions separately"},
     "summary": {"zh-CN": "D365 AR/AP部分付款及贷项独立参数、多窗口实际折扣、Full settlement和非现金差额；不把结清当收足款。", "en": "D365 AR/AP partial-payment/credit parameters, actual multi-window discounts, Full settlement and noncash differences; settled does not mean full cash."},
     "faq": {"zh-CN": "docs/b2b-cash-discount-partial-settlement-credit-note-tolerance-selection-faq.md", "en": "docs/b2b-cash-discount-partial-settlement-credit-note-tolerance-selection-faq.en.md"}
+  },
+  {
+    "round": 30, "key": "invoice-plan-allocations", "category": "saas",
+    "headline": {"zh-CN": "SaaS一次发票分期计划变化、付款分配与真实收款分开", "en": "Separate SaaS one-off invoice schedule changes, payment allocations and actual collection"},
+    "summary": {"zh-CN": "Stripe payment-plan公开预览资格、稳定分期ID/FIFO重分配、InvoicePayment实际额及独立提醒设置。", "en": "Stripe payment-plan public-preview eligibility, stable installment IDs/FIFO reallocation, actual InvoicePayment amounts and separate reminder configuration."},
+    "faq": {"zh-CN": "docs/saas-invoice-payment-plan-installment-allocation-collection-selection-faq.md", "en": "docs/saas-invoice-payment-plan-installment-allocation-collection-selection-faq.en.md"}
   }
 ]

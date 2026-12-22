@@ -1,0 +1,63 @@
+{
+  "title": {"zh-CN": "发票分期与真实付款分配", "en": "Invoice installments and actual payment allocations"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe payment-plan API guide; accessed 2026-12-23", "url": "https://docs.stripe.com/invoicing/payment-plans.md?testing-method=with-code"},
+    {"label": "Stripe partial invoice payments; accessed 2026-12-23", "url": "https://docs.stripe.com/invoicing/partial-payments"},
+    {"label": "Stripe InvoicePayment object; accessed 2026-12-23", "url": "https://docs.stripe.com/api/invoice-payment/object"},
+    {"label": "Stripe Invoice Payments API; accessed 2026-12-23", "url": "https://docs.stripe.com/api/invoice-payment"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · INVOICE PLAN ALLOCATIONS",
+      "headline": {"zh-CN": "改已付分期可重新未结，但不自动收款或退款", "en": "A paid installment can reopen after editing without new collection or refund"},
+      "paragraphs": {"zh-CN": ["Stripe payment plan是可变分配schedule，真实payment另记。合成SaaS实施发票研究，无实际操作。"], "en": ["Stripe payment plans are mutable allocation schedules; actual payments are separate. Synthetic SaaS onboarding-invoice study; no operations."]},
+      "columns": {"zh-CN": ["场景：一次实施服务定金及分期", "输入：原发票、ID、计划与实际分配", "输出：schedule/installment/payment分离"], "en": ["Case: one-off onboarding deposit/installments", "Input: invoice, IDs, schedule, actual allocations", "Output: schedule/installment/payment separately"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: RESCHEDULE PAID INSTALLMENTS",
+      "headline": {"zh-CN": "保留ID与读回分配，比盯旧paid标签更重要", "en": "Preserving IDs and reading resolved allocations matters more than an old paid label"},
+      "paragraphs": {"zh-CN": ["完整schedule更新漏旧ID会移除；已有付款重新FIFO分配。", "Invoice可open且全部分期past_due；用真实分期日期，不拿invoice due date替代。"], "en": ["Omitted old IDs are removed in full schedule updates; existing payments are reapplied FIFO.", "An invoice can remain open while all installments are past_due. Use actual installment dates, not the invoice due date."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "计划、attach和requested都不证明钱已到", "en": "Plans, attachment and requested allocations do not prove collection"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["Payment plan", "自动扣已存卡", "✕客户回支付页", "核路径"], ["amount_requested", "实际已付", "✕paid前null", "查allocation"], ["分期改后重开", "需补退款", "✕可能仅重分配", "核真实payment"]], "en": [["Payment plan", "Auto-debits saved card", "✕Customer revisits page", "Check path"], ["amount_requested", "Actually paid", "✕Null before paid", "Read allocation"], ["Installment reopened", "Refund needed", "✕May be reallocation", "Read actual payments"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Plan公开预览与自动扣订阅partial私有预览不能混用", "en": "Payment-plan public preview and auto-charge subscription partial-payment private preview are different"},
+      "paragraphs": {"zh-CN": ["Plan需账户启用、2026-08-26.preview示例，不支持subscription invoice/charge_automatically。"], "en": ["Plans require account enablement, use 2026-08-26.preview examples and exclude subscription invoices/charge_automatically."]},
+      "code": {"zh-CN": ["{ account_enablement, api_version, invoice,\n  collection_method, schedule, installment_ids,\n  resolved_due_paid_forgiven, invoice_payments,\n  actual_allocations, overpayment_credit,\n  reminder_settings, advance_due_lead_time }", "↓ 准确资格→全schedule及ID授权→原生更新\n读回重分配→真实payment另核\n改计划不造收款/退款；提醒邮件≠事件设置"], "en": ["{ account_enablement, api_version, invoice,\n  collection_method, schedule, installment_ids,\n  resolved_due_paid_forgiven, invoice_payments,\n  actual_allocations, overpayment_credit,\n  reminder_settings, advance_due_lead_time }", "↓ Eligibility→full schedule/ID authority→native update\nRead resolved allocation→verify actual payments\nNo invented cash; reminder email≠event configuration"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "遗漏ID、并发付款与未设lead time分别规划", "en": "Plan omitted IDs, concurrent payments and unset lead time separately"},
+      "paragraphs": {"zh-CN": ["规划用例未执行；没有收回增益、违约率或延迟实测。"], "en": ["Planned cases unexecuted; no measured recovery lift, default rate or latency."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["更新漏原分期ID", null, null, null], ["多open payment超付", null, null, null], ["邮件开启但advance事件未设", null, null, null]], "en": [["Old installment ID omitted", null, null, null], ["Concurrent open payments overpay", null, null, null], ["Email on, advance event unset", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "分期重分配不是新收入，教程金额不是费率", "en": "Installment reallocation is not new revenue; tutorial amounts are not fees"},
+      "paragraphs": {"zh-CN": ["C=Invoicing支付条款+preview集成+schedule审核+分配对账+提醒配置+例外。", "未验证数字价目，量/时长未知；不归零、不画性能条。"], "en": ["C=Invoicing/payment terms+preview integration+schedule review+allocation reconciliation+reminder setup+exceptions.", "No numeric prices verified; volume/time unknown. Not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "以解析分期管到期，以真实InvoicePayment管收款", "en": "Use resolved installments for due state and actual InvoicePayments for collection"},
+      "paragraphs": {"zh-CN": ["核账户、版本、Revenue Recognition/NetSuite限制与合同；原创合成，未独立复现。"], "en": ["Verify account, version, Revenue Recognition/NetSuite exclusions and contracts. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "合格一次发票、稳定ID、完整计划授权、实际分配及独立提醒配置。", "en": "Eligible one-off invoices, stable IDs, full-plan authority, actual allocations and independent reminder configuration."},
+      "not_for": {"zh-CN": "分期当订阅自动扣、改schedule当付款、requested当paid或超付credit当现金退款。", "en": "Plans as subscription autocharge, schedule edits as payments, requested as paid or excess credit as cash refund."}
+    }
+  ]
+}

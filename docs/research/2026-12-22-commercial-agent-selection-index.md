@@ -35,6 +35,7 @@
 | 27 | [商家结算：原生payout批次、报表纳入时间、单位归一及独立银行入账](../merchant-payout-batch-report-window-bank-reconciliation-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/payout-batch-reconciliation/index.html) |
 | 28 | [B2B PO变更：生效版本、内部/对外范围、实施重验证及供应商ack配置](../b2b-po-change-order-active-revision-supplier-acknowledgment-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/po-revision-acknowledgment/index.html) |
 | 29 | [B2B早付条款：部分现金折扣、多窗口、贷项调整及单独授权尾差减免](../b2b-cash-discount-partial-settlement-credit-note-tolerance-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/cash-discount-settlement/index.html) |
+| 30 | [SaaS实施发票：payment-plan预览、可变分期分配、真实InvoicePayment及独立提醒配置](../saas-invoice-payment-plan-installment-allocation-collection-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/invoice-plan-allocations/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 
