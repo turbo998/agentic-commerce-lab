@@ -15,6 +15,7 @@
 | 7 | [零售退款去向：新店铺余额、原支付方式与异步资金结果](../retail-refund-destination-store-credit-original-method-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/refund-destinations/index.html) |
 | 8 | [买方Vault与卖方SPT：网络准入、商户受理与售后责任](../buyer-agent-vault-vs-seller-spt-network-enrollment-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/buyer-agent-vault/index.html) |
 | 9 | [Shopify买家/渠道上下文：有效身份、缓存隔离与商户结账权限](../shopify-buyer-channel-context-vs-global-cart-authority-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/shopify-context-authority/index.html) |
+| 10 | [B2B下单资格：数量规则、包装单位、行阶梯与单位附加费](../b2b-quantity-tier-pack-unit-charge-eligibility-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/quantity-pack-eligibility/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 

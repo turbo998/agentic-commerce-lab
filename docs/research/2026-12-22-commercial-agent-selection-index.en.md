@@ -15,6 +15,7 @@ Only new independent topics count for this shift. Cases are `synthetic`; unknown
 | 7 | [Retail refund destinations: new store credit, original method and asynchronous money outcomes](../retail-refund-destination-store-credit-original-method-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/refund-destinations/index.en.html) |
 | 8 | [Buyer-agent Vault versus seller SPTs: network enrollment, acceptance and servicing ownership](../buyer-agent-vault-vs-seller-spt-network-enrollment-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/buyer-agent-vault/index.en.html) |
 | 9 | [Shopify buyer/channel context: effective identity, cache isolation and merchant checkout authority](../shopify-buyer-channel-context-vs-global-cart-authority-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/shopify-context-authority/index.en.html) |
+| 10 | [B2B order eligibility: quantity rules, pack units, line tiers and unit-dependent charges](../b2b-quantity-tier-pack-unit-charge-eligibility-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/quantity-pack-eligibility/index.en.html) |
 
 **Current capability check:** official documentation describes SPT referral fees as private preview, with no automatic fee reversal on refunds and outside-resolution restrictions even at zero percent. Exact release date and daily popularity were not established.
 

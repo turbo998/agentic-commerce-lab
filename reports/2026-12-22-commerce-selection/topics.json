@@ -52,5 +52,11 @@
     "headline": {"zh-CN": "有效买家/渠道上下文不等于跨商户结账权限", "en": "Effective buyer/channel context is not cross-merchant checkout authority"},
     "summary": {"zh-CN": "Shopify上下文优先级、缓存分区与Shop MCP整份更新；区分全局发现、商户车和获准付款。", "en": "Shopify context precedence, cache isolation and Shop MCP replacement updates; separate global discovery, merchant carts and permitted payment."},
     "faq": {"zh-CN": "docs/shopify-buyer-channel-context-vs-global-cart-authority-selection-faq.md", "en": "docs/shopify-buyer-channel-context-vs-global-cart-authority-selection-faq.en.md"}
+  },
+  {
+    "round": 10, "key": "quantity-pack-eligibility", "category": "enterprise",
+    "headline": {"zh-CN": "低单价不证明可订数量、包装和完整费用正确", "en": "A lower unit price does not prove valid quantity, packs or complete charges"},
+    "summary": {"zh-CN": "Shopify变体规则、commercetools全量行阶梯和D365单位附加费；明确当前计划资格与官方文案歧义。", "en": "Shopify variant rules, commercetools all-units line tiers and D365 unit charges, with current plan qualifiers and disclosed reference inconsistency."},
+    "faq": {"zh-CN": "docs/b2b-quantity-tier-pack-unit-charge-eligibility-selection-faq.md", "en": "docs/b2b-quantity-tier-pack-unit-charge-eligibility-selection-faq.en.md"}
   }
 ]

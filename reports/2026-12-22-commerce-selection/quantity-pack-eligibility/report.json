@@ -1,0 +1,67 @@
+{
+  "title": {"zh-CN": "B2B 数量、包装与费用资格", "en": "B2B quantity, pack and charge eligibility"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify quantity rules and volume pricing; accessed 2026-12-23", "url": "https://help.shopify.com/en/manual/b2b/catalogs/quantity-pricing.md"},
+    {"label": "Shopify QuantityRule 2026-10; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/QuantityRule"},
+    {"label": "Shopify QuantityPriceBreak 2026-10; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/QuantityPriceBreak"},
+    {"label": "Shopify B2B features by plan; accessed 2026-12-23", "url": "https://help.shopify.com/en/manual/b2b/getting-started/plan-features.md"},
+    {"label": "commercetools pricing; accessed 2026-12-23", "url": "https://docs.commercetools.com/commerce/pricing-and-discounts-overview"},
+    {"label": "D365 unit charges; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/line-charges-specific-unit"},
+    {"label": "D365 unit conversions; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/tasks/manage-unit-measure"},
+    {"label": "commercetools pricing APIs; accessed 2026-12-23", "url": "https://docs.commercetools.com/api/pricing-and-discounts-apis-overview"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · B2B ORDER ELIGIBILITY",
+      "headline": {"zh-CN": "低单价不证明数量有效或总额更低", "en": "A lower unit price proves neither valid quantity nor lower total"},
+      "paragraphs": {"zh-CN": ["Shopify 2026-10、commercetools滚动文档与D365版本限定。合成办公耗材需求，无真实采购。"], "en": ["Shopify 2026-10, rolling commercetools docs and D365 version qualifiers. Synthetic office-supplies demand; no procurement operations."]},
+      "columns": {"zh-CN": ["场景：包、件、箱含义不一致", "输入：变体、规则、换算、阶梯、费用", "路径：资格→完整总额→批准"], "en": ["Case: pack/each/case mismatch", "Input: variant, rules, conversion, tier, charges", "Path: eligibility→complete total→approval"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: PACKED OFFICE SUPPLIES",
+      "headline": {"zh-CN": "步长不是包装因子，达标不授权超买", "en": "An increment is not a pack factor; qualification does not authorize overbuying"},
+      "paragraphs": {"zh-CN": ["Shopify按变体达标；量价固定后catalog总体调整不应用。", "commercetools按行全量价；D365精确单位匹配收费可能随下单单位变化。"], "en": ["Shopify qualification is variant-specific; fixed volume pricing excludes the catalog's overall adjustment.", "commercetools tiers are all-units per line. D365 exact-unit charges can change with the ordered unit."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三种数量捷径都需要拒绝或重新核验", "en": "Three quantity shortcuts require rejection or renewed verification"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["不同变体", "混算达标", "✕不成立", "按变体核验"], ["拆分订单行", "自动合并阶梯", "✕非默认", "按行计价"], ["缺换算/未收费", "已协商免费", "✕未证明", "人工审核"]], "en": [["Different variants", "Pool threshold", "✕Unsupported", "Per variant"], ["Split lines", "Automatic tier pooling", "✕Not default", "Price per line"], ["Missing conversion", "Free service", "✕Not established", "Review gap"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "批准件必须同时锁定数量含义与费用", "en": "Approval must bind quantity meaning and applicable charges"},
+      "paragraphs": {"zh-CN": ["Shopify maximum参考文案存在矛盾：不静默采纳，运行行为待沙盒/厂商澄清。"], "en": ["Shopify maximum reference prose is inconsistent: do not silently adopt it; runtime behavior needs sandbox/vendor clarification."]},
+      "code": {"zh-CN": ["{ variant, order_qty, order_unit, price_unit,\n  conversion_version, minimum, maximum, increment,\n  tier_scope, pricing_mode, discount_evidence,\n  unit_charges, complete_total, approval_ref }", "↓ 主数据→数量资格→引擎实际价→完整总额\nall_units: q × selected_price(q)\nprogressive: Σ band_qty × band_price\n仅在对应合同明确时使用"], "en": ["{ variant, order_qty, order_unit, price_unit,\n  conversion_version, minimum, maximum, increment,\n  tier_scope, pricing_mode, discount_evidence,\n  unit_charges, complete_total, approval_ref }", "↓ master data→eligibility→engine price→total\nall_units: q × selected_price(q)\nprogressive: Σ band_qty × band_price\nUse only with the matching verified contract"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "计划扰动步长、拆行、促销和单位转换", "en": "Plan increment, split-line, promotion and unit perturbations"},
+      "paragraphs": {"zh-CN": ["仅为待执行沙盒计划，无通过率或价格准确率实测。"], "en": ["Unexecuted sandbox plan; no measured pass rate or pricing accuracy."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["门槛/步长边界", null, null, null], ["拆行与Product Discount", null, null, null], ["each/box及缺换算", null, null, null]], "en": [["Threshold/increment boundary", null, null, null], ["Split lines / Product Discount", null, null, null], ["Each/box / missing conversion", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "少一次报价不等于完整订单更快或更便宜", "en": "One fewer quote does not prove a faster or cheaper complete order"},
+      "paragraphs": {"zh-CN": ["主数据查询、计价、人工批准、接单分别计时；未测不画柱图。", "Total=合法折后商品+适用单位费+税运+合同费；未知换算/费用不写零。"], "en": ["Time master-data lookup, pricing, approval and order evidence separately. Unmeasured: no bars.", "Total=valid discounted goods+unit charges+tax/freight+contract charges. Unknown conversion/fees are not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先证明可订与完整总额，再允许价格优化", "en": "Prove orderability and complete totals before optimizing price"},
+      "paragraphs": {"zh-CN": ["官方正文已读；计划资格/版本不是客户启用证明。原创合成，商业收益未测。"], "en": ["Official bodies read; plan/version prerequisites are not customer enablement. Original synthetic study; business outcomes unmeasured."]},
+      "good_fit": {"zh-CN": "权威单位主数据、各引擎真实阶梯/折扣语义、费用核对和精确批准。", "en": "Authoritative units, actual engine tier/discount semantics, charge reconciliation and exact approval."},
+      "not_for": {"zh-CN": "猜包装数、混变体/拆行达标、静默超买、缺收费当免费。", "en": "Guessed pack factors, pooled variants/lines, silent overbuying or absent charges treated as free."}
+    }
+  ]
+}
