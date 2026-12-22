@@ -28,5 +28,11 @@
     "headline": {"zh-CN": "后台Agent用谁的身份，必须按harness与连接回答", "en": "An unattended agent's identity depends on harness and connection"},
     "summary": {"zh-CN": "Copilot Studio standard与Microsoft Copilot harness、Foundry委托/服务身份及Agentforce商业确认。", "en": "Copilot Studio harness-specific events, Foundry delegated/service identity and Agentforce business confirmation."},
     "faq": {"zh-CN": "docs/business-event-agent-harness-identity-approval-selection-faq.md", "en": "docs/business-event-agent-harness-identity-approval-selection-faq.en.md"}
+  },
+  {
+    "round": 6, "key": "grounding-disclosure", "category": "grounding",
+    "headline": {"zh-CN": "公开网页不代表query中的RFQ、预算与客户身份可公开", "en": "Public pages do not make RFQs, budgets and customer identities public"},
+    "summary": {"zh-CN": "Bing/Web IQ、Perplexity、Tavily、Exa、Firecrawl与Browser Use的数据流、retention、内容用途与成本单位。", "en": "Bing/Web IQ, Perplexity, Tavily, Exa, Firecrawl and Browser Use disclosure, retention, reuse and billing units."},
+    "faq": {"zh-CN": "docs/procurement-web-grounding-query-disclosure-retention-selection-faq.md", "en": "docs/procurement-web-grounding-query-disclosure-retention-selection-faq.en.md"}
   }
 ]

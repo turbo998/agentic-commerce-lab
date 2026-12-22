@@ -11,6 +11,7 @@
 | 3 | [企业差旅：锁位、锁价、批准、付款与出票](../business-flight-hold-price-guarantee-ticketing-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/flight-holds/index.html) |
 | 4 | [SaaS挽留：预览、旧账、付款、变更与权益](../saas-retention-change-preview-payment-entitlement-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/subscription-previews/index.html) |
 | 5 | [商业事件Agent：harness、实际身份与审批](../business-event-agent-harness-identity-approval-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/event-agent-identity/index.html) |
+| 6 | [采购情报接地：对外披露、保留、内容用途与交易边界](../procurement-web-grounding-query-disclosure-retention-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/grounding-disclosure/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 
