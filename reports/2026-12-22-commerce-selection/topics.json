@@ -214,4 +214,11 @@
     "summary": {"zh-CN": "Rapid Lodging同明细同身份、有限定not-found、短寿命链接与变价授权；厂商时间指导不是实测SLA。", "en": "Rapid Lodging same-details identity, qualified not-found, short-lived links and changed-price authority; vendor timing guidance is not measured SLA."},
     "faq": {"zh-CN": "docs/ota-booking-unknown-outcome-affiliate-recovery-selection-faq.md", "en": "docs/ota-booking-unknown-outcome-affiliate-recovery-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 36, "key": "invoice-revision-chain", "category": "saas",
+    "headline": {"zh-CN": "发票原地文本编辑、关联revision定稿与并发收款分别处理", "en": "Separate in-place invoice text edits, linked revision finalization and concurrent collection"},
+    "summary": {"zh-CN": "Stripe限定订阅Public preview、整列表custom_fields、credit-note禁限、latest链与原票付款竞态；不造重复应收。", "en": "Stripe scoped subscription Public preview, whole-list custom_fields, credit-note restrictions, latest chains and original-payment races, without duplicate debt."},
+    "faq": {"zh-CN": "docs/saas-finalized-invoice-revision-chain-collection-race-selection-faq.md", "en": "docs/saas-finalized-invoice-revision-chain-collection-race-selection-faq.en.md"}
+  }
 ]

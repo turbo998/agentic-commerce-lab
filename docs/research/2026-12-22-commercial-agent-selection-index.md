@@ -41,6 +41,7 @@
 | 33 | [供应商预付：真实付款settlement、手工/导入应用策略、首票超额失败及显式bypass/撤销证据](../b2b-vendor-prepayment-application-import-blocking-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/vendor-prepayment-application/index.html) |
 | 34 | [卖方B2B定金：待复核draft、subtotal基数、真实收款、存卡边界与独立到期收款配置](../b2b-deposit-review-payment-term-collection-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/b2b-deposit-review/index.html) |
 | 35 | [OTA原预订恢复：同reference重试、过早404限定、类似pending查询、刷新链接与变价授权](../ota-booking-unknown-outcome-affiliate-recovery-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/ota-booking-recovery/index.html) |
+| 36 | [SaaS发票更正：原地文本修改、限定订阅revision、定稿替代链与并发付款门](../saas-finalized-invoice-revision-chain-collection-race-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/invoice-revision-chain/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 
