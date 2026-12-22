@@ -148,5 +148,11 @@
     "headline": {"zh-CN": "家庭订房绑定儿童入住年龄、分房实例和价格作用域", "en": "Family booking binds child check-in ages, room instances and price scope"},
     "summary": {"zh-CN": "Rapid相同occupancy价格去重、部分不可用原因、请求床型和逐房确认；不改年龄拿低价。", "en": "Rapid deduplicated occupancy pricing, partial unavailable reasons, requested beds and room confirmations, without altering ages for eligibility."},
     "faq": {"zh-CN": "docs/ota-family-child-age-room-allocation-rate-eligibility-selection-faq.md", "en": "docs/ota-family-child-age-room-allocation-rate-eligibility-selection-faq.en.md"}
+  },
+  {
+    "round": 26, "key": "mixed-interval-lifecycle", "category": "saas",
+    "headline": {"zh-CN": "SaaS混合账期可分发票，但取消与催收共享订阅范围", "en": "SaaS mixed intervals can split invoices while cancellation and recovery remain shared"},
+    "summary": {"zh-CN": "Stripe flexible逐item期间、共享失败域、取消日期/portal路径和单向迁移；不假设Checkout创建受支持。", "en": "Stripe flexible item periods, shared failure domain, cancellation/portal paths and one-way migration, without assuming Checkout support."},
+    "faq": {"zh-CN": "docs/saas-mixed-interval-item-period-invoice-failure-domain-selection-faq.md", "en": "docs/saas-mixed-interval-item-period-invoice-failure-domain-selection-faq.en.md"}
   }
 ]

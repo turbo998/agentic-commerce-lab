@@ -1,0 +1,62 @@
+{
+  "title": {"zh-CN": "混合周期与共享订阅生命周期", "en": "Mixed intervals and shared subscription lifecycle"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe mixed intervals, API variant; accessed 2026-12-23", "url": "https://docs.stripe.com/billing/subscriptions/mixed-interval.md?dashboard-or-api=api"},
+    {"label": "Stripe billing mode; accessed 2026-12-23", "url": "https://docs.stripe.com/billing/subscriptions/billing-mode"},
+    {"label": "Stripe mode comparison; accessed 2026-12-23", "url": "https://docs.stripe.com/billing/subscriptions/billing-mode/compare"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · MIXED INTERVAL LIFECYCLE",
+      "headline": {"zh-CN": "发票可以分开，取消和催收仍共享订阅", "en": "Invoices can diverge while cancellation and recovery still share a subscription"},
+      "paragraphs": {"zh-CN": ["Stripe mixed interval按item期间合票/分票；取消覆盖所有item。合成SaaS研究，无订阅或支付操作。"], "en": ["Stripe mixed intervals combine/separate invoices by item periods; cancellation covers all items. Synthetic SaaS study, no subscription/payment operations."]},
+      "columns": {"zh-CN": ["场景：年付基础访问+月用量", "输入：合同、item期间、mode和路径", "输出：发票/共享恢复/服务访问分离"], "en": ["Case: annual base access plus monthly usage", "Input: contract, item periods, mode, path", "Output: invoices/shared recovery/access separately"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: ANNUAL BASE AND MONTHLY USAGE",
+      "headline": {"zh-CN": "月度一项付款失败，影响范围可能是整订阅", "en": "A payment failure on one monthly item can affect the entire subscription"},
+      "paragraphs": {"zh-CN": ["按配置的retry/unpaid/past-due/cancel读实际状态，不声称首次失败必停全部。", "若合同需独立生命周期，评估分订阅；不因此假定现金/税隔离。"], "en": ["Read configured retries/unpaid/past-due/cancel state; do not claim the first failure always stops everything.", "Evaluate separate subscriptions for independently contracted lifecycles, without assuming cash/tax isolation."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "一个对象不等于一个账期，也不等于任意自助路径可用", "en": "One object is not one item period or universal self-service support"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["月度发票出现", "年项又续费", "✕看item期间", "核行映射"], ["取消subscription", "只停月项", "✕全item", "审范围"], ["Flexible已启用", "Checkout可建mixed", "✕指南不支持", "选真实路径"]], "en": [["Monthly invoice", "Annual item renewed", "✕Read item period", "Map invoice lines"], ["Cancel subscription", "Stops monthly only", "✕All items", "Review scope"], ["Flexible enabled", "Checkout mixed works", "✕Guide excludes it", "Use supported path"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "取消日期和item移除必须各自表达真实意图", "en": "Cancellation dates and item removal must express their actual scope"},
+      "paragraphs": {"zh-CN": ["旧period-end最早与portal最大日期不等价；mode迁移单向，默认变化不迁既有对象。"], "en": ["Legacy earliest period-end and portal maximum-date paths differ. Mode migration is one-way; defaults do not migrate existing objects."]},
+      "code": {"zh-CN": ["{ subscription, mode, api_version,\n  item_ids, intervals, item_service_periods,\n  invoice_line_refs, action_scope,\n  cancel_at, recovery_policy, contract_access,\n  preview, actual_result }", "↓ 合同失败域→支持周期/创建路径\n逐item账期→真实发票→共享恢复状态\n授权准确动作→读回→合同访问判断"], "en": ["{ subscription, mode, api_version,\n  item_ids, intervals, item_service_periods,\n  invoice_line_refs, action_scope,\n  cancel_at, recovery_policy, contract_access,\n  preview, actual_result }", "↓ Contract failure domain→supported cadence/path\nItem periods→actual invoices→shared recovery\nAuthorize exact action→readback→contract access policy"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "单项失败、不同取消路径与trial恢复分别规划", "en": "Plan item-specific failure, cancellation paths and trial resume separately"},
+      "paragraphs": {"zh-CN": ["规划用例未执行；没有收款增益、留存或延迟实测。"], "en": ["Planned cases unexecuted; no measured collection lift, retention or latency."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["月度项失败但年服务已承诺", null, null, null], ["Portal与旧period-end路径", null, null, null], ["Unchanged anchor恢复无proration", null, null, null]], "en": [["Monthly failure with annual obligation", null, null, null], ["Portal versus legacy period-end", null, null, null], ["Resume unchanged anchor, no proration", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "按实际发票量核运营成本，不捏造统一续费倍数", "en": "Cost operations using actual invoice volume, not an invented renewal multiplier"},
+      "paragraphs": {"zh-CN": ["C=Billing支付条款+item集成+发票对账+恢复+合同访问+迁移支持。", "未验证数字价目；教程金额不作费率，未知不归零、不画性能条。"], "en": ["C=Billing/payment terms+item integration+invoice reconciliation+recovery+contract access+migration/support.", "No numeric price schedule verified; tutorial amounts are not fees. Unknowns not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先选共享商业生命周期，再决定把周期放一起", "en": "Choose the shared commercial lifecycle before grouping billing intervals"},
+      "paragraphs": {"zh-CN": ["核flexible与2025-06-30.basil以后基线、实际API/SDK及合同。原创合成，未独立复现。"], "en": ["Verify flexible mode, documented 2025-06-30.basil-or-later baseline, actual API/SDK and contract. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "可共享取消/催收的产品、item期间映射、支持路径和合同感知grace。", "en": "Products suited to shared cancellation/recovery, mapped item periods, supported paths and contract-aware grace."},
+      "not_for": {"zh-CN": "一个period概括所有item、分发票当独立恢复、取消整包假称只停一项。", "en": "One period for all items, separate invoices as isolated recovery or whole-bundle cancel misrepresented as one item."}
+    }
+  ]
+}
