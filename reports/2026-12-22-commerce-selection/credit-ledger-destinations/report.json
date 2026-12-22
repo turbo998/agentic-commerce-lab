@@ -1,0 +1,64 @@
+{
+  "title": {"zh-CN": "SaaS补偿去向与额度恢复", "en": "SaaS credit destinations and grant restoration"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe customer invoice balance; accessed 2026-12-23", "url": "https://docs.stripe.com/billing/customer/balance"},
+    {"label": "Stripe credit-note API; accessed 2026-12-23", "url": "https://docs.stripe.com/api/credit_notes/create"},
+    {"label": "Stripe credit-note guide; accessed 2026-12-23", "url": "https://docs.stripe.com/invoicing/dashboard/credit-notes"},
+    {"label": "Stripe programmatic credit notes; accessed 2026-12-23", "url": "https://docs.stripe.com/invoicing/integration/programmatic-credit-notes"},
+    {"label": "Stripe billing credits; accessed 2026-12-23", "url": "https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · SAAS CREDIT DESTINATIONS",
+      "headline": {"zh-CN": "Credit note不恢复原grant，发票余额也不是现金", "en": "A credit note does not restore grants; invoice credit is not cash"},
+      "paragraphs": {"zh-CN": ["官方区分发票余额、billing grant及客户现金；商家退款资金又独立。合成纠错研究，无真实操作。"], "en": ["Official docs separate invoice balance, billing grants and customer cash; business refund funds are separate too. Synthetic correction study; no operations."]},
+      "columns": {"zh-CN": ["场景：部分grant出资的服务纠错", "输入：原行、授权结果、历史操作", "输出：减债/退款/发票credit/新grant"], "en": ["Case: partly grant-funded service correction", "Input: original lines, outcome, prior actions", "Output: debt/refund/invoice credit/new grant"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: PARTLY GRANT-FUNDED INVOICE",
+      "headline": {"zh-CN": "先preview原行归属，再分配货币与补发额度", "en": "Preview original-line attribution before allocating money and replacement credits"},
+      "paragraphs": {"zh-CN": ["Grant份额可减少credit note货币total；credit_amount只增加发票余额。", "替代grant单独授权范围和期限；paid-with-credit不证明新收款。"], "en": ["Grant attribution can reduce the credit-note monetary total; credit_amount funds invoice balance only.", "Authorize replacement grant scope and expiry separately; paid-with-credit is not new cash receipt."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "同叫credit，三个结果不能互换", "en": "Three outcomes called credit are not interchangeable"},
+      "paragraphs": {"zh-CN": ["✕标记错误推论，不是执行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["credit_amount", "补回用量grant", "✕发票余额", "核目标账本"], ["作废恢复额", "必定可消费", "✕可能过期", "查available"], ["out-of-band", "已银行转账", "✕仅记录", "独立核资金"]], "en": [["credit_amount", "Restores grant", "✕Invoice balance", "Read destination"], ["Void reinstatement", "Must be spendable", "✕May expire", "Read available"], ["Out-of-band", "Bank sent funds", "✕Record only", "Reconcile funds"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "发票调整与指定open应用的正负号合同不同", "en": "Adjustment and selected-open application use different sign contracts"},
+      "paragraphs": {"zh-CN": ["指定open应用为Public preview，写/读固定2026-11-18.preview。无独立unapply，反向调整不撤销已用额。"], "en": ["Selected-open application is Public preview; pin 2026-11-18.preview on write/read. No standalone unapply; opposite adjustment does not undo use."]},
+      "code": {"zh-CN": ["{ account, customer, mode, currency,\n  invoice, original_lines, prior_actions,\n  intended_outcome, grant_attribution,\n  monetary_allocation, replacement_grant,\n  operation_id, verified_destinations }", "↓ post_payment_amount =\n新退款 + 关联旧退款 + 发票credit + 外部记录\n超时同请求同key；新意图新身份"], "en": ["{ account, customer, mode, currency,\n  invoice, original_lines, prior_actions,\n  intended_outcome, grant_attribution,\n  monetary_allocation, replacement_grant,\n  operation_id, verified_destinations }", "↓ post_payment_amount =\nnew refund + linked refund + invoice credit + external record\nTimeout: same request/key; new intent: new identity"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "过期、已退款和请求超时分别规划演练", "en": "Plan expiry, existing-refund and timeout cases separately"},
+      "paragraphs": {"zh-CN": ["用例未执行；没有恢复率、准确率或延迟成绩。"], "en": ["Cases unexecuted; no measured recovery rate, accuracy or latency."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["发票void但grant已到期", null, null, null], ["已有refund再发credit", null, null, null], ["应用成功响应丢失", null, null, null]], "en": [["Invoice void after grant expiry", null, null, null], ["Credit after existing refund", null, null, null], ["Application response lost", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "退款完成与grant可用独立观察，不捏造耗时", "en": "Observe refund completion and grant availability separately, without invented timings"},
+      "paragraphs": {"zh-CN": ["C=适用平台支付费+集成+财税审核+对账+例外+grant增量服务成本。", "未验证数字价目；合成比例示意不是生产税务/计费公式。未知费用不归零，不画性能条。"], "en": ["C=applicable platform/payment fees+integration+finance/tax review+reconciliation+exceptions+incremental grant servicing.", "No numeric list schedule verified. Synthetic proportions are not production tax/rating rules. Unknown fees are not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "按目标义务和真实历史核对，不合并成钱包余额", "en": "Reconcile intended obligations and actual histories, not one wallet balance"},
+      "paragraphs": {"zh-CN": ["账户、币种、税、版本与合同另核；原创合成，未独立复现。"], "en": ["Verify account, currency, tax, versions and contracts. Original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "原行preview、明确货币分配、单独grant授权、稳定重试和去向读回。", "en": "Original-line preview, explicit monetary allocation, separate grant authority, stable retries and destination readback."},
+      "not_for": {"zh-CN": "Credit note当grant补回、credit当现金、记录当转账、发票void当无害撤销。", "en": "Credit notes as grant restoration, credits as cash, records as transfers or invoice void as harmless undo."}
+    }
+  ]
+}

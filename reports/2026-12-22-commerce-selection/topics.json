@@ -118,5 +118,11 @@
     "headline": {"zh-CN": "应付自动批准、资金扣款、会计导出与供应商到账分开", "en": "Separate payable auto-approval, funding debit, accounting export and vendor delivery"},
     "summary": {"zh-CN": "Ramp draft/approved创建、非卡funding-leg readiness及bill/payment分导出；公开费用和账户豁免另列。", "en": "Ramp draft/approved creation, non-card funding-leg readiness and separate bill/payment export, with public fees and account waivers labelled independently."},
     "faq": {"zh-CN": "docs/b2b-payables-draft-approval-funding-export-vendor-delivery-selection-faq.md", "en": "docs/b2b-payables-draft-approval-funding-export-vendor-delivery-selection-faq.en.md"}
+  },
+  {
+    "round": 21, "key": "credit-ledger-destinations", "category": "saas",
+    "headline": {"zh-CN": "SaaS补偿分别核对发票credit、替代grant与实际退款", "en": "SaaS compensation separates invoice credit, replacement grants and actual refunds"},
+    "summary": {"zh-CN": "Stripe原行grant归属、credit note/void恢复差异及指定open发票抵扣Public preview，防止重复补偿。", "en": "Stripe original-line grant attribution, credit-note versus void restoration and selected-open-invoice Public preview, without duplicate compensation."},
+    "faq": {"zh-CN": "docs/saas-invoice-balance-credit-grant-restoration-refund-selection-faq.md", "en": "docs/saas-invoice-balance-credit-grant-restoration-refund-selection-faq.en.md"}
   }
 ]
