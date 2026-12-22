@@ -186,4 +186,11 @@
     "summary": {"zh-CN": "v2准确批准、可选套餐、套餐/席位分步、十秒自动接受窗口与CSP/转移限制；不是激活研究重命名。", "en": "v2 exact approvals, eligible plans, separate plan/seat operations, ten-second auto-acceptance window and CSP/transfer restrictions; distinct from activation."},
     "faq": {"zh-CN": "docs/saas-marketplace-plan-quantity-operation-entitlement-selection-faq.md", "en": "docs/saas-marketplace-plan-quantity-operation-entitlement-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 32, "key": "tax-rounding-allocation", "category": "payments",
+    "headline": {"zh-CN": "税率归组舍入、行分摊、PDF净价和法律税务判断分离", "en": "Separate grouped tax rounding, line allocations, PDF net display and legal tax conclusions"},
+    "summary": {"zh-CN": "Stripe自动/手工舍入不同契约、Tax API折后税基、定稿税率与申报币种注意事项；不自动核销尾差。", "en": "Stripe automatic/manual rounding contracts, discounted Tax API bases, finalization rates and filing-currency caveats, without automatic variance write-offs."},
+    "faq": {"zh-CN": "docs/commerce-tax-rounding-allocation-net-display-selection-faq.md", "en": "docs/commerce-tax-rounding-allocation-net-display-selection-faq.en.md"}
+  }
 ]
