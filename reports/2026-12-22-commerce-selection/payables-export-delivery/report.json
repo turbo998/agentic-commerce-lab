@@ -1,0 +1,64 @@
+{
+  "title": {"zh-CN": "应付草稿、资金导出与供应商到账", "en": "Payable drafts, exports and vendor delivery"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Ramp Bill Pay official body; accessed 2026-12-23", "url": "https://docs.ramp.com/llms-guides/bill-pay.txt"},
+    {"label": "Ramp Bill Payments official body; accessed 2026-12-23", "url": "https://docs.ramp.com/llms-guides/bill-payments.txt"},
+    {"label": "Ramp data relationships official body; accessed 2026-12-23", "url": "https://docs.ramp.com/llms-guides/data-relationships.txt"},
+    {"label": "Ramp ERP official body; accessed 2026-12-23", "url": "https://docs.ramp.com/llms-guides/erp-integrations.txt"},
+    {"label": "Ramp method terms and public fees; accessed 2026-12-23", "url": "https://support.ramp.com/bill-payment-methods-and-timelines/"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · OUTBOUND PAYABLE STATES",
+      "headline": {"zh-CN": "ERP付款可导出，供应商却仍待到账", "en": "ERP payment export can complete while the vendor still awaits funds"},
+      "paragraphs": {"zh-CN": ["Ramp官方区分批准、资金扣款、会计导出与vendor delivery。合成AP研究，无账单或支付操作。"], "en": ["Ramp distinguishes approval, funding debit, accounting export and vendor delivery. Synthetic AP study, no bills or payments operated."]},
+      "columns": {"zh-CN": ["场景：常规供应商银行付款", "输入：权限、实体、发票和状态", "路径：草稿/批准→资金→导出/到账"], "en": ["Case: ordinary supplier bank payment", "Input: authority, entity, invoice, states", "Path: draft/approve→fund→export/deliver"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: BILL PREPARATION AND EXPORT",
+      "headline": {"zh-CN": "POST /bills是自动批准，不是准备草稿", "en": "POST /bills creates auto-approved bills, not drafts"},
+      "paragraphs": {"zh-CN": ["要求审核时走draft提交配置流程；Developer API无bill approval endpoint，不能把任意tool call当审阅。", "Funding-leg ready可出现在OPEN；已导出不证明vendor收到。"], "en": ["Use draft submission when review is required. Developer API has no bill-approval endpoint; arbitrary tool calls are not reviewer decisions.", "Funding-leg readiness can occur while OPEN; exported is not vendor received."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三个成功标签都不能替代真实路径证据", "en": "Three success labels do not replace route-specific evidence"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["APPROVED创建", "人工审核过", "✕API自动", "查权限/路径"], ["payment sync ready", "vendor已收", "✕可能只扣款", "查delivery"], ["BILL_AND_PAYMENT_SYNCED", "必须PAID", "✕可仍OPEN", "独立追踪"]], "en": [["Created APPROVED", "Human reviewed", "✕API auto-approval", "Check authority"], ["Payment sync ready", "Vendor received", "✕Funding may suffice", "Read delivery"], ["BILL_AND_PAYMENT_SYNCED", "Must be PAID", "✕Can remain OPEN", "Track independently"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Bill创建与同步确认有不同重试合同", "en": "Bill creation and sync acknowledgment have different retry contracts"},
+      "paragraphs": {"zh-CN": ["POST /bills未文档化幂等键，未知结果先核原vendor/invoice；sync ack有自己的幂等和ERP引用。"], "en": ["POST /bills has no documented idempotency key; reconcile unknown vendor/invoice creates. Sync acknowledgment has its own idempotency and ERP reference."]},
+      "code": {"zh-CN": ["{ entity, invoice_identity, bill_vendor,\n  approved_payment_account, approval_route,\n  bill_status, funding_evidence,\n  bill_export_ref, payment_export_ref,\n  vendor_delivery_evidence, exceptions }", "↓ Bill先入ERP→BILL_SYNC\n再入合格payment→BILL_PAYMENT_SYNC\nready候选非历史；不重试付款来修复导出"], "en": ["{ entity, invoice_identity, bill_vendor,\n  approved_payment_account, approval_route,\n  bill_status, funding_evidence,\n  bill_export_ref, payment_export_ref,\n  vendor_delivery_evidence, exceptions }", "↓ ERP bill→BILL_SYNC\nThen eligible payment→BILL_PAYMENT_SYNC\nReadiness is not history; export repair≠repayment"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "草稿权限、部分付款及先导出后到账分别演练", "en": "Exercise draft authority, partial payments and export-before-delivery separately"},
+      "paragraphs": {"zh-CN": ["用例仅规划，未执行；没有支付成功率或关账节省实测。"], "en": ["Planned, unexecuted; no measured payment success or accounting-close savings."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["Draft误路由approved create", null, null, null], ["OPEN但可导出付款", null, null, null], ["已写ERP但ack丢失", null, null, null]], "en": [["Draft routed to approved create", null, null, null], ["OPEN but payment export ready", null, null, null], ["ERP posted, acknowledgment lost", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "请求到账日不是保证，公开费率不是实测成本", "en": "Requested arrival is not guaranteed; list prices are not measured cost"},
+      "paragraphs": {"zh-CN": ["公开ACH USD0.59/笔等价目单列，Ramp Checking合格费可豁免；用量未指定、合同另核。", "分别观察批准、扣款、导出和到账；C=适用费+集成+审核+ERP+对账+例外。未测不画图。"], "en": ["Public ACH USD0.59/transaction and other rates are separately labelled; eligible Ramp Checking fees may be waived. Usage unspecified; verify contracts.", "Observe approval, debit, export and delivery separately. C=applicable fees+integration+review+ERP+reconciliation+exceptions. Unmeasured, no bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "按实际权限和状态解释，不共用一个paid布尔值", "en": "Use actual authority and lifecycle evidence, not one paid boolean"},
+      "paragraphs": {"zh-CN": ["Bill Pay/账户准入另核；Payments API标Beta。原创合成，未独立复现。"], "en": ["Verify Bill Pay/account eligibility; Payments API labelled Beta. Original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "显式draft/approved路径、真实payee、先bill后payment、唯一ERP和独立到账监控。", "en": "Explicit draft/approved routes, actual payee, bill-before-payment export, unique ERP posting and independent delivery monitoring."},
+      "not_for": {"zh-CN": "创建当审核、trace当扣妥、synced当收到、修导出而再付款、未知费为零。", "en": "Creation as review, trace as cleared debit, synced as receipt, repayment to repair export or unknown fees as zero."}
+    }
+  ]
+}

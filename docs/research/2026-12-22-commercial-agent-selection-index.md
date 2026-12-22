@@ -25,6 +25,7 @@
 | 17 | [企业费用卡：授权政策、真实清算及ERP ready/post/ack对账](../corporate-card-authorization-clearing-erp-export-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/card-clearing-erp/index.html) |
 | 18 | [促销退货：原折扣分摊、核销回滚、客户现金及独立出资claim](../retail-promotion-funding-return-allocation-redemption-rollback-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/promotion-funding-returns/index.html) |
 | 19 | [B2B询报价：可比到岸成本、内部评估、供应商有效期与准确授标权限](../b2b-rfq-evaluated-cost-quote-validity-award-authority-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/rfq-evaluated-validity/index.html) |
+| 20 | [B2B应付：草稿/自动批准创建、资金扣款、bill/payment导出与供应商到账](../b2b-payables-draft-approval-funding-export-vendor-delivery-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/payables-export-delivery/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 

@@ -112,5 +112,11 @@
     "headline": {"zh-CN": "RFQ评估成本、供应商有效期和采购承诺分别取证", "en": "RFQ evaluated cost, supplier validity and purchasing commitment need separate evidence"},
     "summary": {"zh-CN": "D365数量/输出/自动批准与Oracle26D内外部factor、仅参考award date；未知成本不归零。", "en": "D365 quantities/output/automatic approval and Oracle 26D external/internal factors and informational award dates; unknown costs never become zero."},
     "faq": {"zh-CN": "docs/b2b-rfq-evaluated-cost-quote-validity-award-authority-selection-faq.md", "en": "docs/b2b-rfq-evaluated-cost-quote-validity-award-authority-selection-faq.en.md"}
+  },
+  {
+    "round": 20, "key": "payables-export-delivery", "category": "enterprise",
+    "headline": {"zh-CN": "应付自动批准、资金扣款、会计导出与供应商到账分开", "en": "Separate payable auto-approval, funding debit, accounting export and vendor delivery"},
+    "summary": {"zh-CN": "Ramp draft/approved创建、非卡funding-leg readiness及bill/payment分导出；公开费用和账户豁免另列。", "en": "Ramp draft/approved creation, non-card funding-leg readiness and separate bill/payment export, with public fees and account waivers labelled independently."},
+    "faq": {"zh-CN": "docs/b2b-payables-draft-approval-funding-export-vendor-delivery-selection-faq.md", "en": "docs/b2b-payables-draft-approval-funding-export-vendor-delivery-selection-faq.en.md"}
   }
 ]

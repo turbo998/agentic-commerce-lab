@@ -25,6 +25,7 @@ Only new independent topics count for this shift. Cases are `synthetic`; unknown
 | 17 | [Corporate expense cards: authorization policy, clearing events and ERP-ready/post/ack reconciliation](../corporate-card-authorization-clearing-erp-export-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/card-clearing-erp/index.en.html) |
 | 18 | [Promotional returns: original discount allocation, redemption rollback, customer cash and separate funding claims](../retail-promotion-funding-return-allocation-redemption-rollback-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/promotion-funding-returns/index.en.html) |
 | 19 | [B2B RFQs: comparable landed cost, internal evaluation factors, supplier validity and exact award authority](../b2b-rfq-evaluated-cost-quote-validity-award-authority-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/rfq-evaluated-validity/index.en.html) |
+| 20 | [B2B payables: draft versus auto-approved creation, funding debit, bill/payment ERP export and vendor delivery](../b2b-payables-draft-approval-funding-export-vendor-delivery-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/payables-export-delivery/index.en.html) |
 
 **Current capability check:** official documentation describes SPT referral fees as private preview, with no automatic fee reversal on refunds and outside-resolution restrictions even at zero percent. Exact release date and daily popularity were not established.
 
