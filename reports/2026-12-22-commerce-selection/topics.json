@@ -88,5 +88,11 @@
     "headline": {"zh-CN": "订单编辑成功与PAID都不单独证明补款收妥", "en": "Successful edits and PAID do not independently prove supplemental cash"},
     "summary": {"zh-CN": "Shopify commit、invoice、授权capture、mandate与write-off分层；固定2026-10并限定2027-01前瞻API。", "en": "Separate Shopify commit, invoice, authorization capture, mandate and write-off, with pinned 2026-10 references and qualified 2027-01 APIs."},
     "faq": {"zh-CN": "docs/retail-order-edit-commit-supplemental-collection-writeoff-selection-faq.md", "en": "docs/retail-order-edit-commit-supplemental-collection-writeoff-selection-faq.en.md"}
+  },
+  {
+    "round": 16, "key": "return-receipt-ledgers", "category": "commerce",
+    "headline": {"zh-CN": "退货收到不等于库存回收、贷项或退款结清", "en": "Received returns do not settle stock recovery, credits or refunds"},
+    "summary": {"zh-CN": "D365原发票/处置/物理与财务过账，对照Shopify可选退款、换货hold和独立交易证据。", "en": "D365 original invoices, dispositions and physical/financial posting versus Shopify optional refunds, exchange holds and independent transaction evidence."},
+    "faq": {"zh-CN": "docs/retail-return-receipt-disposition-credit-refund-evidence-selection-faq.md", "en": "docs/retail-return-receipt-disposition-credit-refund-evidence-selection-faq.en.md"}
   }
 ]

@@ -21,6 +21,7 @@ Only new independent topics count for this shift. Cases are `synthetic`; unknown
 | 13 | [PayPal resource states: buyer approval, order completion, capture, void and refund evidence](../paypal-order-approved-capture-refund-state-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/paypal-resource-states/index.en.html) |
 | 14 | [SaaS contract amendments: informational dates, action-specific billing triggers and schedule release/cancel](../saas-contract-amendment-trigger-dates-billing-schedules-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/contract-trigger-schedules/index.en.html) |
 | 15 | [Retail order edits: supplemental collection, mandate authority, manual records and non-cash write-offs](../retail-order-edit-commit-supplemental-collection-writeoff-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/order-edit-collection/index.en.html) |
+| 16 | [Retail reverse-logistics receipt: accepted quantities, disposition, stock costing, credit and actual refund evidence](../retail-return-receipt-disposition-credit-refund-evidence-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/return-receipt-ledgers/index.en.html) |
 
 **Current capability check:** official documentation describes SPT referral fees as private preview, with no automatic fee reversal on refunds and outside-resolution restrictions even at zero percent. Exact release date and daily popularity were not established.
 

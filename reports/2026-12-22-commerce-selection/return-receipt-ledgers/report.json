@@ -1,0 +1,65 @@
+{
+  "title": {"zh-CN": "退货收货、处置与客户贷项", "en": "Return receipt, disposition and credit"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "D365 Sales returns; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/sales-returns"},
+    {"label": "Shopify 2026-10 returnProcess; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/returnProcess"},
+    {"label": "Shopify 2026-10 ReturnProcessInput; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/input-objects/ReturnProcessInput"},
+    {"label": "Shopify 2026-10 returnClose; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/returnClose"},
+    {"label": "Shopify 2026-10 Refund; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/Refund"},
+    {"label": "Shopify exchanges, version-qualified examples; accessed 2026-12-23", "url": "https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps/manage-exchanges"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · RETURN EVIDENCE",
+      "headline": {"zh-CN": "包裹收到不等于库存、贷项或退款已完成", "en": "Parcel receipt does not complete stock, credit or refund obligations"},
+      "paragraphs": {"zh-CN": ["D365区分到货、处置、实物和财务；Shopify退款可选，CLOSED不是现金证据。"], "en": ["D365 separates arrival, disposition, physical and financial effects; Shopify refunds are optional and CLOSED is not cash evidence."]},
+      "columns": {"zh-CN": ["场景：服饰部分退回、混合品相", "输入：原行、实收、处置和财务引用", "路径：核验→分账→按义务关闭"], "en": ["Case: partial apparel return, mixed condition", "Input: original lines, receipt, disposition, finance", "Path: validate→reconcile→close by obligation"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: PARTIAL WAREHOUSE RECEIPT",
+      "headline": {"zh-CN": "原销售成本与客户退款价格必须分开", "en": "Original sales cost and customer refund price must stay separate"},
+      "paragraphs": {"zh-CN": ["D365原发票引用带回价格、折扣和成本，并校验退回数量；主数据默认值可能不同。", "部分收货和混合处置须按行追踪；授权数量不计回收库存。"], "en": ["D365 original-invoice references restore price, discount and cost and validate return quantity; master defaults can differ.", "Track partial receipts and mixed dispositions per line; authorized quantity is not recovered stock."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三个完成标签没有跨台账结清保证", "en": "Three completion labels do not settle every ledger"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["包裹送达", "全部可售回库", "✕待检验", "数量/处置"], ["returnProcess", "必发退款", "✕transfer可选", "读金融动作"], ["Return CLOSED", "现金到账", "✕case状态", "查真实交易"]], "en": [["Delivered parcel", "All sellable stock", "✕Inspect first", "Quantity/disposition"], ["returnProcess", "Refund issued", "✕Optional transfer", "Read finance"], ["Return CLOSED", "Cash received", "✕Case status", "Read transactions"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "实物过账、贷项和支付保持独立引用", "en": "Keep physical posting, credit and payment references independent"},
+      "paragraphs": {"zh-CN": ["D365可在开票中完成实物步骤，不发明必需两次API；Shopify幂等directive限定2027-01。"], "en": ["D365 can perform physical steps during invoicing: no invented mandatory two-API flow. Shopify directive is qualified 2027-01."]},
+      "code": {"zh-CN": ["{ original_invoice_or_fulfillment_line,\n  return_ref, receipt_ref, location,\n  expected_qty, accepted_qty, disposition,\n  physical_posting_ref, credit_ref,\n  refund_transactions, open_obligations }", "↓ 原行核验→批准处置→实际过账→对账\n重复扫描不重复回库或返款\nCredit only不虚构实物；CLOSED不删财务例外"], "en": ["{ original_invoice_or_fulfillment_line,\n  return_ref, receipt_ref, location,\n  expected_qty, accepted_qty, disposition,\n  physical_posting_ref, credit_ref,\n  refund_transactions, open_obligations }", "↓ validate→approve→post effects→reconcile\nDuplicate scans must not restock/refund twice\nCredit only creates no fictional physical stock"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "重复收货、混合处置和迟到失败分别演练", "en": "Exercise duplicate receipts, mixed dispositions and late failure separately"},
+      "paragraphs": {"zh-CN": ["规划用例未执行；没有回收率、欺诈率或避免损失实测。"], "en": ["Planned cases not executed; no measured recovery, fraud or prevented-loss rate."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["重复扫描与部分数量", null, null, null], ["回库/报废/credit only", null, null, null], ["库存已过账、退款未决", null, null, null]], "en": [["Duplicate scan / partial quantity", null, null, null], ["Restock / scrap / credit only", null, null, null], ["Stock posted, refund unresolved", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "物流关闭和退款到账没有同一时钟", "en": "Logistics closure and refund receipt have different clocks"},
+      "paragraphs": {"zh-CN": ["分别观察到货、检验、库存过账、贷项、退款交易和客户可见；未测不画图。", "C=运费+收货检验+处置+系统+财务对账+例外+适用支付费；未知非零。"], "en": ["Observe arrival, inspection, stock posting, credit, refund transaction and customer visibility separately; unmeasured, no bars.", "C=freight+receiving/inspection+disposition+systems+finance+exceptions+applicable payment fees. Unknown is not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "以各项义务证据关闭工作，不用全局已退布尔值", "en": "Close work from obligation evidence, not one global returned boolean"},
+      "paragraphs": {"zh-CN": ["官方正文已读；非所有租户资格或2027-01稳定发布证明。原创合成，未独立复现。"], "en": ["Official bodies read; not all-tenant eligibility or proof of a stable 2027-01 release. Original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "原行与成本、实际数量/处置、独立贷项/交易和持续例外对账。", "en": "Original lines/costs, actual quantities/dispositions, separate credits/transactions and persistent exception reconciliation."},
+      "not_for": {"zh-CN": "扫描即回库、处理即退款、CLOSED即到账、重复事件再执行整套操作。", "en": "Scan as stock, process as refund, CLOSED as receipt or replaying all effects on duplicate events."}
+    }
+  ]
+}
