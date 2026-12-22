@@ -16,5 +16,11 @@
     "headline": {"zh-CN": "锁位、锁价、企业批准与出票不能混为成功", "en": "Separate seat holds, price guarantees, company approval and ticketing"},
     "summary": {"zh-CN": "Duffel hold/instant与Travelport票务工作流；明确多个期限、500未知付款和官方价目合成TCO。", "en": "Duffel hold/instant versus Travelport workflows, separate clocks, unknown payment outcomes and a list-price synthetic budget."},
     "faq": {"zh-CN": "docs/business-flight-hold-price-guarantee-ticketing-selection-faq.md", "en": "docs/business-flight-hold-price-guarantee-ticketing-selection-faq.en.md"}
+  },
+  {
+    "round": 4, "key": "subscription-previews", "category": "saas",
+    "headline": {"zh-CN": "降配预览负数，不代表退现金或已改权益", "en": "A negative downgrade preview is not a cash refund or access change"},
+    "summary": {"zh-CN": "Stripe、Paddle与Chargebee对比：预览/开票/付款/applied/权益、items和失败语义。", "en": "Stripe/Paddle/Chargebee preview, invoice, payment, applied-change and access boundaries; item and failure semantics."},
+    "faq": {"zh-CN": "docs/saas-retention-change-preview-payment-entitlement-selection-faq.md", "en": "docs/saas-retention-change-preview-payment-entitlement-selection-faq.en.md"}
   }
 ]
