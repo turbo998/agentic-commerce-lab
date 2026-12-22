@@ -1,0 +1,67 @@
+{
+  "title": {"zh-CN": "订单编辑、补收款与豁免", "en": "Order edits, collection and waivers"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify edit orders; accessed 2026-12-23", "url": "https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders"},
+    {"label": "2026-10 orderEditCommit; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/orderEditCommit"},
+    {"label": "2026-10 orderInvoiceSend; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/orderInvoiceSend"},
+    {"label": "2026-10 mandate payment; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/orderCreateMandatePayment"},
+    {"label": "2026-10 mandate job result; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/OrderCreateMandatePaymentJobResult"},
+    {"label": "2026-10 orderMarkAsPaid; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/orderMarkAsPaid"},
+    {"label": "Write-offs: API 2027-01+ qualifier; accessed 2026-12-23", "url": "https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/write-off-order-balances"},
+    {"label": "Capture payments; accessed 2026-12-23", "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/capturing-payments"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · POST-EDIT COLLECTION",
+      "headline": {"zh-CN": "编辑提交和PAID都不能单独证明补款收妥", "en": "Neither committed edits nor PAID alone proves supplemental cash"},
+      "paragraphs": {"zh-CN": ["编辑可留待收；全额write-off也可PAID。参考API固定2026-10，新write-off API标为2027-01+。"], "en": ["Edits can leave balances; full write-offs can also yield PAID. References pinned 2026-10; new write-off APIs documented 2027-01+."]},
+      "columns": {"zh-CN": ["场景：结账后加配件", "输入：编辑、当前余额、同意和支付", "路径：提交→重读→独立收款/豁免"], "en": ["Case: accessory after checkout", "Input: edit, balance, consent, payments", "Path: commit→read→collect/waive"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: SUPPLEMENTAL PAYMENT",
+      "headline": {"zh-CN": "原付款不提供无限加购扣款权限", "en": "The original payment does not grant unlimited upsell authority"},
+      "paragraphs": {"zh-CN": ["Capture不能超过原授权；invoice不是付款。有效mandate是独立动作，不能由编辑推导。", "Mandate amount字段需Plus；还要app/员工权限。Job done不等于成功。"], "en": ["Capture cannot exceed original authorization; invoices are not payments. A valid mandate is a separate action, not inferred from an edit.", "Mandate amount field requires Plus plus app/staff permissions. Job done is not success."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三种完成信号必须回到财务证据解释", "en": "Three completion signals require financial evidence"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["Commit成功", "已收到差价", "✕只改订单", "重读余额"], ["Job done", "扣款成功", "✕可有错误", "读status/交易"], ["PAID且有waiver", "全为现金", "✕含非现金", "分开核对"]], "en": [["Commit success", "Delta collected", "✕Order changed", "Read balance"], ["Job done", "Charge succeeded", "✕Errors possible", "Read status/payment"], ["PAID with waiver", "All cash", "✕Non-cash included", "Separate ledgers"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "编辑、收款尝试与豁免分别保存身份", "en": "Keep edit, collection-attempt and waiver identities separate"},
+      "paragraphs": {"zh-CN": ["应用记录，非通用API。orderMarkAsPaid按状态可记sale或capture，不是一概不扣款。"], "en": ["Application record, not a universal API. orderMarkAsPaid can record a sale or capture by state; not universally non-charging."]},
+      "code": {"zh-CN": ["{ order_ref, edit_ref, approved_scope,\n  current_total, outstanding, currency,\n  payment_attempt_ref, mandate_scope,\n  idempotency_key, actual_transactions,\n  waiver_refs, refund_obligations }", "↓ 批准→commit→重读→单一路径收款\ninvoice checkout与mandate不能重复收\n非现金豁免不记为真实收款"], "en": ["{ order_ref, edit_ref, approved_scope,\n  current_total, outstanding, currency,\n  payment_attempt_ref, mandate_scope,\n  idempotency_key, actual_transactions,\n  waiver_refs, refund_obligations }", "↓ approve→commit→read→one collection path\nCoordinate invoice checkout and mandate\nNon-cash waivers are not actual receipts"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "并发收款和旧版未知sale需独立演练", "en": "Concurrent collection and older unknown sales need separate exercises"},
+      "paragraphs": {"zh-CN": ["计划未执行，无支付成功率或损失节省实测。"], "en": ["Planned, unexecuted; no measured payment success or loss reduction."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["Invoice/mandate并发", null, null, null], ["Job结束但失败", null, null, null], ["UnknownSale及退款核销联动", null, null, null]], "en": [["Invoice/mandate race", null, null, null], ["Job done but failed", null, null, null], ["UnknownSale and refund/waiver interaction", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "编辑、通知和收款没有共同完成时钟", "en": "Edit, notification and collection have no shared completion clock"},
+      "paragraphs": {"zh-CN": ["分别测commit、邮件、买家支付、异步结果和履约；本轮未测不画图。", "C=集成+适用处理费+通知+对账+审核+例外+批准豁免；未知费非零。"], "en": ["Time commit, email, buyer payment, async result and fulfillment separately; unmeasured, no chart.", "C=integration+applicable processing+notifications+reconciliation+review+exceptions+approved waivers. Unknown fees are not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "以真实交易和豁免台账解释财务状态", "en": "Explain financial status through real transactions and waiver ledgers"},
+      "paragraphs": {"zh-CN": ["官方正文已读，非所有计划准入或2027-01稳定发布证明；原创合成，未独立复现。"], "en": ["Official bodies read, not all-plan admission or proof of a stable 2027-01 release; original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "版本限定、金额重读、范围同意、唯一收款和真实/非现金分账。", "en": "Version qualifiers, balance read-back, scoped consent, single collection and cash/non-cash separation."},
+      "not_for": {"zh-CN": "编辑即扣款、Job结束即成功、PAID全算现金、未知sale当零。", "en": "Edit as charge, job done as success, all PAID as cash or unknown sales as zero."}
+    }
+  ]
+}

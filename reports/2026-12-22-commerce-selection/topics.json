@@ -82,5 +82,11 @@
     "headline": {"zh-CN": "合同日期、计费触发与计划终止不能互相代替", "en": "Contract dates, billing triggers and schedule termination are not interchangeable"},
     "summary": {"zh-CN": "D365参考日期/首票限制、Zuora动作日期和Stripe release/cancel；未来变更按协议及证据映射。", "en": "D365 informational dates/invoice restrictions, Zuora action dates and Stripe release/cancel, mapped from approved agreements and evidence."},
     "faq": {"zh-CN": "docs/saas-contract-amendment-trigger-dates-billing-schedules-selection-faq.md", "en": "docs/saas-contract-amendment-trigger-dates-billing-schedules-selection-faq.en.md"}
+  },
+  {
+    "round": 15, "key": "order-edit-collection", "category": "commerce",
+    "headline": {"zh-CN": "订单编辑成功与PAID都不单独证明补款收妥", "en": "Successful edits and PAID do not independently prove supplemental cash"},
+    "summary": {"zh-CN": "Shopify commit、invoice、授权capture、mandate与write-off分层；固定2026-10并限定2027-01前瞻API。", "en": "Separate Shopify commit, invoice, authorization capture, mandate and write-off, with pinned 2026-10 references and qualified 2027-01 APIs."},
+    "faq": {"zh-CN": "docs/retail-order-edit-commit-supplemental-collection-writeoff-selection-faq.md", "en": "docs/retail-order-edit-commit-supplemental-collection-writeoff-selection-faq.en.md"}
   }
 ]

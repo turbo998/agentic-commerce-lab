@@ -20,6 +20,7 @@
 | 12 | [异步B2B银行支付：款项分配、订单释放与迟到退回应收](../b2b-async-bank-payment-cash-application-fulfillment-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/async-bank-fulfillment/index.html) |
 | 13 | [PayPal资源状态：买家批准、订单完成、capture、void与退款证据](../paypal-order-approved-capture-refund-state-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/paypal-resource-states/index.html) |
 | 14 | [SaaS合同变更：参考日期、动作专属计费触发与计划release/cancel](../saas-contract-amendment-trigger-dates-billing-schedules-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/contract-trigger-schedules/index.html) |
+| 15 | [零售订单编辑：补款、mandate权限、人工记账与非现金write-off](../retail-order-edit-commit-supplemental-collection-writeoff-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/order-edit-collection/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 
