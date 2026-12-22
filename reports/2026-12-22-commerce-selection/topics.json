@@ -207,4 +207,11 @@
     "summary": {"zh-CN": "Shopify Plus草稿subtotal定金、review不立即扣、Payments存卡、到期不自动扣及独立Flow路径。", "en": "Shopify Plus draft subtotal deposits, uncaptured review checkout, Payments vaulting, no charge from maturity alone and separately configured Flow."},
     "faq": {"zh-CN": "docs/b2b-deposit-review-payment-term-collection-selection-faq.md", "en": "docs/b2b-deposit-review-payment-term-collection-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 35, "key": "ota-booking-recovery", "category": "commerce",
+    "headline": {"zh-CN": "OTA超时、早404与pending样式都需按原reference恢复", "en": "Recover OTA timeout, early 404 and pending-like output under the original reference"},
+    "summary": {"zh-CN": "Rapid Lodging同明细同身份、有限定not-found、短寿命链接与变价授权；厂商时间指导不是实测SLA。", "en": "Rapid Lodging same-details identity, qualified not-found, short-lived links and changed-price authority; vendor timing guidance is not measured SLA."},
+    "faq": {"zh-CN": "docs/ota-booking-unknown-outcome-affiliate-recovery-selection-faq.md", "en": "docs/ota-booking-unknown-outcome-affiliate-recovery-selection-faq.en.md"}
+  }
 ]
