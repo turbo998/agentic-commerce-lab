@@ -166,5 +166,11 @@
     "headline": {"zh-CN": "PO变更生效、正式供应商回复和下游执行资格分别取证", "en": "PO change implementation, formal supplier response and downstream eligibility need separate evidence"},
     "summary": {"zh-CN": "Oracle26D内部/外部版本、implementation重验证及pending-ack交付opt-in，对照D365 pro-forma/重审与剩余量。", "en": "Oracle26D internal/external revisions, implementation revalidation and pending-ack delivery opt-in, contrasted with D365 pro-forma/reapproval/remainder semantics."},
     "faq": {"zh-CN": "docs/b2b-po-change-order-active-revision-supplier-acknowledgment-selection-faq.md", "en": "docs/b2b-po-change-order-active-revision-supplier-acknowledgment-selection-faq.en.md"}
+  },
+  {
+    "round": 29, "key": "cash-discount-settlement", "category": "payments",
+    "headline": {"zh-CN": "B2B早付折扣、尾差容差和债务减免分别授权核算", "en": "Authorize and account for B2B early discounts, residual tolerance and debt concessions separately"},
+    "summary": {"zh-CN": "D365 AR/AP部分付款及贷项独立参数、多窗口实际折扣、Full settlement和非现金差额；不把结清当收足款。", "en": "D365 AR/AP partial-payment/credit parameters, actual multi-window discounts, Full settlement and noncash differences; settled does not mean full cash."},
+    "faq": {"zh-CN": "docs/b2b-cash-discount-partial-settlement-credit-note-tolerance-selection-faq.md", "en": "docs/b2b-cash-discount-partial-settlement-credit-note-tolerance-selection-faq.en.md"}
   }
 ]

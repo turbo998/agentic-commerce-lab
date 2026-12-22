@@ -1,0 +1,63 @@
+{
+  "title": {"zh-CN": "现金折扣与部分结算分类", "en": "Cash discounts and partial-settlement classification"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "D365 vendor partial payments; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-payments-partial-amount"},
+    {"label": "D365 customer partial payments; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/customer-payments-partial-amount"},
+    {"label": "D365 multiple discount windows; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/settle-partial-customer-payment-multiple-discount-periods"},
+    {"label": "D365 credit-note discounts; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/settle-partial-customer-payment-discounts-credit-notes"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · CASH DISCOUNT SETTLEMENT",
+      "headline": {"zh-CN": "少付现金可结清发票，差额不因此成为付款", "en": "Less cash can settle an invoice without making the difference a payment"},
+      "paragraphs": {"zh-CN": ["D365区分部分余额、现金折扣、容差及客户Full settlement。合成B2B研究，无过账/支付操作。"], "en": ["D365 distinguishes partial balances, cash discounts, tolerance and customer Full settlement. Synthetic B2B study, no posting/payment operations."]},
+      "columns": {"zh-CN": ["场景：分期收款与供应商早付", "输入：原条款、窗口、参数、历史", "输出：现金/折扣/尾差/余额分离"], "en": ["Case: installments and early supplier payment", "Input: terms, windows, settings, history", "Output: cash/discount/residual/balance separately"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: MULTIPLE DISCOUNT WINDOWS",
+      "headline": {"zh-CN": "后一期按其合格窗口和剩余额，不重套原发票折扣", "en": "Later installments use their eligible window and remainder, not the original full-invoice discount"},
+      "paragraphs": {"zh-CN": ["部分付款与credit note各有AR/AP参数；不能叠加窗口比例。", "预览名义字段不等于已取折扣；过账可按实际分配重算。"], "en": ["Partial payments and credit notes have separate AR/AP parameters; discount windows do not stack.", "Nominal preview fields are not the actual discount taken; posting can recalculate for the real allocation."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "折扣、容差和债务减免不能用一个short-pay标签", "en": "Discounts, tolerance and debt concessions need more than one short-pay label"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["普通部分付款", "余款都减免", "✕仍未结", "保留余额"], ["容差过账", "又收到现金", "✕非现金", "查科目"], ["Full settlement", "仅匹配动作", "✕可额外折扣", "独立授权"]], "en": [["Ordinary partial payment", "Remainder waived", "✕Still open", "Keep balance"], ["Tolerance posting", "More cash received", "✕Noncash", "Read accounts"], ["Full settlement", "Only matching", "✕Extra concession", "Separate authority"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "原发票折扣历史决定贷项净额，不能重复补偿", "en": "Original discount history informs net credit-note economics, avoiding double benefit"},
+      "paragraphs": {"zh-CN": ["按原生参数/税/币种/舍入核贷项反向折扣；credit应用不同于退款现金。"], "en": ["Use native settings/tax/currency/rounding for credit-note discount reversal; credit application is not refunded cash."]},
+      "code": {"zh-CN": ["{ company, ar_ap, original_invoice,\n  payment_and_credit, actual_bank_amount,\n  discount_terms, eligible_window,\n  prior_settlements, native_parameters,\n  concession_authority, posted_components,\n  residual, reconciliation }", "↓ 原条款/历史→准确分配及差额分类\n财务授权→原生结算重算→凭证读回\n现金、折扣、容差、减免、余额分开"], "en": ["{ company, ar_ap, original_invoice,\n  payment_and_credit, actual_bank_amount,\n  discount_terms, eligible_window,\n  prior_settlements, native_parameters,\n  concession_authority, posted_components,\n  residual, reconciliation }", "↓ Terms/history→exact allocation and classification\nFinance authority→native recalculation→voucher readback\nSeparate cash, discount, tolerance, concession, balance"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "窗口变化、超容差和已折扣贷项分别规划", "en": "Plan changed windows, excess residuals and previously discounted credits separately"},
+      "paragraphs": {"zh-CN": ["规划用例未执行；没有收款率、节省或延迟实测。"], "en": ["Planned cases unexecuted; no measured collection rate, savings or latency."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["后期付款落入另一窗口", null, null, null], ["余款超过配置容差", null, null, null], ["原已取折扣后退货", null, null, null]], "en": [["Later payment in another window", null, null, null], ["Residual exceeds configured tolerance", null, null, null], ["Return after original cash discount", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "教程百分比不是商业报价，早付收益还需扣资金成本", "en": "Tutorial percentages are not offers; early-payment benefit must account for funding cost"},
+      "paragraphs": {"zh-CN": ["C=ERP银行条款+参数集成+分配审核+结算对账+例外减免治理。", "未验证数字价目或融资率，量/时长未知；不归零、不画性能条。"], "en": ["C=ERP/bank terms+settings integration+allocation review+settlement reconciliation+exception/concession governance.", "No numeric prices or funding rates verified; volume/time unknown. Not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "先判差额依据，再授权过账，不拿结清状态代替现金", "en": "Classify the difference before posting authority; settled status is not cash"},
+      "paragraphs": {"zh-CN": ["核实际AR/AP配置和不一致文档引用；原创合成，未独立复现。"], "en": ["Verify actual AR/AP configuration and inconsistent documentation cross-references. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "真实条款、窗口、独立参数、已过账分量、信用减免授权和银行对账。", "en": "Actual terms/windows, separate parameters, posted components, concession authority and bank reconciliation."},
+      "not_for": {"zh-CN": "少付都当折扣、叠窗口、扩大容差、Full settlement暗中减债或贷项重复返利。", "en": "All short-pay as discount, stacked windows, expanded tolerance, hidden Full-settlement concession or double credit benefit."}
+    }
+  ]
+}
