@@ -1,0 +1,66 @@
+{
+  "title": {"zh-CN": "店面事件与用途同意合同", "en": "Storefront events and purpose-consent contracts"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify privacy requirements; accessed 2026-12-23", "url": "https://shopify.dev/docs/apps/launch/privacy-requirements"},
+    {"label": "Shopify pixel privacy; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/web-pixels-api/pixel-privacy"},
+    {"label": "Shopify Customer Privacy API; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/customer-privacy"},
+    {"label": "Shopify storefront events; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/storefront-events-and-actions/events"},
+    {"label": "Shopify pixel analytics; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/web-pixels-api/standard-api/analytics"},
+    {"label": "Shopify dataSaleOptOut, resolved 2026-10; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/dataSaleOptOut"},
+    {"label": "Shopify Checkout Kit privacy; accessed 2026-12-23", "url": "https://shopify.dev/docs/storefronts/mobile/checkout-kit/privacy-compliance"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · STOREFRONT PURPOSE CONTRACTS",
+      "headline": {"zh-CN": "店面事件即使未同意也触发，不代表可采集行为", "en": "Storefront events fire without tracking consent; occurrence is not collection permission"},
+      "paragraphs": {"zh-CN": ["Shopify明确区分功能店面事件与尊重同意的pixel采集。合成研究，无遥测或客户操作。"], "en": ["Shopify distinguishes functional storefront events from consent-aware pixel collection. Synthetic study; no telemetry or customer operations."]},
+      "columns": {"zh-CN": ["场景：购物助理UI与独立分析", "输入：用途、运行时、真实权限", "输出：功能反馈/获准采集/结账context"], "en": ["Case: shopping UI and separate analytics", "Input: purpose, runtime, actual permission", "Output: UI/permitted collection/checkout context"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: VISITOR STATE AND MOBILE HANDOFF",
+      "headline": {"zh-CN": "Allowed综合上下文，原始yes/no/空值不等价", "en": "Allowed combines context; raw yes/no/unset choices are not equivalent"},
+      "paragraphs": {"zh-CN": ["浏览器先读初始状态再等变化；pixel使用自己的init与subscription属性合同。", "移动visitorConsent省略为未提供；ATT/UMP不是四用途自动全准许。"], "en": ["Read initial browser state before change events; pixels use their own init and subscription property contract.", "Omitted mobile visitorConsent is not provided; ATT/UMP is not automatic approval for all four purposes."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "事件、同意记录和隐私mutation都有不同副作用", "en": "Events, consent recording and privacy mutations have different effects"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["shopify:*触发", "可做行为分析", "✕不表同意", "选正确用途路径"], ["currentVisitorConsent空", "明确同意", "✕未设置", "查Allowed"], ["dataSaleOptOut", "只读查客户", "✕可创建客户", "授权副作用"]], "en": [["shopify:* fires", "Analytics permitted", "✕Not consent", "Choose purpose path"], ["Raw consent unset", "Explicit approval", "✕Not selected", "Read Allowed"], ["dataSaleOptOut", "Read-only lookup", "✕Can create customer", "Authorize side effect"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "用途与去向逐次核验，模型不能替访客同意", "en": "Check purpose and destination; a model cannot consent for the visitor"},
+      "paragraphs": {"zh-CN": ["App pixel需全部必需权限；custom pixel设置在UI。Sale/sharing opt-out独立，不能绕过适用GPC。"], "en": ["App pixels need all required permissions; custom pixels are configured in UI. Sale/sharing opt-out is independent; do not override applicable GPC."]},
+      "code": {"zh-CN": ["{ storefront, runtime, purpose, notice_scope,\n  initial_permission, consent_change,\n  merchant_region_settings, destination,\n  cart_visitor_consent, opt_out_result }", "↓ 功能事件≠跟踪授权\n真实交互→支持的同意API→当前权限\n最小payload→用途与去向核验→允许外发"], "en": ["{ storefront, runtime, purpose, notice_scope,\n  initial_permission, consent_change,\n  merchant_region_settings, destination,\n  cart_visitor_consent, opt_out_result }", "↓ Functional event≠tracking authority\nReal interaction→supported consent API→current permission\nMinimum payload→purpose/destination check→permitted forwarding"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "首次加载、独立退出和旧checkout交接分别规划", "en": "Plan first load, independent opt-out and stale checkout handoffs separately"},
+      "paragraphs": {"zh-CN": ["用例未执行；没有同意率、广告收益或模型准确率实测。"], "en": ["Cases unexecuted; no measured consent rate, ad return or model accuracy."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["新listener未收到初始事件", null, null, null], ["分析允许但sale退出", null, null, null], ["改变同意后重用旧URL", null, null, null]], "en": [["Listener receives no initial event", null, null, null], ["Analytics allowed, sale opted out", null, null, null], ["Old URL after consent change", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "没有pixel记录不证明丢单，不虚构转化成本", "en": "A missing pixel record is not a lost order; do not invent conversion cost"},
+      "paragraphs": {"zh-CN": ["C=平台托管+同意UI+用途适配+pixel去向+移动交接+隐私审核+恢复。", "未验证数字价目，量/时长未知；不归零、不画性能条。"], "en": ["C=platform/hosting+consent UI+purpose adapters+pixel destinations+mobile handoff+privacy review+recovery.", "No numeric prices verified; volume/time unknown. Not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "按原生运行时和真实用途集成，不拿事件当权限", "en": "Integrate actual runtimes and purposes, not event occurrence as permission"},
+      "paragraphs": {"zh-CN": ["核2026-10等真实版本与合同/地区；原创合成，未独立复现。"], "en": ["Verify actual versions such as resolved 2026-10 and regional/contracts rules. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "类型化权限、初始加变化、真实访客交互、范围内checkout交接和最小外发。", "en": "Typed permissions, initial plus updates, real visitor interaction, scoped checkout handoff and minimal forwarding."},
+      "not_for": {"zh-CN": "自动替同意、功能事件采集一切、ATT全准许、opt-out当只读客户探测。", "en": "Automatic consent, collecting everything from UI events, blanket ATT approval or opt-out as customer probing."}
+    }
+  ]
+}

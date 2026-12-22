@@ -136,5 +136,11 @@
     "headline": {"zh-CN": "零售隐私收妥、下游履行和法定保留分别取证", "en": "Retail privacy receipt, downstream fulfillment and lawful retention need separate evidence"},
     "summary": {"zh-CN": "Shopify合规topic、卸载/请求不同时钟、全部Merchant Data范围和真实处理商回执；不把API脱敏当删除。", "en": "Shopify compliance topics, separate uninstall/request clocks, all-Merchant-Data scope and actual processor receipts; API redaction is not erasure."},
     "faq": {"zh-CN": "docs/retail-app-privacy-request-erasure-receipt-retention-selection-faq.md", "en": "docs/retail-app-privacy-request-erasure-receipt-retention-selection-faq.en.md"}
+  },
+  {
+    "round": 24, "key": "storefront-consent-contracts", "category": "commerce",
+    "headline": {"zh-CN": "功能店面事件、pixel用途权限与移动结账同意不混用", "en": "Do not conflate functional events, pixel-purpose permissions and mobile checkout consent"},
+    "summary": {"zh-CN": "Shopify原始选择/Allowed、初始/变化状态、visitorConsent及dataSaleOptOut建客户副作用；不伪造同意。", "en": "Shopify choices/Allowed, initial/update state, visitorConsent and dataSaleOptOut customer-creation effects, without fabricated consent."},
+    "faq": {"zh-CN": "docs/retail-storefront-events-pixel-purpose-checkout-consent-selection-faq.md", "en": "docs/retail-storefront-events-pixel-purpose-checkout-consent-selection-faq.en.md"}
   }
 ]
