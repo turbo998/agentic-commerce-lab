@@ -8,5 +8,6 @@
 |---|---|---|
 | 1 | [导购推荐费：SPT独立开票、Connect抽佣与履约后佣金](../shopping-agent-referral-fee-invoice-vs-connect-commission-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/referral-fees/index.html) |
 | 2 | [企业非目录采购：分类、供应商、审批与PO权威](../enterprise-noncatalog-request-category-supplier-po-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/noncatalog-buying/index.html) |
+| 3 | [企业差旅：锁位、锁价、批准、付款与出票](../business-flight-hold-price-guarantee-ticketing-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/flight-holds/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
