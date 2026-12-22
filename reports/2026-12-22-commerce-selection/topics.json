@@ -228,4 +228,11 @@
     "summary": {"zh-CN": "Stripe Core-only、EPC方案差别、mandate可用状态、独立退款争议及无卡式证据申诉；不保证跨银行互斥。", "en": "Stripe Core-only support, EPC scheme distinctions, usable mandates, separate refund/dispute credits and no card-style appeal, without cross-bank exclusion guarantees."},
     "faq": {"zh-CN": "docs/sepa-core-business-payer-mandate-refund-dispute-selection-faq.md", "en": "docs/sepa-core-business-payer-mandate-refund-dispute-selection-faq.en.md"}
   }
+  ,
+  {
+    "round": 38, "key": "fulfillment-hold-scope", "category": "commerce",
+    "headline": {"zh-CN": "履行hold按原因及准确ID释放，省略ID会清全部", "en": "Release fulfillment holds by reason and exact ID; omitting IDs clears all"},
+    "summary": {"zh-CN": "Shopify2026-10作用域handle、原生ID、多hold事件与旧视图限制；解决地址不解除库存或其他复核。", "en": "Shopify 2026-10 scoped handles, native IDs, multi-hold events and legacy-view limits; fixing an address does not resolve stock or other reviews."},
+    "faq": {"zh-CN": "docs/retail-fulfillment-multiple-holds-selective-release-selection-faq.md", "en": "docs/retail-fulfillment-multiple-holds-selective-release-selection-faq.en.md"}
+  }
 ]
