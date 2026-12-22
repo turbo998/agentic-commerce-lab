@@ -1,0 +1,66 @@
+{
+  "title": {"zh-CN": "Shopify 有效上下文与交易权限", "en": "Shopify effective context and transaction authority"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify contextual queries; accessed 2026-12-23", "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/in-context"},
+    {"label": "channelId changelog 2026-07-15 / API 2026-10; accessed 2026-12-23", "url": "https://shopify.dev/changelog/posts/new-channelid-argument-for-incontext-directive-in-storefront-api-2026-10"},
+    {"label": "Catalog interfaces and usage; accessed 2026-12-23", "url": "https://shopify.dev/docs/agents/catalog"},
+    {"label": "UCP auth and rate limits; accessed 2026-12-23", "url": "https://shopify.dev/docs/agents/profiles/auth-and-rate-limiting"},
+    {"label": "Storefront Cart 2026-10; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/Cart"},
+    {"label": "Shop MCP checkout; accessed 2026-12-23", "url": "https://shop.dev/docs/checkout"},
+    {"label": "Agentic Storefronts terms; accessed 2026-12-23", "url": "https://www.shopify.com/legal/terms-agentic-storefronts"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · EFFECTIVE BUYER CONTEXT",
+      "headline": {"zh-CN": "发现范围、有效车价与付款权限是三份契约", "en": "Discovery scope, effective cart price and payment authority are separate contracts"},
+      "paragraphs": {"zh-CN": ["固定Storefront 2026-10；Catalog/Shop MCP为滚动文档。原创合成，未操作店铺。"], "en": ["Pinned Storefront 2026-10; rolling Catalog/Shop MCP docs. Original synthetic study; no shop operations."]},
+      "columns": {"zh-CN": ["场景：公开比较后登录公司买家", "输入：商户、渠道、身份、国家、车", "路径：有效上下文→新报价→批准"], "en": ["Case: public comparison then company login", "Input: merchant, channel, identity, country, cart", "Path: effective context→fresh quote→approval"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: BUYER IDENTITY CONFLICT",
+      "headline": {"zh-CN": "车身份覆盖冲突国家，但不会清空全部上下文", "en": "Cart identity overrides conflicting country, not every context argument"},
+      "paragraphs": {"zh-CN": ["language、consent、channel继续作用；响应country/language不证明所有公司权益。", "身份/地点变化后重读；cost为估算。不能把公开发现价当私价或锁价。"], "en": ["Language, consent and channel still apply. Response country/language does not prove all company entitlements.", "Re-read after identity/location changes. Cost is estimated; public discovery is neither private pricing nor a quote lock."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "同名工具与有效身份都不自动扩大交易权限", "en": "Shared tool names and valid identity do not expand transaction authority"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是执行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["Global结果", "跨商户一车", "✕单商户车", "保留卖方"], ["channelId", "可选任意渠道", "✕自有归属", "显式验证"], ["登录/能建车", "允许付款", "✕权限独立", "确认或接管"]], "en": [["Global result", "Cross-store cart", "✕Merchant-local", "Keep seller"], ["channelId", "Any channel", "✕Owned scope", "Validate explicitly"], ["Login/cart tools", "May pay", "✕Separate right", "Confirm/handoff"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "记录请求与有效值，接口更新契约分开", "en": "Record requested and effective values; keep update contracts separate"},
+      "paragraphs": {"zh-CN": ["Shop MCP更新为整份替换；不把该语义套给GraphQL。私价不进公共缓存。"], "en": ["Shop MCP updates replace the document; do not transfer that contract to GraphQL. Private prices stay out of public caches."]},
+      "code": {"zh-CN": ["{ interface, store, channel, buyer_ref,\n  company_location_ref, requested_context,\n  effective_context, cart_ref, quote_version,\n  total, currency, approval_ref, order_ref }", "↓ 所有权/资格→有效车→新总额→批准\nShop MCP: fresh read→preserve fields→replace\n权限不足或需商户审核→接管"], "en": ["{ interface, store, channel, buyer_ref,\n  company_location_ref, requested_context,\n  effective_context, cart_ref, quote_version,\n  total, currency, approval_ref, order_ref }", "↓ ownership/eligibility→cart→total→approval\nShop MCP: fresh read→preserve fields→replace\nMissing authority or merchant review→handoff"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "计划扰动身份、渠道与省略更新字段", "en": "Plan identity, channel and omitted-update-field perturbations"},
+      "paragraphs": {"zh-CN": ["未发请求、未计分；缓存十分钟上限不等于保价。"], "en": ["No requests or scores. A ten-minute cache ceiling is not a price guarantee."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["车身份与country冲突", null, null, null], ["省略/错误channelId", null, null, null], ["更新省略行/未知字段", null, null, null]], "en": [["Cart identity/country conflict", null, null, null], ["Missing/wrong channelId", null, null, null], ["Omitted lines/unknown fields", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "缓存命中与限流都不是订单响应SLA", "en": "Cache hits and rate limits are not order-response SLAs"},
+      "paragraphs": {"zh-CN": ["发现、刷新、买家审核、接单分别计时；未测，不画柱图。", "C=计划/访问+分接口操作+身份+缓存隔离+审核+服务；未知费用不是零。"], "en": ["Time discovery, refresh, buyer review and order evidence separately. Unmeasured: no bars.", "C=plan/access+interface operations+identity+isolated caches+review+support. Unknown fees are not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "只对当前有效上下文和总额批准购买", "en": "Approve purchases only against current effective context and totals"},
+      "paragraphs": {"zh-CN": ["一手正文证据，不证明所有商户/客户端准入。原创合成，商业收益未测。"], "en": ["Primary-body evidence, not all-merchant/client admission. Original synthetic study; commercial outcomes unmeasured."]},
+      "good_fit": {"zh-CN": "明确接口、渠道归属、买家资格、分区缓存、刷新与接管。", "en": "Explicit interfaces, channel ownership, buyer eligibility, isolated caches, refresh and handoff."},
+      "not_for": {"zh-CN": "公共价当公司价、缓存当锁价、能建车当付款权、重建车避审核。", "en": "Public price as company price, cache as lock, cart access as payment right or recreating checkout to avoid review."}
+    }
+  ]
+}

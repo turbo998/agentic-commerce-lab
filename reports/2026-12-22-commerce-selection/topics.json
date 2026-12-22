@@ -46,5 +46,11 @@
     "headline": {"zh-CN": "买方Vault、卖方SPT与网络准入不是同一责任", "en": "Buyer Vault, seller SPTs and network enrollment are different responsibilities"},
     "summary": {"zh-CN": "12月18日Vault公告与私有预览限定；按买方/卖方角色比较准入、受理、批准、撤销和售后。", "en": "Dec18 Vault announcement with private-preview limits; buyer/seller enrollment, acceptance, approval, revocation and servicing boundaries."},
     "faq": {"zh-CN": "docs/buyer-agent-vault-vs-seller-spt-network-enrollment-selection-faq.md", "en": "docs/buyer-agent-vault-vs-seller-spt-network-enrollment-selection-faq.en.md"}
+  },
+  {
+    "round": 9, "key": "shopify-context-authority", "category": "platform",
+    "headline": {"zh-CN": "有效买家/渠道上下文不等于跨商户结账权限", "en": "Effective buyer/channel context is not cross-merchant checkout authority"},
+    "summary": {"zh-CN": "Shopify上下文优先级、缓存分区与Shop MCP整份更新；区分全局发现、商户车和获准付款。", "en": "Shopify context precedence, cache isolation and Shop MCP replacement updates; separate global discovery, merchant carts and permitted payment."},
+    "faq": {"zh-CN": "docs/shopify-buyer-channel-context-vs-global-cart-authority-selection-faq.md", "en": "docs/shopify-buyer-channel-context-vs-global-cart-authority-selection-faq.en.md"}
   }
 ]
