@@ -22,5 +22,11 @@
     "headline": {"zh-CN": "降配预览负数，不代表退现金或已改权益", "en": "A negative downgrade preview is not a cash refund or access change"},
     "summary": {"zh-CN": "Stripe、Paddle与Chargebee对比：预览/开票/付款/applied/权益、items和失败语义。", "en": "Stripe/Paddle/Chargebee preview, invoice, payment, applied-change and access boundaries; item and failure semantics."},
     "faq": {"zh-CN": "docs/saas-retention-change-preview-payment-entitlement-selection-faq.md", "en": "docs/saas-retention-change-preview-payment-entitlement-selection-faq.en.md"}
+  },
+  {
+    "round": 5, "key": "event-agent-identity", "category": "platform",
+    "headline": {"zh-CN": "后台Agent用谁的身份，必须按harness与连接回答", "en": "An unattended agent's identity depends on harness and connection"},
+    "summary": {"zh-CN": "Copilot Studio standard与Microsoft Copilot harness、Foundry委托/服务身份及Agentforce商业确认。", "en": "Copilot Studio harness-specific events, Foundry delegated/service identity and Agentforce business confirmation."},
+    "faq": {"zh-CN": "docs/business-event-agent-harness-identity-approval-selection-faq.md", "en": "docs/business-event-agent-harness-identity-approval-selection-faq.en.md"}
   }
 ]
