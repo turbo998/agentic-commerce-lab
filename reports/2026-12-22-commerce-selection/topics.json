@@ -142,5 +142,11 @@
     "headline": {"zh-CN": "功能店面事件、pixel用途权限与移动结账同意不混用", "en": "Do not conflate functional events, pixel-purpose permissions and mobile checkout consent"},
     "summary": {"zh-CN": "Shopify原始选择/Allowed、初始/变化状态、visitorConsent及dataSaleOptOut建客户副作用；不伪造同意。", "en": "Shopify choices/Allowed, initial/update state, visitorConsent and dataSaleOptOut customer-creation effects, without fabricated consent."},
     "faq": {"zh-CN": "docs/retail-storefront-events-pixel-purpose-checkout-consent-selection-faq.md", "en": "docs/retail-storefront-events-pixel-purpose-checkout-consent-selection-faq.en.md"}
+  },
+  {
+    "round": 25, "key": "family-occupancy-rates", "category": "commerce",
+    "headline": {"zh-CN": "家庭订房绑定儿童入住年龄、分房实例和价格作用域", "en": "Family booking binds child check-in ages, room instances and price scope"},
+    "summary": {"zh-CN": "Rapid相同occupancy价格去重、部分不可用原因、请求床型和逐房确认；不改年龄拿低价。", "en": "Rapid deduplicated occupancy pricing, partial unavailable reasons, requested beds and room confirmations, without altering ages for eligibility."},
+    "faq": {"zh-CN": "docs/ota-family-child-age-room-allocation-rate-eligibility-selection-faq.md", "en": "docs/ota-family-child-age-room-allocation-rate-eligibility-selection-faq.en.md"}
   }
 ]

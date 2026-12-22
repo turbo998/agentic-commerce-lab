@@ -1,0 +1,62 @@
+{
+  "title": {"zh-CN": "家庭分房与入住价格资格", "en": "Family room allocation and occupancy-rate eligibility"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Expedia Rapid launch requirements; accessed 2026-12-23", "url": "https://developers.expediagroup.com/rapid/setup/launch-requirements/lodging-launch-reqs?locale=en_US"},
+    {"label": "Expedia Rapid Shopping; accessed 2026-12-23", "url": "https://developers.expediagroup.com/rapid/lodging/shopping/about-shopping-api"},
+    {"label": "Expedia Rapid unavailable reasons; accessed 2026-12-23", "url": "https://developers.expediagroup.com/rapid/lodging/shopping/unavailable-reason-codes"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · FAMILY OCCUPANCY RATES",
+      "headline": {"zh-CN": "一个occupancy价格键不等于只订一间房", "en": "One occupancy-price key does not mean one requested room"},
+      "paragraphs": {"zh-CN": ["Rapid相同occupancy多次请求只返回一套价格。保留真实房间实例、儿童入住年龄与映射。合成研究，无查房/预订操作。"], "en": ["Rapid returns one pricing set for repeated identical occupancy. Preserve room instances, child check-in ages and mappings. Synthetic study; no shopping/booking operations."]},
+      "columns": {"zh-CN": ["场景：家庭休闲住宿分房", "输入：入住年龄、每房同行与日期", "输出：合格rate、完整金额和逐房状态"], "en": ["Case: family leisure room allocation", "Input: check-in ages, per-room party, dates", "Output: eligible rate, complete price, room states"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: CHILD AGES AND ROOM INSTANCES",
+      "headline": {"zh-CN": "按入住年龄核资格，不改年龄或少报儿童拿低价", "en": "Validate check-in ages; never alter ages or omit children for a cheaper rate"},
+      "paragraphs": {"zh-CN": ["酒店分类/费用不同，不能统一儿童免费。变化同行或分房需新验证。", "床型可能只是请求；婴儿床/加床及连通房不可从营销描述保证。"], "en": ["Property classifications/charges differ; no universal free-child rule. Changed party/allocation needs new validation.", "Bed choice can be a request; cribs, extra beds and connecting rooms are not guaranteed by marketing text."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "价格键、不可用原因与单房确认都不能代表全体", "en": "Pricing keys, one unavailability reason and one confirmation do not represent the whole party"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["一套相同occupancy价", "只有一间", "✕价格去重", "保留请求房数"], ["修正一个reason", "所有限制满足", "✕原因不穷尽", "按实重查"], ["一间有confirmation", "全家已订妥", "✕需逐房", "核映射"]], "en": [["One occupancy price set", "Only one room", "✕Pricing deduplicated", "Retain room count"], ["Fix one reason", "All rules met", "✕Not exhaustive", "Reshop truthfully"], ["One room confirmed", "Whole party booked", "✕Per-room evidence", "Verify mappings"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "同行、rate与金额作用域一起进入授权合同", "en": "Party, rate and amount scope belong in the same authorization contract"},
+      "paragraphs": {"zh-CN": ["选定Price Check有变价/不可用分支；预订未知结果核原affiliate reference，不新建另一笔。"], "en": ["Selected Price Check can change price or become unavailable. Reconcile unknown bookings by original affiliate reference, not a new reservation."]},
+      "code": {"zh-CN": ["{ stay, market, currency, room_instances,\n  adults_and_child_checkin_ages,\n  property, room_rate_bed, occupancy_price_map,\n  price_scope, property_charges, policies,\n  approval, affiliate_reference, room_confirmations }", "↓ 准确同行查询→映射房间/价格→旅客审核\nPrice Check→条款接受→授权预订\n逐房确认或诚实unknown"], "en": ["{ stay, market, currency, room_instances,\n  adults_and_child_checkin_ages,\n  property, room_rate_bed, occupancy_price_map,\n  price_scope, property_charges, policies,\n  approval, affiliate_reference, room_confirmations }", "↓ Exact-party shop→room/price mapping→traveler review\nPrice Check→accepted terms→authorized booking\nPer-room confirmation or honest unknown"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "生日跨入住、相同分房和部分确认分别规划", "en": "Plan check-in-age changes, identical rooms and partial confirmations separately"},
+      "paragraphs": {"zh-CN": ["规划用例未执行；没有房间成功率、转化或延迟实测。"], "en": ["Planned cases unexecuted; no measured room success, conversion or latency."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["当前年龄不同于入住年龄", null, null, null], ["多房相同occupancy价格去重", null, null, null], ["只收到部分客房确认", null, null, null]], "en": [["Current age differs from check-in age", null, null, null], ["Repeated rooms, deduplicated price key", null, null, null], ["Only some room confirmations received", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "普通八房限制是产品合同，不是实测吞吐量", "en": "The normal eight-room limit is a product rule, not measured throughput"},
+      "paragraphs": {"zh-CN": ["C=合作成本+查询校验+政策展示+审阅+预订逐房对账+例外支持。", "未验证酒店/婴儿床/佣金数字价目，样例价不作报价；不归零、不画性能条。"], "en": ["C=partner costs+search/validation+policy display+review+booking/room reconciliation+exception support.", "No numeric hotel/crib/commission list verified; sample prices are not quotes. Not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "以真实同行和逐房证据选价，不以改标签获得资格", "en": "Select rates using the real party and room evidence, not relabelled eligibility"},
+      "paragraphs": {"zh-CN": ["核合作准入、市场、版本和酒店政策。原创合成，未独立复现。"], "en": ["Verify partnership, market, versions and property policy. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "入住年龄、准确分房、价格作用域、请求床型说明、变价审阅和逐房映射。", "en": "Check-in ages, exact allocation, price scope, bed-request disclosure, changed-term review and room mappings."},
+      "not_for": {"zh-CN": "藏儿童、改年龄、返回键当房数、床型请求当保证、一间确认当全体。", "en": "Hidden children, altered ages, keys as room counts, bed requests as guarantees or one room as whole-party success."}
+    }
+  ]
+}

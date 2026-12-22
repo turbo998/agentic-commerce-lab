@@ -30,6 +30,7 @@
 | 22 | [跨财年采购：既有PO占款结转、有条件预算搬转与独立总账年结](../b2b-fiscal-year-po-encumbrance-rollover-budget-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/fiscal-po-rollover/index.html) |
 | 23 | [零售应用隐私：webhook收妥、店铺范围导出/删除、卸载时钟与合法保留证据](../retail-app-privacy-request-erasure-receipt-retention-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/privacy-request-fulfillment/index.html) |
 | 24 | [零售遥测：功能店面事件、pixel用途权限、移动结账同意及opt-out副作用](../retail-storefront-events-pixel-purpose-checkout-consent-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/storefront-consent-contracts/index.html) |
+| 25 | [OTA家庭订房：儿童入住年龄、分房、occupancy价格去重及逐房确认](../ota-family-child-age-room-allocation-rate-eligibility-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/family-occupancy-rates/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 
