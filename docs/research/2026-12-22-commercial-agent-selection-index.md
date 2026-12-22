@@ -33,6 +33,7 @@
 | 25 | [OTA家庭订房：儿童入住年龄、分房、occupancy价格去重及逐房确认](../ota-family-child-age-room-allocation-rate-eligibility-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/family-occupancy-rates/index.html) |
 | 26 | [SaaS混合周期：item服务期、合票/分票、共享催收取消及受支持创建路径](../saas-mixed-interval-item-period-invoice-failure-domain-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/mixed-interval-lifecycle/index.html) |
 | 27 | [商家结算：原生payout批次、报表纳入时间、单位归一及独立银行入账](../merchant-payout-batch-report-window-bank-reconciliation-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/payout-batch-reconciliation/index.html) |
+| 28 | [B2B PO变更：生效版本、内部/对外范围、实施重验证及供应商ack配置](../b2b-po-change-order-active-revision-supplier-acknowledgment-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/po-revision-acknowledgment/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 

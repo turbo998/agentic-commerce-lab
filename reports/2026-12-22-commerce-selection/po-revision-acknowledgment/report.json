@@ -1,0 +1,64 @@
+{
+  "title": {"zh-CN": "PO生效版本与供应商确认", "en": "Effective PO revisions and supplier acknowledgment"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Oracle 26D Change Orders; accessed 2026-12-23", "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/change-orders.html"},
+    {"label": "Oracle 26D change lifecycle; accessed 2026-12-23", "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/change-order-life-cycle.html"},
+    {"label": "Oracle internal/external changes; accessed 2026-12-23", "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/Chunk1641134606.html#s20030588"},
+    {"label": "Oracle pending-ack delivery opt-in; accessed 2026-12-23", "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/how-you-allow-delivery-on-purchase-orders-that-are-pending-supplier-acknowledgment.html"},
+    {"label": "D365 PO approval/confirmation; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-order-approval-confirmation"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · PO REVISION AUTHORITY",
+      "headline": {"zh-CN": "变更草稿不替换生效PO，正式ack也不同于执行资格", "en": "A change draft does not replace the effective PO; formal acknowledgment differs from execution eligibility"},
+      "paragraphs": {"zh-CN": ["Oracle 26D保持下游当前版本，另有PO-only opt-in可提前执行。合成普通采购研究，无订单或沟通操作。"], "en": ["Oracle 26D preserves the current downstream version; a PO-only opt-in permits earlier execution. Synthetic ordinary-procurement study, no orders or communications operated."]},
+      "columns": {"zh-CN": ["场景：办公室用品剩余量/日期变化", "输入：原版本、差异、配置、权限", "输出：生效文档/正式回复/执行资格"], "en": ["Case: office-supply remainder/date change", "Input: original version, delta, setup, authority", "Output: effective document/response/eligibility"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: CHANGE ORDER AND LATEST ACK",
+      "headline": {"zh-CN": "内部变化可无新外部revision，历史仍需保留", "en": "Internal changes can leave external revision unchanged while still requiring history"},
+      "paragraphs": {"zh-CN": ["供应商可见条款不能伪装内部；implementation会再验证，无效变更可被取消。", "Buyer代录或线下ack保留实际来源，不把应用状态当独立供应商发言。"], "en": ["Do not disguise supplier-facing terms as internal. Implementation revalidates and can cancel invalid changes.", "Preserve actual provenance for buyer-recorded/offline acknowledgment; app status is not independent supplier speech."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "草稿、infolet和pro-forma都不证明同一件事", "en": "Drafts, infolets and pro-forma reports do not prove the same event"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["变更已批准", "已替换生效PO", "✕还看实施", "读原生结果"], ["初单不在pending infolet", "必有正式ack", "✕可因收货等", "核来源"], ["D365 pro-forma", "确认已记账", "✕只有报告", "查journal"]], "en": [["Change approved", "Effective PO replaced", "✕Implementation matters", "Read native result"], ["Initial pending infolet empty", "Formal ack exists", "✕Receipt may suffice", "Read provenance"], ["D365 pro-forma", "Confirmation journal", "✕Report only", "Read journal"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Opt-in前后及既有pending必须进入流程合同", "en": "Opt-in transition and pre-existing pending documents belong in the workflow contract"},
+      "paragraphs": {"zh-CN": ["提前交付特性不追溯抹去既有pending；初单/后续revision的infolet判据不同。"], "en": ["Early-delivery opt-in does not erase existing pending conditions; initial-order and later-revision infolet predicates differ."]},
+      "code": {"zh-CN": ["{ erp_release, feature_state, existing_po,\n  active_revision, change_order, old_new_values,\n  internal_external_scope, approvals,\n  supplier_response_origin, implementation,\n  actual_remainder, effective_document }", "↓ 原版本/下游→准确变更提案→授权原生流程\n回复来源与执行门槛分开→实施再验证\n读回生效文档；未知不假报新版"], "en": ["{ erp_release, feature_state, existing_po,\n  active_revision, change_order, old_new_values,\n  internal_external_scope, approvals,\n  supplier_response_origin, implementation,\n  actual_remainder, effective_document }", "↓ Original/downstream→exact proposal→authorized native flow\nSeparate response provenance/execution gate→revalidate\nRead effective document; unknown is not a new revision"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "并发收货、旧pending和代录回复分别规划", "en": "Plan concurrent receipt, legacy pending state and recorded responses separately"},
+      "paragraphs": {"zh-CN": ["用例未执行；没有确认时长、节省或模型准确率实测。"], "en": ["Cases unexecuted; no measured acknowledgment time, savings or model accuracy."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["提案后原PO又收货", null, null, null], ["Opt-in前已在pending", null, null, null], ["Buyer记录offline ack", null, null, null]], "en": [["Receipt after change proposal", null, null, null], ["Already pending before opt-in", null, null, null], ["Buyer records offline acknowledgment", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "拟议订单减额不是已实现节省，不虚构处理时长", "en": "A proposed order reduction is not realized savings; no invented processing time"},
+      "paragraphs": {"zh-CN": ["C=ERP条款+验证+审批回复+版本剩余量对账+例外+审计。", "未验证数字价目，量/时长未知；不归零、不画性能条。"], "en": ["C=ERP terms+validation+approval/response+version/remainder reconciliation+exceptions+audit.", "No numeric prices verified; volume/time unknown. Not zero; no performance bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "以真实版本、配置和回复来源核权限，不翻译状态猜结果", "en": "Use actual revisions, configuration and response provenance, not status-name translation"},
+      "paragraphs": {"zh-CN": ["核Oracle26D opt-in及D365真实配置，原创合成，未独立复现。"], "en": ["Verify Oracle26D opt-in and actual D365 configuration. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "差异审核、原生实施、受配置约束ack、真实剩余量和准确版本历史。", "en": "Difference review, native implementation, configuration-scoped acknowledgment, actual remainders and version history."},
+      "not_for": {"zh-CN": "草稿当生效、infolet当证明、代录当独立同意、关闭重审或减少已开票量。", "en": "Draft as effective, infolet as proof, recorded ack as independent consent, disabled reapproval or reduced invoiced quantities."}
+    }
+  ]
+}

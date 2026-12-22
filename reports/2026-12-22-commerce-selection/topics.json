@@ -160,5 +160,11 @@
     "headline": {"zh-CN": "商家payout批次、报表纳入时钟与真实银行入账分别核对", "en": "Reconcile merchant payout batches, report inclusion clocks and actual bank receipt separately"},
     "summary": {"zh-CN": "Stripe standard automatic归属、manual/instant边界、payout自身available_on、主/最小单位及paid后失败。", "en": "Stripe standard automatic membership, manual/instant boundaries, payout-owned available_on, major/minor units and later paid-to-failed changes."},
     "faq": {"zh-CN": "docs/merchant-payout-batch-report-window-bank-reconciliation-selection-faq.md", "en": "docs/merchant-payout-batch-report-window-bank-reconciliation-selection-faq.en.md"}
+  },
+  {
+    "round": 28, "key": "po-revision-acknowledgment", "category": "enterprise",
+    "headline": {"zh-CN": "PO变更生效、正式供应商回复和下游执行资格分别取证", "en": "PO change implementation, formal supplier response and downstream eligibility need separate evidence"},
+    "summary": {"zh-CN": "Oracle26D内部/外部版本、implementation重验证及pending-ack交付opt-in，对照D365 pro-forma/重审与剩余量。", "en": "Oracle26D internal/external revisions, implementation revalidation and pending-ack delivery opt-in, contrasted with D365 pro-forma/reapproval/remainder semantics."},
+    "faq": {"zh-CN": "docs/b2b-po-change-order-active-revision-supplier-acknowledgment-selection-faq.md", "en": "docs/b2b-po-change-order-active-revision-supplier-acknowledgment-selection-faq.en.md"}
   }
 ]
