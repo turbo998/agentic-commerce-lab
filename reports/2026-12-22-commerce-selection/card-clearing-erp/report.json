@@ -1,0 +1,66 @@
+{
+  "title": {"zh-CN": "企业卡授权、清算与ERP导出", "en": "Corporate card authorization, clearing and ERP"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Stripe Issuing authorizations; accessed 2026-12-23", "url": "https://docs.stripe.com/issuing/purchases/authorizations"},
+    {"label": "Stripe Issuing transactions; accessed 2026-12-23", "url": "https://docs.stripe.com/issuing/purchases/transactions"},
+    {"label": "Stripe real-time authorizations; accessed 2026-12-23", "url": "https://docs.stripe.com/issuing/controls/real-time-authorizations"},
+    {"label": "Stripe spending controls; accessed 2026-12-23", "url": "https://docs.stripe.com/issuing/controls/spending-controls"},
+    {"label": "Ramp official ERP guide body; accessed 2026-12-23", "url": "https://docs.ramp.com/llms-guides/erp-integrations.txt"},
+    {"label": "Ramp Accounting overview; accessed 2026-12-23", "url": "https://support.ramp.com/overview-of-ramp-accounting/"},
+    {"label": "Ramp card/bill match eligibility; accessed 2026-12-23", "url": "https://support.ramp.com/troubleshooting-transaction-not-appearing-for-bill-match/"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · EXPENSE FINANCIAL LIFECYCLE",
+      "headline": {"zh-CN": "授权批准、金融记账与ERP入账分三层", "en": "Authorization, financial events and ERP posting are separate layers"},
+      "paragraphs": {"zh-CN": ["Stripe Issuing与Ramp是不同产品边界，不假设原生互连。合成差旅/SaaS费用，无卡或ERP操作。"], "en": ["Stripe Issuing and Ramp are different product boundaries; no native interconnection assumed. Synthetic travel/SaaS expenses, no card or ERP operations."]},
+      "columns": {"zh-CN": ["场景：公司卡消费与财务关账", "输入：范围、授权、交易和ERP引用", "路径：批准→实际金融事件→唯一入账"], "en": ["Case: corporate spend and accounting close", "Input: scope, auth, transactions, ERP refs", "Path: approve→actual events→post once"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: TRAVEL EXPENSE CLEARING",
+      "headline": {"zh-CN": "冻结不等于最终金额，capture不重跑授权控制", "en": "Holds are not final amounts; capture does not re-run authorization controls"},
+      "paragraphs": {"zh-CN": ["部分、多次、迟到capture及独立credit要分开核对；停卡不撤销已准capture。", "模型解释与分类在控制平面；确定性政策与已审阅fallback处理授权。"], "en": ["Reconcile partial, multiple, late captures and independent credits; deactivation does not undo approved capture.", "Model explanation/coding stays in the control plane; deterministic policy and reviewed fallback handle authorization."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三个成功标签都不足以证明完整费用闭环", "en": "Three success labels do not complete the entire expense lifecycle"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["approved=true", "处理器必健康", "✕可fallback", "读reason"], ["授权expired", "无后续金融事件", "✕可迟到", "查交易"], ["SYNC_READY", "ERP已入账", "✕仅可导出", "写入后确认"]], "en": [["approved=true", "Handler healthy", "✕Fallback possible", "Read reason"], ["Auth expired", "No later finance", "✕Late events", "Read transactions"], ["SYNC_READY", "ERP posted", "✕Export candidate", "Post then acknowledge"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "授权、交易、余额与ERP身份保持独立", "en": "Keep authorization, transaction, balance and ERP identities independent"},
+      "paragraphs": {"zh-CN": ["应用记录非通用API；Ramp direct与API-managed连接不可混用写回假设。"], "en": ["Application record, not a universal API; Ramp direct and API-managed connections have different write-back boundaries."]},
+      "code": {"zh-CN": ["{ approved_scope, policy_version, entity,\n  authorization_ref, decision_reason,\n  transaction_refs, amount_signs, currencies,\n  balance_effects, export_operation_ref,\n  erp_reference, reconciliation_state }", "↓ 实际金融事件→分类/期间→ERP唯一入账\nERP成功、确认丢失：先查原分录\n冻结与capture不重复记费用"], "en": ["{ approved_scope, policy_version, entity,\n  authorization_ref, decision_reason,\n  transaction_refs, amount_signs, currencies,\n  balance_effects, export_operation_ref,\n  erp_reference, reconciliation_state }", "↓ actual events→coding/period→ERP post once\nLost acknowledgment: find original ERP entry\nDo not expense both hold and capture"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "迟到交易、无关联credit与导出重放分别演练", "en": "Exercise late events, unlinked credits and export replay separately"},
+      "paragraphs": {"zh-CN": ["用例仅规划，未执行；没有审批率、损失或关账提速实测。"], "en": ["Planned, unexecuted; no measured approval, loss or accounting-close improvement."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["fallback批准与超时原因", null, null, null], ["多次capture/负refund", null, null, null], ["ERP成功但确认丢失", null, null, null]], "en": [["Fallback approval / timeout reason", null, null, null], ["Multiple capture / negative refund", null, null, null], ["ERP success, lost acknowledgment", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "官方授权响应窗口不是模型实测延迟", "en": "The provider authorization window is not measured model latency"},
+      "paragraphs": {"zh-CN": ["Stripe文档两秒是授权响应合同；慢模型/搜索不能做同步必经依赖。本轮未测不画图。", "C=项目合同+集成+政策+资金+实际FX/费+ERP+对账+例外；未知非零。"], "en": ["Stripe's documented two-second authorization response contract is not a benchmark. Keep slow models/search off the hard path; no measured chart.", "C=program+integration+policy+funding+actual FX/fees+ERP+reconciliation+exceptions. Unknown is not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "用实际事件对账，不承诺卡限额覆盖所有敞口", "en": "Reconcile actual events; card limits do not guarantee all exposure is capped"},
+      "paragraphs": {"zh-CN": ["Merchant-ID私有预览、Autopilot公开预览；Ramp计划及连接按合同核实。原创合成，未独立复现。"], "en": ["Merchant-ID private preview, Autopilot public preview; verify Ramp plan/connection terms. Original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "预批准政策、确定性授权、真实金额、符号/币种及唯一ERP分录。", "en": "Pre-approved policy, deterministic decisions, actual amounts/signs/currencies and unique ERP entries."},
+      "not_for": {"zh-CN": "模型同步裁决、批准即入账、停卡即无后续、ready即已同步、强行匹配。", "en": "Synchronous model decisions, approval as posting, deactivation as no later events, ready as synced or forced matching."}
+    }
+  ]
+}
