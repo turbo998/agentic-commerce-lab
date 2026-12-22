@@ -13,6 +13,7 @@
 | 5 | [商业事件Agent：harness、实际身份与审批](../business-event-agent-harness-identity-approval-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/event-agent-identity/index.html) |
 | 6 | [采购情报接地：对外披露、保留、内容用途与交易边界](../procurement-web-grounding-query-disclosure-retention-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/grounding-disclosure/index.html) |
 | 7 | [零售退款去向：新店铺余额、原支付方式与异步资金结果](../retail-refund-destination-store-credit-original-method-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/refund-destinations/index.html) |
+| 8 | [买方Vault与卖方SPT：网络准入、商户受理与售后责任](../buyer-agent-vault-vs-seller-spt-network-enrollment-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/buyer-agent-vault/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 

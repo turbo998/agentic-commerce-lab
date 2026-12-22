@@ -40,5 +40,11 @@
     "headline": {"zh-CN": "退款记录、店铺余额与现金返还不是同一状态", "en": "A refund record, store credit and returned cash are different states"},
     "summary": {"zh-CN": "Shopify新发余额/原路退款与Stripe、Adyen异步结果；已发余额改现金须独立批准、分账和补偿。", "en": "Shopify new credit/original-method refunds and Stripe/Adyen async outcomes; credit-to-cash needs separate approval, ledgers and compensation."},
     "faq": {"zh-CN": "docs/retail-refund-destination-store-credit-original-method-selection-faq.md", "en": "docs/retail-refund-destination-store-credit-original-method-selection-faq.en.md"}
+  },
+  {
+    "round": 8, "key": "buyer-agent-vault", "category": "payments",
+    "headline": {"zh-CN": "买方Vault、卖方SPT与网络准入不是同一责任", "en": "Buyer Vault, seller SPTs and network enrollment are different responsibilities"},
+    "summary": {"zh-CN": "12月18日Vault公告与私有预览限定；按买方/卖方角色比较准入、受理、批准、撤销和售后。", "en": "Dec18 Vault announcement with private-preview limits; buyer/seller enrollment, acceptance, approval, revocation and servicing boundaries."},
+    "faq": {"zh-CN": "docs/buyer-agent-vault-vs-seller-spt-network-enrollment-selection-faq.md", "en": "docs/buyer-agent-vault-vs-seller-spt-network-enrollment-selection-faq.en.md"}
   }
 ]
