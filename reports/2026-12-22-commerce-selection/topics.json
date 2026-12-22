@@ -124,5 +124,11 @@
     "headline": {"zh-CN": "SaaS补偿分别核对发票credit、替代grant与实际退款", "en": "SaaS compensation separates invoice credit, replacement grants and actual refunds"},
     "summary": {"zh-CN": "Stripe原行grant归属、credit note/void恢复差异及指定open发票抵扣Public preview，防止重复补偿。", "en": "Stripe original-line grant attribution, credit-note versus void restoration and selected-open-invoice Public preview, without duplicate compensation."},
     "faq": {"zh-CN": "docs/saas-invoice-balance-credit-grant-restoration-refund-selection-faq.md", "en": "docs/saas-invoice-balance-credit-grant-restoration-refund-selection-faq.en.md"}
+  },
+  {
+    "round": 22, "key": "fiscal-po-rollover", "category": "enterprise",
+    "headline": {"zh-CN": "PO占款重建、预算结转和总账年结分别授权对账", "en": "Authorize and reconcile PO reencumbrance, budget carry-forward and GL close separately"},
+    "summary": {"zh-CN": "D365 Finance两种POYE选项、部分已开票与原生排除诊断；不把预算释放当节省或重新采购。", "en": "D365 Finance POYE options, partial invoicing and native exclusion diagnostics; released budget is neither savings nor a new purchase."},
+    "faq": {"zh-CN": "docs/b2b-fiscal-year-po-encumbrance-rollover-budget-selection-faq.md", "en": "docs/b2b-fiscal-year-po-encumbrance-rollover-budget-selection-faq.en.md"}
   }
 ]

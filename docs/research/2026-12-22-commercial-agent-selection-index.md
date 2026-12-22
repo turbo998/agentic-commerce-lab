@@ -27,6 +27,7 @@
 | 19 | [B2B询报价：可比到岸成本、内部评估、供应商有效期与准确授标权限](../b2b-rfq-evaluated-cost-quote-validity-award-authority-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/rfq-evaluated-validity/index.html) |
 | 20 | [B2B应付：草稿/自动批准创建、资金扣款、bill/payment导出与供应商到账](../b2b-payables-draft-approval-funding-export-vendor-delivery-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/payables-export-delivery/index.html) |
 | 21 | [SaaS补偿：发票余额、grant出资贷项、替代grant与实际现金退款](../saas-invoice-balance-credit-grant-restoration-refund-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/credit-ledger-destinations/index.html) |
+| 22 | [跨财年采购：既有PO占款结转、有条件预算搬转与独立总账年结](../b2b-fiscal-year-po-encumbrance-rollover-budget-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/fiscal-po-rollover/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 

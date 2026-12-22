@@ -1,0 +1,63 @@
+{
+  "title": {"zh-CN": "采购占款跨财年结转", "en": "Procurement encumbrances across fiscal years"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "D365 PO year-end process; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/purchase-order-year-end-process"},
+    {"label": "D365 budget control; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-control-overview-configuration"},
+    {"label": "D365 budget funds available; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/budgeting/budget-funds-available"},
+    {"label": "D365 GL year-end close; accessed 2026-12-23", "url": "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/year-end-close"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · FISCAL PO ROLLOVER",
+      "headline": {"zh-CN": "两个选项都重建占款，只有一个搬预算", "en": "Both options restore encumbrances; only one carries budget"},
+      "paragraphs": {"zh-CN": ["D365 Finance区分POYE、预算结转与总账年结。合成普通采购研究；未操作订单或会计数据。"], "en": ["D365 Finance separates POYE, budget carry-forward and GL close. Synthetic ordinary-procurement study; no orders or accounting data operated."]},
+      "columns": {"zh-CN": ["场景：已批准PO跨真实财年", "输入：原分配、期间、权限、配置", "输出：关联结清/期初及预算证据"], "en": ["Case: approved POs cross fiscal years", "Input: distributions, periods, authority, setup", "Output: linked close/open and budget evidence"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: PARTLY INVOICED PO",
+      "headline": {"zh-CN": "只搬未开票部分，不按未付现金重算PO", "en": "Transfer only uninvoiced portions, not a PO balance inferred from unpaid cash"},
+      "paragraphs": {"zh-CN": ["原生PO/分配和已过账发票是依据；收货、开票和银行付款不同时。", "旧年预留释放不是节省；重建占款不是新采购授权。"], "en": ["Use native POs/distributions and posted invoices; receipt, invoicing and bank payment have different timing.", "Released old-year reservations are not savings; reencumbrance is not new purchasing authority."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "候选、配置Active和总账成功都不是POYE完成", "en": "Candidate, Active configuration and GL success are not POYE completion"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["已检索有draft invoice", "可直接处理", "✕仍会阻塞", "授权处理发票"], ["配置Active", "预算必检查", "✕还看开关", "查实际覆盖"], ["总账close成功", "PO已结转", "✕过程独立", "核PO分录"]], "en": [["Retrieved with draft invoice", "Ready to process", "✕Can be blocked", "Authorized resolution"], ["Configuration Active", "Checks enforced", "✕On/off matters", "Read actual scope"], ["GL close succeeded", "POYE completed", "✕Separate processes", "Read PO entries"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "重试先核原订单，不借用总账重结语义", "en": "Reconcile original orders before retry; GL re-close is not a POYE contract"},
+      "paragraphs": {"zh-CN": ["按法人、日历、原分配、选项及凭证链接；不自动删发票、改政策或重下供应商订单。"], "en": ["Link entity, calendar, original distributions, option and vouchers. No automatic invoice deletion, policy changes or replacement supplier orders."]},
+      "code": {"zh-CN": ["{ entity, fiscal_calendar, old_period, new_period,\n  existing_po, uninvoiced_distributions,\n  approval, native_eligibility, budget_option,\n  close_open_refs, budget_register_refs,\n  run_outcome, reconciliation }", "↓ 原生候选→财务批准准确范围/选项\n原生执行→两年分录/预算读回\n未知或部分结果→核受影响工作再重试"], "en": ["{ entity, fiscal_calendar, old_period, new_period,\n  existing_po, uninvoiced_distributions,\n  approval, native_eligibility, budget_option,\n  close_open_refs, budget_register_refs,\n  run_outcome, reconciliation }", "↓ Native candidates→finance scope/option approval\nNative process→both-year entries/budget readback\nUnknown/partial→reconcile affected work before retry"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "开票变化、期间hold和部分结果分别规划", "en": "Plan invoice changes, period holds and partial outcomes separately"},
+      "paragraphs": {"zh-CN": ["规划用例未执行；没有关账时间、成功率或性能实测。"], "en": ["Planned cases unexecuted; no measured closing time, success rate or performance."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["候选后出现draft invoice", null, null, null], ["目标财政期间被hold", null, null, null], ["部分PO完成但响应未知", null, null, null]], "en": [["Draft invoice appears after retrieval", null, null, null], ["Target fiscal period put on hold", null, null, null], ["Partial completion, response unknown", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "搬预算不是收益，日期元数据不是性能数据", "en": "Carried budget is not benefit; documentation dates are not performance data"},
+      "paragraphs": {"zh-CN": ["C=ERP许可+日历配置+候选审核+处理+跨年对账+例外+审计。", "未验证数字价格或用量；未知不归零，不画延迟条。"], "en": ["C=ERP license+calendar/setup+candidate review+processing+cross-year reconciliation+exceptions+audit.", "No numeric price or usage verified. Unknowns are not zero; no latency bars."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "保留既有义务身份，再分别验证占款、预算和总账", "en": "Preserve existing obligations, then verify encumbrances, budgets and GL separately"},
+      "paragraphs": {"zh-CN": ["核实际版本/特性；10.0.45期间警告有范围，公共部门设置不泛化。原创合成，未独立复现。"], "en": ["Verify deployed release/features. The 10.0.45 period warning is scoped; public-sector setup is not universal. Original synthetic, not independently reproduced."]},
+      "good_fit": {"zh-CN": "财务明确授权、原生诊断、未开票分配、两年读回及独立关账流程。", "en": "Explicit finance authority, native diagnostics, uninvoiced distributions, both-year readback and separate close workflow."},
+      "not_for": {"zh-CN": "把释放预算当节省、重复搬已开票额、关控制过检查或永久关闭当清理。", "en": "Released budget as savings, duplicate invoiced transfers, bypassing controls or permanent closure as cleanup."}
+    }
+  ]
+}
