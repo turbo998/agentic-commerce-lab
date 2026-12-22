@@ -23,6 +23,7 @@
 | 15 | [零售订单编辑：补款、mandate权限、人工记账与非现金write-off](../retail-order-edit-commit-supplemental-collection-writeoff-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/order-edit-collection/index.html) |
 | 16 | [零售逆向收货：接受数量、处置、库存成本、贷项与真实退款证据](../retail-return-receipt-disposition-credit-refund-evidence-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/return-receipt-ledgers/index.html) |
 | 17 | [企业费用卡：授权政策、真实清算及ERP ready/post/ack对账](../corporate-card-authorization-clearing-erp-export-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/card-clearing-erp/index.html) |
+| 18 | [促销退货：原折扣分摊、核销回滚、客户现金及独立出资claim](../retail-promotion-funding-return-allocation-redemption-rollback-selection-faq.md) | [七卡](../../reports/2026-12-22-commerce-selection/promotion-funding-returns/index.html) |
 
 **当前能力核验**：SPT 推荐费已见官方私有预览文档；退款不自动退佣、0% 条款仍限制外部 resolve。尚未证明其精确发布日期或当日热度。
 

@@ -1,0 +1,65 @@
+{
+  "title": {"zh-CN": "退货后促销预算、客户退款与出资账", "en": "Promotion budgets, refunds and funding"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Talon.One item returns; accessed 2026-12-23", "url": "https://docs.talon.one/docs/dev/tutorials/partially-return-a-session"},
+    {"label": "Talon.One budget rollback; accessed 2026-12-23", "url": "https://docs.talon.one/docs/dev/tutorials/roll-back-effects"},
+    {"label": "Voucherify single rollback; accessed 2026-12-23", "url": "https://docs.voucherify.io/api-reference/redemptions/rollback-redemption"},
+    {"label": "Voucherify rollback policy; accessed 2026-12-23", "url": "https://docs.voucherify.io/orchestrate/stacking-rules"},
+    {"label": "Shopify 2026-10 DiscountAllocation; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/DiscountAllocation"},
+    {"label": "Shopify 2026-10 Refund; accessed 2026-12-23", "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/Refund"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · PROMOTION FUNDING AFTER RETURNS",
+      "headline": {"zh-CN": "恢复活动预算不等于客户退款或出资结算", "en": "Restored campaign budget is not customer refund or sponsor settlement"},
+      "paragraphs": {"zh-CN": ["供应商出资是须另有合同的架构假设，不宣称引擎原生裁决资金责任。合成研究，无交易。"], "en": ["Supplier funding is a separate-contract architecture assumption, not a verified engine liability feature. Synthetic study, no transactions."]},
+      "columns": {"zh-CN": ["场景：促销订单只退一个单位", "输入：原分摊、核销、实付和合同", "路径：客户义务/引擎效果/出资分账"], "en": ["Case: one-unit promotional return", "Input: allocation, redemption, paid, terms", "Path: customer / engine / funding ledgers"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: PARTIAL RETURN WITH FUNDING",
+      "headline": {"zh-CN": "原净分摊与当前活动重算不是同一事实", "en": "Original net allocation and current-rule reevaluation are different facts"},
+      "paragraphs": {"zh-CN": ["Shopify allocation是实际折扣；Talon.One启用returns reevaluation时用当前规则。原效果与重算都要保留。", "客户应退款按真实政策；出资claim按真实合同，不能从活动名称推定。"], "en": ["Shopify allocations show actual discounts; enabled Talon.One return reevaluation uses current rules. Preserve original and new effects.", "Customer refunds follow actual policy; sponsor claims follow actual contracts, not campaign names."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三个回退信号都不能证明三本账同时完成", "en": "Three rollback signals do not complete all three ledgers"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "错误推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["预算回退", "已退现金", "✕独立动作", "查支付"], ["取消session", "创建券失效", "✕例子保留", "追踪权益"], ["引擎订单Canceled", "OMS/出资已结", "✕边界不同", "三账核对"]], "en": [["Budget rollback", "Cash refunded", "✕Separate action", "Read payment"], ["Cancel session", "Created coupon gone", "✕Example retains", "Track benefit"], ["Engine Canceled", "OMS/funding settled", "✕Different boundary", "Reconcile ledgers"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "激励、退款与出资各用独立操作身份", "en": "Use independent identities for incentive, refund and funding operations"},
+      "paragraphs": {"zh-CN": ["应用记录非通用API；Voucherify single/stacked和Keep/Revert不可混同。"], "en": ["Application record, not a universal API; distinguish Voucherify single/stacked and Keep/Revert."]},
+      "code": {"zh-CN": ["{ original_order_line, unit, currency,\n  discount_allocations, original_effect_refs,\n  reevaluation_refs, rollback_policy,\n  refund_operation_ref, refund_transactions,\n  sponsor_contract, approved_claim_refs }", "↓ 原证据→客户义务→三种独立动作→对账\n预算恢复不证明钱移动\n单账成功不能重放整套操作"], "en": ["{ original_order_line, unit, currency,\n  discount_allocations, original_effect_refs,\n  reevaluation_refs, rollback_policy,\n  refund_operation_ref, refund_transactions,\n  sponsor_contract, approved_claim_refs }", "↓ evidence→obligation→separate effects→reconcile\nRestored budget is not money movement\nOne-ledger success must not replay all actions"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "规则变更、保留券和支付失败需独立演练", "en": "Exercise rule changes, retained coupons and failed payments separately"},
+      "paragraphs": {"zh-CN": ["用例仅规划，未执行；没有lift、资金回收或避免损失实测。"], "en": ["Planned, unexecuted; no measured lift, funding recovery or prevented losses."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["原分摊与当前规则不同", null, null, null], ["取消后创建券仍有效", null, null, null], ["预算已回退、退款待定", null, null, null]], "en": [["Original allocation vs current rule", null, null, null], ["Created coupon survives cancellation", null, null, null], ["Budget restored, refund pending", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "核销回滚期限不是退款或结算SLA", "en": "A redemption rollback window is not a refund or settlement SLA"},
+      "paragraphs": {"zh-CN": ["Voucherify single接口最多追溯三个月，非所有API通用期限。分别观察引擎、支付与出资；未测不画图。", "C=平台集成+商户承担激励+售后支付+出资对账+保留权益+例外；未知非零。"], "en": ["Voucherify single rollback allows up to three months back, not a universal API window. Observe engine, payment and funding separately; no measured bars.", "C=platform+merchant incentives+returns/payments+funding reconciliation+retained benefits+exceptions. Unknown is not zero."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "以原分摊和合同归责，不由预算数字推导退款", "en": "Assign responsibility from original allocations and contracts, not budget counters"},
+      "paragraphs": {"zh-CN": ["官方正文已读，非所有计划资格或法律出资保证。原创合成，未独立复现。"], "en": ["Official bodies read, not all-plan eligibility or legal funding guarantees. Original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "原快照、回滚政策、保留权益、真实交易和独立批准出资claim。", "en": "Original snapshots, rollback policy, retained benefits, actual transactions and separately approved funding claims."},
+      "not_for": {"zh-CN": "预算回退当现金、创建券自动消失、当前规则改旧账、模型发明出资分摊。", "en": "Budget as cash, automatic coupon disappearance, current rules rewriting old sales or model-invented sponsor splits."}
+    }
+  ]
+}

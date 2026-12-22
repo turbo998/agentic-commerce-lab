@@ -100,5 +100,11 @@
     "headline": {"zh-CN": "企业卡授权、金融清算和ERP导出不能共用完成标志", "en": "Corporate card authorization, clearing and ERP export cannot share one completion flag"},
     "summary": {"zh-CN": "Stripe Issuing授权/实际交易边界与Ramp ready/post/ack循环；明确预览、连接、计划和未知事件。", "en": "Stripe Issuing authorization/actual-transaction boundaries and Ramp ready/post/ack loop, with preview, connection, plan and unknown-event qualifiers."},
     "faq": {"zh-CN": "docs/corporate-card-authorization-clearing-erp-export-selection-faq.md", "en": "docs/corporate-card-authorization-clearing-erp-export-selection-faq.en.md"}
+  },
+  {
+    "round": 18, "key": "promotion-funding-returns", "category": "commerce",
+    "headline": {"zh-CN": "促销预算恢复、客户退款和出资结算分三本账", "en": "Promotion budget restoration, customer refunds and funding settlement need separate ledgers"},
+    "summary": {"zh-CN": "Talon.One当前规则重算/保留创建券，Voucherify回滚政策与Shopify原分摊；不虚构原生出资责任。", "en": "Talon.One current-rule reevaluation/retained coupons, Voucherify rollback policy and Shopify original allocations, without inventing native sponsor liability."},
+    "faq": {"zh-CN": "docs/retail-promotion-funding-return-allocation-redemption-rollback-selection-faq.md", "en": "docs/retail-promotion-funding-return-allocation-redemption-rollback-selection-faq.en.md"}
   }
 ]
