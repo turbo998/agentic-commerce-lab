@@ -7,5 +7,6 @@ Only new independent topics count for this shift. Cases are `synthetic`; unknown
 | Round | Independent topic | Visual summary |
 |---|---|---|
 | 1 | [Shopping referral fees: SPT invoices, Connect fees and fulfillment-approved commissions](../shopping-agent-referral-fee-invoice-vs-connect-commission-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/referral-fees/index.en.html) |
+| 2 | [Non-catalog procurement: category, vendor, approval and PO authority](../enterprise-noncatalog-request-category-supplier-po-selection-faq.en.md) | [Seven cards](../../reports/2026-12-22-commerce-selection/noncatalog-buying/index.en.html) |
 
 **Current capability check:** official documentation describes SPT referral fees as private preview, with no automatic fee reversal on refunds and outside-resolution restrictions even at zero percent. Exact release date and daily popularity were not established.

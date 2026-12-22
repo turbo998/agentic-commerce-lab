@@ -1,0 +1,43 @@
+{
+  "title": {"zh-CN": "非目录采购：描述、审批与PO分开", "en": "Non-catalog buying: separate description, approval and PO"},
+  "report_type": "architecture_readiness", "provenance": "synthetic", "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "D365 requisitions — full text", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-requisitions-overview"},
+    {"label": "D365 policies — full text", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-policies"},
+    {"label": "SAP ad hoc vendors — official indexed excerpt only", "url": "https://help.sap.com/docs/buying-invoicing/guided-buying-finding-items-and-making-purchases/requesting-non-catalog-item-using-ad-hoc-vendor"},
+    {"label": "Coupa requisitions — official indexed excerpt only", "url": "https://docs.coupa.com/en/developer-documentation/the-coupa-core-api/resources/transactional-resources/requisitions-api-requisitions"}
+  ],
+  "cards": [
+    {"kind": "overview", "eyebrow": "HANDS-ON · NON-CATALOG PROCUREMENT",
+      "headline": {"zh-CN": "Approved采购申请不等于已生成并发送PO", "en": "An approved requisition is not a generated and dispatched PO"},
+      "paragraphs": {"zh-CN": ["D365正文已读；SAP/Coupa仅官方索引摘录，完整租户契约待核。"], "en": ["D365 full text read; SAP/Coupa official indexed excerpts only, pending full tenant-contract checks."]},
+      "columns": {"zh-CN": ["需求：员工非目录采购", "输入：requester/分类/供应商/价格来源", "动作：受控提案→原审批→原PO"], "en": ["Demand: employee non-catalog buying", "Input: requester/category/vendor/price basis", "Action: controlled proposal→native approval→original PO"]}},
+    {"kind": "case", "eyebrow": "SCENARIO: APPROVED BUT MANUAL",
+      "headline": {"zh-CN": "非目录、合并需求和人工释放可改变PO生成时点", "en": "Non-catalog rules, consolidation and manual release change PO timing"},
+      "paragraphs": {"zh-CN": ["先解释原申请行及policy；不重复建单来绕开待办。", "代办仍用实际requester策略；未配category access并非默认拒绝。"], "en": ["Explain original line/policy state; do not duplicate orders to bypass pending work.", "Delegation retains requester policy; absent category-access rules are not default deny."]}},
+    {"kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "自由文本、ad hoc goods和目录item有不同边界", "en": "Free text, ad hoc goods and catalog items have different boundaries"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是生产API结果。"], "en": ["✕ denotes unsupported inference, not production API results."]},
+      "table": {"headers": {"zh-CN": ["场景", "任务", "结果", "动作"], "en": ["SCENARIO", "TASK", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["D365 Approved", "必有PO", "✕不充分", "核policy/原PO"], ["SAP ad hoc", "采购服务", "✕该路径不适用", "换获准路径"], ["Coupa估价", "随填unit-price", "✕可覆盖默认价", "核价格来源"]], "en": [["D365 Approved", "Guaranteed PO", "✕Insufficient", "Policy/PO readback"], ["SAP ad hoc", "Buy services", "✕Wrong path", "Authorized alternative"], ["Coupa estimate", "Arbitrary unit-price", "✕Overrides default", "Verify price basis"]]}}},
+    {"kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "Requester、采购路径和原生审批共同绑定下单", "en": "Bind requester, buying path and native approval to the order"},
+      "paragraphs": {"zh-CN": ["非目录不是免主数据或免预算；付款另行授权。"], "en": ["Non-catalog does not waive master data or budgets; authorize payment separately."]},
+      "code": {"zh-CN": ["{ requester, preparer, legal_entity, category,\n  purpose, description_or_item, quantity, unit,\n  vendor_path, price_basis, budget, approvals,\n  requisition_lines, original_po, dispatch }", "↓ 原组织/分类/供应商/价格/预算核验\n草稿或提交审批 ≠ 已批准 ≠ 已下单\n未知提交先查原请求；不重复PO"], "en": ["{ requester, preparer, legal_entity, category,\n  purpose, description_or_item, quantity, unit,\n  vendor_path, price_basis, budget, approvals,\n  requisition_lines, original_po, dispatch }", "↓ native organization/vendor/price/budget checks\nDraft/submitted ≠ approved ≠ ordered\nRead unknown outcomes before retrying"]}},
+    {"kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "跨实体代办、services误路由和超时分别验", "en": "Test cross-entity delegation, misrouted services and timeouts"},
+      "paragraphs": {"zh-CN": ["计划场景；没有真实ERP租户、采购申请或企业卡调用。"], "en": ["Planned cases; no real ERP tenant, requisition or corporate-card call."]},
+      "table": {"headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["身份/品类/报价", null, null, null], ["审批/合并/重复", null, null, null]], "en": [["Identity/category/price", null, null, null], ["Review/consolidation/retries", null, null, null]]}}},
+    {"kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "申请API响应快不代表采购审批和PO交付快", "en": "Fast requisition responses do not establish fast approval or PO delivery"},
+      "paragraphs": {"zh-CN": ["无柱图；分别量需求澄清、主数据、审批、采购员处理和原PO。", "TCO含平台/集成/主数据/人工exception；未核官方统一价格。"], "en": ["No bars; measure intake, master data, review, buyer action and actual PO separately.", "TCO includes platform/integration/master data/exception work; no verified universal price."]}},
+    {"kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "复用原采购权威，不复制聊天里的假审批", "en": "Reuse procurement authority, not a parallel chat approval ledger"},
+      "paragraphs": {"zh-CN": ["原创合成架构，商业KPI未测，非厂商认证；部分资料仍需完整正文复核。"], "en": ["Original synthetic architecture, commercial KPIs unmeasured; not vendor certification. Some full documents still need verification."]},
+      "good_fit": {"zh-CN": "已有ERP政策、可核价格和供应商、可回读原生状态。", "en": "Existing ERP policy with verified price/vendor authority and native-state readback."},
+      "not_for": {"zh-CN": "Approved就刷卡、新供应商免审、随意估价和重复造PO。", "en": "Spending on Approved alone, unreviewed suppliers, arbitrary estimates or duplicate POs."}}
+  ]
+}
