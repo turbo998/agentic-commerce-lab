@@ -64,5 +64,11 @@
     "headline": {"zh-CN": "买家同额退款不保证商户无汇损或平台无余差", "en": "An equal buyer refund does not guarantee no merchant FX loss or platform remainder"},
     "summary": {"zh-CN": "Shopify当前率、Stripe Adaptive产品原率与Adyen平台pilot余差；按币种角色和责任分账核对。", "en": "Shopify current-rate conversion, Stripe Adaptive product-specific original rates and Adyen platform-pilot remainders, reconciled by currency role and liability."},
     "faq": {"zh-CN": "docs/cross-border-refund-presentment-settlement-remainder-selection-faq.md", "en": "docs/cross-border-refund-presentment-settlement-remainder-selection-faq.en.md"}
+  },
+  {
+    "round": 12, "key": "async-bank-fulfillment", "category": "enterprise",
+    "headline": {"zh-CN": "结账完成与现金收到都不单独授权B2B发货", "en": "Neither checkout completion nor received cash alone authorizes B2B fulfillment"},
+    "summary": {"zh-CN": "Shopify/Stripe ACH异步状态、买家push现金分配、订单释放与迟到退回应收，官方资格和费用分列。", "en": "Shopify/Stripe ACH async states, push-payment allocation, fulfillment release and late-return receivables, with scoped eligibility and fees."},
+    "faq": {"zh-CN": "docs/b2b-async-bank-payment-cash-application-fulfillment-selection-faq.md", "en": "docs/b2b-async-bank-payment-cash-application-fulfillment-selection-faq.en.md"}
   }
 ]

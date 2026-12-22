@@ -1,0 +1,64 @@
+{
+  "title": {"zh-CN": "异步银行支付、核销与履约释放", "en": "Async bank payments, cash application and fulfillment release"},
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {"conversion_lift_pct": null, "p95_latency_ms": null, "payment_success_pct": null},
+  "sources": [
+    {"label": "Shopify ACH B2B eligibility and states; accessed 2026-12-23", "url": "https://help.shopify.com/en/manual/payments/shopify-payments/local-payment-methods/ach.md"},
+    {"label": "Stripe ACH Direct Debit; accessed 2026-12-23", "url": "https://docs.stripe.com/payments/ach-direct-debit"},
+    {"label": "Stripe Checkout fulfillment; accessed 2026-12-23", "url": "https://docs.stripe.com/checkout/fulfillment.md?ui=full-page"},
+    {"label": "Stripe bank transfers; accessed 2026-12-23", "url": "https://docs.stripe.com/payments/bank-transfers"},
+    {"label": "Stripe cash-balance reconciliation; accessed 2026-12-23", "url": "https://docs.stripe.com/payments/customer-balance/reconciliation"}
+  ],
+  "cards": [
+    {
+      "kind": "overview", "eyebrow": "HANDS-ON · B2B BANK PAYMENT RELEASE",
+      "headline": {"zh-CN": "结账完成、现金收到与此单已付不是同一事实", "en": "Checkout complete, cash received and this order paid are different facts"},
+      "paragraphs": {"zh-CN": ["Shopify/Stripe滚动官方文档；实体和预览资格分别核验。合成办公/零售批发，无真实支付。"], "en": ["Rolling official Shopify/Stripe docs; verify entity and preview access separately. Synthetic office/retail wholesale; no payments executed."]},
+      "columns": {"zh-CN": ["场景：ACH待定或批款付旧发票", "输入：mandate、状态、分配、库存、批准", "路径：核销→风险接受→唯一释放"], "en": ["Case: pending ACH or batch pays older invoices", "Input: mandate, status, allocation, stock, approval", "Path: allocate→accept residual risk→one release"]}
+    },
+    {
+      "kind": "case", "eyebrow": "SCENARIO: SHIP WHILE PAYMENT PENDING",
+      "headline": {"zh-CN": "验证银行账户不是收款保证，提前发货是信用决定", "en": "Bank verification is not a payment guarantee; early shipment is a credit decision"},
+      "paragraphs": {"zh-CN": ["Shopify处理中付款Pending；Stripe延迟方式的completed不等于支付已成功。", "已收到现金仍需核对实际invoice/Intent分配；同一资金不能付两次。"], "en": ["Shopify payment stays Pending during processing; Stripe delayed Checkout completion is not payment success.", "Received cash still needs actual invoice/Intent allocation. The same funds cannot pay twice."]}
+    },
+    {
+      "kind": "matrix", "eyebrow": "WHAT I TESTED · PLANNED NOT EXECUTED",
+      "headline": {"zh-CN": "三个成功表象都不足以单独授权发货", "en": "Three apparent successes cannot independently authorize fulfillment"},
+      "paragraphs": {"zh-CN": ["✕为不成立推论，不是运行成绩。"], "en": ["✕ marks unsupported inference, not an executed score."]},
+      "table": {
+        "headers": {"zh-CN": ["场景", "推论", "结论", "动作"], "en": ["SCENARIO", "INFERENCE", "RESULT", "ACTION"]},
+        "rows": {"zh-CN": [["已关联银行", "保证收款", "✕不成立", "读支付状态"], ["Checkout完成", "允许立即发货", "✕延迟支付", "查payment status"], ["cash funded", "最新单已付", "✕需分配", "核invoice/Intent"]], "en": [["Bank linked", "Guaranteed funds", "✕Unsupported", "Read payment"], ["Checkout complete", "Ship now", "✕Delayed methods", "Check payment status"], ["Cash funded", "Newest order paid", "✕Allocation needed", "Verify invoice/Intent"]]}
+      }
+    },
+    {
+      "kind": "contract", "eyebrow": "UNDER THE HOOD",
+      "headline": {"zh-CN": "异步事件只触发重核，不携带发货授权", "en": "Async events trigger re-evaluation, not independent shipping authority"},
+      "paragraphs": {"zh-CN": ["库存预留、付款、payout各有状态；成功收款仍可能有后续争议。"], "en": ["Stock reservation, payment and payout have separate states; payment success can still face later disputes."]},
+      "code": {"zh-CN": ["{ order_ref, payment_route, mandate_ref,\n  current_payment_state, cash_transaction_ref,\n  invoice_allocation, remaining_due, currency,\n  stock_reservation, release_policy_version,\n  approval_ref, fulfillment_ref, receivable_state }", "↓ 当前支付+实际分配+风险/库存批准\n唯一release/outbox→履约证据\n迟到失败→保留应收，不盲目再扣款"], "en": ["{ order_ref, payment_route, mandate_ref,\n  current_payment_state, cash_transaction_ref,\n  invoice_allocation, remaining_due, currency,\n  stock_reservation, release_policy_version,\n  approval_ref, fulfillment_ref, receivable_state }", "↓ current payment+allocation+risk/stock approval\nUnique release/outbox→fulfillment evidence\nLate failure→preserve AR; no blind re-debit"]}
+    },
+    {
+      "kind": "robustness", "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {"zh-CN": "计划扰动乱序事件、旧账分配和迟到退回", "en": "Plan out-of-order events, older-invoice allocation and late returns"},
+      "paragraphs": {"zh-CN": ["待执行沙盒计划，无收款率或履约时延实测。"], "en": ["Unexecuted sandbox plan; no measured collection rate or fulfillment latency."]},
+      "table": {
+        "headers": {"zh-CN": ["问题", "原始", "扰动", "变化"], "en": ["QUESTION", "ORIGINAL", "PERTURBED", "CHANGE (PTS)"]},
+        "rows": {"zh-CN": [["重复/乱序completed与async", null, null, null], ["少付/批款/旧发票", null, null, null], ["预留到期/发货后退回", null, null, null]], "en": [["Duplicate/reordered completed/async", null, null, null], ["Underpaid/batch/older invoice", null, null, null], ["Expired reservation/post-ship return", null, null, null]]}
+      }
+    },
+    {
+      "kind": "latency", "eyebrow": "LATENCY · NOT MEASURED",
+      "headline": {"zh-CN": "官方处理天数不是实测p95或银行payout SLA", "en": "Documented processing days are not measured p95 or bank-payout SLAs"},
+      "paragraphs": {"zh-CN": ["提交、确认、分配、释放、payout分别计时；未测不画柱图。", "成本=合同/操作+验证+失败/争议+核销+资金占用+例外；通道费低不证明总成本低。"], "en": ["Time submission, confirmation, allocation, release and payout separately. Unmeasured: no bars.", "Cost=contract/operations+verification+returns/disputes+reconciliation+funding+exceptions. Lower rail fees do not prove lower total cost."]}
+    },
+    {
+      "kind": "readiness", "eyebrow": "MY TAKE",
+      "headline": {"zh-CN": "只对真实已分配状态和获准风险释放履约", "en": "Release only against actual allocation and approved residual risk"},
+      "paragraphs": {"zh-CN": ["官方正文证据，不证明零退回/通用准入。原创合成，未独立复现。"], "en": ["Official-body evidence, not zero returns or universal admission. Original synthetic study, not independently reproduced."]},
+      "good_fit": {"zh-CN": "分账状态、明确核销、幂等释放、库存期限、迟到退回应收和人工例外。", "en": "Separate states, explicit allocation, idempotent release, stock expiry, late-return AR and human exceptions."},
+      "not_for": {"zh-CN": "银行关联当保证、completed即发货、现金余额当指定单已付、保存账户就无限再扣。", "en": "Linked bank as guarantee, ship-on-completed, balance as order payment or unlimited re-debits from saved accounts."}
+    }
+  ]
+}
