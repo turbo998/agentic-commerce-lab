@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title description">
+<title id="title">Personal shopping eligibility gate / 个性化导购资格门禁</title>
+<desc id="description">A model proposes cross-category combinations. Authorized merchant services validate exact variants and current merchandising/channel policy. Buyer-context carts and checkout establish commercial terms, followed by separate order and financial readback. Membership alone is not stock, discount or consent.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#334155"/></marker></defs>
+<rect width="1000" height="610" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">
+<text x="36" y="46" font-size="26" font-weight="700">A recommended style is not an eligible purchase / 推荐不等于可购买</text>
+<text x="36" y="80" font-size="16">SYNTHETIC ARCHITECTURE · not_measured · no shop, buyer, cart or payment operations</text>
+<g fill="#ffffff" stroke="#64748b" stroke-width="2">
+<rect x="36" y="130" width="260" height="110" rx="12"/><rect x="370" y="130" width="260" height="110" rx="12"/><rect x="704" y="130" width="260" height="110" rx="12"/>
+<rect x="704" y="340" width="260" height="110" rx="12"/><rect x="370" y="340" width="260" height="110" rx="12"/><rect x="36" y="340" width="260" height="110" rx="12"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="166" y="168">Buyer + shopping model</text><text x="166" y="201" font-size="16">needs / budget / proposal</text>
+<text x="500" y="168">Merchant eligibility</text><text x="500" y="201" font-size="16">exact variant / current scope</text>
+<text x="834" y="168">Shopify / Dynamics cart</text><text x="834" y="201" font-size="16">buyer / price / delivery</text>
+<text x="834" y="378">Buyer checkout approval</text><text x="834" y="411" font-size="16">exact commercial revision</text>
+<text x="500" y="378">Native order + finances</text><text x="500" y="411" font-size="16">separate outcomes/readback</text>
+<text x="166" y="378">Fulfillment / service</text><text x="166" y="411" font-size="16">exceptions, no substitutions</text>
+</g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M296 185H370"/><path d="M630 185H704"/><path d="M834 240V340"/><path d="M704 395H630"/><path d="M370 395H296"/>
+</g>
+<text x="36" y="506" font-size="18" font-weight="700">Product membership can mean only selected variants; validate the buyer's selection.</text>
+<text x="36" y="538" font-size="16">Merchandising scope is separate from availability, discount, final quote and payment consent.</text>
+<text x="36" y="575" font-size="14">Text product labels only. No substitute vendor icons, logos or endorsement.</text>
+</g></svg>

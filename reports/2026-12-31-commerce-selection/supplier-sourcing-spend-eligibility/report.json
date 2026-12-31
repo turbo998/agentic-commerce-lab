@@ -1,0 +1,363 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "可参与报价不代表可创建采购承诺",
+    "en": "Eligible to bid does not mean ready to purchase"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "供应商可投标不等于可下采购单",
+        "en": "A supplier can bid before purchase readiness"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Oracle prospective 与 spend-authorized 分开；SAP overall Qualified 不覆盖所有品类地区且续审 eligibility 有例外；Coupa CSP 取决于买方配置。",
+          "区分注册、可寻源、资格、spend authorization 与采购文档，不把所有阶段揉成 onboarded。"
+        ],
+        "en": [
+          "Separate Oracle prospective/spend-authorized states, SAP scoped versus overall qualification and renewal eligibility, and Coupa buyer-dependent onboarding.",
+          "Separate registration, sourcing, qualification, spend authorization and documents instead of one onboarded flag."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "区分注册、可寻源、资格、spend authorization 与采购文档，不把所有阶段揉成 onboarded。",
+          "合成案例：办公 IT 服务新供应商赢得 Agent 推荐，但支出批准或本地区品类资格仍未完成，不能自动生成采购承诺。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Separate registration, sourcing, qualification, spend authorization and documents instead of one onboarded flag.",
+          "Synthetic case: a new office IT supplier wins a recommendation while spend approval or applicable qualification remains unresolved.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Oracle prospective 允许分阶段寻源",
+        "en": "Oracle prospective enables staged sourcing"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：办公 IT 服务新供应商赢得 Agent 推荐，但支出批准或本地区品类资格仍未完成，不能自动生成采购承诺。",
+          "读取适用 commodity/region/department 及续审 eligibility；总标签不能替代原生规则。",
+          "有权经理/买方批准后，核验真实 supplier site、selected response 和文档，支付另管。"
+        ],
+        "en": [
+          "Synthetic case: a new office IT supplier wins a recommendation while spend approval or applicable qualification remains unresolved.",
+          "Read applicable commodity/region/department and requalification eligibility; headers do not replace native rules.",
+          "After proper manager/buyer approval, verify supplier site, selected response and document; payment remains separate."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "总体 Qualified 不证明本范围资格",
+        "en": "Overall Qualified is not scoped eligibility"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "区分注册、可寻源、资格、spend authorization 与采购文档，不把所有阶段揉成 onboarded。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Separate registration, sourcing, qualification, spend authorization and documents instead of one onboarded flag."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Prospective 报价",
+              "必须禁止参与吗",
+              null,
+              "Oracle 支持受限寻源"
+            ],
+            [
+              "总体 Qualified",
+              "所有地区品类都可买吗",
+              null,
+              "核验具体资格范围"
+            ],
+            [
+              "未过期资格续审",
+              "非 Qualified 就拒绝吗",
+              null,
+              "读原生 event eligibility"
+            ]
+          ],
+          "en": [
+            [
+              "Prospective bid",
+              "Must participation be blocked",
+              null,
+              "Oracle supports limited sourcing"
+            ],
+            [
+              "Overall Qualified",
+              "All categories/regions approved",
+              null,
+              "Check actual qualification scope"
+            ],
+            [
+              "Nonexpired requalification",
+              "Reject non-Qualified status",
+              null,
+              "Read native event eligibility"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "资格续审状态不能只看一个标签",
+        "en": "Requalification needs more than one label"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议采购就绪记录，非统一 API\nsupplier_site: <current verified>\nsourcing_scope: <category region department>\nqualification: <native eligibility>\nspend_authorization: <actual state>\naward: <approved response>\ndocument: <separate receipt>",
+          "建议控制流\nread supplier relationship and sourcing rights\ncollect eligible response\ncheck scoped qualification and site\napprove award and spend readiness\ncreate supported purchase document\nread original outcome before retry"
+        ],
+        "en": [
+          "Suggested readiness record, not universal API\nsupplier_site: <current verified>\nsourcing_scope: <category region department>\nqualification: <native eligibility>\nspend_authorization: <actual state>\naward: <approved response>\ndocument: <separate receipt>",
+          "Suggested control flow\nread supplier relationship and sourcing rights\ncollect eligible response\ncheck scoped qualification and site\napprove award and spend readiness\ncreate supported purchase document\nread original outcome before retry"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Portal profile 不等于买方支出批准",
+        "en": "Portal profiles are not buyer spend approval"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "有权经理/买方批准后，核验真实 supplier site、selected response 和文档，支付另管。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "After proper manager/buyer approval, verify supplier site, selected response and document; payment remains separate."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Qualified 来自另一品类",
+              null,
+              null,
+              null
+            ],
+            [
+              "续审但原资格未过期",
+              null,
+              null,
+              null
+            ],
+            [
+              "Site assignment 尚缺失",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Qualified for another category",
+              null,
+              null,
+              null
+            ],
+            [
+              "Renewal before qualification expiry",
+              null,
+              null,
+              null
+            ],
+            [
+              "Missing site assignment",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "表单完成不是已完成商业采购",
+        "en": "Form completion is not completed procurement"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "入口/模型、范围资格、供应商经理、寻源采购集成和对账分列；无实测周期或统一 onboarding 价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate intake/models, scoped qualification, supplier-manager review, purchasing integration and reconciliation; no measured cycle or universal onboarding rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "按实际 supplier site 和文档回执执行",
+        "en": "Verify supplier site and actual documents"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "允许文档支持的阶段化寻源，真实范围资格和有权采购批准可审。",
+        "en": "Allow supported staged sourcing with auditable scoped qualification and proper purchasing approval."
+      },
+      "not_for": {
+        "zh-CN": "一律挡 prospective；Qualified 当全球资格；CSP 注册当买方批准；PO 当付款。",
+        "en": "Block every prospective supplier; Qualified as global eligibility; CSP registration as buyer approval; PO as payment."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Oracle 26D prospective suppliers and award completion",
+      "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/prospective-suppliers.html"
+    },
+    {
+      "label": "Oracle 26D registration and site assignments",
+      "url": "https://docs.oracle.com/en/cloud/saas/procurement/26d/oaprc/options-to-configure-supplier-registration.html"
+    },
+    {
+      "label": "SAP scoped process qualification and renewal eligibility",
+      "url": "https://learning.sap.com/courses/managing-supplier-qualifications-and-miscellaneous-processes/recognizing-the-supplier-qualification-status-flow-in-process-projects"
+    },
+    {
+      "label": "Coupa CSP buyer-dependent onboarding",
+      "url": "https://docs.coupa.com/en/supplier-documentation/coupa-for-suppliers/the-coupa-supplier-portal-or-csp/how-to-use-the-coupa-supplier-portal-for-the-first-time"
+    }
+  ]
+}

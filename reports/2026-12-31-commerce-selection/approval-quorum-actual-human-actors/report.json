@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "两个审批名额不证明两个实际复核人",
+    "en": "Two approval slots do not prove two distinct reviewers"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "名额 组代表 实际人分别计",
+        "en": "Separate slots group representatives and actual people"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Ramp Multiple Beta可由共享delegate满足多个名额；Power Automate一人代表group，企业另核actual actors、角色与版本。",
+          "明确企业要组代表、名额还是不同实际人，并绑定request revision。"
+        ],
+        "en": [
+          "Ramp Multiple Beta can count shared delegates across slots; one person represents a Power Automate group; verify actors, roles and revision separately.",
+          "Define representatives, slots or distinct people and bind the request revision."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "明确企业要组代表、名额还是不同实际人，并绑定request revision。",
+          "合成案例：供应商award要求采购和财务不同人复核；Agent不以两个名额/消息/任务owner代替可信actual-actor与商业授权。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Define representatives, slots or distinct people and bind the request revision.",
+          "Synthetic case: supplier award requires different procurement/finance reviewers; slots, messages and task ownership do not replace trusted actors and business authority.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "共享delegate不保证不同人点击",
+        "en": "Shared delegates need not be distinct reviewers"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：供应商award要求采购和财务不同人复核；Agent不以两个名额/消息/任务owner代替可信actual-actor与商业授权。",
+          "保留原生审批与delegate/actor证据；缺可信身份转人工而非LLM补票。",
+          "核角色/职责分离与商业权限，单独执行并读回receipt。"
+        ],
+        "en": [
+          "Synthetic case: supplier award requires different procurement/finance reviewers; slots, messages and task ownership do not replace trusted actors and business authority.",
+          "Retain native responses/delegation and trusted actors; missing identity needs human review.",
+          "Verify roles/duties and business rights, then execute separately and read receipts."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "直接和group重复同人只计一次",
+        "en": "Direct and group duplicates count once"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "明确企业要组代表、名额还是不同实际人，并绑定request revision。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Define representatives, slots or distinct people and bind the request revision."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Require multiple=2共享delegate",
+              "必两个人复核",
+              null,
+              "核实际响应人"
+            ],
+            [
+              "Everyone发两个group",
+              "所有组员审批",
+              null,
+              "每组代表语义"
+            ],
+            [
+              "Assign approver已选人",
+              "Award已批准",
+              null,
+              "后续approval仍待完成"
+            ]
+          ],
+          "en": [
+            [
+              "Multiple=2 with shared delegate",
+              "Two humans guaranteed",
+              null,
+              "Inspect actual actors"
+            ],
+            [
+              "Everyone to two groups",
+              "Every member approves",
+              null,
+              "Group representative semantics"
+            ],
+            [
+              "Approver selected",
+              "Award approved",
+              null,
+              "Separate approval still required"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Power Automate一人可代表group",
+        "en": "One person can represent an approval group"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议企业批准证据，非统一API\nrequest_supplier_amount_revision: <bound>\nnative_approval_outcome: <verified>\nactual_actor_on_behalf_of: <trusted>\nrequired_roles_distinct_people: <policy>\nexecution_authority: <separate>\nbusiness_receipt: <read back>",
+          "建议控制流\ndefine native slots versus actual-human rule\nretain native responses and actor provenance\nrecheck pending delegation and request revision\nverify roles and separation of duties\nescalate if actor evidence is unavailable\nexecute only with separate business authority"
+        ],
+        "en": [
+          "Suggested enterprise evidence, not universal API\nrequest_supplier_amount_revision: <bound>\nnative_approval_outcome: <verified>\nactual_actor_on_behalf_of: <trusted>\nrequired_roles_distinct_people: <policy>\nexecution_authority: <separate>\nbusiness_receipt: <read back>",
+          "Suggested control flow\ndefine native slots versus actual-human rule\nretain native responses and actor provenance\nrecheck pending delegation and request revision\nverify roles and separation of duties\nescalate if actor evidence is unavailable\nexecute only with separate business authority"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "随机owner不是独占审批权限",
+        "en": "Random ownership is not exclusive authority"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "核角色/职责分离与商业权限，单独执行并读回receipt。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Verify roles/duties and business rights, then execute separately and read receipts."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "重复group/共享delegate",
+              null,
+              null,
+              null
+            ],
+            [
+              "随机owner外eligible人员响应",
+              null,
+              null,
+              null
+            ],
+            [
+              "Pending改delegate/版本/无Teams通知",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Duplicate groups/shared delegate",
+              null,
+              null,
+              null
+            ],
+            [
+              "Eligible nonassigned person responds",
+              null,
+              null,
+              null
+            ],
+            [
+              "Pending delegation/revision/no Teams alert",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Delegate变化影响pending审批",
+        "en": "Delegate changes affect pending approvals"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算native流程、actor证据与人工复核，不把审批等待当模型时延，不造统一价格。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget native flows, actor evidence and human review; approval wait is not model latency or a universal rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "核actor角色版本再执行业务",
+        "en": "Verify actors roles and revision before execution"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "原生状态、可信实际actor、角色、版本与独立商业receipt齐备。",
+        "en": "Native state, trusted actual actors, roles, revision and separate business receipts."
+      },
+      "not_for": {
+        "zh-CN": "名额当不同人、随机任务当独占权、选人即批准、无证据LLM补票。",
+        "en": "Slots as people, random tasks as exclusive rights, selection as approval or LLM-invented votes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ramp actual multiple counting and assignment Beta",
+      "url": "https://support.ramp.com/assign-approvers-in-workflows/"
+    },
+    {
+      "label": "Power Automate group representative semantics",
+      "url": "https://learn.microsoft.com/en-us/power-automate/group-approvals"
+    },
+    {
+      "label": "Ramp Plus delegation pending and activity",
+      "url": "https://support.ramp.com/delegate-approvers/"
+    },
+    {
+      "label": "Power Automate native approval completion types",
+      "url": "https://learn.microsoft.com/en-us/power-automate/all-assigned-must-approve"
+    },
+    {
+      "label": "Ramp expense policy duties and future-only contrast",
+      "url": "https://support.ramp.com/setting-up-expense-review-policies-for-transactions-and-reimbursements/"
+    }
+  ]
+}

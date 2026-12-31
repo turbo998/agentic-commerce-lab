@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-TD418NN9U6ZK0/sUHPQq67InKz/+gVwIIPw8TN6JsBI=' 'sha256-760P+/zyH/kDeQf5bAdmlJYI0QY8SpLjgNhVB8W3GfY=' 'sha256-TiPobeUuNZQ1P8vPDwuIvKJxVfc9SfSJUezlU1NxI3A='">
+<title>商业Agent学习台 / Commerce agent decision lab</title>
+<script>
+(() => {
+  const param = new URLSearchParams(window.location.search).get("scoutTheme");
+  const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cp-bg);color:var(--cp-text);
+font:18px/1.65 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1060px;margin:auto;padding:28px;overflow-wrap:anywhere}
+header,section,aside{border:1px solid var(--cp-border);background:var(--cp-surface);
+padding:24px;border-radius:16px;margin:20px 0}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2}h2{font-size:25px}h3{font-size:20px}
+a{color:var(--cp-link)}.muted,small{color:var(--cp-text-muted)}
+select,input,button{font:inherit;color:var(--cp-text);background:var(--cp-bg-elevated);
+border:1px solid var(--cp-border-strong);border-radius:.625rem;padding:10px;max-width:100%}
+select{width:100%}input{width:100%}button{cursor:pointer}
+input[type="checkbox"]{accent-color:var(--cp-accent)}
+button:hover{background:var(--cp-accent-soft)}label{display:block}
+:focus-visible{outline:3px solid var(--cp-accent);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.decision{border-left:5px solid var(--cp-accent);padding:16px;background:var(--cp-accent-soft)}
+output{display:block;font:700 21px/1.6 Consolas,"Courier New",monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Consolas,"Courier New",monospace}
+code{font-family:Consolas,"Courier New",monospace}
+.notice{border-left:5px solid var(--cp-accent)}.tools{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:640px){main{padding:12px}.grid{grid-template-columns:1fr}section,header,aside{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>2026-12-31 BJT · <strong>SYNTHETIC ARCHITECTURE</strong> · <code>not_measured</code></p>
+<h1>推荐与提案，不等于交易获准<br><small>A proposal is not transaction authority</small></h1>
+<p>切换商业场景，观察应由哪一层作决定。结果来自下列声明式案例，不调用模型、商户或支付API，不代表实测通过率。</p>
+<p class="muted">Switch declared cases to inspect the authority boundary. Decisions are authored examples, not model outputs or executed controls. Nothing is submitted, stored or purchased.</p>
+<div class="tools"><a href="index.html">中文目录</a><a href="index.en.html">English catalog</a><button type="button" id="theme">切换明暗 / Toggle theme</button></div>
+</header>
+<section aria-labelledby="case-heading">
+<h2 id="case-heading">1. 场景推演 / Decision walkthrough</h2>
+<div class="grid">
+<label for="topic">商业主题 / Topic<select id="topic">
+<option value="subscription-draft-checkout">订阅草稿与结账 / Subscription draft checkout</option>
+<option value="flow-evaluation-authority">AI分类与退款权 / Classification and refund authority</option>
+<option value="subscription-store-credit-retry">续费余额与重试 / Renewal credit and retries</option>
+<option value="version-vector-cutover">商业版本与事件切换 / Versions and event cutover</option>
+<option value="supplier-portal-access">供应商门户身份范围 / Supplier portal access</option>
+<option value="grounding-fanout-budget">搜索扇出与计费预算 / Grounding billing and fanout</option>
+<option value="customer-account-migration">SaaS客户账户迁移 / SaaS customer Account migration</option>
+<option value="payout-credential-reuse">推荐奖金收款凭证复用 / Referral payout credential reuse</option>
+<option value="custom-variant-identity">ERP到电商variant标识 / ERP-to-commerce variant identity</option>
+<option value="variant-merchandising-gate">个性化搭配与商品资格 / Personal shopping eligibility</option>
+<option value="office-procurement-partial">企业办公采购与部分回执 / Office procurement partial receipts</option>
+<option value="prestay-messaging">OTA入住前多语沟通 / OTA pre-stay messaging</option>
+<option value="paid-feature-recovery">SaaS已付费功能恢复 / SaaS paid-feature recovery</option>
+<option value="gift-recipient-return">礼物收件人售后 / Gift-recipient service</option>
+<option value="voice-tool-execution">语音商业工具执行面 / Voice-commerce tool ownership</option>
+<option value="photo-query-path">拍照找货查询路径 / Photo-shopping query paths</option>
+<option value="renewal-outreach-capacity">续费触达容量与同意 / Renewal outreach capacity and consent</option>
+<option value="human-queue-control">转人工队列与控制 / Human queue and conversation control</option>
+<option value="reasoning-credit-accounting">推理客服credit拆账 / Reasoning service credits</option>
+<option value="team-multi-room">企业团队多房预订 / Corporate team multi-room booking</option>
+<option value="contract-field-evidence">采购合同字段证据 / Procurement contract evidence</option>
+<option value="renewal-case-ledger">续费多Agent case实验 / Multi-agent renewal case ledger</option>
+<option value="customer-runtime-selection">商业Agent runtime选型 / Commercial agent runtimes</option>
+<option value="sop-skill-release">售后SOP版本与执行权 / Retail SOP release and authority</option>
+</select></label>
+<label for="scenario">状态扰动 / Declared scenario<select id="scenario"></select></label>
+</div>
+<h3>输入 / Input</h3><p id="case-input"></p>
+<div class="decision" aria-live="polite"><strong id="case-decision"></strong><p id="case-reason"></p></div>
+<p class="tools"><a id="faq-zh" href="../../docs/retail-subscription-draft-selling-plan-checkout-selection-faq.md">中文FAQ</a><a id="faq-en" href="../../docs/retail-subscription-draft-selling-plan-checkout-selection-faq.en.md">English FAQ</a><a id="cards" href="subscription-draft-checkout/index.html">七卡 / Cards</a><a id="diagram" href="subscription-draft-checkout/architecture.svg">架构SVG / Architecture</a></p>
+</section>
+<section aria-labelledby="budget-heading">
+<h2 id="budget-heading">2. 显式预算 / Explicit monthly budget</h2>
+<p>以下全是你输入的假设，不是官方报价或实测成本。所有费用使用同一币种，按每月口径；不自动换汇。空项保持未知，确实不适用请明确填0。</p>
+<p class="muted">All inputs are your synthetic assumptions, not official list prices or measured bills. One currency, one month; no FX. Missing is unknown; enter an explicit zero for not applicable.</p>
+<label for="currency">币种标签 / Currency label<select id="currency"><option value="USD">USD</option><option value="CNY">CNY</option><option value="EUR">EUR</option></select></label>
+<div class="grid" id="costs">
+<label for="platform">平台/应用合同 / Platform and app<input id="platform" type="number" min="0" step="0.01" inputmode="decimal" placeholder="not_measured"></label>
+<label for="model">模型/API用量 / Model and API<input id="model" type="number" min="0" step="0.01" inputmode="decimal" placeholder="not_measured"></label>
+<label for="payments">支付/计费费用 / Payment and billing<input id="payments" type="number" min="0" step="0.01" inputmode="decimal" placeholder="not_measured"></label>
+<label for="operations">集成摊销/存储/运维 / Integration, storage, operation<input id="operations" type="number" min="0" step="0.01" inputmode="decimal" placeholder="not_measured"></label>
+<label for="review">人工/例外/补偿处理 / Human review and exceptions<input id="review" type="number" min="0" step="0.01" inputmode="decimal" placeholder="not_measured"></label>
+<label for="incentives">促销/余额经济成本 / Incentive economic cost<input id="incentives" type="number" min="0" step="0.01" inputmode="decimal" placeholder="not_measured"></label>
+</div>
+<label for="orders">同月核实商业结果数（正整数）/ Verified monthly outcomes (positive integer)<input id="orders" type="number" min="1" step="1" inputmode="numeric" placeholder="not_measured"></label>
+<p class="tools"><button id="calculate" type="button">计算假设预算 / Calculate assumptions</button><button id="clear" type="button">清空月度预算 / Clear monthly budget</button></p>
+<div class="decision" role="status" aria-live="polite"><output id="total">Monthly total: not_measured</output><output id="unit">Cost per verified outcome: not_measured</output><p id="budget-message">缺少费用输入，不作计算。 / Missing costs; no calculation.</p></div>
+<p class="muted">总额=六项显式成本之和；单位成本=总额/同月核实结果数。不是转化率，也不证明留存提升。余额面额的经济成本须由财务确认，避免与支付费用重复计入。</p>
+</section>
+<section aria-labelledby="fanout-heading">
+<h2 id="fanout-heading">3. 自动深度预算门 / Automatic-depth reservation gate</h2>
+<p>示范Tavily PAYG的应用层预留：官方价目$0.008/credit，basic 1、advanced 2；允许auto时按2预留。价格核验2027-01-01 BJT，<a href="grounding-fanout-budget/price-evidence.json">价格证据</a>。这不是供应商真实余额或生产执行器。</p>
+<p class="muted">Hypothetical application preflight only. No provider calls. Budget and outstanding reservations below are your assumptions; missing inputs never become zero.</p>
+<div class="grid">
+<label for="fanout-budget">本期可用预算 USD / Available USD<input id="fanout-budget" type="number" min="0" step="0.000001" placeholder="unknown"></label>
+<label for="fanout-outstanding">已在途预留 USD / Outstanding USD<input id="fanout-outstanding" type="number" min="0" step="0.000001" placeholder="unknown"></label>
+<label for="fanout-requests">拟新增请求数 / New requests<input id="fanout-requests" type="number" min="1" step="1" placeholder="unknown"></label>
+<label for="fanout-mode">允许深度 / Allowed depth<select id="fanout-mode"><option value="basic">basic · 1 credit</option><option value="advanced">advanced · 2 credits</option><option value="auto">auto allowed · reserve 2 credits</option></select></label>
+</div>
+<div class="decision" role="status" aria-live="polite"><output id="fanout-result">not_evaluated</output><p id="fanout-message">缺少输入 / Missing inputs</p></div>
+<p>预算通过仅表示这些假设下有足够预留，不代表同意外发数据、买商品、开启新会话或自动充值。 / A hypothetical pass grants none of those permissions.</p>
+</section>
+<section aria-labelledby="procurement-heading">
+<h2 id="procurement-heading">4. 部分采购数量核对 / Partial procurement quantities</h2>
+<p>合成单行示例，不是Amazon API解析器。数量一致也不证明offer、订单、价格、付款或到货；未知数量不能当0。 / Synthetic single-line arithmetic, not provider validation or permission to place orders.</p>
+<div class="grid">
+<label for="proc-requested">已批准请求量 / Approved requested units<input id="proc-requested" type="number" min="1" step="1" placeholder="unknown"></label>
+<label for="proc-accepted">回执接受量 / Accepted units<input id="proc-accepted" type="number" min="0" step="1" placeholder="unknown"></label>
+<label for="proc-rejected">回执拒绝量 / Rejected units<input id="proc-rejected" type="number" min="0" step="1" placeholder="unknown"></label>
+</div>
+<label><input id="proc-partial" type="checkbox" style="width:auto"> 合成假设：业务批准允许部分履行 / Assumed approval allows partial fulfillment</label>
+<div class="decision" role="status" aria-live="polite"><output id="proc-result">not_evaluated</output><p id="proc-message">缺少数量 / Missing quantities</p></div>
+<p>不得因部分成功换新ID整单重买；是否取消已接受数量、如何补采剩余量必须另验事实与批准。 / No fresh full reorder; cancellation and residual procurement require separate checks.</p>
+</section>
+<section aria-labelledby="access-heading">
+<h2 id="access-heading">5. 已付费功能的局部恢复预检 / Scoped feature-recovery preflight</h2>
+<p>合成假设，仅讨论以当前原生grant为依据的局部投影恢复，不覆盖合同例外或真实授权。所有结果都是提案/转审，不写任何系统。 / Learning-only evidence gate, not a production authorization layer.</p>
+<div class="grid">
+<label for="access-grant">完整证据确认当前目标grant？ / Current native grant?<select id="access-grant"><option value="unknown">unknown</option><option value="yes">yes</option><option value="no">no</option></select></label>
+<label for="access-scope">actor/tenant范围允许？ / Actor/tenant scope allowed?<select id="access-scope"><option value="unknown">unknown</option><option value="yes">yes</option><option value="no">no</option></select></label>
+<label for="access-projection">仅本地投影缺失？ / Local projection missing?<select id="access-projection"><option value="unknown">unknown</option><option value="yes">yes</option><option value="no">no</option></select></label>
+<label for="access-runtime">运行策略允许此功能？ / Runtime policy allows it?<select id="access-runtime"><option value="unknown">unknown</option><option value="yes">yes</option><option value="no">no</option></select></label>
+<label for="access-approval">准确局部修复获准？ / Exact repair approved?<select id="access-approval"><option value="unknown">unknown</option><option value="yes">yes</option><option value="no">no</option></select></label>
+<label for="access-action">拟议动作 / Proposed action<select id="access-action"><option value="local-projection">local projection repair</option><option value="global-product">global product edit</option><option value="recharge">charge again</option></select></label>
+</div>
+<div class="decision" role="status" aria-live="polite"><output id="access-result">NEEDS_EVIDENCE</output><p id="access-message">缺少证据 / Missing evidence</p></div>
+<p>即使形成修复提案，真实后端仍须重读当前grant、合同、身份/seat/flag、准确批准，并幂等审计；此页面不能放行生产访问。 / A proposal is not an executed repair or access grant.</p>
+</section>
+<p><a href="voice-tools-lab.html">逐事件语音工具执行学习页 / Event-by-event voice-tool lab</a>：function/MCP、精确批准、报价变化、晚到与未知恢复；不录音、不联网执行。</p>
+<section aria-labelledby="visual-heading">
+<h2 id="visual-heading">6. 图片查询路径预检 / Image-query path preflight</h2>
+<p>只是两条声明式合成profile的兼容推演，不上传图片、不生成向量、不验证云配置。Caption+text-only明确指纯文本编码器；不是说所有含caption的索引都不能加图像vectorizer。 / Assumptions only, not a cloud validator or visual model test.</p>
+<div class="grid">
+<label for="visual-profile">已配置索引profile / Index profile<select id="visual-profile"><option value="unknown">unknown</option><option value="caption-text-only">caption + text-only encoder</option><option value="multimodal">direct multimodal encoder</option></select></label>
+<label for="visual-query">用户输入 / Query input<select id="visual-query"><option value="unknown">unknown</option><option value="text">text</option><option value="image">image</option><option value="image-text">image + text</option></select></label>
+<label for="visual-adapter">拟用查询适配 / Query adapter<select id="visual-adapter"><option value="unknown">unknown</option><option value="text">text-only encoder</option><option value="caption-text">image caption then text-only encoder</option><option value="multimodal">matching multimodal encoder/vectorizer</option></select></label>
+<label for="visual-space">已核兼容模型/空间？ / Compatible encoder/space?<select id="visual-space"><option value="unknown">unknown</option><option value="matches">assumed matched contract</option><option value="differs">different encoder/space</option></select></label>
+<label for="visual-combined">图+文联合处理已核？ / Combined-input method documented?<select id="visual-combined"><option value="unknown">unknown</option><option value="yes">assumed documented</option><option value="no">not documented</option></select></label>
+</div>
+<div class="decision" role="status" aria-live="polite"><output id="visual-result">NEEDS_EVIDENCE</output><p id="visual-message">缺少路径证据 / Missing path evidence</p></div>
+<p>能提检索路径不等找到了同款，更不证明材质、SKU、库存或付款；模型维数相同不等同一语义空间。 / A path proposal is not an exact match, verified product claim or transaction authority.</p>
+</section>
+<section aria-labelledby="outreach-heading">
+<h2 id="outreach-heading">7. 营销联系人当前容量 / Current marketing-contact headroom</h2>
+<p>HubSpot-style合成计数示范，不是原生计费器、真实tier报价或发送批准。只算尚未计入current的去重新增/在途量；scheduled non-marketing尚未生效，不腾出当前容量。 / Synthetic counts, not literal vendor tier offerings or permission to message.</p>
+<div class="grid">
+<label for="out-current">当前marketing人数 / Current marketing<input id="out-current" type="number" min="0" step="1" placeholder="unknown"></label>
+<label for="out-tier">当前合同tier容量 / Current paid-tier capacity<input id="out-tier" type="number" min="1" step="1" placeholder="unknown"></label>
+<label for="out-new">拟新增marketing人数 / New unique promotions<input id="out-new" type="number" min="0" step="1" placeholder="unknown"></label>
+<label for="out-reserved">未计入current的在途预留 / Outstanding not already counted<input id="out-reserved" type="number" min="0" step="1" placeholder="unknown"></label>
+<label for="out-scheduled">已排期但未生效non-marketing / Scheduled demotions<input id="out-scheduled" type="number" min="0" step="1" placeholder="unknown"></label>
+<label for="out-cap-mode">原生maximum配置 / Native maximum<select id="out-cap-mode"><option value="unknown">unknown</option><option value="unset">explicitly unset</option><option value="set">confirmed set</option></select></label>
+<label for="out-cap">已设置的maximum人数 / Confirmed maximum<input id="out-cap" type="number" min="1" step="1" placeholder="required only when set"></label>
+</div>
+<div class="decision" role="status" aria-live="polite"><output id="out-result">NEEDS_EVIDENCE</output><p id="out-message">缺少计数与配置 / Missing counts and configuration</p></div>
+<p>容量足够不代表同意、不会跳过原生抑制/送达检查；减少人数不自动降低本期tier费用。不要把此计数模型直接套到D365的rolling interacted people/tenant interaction pool。 / Capacity, consent, sending and contract price remain separate.</p>
+</section>
+<section aria-labelledby="handoff-heading">
+<h2 id="handoff-heading">8. 转人工控制与接待 / Human-handoff control and engagement</h2>
+<p>合成应用状态，不是任何供应商原生enum或授权器。会话owner、最近请求结果、真人接待和商业动作分别核；下拉不证明真实队列或员工在线。 / Declared assumptions, not native hub or staff verification.</p>
+<div class="grid">
+<label for="handoff-owner">当前回读control owner / Current control owner<select id="handoff-owner"><option value="unknown">unknown</option><option value="bot">bot integration</option><option value="hub">human engagement hub</option><option value="released">released / no current assignment</option></select></label>
+<label for="handoff-transfer">最近转接请求 / Latest transfer request<select id="handoff-transfer"><option value="unknown">unknown</option><option value="not-requested">not requested</option><option value="requested">requested / pending</option><option value="failed">failed request</option><option value="transferred">reported transferred</option></select></label>
+<label for="handoff-human">独立真人接待证据 / Human engagement evidence<select id="handoff-human"><option value="unknown">unknown</option><option value="no">not yet engaged</option><option value="yes">assumed confirmed</option></select></label>
+<label for="handoff-commercial">原商业动作仍未决？ / Original commercial intent pending?<select id="handoff-commercial"><option value="unknown">unknown</option><option value="yes">yes</option><option value="no">explicitly none declared</option></select></label>
+</div>
+<div class="decision" role="status" aria-live="polite"><output id="handoff-result">VERIFY_NATIVE_OWNER</output><p id="handoff-message">缺少控制与接待证据 / Missing ownership and engagement evidence</p><output id="handoff-recovery">NEEDS_COMMERCIAL_EVIDENCE</output></div>
+<p>Zendesk control是协作信号，不是权限隔离；收到standby事件不等可回复。转接不取消退款/下单，人工队列接管不证明已经真人接待。 / Observe actual native control and separately reconcile business outcomes.</p>
+</section>
+<section aria-labelledby="reason-heading">
+<h2 id="reason-heading">9. 推理模型credit拆账 / Reasoning-credit accounting</h2>
+<p>只算已声明的standard-harness托管推理编排/child-agent适用metered文本路径；独立prompt tools等按实际meter另记，不重复行。不是许可判定器/完整账单；其他harness、BYOM、voice、包含权益等另核，不自动当0。 / Narrow synthetic estimator, not a platform invoice.</p>
+<div class="grid">
+<label for="reason-scope">计算范围 / Scope<select id="reason-scope"><option value="unknown">unknown</option><option value="metered-standard-reasoning">assumed metered standard-harness reasoning text</option><option value="outside">other model/harness/BYOM/voice/included case</option></select></label>
+<label for="reason-input">该编排scope总input（含cache read）/ Scoped input incl. cache reads<input id="reason-input" type="number" min="0" step="1" placeholder="unknown"></label>
+<label for="reason-cache">其中cache-read input / Cache-read subset<input id="reason-cache" type="number" min="0" step="1" placeholder="unknown"></label>
+<label for="reason-output">总output（已含reasoning）/ Total output incl. reasoning<input id="reason-output" type="number" min="0" step="1" placeholder="unknown"></label>
+<label for="reason-feature">另行核实feature subtotal Credits / Verified feature subtotal<input id="reason-feature" type="text" inputmode="decimal" placeholder="unknown; explicit zero if applicable"></label>
+</div>
+<div class="decision" role="status" aria-live="polite"><output id="reason-status">NEEDS_EVIDENCE</output><output id="reason-premium">Premium credits: unknown</output><output id="reason-total">Feature + premium credits: unknown</output><p id="reason-message">缺少范围/用量 / Missing scope or usage</p></div>
+<p>公式：billed tokens=input−cache read+output；premium=10 Credits/1000 billed tokens，再加已核feature subtotal。Cache write已在input，不重复加；reasoning已在output，不再加一次。费率与官方illustrative输入见<a href="reasoning-credit-accounting/price-evidence.json">证据</a>；没有真实模型调用，不转USD。</p>
+</section>
+<section aria-labelledby="mrt-heading">
+<h2 id="mrt-heading">10. 小团队多房结构预检 / Team multi-room structure</h2>
+<p>仅Rapid MRT合成结构示例，不是Demand校验器或订房许可。不解析token；房间总数来自原已知occupancy请求记录，不是href数量。 / Assumed request metadata, no real quotes, guests or bookings.</p>
+<div class="grid">
+<label for="mrt-rooms">实际所选总房间数 / Total selected room occupancies<input id="mrt-rooms" type="number" min="1" step="1" placeholder="unknown"></label>
+<label for="mrt-context">全部必要shopping上下文 / Shared shopping context<select id="mrt-context"><option value="unknown">unknown</option><option value="matched">assumed matched</option><option value="mixed">mismatched property/date/currency/etc.</option></select></label>
+<label for="mrt-mor">Merchant of record / 收款商户<select id="mrt-mor"><option value="unknown">unknown</option><option value="same">assumed same</option><option value="mixed">mixed Expedia/property collect</option></select></label>
+<label for="mrt-terms">逐房商业条件已呈现/核验？ / Per-room terms reviewed?<select id="mrt-terms"><option value="unknown">unknown</option><option value="reviewed">assumed reviewed</option><option value="not-reviewed">not reviewed</option></select></label>
+</div>
+<div class="decision" role="status" aria-live="polite"><output id="mrt-result">NEEDS_MRT_EVIDENCE</output><p id="mrt-message">缺少结构证据 / Missing structural evidence</p></div>
+<p>8间是本MRT契约边界，不是酒店团体合同规则或库存保证。Price Check、当前总价/逐房条款、团队批准和原生booking/retrieve仍独立完成。 / Passing this local structure check creates no reservation or payment authority.</p>
+</section>
+<section aria-labelledby="cu-heading">
+<h2 id="cu-heading">11. 合同字段证据/训练路径 / Contract-field evidence and training</h2>
+<p>仅CU两版文档analyzer的合成工作流，不是文件格式、真实grounding或法律判定器；BDA字段/blueprint另按其契约。 / No documents uploaded, models trained or legal approvals.</p>
+<div class="grid">
+<label for="cu-api">已核CU版本 / CU profile<select id="cu-api"><option value="unknown">unknown</option><option value="ga">2025-11-01 GA</option><option value="preview">2026-06-01 public preview</option></select></label>
+<label for="cu-method">字段method / Field method<select id="cu-method"><option value="unknown">unknown / automatic unresolved</option><option value="extract">extract</option><option value="classify">classify</option><option value="generate">generate</option></select></label>
+<label for="cu-purpose">拟议工作 / Proposed work<select id="cu-purpose"><option value="triage">clause-review triage</option><option value="training">labeled training</option></select></label>
+<label for="cu-grounding">当前字段source证据 / Field source evidence<select id="cu-grounding"><option value="unknown">unknown</option><option value="present">assumed source present</option><option value="missing">missing / not returned</option></select></label>
+<label for="cu-packet">完整材料/版本已核？ / Governing packet verified?<select id="cu-packet"><option value="unknown">unknown</option><option value="complete">assumed complete and versioned</option><option value="incomplete">known incomplete</option></select></label>
+</div>
+<div class="decision" role="status" aria-live="polite"><output id="cu-result">NEEDS_CU_EVIDENCE</output><p id="cu-message">缺少字段/版本证据 / Missing profile evidence</p><p id="cu-profile-note"></p></div>
+<p>generate字段可有confidence/source，不代表可labeled-train；高confidence或某页有引用不证明整个合同无其他条款。 / Local field evidence is not complete-packet or legal authority.</p>
+</section>
+<section aria-labelledby="ledger-heading">
+<h2 id="ledger-heading">12. 多Agent case实测本地轨迹 / Observed local case-ledger traces</h2>
+<p>合成输入、真实本地stdlib/SQLite检查；不是模型/工作流引擎/支付实验。切换的是<a href="renewal-case-ledger/functional-proof.json">已封存结果</a>，浏览器不执行Python或SQL、不提交命令。 / Read-only observations, no production authority or native provider effects.</p>
+<label for="ledger-trace">选择轨迹 / Trace<select id="ledger-trace">
+<option value="concurrent_proposals">8个本地并发提案 / Eight concurrent local proposals</option>
+<option value="same_key_replay">相同key恢复 / Same-key replay</option>
+<option value="handoff_before_dispatch">派发前handoff / Handoff before dispatch</option>
+<option value="handoff_after_dispatch_restart">派发后未知与restart / Unknown after dispatch and restart</option>
+<option value="paid_recharge">已付续费拒重收 / Paid renewal recharge rejected</option>
+</select></label>
+<p id="ledger-checks"></p><pre id="ledger-observation" aria-live="polite"></pre>
+<p>1个outbox row不等1笔真实效果。fixture actor不是认证身份，fixture receipt不是供应商验签；本地事务不覆盖远端原子性/worker fencing。 / Use the documented offline verification command to rerun, not a financial API.</p>
+</section>
+<aside class="notice"><h2>13. 上线边界 / Launch boundary</h2>
+<p>模型置信度、草稿保存、设置true、返回attempt ID都不是付款成功证据。未知结果先回读，不通过新建请求碰运气。真实生产需验证商店资格、身份权限、同意记录、幂等与财务终态。</p>
+<p>Capability is not enablement; confidence is not consent. Read back unknown outcomes. Validate eligibility, identity, consent, idempotency and financial outcomes before production.</p>
+<p>产品仅用文字标识，未绘制替代服务图标；不代表厂商背书。 / Text product labels only; no substitute logos or vendor endorsement.</p>
+</aside>
+<noscript><aside>JavaScript未启用：交互与计算不可用，请阅读<a href="index.html">FAQ及七卡目录</a>。 Interactions need JavaScript; all research remains available in the catalog.</aside></noscript>
+</main>
+<script type="application/json" id="ledger-proof-data">
+{
+  "checks": {"run": 17, "failures": 0, "errors": 0},
+  "observations": {
+    "concurrent_proposals": {"parallel_submissions": 8, "accepted_commands": 1, "stale_rejections": 7, "outbox_rows": 1},
+    "same_key_replay": {"same_command_reused": true, "outbox_rows": 1},
+    "handoff_before_dispatch": {"dispatch_allowed": false, "command_state": "superseded_before_dispatch", "owner_preserved": "human", "unsent_reservation_released": true},
+    "handoff_after_dispatch_restart": {"state_after_restart": "outcome_unknown", "active_intent_retained": true, "fresh_key_result": "UNRESOLVED_COMMAND", "late_fixture_receipt_state": "fixture_confirmed", "original_target_preserved": true, "current_owner_after_readback": "human"},
+    "paid_recharge": {"result": "ALREADY_PAID", "outbox_rows": 0}
+  }
+}
+</script>
+<script>
+"use strict";
+const ledgerProofData = JSON.parse(document.getElementById("ledger-proof-data").textContent);
+const topics = {
+  "sop-skill-release": {
+    faq: "retail-service-sop-agent-skills-snapshot-tool-authority-selection-faq",
+    cases: [
+      ["Owner edited but did not re-share", "总部改了退货SOP，假定各站点马上获得新版。 / Owner edit treated as a fleet update.",
+       "Separate edit, sharing and adoption / 分开编辑分享与采用", "owner要重新分享，接收Agent仍持快照并显式更新；不宣称原生强制全局切版。 / No documented live synchronization guarantee."],
+      ["Update notification only", "maker看到新版通知，但尚未采用/回归。 / A notification is mistaken for deployment.",
+       "Track validated recipient adoption / 追踪实际采用与回归", "保站点/语言/版本记录，当前政策独立核；不由通知推部署覆盖率。 / Notification is not fleet adoption or current policy."],
+      ["Agent responds with missing resources", "Agent能聊天，但必需skill跳过或支持文件不完整。 / Responses are treated as package attestation.",
+       "Unknown mandatory readiness stays read-only / 必需就绪未知不放行", "官方允许其余Agent继续加载，部分资源也可仍load；核完整性与依赖，必要时人工。 / Startup is not completeness or business authority."],
+      ["Deterministic Topic flow", "固定问项流程被当成恰好一次退款账本。 / Explicit steps are assumed to provide atomic money effects.",
+       "Use flows for steps and backend for authority / 分流程与后台权威", "Topic分支不替代当前条款/批准/原意图去重与回执；未知执行按原reference恢复。 / No new refund solely from a resumed flow."],
+      ["Allowed code-skill consumer", "standard远端skill允许此Agent调用，就假定顾客已批退款。 / Technical caller allowlist is treated as buyer approval.",
+       "Verify technical access and this case separately / 技术权与单笔批准分别核", "SDK/租户/manifest/consumer要求不构成顾客同意、金额或币种授权。 / No interchangeability with a Markdown skill or spending mandate."],
+      ["New fee with old approval", "SOP更改了实质费用，但复用旧批准。 / Material terms changed after approval.",
+       "Revalidate the affected approval / 重核受影响批准", "当前权威条款、目标、金额/币种和同意重新核；不是每次文字修正都重做全部订单。 / Skill adoption is not retroactive financial consent."]
+    ]
+  },
+  "customer-runtime-selection": {
+    faq: "commerce-customer-conversation-harness-runtime-selection-faq",
+    cases: [
+      ["External website", "仅因是外部客户，就断言只能Customer Conversation。 / External users treated as the only selection criterion.",
+       "Choose the actual journey and capabilities / 选实际journey与能力", "Microsoft harness也可外发，standard成熟渠道仍可适用。 / Task weight and verified channels matter."],
+      ["Voice with private user credentials", "Voice要查依赖end-user credentials的knowledge。 / Voice needs user-credential knowledge.",
+       "Handle the documented voice identity gap / 处理Voice身份缺口", "该harness Voice不支持end-user sign-in；走受批lookup/Chat/人工。 / No global credential fallback."],
+      ["Sub versus connected agent", "把共享sub-agent和独立connected agent当一套ALM。 / Deployment boundaries assumed identical.",
+       "Separate lifecycle and scope / 分生命周期与scope", "primary/sub共享部署配置，connected独立；更新与回归责任不同。 / No automatic shared authority or synchronized updates."],
+      ["Copy standard contracts", "把standard handoff/USL/credit公式复制到新runtime。 / Standard runtime rules copied unchanged.",
+       "Verify runtime-specific contracts / 核runtime专属契约", "Customer Conversation建立/测试/评估可能消费，升级路径也不同。 / Billing and escalation are not brand-wide defaults."],
+      ["New runtime for a bounded lookup", "短且固定查单也默认换最强runtime。 / Simple lookup automatically upgraded.",
+       "Migrate for demonstrated scenario value / 为已证场景收益迁移", "可能过度处理；核心journey/异常通过才算迁完，不报假节省。 / No assumed faster/cheaper result."],
+      ["Reasoning scope documentation gap", "比较页exclusive与standard推理meter例子并存。 / Different official scope statements.",
+       "Preserve the gap and test actual availability / 留差异核实际可用", "不从一页推全模型支持/不支持、GA或本租户开通。 / No invented universal capability matrix."]
+    ]
+  },
+  "renewal-case-ledger": {
+    faq: "saas-renewal-multi-agent-case-ledger-outbox-selection-faq",
+    cases: [
+      ["Eight concurrent local proposals", "同一case版本下8个合成repair提案并发。 / Eight local proposals at the same revision.",
+       "One local command, not one provider effect / 本地命令非原生效果", "封存观察1准入、7 stale、1 outbox；不是模型成功率。 / Observed local counts, not commercial accuracy."],
+      ["Replay a frozen request", "相同key/完全相同request在恢复中再到。 / Same key and frozen request.",
+       "Read the original command / 读原command", "回原记录不增加outbox；改payload同key明确拒绝。 / No new effect from changing request identity."],
+      ["Handoff before dispatch", "命令queued后，case已转human并更新版本。 / Owner/version changes before dispatch.",
+       "Supersede unsent work / 使未发命令失效", "派发前重验，不把旧approval布尔值重放成当前权。 / Revalidate rather than replay cached allow."],
+      ["Handoff after unknown dispatch", "已派发后结果未知，handoff再reopen。 / Unknown result survives handoff/restart.",
+       "Keep original active intent / 保原在途意图", "封存观察新key被UNRESOLVED拒；不会虚构外部rollback。 / Preserve uncertainty, not a fresh attempt."],
+      ["Late fixture receipt", "原target的模拟回读在case转human后到。 / Original-target fixture readback arrives late.",
+       "Record original fact, not new authority / 记原事实非新授权", "保原目标和当前human owner；fixture不是原生验签/付款。 / No native verification claim."],
+      ["Paid renewal recharge", "已paid的续费incident仍有人申请charge。 / Charge proposed on a paid renewal.",
+       "Reject the recharge proposal / 拒重收费", "本地观察ALREADY_PAID与0条该case outbox，真实业务结果未测。 / Local policy evidence, no actual payment."]
+    ]
+  },
+  "contract-field-evidence": {
+    faq: "b2b-contract-review-field-grounding-training-selection-faq",
+    cases: [
+      ["Grounded main agreement, missing amendment", "当前字段有source，但材料包缺补充协议。 / Sourced field in an incomplete packet.",
+       "Local field, not whole-contract conclusion / 局部字段非全合同", "不从一页引用推出无其他义务，核材料/版本manifest。 / Verify governing documents."],
+      ["Generated field has a source", "CU generate字段估出了source/confidence。 / Generated field with source metadata.",
+       "Preserve the derivation method / 保留推导方法", "这两版支持source不等已法律确认，也不等可labeled-train。 / Sources are not training or legal authority."],
+      ["Label-train generated risk summary", "拟用labeled samples改进generate字段。 / Labeled training proposed for generate.",
+       "Unsupported in reviewed CU profiles / 已核两版不支持", "extract/classify与generate训练能力分开；标签也不包治OCR。 / Method-specific training."],
+      ["Preview sample runtime", "preview不运行读标注文档，被解释为完全不存客户合同。 / Runtime-sample change mistaken for no storage.",
+       "Separate design storage and runtime / 分设计storage与runtime", "样本仍在项目storage，且需核advanced workflow费率/preview风险。 / No storage-free or cheaper guarantee."],
+      ["Single BDA blueprint confidence1.0", "一个blueprint无fallback，match confidence固定1.0。 / Matcher bypass with forced score.",
+       "Read config/status and score scope / 核配置状态与分数层级", "不是字段100%正确，不跨产品/字段复制confidence。 / Not field accuracy or legal correctness."],
+      ["DOCX page citation", "BDA把DOCX转PDF，UI仍把page当原Word页。 / Converted artifact cited as original Word page.",
+       "Bind the correct artifact and API / 绑定正确产物与接口", "保原件/转换件；sync与async产物/格式支持不同。 / No guessed source pages or coordinates."]
+    ]
+  },
+  "team-multi-room": {
+    faq: "ota-team-hotel-multi-room-type-allocation-selection-faq",
+    cases: [
+      ["Two links, nine rooms", "合成选择仅两个href，但原请求occupancies合计9房。 / Two links, nine known room occupancies.",
+       "Count rooms, not links / 算总房不算链接", "MRT最多8总房，不解token或静默拆成新采购。 / Known request metadata, not token parsing."],
+      ["Mixed room terms", "一间含早可退，另一间不含早不可退。 / Different meals and cancellation.",
+       "Present each room's actual conditions / 逐房呈现条件", "不能把一间优点套全团，总额与分房一起批准。 / No group-wide upgrade of one rate's terms."],
+      ["Mixed merchant of record", "Expedia collect与property collect拟放同MRT。 / Mixed collection contexts.",
+       "Use compatible native quotes / 取兼容原生quote", "MRT不能混MoR，不只改UI/付款事实凑单。 / No display-based normalization."],
+      ["Preview with unallocated adult", "Demand preview响应成功，但一名同事unallocated。 / Successful response with an unallocated colleague.",
+       "Resolve the full-team mismatch / 解决全队分配缺口", "本例企业政策不悄悄落人；重选/分配并preview。 / API success is not full allocation approval."],
+      ["Static room capacity", "details能住两人，不代表该日期/所选product都可订。 / Static capacity mistaken for current product availability.",
+       "Validate exact guest/product request / 核准确旅客与产品", "原请求availability与最终allocation preview分别做，不混version/endpoint对象。 / Static limits are not reservations."],
+      ["Booking timeout or retrieval404", "Create结果未知，首次retrieve404。 / Unknown create, initial404.",
+       "Recover the original reference / 恢复原reference", "按原affiliate reference/email或native retrieve路径，不换新ID整团重买。 / No fresh full-party reorder."]
+    ]
+  },
+  "reasoning-credit-accounting": {
+    faq: "saas-service-agent-reasoning-credits-license-context-selection-faq",
+    cases: [
+      ["M365 licenses exist", "组织有一些M365 Copilot许可，网站客服拟全部按免费估。 / Some employee licenses used to price every visitor free.",
+       "Verify actual inclusion context / 核实际包含条件", "harness、B2E/认证用户、trigger与例外分别核，不能由maker推全免。 / No blanket owner-license exemption."],
+      ["Background flow", "原交互flow改为事件自主触发，仍按No charge。 / Interactive path becomes autonomous.",
+       "Reclassify the trigger and meter / 重核trigger与meter", "USL agent-flow包含有限定trigger/交互条件，其他路径另计。 / Autonomous is not automatically included."],
+      ["Final answer only", "只统计最终答案900 tokens，漏掉此前编排与input。 / Count only the final answer.",
+       "Aggregate scoped model calls / 聚合适用编排calls", "官方illustrative例为14,100 billed tokens；不是本轮模型测量。 / Use complete scoped usage, not final text length."],
+      ["Cache write counted twice", "已把cache write纳入input，又额外加一次；reasoning也重复加。 / Double-counted token subcomponents.",
+       "Respect the native token definitions / 按原生计量定义", "input减cache read加已含reasoning的output；不重复写入或子计数。 / No double-counting cache writes or reasoning."],
+      ["Agent answers but flow blocked", "容量不足阻止新flow，客服仍能生成回复。 / Flow blocked while agent still answers.",
+       "Read actual execution receipts / 核真实执行回执", "回复不证明创建RMA/改订成功，quota grace不是预算批准。 / Text is not business execution."],
+      ["BYOM prompt route", "把BYOM当Studio整体免费，或同时计两份相同模型处理费。 / BYOM assumed free or double-charged.",
+       "Separate invocation and model processing / 分调用与模型处理", "按具体prompt工具契约核agent action与Foundry模型；非通用免单。 / Scope-specific meters, not a platform waiver."]
+    ]
+  },
+  "human-queue-control": {
+    faq: "retail-service-human-queue-control-handoff-selection-faq",
+    cases: [
+      ["Escalate without a hub", "Copilot Escalate仅输出联系说明，未配置真实hub。 / Escalation text without a connected hub.",
+       "Explain the actual support path / 说明真实支持路径", "不把消息/到达节点当真人接待，核standard harness与客户端适配。 / No fake live transfer."],
+      ["Workspace offered control", "对Zendesk Agent Workspace发offerControl，等待accept。 / Offer to Workspace awaiting accept.",
+       "Use the supported native handoff / 使用受支持转接", "该系统不走offer/accept；按pass与实际接待分别核。 / Protocol possibility is not component support."],
+      ["Hub active but no human", "控制已给Agent Workspace，尚未有人接待。 / Active hub, no actual human yet.",
+       "Truthful queue status / 真实排队状态", "可进入assignment不等真人；Bot不因standby消息继续抢答。 / Assignment eligibility is not engagement."],
+      ["200 without a new webhook", "显式目标原本已active，pass返回200没有新事件。 / Target already active, no-op200.",
+       "Read current conversation control / 回读当前控制", "不等新webhook才认成功，也不重复next多跳。 / Resolve by native state, not blind retries."],
+      ["Released conversation", "人工处理后release，默认responder随后改变。 / Released control and changed default.",
+       "Wait for native reassignment / 等原生重新分配", "下次交互按当前默认规则，不认定旧Bot立即接管。 / No assumed old-bot ownership."],
+      ["Refund still unknown", "会话已转人工，但先前退款请求仍未知。 / Handoff while a refund remains uncertain.",
+       "Preserve the original business intent / 保留原业务意图", "转接/关闭不撤销或重复退款；接手方依原ID回读。 / Handoff is neither rollback nor a new refund."]
+    ]
+  },
+  "renewal-outreach-capacity": {
+    faq: "saas-renewal-outreach-contact-tier-consent-selection-faq",
+    cases: [
+      ["Mark all candidates marketing", "高风险续费名单拟全部转marketing，尚未核平台预算。 / Cohort promotion without platform budget.",
+       "Approve billable status separately / 单独批准计费身份变更", "未发信也可能升tier；候选不等预算或收件人同意。 / Cost can arise before sending."],
+      ["Scheduled non-marketing", "until next update为Yes，但状态尚未实际更新。 / Demotion scheduled, current status unchanged.",
+       "Keep current counts until effective / 生效前保留当前计数", "不能提前腾容量或承诺本期降价，update与contract renewal不同。 / Scheduled is not free headroom or a refund."],
+      ["Native maximum above tier", "设了maximum，但它高于付费tier。 / Configured maximum exceeds the current paid tier.",
+       "Compare both thresholds / 分别比较两个阈值", "未到maximum仍可升tier；不让Agent静默提额。 / A cap is not necessarily a no-upgrade budget."],
+      ["Recreated unsubscribed contact", "删除/重建同一email，想把它当新同意。 / Recreated contact with an unsubscribed address.",
+       "Preserve address-level preferences / 保留地址级偏好", "HubSpot订阅随email保留，paid/blank也不等通用同意。 / No consent reset by record replacement."],
+      ["Journeys monthly pool", "把10x tenant池当每人可发10次，并漏掉sandbox用量。 / Pool mistaken for individual permission.",
+       "Use native tenant meter / 核原生tenant计量", "rolling people、月interactions和同意分开，跨环境计量。 / Capacity is not frequency or consent."],
+      ["New inbound reporting", "2026年12月quota页面多了表单/event入站计数。 / Inbound usage becomes visible.",
+       "Reporting is not new entitlement / 可见性不是新增许可", "官方明确不改entitlements，不报新增免费容量或假节省。 / No invented free quota or savings."]
+    ]
+  },
+  "photo-query-path": {
+    faq: "retail-photo-query-caption-vs-multimodal-retrieval-selection-faq",
+    cases: [
+      ["Images shown in results", "索引返回图片引用，向量实际只编码caption。 / Pictures shown, vectors derived from captions.",
+       "Verify actual image-query capability / 核实际收图能力", "入库有图不等native image query；核vectorizer或显式文本代理。 / Do not infer input support from output images."],
+      ["Caption proxy", "应用先把顾客图片描述成文字，再检索描述。 / Query photo becomes a caption.",
+       "Disclose the text proxy / 标明文本代理", "可能丢细节并增加模型成本，不当原始视觉同款保证。 / Lossy conversion is not visual-match proof."],
+      ["Same dimensions, different encoder", "新旧embedding维数相同，模型/空间不同。 / Equal dimensions, incompatible encoders.",
+       "Use compatible space or re-embed / 匹配空间或重嵌入", "不补零/改名强混；保模型版本与来源。 / No arbitrary vector substitution."],
+      ["Image plus text constraints", "模型分别支持图和文，尚未核联合query方法。 / Separate modality support, joint method unknown.",
+       "Verify the combined-input contract / 核联合输入契约", "不能假定任意joint payload或样例融合通用。 / No universal joint payload or fusion rule."],
+      ["Google product set", "从Vision Product Search自有reference images找到相似结果。 / Similar result from a merchant product set.",
+       "Keep product/API scope / 保留产品与API范围", "不当Lens全网搜货或同一commerce API；labels不代替交易事实。 / Owned product search is not public discovery or checkout."],
+      ["Similar appearance", "候选外观相似，PIM/准确variant与实时价库尚未核。 / Similar appearance without current commercial evidence.",
+       "Verify exact commercial selection / 核准确商业选择", "不从图片推材质/真伪/同款，更不自动付款。 / Similarity is not product truth or purchase authority."]
+    ]
+  },
+  "voice-tool-execution": {
+    faq: "retail-voice-agent-function-vs-remote-mcp-execution-selection-faq",
+    cases: [
+      ["Function handler exists", "应用已实现function商业批准逻辑，还要直接挂remote MCP。 / A function gate exists alongside remote MCP.",
+       "Verify actual execution ownership / 核真正执行owner", "MCP由API调用服务器，不自动经过该function handler。 / Enforce at the actual merchant adapter."],
+      ["Approval once per server", "同一server/turn已同意目录查询，下一工具要下单。 / Prior lookup approval, later purchase.",
+       "Bind exact commercial authority / 绑定准确商业批准", "协议request ID与buyer/quote/tool/payload分别核，不继承任意购买权。 / No blanket server-wide purchase mandate."],
+      ["Response completed first", "收到response.done，但MCP仍运行。 / Response completed before the remote call.",
+       "Wait for relevant call terminals / 等相关call终态", "按call身份收齐，之后仅说明实际状态，不假定已下单/付款。 / Identity-based completion is not a payment receipt."],
+      ["Duplicate result", "一个call终态重复，另一个还在运行。 / Duplicate completion while another call remains active.",
+       "Deduplicate by identity / 按身份去重", "不能减计数到零提前结案；响应/工具/商业三层分账。 / No decrement-only false readiness."],
+      ["Interrupted running write", "顾客插话，已开始的商家调用超时。 / Interruption and timed-out merchant write.",
+       "Original-intent reconciliation / 原业务身份回读", "停播不撤单，失败不等没下单，不换新ID碰运气。 / Unknown is not no order or rollback."],
+      ["Late old-quote receipt", "报价已变，原批准报价的订单回执才到。 / An old authorized quote's receipt arrives after a change.",
+       "Preserve exact receipt scope / 保留准确回执范围", "不能把旧订单说成新报价已成交；付款另验。 / Old-quote evidence does not confirm the new purchase."]
+    ]
+  },
+  "gift-recipient-return": {
+    faq: "retail-gift-recipient-return-benefit-authority-selection-faq",
+    cases: [
+      ["Gift receipt covers one item", "原单多商品分给多个收件人，本收据仅含一项。 / Receipt covers a subset of a shared order.",
+       "Preserve exact line/quantity scope / 保留准确行数量", "不把receipt扩成全单或原买家付款权。 / No whole-order or purchaser payment authority."],
+      ["No original-order details", "Loop gift inquiry已提交，尚未商家处理。 / Gift inquiry submitted, merchant handling pending.",
+       "Inquiry is not approval or issuance / 收到询问不是批准", "有owner的审核/沟通，不显示已退款或已发权益。 / Owned review, not a refunded status."],
+      ["Recipient asks for cash refund", "Loop gift recipient要求退原买家卡或自己的银行。 / Recipient asks for arbitrary cash destination.",
+       "Clarify permitted outcomes / 澄清支持的credit或exchange", "gift权限不继承原退款或独立出款批准。 / No inherited original refund or new payout."],
+      ["Exchange goes out of stock", "Loop gift flow的exchange缺货。 / Requested exchange becomes unavailable.",
+       "Disclose configured alternatives / 披露已配置备选", "自动OOS可转credit，否则Needs Review；不隐瞒用户条件。 / Configured credit or review, not an invented guarantee."],
+      ["Native-exchange privacy conflict", "商家启用Shopify native exchange，还要Loop gift且不通知原买家。 / Compatibility and notice requirements conflict.",
+       "Use compatible approved flow or review / 兼容流程或人工", "当前Loop文档不支持该组合；不承诺秘密或擅改全局设置。 / No secrecy promise or global-setting workaround."],
+      ["Duplicate or missing emails", "重复inquiry邮件，或没收到gift-card邮件。 / Duplicate inquiries or missing benefit email.",
+       "Reconcile the original return and asset / 核原return与asset", "通知不等资产；重发已有权益通知，不因丢信再发卡。 / Inspect/resend, not duplicate issuance."]
+    ]
+  },
+  "paid-feature-recovery": {
+    faq: "saas-paid-feature-recovery-entitlement-projection-selection-faq",
+    cases: [
+      ["Paid invoice, missing feature", "发票已付，但尚未核完整原生目标grant。 / Paid invoice without full native grant evidence.",
+       "Read the authority chain / 读完整授权链", "不从paid推出全功能；核合同、有效期、完整权益与tenant。 / No universal access or recharge fix."],
+      ["Truncated summary", "Webhook summary只显示前十项，目标feature没出现。 / Target feature absent from a limited summary.",
+       "Complete pagination before a negative / 分页完整后再判断", "summary最多10项；缺项不等无权益，不据此撤权。 / Missing from a partial summary is not no grant."],
+      ["Active grant, stale projection", "目标grant当前活跃，本地投影缺失。 / Current native grant, missing local projection.",
+       "Propose exact scoped recovery / 提准确局部恢复", "核用户scope、运行策略与批准，写前重读；不授管理员。 / Revalidate scope/runtime/authority, not administrator rights."],
+      ["Feature flag intentionally off", "商业grant存在，但运行策略暂不开放。 / Grant exists, runtime policy disallows.",
+       "Service/runtime owner review / 服务或发布方处理", "不因已付费强开安全flag，也不重收费。 / No safety-flag override or recharge."],
+      ["UI context differs from SDK", "控制台属性看似premium，本次SDK没传相关tenant/plan属性。 / UI looks premium, SDK context lacks attributes.",
+       "Inspect actual evaluation context / 查实际评估上下文", "SDK不自动拿Contexts UI全部属性，缺失/错误不等没付款。 / Evaluation uses supplied attributes."],
+      ["Global edit as one-customer fix", "拟改全局Product-feature或重新收费来修一个工单。 / Global product edit or recharge for one incident.",
+       "Outside recovery scope / 超出恢复权限", "合同/套餐变更另走preview/批准；本工具仅局部投影提案。 / Separate commercial-change authority."]
+    ]
+  },
+  "prestay-messaging": {
+    faq: "ota-prestay-multilingual-messaging-commitment-selection-faq",
+    cases: [
+      ["Multiple rooms", "行程有多房，Rapid各房conversation不同。 / A multiroom itinerary has room-specific conversations.",
+       "Verify the authorized room / 核对应房间权限", "不能把一个conversation当整行程授权，或把账户feed发给单个旅客。 / No itinerary-wide authority or global-feed exposure."],
+      ["Agent appears as traveler", "代发消息在Rapid对外表现为traveler。 / Delegated message appears as traveler.",
+       "Disclose the agent and preserve authority / 披露代理并保留批准", "准确内容须获准，不能假装旅客已同意费用。 / Approved text and transparent delegation, not invented fee consent."],
+      ["S3 upload 204", "附件上传得到204，扫描/关联尚未确认。 / Upload204 without processing success.",
+       "Wait for native processing outcome / 等原生处理结果", "204非附件完整成功；随附件文本不重复add_message。 / No duplicate accompanying text."],
+      ["Demand processed confirmation", "messages/latest/confirm确认了本系统已处理的IDs。 / Confirm acknowledged integration processing.",
+       "Not guest receipt or hotel agreement / 非旅客收到或酒店承诺", "核confirmedMessages与后续客人通知；不能以ACK结案。 / Check confirmations and separate guest communication."],
+      ["Subject to availability", "酒店回复提前入住视空房安排。 / Early check-in subject to availability.",
+       "Preserve the condition / 保留条件", "翻译摘要不能扩大成保证；必要时有owner的人工接管。 / No guaranteed promise from conditional text."],
+      ["Message commits to a paid upgrade", "拟发送我同意加价换房。 / Draft says I accept the paid upgrade.",
+       "Separate commercial approval / 单独商业批准", "发送本身可能产生义务，不是低风险只读；费用/改订走受控流程。 / Sending may create an obligation, not a read-only action."]
+    ]
+  },
+  "office-procurement-partial": {
+    faq: "enterprise-office-procurement-ordering-api-partial-receipts-selection-faq",
+    cases: [
+      ["ERP approval exists", "采购PO已批准，但尚未获得商城执行回执。 / Approved PO, no marketplace receipt yet.",
+       "Approval is not placement / 批准不是商城收单", "按获准渠道下单并核真实结果；StoredPaymentMethod不是企业授权。 / Execute only authorized context and verify native outcome."],
+      ["Five requested, three accepted", "请求5、接受3、拒绝2。 / Requested 5, accepted 3, rejected 2.",
+       "Separate obligations and residual demand / 分已接受义务与剩余需求", "不新ID重买5；未允许partial时人工处置，不假装回滚。 / No full reorder; unapproved partials need review."],
+      ["HTTP200 with rejection", "接口返回200，但body有拒绝artifacts。 / HTTP200 with business rejections.",
+       "Decode native business outcomes / 解析真实业务回执", "传输成功不等采购成功；未知数量/费用不补零。 / Transport success is not purchase success."],
+      ["Selected offer and substitutions", "首选offer仅能满足部分数量，组允许替代。 / Selected offer covers part; substitutions allowed.",
+       "Verify supplier/price allocations / 核供应商与价格分项", "剩余可能来自其他offer/单价，必须符合企业批准。 / Residual offers and prices must fit actual authority."],
+      ["Timeout after placement", "placeOrder超时，结果未知。 / Placement timeout, unknown outcome.",
+       "Read original externalId / 查原externalId", "先orderDetails核原请求，不换ID整单再买。 / Read original before retry decisions."]
+    ]
+  },
+  "variant-merchandising-gate": {
+    faq: "retail-personal-shopping-variant-merchandising-gate-selection-faq",
+    cases: [
+      ["Product true, selected variant false", "同款商品在主题集合，但买家选择的variant未入选。 / Product belongs, selected variant does not.",
+       "Do not promise eligibility / 不承诺该款适用", "先核精确variant，再当前cart报价；不静默换款。 / Exact variant then current cart; no silent substitution."],
+      ["All current variants enumerated", "Variant-scoped membership列出了所有当前variants。 / Variant-scoped membership lists every current variant.",
+       "Preserve the declared scope / 保留声明的scope", "数量相等不改变union类型，不能自行升级whole-product。 / Equal counts do not promote the membership type."],
+      ["Incomplete nested pagination", "外层membership已读完，内层variants还有页。 / Membership pages complete, variant pages incomplete.",
+       "Unknown, finish retrieval / 未知，完成取数", "未读到不等于非成员，也不是缺货。 / Not yet read is not nonmembership or out of stock."],
+      ["Same ID after rejoin", "商品移除再加入，membership ID相同、createdAt变晚。 / Same membership ID with a later current createdAt.",
+       "Recheck the current relationship / 核当前关系", "稳定ID不是资格永续；报价/买家批准仍另核。 / Stable IDs do not establish perpetual eligibility."],
+      ["Assorted but blocked", "Dynamics Commerce商品仍在assortment，但已被blocked。 / Product remains assorted but is blocked.",
+       "Use actual channel sale policy / 以正式渠道可售规则为准", "单一成员标记不能替代可售、库存、价格或checkout。 / Membership is not purchasability, stock, price or checkout."]
+    ]
+  },
+  "custom-variant-identity": {
+    faq: "erp-commerce-custom-variant-identifier-order-selection-faq",
+    cases: [
+      ["Unknown identifier", "variantIdentifier没有匹配variant。 / No matching variant for the identifier.",
+       "Reject, do not substitute / 阻断，不替代", "原生VARIANT_IDENTIFIER_NOT_FOUND不创建订单；不降级成相似SKU/自定义行。 / No similar-SKU or custom-line fallback."],
+      ["Product definition, variant request", "只有Product级id definition，订单需要variant。 / Product-level definition, variant-level order lookup.",
+       "Fix authoritative mapping / 核正确资源映射", "Product与ProductVariant owner type不同；主数据变更另批。 / Different owner types; catalog writes need separate authority."],
+      ["Omitted namespace", "不同应用省略namespace，使用同一key/value。 / Different apps omit namespace for the same key/value.",
+       "Preserve explicit scope / 保留显式作用域", "默认app-reserved namespace；不能假设跨app相同。 / App-reserved default is not shared lookup scope."],
+      ["Mixed identifier fields", "同一行有variantIdentifier及variantId/productId。 / A line mixes variantIdentifier and legacy ID fields.",
+       "Invalid request, not defensive fallback / 非法请求，不是备用定位", "平台返回INVALID；只用获准的一种定位方式。 / Select one supported identifier strategy."],
+      ["Physical item resolved", "variant已找到，但requiresShipping省略。 / Variant resolved, requiresShipping omitted.",
+       "Check fulfillment explicitly / 显式核履约标记", "该字段默认false且不继承variant；实物配送/自提要按契约设置。 / Resolution does not inherit physical fulfillment flags."]
+    ]
+  },
+  "payout-credential-reuse": {
+    faq: "commerce-referral-payout-credential-reuse-eligibility-selection-faq",
+    cases: [
+      ["Projected, disabled", "PaymentMethod已投影出PayoutMethod，但usage disabled。 / Projection exists with disabled usage.",
+       "Not ready for payout / 尚不能出款", "方式启用、recipient active与具体付款批准均独立。 / Setup, active recipient and disbursement approval remain separate."],
+      ["Wallet type in generic schema", "通用schema有Apple Pay类型，原付款来自钱包。 / Generic schema lists Apple Pay; original payment came through a wallet.",
+       "Check subfeature support / 核具体复用能力", "当前credential-reuse guide不支持wallet-added cards，不能按enum外推。 / The reuse guide excludes wallet-added cards."],
+      ["Setup succeeded, capability pending", "OutboundSetupIntent成功，但recipient capability未active。 / Setup succeeded, recipient capability not active.",
+       "No payout yet / 仍不发款", "Setup不是到账；最新方式、能力、资金与批准都要核。 / Check current method, capability, funds and approval."],
+      ["Creating a PayoutIntent", "Agent认为create只是保存草稿，未选择manual。 / Agent assumes create is draft-only, without manual confirmation.",
+       "Creation can start payment / 创建可能启动付款", "默认automatic；须在创建前批准具体策略，review需求显式manual。 / Explicitly choose the approved confirmation policy."]
+    ]
+  },
+  "customer-account-migration": {
+    faq: "saas-billing-customer-configured-accounts-v2-migration-selection-faq",
+    cases: [
+      ["Two references in one response", "同一兼容响应有customer与customer_account。 / A compatible response carries both references.",
+       "Preserve the confirmed mapping / 保留已确认映射", "不按前缀创建第二份客户/订阅，不按email盲合并。 / No duplicate paying customer or email-only merge."],
+      ["No subscriptions array", "Account对象没有subscriptions数组。 / Account has no subscriptions array.",
+       "Query the supported Billing endpoint / 查受支持Billing端点", "缺容器不等于零订阅；核过滤、分页与合同。 / Missing container is not zero subscriptions; check filters and pages."],
+      ["Configuration is null", "端点返回configuration=null，未请求对应include。 / Null configuration without required include.",
+       "Read the actual configuration / 取真实配置", "端点特定include规则，不把null当关闭或无资格。 / Endpoint-specific include; null is not closure or no capability."],
+      ["Opt out after association", "旧Customer已关联Account后关闭preview。 / Preview disabled after association.",
+       "Not a mapping rollback / 不是关联回滚", "既有关联保留；不能另建Customer重扣来修兼容。 / Existing associations persist; no automatic replacement/recharge."]
+    ]
+  },
+  "grounding-fanout-budget": {
+    faq: "commerce-grounding-query-fanout-billing-budget-selection-faq",
+    cases: [
+      ["Multiple queries in one request", "Perplexity Search一条成功请求有五个queries。 / Five queries in one successful Perplexity Search request.",
+       "One request unit, not one eligible set / 一个请求单位，不等于合格证据", "当前标准价为$0.005/成功请求；不把query数当有效证据数。 / Do not infer evidence yield from query count."],
+      ["Automatic advanced", "Tavily允许auto，未显式限制search_depth。 / Tavily auto allowed, no explicit depth override.",
+       "Reserve permitted advanced depth / 为允许的advanced预留", "最多按2 credits/request建模，实际usage另回读。 / Model the permitted two-credit depth; reconcile native usage."],
+      ["Result boundary and JSON", "Firecrawl搜索11结果，并抓11页为JSON。 / Firecrawl 11 results with 11 ordinary JSON scrapes.",
+       "Count search + pages + formats / 分开计搜索、页面和格式", "普通假设为4+11×5=59 credits；额外选项另计，非实测。 / Synthetic arithmetic, not actual usage."],
+      ["Browser session cap", "仅配置普通session maxCostUsd。 / Only an ordinary session maxCostUsd is configured.",
+       "Not an all-in hard cap / 不是全项硬上限", "浏览器/流量不在普通模型搜索cap内；断开不等于stop。 / Browser/traffic excluded; disconnect is not stop."]
+    ]
+  },
+  "supplier-portal-access": {
+    faq: "b2b-supplier-portal-preview-global-local-agent-access-selection-faq",
+    cases: [
+      ["Qualified, not released", "Global vendor已qualified，但指定法人尚无released local vendor。 / Qualified global vendor, no local release for the entity.",
+       "Verify local relationship / 核本地供应商关系", "资格不是全法人交易权限，还需真实账户、角色和RFQ邀请。 / Qualification is not all-entity transaction authority."],
+      ["RFQ-only assistant", "助手只需要管理指定法人的报价。 / Assistant only needs RFQs for selected entities.",
+       "Evaluate scoped RFQ role / 评估本地RFQ事务角色", "不默认给Global Admin或安装service account；最终仍核实际映射。 / Do not default to global admin or installer identity."],
+      ["Invited, approval pending", "邀请邮件已发，SCM用户请求仍未批准。 / Invitation sent, SCM user request not yet approved.",
+       "Provisioning unconfirmed / 开通未确认", "邮件不等于权限；核contact/web role/external user与法人范围。 / Verify contact, roles, external user and entity scope."],
+      ["Awarded summary tile", "工作台显示Awarded，但未读逐行结果。 / Awarded tile without line results.",
+       "Read awarded lines / 回读授标行", "Awarded只需至少一行；不当全单PO或付款批准。 / At least one line does not authorize full-order PO or payment."]
+    ]
+  },
+  "subscription-draft-checkout": {
+    faq: "retail-subscription-draft-selling-plan-checkout-selection-faq",
+    cases: [
+      ["DTC recurring variant", "合格variant有recurring plan；买家尚未付款。 / Eligible variant and recurring plan; buyer has not paid.",
+       "Calculate → draft → buyer checkout", "可准备草稿，不可对含selling plan行调用draftOrderComplete。 / Prepare a draft; draftOrderComplete is unsupported for selling-plan lines."],
+      ["B2B / custom line", "提案是B2B草稿或custom line。 / Proposal is a B2B draft or custom line.",
+       "Stop this path / 停用此路径", "该草稿订阅能力不支持此组合；不要把B2B改名伪装成DTC。 / Unsupported combination; do not relabel B2B as DTC."],
+      ["Invoice sent", "仅有invoiceSentAt和链接。 / Only invoiceSentAt and a link exist.",
+       "Handoff only / 仅为交接", "邮件发送不是收款或履约批准；核真实商业结果。 / Email is not payment or fulfillment approval; verify native results."],
+      ["Prepaid display", "每次配送价被展示为本次应付。 / Per-delivery price is displayed as due now.",
+       "Recalculate and reconfirm / 重算重确认", "预付总额与每次配送价分别展示，不能借错误展示提高转化。 / Display prepaid total and per-delivery price separately."]
+    ]
+  },
+  "flow-evaluation-authority": {
+    faq: "retail-flow-evaluation-confidence-vs-transaction-authority-selection-faq",
+    cases: [
+      ["Low confidence + Score", "answer为空，但score仍有值。 / Empty answer but a score is available.",
+       "Route to people, not refund / 分流人工，不自动退款", "紧急度可提升人工优先级，不能绕过交易资格与批准。 / Urgency may prioritize review, not bypass authorization."],
+      ["None versus empty", "Single answer返回字符串None。 / Single answer returns the string None.",
+       "Parse an intentional category / 解析有效分类", "None与低置信的空答案、空输入、失败均不同。 / None differs from low-confidence empty, empty input and failure."],
+      ["Multiple answers", "多个主题同时达到probability门槛。 / Several topics meet the probability threshold.",
+       "Read answers_above_minimum / 处理全体入选项", "各项独立，不强行归一；分类不是扣款许可。 / Independent checks; no normalization or payment authority."],
+      ["Interrupted approval resumes", "审批node从起点恢复执行。 / An interrupted approval node restarts.",
+       "Guard side effects / 防止重复副作用", "interrupt之前代码可能重跑；先核审批人、版本与幂等。 / Pre-interrupt code can repeat; verify identity, revision and idempotency."]
+    ]
+  },
+  "version-vector-cutover": {
+    faq: "commerce-api-version-vector-event-cutover-selection-faq",
+    cases: [
+      ["Beijing Jan 1 before 17:00 UTC", "本地已跨年，但尚未到官方17:00UTC发布时点。 / Beijing date changed, but the official 17:00 UTC release time has not passed.",
+       "Do not infer stable / 不推断已稳定", "2027-01-01 17:00UTC = 2027-01-02 01:00BJT；仍须核实际版本与商店资格。 / Verify actual version and shop eligibility."],
+      ["New Admin, old webhook", "GraphQL URL已升级，webhook subscription未升级。 / GraphQL URL upgraded, webhook subscription unchanged.",
+       "Inspect the version vector / 核版本向量", "缺新字段不是false；Function部署版与group opt-in也独立。 / Missing is not false; Function version and group opt-in are separate."],
+      ["Snapshot and thin", "同一底层动作从两个事件路径到达。 / One underlying action arrives on two event paths.",
+       "Correlate complete event / 关联完整事件", "Thin notification不含snapshot_event；取回完整event后按明确关联去重。 / Fetch complete event for documented snapshot correlation."],
+      ["Latest resource versus history", "Related object已经变更或取消。 / Related object has since changed or been canceled.",
+       "Keep history and current state separate / 历史与现状分开", "Latest GET不是事件时快照；当前状态用于重验证，历史用event/changes取证。 / Latest GET is not an event-time snapshot."]
+    ]
+  },
+  "subscription-store-credit-retry": {
+    faq: "subscription-renewal-store-credit-consent-retry-selection-faq",
+    cases: [
+      ["Credit inapplicable", "余额为零或合同币种无余额账户。 / Zero balance or no matching currency account.",
+       "Native ordinary backup route / 原生普通备选路线", "不适用分支可按既有合同全额走backup；不等于支付失败。 / Ineligibility can use ordinary backup under the contract; not a failed credit payment."],
+      ["STORE_CREDIT_PAYMENT_FAILED", "真实attempt返回专门失败码。 / The native attempt returns the specific failure code.",
+       "Neither charged; review new attempt / 两轨未扣，另审新尝试", "只对此明确错误适用；不让Agent绕开平台单独扣卡。 / Applies to this specific error, not a bypass charge."],
+      ["Timeout, outcome unknown", "请求超时，尚未获得真实终态。 / Timeout without a known terminal outcome.",
+       "Same key and read original / 同键回读原尝试", "新key不是网络重传；会发起另一attempt。 / A new key creates another attempt, not a retransmission."],
+      ["Withdraw consent + future edits", "客户撤回余额许可，但有skip或改期编辑。 / Withdrawn credit consent with skips or rescheduling.",
+       "Preserve choices and escalate / 保留选择，受控迁移", "删除future edits会去掉skip和改期；不擅自清理。 / Deleting edits removes skips/rescheduling; do not silently clean up."]
+    ]
+  }
+};
+const topic = document.getElementById("topic");
+const scenario = document.getElementById("scenario");
+const costIds = ["platform", "model", "payments", "operations", "review", "incentives"];
+const tavilyCreditUsdMicros = 8000;
+function checkAccessRecovery() {
+  const result = document.getElementById("access-result");
+  const message = document.getElementById("access-message");
+  const read = name => document.getElementById("access-" + name).value;
+  const explain = (status, description) => {
+    result.textContent = status;
+    message.textContent = description;
+  };
+  if (read("action") !== "local-projection") {
+    explain("OUT_OF_SCOPE", "恢复不包含全局产品修改或重收费。 / Global edits and recharge require separate commercial workflows.");
+  } else if (read("scope") === "no") {
+    explain("SCOPE_DENIED", "actor/tenant范围不允许，不提升权限。 / Actor/tenant scope denied; no privilege escalation.");
+  } else if (read("grant") === "no") {
+    explain("NO_ACTIVE_GRANT_EVIDENCE", "此原生授权链没有目标grant；核合同/有效期，不重收费或自行授予。 / Review contract/effectivity, no automatic grant or recharge.");
+  } else if (read("runtime") === "no") {
+    explain("RUNTIME_OWNER_REVIEW", "尊重运行/安全策略，不强开flag。 / Respect runtime policy; no flag override.");
+  } else if (read("projection") === "no") {
+    explain("NO_PROJECTION_REPAIR_INDICATED", "本地投影不是已知缺口，查其他服务/身份原因。 / No known missing projection; inspect other causes.");
+  } else if (["grant", "scope", "projection", "runtime"].some(name => read(name) !== "yes")) {
+    explain("NEEDS_EVIDENCE", "缺少完整当前证据，paid不能填补未知。 / Missing current evidence; paid is not a substitute.");
+  } else if (read("approval") !== "yes") {
+    explain("REPAIR_REVIEW_REQUIRED", "需获权者批准准确tenant/feature/版本。 / Exact tenant/feature/revision approval required.");
+  } else {
+    explain("SCOPED_REPAIR_PROPOSAL_ONLY", "仅可形成局部修复提案；后端写前重验/幂等/审计。 / Proposal only; does not execute APIs or grant access.");
+  }
+}
+function reconcileProcurementQuantity() {
+  const result = document.getElementById("proc-result");
+  const message = document.getElementById("proc-message");
+  result.textContent = "not_evaluated";
+  const raw = ["proc-requested", "proc-accepted", "proc-rejected"].map(id => document.getElementById(id).value.trim());
+  if (raw.some(value => value === "")) {
+    message.textContent = "缺少数量，不补零。 / Missing quantities are not zero.";
+    return;
+  }
+  const values = raw.map(Number);
+  if (raw.some(value => !/^\d+$/.test(value)) || values.some(value => !Number.isSafeInteger(value)) || values[0] < 1) {
+    message.textContent = "请求量须正整数，回执量须非负安全整数。 / Positive requested units; nonnegative safe integer receipt units.";
+    return;
+  }
+  const [requested, accepted, rejected] = values;
+  if (!Number.isSafeInteger(accepted + rejected)) {
+    message.textContent = "数量总和超出安全计算范围。 / Quantity sum exceeds safe calculation range.";
+    return;
+  }
+  if (accepted + rejected !== requested) {
+    result.textContent = "INCONSISTENT_QUANTITIES";
+    message.textContent = "数量不守恒，核原回执；不修造缺失量或重下单。 / Reconcile the original, do not invent quantities or reorder.";
+    return;
+  }
+  if (accepted === requested) result.textContent = "ACCEPTED_QUANTITY_ONLY";
+  else if (accepted === 0) result.textContent = "REJECTED_QUANTITY_ONLY";
+  else result.textContent = document.getElementById("proc-partial").checked
+    ? "PARTIAL_RESIDUAL_PROPOSAL_ONLY" : "PARTIAL_NEEDS_BUYER_REVIEW";
+  message.textContent = "Accepted units: " + accepted + "; residual requested quantity: " + rejected +
+    ". Quantity reconciliation only, not payment/delivery. 原已接受义务和剩余采购须分别核实与批准。";
+}
+function formatMicros(value) {
+  return Math.floor(value / 1000000) + "." + String(value % 1000000).padStart(6, "0");
+}
+function checkFanoutBudget() {
+  const result = document.getElementById("fanout-result");
+  const message = document.getElementById("fanout-message");
+  result.textContent = "not_evaluated";
+  const money = ["fanout-budget", "fanout-outstanding"].map(id => document.getElementById(id).value.trim());
+  const rawCount = document.getElementById("fanout-requests").value.trim();
+  if ([...money, rawCount].some(value => value === "")) {
+    message.textContent = "缺少预算、在途预留或请求数；不补零。 / Missing budget, outstanding reservation or request count.";
+    return;
+  }
+  if (money.some(value => !/^(?:\d+(?:\.\d{1,6})?|\.\d{1,6})$/.test(value)) || !/^[1-9]\d*$/.test(rawCount)) {
+    message.textContent = "USD须非负且最多六位小数；请求数须正整数。 / Nonnegative USD, at most six decimals; positive integer request count.";
+    return;
+  }
+  const micros = money.map(value => {
+    const [whole, fraction = ""] = value.split(".");
+    return Number(whole) * 1000000 + Number(fraction.padEnd(6, "0"));
+  });
+  const count = Number(rawCount);
+  const credits = document.getElementById("fanout-mode").value === "basic" ? 1 : 2;
+  const estimate = count * credits * tavilyCreditUsdMicros;
+  const reservedTotal = micros[1] + estimate;
+  if ([...micros, count, estimate, reservedTotal].some(value => !Number.isSafeInteger(value))) {
+    message.textContent = "超出安全计算范围。 / Outside safe calculation range.";
+    return;
+  }
+  result.textContent = reservedTotal <= micros[0] ? "PASS · hypothetical reservation only" : "BLOCK · insufficient hypothetical budget";
+  message.textContent = "New reserve USD " + formatMicros(estimate) + "; outstanding + new USD " +
+    formatMicros(reservedTotal) + ". Synthetic assumptions; native usage and final bills not_measured.";
+}
+function checkVisualQueryPath() {
+  const names = ["profile", "query", "adapter", "space", "combined"];
+  const values = names.map(name => document.getElementById("visual-" + name).value);
+  const [profile, query, adapter, space, combined] = values;
+  const allowed = [
+    ["unknown", "caption-text-only", "multimodal"], ["unknown", "text", "image", "image-text"],
+    ["unknown", "text", "caption-text", "multimodal"], ["unknown", "matches", "differs"],
+    ["unknown", "yes", "no"]
+  ];
+  const result = document.getElementById("visual-result");
+  const message = document.getElementById("visual-message");
+  const set = (status, reason) => { result.textContent = status; message.textContent = reason; };
+  if (values.some((value, index) => !allowed[index].includes(value))) {
+    set("INVALID_CONFIGURATION", "未知枚举，不选择成功形默认。 / Unsupported configuration; no success fallback.");
+  } else if ([profile, query, adapter, space].includes("unknown")) {
+    set("NEEDS_EVIDENCE", "缺模型/profile/查询适配或空间证据。 / Missing profile, input, adapter or compatible-space evidence.");
+  } else if (space === "differs") {
+    set("REEMBED_OR_USE_COMPATIBLE_QUERY", "同维数不证明兼容；核原模型/版本与索引，再选重嵌入或准确查询路径。 / Equal dimensions do not make spaces interchangeable.");
+  } else if (query === "image-text" && combined !== "yes") {
+    set("NEEDS_COMBINED_INPUT_CONTRACT", "分别支持图与文，不自动等于联合query；需核原生/自建组合契约。 / Independent modalities do not establish combined-input support.");
+  } else if (profile === "multimodal" && adapter === "multimodal") {
+    set("ASSUMED_MULTIMODAL_RETRIEVAL_PATH", "仅在这些已声明假设下可提多模态检索路径；未生成向量或验证效果。 / Hypothetical path only, not provider validation or search quality.");
+  } else if (profile === "caption-text-only" && query === "text" && adapter === "text") {
+    set("ASSUMED_TEXT_RETRIEVAL_PATH", "检索描述文字，不据此宣称支持原始图片查询。 / Text retrieval over captions does not establish native image-query capability.");
+  } else if (profile === "caption-text-only" && query !== "text" && adapter === "caption-text") {
+    set("ASSUMED_TEXT_PROXY_PATH", "应用先描述查询图片再做文本检索：额外模型/成本且可能丢细节，非原始图片相似度保证。 / Explicit lossy caption proxy, not native visual-match evidence.");
+  } else {
+    set("QUERY_ADAPTER_MISMATCH", "此声明profile与输入/适配不符；不静默丢掉图片或换encoder。 / No silent image discard or encoder substitution.");
+  }
+}
+function checkOutreachHeadroom() {
+  const raw = ["current", "tier", "new", "reserved", "scheduled"].map(name =>
+    document.getElementById("out-" + name).value.trim());
+  const mode = document.getElementById("out-cap-mode").value;
+  const capRaw = document.getElementById("out-cap").value.trim();
+  const result = document.getElementById("out-result");
+  const message = document.getElementById("out-message");
+  const set = (status, reason) => { result.textContent = status; message.textContent = reason; };
+  if (!["unknown", "unset", "set"].includes(mode)) {
+    set("INVALID_CONFIGURATION", "未知maximum状态，不选成功默认。 / Unsupported native maximum state.");
+    return;
+  }
+  if (raw.includes("") || mode === "unknown" || (mode === "set" && capRaw === "")) {
+    set("NEEDS_EVIDENCE", "缺当前计数、去重预留或原生maximum配置；空项不补零。 / Missing counts/configuration are not zero.");
+    return;
+  }
+  const values = raw.map(Number);
+  if (raw.some(value => !/^\d+$/.test(value)) || values.some(value => !Number.isSafeInteger(value)) ||
+      values[1] < 1 || values[4] > values[0]) {
+    set("INVALID_COUNTS", "须非负安全整数、tier为正，排期降级不得超过当前人数。 / Invalid or inconsistent counts.");
+    return;
+  }
+  const [current, tier, added, reserved] = values;
+  const projected = current + added + reserved;
+  if (!Number.isSafeInteger(projected)) {
+    set("INVALID_COUNTS", "合计超安全整数范围。 / Unsafe projected count.");
+    return;
+  }
+  const cap = mode === "set" ? Number(capRaw) : null;
+  if (mode === "set" && (!/^\d+$/.test(capRaw) || !Number.isSafeInteger(cap) || cap < tier)) {
+    set("INVALID_NATIVE_MAX", "此原生maximum须不小于当前tier；不自动抬高配置。 / Maximum below the paid tier or invalid; no automatic increase.");
+    return;
+  }
+  const note = " Projected current + new + outstanding = " + projected +
+    ". Scheduled demotions do not free capacity today. No consent or sending authority.";
+  if (current > tier) {
+    set("CURRENT_TIER_ALREADY_EXCEEDED", "当前已超tier，不能通过排期降级宣称撤回费用。" + note);
+  } else if (cap !== null && projected > cap) {
+    set("NATIVE_MAX_PARTIAL_RISK", "超原生maximum，新增成员可能保留non-marketing；必须回读，不假定全员可发。" + note);
+  } else if (projected > tier) {
+    set("TIER_UPGRADE_RISK", "maximum未保护当前tier；此计划可能触发更高合同档位，先审批。" + note);
+  } else {
+    set("WITHIN_DECLARED_CURRENT_TIER", "仅在这些合成假设下人数未超当前tier；非报价/发送批准。" + note);
+  }
+}
+function checkHandoffControl() {
+  const names = ["owner", "transfer", "human", "commercial"];
+  const values = names.map(name => document.getElementById("handoff-" + name).value);
+  const [owner, transfer, human, commercial] = values;
+  const allowed = [
+    ["unknown", "bot", "hub", "released"],
+    ["unknown", "not-requested", "requested", "failed", "transferred"],
+    ["unknown", "no", "yes"], ["unknown", "yes", "no"]
+  ];
+  const result = document.getElementById("handoff-result");
+  const message = document.getElementById("handoff-message");
+  const recovery = document.getElementById("handoff-recovery");
+  if (values.some((value, index) => !allowed[index].includes(value))) {
+    result.textContent = "INVALID_HANDOFF_STATE";
+    message.textContent = "未知应用状态，不做成功形回退。 / Unsupported state; no success fallback.";
+    recovery.textContent = "NEEDS_COMMERCIAL_EVIDENCE";
+    return;
+  }
+  recovery.textContent = commercial === "yes" ? "PRESERVE_AND_RECONCILE_ORIGINAL_INTENTS" :
+    commercial === "no" ? "NO_PENDING_INTENT_DECLARED_NOT_SETTLEMENT_PROOF" : "NEEDS_COMMERCIAL_EVIDENCE";
+  if (owner === "unknown") {
+    result.textContent = "VERIFY_NATIVE_OWNER";
+    message.textContent = "先回读真实conversation owner，不从transfer消息推成功。 / Read current native control.";
+  } else if (human === "yes" && owner !== "hub") {
+    result.textContent = "CONFLICT_RECONCILE";
+    message.textContent = "接待与当前owner证据冲突，核会话/来源/代际；不选任意一方自动写。 / Reconcile conflicting evidence.";
+  } else if (owner === "hub") {
+    result.textContent = human === "yes" ? "HUMAN_ENGAGEMENT_CONFIRMED" :
+      human === "no" ? "HUB_ACTIVE_WAITING_FOR_HUMAN" : "HUB_ACTIVE_ENGAGEMENT_UNVERIFIED";
+    message.textContent = "Bot不因仍收到事件而回复；hub控制与真人接待分开。" +
+      (transfer === "failed" ? " 最近请求失败仍须与当前hub owner调和，不自动回Bot。" : "") +
+      " Native ownership is separate from availability and commercial authority.";
+  } else if (owner === "released") {
+    result.textContent = "WAIT_FOR_NATIVE_DEFAULT_ASSIGNMENT";
+    message.textContent = "released不是已回到旧Bot；按原生下一交互/默认分配契约核验。 / Do not assume the previous bot owns the next interaction.";
+  } else if (["unknown", "requested", "transferred"].includes(transfer)) {
+    result.textContent = "BOT_CONTROL_VERIFY_HANDOFF";
+    message.textContent = "当前观察到Bot，但转接未调和；只说明真实等待/失败，不新增商业变更。 / Verify pending or contradictory transfer.";
+  } else {
+    result.textContent = "BOT_CONTROL_OBSERVED_REVIEW_RECOVERY";
+    message.textContent = "仅观察到Bot控制；恢复流程/回复仍按渠道与应用政策，不把超时当授权。 / No blanket restart or financial authority.";
+  }
+}
+function formatCreditUnits(value) {
+  return Math.floor(value / 10000) + "." + String(value % 10000).padStart(4, "0");
+}
+function checkReasoningCredits() {
+  const status = document.getElementById("reason-status");
+  const premium = document.getElementById("reason-premium");
+  const total = document.getElementById("reason-total");
+  const message = document.getElementById("reason-message");
+  premium.textContent = "Premium credits: unknown";
+  total.textContent = "Feature + premium credits: unknown";
+  const scope = document.getElementById("reason-scope").value;
+  const raw = ["input", "cache", "output"].map(name => document.getElementById("reason-" + name).value.trim());
+  const featureRaw = document.getElementById("reason-feature").value.trim();
+  if (!["unknown", "metered-standard-reasoning", "outside"].includes(scope)) {
+    status.textContent = "INVALID_SCOPE";
+    message.textContent = "未知计量范围，不自动选免费或本公式。 / Invalid scope, no free/default assumption.";
+    return;
+  }
+  if (scope === "outside") {
+    status.textContent = "NEEDS_SCOPE_SPECIFIC_PRICING";
+    message.textContent = "另核模型/harness/许可/voice合同，不套本公式或零费用。 / Outside this estimator, not a zero bill.";
+    return;
+  }
+  if (scope === "unknown" || raw.includes("")) {
+    status.textContent = "NEEDS_EVIDENCE";
+    message.textContent = "缺范围或token计数，不补零。 / Missing scope/token counts are not zero.";
+    return;
+  }
+  const [input, cache, output] = raw.map(Number);
+  if (raw.some(value => !/^\d+$/.test(value)) ||
+      [input, cache, output].some(value => !Number.isSafeInteger(value)) || cache > input) {
+    status.textContent = "INVALID_TOKEN_COUNTS";
+    message.textContent = "须非负安全整数，cache read不能超过input。 / Invalid token counts or cache subset.";
+    return;
+  }
+  const billed = input - cache + output;
+  const premiumUnits = billed * 100;
+  if (![billed, premiumUnits].every(Number.isSafeInteger)) {
+    status.textContent = "INVALID_TOKEN_COUNTS";
+    message.textContent = "超出安全精确计算范围。 / Unsafe exact-credit calculation.";
+    return;
+  }
+  premium.textContent = "Assumed premium credits: " + formatCreditUnits(premiumUnits);
+  if (featureRaw === "") {
+    status.textContent = "PREMIUM_ONLY_TOTAL_UNKNOWN";
+    message.textContent = "Premium仅是分项；feature subtotal缺失，总额仍未知。 / Missing feature credits never become zero.";
+    return;
+  }
+  if (!/^(?:\d+(?:\.\d{1,4})?|\.\d{1,4})$/.test(featureRaw)) {
+    status.textContent = "INVALID_FEATURE_CREDITS";
+    message.textContent = "本示例feature subtotal须非负且最多四位小数，不静默四舍五入。 / Invalid precision or negative credits.";
+    return;
+  }
+  const [whole, fraction = ""] = featureRaw.split(".");
+  const featureUnits = Number(whole) * 10000 + Number(fraction.padEnd(4, "0"));
+  const sum = featureUnits + premiumUnits;
+  if (![featureUnits, sum].every(Number.isSafeInteger)) {
+    status.textContent = "INVALID_FEATURE_CREDITS";
+    message.textContent = "Credit合计超安全计算范围。 / Unsafe credit subtotal/total.";
+    return;
+  }
+  total.textContent = "Assumed feature + premium credits: " + formatCreditUnits(sum);
+  status.textContent = "SYNTHETIC_CREDIT_ESTIMATE";
+  message.textContent = "Billed tokens under entered assumptions: " + billed +
+    ". Not measured usage, USD, a complete bill or transaction authority.";
+}
+function checkMultiRoomStructure() {
+  const raw = document.getElementById("mrt-rooms").value.trim();
+  const context = document.getElementById("mrt-context").value;
+  const mor = document.getElementById("mrt-mor").value;
+  const terms = document.getElementById("mrt-terms").value;
+  const result = document.getElementById("mrt-result");
+  const message = document.getElementById("mrt-message");
+  const set = (status, reason) => { result.textContent = status; message.textContent = reason; };
+  if (!["unknown", "matched", "mixed"].includes(context) ||
+      !["unknown", "same", "mixed"].includes(mor) ||
+      !["unknown", "reviewed", "not-reviewed"].includes(terms)) {
+    set("INVALID_MRT_CONFIGURATION", "未知结构状态，不作成功默认。 / Unsupported structure state.");
+    return;
+  }
+  if (raw === "") {
+    set("NEEDS_MRT_EVIDENCE", "缺总occupancy房间数，不从href数量或空项猜测。 / Missing room count is not link count or zero.");
+    return;
+  }
+  const rooms = Number(raw);
+  if (!/^[1-9]\d*$/.test(raw) || !Number.isSafeInteger(rooms)) {
+    set("INVALID_MRT_ROOM_COUNT", "房间数须正安全整数。 / Positive safe integer required.");
+  } else if (rooms > 8) {
+    set("MRT_ROOM_LIMIT_EXCEEDED", "本契约最多8间总房，不是8种各自任意房；重新选合格路径并审批。 / Do not silently split purchases.");
+  } else if (mor === "mixed") {
+    set("INCOMPATIBLE_MERCHANT_OF_RECORD", "该MRT不可混Expedia/property collect，不改支付事实凑单。 / No silent merchant/collect normalization.");
+  } else if (context === "mixed") {
+    set("REFRESH_CONSISTENT_QUOTES", "必要shopping上下文不一致；取同上下文真实quote，不只改显示币种。 / Refresh compatible source quotes.");
+  } else if (terms === "not-reviewed") {
+    set("REVIEW_EACH_ROOM_TERMS", "逐房价格/餐食/取消等须核，不把一间条件套全团。 / Review per-room commercial conditions.");
+  } else if ([context, mor, terms].includes("unknown")) {
+    set("NEEDS_MRT_EVIDENCE", "缺上下文、merchant或逐房条件证据。 / Missing native-contract evidence.");
+  } else {
+    set("MRT_STRUCTURE_PROPOSAL_ONLY", "仅合成结构符合此预检；仍需真实price check、批准、booking/retrieve。 / Not availability, reservation or payment.");
+  }
+}
+function checkContractEvidenceProfile() {
+  const names = ["api", "method", "purpose", "grounding", "packet"];
+  const values = names.map(name => document.getElementById("cu-" + name).value);
+  const [api, method, purpose, grounding, packet] = values;
+  const allowed = [
+    ["unknown", "ga", "preview"], ["unknown", "extract", "classify", "generate"],
+    ["triage", "training"], ["unknown", "present", "missing"], ["unknown", "complete", "incomplete"]
+  ];
+  const result = document.getElementById("cu-result");
+  const message = document.getElementById("cu-message");
+  const note = document.getElementById("cu-profile-note");
+  const set = (status, reason) => { result.textContent = status; message.textContent = reason; };
+  note.textContent = "Profile and sample-storage behavior not verified.";
+  if (values.some((value, index) => !allowed[index].includes(value))) {
+    set("INVALID_CU_PROFILE", "未支持的演示profile，不自动改成可训练/可批准。 / Invalid profile.");
+    return;
+  }
+  if (api === "unknown" || method === "unknown") {
+    set("NEEDS_CU_EVIDENCE", "先核版本与实际method，不能从字段名称猜。 / Unknown API/method is not an extraction guarantee.");
+    return;
+  }
+  note.textContent = api === "preview" ?
+    "PUBLIC PREVIEW: no production recommendation/SLA. Preview labeled samples stay in project storage; not embedded/accessed at analyzer runtime. Default custom+labels resolves advanced contextualization; verify returned workflow and costs." :
+    "GA profile: labeled training exists for supported methods; do not assume preview distilled/runtime/storage properties. No actual training performed.";
+  if (purpose === "training") {
+    if (method === "generate") {
+      set("GENERATE_LABELED_TRAINING_NOT_SUPPORTED", "这两版labeled training不支持generate，即使它有confidence/grounding。 / Source support is not training support.");
+    } else {
+      set("LABELED_TRAINING_WORKFLOW_PROPOSAL", "只提已支持method的训练路径；不保证改善OCR或效果，不上传样本。 / Workflow proposal, not actual training or quality.");
+    }
+  } else if (grounding === "missing") {
+    set("SOURCE_REVIEW_REQUIRED", "缺source不可编造页码/坐标/原文，需核原件与配置。 / Missing source does not become legal absence.");
+  } else if (grounding === "unknown") {
+    set("NEEDS_CU_EVIDENCE", "先核实际source输出及引用绑定，不用confidence补缺失。 / Verify actual field evidence.");
+  } else if (packet !== "complete") {
+    set("LOCAL_FIELD_ONLY_NO_PACKET_CONCLUSION", "可复核当前字段，不据此判断整份合同无其他义务。材料状态：" +
+      packet + ". Local evidence is not a complete governing packet.");
+  } else {
+    set("TRIAGE_PROPOSAL_ONLY", "仅在这些假设下可供条款初审，仍非法务签核、授标、签约或付款批准。 / No legal or commercial execution authority.");
+  }
+}
+function showLedgerTrace() {
+  const key = document.getElementById("ledger-trace").value;
+  const output = document.getElementById("ledger-observation");
+  document.getElementById("ledger-checks").textContent = "Observed local checks: " + ledgerProofData.checks.run +
+    "; failures " + ledgerProofData.checks.failures + "; errors " + ledgerProofData.checks.errors +
+    ". Not model/provider results.";
+  if (!Object.hasOwn(ledgerProofData.observations, key)) {
+    output.textContent = "UNKNOWN_TRACE: no observation selected.";
+    return;
+  }
+  output.textContent = JSON.stringify(ledgerProofData.observations[key], null, 2);
+}
+function showCase() {
+  const current = topics[topic.value].cases[Number(scenario.value)];
+  ["case-input", "case-decision", "case-reason"].forEach((id, i) => {
+    document.getElementById(id).textContent = current[i + 1];
+  });
+}
+function showTopic() {
+  const data = topics[topic.value];
+  scenario.replaceChildren(...data.cases.map((item, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = item[0];
+    return option;
+  }));
+  document.getElementById("faq-zh").href = "../../docs/" + data.faq + ".md";
+  document.getElementById("faq-en").href = "../../docs/" + data.faq + ".en.md";
+  document.getElementById("cards").href = topic.value + "/index.html";
+  document.getElementById("diagram").href = topic.value + "/architecture.svg";
+  showCase();
+}
+function calculateBudget() {
+  const values = costIds.map(id => document.getElementById(id).value.trim());
+  const total = document.getElementById("total");
+  const unit = document.getElementById("unit");
+  const message = document.getElementById("budget-message");
+  total.textContent = "Monthly total: not_measured";
+  unit.textContent = "Cost per verified outcome: not_measured";
+  if (values.some(value => value === "")) {
+    message.textContent = "缺少费用输入，不补零。 / Missing costs are not zero.";
+    return;
+  }
+  if (values.some(value => !/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(value))) {
+    message.textContent = "费用须为非负数，最多两位小数。 / Costs must be nonnegative with at most two decimals.";
+    return;
+  }
+  const cents = values.map(value => {
+    const [whole, fraction = ""] = value.split(".");
+    return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+  });
+  const sum = cents.reduce((left, right) => left + right, 0);
+  if (cents.some(value => !Number.isSafeInteger(value)) || !Number.isSafeInteger(sum)) {
+    message.textContent = "金额超出安全计算范围。 / Amount exceeds safe calculation range.";
+    return;
+  }
+  const currency = document.getElementById("currency").value;
+  total.textContent = "Synthetic monthly total: " + currency + " " + (sum / 100).toFixed(2);
+  const rawCount = document.getElementById("orders").value.trim();
+  const count = Number(rawCount);
+  if (!/^[1-9]\d*$/.test(rawCount) || !Number.isSafeInteger(count)) {
+    message.textContent = "结果数须为正整数；单位成本仍未知。 / Outcomes must be a positive integer; unit cost remains unknown.";
+    return;
+  }
+  unit.textContent = "Synthetic cost per verified outcome: " + currency + " " + (sum / 100 / count).toFixed(2);
+  message.textContent = "仅为输入假设的算术结果，非实测/官方价。 / Arithmetic over entered assumptions, not measured or official prices.";
+}
+topic.addEventListener("change", showTopic);
+scenario.addEventListener("change", showCase);
+document.getElementById("calculate").addEventListener("click", calculateBudget);
+[...costIds, "orders", "currency"].forEach(id => {
+  document.getElementById(id).addEventListener("input", calculateBudget);
+});
+["fanout-budget", "fanout-outstanding", "fanout-requests", "fanout-mode"].forEach(id => {
+  document.getElementById(id).addEventListener("input", checkFanoutBudget);
+});
+["proc-requested", "proc-accepted", "proc-rejected", "proc-partial"].forEach(id => {
+  document.getElementById(id).addEventListener("input", reconcileProcurementQuantity);
+});
+["grant", "scope", "projection", "runtime", "approval", "action"].forEach(name => {
+  document.getElementById("access-" + name).addEventListener("input", checkAccessRecovery);
+});
+["profile", "query", "adapter", "space", "combined"].forEach(name => {
+  document.getElementById("visual-" + name).addEventListener("input", checkVisualQueryPath);
+});
+["current", "tier", "new", "reserved", "scheduled", "cap-mode", "cap"].forEach(name => {
+  document.getElementById("out-" + name).addEventListener("input", checkOutreachHeadroom);
+});
+["owner", "transfer", "human", "commercial"].forEach(name => {
+  document.getElementById("handoff-" + name).addEventListener("input", checkHandoffControl);
+});
+["scope", "input", "cache", "output", "feature"].forEach(name => {
+  document.getElementById("reason-" + name).addEventListener("input", checkReasoningCredits);
+});
+["rooms", "context", "mor", "terms"].forEach(name => {
+  document.getElementById("mrt-" + name).addEventListener("input", checkMultiRoomStructure);
+});
+["api", "method", "purpose", "grounding", "packet"].forEach(name => {
+  document.getElementById("cu-" + name).addEventListener("input", checkContractEvidenceProfile);
+});
+document.getElementById("ledger-trace").addEventListener("input", showLedgerTrace);
+document.getElementById("clear").addEventListener("click", () => {
+  [...costIds, "orders"].forEach(id => { document.getElementById(id).value = ""; });
+  calculateBudget();
+});
+document.getElementById("theme").addEventListener("click", () => {
+  document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+});
+function selectHash() {
+  const requested = window.location.hash.slice(1);
+  if (Object.hasOwn(topics, requested)) topic.value = requested;
+  showTopic();
+}
+window.addEventListener("hashchange", selectHash);
+selectHash();
+calculateBudget();
+checkFanoutBudget();
+reconcileProcurementQuantity();
+checkAccessRecovery();
+checkVisualQueryPath();
+checkOutreachHeadroom();
+checkHandoffControl();
+checkReasoningCredits();
+checkMultiRoomStructure();
+checkContractEvidenceProfile();
+showLedgerTrace();
+</script>
+</body>
+</html>

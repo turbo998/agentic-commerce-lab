@@ -1,5 +1,7 @@
 # Enterprise Agentic Commerce Lab — 企业智能体商业参考架构与 AI 解决方案架构师决策库
 
+**2026-12-31 商业Agent研究：去重65类问题（主线42份／协同24份，1组重合场景只计一次）** · [FAQ](docs/research/2026-12-31-commercial-agent-selection-index.md) · [H5/SVG](reports/2026-12-31-commerce-selection/index.html) · [Peer FAQ](docs/research/2026-12-31-commerce-peer-index.md)
+
 🌐 **语言切换 / Language**: **中文主页 (当前)** | **[English (`README.en.md`)](README.en.md)** | **[📚 SA 决策指南总目录（基础指南 + 当班专题）](docs/index.md)** | **[🚀 交互式架构工作台 (`live-demo.html`)](live-demo.html)** | **[📊 7-Card 基准测试报告 (`benchmark-cards.html`)](benchmark-cards.html)**
 
 > **面向 AI Solution Architect（AI 解决方案架构师）的企业级智能体商业工程参考库**

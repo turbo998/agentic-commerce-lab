@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "从今天升级不等于只改变未来用量",
+    "en": "Upgrade from today can affect earlier usage"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "升级措辞没有定义计价窗口",
+        "en": "Upgrade wording does not define rating time"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Stripe 模式下的报告时价格、Chargebee 未开票整期追溯改价、Paddle beta 未来单位扣减不同；CSM Agent 先说明操作和计价窗口。",
+          "先分类改价、换计划/数量、quota override 或 top-up，保留真实用量和定价窗口。"
+        ],
+        "en": [
+          "Stripe report-time attribution, Chargebee unbilled-term repricing and Paddle beta prospective unit drawdown differ; classify the CSM proposal before approval.",
+          "Classify price, plan/quantity, quota override or top-up; preserve factual usage and rating windows."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "先分类改价、换计划/数量、quota override 或 top-up，保留真实用量和定价窗口。",
+          "合成案例：客户周期中途要求升级，已用但未开票的用量是否追溯改价或被新额度抵消，取决于实际厂商操作。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Classify price, plan/quantity, quota override or top-up; preserve factual usage and rating windows.",
+          "Synthetic case: mid-term expansion can reprice or offset consumed unbilled usage depending on the provider operation.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "改价和 quota override 不是同一操作",
+        "en": "Price changes and quota overrides differ"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：客户周期中途要求升级，已用但未开票的用量是否追溯改价或被新额度抵消，取决于实际厂商操作。",
+          "比较 Stripe 模式、Chargebee 追溯整期与 Paddle beta 单位扣减；不把 rate 当现金单价。",
+          "批准历史用量影响及未来范围；分别核验已应用计费、额度、收款和许可席位。"
+        ],
+        "en": [
+          "Synthetic case: mid-term expansion can reprice or offset consumed unbilled usage depending on the provider operation.",
+          "Compare Stripe modes, Chargebee term repricing and Paddle beta drawdown; rate is not cash price.",
+          "Approve past-usage effects and future scope; verify applied billing, grants, cash and licensed seats separately."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "余额单位 rate 不是货币单价",
+        "en": "Unit drawdown rate is not a money price"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "先分类改价、换计划/数量、quota override 或 top-up，保留真实用量和定价窗口。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Classify price, plan/quantity, quota override or top-up; preserve factual usage and rating windows."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "已消费未开票",
+              "新价只影响未来吗",
+              null,
+              "核验整期或报告时归属"
+            ],
+            [
+              "Paddle meter rate",
+              "是超额货币单价吗",
+              null,
+              "余额单位换算，beta 不收超额"
+            ],
+            [
+              "新额度",
+              "旧 overage 都消失吗",
+              null,
+              "核验 grant 和具体操作"
+            ]
+          ],
+          "en": [
+            [
+              "Consumed unbilled usage",
+              "New price only future",
+              null,
+              "Verify term/report-time attribution"
+            ],
+            [
+              "Paddle meter rate",
+              "Overage money price",
+              null,
+              "Balance units; beta does not bill overage"
+            ],
+            [
+              "New quota",
+              "All old overage removed",
+              null,
+              "Check grant and actual operation"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "历史用量与未来义务分别说明",
+        "en": "Explain past usage and future obligations"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议变更记录，非通用 API\ntenant_subscription: <authorized scope>\noperation: <price plan quantity quota top-up>\nusage_windows: <factual>\nold_unbilled_effect: <explicit>\nnew_grants: <effective scope>\napproval: <customer and finance>",
+          "商业验证流\nread mode items usage and grants\nexplain retrospective/prospective effect\napprove money and quota scope\napply supported bounded operation\nread invoice payment applied change\nsync actual product access"
+        ],
+        "en": [
+          "Suggested change record, not universal API\ntenant_subscription: <authorized scope>\noperation: <price plan quantity quota top-up>\nusage_windows: <factual>\nold_unbilled_effect: <explicit>\nnew_grants: <effective scope>\napproval: <customer and finance>",
+          "Commercial verification flow\nread mode items usage and grants\nexplain retrospective/prospective effect\napprove money and quota scope\napply supported bounded operation\nread invoice payment applied change\nsync actual product access"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "待支付变更也有用量收入敞口",
+        "en": "Pending changes can expose billable usage"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "批准历史用量影响及未来范围；分别核验已应用计费、额度、收款和许可席位。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Approve past-usage effects and future scope; verify applied billing, grants, cash and licensed seats separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "改价改为 quota override",
+              null,
+              null,
+              null
+            ],
+            [
+              "Pending 过期未支付",
+              null,
+              null,
+              null
+            ],
+            [
+              "Top-up 前已有 overage",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Price versus quota override",
+              null,
+              null,
+              null
+            ],
+            [
+              "Pending expires unpaid",
+              null,
+              null,
+              null
+            ],
+            [
+              "Overage before top-up",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "已接受扩容不等于已收收入",
+        "en": "Accepted expansion is not collected revenue"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "模型、计价/用量集成、grant 对账、权限同步和财务异常分列；无实测时延或统一单价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate models, usage/rating integration, grant reconciliation, access sync and finance exceptions; no measured latency or universal price.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "计费和产品开通需要独立回执",
+        "en": "Billing and access need separate receipts"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "明确操作、历史用量影响、额度有效期和有权批准，保留真实应用回执。",
+        "en": "Explicit operation, past-usage effects, grant windows, proper approval and actual applied-state receipts."
+      },
+      "not_for": {
+        "zh-CN": "升级都当未来生效；meter rate 当货币价；余额为零当硬阻断；发票当开通结果。",
+        "en": "All upgrades as prospective; meter rates as prices; zero balance as hard block; invoices as provisioning."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Stripe mode-specific usage pricing",
+      "url": "https://docs.stripe.com/billing/subscriptions/billing-mode/compare"
+    },
+    {
+      "label": "Chargebee UBB mid-term rating windows",
+      "url": "https://www.chargebee.com/docs/billing/2.0/usage-based-billing/mid-term-subscription-changes-ubb"
+    },
+    {
+      "label": "Paddle usage beta and prospective rate",
+      "url": "https://developer.paddle.com/build/usage-based-billing/"
+    },
+    {
+      "label": "Chargebee UBB eligibility and migration",
+      "url": "https://www.chargebee.com/docs/billing/2.0/usage-based-billing/usage-based-billing-faqs"
+    },
+    {
+      "label": "Stripe pending-update metered usage",
+      "url": "https://docs.stripe.com/billing/subscriptions/pending-updates"
+    }
+  ]
+}

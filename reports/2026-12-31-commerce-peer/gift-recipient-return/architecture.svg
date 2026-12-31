@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title description">
+<title id="title">Gift-recipient service / 礼物收件人售后</title>
+<desc id="description">Recipient and purchaser are separate actors. A service agent verifies scoped gift claims and native Loop or Amazon.com policy, obtains supported outcome authority, and reconciles native return, benefit, beneficiary and notification records. No actual returns or credits.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#334155"/></marker></defs>
+<rect width="1000" height="610" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">
+<text x="36" y="46" font-size="26" font-weight="700">Gift recipient rights are scoped, not purchaser rights</text>
+<text x="36" y="80" font-size="16">SYNTHETIC ARCHITECTURE · not_measured · no returns, gift cards or refunds issued</text>
+<g fill="#ffffff" stroke="#64748b" stroke-width="2">
+<rect x="36" y="130" width="260" height="110" rx="12"/><rect x="370" y="130" width="260" height="110" rx="12"/><rect x="704" y="130" width="260" height="110" rx="12"/>
+<rect x="704" y="340" width="260" height="110" rx="12"/><rect x="370" y="340" width="260" height="110" rx="12"/><rect x="36" y="340" width="260" height="110" rx="12"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="166" y="168">Recipient / service agent</text><text x="166" y="201" font-size="16">not original payment owner</text>
+<text x="500" y="168">Claim scope + policy</text><text x="500" y="201" font-size="16">exact lines / qty / outcomes</text>
+<text x="834" y="168">Loop / Amazon.com</text><text x="834" y="201" font-size="16">supported native gift program</text>
+<text x="834" y="378">Native return / review</text><text x="834" y="411" font-size="16">merchant processing facts</text>
+<text x="500" y="378">Gift card / exchange</text><text x="500" y="411" font-size="16">beneficiary / asset / amount</text>
+<text x="166" y="378">Benefit + notice ledger</text><text x="166" y="411" font-size="16">inspect before reissuance</text>
+</g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M296 185H370"/><path d="M630 185H704"/><path d="M834 240V340"/><path d="M704 395H630"/><path d="M370 395H296"/><path d="M500 240V340"/>
+</g>
+<text x="36" y="506" font-size="18" font-weight="700">Original buyer, recipient and benefit destination are separate identities.</text>
+<text x="36" y="538" font-size="16">Loop gift credit uses Shopify gift cards; disclose compatibility and OOS constraints.</text>
+<text x="36" y="575" font-size="14">Text product labels only. No substitute vendor icons, logos or endorsement.</text>
+</g></svg>

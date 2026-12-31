@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-TD418NN9U6ZK0/sUHPQq67InKz/+gVwIIPw8TN6JsBI=' 'sha256-R8pNfv3Hye2JEpxPeEB5RPZp0INxN0NONkvjlH6ZV+U=' 'sha256-s9f0FmG4FWNhne/6Fcy9BKYoOGfGfiGH854Et/P8xLw='">
+<title>语音商业工具生命周期 / Voice-commerce tool lifecycle</title>
+<script>
+(() => {
+  const param = new URLSearchParams(window.location.search).get("scoutTheme");
+  const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cp-bg);color:var(--cp-text);font:17px/1.65 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.25}h2{font-size:24px}
+a{color:var(--cp-link)}section,aside{margin:20px 0;padding:24px;border:1px solid var(--cp-border);border-radius:16px;background:var(--cp-surface)}
+aside{border-left:5px solid var(--cp-accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:20px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+button,select{max-width:100%;padding:12px;border:1px solid var(--cp-border-strong);border-radius:10px;background:var(--cp-surface);color:var(--cp-text);font:inherit}
+select{display:block;width:100%;margin-top:8px}button:hover{background:var(--cp-accent-soft)}
+button:disabled{color:var(--cp-text-muted);cursor:not-allowed}
+:focus-visible{outline:3px solid var(--cp-accent);outline-offset:3px}
+pre,code,output{font-family:Consolas,"Courier New",Courier,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:var(--cp-surface-soft);border-radius:10px}
+output{display:block;padding:12px;border-left:4px solid var(--cp-accent);background:var(--cp-accent-soft);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--cp-border);overflow-wrap:anywhere;vertical-align:top}
+.muted{color:var(--cp-text-muted)}.error{color:var(--cp-danger)}ol{padding-left:24px}li{margin:8px 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<p>2026-12-31 SHIFT · SYNTHETIC · NO AUDIO / PROVIDER / ORDER / PAYMENT CALLS</p>
+<h1>语音说完，不等工具做完<br>Speech completion is not tool or order completion</h1>
+<p><a href="study.html#voice-tool-execution">学习台 / Study</a> · <a href="../../docs/retail-voice-agent-function-vs-remote-mcp-execution-selection-faq.md">中文FAQ</a> · <a href="../../docs/retail-voice-agent-function-vs-remote-mcp-execution-selection-faq.en.md">English FAQ</a> · <button id="theme" type="button">明暗 / Theme</button></p>
+<aside><strong>离线应用状态示范，不是原生协议模拟器或生产授权器。 / Offline application-state demo, not a native protocol emulator or production authorizer.</strong>
+<p>选择预置事件并逐步推进，或插入报价变化/插话。function在应用后端执行，remote MCP由API连接服务器；同一商家授权规则必须放在真正的执行边界，浏览器观察事件不能拦住已经发生的远端写入。</p>
+<p>All events below are normalized synthetic application inputs, not recorded vendor traffic. Merchant adapter checks are illustrated, not deployed. USD129→139 is an authored quote example, not a price, latency or business measurement.</p></aside>
+<section>
+<h2>1. 选择场景并推进 / Choose a scenario and advance</h2>
+<label for="scenario">执行与恢复路径 / Execution and recovery<select id="scenario"></select></label>
+<p id="scenario-description"></p>
+<div class="controls"><button id="next" type="button">下一事件 / Next event</button><button id="all" type="button">跑完示例 / Finish example</button><button id="reset" type="button">重置模拟 / Reset simulation</button><button id="quote" type="button">插入报价变化 / Change quote</button><button id="interrupt" type="button">插入用户打断 / Interrupt</button></div>
+<p id="progress" class="muted"></p><pre id="next-event" aria-label="Next normalized event"></pre>
+</section>
+<div class="grid">
+<section aria-live="polite">
+<h2>2. 当前证据 / Current evidence</h2>
+<p id="quote-state"></p>
+<output id="conversation-state"></output><p>仅表示本示例是否收齐本轮工具终态，可继续解释状态；不是购买成功。 / Readiness to explain status is not purchase success.</p>
+<output id="order-state"></output><p>订单证据与付款证据独立。本页始终未测真实付款。 / Order evidence is separate from payment evidence, which is always unmeasured here.</p>
+<p id="uncertain-state"></p><p id="feedback" role="status"></p>
+</section>
+<section>
+<h2>3. 工具账本 / Tool ledger</h2>
+<table><thead><tr><th>Call / owner</th><th>Protocol / business</th><th>Status / evidence</th></tr></thead><tbody id="calls"></tbody></table>
+<p class="muted">Calls按身份去重，不用可变计数器猜终态。协议同意不自动覆盖另一个tool/payload。 / Identity-based completion; no server-wide purchase consent.</p>
+</section>
+</div>
+<section><h2>4. 本地事件轨迹 / Local event trace</h2><ol id="trace"></ol></section>
+<aside><h2>执行边界 / Execution boundary</h2>
+<p>真正系统需把actor/商户、准确工具与payload、报价/总额/币种、批准、业务幂等键及原生回执放在持久后端。模型、API“工具完成”和文本order_id都不能代替原生财务终态。Not-found/transport failure不证明未下单。</p>
+<p>Reset only resets this fictional experiment. Interrupting playback, changing turns or closing a UI does not cancel a merchant action. No voice, personal data, gift-card codes, cards or credentials are collected; nothing is sent or stored.</p></aside>
+</main>
+<script id="voice-lifecycle">
+"use strict";
+const VoiceToolDemo = (() => {
+  class RuleError extends Error {}
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const ensure = (condition, code) => { if (!condition) throw new RuleError(code); };
+  const validId = id => typeof id === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(id);
+  const terminal = new Set(["returned", "failed", "unknown", "rejected"]);
+  function create() {
+    return {quote: {revision: 1, amountMinor: 12900, currency: "USD"}, mcpTools: null,
+      responseDone: false, expectedIds: [], interrupted: false, calls: {}};
+  }
+  function transition(current, event) {
+    const state = clone(current);
+    const getCall = () => {
+      ensure(validId(event.id) && own(state.calls, event.id), "UNKNOWN_CALL");
+      return state.calls[event.id];
+    };
+    switch (event.type) {
+      case "tools_loaded":
+        ensure(Array.isArray(event.tools) && event.tools.every(name =>
+          ["catalog_search", "place_order"].includes(name)), "INVALID_IMPORTED_TOOLS");
+        state.mcpTools = [...new Set(event.tools)];
+        break;
+      case "request_call": {
+        ensure(validId(event.id), "INVALID_CALL_ID");
+        ensure(["function", "mcp"].includes(event.owner), "UNKNOWN_EXECUTION_OWNER");
+        ensure(["catalog_search", "place_order"].includes(event.tool), "TOOL_NOT_ALLOWED");
+        if (own(state.calls, event.id)) {
+          const previous = state.calls[event.id];
+          ensure(previous.owner === event.owner && previous.tool === event.tool &&
+            previous.quote.revision === event.revision, "CALL_ID_CONFLICT");
+          break;
+        }
+        ensure(!state.responseDone || state.expectedIds.includes(event.id), "WRONG_RESPONSE_CALL");
+        ensure(event.revision === state.quote.revision, "STALE_QUOTE");
+        if (event.owner === "mcp") ensure(state.mcpTools !== null &&
+          state.mcpTools.includes(event.tool), "MCP_TOOL_NOT_IMPORTED");
+        state.calls[event.id] = {id: event.id, owner: event.owner, tool: event.tool,
+          quote: clone(state.quote), businessGrant: null, executionQuote: null,
+          protocol: event.owner === "mcp" && event.tool === "place_order" ? "pending" : "not-required",
+          status: "requested", receipt: null};
+        break;
+      }
+      case "approve_business": {
+        const call = getCall();
+        ensure(call.tool === "place_order" && call.status === "requested", "NOT_A_PENDING_PURCHASE");
+        ensure(call.quote.revision === state.quote.revision, "STALE_QUOTE");
+        call.businessGrant = clone(call.quote);
+        break;
+      }
+      case "approve_protocol": {
+        const call = getCall();
+        ensure(call.protocol === "pending" && call.status === "requested", "NO_PENDING_PROTOCOL_APPROVAL");
+        ensure(event.requestId === "approval-" + call.id, "WRONG_APPROVAL_REQUEST");
+        ensure(typeof event.approve === "boolean", "INVALID_APPROVAL");
+        if (event.approve) {
+          ensure(call.businessGrant !== null &&
+            call.businessGrant.revision === state.quote.revision, "BUSINESS_AUTHORITY_MISSING");
+          call.protocol = "approved";
+        } else {
+          call.protocol = "rejected";
+          call.status = "rejected";
+        }
+        break;
+      }
+      case "execute_call": {
+        const call = getCall();
+        ensure(call.status === "requested", "CALL_ALREADY_STARTED_OR_TERMINAL");
+        if (call.owner === "mcp") ensure(state.mcpTools !== null &&
+          state.mcpTools.includes(call.tool), "MCP_TOOL_NOT_IMPORTED");
+        if (call.tool === "place_order") {
+          ensure(call.businessGrant !== null &&
+            call.businessGrant.revision === state.quote.revision &&
+            call.quote.revision === state.quote.revision, "BUSINESS_AUTHORITY_MISSING");
+          ensure(call.protocol !== "pending" && call.protocol !== "rejected", "PROTOCOL_APPROVAL_PENDING");
+          ensure(!Object.values(state.calls).some(other => other.tool === "place_order" &&
+            other.executionQuote !== null && (!other.receipt ||
+              other.receipt.outcome === "order_confirmed")), "PURCHASE_INTENT_UNRESOLVED_OR_COMMITTED");
+          call.executionQuote = clone(call.quote);
+        }
+        call.status = "running";
+        break;
+      }
+      case "response_done":
+        ensure(Array.isArray(event.ids) && event.ids.every(validId) &&
+          new Set(event.ids).size === event.ids.length, "INVALID_RESPONSE_CALL_SET");
+        ensure(Object.keys(state.calls).every(id => event.ids.includes(id)), "INCOMPLETE_RESPONSE_CALL_SET");
+        if (state.responseDone) ensure(JSON.stringify([...event.ids].sort()) ===
+          JSON.stringify([...state.expectedIds].sort()), "CONFLICTING_RESPONSE_COMPLETION");
+        state.responseDone = true;
+        state.expectedIds = [...event.ids];
+        break;
+      case "finish_call": {
+        const call = getCall();
+        if (call.status === "returned") break;
+        ensure(["running", "unknown"].includes(call.status), "CALL_NOT_RUNNING");
+        call.status = "returned";
+        break;
+      }
+      case "fail_call": {
+        const call = getCall();
+        if (call.status === "unknown" || call.status === "failed") break;
+        ensure(call.status === "running", "CALL_NOT_RUNNING");
+        call.status = call.tool === "place_order" ? "unknown" : "failed";
+        break;
+      }
+      case "deny_call": {
+        const call = getCall();
+        ensure(call.status === "requested", "CANNOT_RETRACT_STARTED_CALL");
+        call.status = "rejected";
+        if (call.protocol === "pending") call.protocol = "rejected";
+        break;
+      }
+      case "quote_changed":
+        ensure(Number.isSafeInteger(state.quote.revision + 1) &&
+          Number.isSafeInteger(state.quote.amountMinor + 1000), "QUOTE_RANGE");
+        state.quote.revision += 1;
+        state.quote.amountMinor += 1000;
+        for (const call of Object.values(state.calls)) {
+          if (call.status === "requested") call.businessGrant = null;
+        }
+        break;
+      case "interrupt":
+        state.interrupted = true;
+        for (const call of Object.values(state.calls)) {
+          if (call.status === "requested") call.businessGrant = null;
+        }
+        break;
+      case "reconcile": {
+        const call = getCall();
+        ensure(call.executionQuote !== null, "NO_STARTED_PURCHASE");
+        ensure(["order_confirmed", "order_rejected_final"].includes(event.outcome),
+          "NOT_A_DEFINITIVE_NATIVE_OUTCOME");
+        ensure(validId(event.receiptId) && event.revision === call.executionQuote.revision &&
+          event.amountMinor === call.executionQuote.amountMinor &&
+          event.currency === call.executionQuote.currency, "RECEIPT_SCOPE_MISMATCH");
+        const receipt = {outcome: event.outcome, ref: event.receiptId, revision: event.revision};
+        if (call.receipt) ensure(JSON.stringify(call.receipt) === JSON.stringify(receipt),
+          "CONFLICTING_NATIVE_RECEIPT");
+        call.receipt = receipt;
+        break;
+      }
+      default:
+        throw new RuleError("UNKNOWN_EVENT");
+    }
+    return state;
+  }
+  function summarize(state) {
+    const calls = Object.values(state.calls);
+    return {
+      canContinue: state.responseDone && state.expectedIds.every(id =>
+        own(state.calls, id) && terminal.has(state.calls[id].status)),
+      unresolved: calls.filter(call => call.executionQuote && !call.receipt).map(call => call.id),
+      orders: calls.filter(call => call.receipt && call.receipt.outcome === "order_confirmed")
+        .map(call => ({id: call.id, revision: call.receipt.revision, ref: call.receipt.ref})),
+      payment: "not_measured"
+    };
+  }
+  return {create, transition, summarize, RuleError};
+})();
+</script>
+<script>
+"use strict";
+const request = (id, owner, tool = "place_order", revision = 1) =>
+  ({type: "request_call", id, owner, tool, revision});
+const business = id => ({type: "approve_business", id});
+const protocol = id => ({type: "approve_protocol", id, requestId: "approval-" + id, approve: true});
+const execute = id => ({type: "execute_call", id});
+const imported = {type: "tools_loaded", tools: ["catalog_search", "place_order"]};
+const receipt = id => ({type: "reconcile", id, outcome: "order_confirmed",
+  receiptId: "receipt-" + id, revision: 1, amountMinor: 12900, currency: "USD"});
+const examples = [
+  {label: "Function后端执行 / Application-owned function",
+   description: "没有MCP原生approval不等于无需商业批准；完成工具后仍查真实订单。 / Function execution still needs business authority and native receipts.",
+   events: [request("c1", "function"), business("c1"), execute("c1"),
+     {type: "response_done", ids: ["c1"]}, {type: "finish_call", id: "c1"}, receipt("c1")]},
+  {label: "response.done先到 / Response completes before remote calls",
+   description: "MCP订单和目录查询并行，response.done先到；按准确call集合收齐，不提早说订单成功。 / Track all call identities and then independent order evidence.",
+   events: [imported, request("c1", "mcp"), business("c1"), protocol("c1"), execute("c1"),
+     request("c2", "mcp", "catalog_search"), execute("c2"), {type: "response_done", ids: ["c1", "c2"]},
+     {type: "finish_call", id: "c2"}, {type: "finish_call", id: "c1"}, receipt("c1")]},
+  {label: "一次同意不覆盖下一单 / No inherited server-wide purchase approval",
+   description: "同server/turn的第二个写工具没有自己的商业批准；预期拒绝会明确显示。 / A second write cannot inherit the first call's authority.",
+   events: [imported, request("c1", "mcp"), business("c1"), protocol("c1"), execute("c1"),
+     request("c3", "mcp"), protocol("c3"), {type: "deny_call", id: "c3"},
+     {type: "response_done", ids: ["c1", "c3"]}, {type: "finish_call", id: "c1"}, receipt("c1")]},
+  {label: "报价变化 / Quote changes after approval",
+   description: "合成报价USD129变USD139，旧批准不继承；请求可以被准确拒绝而非偷偷改参数。 / An authored quote change invalidates unused authority.",
+   events: [request("c1", "function"), business("c1"), {type: "quote_changed"}, execute("c1"),
+     {type: "deny_call", id: "c1"}, {type: "response_done", ids: ["c1"]}]},
+  {label: "插话且工具结果未知 / Interruption with unknown write outcome",
+   description: "插话不撤销已运行的商家动作。失败事件可能只代表传输失败；先回读，不换call ID重买。 / Interruptions and transport failures do not establish no order.",
+   events: [imported, request("c1", "mcp"), business("c1"), protocol("c1"), execute("c1"),
+     {type: "interrupt"}, {type: "response_done", ids: ["c1"]}, {type: "fail_call", id: "c1"}, receipt("c1")]},
+  {label: "未导入工具 / Missing imported tool",
+   description: "只导入目录工具，不能假装订单工具也可用或退回万能接口。 / Missing tools are not replaced with an ungoverned executor.",
+   events: [{type: "tools_loaded", tools: ["catalog_search"]}, request("c1", "mcp"),
+     request("c2", "mcp", "catalog_search"), execute("c2"),
+     {type: "response_done", ids: ["c2"]}, {type: "finish_call", id: "c2"}]}
+];
+const scenario = document.getElementById("scenario");
+examples.forEach((example, index) => {
+  const option = document.createElement("option");
+  option.value = String(index); option.textContent = example.label; scenario.append(option);
+});
+let state = VoiceToolDemo.create();
+let cursor = 0;
+function render() {
+  const example = examples[Number(scenario.value)];
+  const summary = VoiceToolDemo.summarize(state);
+  document.getElementById("scenario-description").textContent = example.description;
+  document.getElementById("progress").textContent = "Preset events " + cursor + " / " + example.events.length;
+  document.getElementById("next-event").textContent = cursor < example.events.length ?
+    JSON.stringify(example.events[cursor], null, 2) : "示例结束 / Example finished";
+  document.getElementById("next").disabled = cursor >= example.events.length;
+  document.getElementById("all").disabled = cursor >= example.events.length;
+  document.getElementById("quote-state").textContent = "SYNTHETIC quote v" + state.quote.revision +
+    " · " + state.quote.currency + " " + (state.quote.amountMinor / 100).toFixed(2);
+  document.getElementById("conversation-state").textContent = summary.canContinue ?
+    "READY_TO_EXPLAIN_STATUS / 可续讲真实状态" : "WAIT_FOR_RESPONSE_AND_CALLS / 等本轮与工具";
+  document.getElementById("order-state").textContent = summary.orders.length ?
+    "SIMULATED_ORDER_RECEIPT " + summary.orders.map(order => order.id + " quote-v" + order.revision).join(", ") +
+      " · payment not_measured" : "NO_CONFIRMED_ORDER_EVIDENCE / 无已确认订单证据";
+  document.getElementById("uncertain-state").textContent = "Unresolved purchases / 待原生对账：" +
+    (summary.unresolved.join(", ") || "none in this simulation");
+  const rows = Object.values(state.calls).map(call => {
+    const row = document.createElement("tr");
+    [call.id + " / " + call.owner, call.protocol + " / business-v" +
+      (call.businessGrant ? call.businessGrant.revision : "unknown"),
+      call.status + " / " + (call.receipt ? call.receipt.outcome : "no native receipt")].forEach(text => {
+      const cell = document.createElement("td"); cell.textContent = text; row.append(cell);
+    });
+    return row;
+  });
+  document.getElementById("calls").replaceChildren(...rows);
+}
+function apply(event) {
+  const item = document.createElement("li");
+  const feedback = document.getElementById("feedback");
+  try {
+    state = VoiceToolDemo.transition(state, event);
+    item.textContent = "APPLIED " + JSON.stringify(event);
+    feedback.textContent = "应用了本地模拟事件 / Applied local synthetic event";
+    feedback.className = "";
+  } catch (error) {
+    if (!(error instanceof VoiceToolDemo.RuleError)) throw error;
+    item.textContent = "REJECTED " + error.message + " · " + JSON.stringify(event);
+    item.className = "error";
+    feedback.textContent = "REJECTED / 未改变状态：" + error.message;
+    feedback.className = "error";
+  }
+  document.getElementById("trace").append(item);
+  render();
+}
+function next() {
+  const events = examples[Number(scenario.value)].events;
+  if (cursor < events.length) apply(events[cursor++]);
+}
+function reset() {
+  state = VoiceToolDemo.create(); cursor = 0;
+  document.getElementById("trace").replaceChildren();
+  document.getElementById("feedback").textContent = "重置的是模拟，不是撤单。 / Simulation reset, not a cancellation.";
+  document.getElementById("feedback").className = "";
+  render();
+}
+scenario.addEventListener("change", reset);
+document.getElementById("next").addEventListener("click", next);
+document.getElementById("all").addEventListener("click", () => {
+  while (cursor < examples[Number(scenario.value)].events.length) next();
+});
+document.getElementById("reset").addEventListener("click", reset);
+document.getElementById("quote").addEventListener("click", () => apply({type: "quote_changed"}));
+document.getElementById("interrupt").addEventListener("click", () => apply({type: "interrupt"}));
+document.getElementById("theme").addEventListener("click", () => {
+  document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+});
+reset();
+</script>
+</body></html>

@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "心愿单基础价不等于顾客购物车价",
+    "en": "Wishlist base prices are not contextual cart prices"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "保存兴趣不是当前购买批准",
+        "en": "Saved interest is not current purchase approval"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "commercetools 引用补全不自动选顾客价格；Adobe guest 本地 key、server ID 和 UI scope 不同；Agent 从保存计划转购买时需当前规格/库存/cart 核验。",
+          "绑定真实 owner/guest、Store、目标列表、version 和准确规格，文本备注不是商品。"
+        ],
+        "en": [
+          "commercetools expansion lacks contextual price selection; Adobe local keys/server IDs/UI scopes differ; revalidate saved intent against current variants, stock and cart.",
+          "Bind actual owner/guest, Store, list, version and exact variants; text notes are not products."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定真实 owner/guest、Store、目标列表、version 和准确规格，文本备注不是商品。",
+          "合成案例：顾客保存复购清单后再次购买，Agent 不能把基础价当顾客组价，或把 guest 本地列表 key 当跨设备账号列表。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind actual owner/guest, Store, list, version and exact variants; text notes are not products.",
+          "Synthetic case: a shopper reuses a saved plan; base prices are not group prices and a local guest key is not a cross-device account list.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Expand variant 不自动选择顾客价",
+        "en": "Variant expansion lacks customer price selection"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：顾客保存复购清单后再次购买，Agent 不能把基础价当顾客组价，或把 guest 本地列表 key 当跨设备账号列表。",
+          "commercetools 价格补全与上下文选价分开；Adobe UI event scope 不是身份授权。",
+          "转 cart 时读取当前价格/库存/错误，取得允许替代与当前购买确认，支付订单独立核验。"
+        ],
+        "en": [
+          "Synthetic case: a shopper reuses a saved plan; base prices are not group prices and a local guest key is not a cross-device account list.",
+          "Separate commercetools enrichment/price selection; Adobe UI event scope is not authorization.",
+          "Read current cart price/stock/errors, get permitted substitutions and purchase confirmation, then verify payment/order separately."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Guest key 和服务器 list ID 不同",
+        "en": "Guest keys differ from server list IDs"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定真实 owner/guest、Store、目标列表、version 和准确规格，文本备注不是商品。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind actual owner/guest, Store, list, version and exact variants; text notes are not products."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Expanded base price",
+              "就是顾客应付价吗",
+              null,
+              "当前上下文选价/cart"
+            ],
+            [
+              "Guest wishlistId",
+              "等于 server ID 吗",
+              null,
+              "核验本地/登录语义"
+            ],
+            [
+              "Add to cart 成功响应",
+              "已买或已锁库存吗",
+              null,
+              "读 errors/cart 并独立 checkout"
+            ]
+          ],
+          "en": [
+            [
+              "Expanded base price",
+              "Buyer payable amount",
+              null,
+              "Contextual price/cart evaluation"
+            ],
+            [
+              "Guest wishlistId",
+              "Same as server ID",
+              null,
+              "Verify local/account semantics"
+            ],
+            [
+              "Add-to-cart response",
+              "Purchased or reserved",
+              null,
+              "Read errors/cart; separate checkout"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "清单 owner Store 与规格绑定",
+        "en": "Bind list owner Store and exact variant"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议保存计划记录，非统一 API\nprincipal_store: <trusted scope>\nlist_id_version: <actual target>\nvariants_options: <selected>\nnotes: <nonbillable intent>\ncurrent_cart: <fresh price stock>\npurchase_consent: <separate>",
+          "建议处理流\nread intended list and ownership\nreconcile version and guest transition\nenrich actual selected variants\nprice and validate current cart\nconfirm allowed differences\ncheckout -> independent payment/order receipts"
+        ],
+        "en": [
+          "Suggested saved-plan record, not universal API\nprincipal_store: <trusted scope>\nlist_id_version: <actual target>\nvariants_options: <selected>\nnotes: <nonbillable intent>\ncurrent_cart: <fresh price stock>\npurchase_consent: <separate>",
+          "Suggested processing flow\nread intended list and ownership\nreconcile version and guest transition\nenrich actual selected variants\nprice and validate current cart\nconfirm allowed differences\ncheckout -> independent payment/order receipts"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Wishlist-to-cart 仍有库存可售错误",
+        "en": "Wishlist-to-cart still has stock errors"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "转 cart 时读取当前价格/库存/错误，取得允许替代与当前购买确认，支付订单独立核验。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Read current cart price/stock/errors, get permitted substitutions and purchase confirmation, then verify payment/order separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "顾客组价格变化",
+              null,
+              null,
+              null
+            ],
+            [
+              "Guest 登录合并已有列表",
+              null,
+              null,
+              null
+            ],
+            [
+              "商品库存不足或不可售",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Customer-group price changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Guest login with existing list",
+              null,
+              null,
+              null
+            ],
+            [
+              "Insufficient stock or not salable",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "清单活动不是已付款转化",
+        "en": "List activity is not paid conversion"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "模型/清单、产品补全、cart、merge 状态和 checkout 异常分列；无实测转化或统一清单购买价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate model/list work, enrichment, cart, merge state and checkout exceptions; no measured conversion or universal saved-list purchase rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "核验当前 cart 后独立 checkout",
+        "en": "Validate the current cart before checkout"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "准确清单归属/规格、当前上下文报价和库存、明确购买确认与独立回执。",
+        "en": "Correct list/variant ownership, current contextual price/stock, explicit purchase confirmation and separate receipts."
+      },
+      "not_for": {
+        "zh-CN": "Base price 当总价；UI scope 当权限；备注当收费项；Wishlist 剩余条目当未购买账本。",
+        "en": "Base prices as totals; UI scopes as rights; notes as billable items; remaining list entries as unpaid-order ledger."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "commercetools list references and text entries",
+      "url": "https://docs.commercetools.com/learning-implement-carts-and-shopping-lists/implement-shopping-lists/understand-the-shopping-list-api"
+    },
+    {
+      "label": "commercetools owner and contextual price enrichment",
+      "url": "https://docs.commercetools.com/learning-implement-carts-and-shopping-lists/implement-shopping-lists/find-and-manage-existing-shopping-lists"
+    },
+    {
+      "label": "commercetools version and guest transition",
+      "url": "https://docs.commercetools.com/learning-implement-carts-and-shopping-lists/implement-shopping-lists/update-shopping-lists"
+    },
+    {
+      "label": "Adobe drop-in local/server list and UI scope",
+      "url": "https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/wishlist/functions/"
+    },
+    {
+      "label": "Adobe wishlist-to-cart authorization and item errors",
+      "url": "https://developer.adobe.com/commerce/webapi/graphql/schema/wishlist/mutations/add-items-to-cart"
+    },
+    {
+      "label": "Adobe October 27 wishlist configuration",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/shopper-tools/wish-lists/wishlist-configuration"
+    }
+  ]
+}

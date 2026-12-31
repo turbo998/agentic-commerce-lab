@@ -1,0 +1,363 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "发布新规则不重排全部pending付款",
+    "en": "Publishing rules does not reroute every pending payment"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "Definition Instance Release分别核",
+        "en": "Separate definitions instances and release"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Ramp draft/pending/approved-waiting有不同cutover；Oracle重审有状态条件，D365 activation非业务拒绝。",
+          "核支付路由、entity、policy-change approval与实际live状态。"
+        ],
+        "en": [
+          "Ramp cohorts have different cutover; Oracle resubmission is conditional, and D365 activation is not a business rejection.",
+          "Verify route/entity, policy-change approval and actual live state."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "核支付路由、entity、policy-change approval与实际live状态。",
+          "合成案例：加强付款复核并想覆盖backlog；Agent先分类payment实例，核live和真实chain，不把save当全部覆盖或重建付款。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Verify route/entity, policy-change approval and actual live state.",
+          "Synthetic case: finance strengthens release control across backlog; Agent classifies instances and verifies live policy/chains rather than treating save as coverage or recreating payments.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Draft提交时选live release policy",
+        "en": "Drafts pick live policy at submission"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：加强付款复核并想覆盖backlog；Agent先分类payment实例，核live和真实chain，不把save当全部覆盖或重建付款。",
+          "按draft/pending/approved-waiting区分原生cutover，保未覆盖清单。",
+          "逐实例读回，原生重审与财资release独立获准，不伪改字段或重建付款。"
+        ],
+        "en": [
+          "Synthetic case: finance strengthens release control across backlog; Agent classifies instances and verifies live policy/chains rather than treating save as coverage or recreating payments.",
+          "Apply native cutover per draft/pending/approved-waiting cohort and retain gaps.",
+          "Read instances, separately approve native rereview/release and avoid false edits or duplicate payments."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "部分pending更新默认不勾选",
+        "en": "Selective pending updates are opt-in"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "核支付路由、entity、policy-change approval与实际live状态。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Verify route/entity, policy-change approval and actual live state."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Also apply默认未选",
+              "Pending都已更新",
+              null,
+              "核显式选择和eligible实例"
+            ],
+            [
+              "Approved bill awaiting release",
+              "新policy替换chain",
+              null,
+              "保existing chain另审"
+            ],
+            [
+              "Oracle Withdraw",
+              "Invoice/付款已取消",
+              null,
+              "仅workflow与通知范围"
+            ]
+          ],
+          "en": [
+            [
+              "Also apply unchecked",
+              "All pending updated",
+              null,
+              "Verify choice and eligible instances"
+            ],
+            [
+              "Approved bill awaiting release",
+              "New policy replaces chain",
+              null,
+              "Existing chain requires separate review"
+            ],
+            [
+              "Oracle Withdraw",
+              "Invoice/payment canceled",
+              null,
+              "Workflow/notification scope only"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Approved waiting仍保existing chain",
+        "en": "Approved waiting payments retain old chains"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议cutover清单，非统一写API\nentity_payment_route: <bound>\npolicy_change_live_state: <verified>\ninstance_cohort_native_id: <exact>\nopt_in_eligibility_actual_chain: <read>\nuncovered_backlog: <explicit>\nrelease_payment_receipts: <separate>",
+          "建议控制流\ninventory routes and instance cohorts\napprove policy edits through native governance\nverify actual live policy\nread native opt-in and retained chains\nsend uncovered backlog for finance handling\nseparately authorize release and reconcile payment"
+        ],
+        "en": [
+          "Suggested cutover inventory, not universal write API\nentity_payment_route: <bound>\npolicy_change_live_state: <verified>\ninstance_cohort_native_id: <exact>\nopt_in_eligibility_actual_chain: <read>\nuncovered_backlog: <explicit>\nrelease_payment_receipts: <separate>",
+          "Suggested control flow\ninventory routes and instance cohorts\napprove policy edits through native governance\nverify actual live policy\nread native opt-in and retained chains\nsend uncovered backlog for finance handling\nseparately authorize release and reconcile payment"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Policy修改本身可需独立review",
+        "en": "Policy edits can require independent review"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "逐实例读回，原生重审与财资release独立获准，不伪改字段或重建付款。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Read instances, separately approve native rereview/release and avoid false edits or duplicate payments."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Draft/pending/approved-waiting",
+              null,
+              null,
+              null
+            ],
+            [
+              "未选opt-in/policy变更待批",
+              null,
+              null,
+              null
+            ],
+            [
+              "无release steps/Oracle重审不合条件",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Draft/pending/approved-waiting",
+              null,
+              null,
+              null
+            ],
+            [
+              "Unchecked opt-in/pending policy change",
+              null,
+              null,
+              null
+            ],
+            [
+              "No release steps/ineligible resubmission",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Oracle Withdraw不取消真实付款",
+        "en": "Oracle withdrawal is not payment cancellation"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算控制变更、实例清单、chain读回与财务处理；无实测覆盖率或统一金额。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget control changes, instance inventory, chain readback and finance handling; no measured coverage or universal rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "D365无匹配可走default workflow",
+        "en": "D365 nonmatches can use a default workflow"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "Policy变更获批、cohort明晰、实例chain读回、未覆盖另审。",
+        "en": "Approved policy, clear cohorts, instance-chain readback and separate gap handling."
+      },
+      "not_for": {
+        "zh-CN": "Save即live且全覆盖、统一重跑API、重建payment、Force Approve清障、通知当现金。",
+        "en": "Save as live/full coverage, universal replay API, duplicate payment creation, force-approval recovery or notifications as cash."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ramp Plus payment release policy and pending cutover",
+      "url": "https://support.ramp.com/bill-pay-payment-release/"
+    },
+    {
+      "label": "Oracle26D native invoice approval initiation",
+      "url": "https://docs.oracle.com/en/cloud/saas/financials/26d/faipp/how-invoices-are-approved.html"
+    },
+    {
+      "label": "Oracle26D withdrawal hold and resubmit eligibility",
+      "url": "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/considerations-for-approval-actions.html"
+    },
+    {
+      "label": "D365 workflow activation and default semantics",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/organization-administration/configure-workflow-properties"
+    }
+  ]
+}

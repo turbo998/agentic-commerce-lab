@@ -1,0 +1,144 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-IxZEzyVNNsyCcEeCzDxJVpNotIQt9XNDdfx59H3sKBk='"><title>New assignment defaults do not repair old travel expenses</title><style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cp-bg);color:var(--cp-text);
+font:18px/1.6 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1120px;padding:32px;margin:auto}header,section,aside{padding:24px;
+margin:24px 0;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:16px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.2}h2{font-size:25px}
+a{color:var(--cp-link)}code{font-family:Consolas,"Courier New",monospace}
+.eyebrow,.muted{color:var(--cp-text-muted)}.grid{display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+label{display:block;padding:12px;border:1px solid var(--cp-border);border-radius:10px;margin:12px 0}
+input[type=number]{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--cp-border-strong);
+background:var(--cp-surface-soft);color:var(--cp-text);font:inherit}
+input[type=checkbox]{margin-right:12px;accent-color:var(--cp-accent)}
+button{font:inherit;background:var(--cp-accent-soft);color:var(--cp-text);
+border:1px solid var(--cp-border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;margin:4px}
+button:hover{background:var(--cp-highlight)}a:focus-visible,button:focus-visible,input:focus-visible{
+outline:3px solid var(--cp-accent);outline-offset:3px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:12px;
+border-bottom:1px solid var(--cp-border);overflow-wrap:anywhere}
+.result{background:var(--cp-surface-soft);padding:16px;border-radius:10px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:56px;height:56px}
+.diagram{width:100%;height:auto}footer{color:var(--cp-text-muted);padding:16px}
+@media(max-width:600px){main{padding:12px}header,section,aside{padding:18px}table{font-size:15px}}
+</style></head><body><main><header><div class='eyebrow'>2026-12-31 · SYNTHETIC · not_measured</div><h1>New assignment defaults do not repair old travel expenses</h1><p>Synthetic controls import/reassign/delete/submit no expense and change no booking or payment.</p><a href='study.html'>中文 / English</a> · <a href='../../../docs/business-travel-agent-expense-import-assignment-selection-faq.en.md'>FAQ</a> · <a href='index.en.html'>7-Card study</a></header><noscript><p class='result'>Interactive simulation needs the packaged script. Read the FAQ; no evidence or costs are assumed.</p></noscript><section><h2>合成证据 / Synthetic evidence</h2><p class='muted'>Verify expense owner, traveler, payer and processor authority separately; distinguish new defaults, backlog repair, booking and payment approval.</p><button type='button' data-preset='0'>Mapping only</button><button type='button' data-preset='1'>Owner known, visibility unknown</button><button type='button' data-preset='2'>Exception awaiting approval</button><div class='grid'><div><label for='evidence-mapping'><input type='checkbox' data-evidence id='evidence-mapping'>Actual import mapping</label><label for='evidence-ownership'><input type='checkbox' data-evidence id='evidence-ownership'>Owner and payment type</label><label for='evidence-visibility'><input type='checkbox' data-evidence id='evidence-visibility'>Visibility and cutover</label><label for='evidence-repair'><input type='checkbox' data-evidence id='evidence-repair'>Approved record repair</label><label for='evidence-readback'><input type='checkbox' data-evidence id='evidence-readback'>Expense-state readback</label></div><div><table><thead><tr><th scope='col'>Stage</th><th scope='col'>Evidence supplied</th></tr></thead><tbody id='evidence-output'></tbody></table></div></div></section><section><h2>合成预算 / Synthetic budget</h2><p>No default prices. Missing inputs remain not_measured; this is not an official quote.</p><div class='grid'><label for='cost-volume'>Synthetic import cases <small>(count)</small><input data-cost type='number' min='0' step='1' id='cost-volume'></label><label for='cost-primary'>Mapping per case <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-primary'></label><label for='cost-operations'>Repair/review per case <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-operations'></label></div><output class='result' id='cost-output' aria-live='polite'>not_measured</output></section><section><h2>Architecture</h2><img class='diagram' src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIHZpZXdCb3g9JzAgMCAyNTYwIDE0NDAnIHJvbGU9J2ltZycgYXJpYS1sYWJlbGxlZGJ5PSd0aXRsZSBkZXNjJyB4bWw6bGFuZz0nZW4nPjx0aXRsZSBpZD0ndGl0bGUnPk5ldyBhc3NpZ25tZW50IGRlZmF1bHRzIGRvIG5vdCByZXBhaXIgb2xkIHRyYXZlbCBleHBlbnNlczwvdGl0bGU+PGRlc2MgaWQ9J2Rlc2MnPkFyY2hpdGVjdHVyYWwgc3R1ZHk7IGRlY2xhcmVkIGJ1c2luZXNzIHN0YWdlcyByZXRhaW4gc2VwYXJhdGUgZXZpZGVuY2UuIE5vIG1lYXN1cmVkIG1ldHJpY3MuPC9kZXNjPjxkZWZzPjxtYXJrZXIgaWQ9J2Fycm93JyBtYXJrZXJXaWR0aD0nOCcgbWFya2VySGVpZ2h0PSc4JyByZWZYPSc3JyByZWZZPSc0JyBvcmllbnQ9J2F1dG8nPjxwYXRoIGQ9J00wLDAgTDgsNCBMMCw4JyBmaWxsPScjNjQ3NDhCJy8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIGZpbGw9JyNGRkZGRkYnLz48ZyBmb250LWZhbWlseT0nU2Vnb2UgVUksQXB0b3MsQ2FsaWJyaSxzYW5zLXNlcmlmJz48dGV4dCB4PScxMjAnIHk9JzExNScgZm9udC1zaXplPScyNicgZmlsbD0nIzQ3NTU2OSc+U1lOVEhFVElDIEFSQ0hJVEVDVFVSRSDCtyBub3RfbWVhc3VyZWQ8L3RleHQ+PHRleHQgeD0nMTIwJyB5PScyMTUnIGZvbnQtc2l6ZT0nNDYnIGZpbGw9JyMwRjE3MkEnPk5ldyBhc3NpZ25tZW50IGRlZmF1bHRzIGRvIG5vdCByZXBhaXIgb2xkIHRyYXZlbCBleHBlbnNlczwvdGV4dD48cmVjdCB4PScxMjAnIHk9JzMwMCcgd2lkdGg9JzIzMDAnIGhlaWdodD0nMTMwJyByeD0nMjAnIGZpbGw9JyMwRjE3MkEnLz48dGV4dCB4PScxNTAnIHk9JzM2MCcgZm9udC1zaXplPSczMCcgZmlsbD0nI0ZGRkZGRic+Q29udHJvbCBwbGFuZTogaWRlbnRpdHksIHNjb3BlLCBmZWVzLCBhcHByb3ZhbCBhbmQgcmVjb3Zlcnk8L3RleHQ+PHRleHQgeD0nMTUwJyB5PSc0MDUnIGZvbnQtc2l6ZT0nMjQnIGZpbGw9JyNDQkQ1RTEnPk1vZGVsIHByb3Bvc2VzOyBkZXRlcm1pbmlzdGljIHNlcnZpY2VzIHZlcmlmeS48L3RleHQ+PHJlY3QgeD0nMTIwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzE0NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz4xLiBBY3R1YWwgaW1wb3J0IG1hcHBpbmc8L3RleHQ+PHRleHQgeD0nMTQ0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J001NDAsNjMwIEg1ODAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzU4MCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PSc2MDQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+Mi4gT3duZXIgYW5kIHBheW1lbnQgdHlwZTwvdGV4dD48dGV4dCB4PSc2MDQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHBhdGggZD0nTTEwMDAsNjMwIEgxMDQwJyBmaWxsPSdub25lJyBzdHJva2U9JyM2NDc0OEInIHN0cm9rZS13aWR0aD0nNCcgbWFya2VyLWVuZD0ndXJsKCNhcnJvdyknLz48cmVjdCB4PScxMDQwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzEwNjQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+My4gVmlzaWJpbGl0eSBhbmQgY3V0b3ZlcjwvdGV4dD48dGV4dCB4PScxMDY0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J00xNDYwLDYzMCBIMTUwMCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjNjQ3NDhCJyBzdHJva2Utd2lkdGg9JzQnIG1hcmtlci1lbmQ9J3VybCgjYXJyb3cpJy8+PHJlY3QgeD0nMTUwMCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PScxNTI0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjQuIEFwcHJvdmVkIHJlY29yZCByZXBhaXI8L3RleHQ+PHRleHQgeD0nMTUyNCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNMTkyMCw2MzAgSDE5NjAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzE5NjAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTk4NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz41LiBFeHBlbnNlLXN0YXRlIHJlYWRiYWNrPC90ZXh0Pjx0ZXh0IHg9JzE5ODQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHJlY3QgeD0nMTIwJyB5PSc4NDAnIHdpZHRoPScyMzAwJyBoZWlnaHQ9JzEyMCcgcng9JzIwJyBmaWxsPScjRUVGMkY2Jy8+PHRleHQgeD0nMTUwJyB5PSc5MTAnIGZvbnQtc2l6ZT0nMjgnIGZpbGw9JyMwRjE3MkEnPkRhdGEgcGxhbmU6IGluZGVwZW5kZW50IHJlc291cmNlcywgZXZlbnRzLCBvcmlnaW5hbC1vcmRlciBsaW5rcyBhbmQgcmVjb25jaWxpYXRpb248L3RleHQ+PHRleHQgeD0nMTIwJyB5PScxMDk1JyBmb250LXNpemU9JzI4JyBmaWxsPScjMEYxNzJBJz5Qcm9kdWN0IGxhYmVscyBvbmx5OyBubyB1bnZlcmlmaWVkIHZlbmRvciBpY29ucy48L3RleHQ+PHRleHQgeD0nMTIwJyB5PScxMjgwJyBmb250LXNpemU9JzI0JyBmaWxsPScjNDc1NTY5Jz5Tb3VyY2UtbGlua2VkIEZBUSBhbmQgbWVyY2hhbnQgcG9saWNpZXMgcmVtYWluIGF1dGhvcml0YXRpdmU7IG5vIHBheW1lbnQgb3IgcHJvZHVjdGlvbiBBUEkgZXhlY3V0ZWQuPC90ZXh0PjwvZz48L3N2Zz4K' alt='New assignment defaults do not repair old travel expenses'><a href='architecture.en.svg'>2560 × 1440 SVG</a></section><aside><h2>Official evidence</h2><ul><li><a href='https://support.perk.com/api/v2/help_center/en-us/articles/22004055638172.json'>Perk official public article travel booking expense body</a></li><li><a href='https://support.perk.com/api/v2/help_center/en-us/articles/22004060444444.json'>Perk official public processor role and booking separation</a></li><li><a href='https://support.ramp.com/setting-up-expense-review-policies-for-transactions-and-reimbursements/'>Ramp expense policy routing cutover and duties</a></li></ul></aside><footer><p>Text product labels only; no unverified vendor icons or endorsement.</p><p>AI-assisted architectural synthesis. No vendor API, payment or measured model evaluation executed.</p></footer></main><script>(() => {
+  const param = new URLSearchParams(window.location.search).get("scoutTheme");
+  const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+const study={"stages": [{"key": "mapping", "label": {"zh-CN": "真实导入粒度", "en": "Actual import mapping"}}, {"key": "ownership", "label": {"zh-CN": "Owner与付款类型", "en": "Owner and payment type"}}, {"key": "visibility", "label": {"zh-CN": "可见性与cutover", "en": "Visibility and cutover"}}, {"key": "repair", "label": {"zh-CN": "已准逐记录修复", "en": "Approved record repair"}}, {"key": "readback", "label": {"zh-CN": "原生expense读回", "en": "Expense-state readback"}}], "presets": [{"label": {"zh-CN": "仅知导入映射", "en": "Mapping only"}, "evidence": ["mapping"]}, {"label": {"zh-CN": "Owner已核可见性未知", "en": "Owner known, visibility unknown"}, "evidence": ["mapping", "ownership"]}, {"label": {"zh-CN": "识别异常待批准", "en": "Exception awaiting approval"}, "evidence": ["mapping", "ownership", "visibility"]}], "cost_fields": [{"key": "volume", "label": {"zh-CN": "合成导入case数", "en": "Synthetic import cases"}, "unit": "count"}, {"key": "primary", "label": {"zh-CN": "每case映射预算", "en": "Mapping per case"}, "unit": "USD/item"}, {"key": "operations", "label": {"zh-CN": "每case修复复核预算", "en": "Repair/review per case"}, "unit": "USD/item"}], "cost_formula": "volume * (primary + operations)", "finding": {"zh-CN": "合成控件不导入/改派/删除/提交费用，不改booking或付款。", "en": "Synthetic controls import/reassign/delete/submit no expense and change no booking or payment."}, "boundary": {"zh-CN": "Expense owner、traveler、payer与processor权限分别核实；新默认、历史修复、booking和付款各走原生批准。", "en": "Verify expense owner, traveler, payer and processor authority separately; distinguish new defaults, backlog repair, booking and payment approval."}};const language="en";
+
+const localized = value => value[language];
+const checked = key => document.getElementById('evidence-' + key).checked;
+const output = document.getElementById('evidence-output');
+function refreshEvidence() {
+  output.replaceChildren();
+  for (const stage of study.stages) {
+    const row = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row'; name.textContent = localized(stage.label);
+    const value = document.createElement('td');
+    value.textContent = checked(stage.key)
+      ? (language === 'en' ? 'Synthetic evidence supplied' : '已给定合成证据')
+      : 'not_measured';
+    row.append(name, value); output.append(row);
+  }
+}
+for (const input of document.querySelectorAll('[data-evidence]')) {
+  input.addEventListener('change', refreshEvidence);
+}
+for (const button of document.querySelectorAll('[data-preset]')) {
+  button.addEventListener('click', () => {
+    const preset = study.presets[Number(button.dataset.preset)];
+    for (const stage of study.stages) {
+      document.getElementById('evidence-' + stage.key).checked = preset.evidence.includes(stage.key);
+    }
+    refreshEvidence();
+  });
+}
+const costOutput = document.getElementById('cost-output');
+function refreshCost() {
+  const values = {};
+  for (const field of study.cost_fields) {
+    const raw = document.getElementById('cost-' + field.key).value.trim();
+    if (raw === '') { costOutput.textContent = 'not_measured'; return; }
+    const value = Number(raw);
+    const [whole, fraction = ''] = raw.split('.');
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    const validCount = /^(0|[1-9][0-9]*)$/.test(raw) && Number.isSafeInteger(value);
+    const validMoney = /^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(raw)
+      && Number.isSafeInteger(cents);
+    if (!Number.isFinite(value) || value < 0 ||
+        (field.unit === 'count' ? !validCount : !validMoney)) {
+      costOutput.textContent = language === 'en' ? 'Invalid synthetic input' : '合成输入无效';
+      return;
+    }
+    values[field.key] = field.unit === 'count' ? value : cents;
+  }
+  let totalCents;
+  if (study.cost_formula === 'volume * (carrier + operations)') {
+    totalCents = values.volume * (values.carrier + values.operations);
+  } else if (study.cost_formula === 'volume * (primary + operations)') {
+    totalCents = values.volume * (values.primary + values.operations);
+  } else { throw new Error('Unsupported reviewed cost formula'); }
+  if (!Number.isSafeInteger(totalCents)) {
+    costOutput.textContent = language === 'en' ? 'Input exceeds numeric range' : '输入超出数值范围';
+    return;
+  }
+  costOutput.textContent = 'SYNTHETIC · USD ' + (totalCents / 100).toFixed(2) + ' · not an invoice';
+}
+for (const input of document.querySelectorAll('[data-cost]')) {
+  input.addEventListener('input', refreshCost);
+}
+refreshEvidence();refreshCost();
+</script></body></html>

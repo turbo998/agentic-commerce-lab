@@ -1,0 +1,22 @@
+{
+  "verified_date_bjt": "2027-01-01",
+  "price_provenance": "official_list_price",
+  "source": "https://cloud.google.com/vision/product-search/pricing",
+  "product": "Google Vision API Product Search",
+  "currency": "USD",
+  "usage_period": "monthly",
+  "prediction_unit": "per_1000_images",
+  "shown_prediction_bands": [
+    {"from_images": 0, "through_images": 1000, "usd_per_1000_images": "0", "source_label": "free"},
+    {"from_images": 1001, "through_images": 5000000, "usd_per_1000_images": "4.50"},
+    {"from_images": 5000001, "through_images": 20000000, "usd_per_1000_images": "1.80"}
+  ],
+  "scope": "Quoted online prediction bands, not an actual or all-in bill. Do not equate HTTP batches, input images and returned candidates. No extrapolation beyond the displayed bands or negotiated terms.",
+  "storage_monthly_usd_per_1000_images": null,
+  "storage_status": "not_verified_for_monthly_normalization",
+  "storage_evidence_gap": "The fetched official table mixes hour, month and consumption-model presentation. No flat image-month rate or savings-plan entitlement is inferred.",
+  "other_cloud_resource_costs": "not_measured",
+  "azure_numeric_rates": "not_verified",
+  "aws_numeric_rates": "not_verified",
+  "actual_usage_and_bill": "not_measured"
+}

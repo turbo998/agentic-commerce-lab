@@ -1,0 +1,375 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "总部收票不授权子公司Checkout用卡",
+    "en": "Parent invoicing does not authorize child Checkout card use"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "客户 收票 付款 商户实体分别核",
+        "en": "Separate customer invoice payer and merchant entity"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Chargebee三类owner与Checkout/fallback，Zuora owner-transfer surface；旧票、Xero与revenue不自动一致。",
+          "核客户/商户实体、三类owner与明确access授权。"
+        ],
+        "en": [
+          "Separate Chargebee owners/Checkout/fallback and Zuora transfer surfaces; old invoices, Xero and revenue do not automatically align.",
+          "Verify customer/merchant entity, three owners and explicit access authority."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "核客户/商户实体、三类owner与明确access授权。",
+          "合成案例：子公司保留服务，总部付款；核原生owners、Checkout override及Xero同步，不误迁商户实体或重复扣款。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Verify customer/merchant entity, three owners and explicit access authority.",
+          "Synthetic case: subsidiary keeps service, headquarters pays; verify native owners, Checkout overrides and Xero sync without merchant migration or duplicate collection.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Child Checkout不能直接用parent卡",
+        "en": "Child Checkout cannot simply use a parent card"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：子公司保留服务，总部付款；核原生owners、Checkout override及Xero同步，不误迁商户实体或重复扣款。",
+          "选实际hierarchy或Zuora surface，批准付款路径；不擅扣child备用卡。",
+          "核关系、未来票和payment，再核旧票/revenue/Xero的独立投影。"
+        ],
+        "en": [
+          "Synthetic case: subsidiary keeps service, headquarters pays; verify native owners, Checkout overrides and Xero sync without merchant migration or duplicate collection.",
+          "Choose the actual hierarchy or Zuora surface; approve payer paths without child-card fallback.",
+          "Verify relationship, future invoice and payment, then separate old-invoice/revenue/Xero projections."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Parent付款失败不回退child卡",
+        "en": "Parent payment failure does not charge the child"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "核客户/商户实体、三类owner与明确access授权。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Verify customer/merchant entity, three owners and explicit access authority."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Ancestor收票另一方付款",
+              "任意组合可行",
+              null,
+              "核原生owner约束"
+            ],
+            [
+              "Parent付款失败child有卡",
+              "自动扣child",
+              null,
+              "只parent/backup或失败"
+            ],
+            [
+              "Xero Payment Due",
+              "客户仍欠款",
+              null,
+              "查child票parent付款sync限制"
+            ]
+          ],
+          "en": [
+            [
+              "Ancestor invoice, another payer",
+              "Any combination works",
+              null,
+              "Check native owner constraints"
+            ],
+            [
+              "Parent fails, child has card",
+              "Charge child",
+              null,
+              "Parent/backup or failure"
+            ],
+            [
+              "Xero Payment Due",
+              "Customer still owes",
+              null,
+              "Inspect child-invoice parent-payer sync"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Invoice ancestor决定payment owner",
+        "en": "Ancestor invoicing constrains the payment owner"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议变更记录，非统一API\nmerchant_entity_customer: <bound>\nsubscription_invoice_payment_owners: <exact>\nportal_access: <approved>\nactual_checkout_collection_surface: <verified>\nrelationship_invoice_payment: <separate>\naccounting_projection: <reconciled>",
+          "建议控制流\nclarify buyer hierarchy versus merchant move\ncheck native owner combinations and surface\nobtain merchant and payment-path approval\napply supported guarded relationship change\nverify invoice and real payment\nreconcile old invoices and accounting"
+        ],
+        "en": [
+          "Suggested change record, not universal API\nmerchant_entity_customer: <bound>\nsubscription_invoice_payment_owners: <exact>\nportal_access: <approved>\nactual_checkout_collection_surface: <verified>\nrelationship_invoice_payment: <separate>\naccounting_projection: <reconciled>",
+          "Suggested control flow\nclarify buyer hierarchy versus merchant move\ncheck native owner combinations and surface\nobtain merchant and payment-path approval\napply supported guarded relationship change\nverify invoice and real payment\nreconcile old invoices and accounting"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "改关系不重写既有pending票",
+        "en": "Relationship edits preserve old invoice details"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "核关系、未来票和payment，再核旧票/revenue/Xero的独立投影。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Verify relationship, future invoice and payment, then separate old-invoice/revenue/Xero projections."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "跨商户实体/不支持owner组合",
+              null,
+              null,
+              null
+            ],
+            [
+              "Checkout override/parent失败",
+              null,
+              null,
+              null
+            ],
+            [
+              "旧票地址/Xero/Revenue未变",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Cross-entity or unsupported owners",
+              null,
+              null,
+              null
+            ],
+            [
+              "Checkout override or parent failure",
+              null,
+              null,
+              null
+            ],
+            [
+              "Old address/Xero/revenue unchanged",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Xero Payment Due可能是原生限制",
+        "en": "Xero Payment Due can reflect a native sync limit"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算关系核验、变更、账单和会计对账；无实测少催扣收益或统一美元单价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget relationship checks, changes, billing and accounting reconciliation; no measured collection savings or universal USD rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "Owner receipt不是付款与会计完成",
+        "en": "Owner receipts are not payment or accounting completion"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "原生owner组合、surface边界、单独付款批准、会计投影对账。",
+        "en": "Native owners, surface boundaries, separate payment approval and accounting reconciliation."
+      },
+      "not_for": {
+        "zh-CN": "总部收票等于用卡授权、失败扣child、自动改旧票、Xero欠款重复催扣、误用MBE迁移。",
+        "en": "Invoice owner as card authority, child fallback, rewritten old bills, duplicate Xero collection or accidental MBE migration."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Chargebee hierarchy current Checkout and invoice constraints",
+      "url": "https://www.chargebee.com/docs/billing/2.0/customers/account-hierarchy"
+    },
+    {
+      "label": "Chargebee APIv2 linking owners and entity scope",
+      "url": "https://apidocs.chargebee.com/docs/api/customers/link-a-customer"
+    },
+    {
+      "label": "Zuora Subscribe and Amend owner transfer",
+      "url": "https://docs.zuora.com/en/zuora-billing/subscriptions-and-orders/subscribe-and-amend/amend-subscriptions/change-owners-of-subscriptions"
+    },
+    {
+      "label": "Zuora Orders ownership tutorial",
+      "url": "https://docs.zuora.com/en/zuora-billing/subscriptions-and-orders/orders/order-actions-tutorials/owners-of-subscriptions-changes"
+    },
+    {
+      "label": "Zuora Orders parent-account prerequisites",
+      "url": "https://docs.zuora.com/en/zuora-billing/subscriptions-and-orders/orders/order-actions-tutorials/owners-of-subscriptions-changes/create-consolidated-invoices-for-parent-accounts/prerequisites-for-creating-a-consolidated-invoice"
+    },
+    {
+      "label": "Chargebee MBE transfer is a different workflow",
+      "url": "https://www.chargebee.com/docs/billing/2.0/multi-business-entity/mbe-customer-transfer-faq"
+    },
+    {
+      "label": "Chargebee Xero actual hierarchy sync matrix",
+      "url": "https://www.chargebee.com/docs/billing/2.0/integrations/xero-mapping#account-hierarchy-and-xero-sync"
+    }
+  ]
+}

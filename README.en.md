@@ -1,5 +1,7 @@
 # Enterprise Agentic Commerce Lab — Reference Architecture & AI Solution Architect Playbooks
 
+**2026-12-31 commercial agents: 65 distinct business questions (42 main / 24 peer studies; 1 shared scenario counted once)** · [FAQ](docs/research/2026-12-31-commercial-agent-selection-index.en.md) · [H5/SVG](reports/2026-12-31-commerce-selection/index.en.html) · [Peer FAQ](docs/research/2026-12-31-commerce-peer-index.en.md)
+
 🌐 **Language / 语言切换**: **[中文主页 (`README.md`)](README.md)** | **English (Current)** | **[📚 Full SA Decision Guide Catalog (Core + Nightly Research)](docs/index.en.md)** | **[🚀 Interactive SA Workbench (`live-demo.en.html`)](live-demo.en.html)** | **[📊 7-Card Benchmark Deck (`benchmark-cards.en.html`)](benchmark-cards.en.html)**
 
 > **An Enterprise Engineering & Architecture Reference Hub for AI Solution Architects**

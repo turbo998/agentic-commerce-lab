@@ -1,0 +1,383 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "续约事件主体不是实际工具运行身份",
+    "en": "Renewal event subjects are not execution principals"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "事件里的姓名不是执行身份",
+        "en": "A name in an event is not execution identity"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "同一续约工作流在 Copilot 两种 harness、Foundry toolbox、Agentforce 有不同运行身份；收事件、工具批准和商业计费权分层。",
+          "区分事件主体、trigger connection、工具主体、有权审批人与 billing customer。"
+        ],
+        "en": [
+          "A renewal workflow has different principals across Copilot harnesses, Foundry toolbox and Agentforce; separate events, tool approval and billing authority.",
+          "Separate event subject, trigger connection, tool principal, approver and billing customer."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "区分事件主体、trigger connection、工具主体、有权审批人与 billing customer。",
+          "合成案例：合同到期事件驱动 Agent 读取 CRM、建议续约并请求账户负责人批准，但触发连接未必以该负责人身份运行。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Separate event subject, trigger connection, tool principal, approver and billing customer.",
+          "Synthetic case: an expiry event drives CRM renewal preparation, but the trigger connection may not represent the named account owner.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "两种 Copilot harness 不能混用身份结论",
+        "en": "Copilot harnesses have different principal models"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：合同到期事件驱动 Agent 读取 CRM、建议续约并请求账户负责人批准，但触发连接未必以该负责人身份运行。",
+          "核验 harness、共享 preview、Foundry 下游认证及 Agentforce Agent/token-user 模式，不从邮箱推导权限。",
+          "原事件幂等，具体报价获批后独立计费；分别读取已应用订阅、发票、支付回执。"
+        ],
+        "en": [
+          "Synthetic case: an expiry event drives CRM renewal preparation, but the trigger connection may not represent the named account owner.",
+          "Verify harness/sharing preview, Foundry downstream auth and Agentforce user mode; email is not authority.",
+          "Deduplicate events, approve exact quotes and execute separate billing; read applied subscription/invoice/payment evidence."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Agent 与下游用户是两层认证",
+        "en": "Agent and downstream user are separate boundaries"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "区分事件主体、trigger connection、工具主体、有权审批人与 billing customer。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Separate event subject, trigger connection, tool principal, approver and billing customer."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "事件指定销售员",
+              "按该人权限运行吗",
+              null,
+              "核验真实连接主体"
+            ],
+            [
+              "工具 always approval",
+              "服务器自动阻断吗",
+              null,
+              "运行时逐次执行"
+            ],
+            [
+              "Event publish 成功",
+              "续约完成吗",
+              null,
+              "核验下游商业回执"
+            ]
+          ],
+          "en": [
+            [
+              "Event names salesperson",
+              "Runs with their rights",
+              null,
+              "Verify connection principal"
+            ],
+            [
+              "Always approval metadata",
+              "Server blocks by itself",
+              null,
+              "Runtime enforces each call"
+            ],
+            [
+              "Event publish succeeds",
+              "Renewal complete",
+              null,
+              "Verify downstream receipts"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "工具确认元数据需运行时执行",
+        "en": "Runtime must enforce tool approval metadata"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议续约操作记录，非统一 API\nevent: <original identity>\ntenant_account: <verified scope>\nprincipal: <actual tool actor>\ncontract_quote: <current terms>\napprover: <authorized person>\nbilling_result: <separate receipt>",
+          "建议控制流\nreceive and deduplicate event\nresolve actual harness and principal\nread scoped contract and quote\napprove exact renewal terms\nexecute bounded billing operation\nreconcile applied change invoice and payment"
+        ],
+        "en": [
+          "Suggested renewal record, not universal API\nevent: <original identity>\ntenant_account: <verified scope>\nprincipal: <actual tool actor>\ncontract_quote: <current terms>\napprover: <authorized person>\nbilling_result: <separate receipt>",
+          "Suggested control flow\nreceive and deduplicate event\nresolve actual harness and principal\nread scoped contract and quote\napprove exact renewal terms\nexecute bounded billing operation\nreconcile applied change invoice and payment"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "重复事件不能重复续约或扣款",
+        "en": "Replayed events must not duplicate renewals"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "原事件幂等，具体报价获批后独立计费；分别读取已应用订阅、发票、支付回执。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Deduplicate events, approve exact quotes and execute separate billing; read applied subscription/invoice/payment evidence."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Maker 与事件员工不同",
+              null,
+              null,
+              null
+            ],
+            [
+              "共享用户缺少连接",
+              null,
+              null,
+              null
+            ],
+            [
+              "同一事件重放",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Maker differs from event employee",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recipient missing a connection",
+              null,
+              null,
+              null
+            ],
+            [
+              "Replay original event",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "运行和连接支持也计入 TCO",
+        "en": "Runtime and connection support belong in TCO"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "按触发 payload/运行、模型工具、连接身份支持、审批、计费对账核算；没有统一每续约核验价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Account for trigger payloads/runs, model/tools, connection identity support, approvals and billing reconciliation; no uniform verified renewal rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "有权条款批准后才走独立计费",
+        "en": "Approved terms precede separate billing"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "已核验实际主体、账户范围、当前报价批准和独立计费回执。",
+        "en": "Verified actual principal, account scope, current quote approval and separate billing receipts."
+      },
+      "not_for": {
+        "zh-CN": "消息邮箱当委托；harness 文档混用；工具 metadata 当商业批准；事件成功当收款成功。",
+        "en": "Email as delegation; mixed harness assumptions; tool metadata as business approval; event success as paid renewal."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Copilot standard trigger maker identity",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event"
+    },
+    {
+      "label": "Microsoft Copilot harness trigger context",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger"
+    },
+    {
+      "label": "Copilot autonomous sharing preview",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-share-agent"
+    },
+    {
+      "label": "Foundry toolbox downstream authentication",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/tool-authentication"
+    },
+    {
+      "label": "Foundry hosted context and runtime approval",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/use-toolbox-hosted-agent"
+    },
+    {
+      "label": "Agentforce session user selection",
+      "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/agent-api-examples.html"
+    },
+    {
+      "label": "Agentforce API eligibility and Run As",
+      "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/agent-api-get-started.html"
+    },
+    {
+      "label": "Copilot standard autonomous actions",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about"
+    },
+    {
+      "label": "Agentforce events and replay",
+      "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/platform-events.html"
+    }
+  ]
+}

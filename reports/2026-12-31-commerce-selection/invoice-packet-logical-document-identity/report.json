@@ -1,0 +1,375 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "处理一份PDF不等于收齐完整应付票",
+    "en": "One processed PDF is not complete payable coverage"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "一份PDF完成不等于全包发票完整",
+        "en": "Processed PDFs do not prove complete invoice coverage"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Azure grouping默认none，composed流程有首instance边界；Textract ExpenseIndex/async分页不是invoice身份；Google预测边界非物理拆分。",
+          "固定company/source/model/tier，明确logical grouping并核实际分析页，不把none/perPage/auto混用。"
+        ],
+        "en": [
+          "Azure grouping defaults to none; Textract indexes/async pages are not invoice identity; Google predicts boundaries rather than physically splitting files.",
+          "Bind company/source/model/tier, choose grouping and verify actual pages; none/perPage/auto are not equivalent."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "固定company/source/model/tier，明确logical grouping并核实际分析页，不把none/perPage/auto混用。",
+          "合成案例：扫描包有多张invoice、PO和supporting页，Agent不能按file/page/result各造一张应付，也不能漏掉后续票。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind company/source/model/tier, choose grouping and verify actual pages; none/perPage/auto are not equivalent.",
+          "Synthetic case: invoices, PO and supporting pages share a packet; do not create payables per file/page/result or miss later invoices.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Azure v4 classifier 默认不拆分",
+        "en": "Azure v4 classifiers do not split by default"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：扫描包有多张invoice、PO和supporting页，Agent不能按file/page/result各造一张应付，也不能漏掉后续票。",
+          "保Textract expense/summary/line关联、取全async结果；Google边界review后才物理拆分，不抄codelab百分比。",
+          "Packet→logicaldoc→原页→field证据映射后核真实supplier/entity/invoice身份，AP/付款独立。"
+        ],
+        "en": [
+          "Synthetic case: invoices, PO and supporting pages share a packet; do not create payables per file/page/result or miss later invoices.",
+          "Preserve expense/summary/line associations and all async results; review Google boundaries before splitting, without copying example scores.",
+          "Map packet/logical doc/original pages/fields, then verify actual supplier/entity/invoice identity with separate AP/payment authority."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "PerPage 不等于一页一张业务发票",
+        "en": "PerPage does not mean one payable per page"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "固定company/source/model/tier，明确logical grouping并核实际分析页，不把none/perPage/auto混用。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind company/source/model/tier, choose grouping and verify actual pages; none/perPage/auto are not equivalent."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "整包classifier none",
+              "多票均处理了吗",
+              null,
+              "核grouping和原页coverage"
+            ],
+            [
+              "ExpenseIndex/结果一页",
+              "就是全票业务ID吗",
+              null,
+              "保关联/分页，另核invoiceidentity"
+            ],
+            [
+              "Google boundary预测",
+              "独立PDF已产出吗",
+              null,
+              "Review后支持的physicalsplit"
+            ]
+          ],
+          "en": [
+            [
+              "Packet classifier none",
+              "All invoices handled",
+              null,
+              "Verify grouping/source-page coverage"
+            ],
+            [
+              "ExpenseIndex/one result page",
+              "Full business invoice identity",
+              null,
+              "Keep associations/pagination, verify ID"
+            ],
+            [
+              "Google boundary prediction",
+              "Separate PDFs produced",
+              null,
+              "Reviewed physical split workflow"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "ExpenseIndex 不是供应商invoiceID",
+        "en": "ExpenseIndex is not the supplier invoice ID"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议packet证据，非统一API\ncompany_source_packet: <bound>\noriginal_analyzed_pages: <read>\nlogical_docs_page_anchors: <reviewed>\njob_status_all_results: <complete or unknown>\nfields_supplier_invoice_identity: <verified>\nAP_approval_payment: <separate>",
+          "建议处理流\nread packet access and original scope\nclassify/group with actual model contract\nretrieve complete results and review boundaries\nextract each approved logical document\npreserve original page and field provenance\nvalidate native AP identity before posting/payment"
+        ],
+        "en": [
+          "Suggested packet evidence, not universal API\ncompany_source_packet: <bound>\noriginal_analyzed_pages: <read>\nlogical_docs_page_anchors: <reviewed>\njob_status_all_results: <complete or unknown>\nfields_supplier_invoice_identity: <verified>\nAP_approval_payment: <separate>",
+          "Suggested processing flow\nread packet access and original scope\nclassify/group with actual model contract\nretrieve complete results and review boundaries\nextract each approved logical document\npreserve original page and field provenance\nvalidate native AP identity before posting/payment"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Google splitter 预测不产生独立文件",
+        "en": "Google splitter predicts rather than splits files"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "Packet→logicaldoc→原页→field证据映射后核真实supplier/entity/invoice身份，AP/付款独立。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Map packet/logical doc/original pages/fields, then verify actual supplier/entity/invoice identity with separate AP/payment authority."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "多页invoice被perPage碎裂",
+              null,
+              null,
+              null
+            ],
+            [
+              "F0截页/asyncpartial或NextToken",
+              null,
+              null,
+              null
+            ],
+            [
+              "PO/creditnote误作正invoice",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Multi-page invoice fragmented per page",
+              null,
+              null,
+              null
+            ],
+            [
+              "Free-tier truncation/partial job/NextToken",
+              null,
+              null,
+              null
+            ],
+            [
+              "PO/credit note mistaken for positive invoice",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "F0前两页与async分页都要核范围",
+        "en": "Verify free-tier scope and async pagination"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Intake/classification、逐logicaldoc extraction、review/split、证据保留、AP异常分列；无实测准确率或共用vendor meter。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget intake/classification, logical-document extraction, review/split, evidence retention and AP exceptions; no measured accuracy or shared vendor meter.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "先保logicaldoc原页，再建AP记录",
+        "en": "Preserve logical documents before AP creation"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实grouping/version/tier、完整原页关联、逻辑文档复核与nativeAP身份/批准。",
+        "en": "Actual grouping/version/tier, complete source-page links, reviewed logical documents and native AP identity/approval."
+      },
+      "not_for": {
+        "zh-CN": "一PDF/页/result一应付；只首instance；漏NextToken；index当invoiceID；sampleconfidence当实测；OCR即付款。",
+        "en": "One PDF/page/result per payable; first instance only; missed NextToken; index as invoice ID; sample scores as measured; OCR as payment."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Azure v4 classifier grouping and composed-model scope",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/train/custom-classifier?view=doc-intel-4.0.0"
+    },
+    {
+      "label": "Azure invoice document types and free-tier page scope",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0"
+    },
+    {
+      "label": "Textract expense summary line and role associations",
+      "url": "https://docs.aws.amazon.com/textract/latest/dg/expensedocuments.html"
+    },
+    {
+      "label": "Textract async status pagination and job retention",
+      "url": "https://docs.aws.amazon.com/textract/latest/dg/API_GetExpenseAnalysis.html"
+    },
+    {
+      "label": "Google splitter predictions review and stable/RC scope",
+      "url": "https://docs.cloud.google.com/document-ai/docs/custom-splitter"
+    },
+    {
+      "label": "Google classify versus invoice-extraction codelab",
+      "url": "https://codelabs.developers.google.com/codelabs/docai-specialized-processors-python"
+    },
+    {
+      "label": "Textract sync/async fixed input constraints",
+      "url": "https://docs.aws.amazon.com/textract/latest/dg/limits-document.html"
+    }
+  ]
+}

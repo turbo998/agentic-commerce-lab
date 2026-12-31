@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Commercial agents: selection and transaction authority</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Calibri,sans-serif;overflow-wrap:anywhere}main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}.topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:24px;margin:20px 0}a{color:#1D4ED8}.tag{font:14px Consolas,monospace;color:#334155;overflow-wrap:anywhere}h2{font-size:24px}.filters{min-inline-size:0;background:white;border:1px solid #CBD5E1;border-radius:12px;padding:16px}.filters label{display:inline-block;max-width:calc(100% - 36px);overflow-wrap:anywhere;margin:8px 16px 8px 4px}.filters legend{font-weight:700;max-width:100%}.filters input:focus-visible+label{outline:2px solid #1D4ED8;outline-offset:4px}.filter-fallback{display:none}main:has(#filter-commerce:checked) .topic:not([data-category='commerce']){display:none}main:has(#filter-enterprise:checked) .topic:not([data-category='enterprise']){display:none}main:has(#filter-payments:checked) .topic:not([data-category='payments']){display:none}main:has(#filter-saas:checked) .topic:not([data-category='saas']){display:none}main:has(#filter-grounding:checked) .topic:not([data-category='grounding']){display:none}main:has(#filter-platform:checked) .topic:not([data-category='platform']){display:none}@supports not selector(:has(*)){.filters{display:none}.filter-fallback{display:block}}
+</style>
+</head>
+<body>
+<main>
+<h1>Commercial agents: selection and transaction authority</h1>
+<p>2026-12-31 BJT · <a href='index.html'>中文 / English</a> · <a href='../../docs/research/2026-12-31-commercial-agent-selection-index.en.md'>FAQ catalog / 双语目录</a></p>
+<aside><strong>Evidence / 证据口径</strong><p>Cases are synthetic; commercial KPIs are not_measured. These are not model benchmarks. Distinguish official prices, synthetic budgets and actual bills.</p></aside>
+<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>All (42)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>Retail / travel / returns (12)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>Enterprise / procurement (27)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>Payments / finance (1)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS lifecycle (2)</label><input type='radio' name='topic-category' id='filter-grounding' disabled><label for='filter-grounding'>Commercial grounding (0)</label><input type='radio' name='topic-category' id='filter-platform' disabled><label for='filter-platform'>Platform / production access (0)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
+<article class='topic' data-round='1' data-category='commerce'>
+<span class='tag'>ROUND 1 · DELIVERY-GROUP-CONFIRMATION</span>
+<h2>Retrieved rates, selected delivery and payment approval are separate</h2>
+<p>Shopify mixed groups/deferred rates versus D365 line fulfillment and pro-code merchant adapters; separate selections, confirmation and checkout receipts.</p>
+<a href='delivery-group-confirmation/index.en.html'>Read seven cards</a> · <a href='delivery-group-confirmation/study.en.html'>Interactive study</a> · <a href='delivery-group-confirmation/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-delivery-group-rate-selection-confirmation-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='2' data-category='commerce'>
+<span class='tag'>ROUND 2 · MULTI-PURCHASE-RESERVATION-BUDGET</span>
+<h2>Uncaptured funds are not available credential budget</h2>
+<p>Partial-stock split purchases need distinct issued-token reservations, seller SPT resolution, Braintree allowances and corporate-card controls.</p>
+<a href='multi-purchase-reservation-budget/index.en.html'>Read seven cards</a> · <a href='multi-purchase-reservation-budget/study.en.html'>Interactive study</a> · <a href='multi-purchase-reservation-budget/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-multi-purchase-reservation-budget-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='3' data-category='enterprise'>
+<span class='tag'>ROUND 3 · RFQ-ALTERNATIVE-IDENTITY</span>
+<h2>Two alternative bundles are not two demands</h2>
+<p>SAP items may belong to multiple bundles; D365 alternates are Category-only and original-or-alternate. Preserve offer relations and approve the exact scenario.</p>
+<a href='rfq-alternative-identity/index.en.html'>Read seven cards</a> · <a href='rfq-alternative-identity/study.en.html'>Interactive study</a> · <a href='rfq-alternative-identity/architecture.en.svg'>SVG</a> · <a href='../../docs/b2b-rfq-overlapping-alternative-bid-identity-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='4' data-category='enterprise'>
+<span class='tag'>ROUND 4 · FLIGHT-PRICE-CONTEXT</span>
+<h2>Currency alignment must preserve corporate fare context</h2>
+<p>Travelport modifier replacement, Duffel partial/multicurrency tax evidence, and Amadeus selected-service/payment-currency scope require explicit commercial comparison.</p>
+<a href='flight-price-context/index.en.html'>Read seven cards</a> · <a href='flight-price-context/study.en.html'>Interactive study</a> · <a href='flight-price-context/architecture.en.svg'>SVG</a> · <a href='../../docs/business-flight-agent-price-context-tax-currency-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='5' data-category='commerce'>
+<span class='tag'>ROUND 5 · RETURN-BUYER-DATA-SCOPE</span>
+<h2>Order visibility does not grant refund authority</h2>
+<p>Separate Shopify app access, buyer identity and REQUESTED returns; retain D365 guest minimization and distinguish Gorgias social verification from consent.</p>
+<a href='return-buyer-data-scope/index.en.html'>Read seven cards</a> · <a href='return-buyer-data-scope/study.en.html'>Interactive study</a> · <a href='return-buyer-data-scope/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-return-agent-buyer-scope-minimal-data-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='6' data-category='enterprise'>
+<span class='tag'>ROUND 6 · METERED-UPGRADE-RATING-WINDOW</span>
+<h2>Upgrade from today can affect earlier usage</h2>
+<p>Stripe report-time attribution, Chargebee unbilled-term repricing and Paddle beta prospective unit drawdown differ; classify the CSM proposal before approval.</p>
+<a href='metered-upgrade-rating-window/index.en.html'>Read seven cards</a> · <a href='metered-upgrade-rating-window/study.en.html'>Interactive study</a> · <a href='metered-upgrade-rating-window/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-midterm-usage-price-rating-window-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='7' data-category='enterprise'>
+<span class='tag'>ROUND 7 · APPROVED-SOURCE-POLICY-MONITORING</span>
+<h2>Applied scope does not constrain every evidence type</h2>
+<p>Supplier-policy review needs constrained Auto evidence types, separate policy identity, stable team/tag baselines and extraction coverage; changed pages do not amend contracts.</p>
+<a href='approved-source-policy-monitoring/index.en.html'>Read seven cards</a> · <a href='approved-source-policy-monitoring/study.en.html'>Interactive study</a> · <a href='approved-source-policy-monitoring/architecture.en.svg'>SVG</a> · <a href='../../docs/procurement-agent-approved-source-policy-monitoring-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='8' data-category='enterprise'>
+<span class='tag'>ROUND 8 · RENEWAL-EVENT-EXECUTION-PRINCIPAL</span>
+<h2>Renewal event subjects are not execution principals</h2>
+<p>A renewal workflow has different principals across Copilot harnesses, Foundry toolbox and Agentforce; separate events, tool approval and billing authority.</p>
+<a href='renewal-event-execution-principal/index.en.html'>Read seven cards</a> · <a href='renewal-event-execution-principal/study.en.html'>Interactive study</a> · <a href='renewal-event-execution-principal/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-renewal-agent-event-runtime-principal-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='9' data-category='commerce'>
+<span class='tag'>ROUND 9 · BUYER-EDIT-REQUEST-RESOLUTION</span>
+<h2>Resolving a request does not remove ordered items</h2>
+<p>Shopify request/manual resolution differs from actual edits; Salesforce OM preview/submit has distinct quantity and whole-order refund scope; select by business transition.</p>
+<a href='buyer-edit-request-resolution/index.en.html'>Read seven cards</a> · <a href='buyer-edit-request-resolution/study.en.html'>Interactive study</a> · <a href='buyer-edit-request-resolution/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-buyer-edit-request-resolution-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='10' data-category='commerce'>
+<span class='tag'>ROUND 10 · GIFT-RECIPIENT-RETURN-ROUTING</span>
+<h2>Gift-return rights do not transfer payer authority</h2>
+<p>Loop notification compatibility, ReturnGO gift credit limits and AfterShip platform-specific resolutions/recipient checkout require separate payer, beneficiary and notification scope.</p>
+<a href='gift-recipient-return-routing/index.en.html'>Read seven cards</a> · <a href='gift-recipient-return-routing/study.en.html'>Interactive study</a> · <a href='gift-recipient-return-routing/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-gift-recipient-return-routing-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='11' data-category='enterprise'>
+<span class='tag'>ROUND 11 · CONTRACT-RENEWAL-METADATA-COVERAGE</span>
+<h2>Empty reminders do not prove no notice deadlines</h2>
+<p>Ironclad missing dates omit reminders; Docusign charts mix verification states and defaults. Reconcile contract coverage and source fields before renewal/notice proposals.</p>
+<a href='contract-renewal-metadata-coverage/index.en.html'>Read seven cards</a> · <a href='contract-renewal-metadata-coverage/study.en.html'>Interactive study</a> · <a href='contract-renewal-metadata-coverage/architecture.en.svg'>SVG</a> · <a href='../../docs/procurement-agent-contract-renewal-metadata-coverage-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='12' data-category='enterprise'>
+<span class='tag'>ROUND 12 · AIRLINE-CHANGE-SERVICING-RECEIPT</span>
+<h2>Reporting acceptance is not accepting with the airline</h2>
+<p>Duffel native accept differs from own-IATA external-action reporting; verify Travelport product/provider/ticket scope and Amadeus consolidator servicing.</p>
+<a href='airline-change-servicing-receipt/index.en.html'>Read seven cards</a> · <a href='airline-change-servicing-receipt/study.en.html'>Interactive study</a> · <a href='airline-change-servicing-receipt/architecture.en.svg'>SVG</a> · <a href='../../docs/business-travel-agent-airline-change-servicing-receipt-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='13' data-category='enterprise'>
+<span class='tag'>ROUND 13 · SUPPLIER-SOURCING-SPEND-ELIGIBILITY</span>
+<h2>Eligible to bid does not mean ready to purchase</h2>
+<p>Separate Oracle prospective/spend-authorized states, SAP scoped versus overall qualification and renewal eligibility, and Coupa buyer-dependent onboarding.</p>
+<a href='supplier-sourcing-spend-eligibility/index.en.html'>Read seven cards</a> · <a href='supplier-sourcing-spend-eligibility/study.en.html'>Interactive study</a> · <a href='supplier-sourcing-spend-eligibility/architecture.en.svg'>SVG</a> · <a href='../../docs/procurement-agent-supplier-sourcing-spend-eligibility-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='14' data-category='enterprise'>
+<span class='tag'>ROUND 14 · EXTERNAL-PAYMENT-RECORD-RECONCILIATION</span>
+<h2>Reporting an external refund does not move funds</h2>
+<p>Actual processor collection/refund precedes Stripe record/invoice/credit-note reconciliation; preserve PayPal native/external provenance rather than trusting paid labels.</p>
+<a href='external-payment-record-reconciliation/index.en.html'>Read seven cards</a> · <a href='external-payment-record-reconciliation/study.en.html'>Interactive study</a> · <a href='external-payment-record-reconciliation/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-external-payment-record-reconciliation-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='15' data-category='commerce'>
+<span class='tag'>ROUND 15 · SAVED-SHOPPING-LIST-CART-REVALIDATION</span>
+<h2>Wishlist base prices are not contextual cart prices</h2>
+<p>commercetools expansion lacks contextual price selection; Adobe local keys/server IDs/UI scopes differ; revalidate saved intent against current variants, stock and cart.</p>
+<a href='saved-shopping-list-cart-revalidation/index.en.html'>Read seven cards</a> · <a href='saved-shopping-list-cart-revalidation/study.en.html'>Interactive study</a> · <a href='saved-shopping-list-cart-revalidation/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-saved-shopping-list-cart-revalidation-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='16' data-category='enterprise'>
+<span class='tag'>ROUND 16 · BUYER-PO-SELLER-DRAFT-APPROVAL</span>
+<h2>Buyer PO approval differs from seller draft review</h2>
+<p>Adobe company approval, offline PO payment and final placement differ; Shopify checkout-to-draft is merchant review; verify actual current plan and payment support.</p>
+<a href='buyer-po-seller-draft-approval/index.en.html'>Read seven cards</a> · <a href='buyer-po-seller-draft-approval/study.en.html'>Interactive study</a> · <a href='buyer-po-seller-draft-approval/architecture.en.svg'>SVG</a> · <a href='../../docs/b2b-agent-buyer-po-seller-draft-approval-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='17' data-category='enterprise'>
+<span class='tag'>ROUND 17 · SUBSCRIPTION-INVOICE-GROUPING-ELIGIBILITY</span>
+<h2>One customer and group key do not ensure one invoice</h2>
+<p>Chargebee compatibility and tax/address rules can split invoices; Zuora ISS/charge families override grouping, and EA configuration is prospective.</p>
+<a href='subscription-invoice-grouping-eligibility/index.en.html'>Read seven cards</a> · <a href='subscription-invoice-grouping-eligibility/study.en.html'>Interactive study</a> · <a href='subscription-invoice-grouping-eligibility/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-subscription-invoice-grouping-eligibility-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='18' data-category='enterprise'>
+<span class='tag'>ROUND 18 · SCHEDULED-FEATURE-CONCESSION-SCOPE</span>
+<h2>Dated subscription concessions are not customer-wide promotions</h2>
+<p>Chargebee non-metered schedules differ from undated item-price overrides; Stigg promotions reach all customer subscriptions; Recurly grantors are a different model.</p>
+<a href='scheduled-feature-concession-scope/index.en.html'>Read seven cards</a> · <a href='scheduled-feature-concession-scope/study.en.html'>Interactive study</a> · <a href='scheduled-feature-concession-scope/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-scheduled-feature-concession-scope-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='19' data-category='commerce'>
+<span class='tag'>ROUND 19 · DELIVERY-DATE-EVIDENCE-SCOPE</span>
+<h2>Product predictions and store-transfer ETA differ</h2>
+<p>Shopify benefits differ from automated dates; MCF item offers need full-order shipment/fee preview; D365 preview ETA targets a store and is Employee/Application-only.</p>
+<a href='delivery-date-evidence-scope/index.en.html'>Read seven cards</a> · <a href='delivery-date-evidence-scope/study.en.html'>Interactive study</a> · <a href='delivery-date-evidence-scope/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-delivery-date-evidence-scope-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='20' data-category='enterprise'>
+<span class='tag'>ROUND 20 · TRAVELER-SUBSET-CANCELLATION-SCOPE</span>
+<h2>Partial refunds do not mean one traveler was canceled</h2>
+<p>Travelport divide is separate with parent/child receipts and NDC channel/carrier limits; Duffel&#x27;s cited v2 request is order-scoped, while CFAR is whole-booking.</p>
+<a href='traveler-subset-cancellation-scope/index.en.html'>Read seven cards</a> · <a href='traveler-subset-cancellation-scope/study.en.html'>Interactive study</a> · <a href='traveler-subset-cancellation-scope/architecture.en.svg'>SVG</a> · <a href='../../docs/business-travel-agent-traveler-subset-cancellation-scope-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='21' data-category='enterprise'>
+<span class='tag'>ROUND 21 · RAMP-TERM-CHANGE-PERSISTENCE</span>
+<h2>Term changes do not move ramp dates or persist quotes</h2>
+<p>Salesforce line ramps return context needing persistence and headers can survive later failure; Zuora term changes do not update intervals and missing metrics are not zero.</p>
+<a href='ramp-term-change-persistence/index.en.html'>Read seven cards</a> · <a href='ramp-term-change-persistence/study.en.html'>Interactive study</a> · <a href='ramp-term-change-persistence/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-ramp-term-change-persistence-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='22' data-category='commerce'>
+<span class='tag'>ROUND 22 · LOYALTY-TIER-PROGRESS-MEMBERSHIP-CLOCK</span>
+<h2>New-year progress reset is not VIP membership expiry</h2>
+<p>Smile earned progress differs from balance and uses UTC calendars; LoyaltyLion separates qualification/term; Yotpo program/store/refund scope differs.</p>
+<a href='loyalty-tier-progress-membership-clock/index.en.html'>Read seven cards</a> · <a href='loyalty-tier-progress-membership-clock/study.en.html'>Interactive study</a> · <a href='loyalty-tier-progress-membership-clock/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-loyalty-tier-progress-membership-clock-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='23' data-category='enterprise'>
+<span class='tag'>ROUND 23 · RATING-INVOICING-CADENCE-SEPARATION</span>
+<h2>Monthly invoices need not reset annual usage tiers</h2>
+<p>Orb cumulative limited beta separates rating/invoice cycles; thresholds are monetary, Stripe anchors affect tiers, and previously invoiced does not mean paid.</p>
+<a href='rating-invoicing-cadence-separation/index.en.html'>Read seven cards</a> · <a href='rating-invoicing-cadence-separation/study.en.html'>Interactive study</a> · <a href='rating-invoicing-cadence-separation/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-rating-invoicing-cadence-separation-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='24' data-category='enterprise'>
+<span class='tag'>ROUND 24 · PROCUREMENT-PRODUCT-CERTIFICATION-EVIDENCE</span>
+<h2>Official certification must match the purchasable configuration</h2>
+<p>Separate EPEAT version/tier/status/country/configuration and ENERGY STAR model certification from brand claims, then verify supplier quote and purchase approval.</p>
+<a href='procurement-product-certification-evidence/index.en.html'>Read seven cards</a> · <a href='procurement-product-certification-evidence/study.en.html'>Interactive study</a> · <a href='procurement-product-certification-evidence/architecture.en.svg'>SVG</a> · <a href='../../docs/procurement-agent-product-certification-evidence-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='25' data-category='enterprise'>
+<span class='tag'>ROUND 25 · SEAT-RIGHTSIZING-RENEWAL-PLAN-SURVIVAL</span>
+<h2>Midterm seat changes can erase renewal reduction plans</h2>
+<p>CSP immediate changes delete scheduled renewals and reduction eligibility is scoped; Google annual needs renewal settings/license preparation, separate from assignment.</p>
+<a href='seat-rightsizing-renewal-plan-survival/index.en.html'>Read seven cards</a> · <a href='seat-rightsizing-renewal-plan-survival/study.en.html'>Interactive study</a> · <a href='seat-rightsizing-renewal-plan-survival/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-seat-rightsizing-renewal-plan-survival-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='26' data-category='commerce'>
+<span class='tag'>ROUND 26 · DIGITAL-DELIVERY-RESEND-PERMISSION-SCOPE</span>
+<h2>Original-link resend is not a fresh download allowance</h2>
+<p>Shopify resends retain counts while share/update links differ; Woo regeneration loses permission history; Adobe delivery status/shareability depends on configuration.</p>
+<a href='digital-delivery-resend-permission-scope/index.en.html'>Read seven cards</a> · <a href='digital-delivery-resend-permission-scope/study.en.html'>Interactive study</a> · <a href='digital-delivery-resend-permission-scope/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-digital-delivery-resend-permission-scope-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='27' data-category='enterprise'>
+<span class='tag'>ROUND 27 · BAD-DEBT-WRITEOFF-CASH-RECONCILIATION</span>
+<h2>Write-off Paid status is not newly collected cash</h2>
+<p>Chargebee write-off creates an adjustment and Paid invoice/schedule; Stripe uncollectible remains distinct; verify async completion, journals and actual cash separately.</p>
+<a href='bad-debt-writeoff-cash-reconciliation/index.en.html'>Read seven cards</a> · <a href='bad-debt-writeoff-cash-reconciliation/study.en.html'>Interactive study</a> · <a href='bad-debt-writeoff-cash-reconciliation/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-bad-debt-writeoff-cash-reconciliation-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='28' data-category='commerce'>
+<span class='tag'>ROUND 28 · CHECKOUT-ADDRESS-INTENT-VALIDATION</span>
+<h2>A complete address does not prove buyer delivery intent</h2>
+<p>Google complete can include changed/unconfirmed parts; distinguish missing/unconfirmed US units and Loqate candidate IDs from formatted Retrieve.</p>
+<a href='checkout-address-intent-validation/index.en.html'>Read seven cards</a> · <a href='checkout-address-intent-validation/study.en.html'>Interactive study</a> · <a href='checkout-address-intent-validation/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-checkout-address-intent-validation-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='29' data-category='enterprise'>
+<span class='tag'>ROUND 29 · GUEST-RIDE-READINESS-DISPATCH</span>
+<h2>A flexible ride invitation is not a waiting driver</h2>
+<p>Uber missing schedules mean on-demand; flex needs valid readiness dispatch/current trip. Amadeus offers/bookings are pre-arranged; Lyft details remain unknown after403.</p>
+<a href='guest-ride-readiness-dispatch/index.en.html'>Read seven cards</a> · <a href='guest-ride-readiness-dispatch/study.en.html'>Interactive study</a> · <a href='guest-ride-readiness-dispatch/architecture.en.svg'>SVG</a> · <a href='../../docs/business-travel-agent-guest-ride-readiness-dispatch-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='30' data-category='enterprise'>
+<span class='tag'>ROUND 30 · INVOICE-PACKET-LOGICAL-DOCUMENT-IDENTITY</span>
+<h2>One processed PDF is not complete payable coverage</h2>
+<p>Azure grouping defaults to none; Textract indexes/async pages are not invoice identity; Google predicts boundaries rather than physically splitting files.</p>
+<a href='invoice-packet-logical-document-identity/index.en.html'>Read seven cards</a> · <a href='invoice-packet-logical-document-identity/study.en.html'>Interactive study</a> · <a href='invoice-packet-logical-document-identity/architecture.en.svg'>SVG</a> · <a href='../../docs/procurement-agent-invoice-packet-logical-document-identity-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='31' data-category='commerce'>
+<span class='tag'>ROUND 31 · CART-LINE-INTENT-MUTATION</span>
+<h2>The same variant does not identify one customized line</h2>
+<p>Shopify keys/UI line IDs change and properties replace; BCv3 uses product_options/version, with price-override and last-line lifecycle risks.</p>
+<a href='cart-line-intent-mutation/index.en.html'>Read seven cards</a> · <a href='cart-line-intent-mutation/study.en.html'>Interactive study</a> · <a href='cart-line-intent-mutation/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-cart-line-intent-mutation-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='32' data-category='enterprise'>
+<span class='tag'>ROUND 32 · AGENT-TOOL-SLA-COVERED-EXPERIENCE</span>
+<h2>API failure is not automatically covered browser downtime</h2>
+<p>Map Atlassian experiences/two cases, Workspace UI/reseller remedies and Slack public terms; quarantine future-effective legal text.</p>
+<a href='agent-tool-sla-covered-experience/index.en.html'>Read seven cards</a> · <a href='agent-tool-sla-covered-experience/study.en.html'>Interactive study</a> · <a href='agent-tool-sla-covered-experience/architecture.en.svg'>SVG</a> · <a href='../../docs/enterprise-agent-tool-sla-covered-experience-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='33' data-category='saas'>
+<span class='tag'>ROUND 33 · PARENT-BILLING-PAYMENT-OWNER-BOUNDARY</span>
+<h2>Parent invoicing does not authorize child Checkout card use</h2>
+<p>Separate Chargebee owners/Checkout/fallback and Zuora transfer surfaces; old invoices, Xero and revenue do not automatically align.</p>
+<a href='parent-billing-payment-owner-boundary/index.en.html'>Read seven cards</a> · <a href='parent-billing-payment-owner-boundary/study.en.html'>Interactive study</a> · <a href='parent-billing-payment-owner-boundary/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-parent-billing-payment-owner-boundary-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='34' data-category='enterprise'>
+<span class='tag'>ROUND 34 · SUPPLIER-HOLD-TRANSACTION-STAGE-SCOPE</span>
+<h2>A transaction hold does not freeze all in-flight payments</h2>
+<p>D365 preview permits existing payment posting; Oracle26D separates site/invoice holds, accounting and release, without a universal hold API.</p>
+<a href='supplier-hold-transaction-stage-scope/index.en.html'>Read seven cards</a> · <a href='supplier-hold-transaction-stage-scope/study.en.html'>Interactive study</a> · <a href='supplier-hold-transaction-stage-scope/architecture.en.svg'>SVG</a> · <a href='../../docs/procurement-agent-supplier-hold-transaction-stage-scope-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='35' data-category='enterprise'>
+<span class='tag'>ROUND 35 · TRAVEL-EXPENSE-IMPORT-ASSIGNMENT</span>
+<h2>New assignment defaults do not repair old travel expenses</h2>
+<p>Perk Draft visibility, booker/traveler/processor and line granularity; Ramp future-only/type routing; expense edits do not change bookings.</p>
+<a href='travel-expense-import-assignment/index.en.html'>Read seven cards</a> · <a href='travel-expense-import-assignment/study.en.html'>Interactive study</a> · <a href='travel-expense-import-assignment/architecture.en.svg'>SVG</a> · <a href='../../docs/business-travel-agent-expense-import-assignment-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='36' data-category='enterprise'>
+<span class='tag'>ROUND 36 · APPROVAL-QUORUM-ACTUAL-HUMAN-ACTORS</span>
+<h2>Two approval slots do not prove two distinct reviewers</h2>
+<p>Ramp Multiple Beta can count shared delegates across slots; one person represents a Power Automate group; verify actors, roles and revision separately.</p>
+<a href='approval-quorum-actual-human-actors/index.en.html'>Read seven cards</a> · <a href='approval-quorum-actual-human-actors/study.en.html'>Interactive study</a> · <a href='approval-quorum-actual-human-actors/architecture.en.svg'>SVG</a> · <a href='../../docs/procurement-agent-approval-quorum-actual-human-actors-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='37' data-category='commerce'>
+<span class='tag'>ROUND 37 · PRICE-EVIDENCE-CACHE-FALLBACK-AGE</span>
+<h2>A one-hour threshold does not cap stale fallback age</h2>
+<p>Exa failed refresh can return any-age cache; Firecrawl age/cache-only contracts differ; stored as-of is not a current quote.</p>
+<a href='price-evidence-cache-fallback-age/index.en.html'>Read seven cards</a> · <a href='price-evidence-cache-fallback-age/study.en.html'>Interactive study</a> · <a href='price-evidence-cache-fallback-age/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-price-evidence-cache-fallback-age-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='38' data-category='enterprise'>
+<span class='tag'>ROUND 38 · PAYMENT-RELEASE-POLICY-CUTOVER</span>
+<h2>Publishing rules does not reroute every pending payment</h2>
+<p>Ramp cohorts have different cutover; Oracle resubmission is conditional, and D365 activation is not a business rejection.</p>
+<a href='payment-release-policy-cutover/index.en.html'>Read seven cards</a> · <a href='payment-release-policy-cutover/study.en.html'>Interactive study</a> · <a href='payment-release-policy-cutover/architecture.en.svg'>SVG</a> · <a href='../../docs/b2b-agent-payment-release-policy-cutover-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='39' data-category='saas'>
+<span class='tag'>ROUND 39 · TAX-ID-VERIFICATION-CALCULATION-BOUNDARY</span>
+<h2>Zero tax does not prove government verification</h2>
+<p>Stripe format/verification/Tax differ; Chargebee VIES/outage/three-month timing is configurable; verify identity, invoices and money separately.</p>
+<a href='tax-id-verification-calculation-boundary/index.en.html'>Read seven cards</a> · <a href='tax-id-verification-calculation-boundary/study.en.html'>Interactive study</a> · <a href='tax-id-verification-calculation-boundary/architecture.en.svg'>SVG</a> · <a href='../../docs/saas-agent-tax-id-verification-calculation-boundary-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='40' data-category='enterprise'>
+<span class='tag'>ROUND 40 · AIRFARE-TAX-BREAKDOWN-EVIDENCE</span>
+<h2>Tax details are not a reconciled total</h2>
+<p>Duffel details can be partial/mixed-currency/null and replaced after price changes; Travelport surfaces and Perk projections differ.</p>
+<a href='airfare-tax-breakdown-evidence/index.en.html'>Read seven cards</a> · <a href='airfare-tax-breakdown-evidence/study.en.html'>Interactive study</a> · <a href='airfare-tax-breakdown-evidence/architecture.en.svg'>SVG</a> · <a href='../../docs/business-travel-agent-airfare-tax-breakdown-evidence-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='41' data-category='enterprise'>
+<span class='tag'>ROUND 41 · COMPANY-ENRICHMENT-PROVIDER-ACCESS</span>
+<h2>A data-platform key is not access to a customer&#x27;s CRM</h2>
+<p>Alexandria does not log into user apps; direct Apollo scope and Exa discovery differ; verify terms/item results separately from CRM writes.</p>
+<a href='company-enrichment-provider-access/index.en.html'>Read seven cards</a> · <a href='company-enrichment-provider-access/study.en.html'>Interactive study</a> · <a href='company-enrichment-provider-access/architecture.en.svg'>SVG</a> · <a href='../../docs/b2b-agent-company-enrichment-provider-access-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<article class='topic' data-round='42' data-category='payments'>
+<span class='tag'>ROUND 42 · SAVED-METHOD-DISPLAY</span>
+<h2>Saved-method redisplay does not authorize a charge</h2>
+<p>Stripe Sessions/Elements redisplay consent versus Adyen shopper/merchant scope; separate choice, charge approval and receipts.</p>
+<a href='saved-method-display/index.en.html'>Read seven cards</a> · <a href='saved-method-display/study.en.html'>Interactive study</a> · <a href='saved-method-display/architecture.en.svg'>SVG</a> · <a href='../../docs/retail-agent-saved-method-redisplay-charge-consent-selection-faq.en.md'>Read the FAQ</a>
+</article>
+<aside><strong>Launch boundary / 上线边界</strong><p>Models propose; deterministic services verify authority, budget, quotes, idempotency and terminal states. Callable tools are not production approval.</p></aside>
+</main>
+</body>
+</html>

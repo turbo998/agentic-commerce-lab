@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title description">
+<title id="title">Office procurement agent execution / 企业办公采购执行</title>
+<desc id="description">Employee requests become approved ERP procurement proposals before Amazon Business execution. Native safeguards and expectations determine accepted/rejected quantities and offers. Original request IDs support recovery; accepted obligations and residual demand are reconciled separately from invoice, payment and delivery.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#334155"/></marker></defs>
+<rect width="1000" height="610" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">
+<text x="36" y="46" font-size="26" font-weight="700">Approved demand is not fulfilled demand / 批准需求不是已完成采购</text>
+<text x="36" y="80" font-size="16">SYNTHETIC ARCHITECTURE · not_measured · no marketplace or payment operation</text>
+<g fill="#ffffff" stroke="#64748b" stroke-width="2">
+<rect x="36" y="130" width="260" height="110" rx="12"/><rect x="370" y="130" width="260" height="110" rx="12"/><rect x="704" y="130" width="260" height="110" rx="12"/>
+<rect x="704" y="340" width="260" height="110" rx="12"/><rect x="370" y="340" width="260" height="110" rx="12"/><rect x="36" y="340" width="260" height="110" rx="12"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="166" y="168">Employee + procurement AI</text><text x="166" y="201" font-size="16">need / goods / units / proposal</text>
+<text x="500" y="168">ERP approval + budget</text><text x="500" y="201" font-size="16">buyer / supplier / partial policy</text>
+<text x="834" y="168">Amazon Business</text><text x="834" y="201" font-size="16">safeguards / original IDs</text>
+<text x="834" y="378">Native line receipts</text><text x="834" y="411" font-size="16">accepted / rejected / artifacts</text>
+<text x="500" y="378">Procurement ledger</text><text x="500" y="411" font-size="16">obligations + residual demand</text>
+<text x="166" y="378">Invoice / payment / receipt</text><text x="166" y="411" font-size="16">verify independently</text>
+</g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M296 185H370"/><path d="M630 185H704"/><path d="M834 240V340"/><path d="M704 395H630"/><path d="M370 395H296"/>
+</g>
+<text x="36" y="506" font-size="18" font-weight="700">Query the original request after uncertainty; do not reorder the entire approved quantity.</text>
+<text x="36" y="538" font-size="16">PunchOut/Punch-in retain procurement approval; headless execution needs explicit controls.</text>
+<text x="36" y="575" font-size="14">Text product labels only. No substitute vendor icons, logos or endorsement.</text>
+</g></svg>

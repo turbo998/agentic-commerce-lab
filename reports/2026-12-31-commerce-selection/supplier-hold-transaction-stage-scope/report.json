@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "暂停交易不等于冻结在途付款",
+    "en": "A transaction hold does not freeze all in-flight payments"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "按交易类型与阶段选择hold",
+        "en": "Select holds by transaction type and stage"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "D365 preview Payment仍可post旧付款；Oracle26D site与invoice holds、accounting、release不同，不造统一hold API。",
+          "列真实供应商/公司/site、目标交易阶段和未知影响。"
+        ],
+        "en": [
+          "D365 preview permits existing payment posting; Oracle26D separates site/invoice holds, accounting and release, without a universal hold API.",
+          "Enumerate supplier/company/site, target stage and unknown impacts."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "列真实供应商/公司/site、目标交易阶段和未知影响。",
+          "合成案例：供应商事件后Agent拟暂停新增业务；核公司/site/阶段与旧付款，不把单个flag当全面停付。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Enumerate supplier/company/site, target stage and unknown impacts.",
+          "Synthetic case: after a supplier incident, an Agent proposes restrictions by company/site/stage and checks existing payments instead of promising a universal freeze.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "D365 Payment不撤销已有post能力",
+        "en": "D365 Payment permits existing payment posting"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：供应商事件后Agent拟暂停新增业务；核公司/site/阶段与旧付款，不把单个flag当全面停付。",
+          "采购/财务批准受支持原生动作，preview只评估，不借管理员权限。",
+          "读回源和目标；在途与解除独立批准，不清空所有hold。"
+        ],
+        "en": [
+          "Synthetic case: after a supplier incident, an Agent proposes restrictions by company/site/stage and checks existing payments instead of promising a universal freeze.",
+          "Procurement/finance approve supported native actions; preview is evaluation, not admin authority.",
+          "Read source/target state; review in-flight work and release separately rather than clearing every hold."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Requisition不能自动扩大为PO门禁",
+        "en": "Requisition coverage does not prove PO coverage"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "列真实供应商/公司/site、目标交易阶段和未知影响。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Enumerate supplier/company/site, target stage and unknown impacts."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Payment hold前已生成",
+              "付款必已停",
+              null,
+              "核existing post与在途"
+            ],
+            [
+              "Invoice holds为空",
+              "Oracle可支付",
+              null,
+              "另查supplier site限制"
+            ],
+            [
+              "Global release",
+              "只解本公司",
+              null,
+              "核所有相关local与审批"
+            ]
+          ],
+          "en": [
+            [
+              "Payment predates hold",
+              "Payment certainly stopped",
+              null,
+              "Inspect existing posting/in-flight"
+            ],
+            [
+              "No invoice holds",
+              "Oracle can pay",
+              null,
+              "Check supplier-site restrictions"
+            ],
+            [
+              "Global release",
+              "Only this company",
+              null,
+              "Review related locals and approval"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Oracle site限制可不建invoice hold",
+        "en": "Oracle site restrictions need no invoice hold"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议hold申请，非统一写API\nsupplier_company_site: <bound>\naction_transaction_stage: <exact>\ncurrent_obligations_inflight: <read>\nnative_approval_receipt: <required>\nsource_target_readback: <separate>\nrelease_reason_scope: <approved>",
+          "建议控制流\nverify incident and transaction impact\nretain unknown scope\nobtain procurement and finance approval\nuse supported native operator path\nread actual source and target state\nreview in-flight work and release separately"
+        ],
+        "en": [
+          "Suggested hold request, not universal write API\nsupplier_company_site: <bound>\naction_transaction_stage: <exact>\ncurrent_obligations_inflight: <read>\nnative_approval_receipt: <required>\nsource_target_readback: <separate>\nrelease_reason_scope: <approved>",
+          "Suggested control flow\nverify incident and transaction impact\nretain unknown scope\nobtain procurement and finance approval\nuse supported native operator path\nread actual source and target state\nreview in-flight work and release separately"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Accounting允许不代表付款允许",
+        "en": "Accounting allowed is not payment allowed"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "读回源和目标；在途与解除独立批准，不清空所有hold。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Read source/target state; review in-flight work and release separately rather than clearing every hold."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "既有payment/已validated票",
+              null,
+              null,
+              null
+            ],
+            [
+              "Global/local/自动release date",
+              null,
+              null,
+              null
+            ],
+            [
+              "无invoicehold/不可手动release",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Existing payment/validated invoice",
+              null,
+              null,
+              null
+            ],
+            [
+              "Global/local/automatic release date",
+              null,
+              null,
+              null
+            ],
+            [
+              "No invoice hold/nonmanual release",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "全局解除会影响相关local",
+        "en": "Global release affects related local vendors"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算影响分析、原生操作、读回、在途和财务复核；无实测拦损、无统一价格。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget impact, native operations, readback, in-flight and finance review; no measured prevented loss or universal price.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "Preview与未知API不当生产承诺",
+        "en": "Preview and unknown APIs are not production promises"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "交易阶段、site范围、人工批准、实际读回与独立解除；preview仅评估。",
+        "en": "Transaction stage, site scope, human approval, readback and separate release; preview evaluation only."
+      },
+      "not_for": {
+        "zh-CN": "万能hold=true、case当冻结、所有类型强解、自动调容差、全局解除当本地。",
+        "en": "Universal hold=true, receipt as freeze, clearing all types, automatic tolerance changes or global release as local."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "D365 preview global local hold exact transaction effects",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/supplier-engagement/supplier-engagement-vendor-holds"
+    },
+    {
+      "label": "Oracle26D site invoice and accounting hold types",
+      "url": "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/types-of-holds.html"
+    },
+    {
+      "label": "Oracle26D configurable holds and releases",
+      "url": "https://docs.oracle.com/en/cloud/saas/financials/26d/fappp/invoice-holds-and-releases.html"
+    },
+    {
+      "label": "D365 Supplier Engagement preview not production",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/supplier-engagement/supplier-engagement-overview"
+    },
+    {
+      "label": "D365 actual preview version language licensing",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/supplier-engagement/deploy-overview"
+    }
+  ]
+}

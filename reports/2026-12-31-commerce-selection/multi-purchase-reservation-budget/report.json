@@ -1,0 +1,383 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "未扣款余量不等于可用凭据预算",
+    "en": "Uncaptured funds are not available credential budget"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "预留额度不是已扣款差额",
+        "en": "Reserved capacity is not captured spend"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "部分缺货拆单时，区分 Stripe issued-token 金额预留、卖家 SPT 单次 resolve、Braintree allowance 与企业卡聚合限制。",
+          "绑定商品/替代规则、卖家、币种、总上限与有效期；应用账本约束并发。"
+        ],
+        "en": [
+          "Partial-stock split purchases need distinct issued-token reservations, seller SPT resolution, Braintree allowances and corporate-card controls.",
+          "Bind goods, substitutions, seller, currency, ceiling and expiry; enforce concurrent application budgets."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定商品/替代规则、卖家、币种、总上限与有效期；应用账本约束并发。",
+          "合成案例：顾客批准清单与总额，部分缺货后拆两单；第一笔凭据已预留但扣款结果未知。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind goods, substitutions, seller, currency, ceiling and expiry; enforce concurrent application budgets.",
+          "Synthetic case: an approved list splits after stock changes; first credentials are reserved but capture is unknown.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "省略预留金额会占用全部余量",
+        "en": "Omitted reservation takes the remainder"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：顾客批准清单与总额，部分缺货后拆两单；第一笔凭据已预留但扣款结果未知。",
+          "Agentic-token resolve 指定本次金额；不能复制卖家 granted-token 单次 resolve 语义。",
+          "预留、授权、扣款和订单分别对账；未知结果不能当可用余额。"
+        ],
+        "en": [
+          "Synthetic case: an approved list splits after stock changes; first credentials are reserved but capture is unknown.",
+          "Specify agentic-token reservations; seller granted-token resolution is a different one-use path.",
+          "Reconcile reservations, authorizations, captures and orders; unknown is not available budget."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "相似 SPT 名称不代表同一语义",
+        "en": "Similar SPT names have different semantics"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定商品/替代规则、卖家、币种、总上限与有效期；应用账本约束并发。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind goods, substitutions, seller, currency, ceiling and expiry; enforce concurrent application budgets."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "金额省略",
+              "仅预留本单吗",
+              null,
+              "会预留全部剩余额度"
+            ],
+            [
+              "零扣款",
+              "额度已恢复吗",
+              null,
+              "核验预留与实际尝试"
+            ],
+            [
+              "第二卖家",
+              "同一授权可重用吗",
+              null,
+              "重新核对范围与凭据"
+            ]
+          ],
+          "en": [
+            [
+              "Omitted amount",
+              "Only this purchase reserved",
+              null,
+              "Full remainder is reserved"
+            ],
+            [
+              "Zero captured",
+              "Capacity restored",
+              null,
+              "Verify reservation and attempt"
+            ],
+            [
+              "Second seller",
+              "Reuse original permission",
+              null,
+              "Recheck scope and credentials"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "应用预算与支付凭据分层",
+        "en": "Separate budgets from payment credentials"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议控制记录（非厂商 API）\napproval: <goods seller currency ceiling expiry>\napplication_reservation: <attempt-bound>\ncredential_reservation: <provider evidence>\ncapture: unknown\norder: unknown",
+          "选择正确支付路径\nseller SPT -> seller-scoped transaction\nagentic token -> explicit amount_reserved\nBraintree ACP -> merchant allowance\nVCN -> issuer controls plus own ledger\nunknown result -> reconcile before next attempt"
+        ],
+        "en": [
+          "Suggested control record, not vendor API\napproval: <goods seller currency ceiling expiry>\napplication_reservation: <attempt-bound>\ncredential_reservation: <provider evidence>\ncapture: unknown\norder: unknown",
+          "Choose the actual payment path\nseller SPT -> seller-scoped transaction\nagentic token -> explicit amount_reserved\nBraintree ACP -> merchant allowance\nVCN -> issuer controls plus own ledger\nunknown result -> reconcile before next attempt"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "缺货与失败不自动恢复额度",
+        "en": "Failure does not prove restored capacity"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "预留、授权、扣款和订单分别对账；未知结果不能当可用余额。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Reconcile reservations, authorizations, captures and orders; unknown is not available budget."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "省略 amount_reserved",
+              null,
+              null,
+              null
+            ],
+            [
+              "并发拆单",
+              null,
+              null,
+              null
+            ],
+            [
+              "零扣款但全额预留",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Omit amount_reserved",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent split orders",
+              null,
+              null,
+              null
+            ],
+            [
+              "Zero capture, full reservation",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "支付本金与软件 TCO 分开",
+        "en": "Separate payment principal and software TCO"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "分列模型、凭据平台、处理商、预算账本、对账和人工；无统一每笔核验价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate models, credentials, processor, budget state, reconciliation and humans; no universal verified rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "先验证准入，再谈多笔代购",
+        "en": "Validate admission before multi-purchase agents"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "已核验准入、当前批准范围、逐笔预留与独立商业回执。",
+        "en": "Verified admission, current approval, per-purchase reservations and independent business receipts."
+      },
+      "not_for": {
+        "zh-CN": "用零扣款推算可用额度；混用 SPT resolve；把 MCC 当商品批准。",
+        "en": "Zero capture as capacity; mixed SPT resolve semantics; MCC as goods approval."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Stripe agentic tokens private preview",
+      "url": "https://docs.stripe.com/agentic-commerce/concepts/agentic-tokens"
+    },
+    {
+      "label": "Stripe seller SPT resolution",
+      "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=seller"
+    },
+    {
+      "label": "Stripe agent SPT and country list",
+      "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent"
+    },
+    {
+      "label": "PayPal Agent Toolkit",
+      "url": "https://developer.paypal.com/ai-tools/toolkit.md"
+    },
+    {
+      "label": "Braintree ACP allowance validation",
+      "url": "https://developer.paypal.com/agent-ready/agentic-commerce-protocol.md"
+    },
+    {
+      "label": "Stripe Issuing controls",
+      "url": "https://docs.stripe.com/issuing/controls/spending-controls"
+    },
+    {
+      "label": "Stripe Issuing availability",
+      "url": "https://docs.stripe.com/issuing"
+    },
+    {
+      "label": "Visa Acceptance Connect pilot",
+      "url": "https://docs.visaacceptance.com/experience/merchant/ai-agents/intelligent-commerce/overview-intelligent-commerce/"
+    },
+    {
+      "label": "Visa Intelligent Commerce onboarding",
+      "url": "https://developer.visa.com/docs/visa-intelligent-commerce"
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "税额零不证明政府验证已通过",
+    "en": "Zero tax does not prove government verification"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "Format Verified Tax零分别核",
+        "en": "Separate format verified and zero tax"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Stripe格式/验证/Tax不同；Chargebee可配VIES、outage与三个月时效；身份、票据和资金另核。",
+          "绑定商户客户国家与tax对象，完整税号不进公共查询或卡片。"
+        ],
+        "en": [
+          "Stripe format/verification/Tax differ; Chargebee VIES/outage/three-month timing is configurable; verify identity, invoices and money separately.",
+          "Bind merchant/customer/country/tax objects; keep full IDs out of public queries/cards."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定商户客户国家与tax对象，完整税号不进公共查询或卡片。",
+          "合成案例：客户补VAT号要求续费reverse charge并调整旧税；Agent核原生配置/验证/身份/计税，税务与财务另准。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind merchant/customer/country/tax objects; keep full IDs out of public queries/cards.",
+          "Synthetic case: customer supplies VAT ID for reverse-charge renewal and earlier-tax adjustment; Agent checks settings/verification/identity/calculation with separate tax/finance approval.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Stripe政府验证不匹配姓名地址",
+        "en": "Government validity does not match buyer identity"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：客户补VAT号要求续费reverse charge并调整旧税；Agent核原生配置/验证/身份/计税，税务与财务另准。",
+          "保format、政府验证、身份、native计税与时效；unknown不改成invalid或valid。",
+          "税务定适用性，历史invoice/credit与退款各走独立批准和receipt。"
+        ],
+        "en": [
+          "Synthetic case: customer supplies VAT ID for reverse-charge renewal and earlier-tax adjustment; Agent checks settings/verification/identity/calculation with separate tax/finance approval.",
+          "Preserve format, government, identity, native calculation and timing; do not relabel unknown.",
+          "Tax owners decide applicability; historical invoice/credit and refunds need separate approval/receipts."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Stripe Tax不以验证结果作同一门禁",
+        "en": "Stripe Tax is not gated by the same verification result"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定商户客户国家与tax对象，完整税号不进公共查询或卡片。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind merchant/customer/country/tax objects; keep full IDs out of public queries/cards."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Stripe tax零verification pending",
+              "政府验证通过",
+              null,
+              "分别核两种状态"
+            ],
+            [
+              "Chargebee VIES down原valid",
+              "一律停renewal",
+              null,
+              "核历史状态与配置"
+            ],
+            [
+              "补税号旧票仍收税",
+              "自动退税已完成",
+              null,
+              "核票据修正和资金批准"
+            ]
+          ],
+          "en": [
+            [
+              "Stripe zero tax, verification pending",
+              "Government verified",
+              null,
+              "Inspect separate states"
+            ],
+            [
+              "Chargebee outage, previously valid",
+              "All renewals stop",
+              null,
+              "Read history and configuration"
+            ],
+            [
+              "ID added, old invoice taxed",
+              "Automatic refund complete",
+              null,
+              "Review invoice and money authority"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Chargebee VIES可以只做format",
+        "en": "Chargebee VIES checking is configurable"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议税务证据，非统一API\nmerchant_customer_country_object: <bound>\nformat_government_status: <separate>\nidentity_association_and_time: <reviewed>\nnative_configuration_tax_result: <actual>\ntax_owner_decision: <required>\ninvoice_credit_refund_receipts: <separate>",
+          "建议控制流\nread authorized native tax state and settings\ndistinguish format validity identity and tax\ncheck outage prior state and renewal timing\nretain unknown and obtain tax-owner review\napprove native invoice correction separately\nreconcile money only with finance authority"
+        ],
+        "en": [
+          "Suggested tax evidence, not universal API\nmerchant_customer_country_object: <bound>\nformat_government_status: <separate>\nidentity_association_and_time: <reviewed>\nnative_configuration_tax_result: <actual>\ntax_owner_decision: <required>\ninvoice_credit_refund_receipts: <separate>",
+          "Suggested control flow\nread authorized native tax state and settings\ndistinguish format validity identity and tax\ncheck outage prior state and renewal timing\nretain unknown and obtain tax-owner review\napprove native invoice correction separately\nreconcile money only with finance authority"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Outage不等invalid也未必停单",
+        "en": "Outage is not invalid or always a stopped subscription"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "税务定适用性，历史invoice/credit与退款各走独立批准和receipt。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Tax owners decide applicability; historical invoice/credit and refunds need separate approval/receipts."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Format合规身份未核/tax零",
+              null,
+              null,
+              null
+            ],
+            [
+              "VIES未启/down/最近三月已验",
+              null,
+              null,
+              null
+            ],
+            [
+              "卖方税号/已付历史invoice",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Correct format, unknown identity/zero tax",
+              null,
+              null,
+              null
+            ],
+            [
+              "VIES off/down/recently checked",
+              null,
+              null,
+              null
+            ],
+            [
+              "Seller ID/paid historical invoice",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Renewal重验有最近三个月条件",
+        "en": "Renewal rechecks have a three-month condition"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算最小数据核验、税务复核和invoice/资金对账，不算实际税率/退税或节省。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget minimized verification, tax review and invoice/money reconciliation, not tax rates, refunds or measured savings.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "补税号不自动修票或退款",
+        "en": "Adding an ID does not correct invoices or refund cash"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "原生状态与税务适用性分开，配置/时效明确，修票和资金各自批准。",
+        "en": "Separate native state/applicability, explicit settings/timing and independent correction/money authority."
+      },
+      "not_for": {
+        "zh-CN": "印税号=valid、tax零=政府通过、outage=欺诈、AI改免税或自动void退钱。",
+        "en": "Printed as valid, zero as government verification, outage as fraud or autonomous exemption/void/refund."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Stripe customer tax validation identity and Tax contract",
+      "url": "https://docs.stripe.com/billing/customer/tax-ids"
+    },
+    {
+      "label": "Chargebee EU VAT configuration outage and renewal timing",
+      "url": "https://www.chargebee.com/docs/billing/2.0/taxes/eu-vat"
+    },
+    {
+      "label": "EU official VIES June2026 checked guidance",
+      "url": "https://europa.eu/youreurope/business/finance-and-tax/vat/check-vat-number-vies/index_en.htm"
+    },
+    {
+      "label": "Chargebee tax update and incorrect invoice KB",
+      "url": "https://www.chargebee.com/docs/billing/2.0/kb/billing/my-customer-is-charged-taxes-on-his-invoice-even-after-the-eu-vat-number-has-been-updated-why-is-this-happening"
+    },
+    {
+      "label": "Stripe seller versus customer invoice tax IDs",
+      "url": "https://docs.stripe.com/tax/invoicing/tax-ids"
+    }
+  ]
+}

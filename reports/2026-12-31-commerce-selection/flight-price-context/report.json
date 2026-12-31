@@ -1,0 +1,375 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "统一币种不能丢掉企业协议价上下文",
+    "en": "Currency alignment must preserve corporate fare context"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "币种一致不代表报价上下文一致",
+        "en": "Same currency is not the same fare context"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Travelport 任一新价格 modifier 会替换全部搜索缓存；Duffel 部分多币种税行不能算总额；Amadeus 已选服务和支付币种独立核验。",
+          "分离比较 FX 与供应商重定价；Travelport 保留全部预期 modifiers 和获准企业身份。"
+        ],
+        "en": [
+          "Travelport modifier replacement, Duffel partial/multicurrency tax evidence, and Amadeus selected-service/payment-currency scope require explicit commercial comparison.",
+          "Separate evaluation FX and repricing; preserve intended Travelport modifiers and corporate identity."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "分离比较 FX 与供应商重定价；Travelport 保留全部预期 modifiers 和获准企业身份。",
+          "合成案例：企业机票 Agent 只为统一美元展示重定价，却漏带企业 account code，同时税费明细只返回部分项目。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Separate evaluation FX and repricing; preserve intended Travelport modifiers and corporate identity.",
+          "Synthetic case: currency-only repricing drops corporate account context while the tax breakdown is incomplete.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "一个新 modifier 会替换缓存集合",
+        "en": "One modifier replaces the cached set"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：企业机票 Agent 只为统一美元展示重定价，却漏带企业 account code，同时税费明细只返回部分项目。",
+          "Duffel 税明细只作解释，不计算/对账总额；核对 offer/order 的已选服务范围。",
+          "Amadeus 读取实际 grandTotal/billingCurrency；报价变化重新批准，机票与扣款独立对账。"
+        ],
+        "en": [
+          "Synthetic case: currency-only repricing drops corporate account context while the tax breakdown is incomplete.",
+          "Duffel tax lines explain, not compute/reconcile totals; verify offer/order service scope.",
+          "Read actual Amadeus grandTotal/billingCurrency; reapprove changes and reconcile ticket/payment separately."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "部分税行不能重建应付总额",
+        "en": "Partial tax lines cannot rebuild the total"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "分离比较 FX 与供应商重定价；Travelport 保留全部预期 modifiers 和获准企业身份。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Separate evaluation FX and repricing; preserve intended Travelport modifiers and corporate identity."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "仅传币种",
+              "沿用原协议价吗",
+              null,
+              "重建完整预期 modifiers"
+            ],
+            [
+              "税明细空",
+              "可以当免税吗",
+              null,
+              "未知，不改变应付总额"
+            ],
+            [
+              "附加服务列表",
+              "全部再加一遍吗",
+              null,
+              "区分已选与可选"
+            ]
+          ],
+          "en": [
+            [
+              "Currency only",
+              "Corporate fare retained",
+              null,
+              "Send complete intended modifiers"
+            ],
+            [
+              "Empty taxes",
+              "Tax-free trip",
+              null,
+              "Unknown; use authoritative total"
+            ],
+            [
+              "Service list",
+              "Add all again",
+              null,
+              "Distinguish selected and offered"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "报价范围与支付币种分别绑定",
+        "en": "Bind quote scope and payment currency"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议商业记录，非统一厂商 API\ncompany_scope: <approved identity>\nfare_context: <complete modifiers>\nservices: <selected scope>\nquote_total: <provider amount currency>\ntax_lines: <explanation only>\napproval: <this current quote>",
+          "比较流\noriginal trip and alternative\nprice with complete intended context\npreserve authoritative scope and currency\nexplain incomplete tax evidence\napprove -> supported booking/change\nread ticket payment and invoice separately"
+        ],
+        "en": [
+          "Suggested business record, not vendor API\ncompany_scope: <approved identity>\nfare_context: <complete modifiers>\nservices: <selected scope>\nquote_total: <provider amount currency>\ntax_lines: <explanation only>\napproval: <this current quote>",
+          "Comparison flow\noriginal trip and alternative\nprice with complete intended context\npreserve authoritative scope and currency\nexplain incomplete tax evidence\napprove -> supported booking/change\nread ticket payment and invoice separately"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "新增行李或币种变化需重新比较",
+        "en": "Changed extras require a fresh comparison"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "Amadeus 读取实际 grandTotal/billingCurrency；报价变化重新批准，机票与扣款独立对账。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Read actual Amadeus grandTotal/billingCurrency; reapprove changes and reconcile ticket/payment separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "仅新增 currency modifier",
+              null,
+              null,
+              null
+            ],
+            [
+              "税行不同币种",
+              null,
+              null,
+              null
+            ],
+            [
+              "已选服务改变",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Add only currency modifier",
+              null,
+              null,
+              null
+            ],
+            [
+              "Tax lines in another currency",
+              null,
+              null,
+              null
+            ],
+            [
+              "Change selected services",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "税费明细差额不是已实现节省",
+        "en": "Tax gaps are not realized savings"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "票款/附加服务/支付 FX 与模型/报价调用/TMC/对账人工分列；无实测时延或统一价格。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate ticket/extras/payment FX from models, quote calls, TMC and reconciliation; no measured latency or universal price.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "保留企业资格和独立交易回执",
+        "en": "Keep fare eligibility and transaction receipts"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "当前企业协议价资格、同范围已选服务、实际支付币种与独立商业回执。",
+        "en": "Current fare eligibility, equal selected services, actual payment currency and independent receipts."
+      },
+      "not_for": {
+        "zh-CN": "币种统一就认为可比；税行补零求总额；重复加服务；搜索报价当付款授权。",
+        "en": "Currency-only comparability; zero-filled tax totals; double-added extras; search quotes as charge authority."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Travelport Flights Pricing Guide",
+      "url": "https://developer.travelport.com/docs/flights/guides/flights-pricing-guide"
+    },
+    {
+      "label": "Duffel v2 Offer scope and tax evidence",
+      "url": "https://duffel.com/docs/api/v2/offers/schema"
+    },
+    {
+      "label": "Duffel v2 Order scope and tax evidence",
+      "url": "https://duffel.com/docs/api/v2/orders/update-order-by-id"
+    },
+    {
+      "label": "Amadeus Price schema 1.3.0 pinned",
+      "url": "https://github.com/amadeus4dev/amadeus-open-api-specification/blob/d64e4c75f6f1a352824cddead504b3d582bc1b53/spec/json/FlightOffersPrice_v1_swagger_specification.json"
+    },
+    {
+      "label": "Amadeus Create Orders 1.10.0 pinned",
+      "url": "https://github.com/amadeus4dev/amadeus-open-api-specification/blob/d64e4c75f6f1a352824cddead504b3d582bc1b53/spec/json/FlightCreateOrders_v1_swagger_specification.json"
+    },
+    {
+      "label": "Duffel September 28 tax-breakdown release",
+      "url": "https://changelog.duffel.com/announcements/tax-breakdown-on-offers-and-orders"
+    },
+    {
+      "label": "Amadeus official FAQ payment scope",
+      "url": "https://amadeus4dev.github.io/developer-guides/faq/"
+    }
+  ]
+}

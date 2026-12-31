@@ -1,0 +1,359 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "原链接重发不等于新增下载额度",
+    "en": "Original-link resend is not a fresh download allowance"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "重发原链接与新额度不是同一权限",
+        "en": "Resend and fresh allowance need different authority"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Shopify 原 resend 保留 count，share/update 新计数且 variant limit 全局；Woo regenerate 丢权限历史，Adobe delivery status/shareability 需按配置。",
+          "绑定 store/order/variant/买家及已购资产，读取真实权限、计数、fulfillment/provider。"
+        ],
+        "en": [
+          "Shopify resends retain counts while share/update links differ; Woo regeneration loses permission history; Adobe delivery status/shareability depends on configuration.",
+          "Bind store/order/variant/buyer and purchased asset; read actual permission/count/fulfillment/provider."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定 store/order/variant/买家及已购资产，读取真实权限、计数、fulfillment/provider。",
+          "合成案例：数字素材买家要重发，Agent 不能复制不绑订单的新 share link、改全局 limit 或重建抹历史来冒充原 resend。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind store/order/variant/buyer and purchased asset; read actual permission/count/fulfillment/provider.",
+          "Synthetic case: a digital buyer requests resend; a new unbound share link, global limit edit or history-destroying rebuild is not the original resend.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Shopify 原 resend 保留旧下载计数",
+        "en": "Shopify original resend retains prior counts"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：数字素材买家要重发，Agent 不能复制不绑订单的新 share link、改全局 limit 或重建抹历史来冒充原 resend。",
+          "Original resend、new allowance、rebuild、catalog/provider update 分别批准，主动开链接可能消耗额度。",
+          "按实际 Woo 版本和 Adobe enabling status 核验，恢复后读 delivery/history，退款付款另批。"
+        ],
+        "en": [
+          "Synthetic case: a digital buyer requests resend; a new unbound share link, global limit edit or history-destroying rebuild is not the original resend.",
+          "Approve original resend, new allowance, rebuild and catalog/provider updates separately; opening links can consume allowance.",
+          "Respect actual Woo version and Adobe enabling status, then read delivery/history with separate refund/payment authority."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Share 和 update 可带来新 allowance",
+        "en": "Share and update links create new allowances"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定 store/order/variant/买家及已购资产，读取真实权限、计数、fulfillment/provider。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind store/order/variant/buyer and purchased asset; read actual permission/count/fulfillment/provider."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Original resend",
+              "旧次数清零吗",
+              null,
+              "相同 links/count"
+            ],
+            [
+              "Variant access limit",
+              "只影响此客吗",
+              null,
+              "过去未来全销售"
+            ],
+            [
+              "Woo regenerate",
+              "无副作用刷新吗",
+              null,
+              "权限/logs/counts 重建"
+            ]
+          ],
+          "en": [
+            [
+              "Original resend",
+              "Old count reset",
+              null,
+              "Same links and count"
+            ],
+            [
+              "Variant access limit",
+              "Only this customer",
+              null,
+              "Past and future sales"
+            ],
+            [
+              "Woo regeneration",
+              "Harmless refresh",
+              null,
+              "Rebuild permissions/logs/counts"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Variant limit 影响过去未来销售",
+        "en": "Variant limits affect past and future sales"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议数字交付记录，非统一 API\nstore_order_variant_buyer: <bound>\npurchased_asset_version: <actual>\noriginal_link_count: <read>\naction_kind_and_approval: <exact>\nprovider_and_fulfillment: <verified>\ndelivery_history_money: <separate>",
+          "建议处理流\nread actual purchased asset and permissions\nclassify original resend versus grant/rebuild\napprove recipient scope and history impact\nuse supported native/provider operation\nverify delivery without unapproved allowance use\nreconcile order logs and actual money separately"
+        ],
+        "en": [
+          "Suggested digital-delivery record, not universal API\nstore_order_variant_buyer: <bound>\npurchased_asset_version: <actual>\noriginal_link_count: <read>\naction_kind_and_approval: <exact>\nprovider_and_fulfillment: <verified>\ndelivery_history_money: <separate>",
+          "Suggested processing flow\nread actual purchased asset and permissions\nclassify original resend versus grant/rebuild\napprove recipient scope and history impact\nuse supported native/provider operation\nverify delivery without unapproved allowance use\nreconcile order logs and actual money separately"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Woo regenerate 会丢旧 counts/logs",
+        "en": "Woo regeneration loses prior counts and logs"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "按实际 Woo 版本和 Adobe enabling status 核验，恢复后读 delivery/history，退款付款另批。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Respect actual Woo version and Adobe enabling status, then read delivery/history with separate refund/payment authority."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "重发原链接但次数耗尽",
+              null,
+              null,
+              null
+            ],
+            [
+              "Provider 错页仍消耗 open",
+              null,
+              null,
+              null
+            ],
+            [
+              "Hidden permissions UI 或 anonymized order",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Original resend with exhausted allowance",
+              null,
+              null,
+              null
+            ],
+            [
+              "Provider error still consumes an open",
+              null,
+              null,
+              null
+            ],
+            [
+              "Hidden permission UI or anonymized order",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Download 可用不等于已收现金",
+        "en": "Available downloads are not collected cash"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "模型分类、order/permission 读取、批准、native/provider恢复、delivery/history 分列；无实测恢复率或统一 resend 价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget classification, order/permission reads, approval, native/provider recovery and delivery/history; no measured recovery rate or uniform resend fee.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "分清 resend grant rebuild 和内容更新",
+        "en": "Separate resend grant rebuild and content update"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "原购买范围、准确动作、剩余额度、保留交付历史与原生/provider独立回执。",
+        "en": "Original purchase scope, exact action, remaining allowance, retained history and native/provider outcome evidence."
+      },
+      "not_for": {
+        "zh-CN": "Copy share 当原 resend；全局 limit 修单客；regenerate 当只读；删 asset 当撤旧权；email 当可用证明。",
+        "en": "Share-copy as original resend; global limits for one case; regeneration as read-only; asset delete as revocation; email as delivery proof."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Shopify Digital Products resend and allowance scope",
+      "url": "https://help.shopify.com/en/manual/products/digital-service-product/digital-downloads.md"
+    },
+    {
+      "label": "WooCommerce permissions versions and file semantics",
+      "url": "https://woocommerce.com/document/digital-downloadable-product-handling/"
+    },
+    {
+      "label": "Adobe August20 downloadable delivery configuration",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/products/types/product-create-downloadable"
+    }
+  ]
+}

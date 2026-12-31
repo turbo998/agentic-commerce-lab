@@ -1,0 +1,144 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-w5t5QksehMvrgmpHeKAj8GlnJ+Ll1oHS481FbcDwWtQ='"><title>A one-hour threshold does not cap stale fallback age</title><style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cp-bg);color:var(--cp-text);
+font:18px/1.6 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1120px;padding:32px;margin:auto}header,section,aside{padding:24px;
+margin:24px 0;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:16px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.2}h2{font-size:25px}
+a{color:var(--cp-link)}code{font-family:Consolas,"Courier New",monospace}
+.eyebrow,.muted{color:var(--cp-text-muted)}.grid{display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+label{display:block;padding:12px;border:1px solid var(--cp-border);border-radius:10px;margin:12px 0}
+input[type=number]{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--cp-border-strong);
+background:var(--cp-surface-soft);color:var(--cp-text);font:inherit}
+input[type=checkbox]{margin-right:12px;accent-color:var(--cp-accent)}
+button{font:inherit;background:var(--cp-accent-soft);color:var(--cp-text);
+border:1px solid var(--cp-border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;margin:4px}
+button:hover{background:var(--cp-highlight)}a:focus-visible,button:focus-visible,input:focus-visible{
+outline:3px solid var(--cp-accent);outline-offset:3px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:12px;
+border-bottom:1px solid var(--cp-border);overflow-wrap:anywhere}
+.result{background:var(--cp-surface-soft);padding:16px;border-radius:10px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:56px;height:56px}
+.diagram{width:100%;height:auto}footer{color:var(--cp-text-muted);padding:16px}
+@media(max-width:600px){main{padding:12px}header,section,aside{padding:18px}table{font-size:15px}}
+</style></head><body><main><header><div class='eyebrow'>2026-12-31 · SYNTHETIC · not_measured</div><h1>A one-hour threshold does not cap stale fallback age</h1><p>Synthetic controls fetch no page, call no paid service and verify no real quote or purchase/payment.</p><a href='study.html'>中文 / English</a> · <a href='../../../docs/retail-agent-price-evidence-cache-fallback-age-selection-faq.en.md'>FAQ</a> · <a href='index.en.html'>7-Card study</a></header><noscript><p class='result'>Interactive simulation needs the packaged script. Read the FAQ; no evidence or costs are assumed.</p></noscript><section><h2>合成证据 / Synthetic evidence</h2><p class='muted'>A cache refresh policy does not prove returned age; verify current-evidence admission, native merchant quotation and buyer purchase/payment authority separately.</p><button type='button' data-preset='0'>Task only</button><button type='button' data-preset='1'>Cache set, source unknown</button><button type='button' data-preset='2'>Source known, not admitted</button><div class='grid'><div><label for='evidence-task'><input type='checkbox' data-evidence id='evidence-task'>Price-evidence task</label><label for='evidence-cache'><input type='checkbox' data-evidence id='evidence-cache'>Native cache contract</label><label for='evidence-provenance'><input type='checkbox' data-evidence id='evidence-provenance'>Source and actual time</label><label for='evidence-freshness'><input type='checkbox' data-evidence id='evidence-freshness'>Freshness admission</label><label for='evidence-quote'><input type='checkbox' data-evidence id='evidence-quote'>Current merchant quote</label></div><div><table><thead><tr><th scope='col'>Stage</th><th scope='col'>Evidence supplied</th></tr></thead><tbody id='evidence-output'></tbody></table></div></div></section><section><h2>合成预算 / Synthetic budget</h2><p>No default prices. Missing inputs remain not_measured; this is not an official quote.</p><div class='grid'><label for='cost-volume'>Synthetic price-evidence cases <small>(count)</small><input data-cost type='number' min='0' step='1' id='cost-volume'></label><label for='cost-primary'>Retrieval per case <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-primary'></label><label for='cost-operations'>Freshness checks per case <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-operations'></label></div><output class='result' id='cost-output' aria-live='polite'>not_measured</output></section><section><h2>Architecture</h2><img class='diagram' src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIHZpZXdCb3g9JzAgMCAyNTYwIDE0NDAnIHJvbGU9J2ltZycgYXJpYS1sYWJlbGxlZGJ5PSd0aXRsZSBkZXNjJyB4bWw6bGFuZz0nZW4nPjx0aXRsZSBpZD0ndGl0bGUnPkEgb25lLWhvdXIgdGhyZXNob2xkIGRvZXMgbm90IGNhcCBzdGFsZSBmYWxsYmFjayBhZ2U8L3RpdGxlPjxkZXNjIGlkPSdkZXNjJz5BcmNoaXRlY3R1cmFsIHN0dWR5OyBkZWNsYXJlZCBidXNpbmVzcyBzdGFnZXMgcmV0YWluIHNlcGFyYXRlIGV2aWRlbmNlLiBObyBtZWFzdXJlZCBtZXRyaWNzLjwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSdhcnJvdycgbWFya2VyV2lkdGg9JzgnIG1hcmtlckhlaWdodD0nOCcgcmVmWD0nNycgcmVmWT0nNCcgb3JpZW50PSdhdXRvJz48cGF0aCBkPSdNMCwwIEw4LDQgTDAsOCcgZmlsbD0nIzY0NzQ4QicvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0nMjU2MCcgaGVpZ2h0PScxNDQwJyBmaWxsPScjRkZGRkZGJy8+PGcgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFwdG9zLENhbGlicmksc2Fucy1zZXJpZic+PHRleHQgeD0nMTIwJyB5PScxMTUnIGZvbnQtc2l6ZT0nMjYnIGZpbGw9JyM0NzU1NjknPlNZTlRIRVRJQyBBUkNISVRFQ1RVUkUgwrcgbm90X21lYXN1cmVkPC90ZXh0Pjx0ZXh0IHg9JzEyMCcgeT0nMjE1JyBmb250LXNpemU9JzQ2JyBmaWxsPScjMEYxNzJBJz5BIG9uZS1ob3VyIHRocmVzaG9sZCBkb2VzIG5vdCBjYXAgc3RhbGUgZmFsbGJhY2sgYWdlPC90ZXh0PjxyZWN0IHg9JzEyMCcgeT0nMzAwJyB3aWR0aD0nMjMwMCcgaGVpZ2h0PScxMzAnIHJ4PScyMCcgZmlsbD0nIzBGMTcyQScvPjx0ZXh0IHg9JzE1MCcgeT0nMzYwJyBmb250LXNpemU9JzMwJyBmaWxsPScjRkZGRkZGJz5Db250cm9sIHBsYW5lOiBpZGVudGl0eSwgc2NvcGUsIGZlZXMsIGFwcHJvdmFsIGFuZCByZWNvdmVyeTwvdGV4dD48dGV4dCB4PScxNTAnIHk9JzQwNScgZm9udC1zaXplPScyNCcgZmlsbD0nI0NCRDVFMSc+TW9kZWwgcHJvcG9zZXM7IGRldGVybWluaXN0aWMgc2VydmljZXMgdmVyaWZ5LjwvdGV4dD48cmVjdCB4PScxMjAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTQ0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjEuIFByaWNlLWV2aWRlbmNlIHRhc2s8L3RleHQ+PHRleHQgeD0nMTQ0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J001NDAsNjMwIEg1ODAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzU4MCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PSc2MDQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+Mi4gTmF0aXZlIGNhY2hlIGNvbnRyYWN0PC90ZXh0Pjx0ZXh0IHg9JzYwNCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNMTAwMCw2MzAgSDEwNDAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzEwNDAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTA2NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz4zLiBTb3VyY2UgYW5kIGFjdHVhbCB0aW1lPC90ZXh0Pjx0ZXh0IHg9JzEwNjQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHBhdGggZD0nTTE0NjAsNjMwIEgxNTAwJyBmaWxsPSdub25lJyBzdHJva2U9JyM2NDc0OEInIHN0cm9rZS13aWR0aD0nNCcgbWFya2VyLWVuZD0ndXJsKCNhcnJvdyknLz48cmVjdCB4PScxNTAwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzE1MjQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+NC4gRnJlc2huZXNzIGFkbWlzc2lvbjwvdGV4dD48dGV4dCB4PScxNTI0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J00xOTIwLDYzMCBIMTk2MCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjNjQ3NDhCJyBzdHJva2Utd2lkdGg9JzQnIG1hcmtlci1lbmQ9J3VybCgjYXJyb3cpJy8+PHJlY3QgeD0nMTk2MCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PScxOTg0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjUuIEN1cnJlbnQgbWVyY2hhbnQgcXVvdGU8L3RleHQ+PHRleHQgeD0nMTk4NCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cmVjdCB4PScxMjAnIHk9Jzg0MCcgd2lkdGg9JzIzMDAnIGhlaWdodD0nMTIwJyByeD0nMjAnIGZpbGw9JyNFRUYyRjYnLz48dGV4dCB4PScxNTAnIHk9JzkxMCcgZm9udC1zaXplPScyOCcgZmlsbD0nIzBGMTcyQSc+RGF0YSBwbGFuZTogaW5kZXBlbmRlbnQgcmVzb3VyY2VzLCBldmVudHMsIG9yaWdpbmFsLW9yZGVyIGxpbmtzIGFuZCByZWNvbmNpbGlhdGlvbjwvdGV4dD48dGV4dCB4PScxMjAnIHk9JzEwOTUnIGZvbnQtc2l6ZT0nMjgnIGZpbGw9JyMwRjE3MkEnPlByb2R1Y3QgbGFiZWxzIG9ubHk7IG5vIHVudmVyaWZpZWQgdmVuZG9yIGljb25zLjwvdGV4dD48dGV4dCB4PScxMjAnIHk9JzEyODAnIGZvbnQtc2l6ZT0nMjQnIGZpbGw9JyM0NzU1NjknPlNvdXJjZS1saW5rZWQgRkFRIGFuZCBtZXJjaGFudCBwb2xpY2llcyByZW1haW4gYXV0aG9yaXRhdGl2ZTsgbm8gcGF5bWVudCBvciBwcm9kdWN0aW9uIEFQSSBleGVjdXRlZC48L3RleHQ+PC9nPjwvc3ZnPgo=' alt='A one-hour threshold does not cap stale fallback age'><a href='architecture.en.svg'>2560 × 1440 SVG</a></section><aside><h2>Official evidence</h2><ul><li><a href='https://docs.exa.ai/reference/get-contents'>Exa current Contents age fallback snapshot and status contract</a></li><li><a href='https://docs.firecrawl.dev/api-reference/endpoint/scrape'>Firecrawl Scrapev2 maxAge minAge and missing cache</a></li></ul></aside><footer><p>Text product labels only; no unverified vendor icons or endorsement.</p><p>AI-assisted architectural synthesis. No vendor API, payment or measured model evaluation executed.</p></footer></main><script>(() => {
+  const param = new URLSearchParams(window.location.search).get("scoutTheme");
+  const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+const study={"stages": [{"key": "task", "label": {"zh-CN": "价格证据任务", "en": "Price-evidence task"}}, {"key": "cache", "label": {"zh-CN": "原生cache契约", "en": "Native cache contract"}}, {"key": "provenance", "label": {"zh-CN": "真实来源和时间", "en": "Source and actual time"}}, {"key": "freshness", "label": {"zh-CN": "新鲜度准入", "en": "Freshness admission"}}, {"key": "quote", "label": {"zh-CN": "买家当前商户报价", "en": "Current merchant quote"}}], "presets": [{"label": {"zh-CN": "仅知价格任务", "en": "Task only"}, "evidence": ["task"]}, {"label": {"zh-CN": "Cache已定来源未知", "en": "Cache set, source unknown"}, "evidence": ["task", "cache"]}, {"label": {"zh-CN": "来源已知未准入", "en": "Source known, not admitted"}, "evidence": ["task", "cache", "provenance"]}], "cost_fields": [{"key": "volume", "label": {"zh-CN": "合成价格证据case数", "en": "Synthetic price-evidence cases"}, "unit": "count"}, {"key": "primary", "label": {"zh-CN": "每case获取预算", "en": "Retrieval per case"}, "unit": "USD/item"}, {"key": "operations", "label": {"zh-CN": "每case新鲜度核验预算", "en": "Freshness checks per case"}, "unit": "USD/item"}], "cost_formula": "volume * (primary + operations)", "finding": {"zh-CN": "合成控件不抓取网页、不调用付费服务、不核真实报价或下单付款。", "en": "Synthetic controls fetch no page, call no paid service and verify no real quote or purchase/payment."}, "boundary": {"zh-CN": "Cache刷新策略不自动证明返回年龄；当前证据准入、商户报价与买家购买付款授权各自核实。", "en": "A cache refresh policy does not prove returned age; verify current-evidence admission, native merchant quotation and buyer purchase/payment authority separately."}};const language="en";
+
+const localized = value => value[language];
+const checked = key => document.getElementById('evidence-' + key).checked;
+const output = document.getElementById('evidence-output');
+function refreshEvidence() {
+  output.replaceChildren();
+  for (const stage of study.stages) {
+    const row = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row'; name.textContent = localized(stage.label);
+    const value = document.createElement('td');
+    value.textContent = checked(stage.key)
+      ? (language === 'en' ? 'Synthetic evidence supplied' : '已给定合成证据')
+      : 'not_measured';
+    row.append(name, value); output.append(row);
+  }
+}
+for (const input of document.querySelectorAll('[data-evidence]')) {
+  input.addEventListener('change', refreshEvidence);
+}
+for (const button of document.querySelectorAll('[data-preset]')) {
+  button.addEventListener('click', () => {
+    const preset = study.presets[Number(button.dataset.preset)];
+    for (const stage of study.stages) {
+      document.getElementById('evidence-' + stage.key).checked = preset.evidence.includes(stage.key);
+    }
+    refreshEvidence();
+  });
+}
+const costOutput = document.getElementById('cost-output');
+function refreshCost() {
+  const values = {};
+  for (const field of study.cost_fields) {
+    const raw = document.getElementById('cost-' + field.key).value.trim();
+    if (raw === '') { costOutput.textContent = 'not_measured'; return; }
+    const value = Number(raw);
+    const [whole, fraction = ''] = raw.split('.');
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    const validCount = /^(0|[1-9][0-9]*)$/.test(raw) && Number.isSafeInteger(value);
+    const validMoney = /^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(raw)
+      && Number.isSafeInteger(cents);
+    if (!Number.isFinite(value) || value < 0 ||
+        (field.unit === 'count' ? !validCount : !validMoney)) {
+      costOutput.textContent = language === 'en' ? 'Invalid synthetic input' : '合成输入无效';
+      return;
+    }
+    values[field.key] = field.unit === 'count' ? value : cents;
+  }
+  let totalCents;
+  if (study.cost_formula === 'volume * (carrier + operations)') {
+    totalCents = values.volume * (values.carrier + values.operations);
+  } else if (study.cost_formula === 'volume * (primary + operations)') {
+    totalCents = values.volume * (values.primary + values.operations);
+  } else { throw new Error('Unsupported reviewed cost formula'); }
+  if (!Number.isSafeInteger(totalCents)) {
+    costOutput.textContent = language === 'en' ? 'Input exceeds numeric range' : '输入超出数值范围';
+    return;
+  }
+  costOutput.textContent = 'SYNTHETIC · USD ' + (totalCents / 100).toFixed(2) + ' · not an invoice';
+}
+for (const input of document.querySelectorAll('[data-cost]')) {
+  input.addEventListener('input', refreshCost);
+}
+refreshEvidence();refreshCost();
+</script></body></html>

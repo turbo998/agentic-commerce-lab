@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title description">
+<title id="title">Voice-commerce tool ownership / 语音商业工具执行权威</title>
+<desc id="description">OpenAI Realtime and Azure Voice Live distinguish application function execution from API-managed remote MCP. Actual merchant adapters validate exact commercial authority. Response and call completion do not substitute for native order and payment receipts. The offline demo executes no provider or merchant operations.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#334155"/></marker></defs>
+<rect width="1000" height="610" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">
+<text x="36" y="46" font-size="26" font-weight="700">Speech done, tool done and order proof are different</text>
+<text x="36" y="80" font-size="16">SYNTHETIC ARCHITECTURE · not_measured · no audio, voice API or merchant execution</text>
+<g fill="#ffffff" stroke="#64748b" stroke-width="2">
+<rect x="36" y="130" width="260" height="110" rx="12"/><rect x="370" y="130" width="260" height="110" rx="12"/><rect x="704" y="130" width="260" height="110" rx="12"/>
+<rect x="704" y="340" width="260" height="110" rx="12"/><rect x="370" y="340" width="260" height="110" rx="12"/><rect x="36" y="340" width="260" height="110" rx="12"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="166" y="168">Buyer / voice interface</text><text x="166" y="201" font-size="16">exact current commercial intent</text>
+<text x="500" y="168">Realtime / Voice Live</text><text x="500" y="201" font-size="16">response + call lifecycle</text>
+<text x="834" y="168">App function / MCP</text><text x="834" y="201" font-size="16">identify the actual executor</text>
+<text x="834" y="378">Merchant policy / quote</text><text x="834" y="411" font-size="16">revalidate before commitment</text>
+<text x="500" y="378">Native order / payment</text><text x="500" y="411" font-size="16">separate authoritative receipts</text>
+<text x="166" y="378">Truthful status / owner</text><text x="166" y="411" font-size="16">unknown intent needs recovery</text>
+</g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M296 185H370"/><path d="M630 185H704"/><path d="M834 240V340"/><path d="M704 395H630"/><path d="M370 395H296"/><path d="M500 240V340"/>
+</g>
+<text x="36" y="506" font-size="18" font-weight="700">Function runs in the app; remote MCP runs through the voice API.</text>
+<text x="36" y="538" font-size="16">Client observation and stopping playback cannot undo a running merchant write.</text>
+<text x="36" y="575" font-size="14">Text product labels only. No substitute vendor icons, logos or endorsement.</text>
+</g></svg>

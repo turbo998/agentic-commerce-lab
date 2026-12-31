@@ -1,0 +1,363 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "月度开票不必重置年度用量阶梯",
+    "en": "Monthly invoices need not reset annual usage tiers"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "月度票据不必重新计算年度阶梯",
+        "en": "Monthly invoices can retain annual tier progress"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Orb cumulative limited beta 分 rating/invoice cycle；threshold 是金额触发非日历；Stripe anchor reset 会影响 tiers；already invoiced 不等于 paid。",
+          "绑定合同/customer/subscription，分 rating window、invoice cadence 和实际 collection。"
+        ],
+        "en": [
+          "Orb cumulative limited beta separates rating/invoice cycles; thresholds are monetary, Stripe anchors affect tiers, and previously invoiced does not mean paid.",
+          "Bind contract/customer/subscription and separate rating window, invoice cadence and actual collection."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定合同/customer/subscription，分 rating window、invoice cadence 和实际 collection。",
+          "合成案例：客户要月票但保留年度用量阶梯，Agent 不能把 price 改成每月重算，或把旧未付票当已付款抵掉。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind contract/customer/subscription and separate rating window, invoice cadence and actual collection.",
+          "Synthetic case: monthly bills retain annual tiers; do not reset prices monthly or treat old unpaid invoices as collected cash.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Orb cumulative 是有限客户 beta",
+        "en": "Orb cumulative invoicing is limited beta"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：客户要月票但保留年度用量阶梯，Agent 不能把 price 改成每月重算，或把旧未付票当已付款抵掉。",
+          "核 Orb cumulative beta，金额 threshold 不替代月历；Stripe reset anchor 与 graduated/volume 需明确批准。",
+          "按逐期数量/金额导出增量票，保留 prior-invoiced offsets，旧应收、credit 与现金独立。"
+        ],
+        "en": [
+          "Synthetic case: monthly bills retain annual tiers; do not reset prices monthly or treat old unpaid invoices as collected cash.",
+          "Verify Orb cumulative beta; monetary thresholds are not calendars, and Stripe anchor/tier effects need approval.",
+          "Export per-period increments with prior-invoiced offsets; keep old receivables, credits and cash separate."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "已开票不等于已收现金",
+        "en": "Previously invoiced does not mean paid"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定合同/customer/subscription，分 rating window、invoice cadence 和实际 collection。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind contract/customer/subscription and separate rating window, invoice cadence and actual collection."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Annual tiers 月票",
+              "必须月度重置吗",
+              null,
+              "核 cumulative 双周期资格"
+            ],
+            [
+              "Already invoiced",
+              "就是已付吗",
+              null,
+              "旧应收与现金另查"
+            ],
+            [
+              "Threshold reached",
+              "就是固定月日吗",
+              null,
+              "按金额触发/anchor 规则"
+            ]
+          ],
+          "en": [
+            [
+              "Annual tiers monthly invoices",
+              "Must reset monthly",
+              null,
+              "Verify cumulative dual-cycle eligibility"
+            ],
+            [
+              "Already invoiced",
+              "Already paid",
+              null,
+              "Read receivables and cash"
+            ],
+            [
+              "Threshold reached",
+              "Fixed calendar date",
+              null,
+              "Monetary trigger and anchor rules"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Threshold 触发不是月度日程",
+        "en": "Monetary thresholds are not monthly schedules"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议计费时钟记录，非统一 API\ncontract_customer_subscription: <bound>\nrating_window_tier_model: <actual>\ninvoicing_cadence_or_threshold: <approved>\nprior_invoiced_not_paid: <separate>\nperiod_quantity_increment: <scoped>\ncredits_receivables_cash: <read>",
+          "建议处理流\nread approved pricing window and cadence\nverify native beta/model eligibility\napprove anchor and issuance consequences\napply only supported scoped configuration\nread incremental period invoices/offsets\nreconcile old debt credits and real payments"
+        ],
+        "en": [
+          "Suggested billing clocks, not universal API\ncontract_customer_subscription: <bound>\nrating_window_tier_model: <actual>\ninvoicing_cadence_or_threshold: <approved>\nprior_invoiced_not_paid: <separate>\nperiod_quantity_increment: <scoped>\ncredits_receivables_cash: <read>",
+          "Suggested processing flow\nread approved pricing window and cadence\nverify native beta/model eligibility\napprove anchor and issuance consequences\napply only supported scoped configuration\nread incremental period invoices/offsets\nreconcile old debt credits and real payments"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Stripe anchor reset 会重置 tier 窗口",
+        "en": "Stripe anchor reset changes the tier window"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "按逐期数量/金额导出增量票，保留 prior-invoiced offsets，旧应收、credit 与现金独立。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Export per-period increments with prior-invoiced offsets; keep old receivables, credits and cash separate."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Orb beta 不可用",
+              null,
+              null,
+              null
+            ],
+            [
+              "旧票未付但已计入 prior invoiced",
+              null,
+              null,
+              null
+            ],
+            [
+              "Anchor reset 或 descending volume",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Orb beta unavailable",
+              null,
+              null,
+              null
+            ],
+            [
+              "Old invoice unpaid but previously invoiced",
+              null,
+              null,
+              null
+            ],
+            [
+              "Anchor reset or descending volume",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Volume 调整可能产生负发票行",
+        "en": "Volume adjustments can produce negative lines"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合同审核、rating/invoice、逐期导出、credit/collection 分列；无实测省费或通用 cadence 单价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget contract review, rating/invoices, period exports and credit/collection; no measured savings or universal cadence rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "增量票 应收 credit 现金分别对账",
+        "en": "Reconcile invoice increments debt credits and cash"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "准确长 pricing window、真实发行触发、beta 资格、逐期增量与独立旧债现金。",
+        "en": "Actual pricing window, issuance trigger, beta eligibility, period increments and separate old debt/cash."
+      },
+      "not_for": {
+        "zh-CN": "月票必重置年 tiers；threshold 当月历；累计数逐月重复；已票当已付；负行自动退现金。",
+        "en": "Monthly bill resets annual tiers; thresholds as calendars; repeated cumulative exports; invoiced as paid; negative lines as cash refunds."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Orb cumulative limited beta and per-period exports",
+      "url": "https://docs.withorb.com/invoicing/cumulative-invoicing"
+    },
+    {
+      "label": "Orb monetary thresholds and overlapping prefixes",
+      "url": "https://docs.withorb.com/invoicing/threshold-invoicing"
+    },
+    {
+      "label": "Stripe anchors tier preservation and cutoff",
+      "url": "https://docs.stripe.com/billing/subscriptions/usage-based/thresholds"
+    },
+    {
+      "label": "Stripe volume versus graduated pricing",
+      "url": "https://docs.stripe.com/subscriptions/pricing-models/tiered-pricing?locale=en-GB"
+    }
+  ]
+}

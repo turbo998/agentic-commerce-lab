@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "报告外部退款不会执行真实资金退款",
+    "en": "Reporting an external refund does not move funds"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "Report refund 不是第二条退款轨道",
+        "en": "Report refund is not another refund rail"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Stripe 第三方收款需真实处理商先执行，再报告 PaymentRecord/关联发票 credit note；PayPal 原生和外部记录有不同来源，Agent 不靠 paid 标签推断资金。",
+          "以真实商户/处理商/发票/金额币种回执匹配，不从自由文本报告 guaranteed/refunded。"
+        ],
+        "en": [
+          "Actual processor collection/refund precedes Stripe record/invoice/credit-note reconciliation; preserve PayPal native/external provenance rather than trusting paid labels.",
+          "Match actual merchant/processor/invoice/amount/currency evidence; do not report terminal facts from free text."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "以真实商户/处理商/发票/金额币种回执匹配，不从自由文本报告 guaranteed/refunded。",
+          "合成案例：SaaS 客户通过区域处理商支付并部分退款，Agent 要同步 Billing/发票记录，不能再次扣款或把报告当真实退款。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Match actual merchant/processor/invoice/amount/currency evidence; do not report terminal facts from free text.",
+          "Synthetic case: regional-processor payment and partial refund need Billing/invoice synchronization, not another charge or record-as-refund assumption.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "外部处理商先执行，Stripe 后记录",
+        "en": "External processing precedes Stripe reporting"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：SaaS 客户通过区域处理商支付并部分退款，Agent 要同步 Billing/发票记录，不能再次扣款或把报告当真实退款。",
+          "同一支付重试沿用 PaymentRecord attempts；核验 own-processor 国家、checkout 与 recovery 限制。",
+          "退款先在真实处理商执行，再按明确部分金额报告并关联 credit note，产品应用独立核验。"
+        ],
+        "en": [
+          "Synthetic case: regional-processor payment and partial refund need Billing/invoice synchronization, not another charge or record-as-refund assumption.",
+          "Reuse PaymentRecord attempts and verify own-processor country, checkout and recovery constraints.",
+          "Refund at the actual processor first, report explicit partial amounts, link credit notes and verify product application separately."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "尝试历史不能变成多笔重复支付",
+        "en": "Attempt history must not duplicate payments"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "以真实商户/处理商/发票/金额币种回执匹配，不从自由文本报告 guaranteed/refunded。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Match actual merchant/processor/invoice/amount/currency evidence; do not report terminal facts from free text."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "report_refund 成功",
+              "顾客钱已到账吗",
+              null,
+              "需真实处理商退款回执"
+            ],
+            [
+              "Default intent cancelled",
+              "必须再次收款吗",
+              null,
+              "核验外部集成预期状态"
+            ],
+            [
+              "处理商在支持国家",
+              "商户一定有资格吗",
+              null,
+              "分别核验 business country"
+            ]
+          ],
+          "en": [
+            [
+              "report_refund succeeds",
+              "Funds delivered",
+              null,
+              "Require actual processor evidence"
+            ],
+            [
+              "Default intent cancelled",
+              "Collect again",
+              null,
+              "Check expected external-flow behavior"
+            ],
+            [
+              "Processor country supported",
+              "Merchant eligible",
+              null,
+              "Check business country separately"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "商户 发票与提供方回执绑定",
+        "en": "Bind merchant invoice and provider evidence"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议对账记录，非统一 API\nmerchant_processor: <verified scope>\ninvoice_customer: <actual obligation>\nexternal_reference: <provider result>\namount_currency: <factual>\nrecord_attempt: <stable history>\ncredit_product: <separate outcomes>",
+          "建议控制流\nactual authorized processor operation\nverify result and invoice match\nreport original payment or refund\nattach supported accounting relationship\nread original record and invoice\nverify product applied state separately"
+        ],
+        "en": [
+          "Suggested reconciliation record, not universal API\nmerchant_processor: <verified scope>\ninvoice_customer: <actual obligation>\nexternal_reference: <provider result>\namount_currency: <factual>\nrecord_attempt: <stable history>\ncredit_product: <separate outcomes>",
+          "Suggested control flow\nactual authorized processor operation\nverify result and invoice match\nreport original payment or refund\nattach supported accounting relationship\nread original record and invoice\nverify product applied state separately"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Cancelled default intent 可以是预期行为",
+        "en": "Cancelled default intents can be expected"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "退款先在真实处理商执行，再按明确部分金额报告并关联 credit note，产品应用独立核验。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Refund at the actual processor first, report explicit partial amounts, link credit notes and verify product application separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "报告成功但资金证据缺失",
+              null,
+              null,
+              null
+            ],
+            [
+              "部分退款省略 amount",
+              null,
+              null,
+              null
+            ],
+            [
+              "每次尝试创建新 record",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Reported success without funds evidence",
+              null,
+              null,
+              null
+            ],
+            [
+              "Omit partial-refund amount",
+              null,
+              null,
+              null
+            ],
+            [
+              "New record for each attempt",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Off-Stripe 不等于免费 Billing",
+        "en": "Off-Stripe is not free Billing"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "外部处理、Billing/Invoicing 适用量、模型匹配、持久引用与财务异常分列；无统一记录费或实测对账提升。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate external processing, applicable Billing/Invoicing volume, model matching, durable references and finance exceptions; no universal fee or measured lift.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "核验资金 记录 发票与产品状态",
+        "en": "Verify funds records invoices and access"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实提供方证据、有来源记录、同义务尝试历史、独立发票产品状态。",
+        "en": "Actual provider evidence, source-aware records, consolidated attempts and independent invoice/product state."
+      },
+      "not_for": {
+        "zh-CN": "paid 标签当银行证明；report 当资金动作；取消项盲重扣；外部退款再走原生退款。",
+        "en": "Paid labels as bank evidence; reports as money actions; blind recollection; refunding twice across rails."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Stripe own-processor Billing and eligibility",
+      "url": "https://docs.stripe.com/billing/subscriptions/third-party-payment-processing.md?process-payments-third-party=own-processor"
+    },
+    {
+      "label": "Stripe PaymentRecord and preview entries",
+      "url": "https://docs.stripe.com/payments/payment-records"
+    },
+    {
+      "label": "PayPal native and external invoice records",
+      "url": "https://developer.paypal.com/invoicing/core-concepts.md"
+    },
+    {
+      "label": "Stripe 2025-10-29 invoice record support",
+      "url": "https://docs.stripe.com/changelog/clover/2025-10-29/invoicing-payment-records"
+    },
+    {
+      "label": "Stripe invoice payment attachment",
+      "url": "https://docs.stripe.com/api/invoices/attach_payment"
+    },
+    {
+      "label": "Stripe refund reporting",
+      "url": "https://docs.stripe.com/api/payment-record/report-refund/report"
+    }
+  ]
+}

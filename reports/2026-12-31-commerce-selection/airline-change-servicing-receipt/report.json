@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "报告航变已接受不等于向航司执行接受",
+    "en": "Reporting acceptance is not accepting with the airline"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "接受记录不是实际航司服务",
+        "en": "Acceptance records are not airline servicing"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Duffel 原生 accept 与自有 IATA 外部处理报告不同；Travelport 产品/provider 范围和机票服务需验证；Amadeus 票后服务归签约 consolidator。",
+          "读取 current AIC、added/removed 与 actions，保留变化后的航段引用和公司/旅客范围。"
+        ],
+        "en": [
+          "Duffel native accept differs from own-IATA external-action reporting; verify Travelport product/provider/ticket scope and Amadeus consolidator servicing.",
+          "Read current AIC, added/removed and actions; preserve changed segment and traveler/company scope."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "读取 current AIC、added/removed 与 actions，保留变化后的航段引用和公司/旅客范围。",
+          "合成案例：航司改变企业员工行程，Agent 必须核验当前替代、旅客决定与实际服务路径，不能只回填 accepted 清待办。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Read current AIC, added/removed and actions; preserve changed segment and traveler/company scope.",
+          "Synthetic case: an airline changes a corporate itinerary; verify replacement, traveler decision and actual service rather than only filling accepted.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Duffel Update 仅报告已外部处理动作",
+        "en": "Duffel Update reports external handling"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：航司改变企业员工行程，Agent 必须核验当前替代、旅客决定与实际服务路径，不能只回填 accepted 清待办。",
+          "区分原生接受和外部处理后报告；按 Travelport 产品/provider 与 consolidator 资格选路。",
+          "接受、机票重签/验证、附加服务和资金结果独立核验，未知不触发重复购买。"
+        ],
+        "en": [
+          "Synthetic case: an airline changes a corporate itinerary; verify replacement, traveler decision and actual service rather than only filling accepted.",
+          "Separate native acceptance from reporting external handling; select actual product/provider/consolidator support.",
+          "Verify acceptance, ticket servicing, ancillaries and funds separately; unknown does not justify duplicate purchases."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "正常航段状态不是完整机票回执",
+        "en": "Normal segment status is not ticket evidence"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "读取 current AIC、added/removed 与 actions，保留变化后的航段引用和公司/旅客范围。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Read current AIC, added/removed and actions; preserve changed segment and traveler/company scope."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "PATCH action_taken",
+              "替代原生 accept 吗",
+              null,
+              "仅限定外部服务后记账"
+            ],
+            [
+              "HK 状态",
+              "票据一定重签了吗",
+              null,
+              "按航司读票据证据"
+            ],
+            [
+              "只批一个航段",
+              "可整单 ack 吗",
+              null,
+              "核验 provider 和作用范围"
+            ]
+          ],
+          "en": [
+            [
+              "PATCH action_taken",
+              "Replace native accept",
+              null,
+              "Report external servicing only"
+            ],
+            [
+              "HK status",
+              "Ticket certainly reissued",
+              null,
+              "Read carrier-specific ticket evidence"
+            ],
+            [
+              "One leg approved",
+              "Ack whole record",
+              null,
+              "Verify provider and action scope"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "批准绑定当前航变与替代范围",
+        "en": "Bind approval to the current replacement"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议航变服务记录，非统一 API\norder_aic: <current associations>\nreplacement: <added removed scope>\nservicing_owner: <platform agency carrier>\naction: <native or external report>\napproval: <traveler company>\nreceipts: <ticket ancillary funds>",
+          "建议服务流\nread current AIC and actions\nexplain current replacement\napprove exact supported decision\nnative accept or actual external handling\nreport external action only afterward\nread booking ticket ancillary and funds"
+        ],
+        "en": [
+          "Suggested servicing record, not universal API\norder_aic: <current associations>\nreplacement: <added removed scope>\nservicing_owner: <platform agency carrier>\naction: <native or external report>\napproval: <traveler company>\nreceipts: <ticket ancillary funds>",
+          "Suggested servicing flow\nread current AIC and actions\nexplain current replacement\napprove exact supported decision\nnative accept or actual external handling\nreport external action only afterward\nread booking ticket ancillary and funds"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "整单 acknowledgment 不能冒充逐段处理",
+        "en": "Whole-record acknowledgment is not one-leg scope"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "接受、机票重签/验证、附加服务和资金结果独立核验，未知不触发重复购买。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Verify acceptance, ticket servicing, ancillaries and funds separately; unknown does not justify duplicate purchases."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "替代航段 ID 改变",
+              null,
+              null,
+              null
+            ],
+            [
+              "External report 先于真实服务",
+              null,
+              null,
+              null
+            ],
+            [
+              "Provider 只支持全段处理",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Replacement segment IDs change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Report before external handling",
+              null,
+              null,
+              null
+            ],
+            [
+              "Provider supports all-leg scope only",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "清队列不是实测可出行结果",
+        "en": "Cleared queues are not travel-ready measurements"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "事件/订单读取、模型解释、航司/TMC 服务、票据附加服务对账和资金异常分列；无免费改签或耗时排名。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate event/order reads, model explanation, carrier/TMC service, ticket/ancillary reconciliation and funds exceptions; no free-change or speed ranking.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "按责任服务方验证票据和资金",
+        "en": "Verify tickets and funds with the servicing owner"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "当前替代范围、旅客公司批准、实际有责服务方与独立商业回执。",
+        "en": "Current replacement scope, traveler/company approval, accountable servicing and separate receipts."
+      },
+      "not_for": {
+        "zh-CN": "回填 accepted 代替服务；HK 当出票证明；逐段批准扩大整单；未知就再买票。",
+        "en": "Accepted field as servicing; HK as issuance proof; one-leg approval expanded to all; uncertainty triggers another ticket."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Duffel v2 AIC and external reporting",
+      "url": "https://duffel.com/docs/api/v2/airline-initiated-changes"
+    },
+    {
+      "label": "Duffel v2 native AIC accept",
+      "url": "https://duffel.com/docs/api/v2/airline-initiated-changes/accept-airline-initiated-changes"
+    },
+    {
+      "label": "Travelport Smartpoint NDC disruption handling",
+      "url": "https://support.travelport.com/webhelp/smartpointcloud/Content/SPC/OCN.htm"
+    },
+    {
+      "label": "Travelport Universal acknowledgment scope",
+      "url": "https://support.travelport.com/webhelp/uapi/Content/Booking/Modify/Schedule_Changes/Accepting_All_Schedule_Changes.htm"
+    },
+    {
+      "label": "Amadeus official consolidator service boundary",
+      "url": "https://amadeus4dev.github.io/developer-guides/faq/"
+    }
+  ]
+}

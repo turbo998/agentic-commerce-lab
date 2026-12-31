@@ -1,0 +1,144 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-43yPZO2Lzw8MJM8aJYYlgaOaRZZ/AX85ooJzNqQmbs0='"><title>Reporting an external refund does not move funds</title><style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cp-bg);color:var(--cp-text);
+font:18px/1.6 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1120px;padding:32px;margin:auto}header,section,aside{padding:24px;
+margin:24px 0;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:16px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.2}h2{font-size:25px}
+a{color:var(--cp-link)}code{font-family:Consolas,"Courier New",monospace}
+.eyebrow,.muted{color:var(--cp-text-muted)}.grid{display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+label{display:block;padding:12px;border:1px solid var(--cp-border);border-radius:10px;margin:12px 0}
+input[type=number]{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--cp-border-strong);
+background:var(--cp-surface-soft);color:var(--cp-text);font:inherit}
+input[type=checkbox]{margin-right:12px;accent-color:var(--cp-accent)}
+button{font:inherit;background:var(--cp-accent-soft);color:var(--cp-text);
+border:1px solid var(--cp-border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;margin:4px}
+button:hover{background:var(--cp-highlight)}a:focus-visible,button:focus-visible,input:focus-visible{
+outline:3px solid var(--cp-accent);outline-offset:3px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:12px;
+border-bottom:1px solid var(--cp-border);overflow-wrap:anywhere}
+.result{background:var(--cp-surface-soft);padding:16px;border-radius:10px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:56px;height:56px}
+.diagram{width:100%;height:auto}footer{color:var(--cp-text-muted);padding:16px}
+@media(max-width:600px){main{padding:12px}header,section,aside{padding:18px}table{font-size:15px}}
+</style></head><body><main><header><div class='eyebrow'>2026-12-31 · SYNTHETIC · not_measured</div><h1>Reporting an external refund does not move funds</h1><p>Synthetic evidence processes no funds, reports no real payment, attaches no invoice and changes no access.</p><a href='study.html'>中文 / English</a> · <a href='../../../docs/saas-agent-external-payment-record-reconciliation-selection-faq.en.md'>FAQ</a> · <a href='index.en.html'>7-Card study</a></header><noscript><p class='result'>Interactive simulation needs the packaged script. Read the FAQ; no evidence or costs are assumed.</p></noscript><section><h2>合成证据 / Synthetic evidence</h2><p class='muted'>Actual processing, payment records, invoice allocation and product application are separate facts.</p><button type='button' data-preset='0'>Scope only</button><button type='button' data-preset='1'>Funds, not recorded</button><button type='button' data-preset='2'>Accounting, access pending</button><div class='grid'><div><label for='evidence-scope'><input type='checkbox' data-evidence id='evidence-scope'>Merchant invoice</label><label for='evidence-provider'><input type='checkbox' data-evidence id='evidence-provider'>Processor outcome</label><label for='evidence-record'><input type='checkbox' data-evidence id='evidence-record'>Payment record</label><label for='evidence-accounting'><input type='checkbox' data-evidence id='evidence-accounting'>Invoice accounting</label><label for='evidence-product'><input type='checkbox' data-evidence id='evidence-product'>Product outcome</label></div><div><table><thead><tr><th scope='col'>Stage</th><th scope='col'>Evidence supplied</th></tr></thead><tbody id='evidence-output'></tbody></table></div></div></section><section><h2>合成预算 / Synthetic budget</h2><p>No default prices. Missing inputs remain not_measured; this is not an official quote.</p><div class='grid'><label for='cost-volume'>Synthetic reconciliation cases <small>(count)</small><input data-cost type='number' min='0' step='1' id='cost-volume'></label><label for='cost-primary'>Models/integration per case <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-primary'></label><label for='cost-operations'>Finance/exceptions per case <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-operations'></label></div><output class='result' id='cost-output' aria-live='polite'>not_measured</output></section><section><h2>Architecture</h2><img class='diagram' src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIHZpZXdCb3g9JzAgMCAyNTYwIDE0NDAnIHJvbGU9J2ltZycgYXJpYS1sYWJlbGxlZGJ5PSd0aXRsZSBkZXNjJyB4bWw6bGFuZz0nZW4nPjx0aXRsZSBpZD0ndGl0bGUnPlJlcG9ydGluZyBhbiBleHRlcm5hbCByZWZ1bmQgZG9lcyBub3QgbW92ZSBmdW5kczwvdGl0bGU+PGRlc2MgaWQ9J2Rlc2MnPkFyY2hpdGVjdHVyYWwgc3R1ZHk7IGRlY2xhcmVkIGJ1c2luZXNzIHN0YWdlcyByZXRhaW4gc2VwYXJhdGUgZXZpZGVuY2UuIE5vIG1lYXN1cmVkIG1ldHJpY3MuPC9kZXNjPjxkZWZzPjxtYXJrZXIgaWQ9J2Fycm93JyBtYXJrZXJXaWR0aD0nOCcgbWFya2VySGVpZ2h0PSc4JyByZWZYPSc3JyByZWZZPSc0JyBvcmllbnQ9J2F1dG8nPjxwYXRoIGQ9J00wLDAgTDgsNCBMMCw4JyBmaWxsPScjNjQ3NDhCJy8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIGZpbGw9JyNGRkZGRkYnLz48ZyBmb250LWZhbWlseT0nU2Vnb2UgVUksQXB0b3MsQ2FsaWJyaSxzYW5zLXNlcmlmJz48dGV4dCB4PScxMjAnIHk9JzExNScgZm9udC1zaXplPScyNicgZmlsbD0nIzQ3NTU2OSc+U1lOVEhFVElDIEFSQ0hJVEVDVFVSRSDCtyBub3RfbWVhc3VyZWQ8L3RleHQ+PHRleHQgeD0nMTIwJyB5PScyMTUnIGZvbnQtc2l6ZT0nNDYnIGZpbGw9JyMwRjE3MkEnPlJlcG9ydGluZyBhbiBleHRlcm5hbCByZWZ1bmQgZG9lcyBub3QgbW92ZSBmdW5kczwvdGV4dD48cmVjdCB4PScxMjAnIHk9JzMwMCcgd2lkdGg9JzIzMDAnIGhlaWdodD0nMTMwJyByeD0nMjAnIGZpbGw9JyMwRjE3MkEnLz48dGV4dCB4PScxNTAnIHk9JzM2MCcgZm9udC1zaXplPSczMCcgZmlsbD0nI0ZGRkZGRic+Q29udHJvbCBwbGFuZTogaWRlbnRpdHksIHNjb3BlLCBmZWVzLCBhcHByb3ZhbCBhbmQgcmVjb3Zlcnk8L3RleHQ+PHRleHQgeD0nMTUwJyB5PSc0MDUnIGZvbnQtc2l6ZT0nMjQnIGZpbGw9JyNDQkQ1RTEnPk1vZGVsIHByb3Bvc2VzOyBkZXRlcm1pbmlzdGljIHNlcnZpY2VzIHZlcmlmeS48L3RleHQ+PHJlY3QgeD0nMTIwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzE0NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz4xLiBNZXJjaGFudCBpbnZvaWNlPC90ZXh0Pjx0ZXh0IHg9JzE0NCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNNTQwLDYzMCBINTgwJyBmaWxsPSdub25lJyBzdHJva2U9JyM2NDc0OEInIHN0cm9rZS13aWR0aD0nNCcgbWFya2VyLWVuZD0ndXJsKCNhcnJvdyknLz48cmVjdCB4PSc1ODAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nNjA0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjIuIFByb2Nlc3NvciBvdXRjb21lPC90ZXh0Pjx0ZXh0IHg9JzYwNCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNMTAwMCw2MzAgSDEwNDAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzEwNDAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTA2NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz4zLiBQYXltZW50IHJlY29yZDwvdGV4dD48dGV4dCB4PScxMDY0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J00xNDYwLDYzMCBIMTUwMCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjNjQ3NDhCJyBzdHJva2Utd2lkdGg9JzQnIG1hcmtlci1lbmQ9J3VybCgjYXJyb3cpJy8+PHJlY3QgeD0nMTUwMCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PScxNTI0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjQuIEludm9pY2UgYWNjb3VudGluZzwvdGV4dD48dGV4dCB4PScxNTI0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J00xOTIwLDYzMCBIMTk2MCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjNjQ3NDhCJyBzdHJva2Utd2lkdGg9JzQnIG1hcmtlci1lbmQ9J3VybCgjYXJyb3cpJy8+PHJlY3QgeD0nMTk2MCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PScxOTg0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjUuIFByb2R1Y3Qgb3V0Y29tZTwvdGV4dD48dGV4dCB4PScxOTg0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxyZWN0IHg9JzEyMCcgeT0nODQwJyB3aWR0aD0nMjMwMCcgaGVpZ2h0PScxMjAnIHJ4PScyMCcgZmlsbD0nI0VFRjJGNicvPjx0ZXh0IHg9JzE1MCcgeT0nOTEwJyBmb250LXNpemU9JzI4JyBmaWxsPScjMEYxNzJBJz5EYXRhIHBsYW5lOiBpbmRlcGVuZGVudCByZXNvdXJjZXMsIGV2ZW50cywgb3JpZ2luYWwtb3JkZXIgbGlua3MgYW5kIHJlY29uY2lsaWF0aW9uPC90ZXh0Pjx0ZXh0IHg9JzEyMCcgeT0nMTA5NScgZm9udC1zaXplPScyOCcgZmlsbD0nIzBGMTcyQSc+UHJvZHVjdCBsYWJlbHMgb25seTsgbm8gdW52ZXJpZmllZCB2ZW5kb3IgaWNvbnMuPC90ZXh0Pjx0ZXh0IHg9JzEyMCcgeT0nMTI4MCcgZm9udC1zaXplPScyNCcgZmlsbD0nIzQ3NTU2OSc+U291cmNlLWxpbmtlZCBGQVEgYW5kIG1lcmNoYW50IHBvbGljaWVzIHJlbWFpbiBhdXRob3JpdGF0aXZlOyBubyBwYXltZW50IG9yIHByb2R1Y3Rpb24gQVBJIGV4ZWN1dGVkLjwvdGV4dD48L2c+PC9zdmc+Cg==' alt='Reporting an external refund does not move funds'><a href='architecture.en.svg'>2560 × 1440 SVG</a></section><aside><h2>Official evidence</h2><ul><li><a href='https://docs.stripe.com/billing/subscriptions/third-party-payment-processing.md?process-payments-third-party=own-processor'>Stripe own-processor Billing and eligibility</a></li><li><a href='https://docs.stripe.com/payments/payment-records'>Stripe PaymentRecord and preview entries</a></li><li><a href='https://developer.paypal.com/invoicing/core-concepts.md'>PayPal native and external invoice records</a></li><li><a href='https://docs.stripe.com/changelog/clover/2025-10-29/invoicing-payment-records'>Stripe 2025-10-29 invoice record support</a></li><li><a href='https://docs.stripe.com/api/invoices/attach_payment'>Stripe invoice payment attachment</a></li><li><a href='https://docs.stripe.com/api/payment-record/report-refund/report'>Stripe refund reporting</a></li></ul></aside><footer><p>Text product labels only; no unverified vendor icons or endorsement.</p><p>AI-assisted architectural synthesis. No vendor API, payment or measured model evaluation executed.</p></footer></main><script>(() => {
+  const param = new URLSearchParams(window.location.search).get("scoutTheme");
+  const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+const study={"stages": [{"key": "scope", "label": {"zh-CN": "商户发票范围", "en": "Merchant invoice"}}, {"key": "provider", "label": {"zh-CN": "真实处理商结果", "en": "Processor outcome"}}, {"key": "record", "label": {"zh-CN": "有来源支付记录", "en": "Payment record"}}, {"key": "accounting", "label": {"zh-CN": "发票会计关联", "en": "Invoice accounting"}}, {"key": "product", "label": {"zh-CN": "独立产品结果", "en": "Product outcome"}}], "presets": [{"label": {"zh-CN": "仅义务范围已知", "en": "Scope only"}, "evidence": ["scope"]}, {"label": {"zh-CN": "资金已知未记账", "en": "Funds, not recorded"}, "evidence": ["scope", "provider"]}, {"label": {"zh-CN": "会计已关联，产品待核", "en": "Accounting, access pending"}, "evidence": ["scope", "provider", "record", "accounting"]}], "cost_fields": [{"key": "volume", "label": {"zh-CN": "合成对账案例数", "en": "Synthetic reconciliation cases"}, "unit": "count"}, {"key": "primary", "label": {"zh-CN": "每次模型/集成预算", "en": "Models/integration per case"}, "unit": "USD/item"}, {"key": "operations", "label": {"zh-CN": "每次财务/异常预算", "en": "Finance/exceptions per case"}, "unit": "USD/item"}], "cost_formula": "volume * (primary + operations)", "finding": {"zh-CN": "合成证据不处理资金、不报告真实支付、不关联发票或改产品权限。", "en": "Synthetic evidence processes no funds, reports no real payment, attaches no invoice and changes no access."}, "boundary": {"zh-CN": "真实处理商收退、支付记录、发票分配和产品应用状态不互相代替。", "en": "Actual processing, payment records, invoice allocation and product application are separate facts."}};const language="en";
+
+const localized = value => value[language];
+const checked = key => document.getElementById('evidence-' + key).checked;
+const output = document.getElementById('evidence-output');
+function refreshEvidence() {
+  output.replaceChildren();
+  for (const stage of study.stages) {
+    const row = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row'; name.textContent = localized(stage.label);
+    const value = document.createElement('td');
+    value.textContent = checked(stage.key)
+      ? (language === 'en' ? 'Synthetic evidence supplied' : '已给定合成证据')
+      : 'not_measured';
+    row.append(name, value); output.append(row);
+  }
+}
+for (const input of document.querySelectorAll('[data-evidence]')) {
+  input.addEventListener('change', refreshEvidence);
+}
+for (const button of document.querySelectorAll('[data-preset]')) {
+  button.addEventListener('click', () => {
+    const preset = study.presets[Number(button.dataset.preset)];
+    for (const stage of study.stages) {
+      document.getElementById('evidence-' + stage.key).checked = preset.evidence.includes(stage.key);
+    }
+    refreshEvidence();
+  });
+}
+const costOutput = document.getElementById('cost-output');
+function refreshCost() {
+  const values = {};
+  for (const field of study.cost_fields) {
+    const raw = document.getElementById('cost-' + field.key).value.trim();
+    if (raw === '') { costOutput.textContent = 'not_measured'; return; }
+    const value = Number(raw);
+    const [whole, fraction = ''] = raw.split('.');
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    const validCount = /^(0|[1-9][0-9]*)$/.test(raw) && Number.isSafeInteger(value);
+    const validMoney = /^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(raw)
+      && Number.isSafeInteger(cents);
+    if (!Number.isFinite(value) || value < 0 ||
+        (field.unit === 'count' ? !validCount : !validMoney)) {
+      costOutput.textContent = language === 'en' ? 'Invalid synthetic input' : '合成输入无效';
+      return;
+    }
+    values[field.key] = field.unit === 'count' ? value : cents;
+  }
+  let totalCents;
+  if (study.cost_formula === 'volume * (carrier + operations)') {
+    totalCents = values.volume * (values.carrier + values.operations);
+  } else if (study.cost_formula === 'volume * (primary + operations)') {
+    totalCents = values.volume * (values.primary + values.operations);
+  } else { throw new Error('Unsupported reviewed cost formula'); }
+  if (!Number.isSafeInteger(totalCents)) {
+    costOutput.textContent = language === 'en' ? 'Input exceeds numeric range' : '输入超出数值范围';
+    return;
+  }
+  costOutput.textContent = 'SYNTHETIC · USD ' + (totalCents / 100).toFixed(2) + ' · not an invoice';
+}
+for (const input of document.querySelectorAll('[data-cost]')) {
+  input.addEventListener('input', refreshCost);
+}
+refreshEvidence();refreshCost();
+</script></body></html>

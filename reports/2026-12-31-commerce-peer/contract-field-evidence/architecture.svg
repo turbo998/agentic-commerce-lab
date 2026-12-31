@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title description">
+<title id="title">Contract field evidence and review / 合同字段证据与初审</title>
+<desc id="description">A verified governing packet feeds controlled document processing. Azure Content Understanding methods/source/training and Bedrock Data Automation representation/blueprint semantics are distinct. Source references, conversions, warnings and versions support legal/procurement review, not automatic signature or payment. No contracts processed.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#334155"/></marker></defs>
+<rect width="1000" height="610" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">
+<text x="36" y="46" font-size="26" font-weight="700">A sourced field is not the whole governing contract</text>
+<text x="36" y="80" font-size="16">SYNTHETIC ARCHITECTURE · not_measured · no documents uploaded or models trained</text>
+<g fill="#ffffff" stroke="#64748b" stroke-width="2">
+<rect x="36" y="130" width="260" height="110" rx="12"/><rect x="370" y="130" width="260" height="110" rx="12"/><rect x="704" y="130" width="260" height="110" rx="12"/>
+<rect x="704" y="340" width="260" height="110" rx="12"/><rect x="370" y="340" width="260" height="110" rx="12"/><rect x="36" y="340" width="260" height="110" rx="12"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="166" y="168">Contract packet / owner</text><text x="166" y="201" font-size="16">originals / amendments / version</text>
+<text x="500" y="168">Controlled processing</text><text x="500" y="201" font-size="16">format / OCR / conversion refs</text>
+<text x="834" y="168">Azure CU / AWS BDA</text><text x="834" y="201" font-size="16">API / method / workflow / status</text>
+<text x="834" y="378">Field source evidence</text><text x="834" y="411" font-size="16">actual location / score meaning</text>
+<text x="500" y="378">Legal / procurement</text><text x="500" y="411" font-size="16">review facts and missing scope</text>
+<text x="166" y="378">Formal execution</text><text x="166" y="411" font-size="16">authorized CLM / ERP process</text>
+</g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M296 185H370"/><path d="M630 185H704"/><path d="M834 240V340"/><path d="M704 395H630"/><path d="M370 395H296"/><path d="M500 240V340"/>
+</g>
+<text x="36" y="506" font-size="18" font-weight="700">Source support, labeled training and legal authority are different capabilities.</text>
+<text x="36" y="538" font-size="16">Preview runtime sample changes do not eliminate design storage or establish lower TCO.</text>
+<text x="36" y="575" font-size="14">Text product labels only. No substitute vendor icons, logos or endorsement.</text>
+</g></svg>

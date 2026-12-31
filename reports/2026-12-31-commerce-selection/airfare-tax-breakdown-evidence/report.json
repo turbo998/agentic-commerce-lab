@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "税费明细不能相加当对账总额",
+    "en": "Tax details are not a reconciled total"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "税费列示不自动构成完整总额",
+        "en": "Tax itemization need not form a complete total"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Duffel税项可不完整/跨币种/null且随订单变价替换；Travelport JSON/UAPI不同，Perk expense又是投影。",
+          "核本公司授权与实际priced offer/order、API surface和读取版本。"
+        ],
+        "en": [
+          "Duffel details can be partial/mixed-currency/null and replaced after price changes; Travelport surfaces and Perk projections differ.",
+          "Verify company scope, actual priced offer/order, API surface and revision."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "核本公司授权与实际priced offer/order、API surface和读取版本。",
+          "合成案例：财务Agent解释机票税费并拟分类；保native totals、coverage、currency与order版本，不用明细求和重算应付或VAT资格。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Verify company scope, actual priced offer/order, API surface and revision.",
+          "Synthetic case: finance Agent explains airfare and proposes classification, preserving native totals/coverage/currency/revision without summed payables or inferred VAT eligibility.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "空breakdown不是无税",
+        "en": "Empty breakdown does not mean no tax"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：财务Agent解释机票税费并拟分类；保native totals、coverage、currency与order版本，不用明细求和重算应付或VAT资格。",
+          "保空/部分/null/币种；Duffel与UAPI说明字段不作为总额或写回override。",
+          "对应最新order、issuer票据和expense投影，分类/会计由财务另准。"
+        ],
+        "en": [
+          "Synthetic case: finance Agent explains airfare and proposes classification, preserving native totals/coverage/currency/revision without summed payables or inferred VAT eligibility.",
+          "Retain empty/partial/null/currency cases; do not turn informational fields into totals or overrides.",
+          "Match current order, issuer evidence and expense projection; finance approves classification/accounting."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "同币种明细也可能加不齐tax",
+        "en": "Even same-currency lines can be incomplete"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "核本公司授权与实际priced offer/order、API surface和读取版本。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Verify company scope, actual priced offer/order, API surface and revision."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Tax breakdown空list",
+              "税为零",
+              null,
+              "无可用itemisation"
+            ],
+            [
+              "明细和tax_amount不等",
+              "自动补0或改总价",
+              null,
+              "保coverage和native total"
+            ],
+            [
+              "Order变价旧税项",
+              "直接复用",
+              null,
+              "读取替换后的当前明细"
+            ]
+          ],
+          "en": [
+            [
+              "Empty tax breakdown",
+              "Zero tax",
+              null,
+              "No usable itemization"
+            ],
+            [
+              "Lines differ from tax_amount",
+              "Zero-fill or change total",
+              null,
+              "Preserve coverage/native total"
+            ],
+            [
+              "Order repriced, old details",
+              "Reuse explanation",
+              null,
+              "Read replacement current breakdown"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Carrier flag为null不是false",
+        "en": "A null carrier flag is not false"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议财务证据，非统一schema\ncompany_order_priced_revision: <bound>\nnative_total_tax_currency: <retained>\nitemisation_coverage_currency: <explicit>\nnullable_classification: <not false>\nissuer_expense_projection: <matched>\nfinance_decision: <separate>",
+          "建议控制流\nread current authorized pricing or order\nretain native totals without reconstruction\ninspect missing lines currencies and labels\nreread itemization after price changes\nmatch issuer and expense evidence\nobtain separate finance classification approval"
+        ],
+        "en": [
+          "Suggested finance evidence, not universal schema\ncompany_order_priced_revision: <bound>\nnative_total_tax_currency: <retained>\nitemisation_coverage_currency: <explicit>\nnullable_classification: <not false>\nissuer_expense_projection: <matched>\nfinance_decision: <separate>",
+          "Suggested control flow\nread current authorized pricing or order\nretain native totals without reconstruction\ninspect missing lines currencies and labels\nreread itemization after price changes\nmatch issuer and expense evidence\nobtain separate finance classification approval"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Search与launch前order可缺明细",
+        "en": "Search and prelaunch orders can lack details"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "对应最新order、issuer票据和expense投影，分类/会计由财务另准。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Match current order, issuer evidence and expense projection; finance approves classification/accounting."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "空list/部分code/null carrier",
+              null,
+              null,
+              null
+            ],
+            [
+              "跨币种/同币种加不齐",
+              null,
+              null,
+              null
+            ],
+            [
+              "旧order/变价替换/expense VAT缺失",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Empty/partial code/null carrier",
+              null,
+              null,
+              null
+            ],
+            [
+              "Mixed currency/incomplete same currency",
+              null,
+              null,
+              null
+            ],
+            [
+              "Old order/replacement/missing expense VAT",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "变价后的order会替换breakdown",
+        "en": "Order price changes replace the breakdown"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算pricing/order读、coverage核验与财务分类，不捏造税额、FX成本或VAT收益。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget pricing/order reads, coverage checks and finance review, not invented tax, FX cost or VAT recovery.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "Native total与财务资格分别核",
+        "en": "Verify native totals and finance eligibility separately"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "Native total、字段用途、currency/coverage、当前版本和issuer证据分别核。",
+        "en": "Separate native total, field purpose, currency/coverage, current revision and issuer evidence."
+      },
+      "not_for": {
+        "zh-CN": "明细相加覆盖total、空即0、null即false、旧税项贴新价、税名决定抵扣。",
+        "en": "Summed overrides, empty as zero, null as false, old details/new price or names as deductibility."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Duffelv2 tax breakdown field completeness and currencies",
+      "url": "https://duffel.com/docs/api/v2/offers/price-offer"
+    },
+    {
+      "label": "Travelport UAPI informational component tax limits",
+      "url": "https://support.travelport.com/webhelp/uapi/Content/Air/Air_Pricing/Air_Pricing_with_Taxes_and_Surcharges.htm"
+    },
+    {
+      "label": "Travelport current JSON Flights pricing guide",
+      "url": "https://developer.travelport.com/docs/flights/guides/flights-pricing-guide"
+    },
+    {
+      "label": "Duffel September28 2026 tax-breakdown release",
+      "url": "https://changelog.duffel.com/announcements/tax-breakdown-on-offers-and-orders"
+    },
+    {
+      "label": "Perk official expense VAT and issuer-PDF projection",
+      "url": "https://support.perk.com/api/v2/help_center/en-us/articles/22004055638172.json"
+    }
+  ]
+}

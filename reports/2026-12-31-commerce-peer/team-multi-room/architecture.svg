@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title description">
+<title id="title">Corporate team hotel allocation / 企业团队酒店分房</title>
+<desc id="description">An approved adult team maps to room-specific quotes and conditions. Expedia Rapid MRT requires shared context and merchant of record, while Booking.com Demand uses exact products and allocations in preview. Original business references, native room evidence and payment remain separate. No travelers or bookings processed.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#334155"/></marker></defs>
+<rect width="1000" height="610" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">
+<text x="36" y="46" font-size="26" font-weight="700">A room combination is not one rate copied to all</text>
+<text x="36" y="80" font-size="16">SYNTHETIC ARCHITECTURE · not_measured · no travelers, live rates or hotel bookings</text>
+<g fill="#ffffff" stroke="#64748b" stroke-width="2">
+<rect x="36" y="130" width="260" height="110" rx="12"/><rect x="370" y="130" width="260" height="110" rx="12"/><rect x="704" y="130" width="260" height="110" rx="12"/>
+<rect x="704" y="340" width="260" height="110" rx="12"/><rect x="370" y="340" width="260" height="110" rx="12"/><rect x="36" y="340" width="260" height="110" rx="12"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="166" y="168">Adult team / allocation</text><text x="166" y="201" font-size="16">complete demand and budget</text>
+<text x="500" y="168">Shared context / terms</text><text x="500" y="201" font-size="16">individual rooms / same MoR</text>
+<text x="834" y="168">Rapid MRT / Demand</text><text x="834" y="201" font-size="16">distinct native booking paths</text>
+<text x="834" y="378">Current check / preview</text><text x="834" y="411" font-size="16">exact products / occupancies</text>
+<text x="500" y="378">Original-ref booking</text><text x="500" y="411" font-size="16">approved scope / opaque tokens</text>
+<text x="166" y="378">Room / payment evidence</text><text x="166" y="411" font-size="16">separate receipts / recovery</text>
+</g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M296 185H370"/><path d="M630 185H704"/><path d="M834 240V340"/><path d="M704 395H630"/><path d="M370 395H296"/>
+</g>
+<text x="36" y="506" font-size="18" font-weight="700">Eight total room occupancies is an MRT limit, not a hotel group policy.</text>
+<text x="36" y="538" font-size="16">One itinerary is not payment evidence, full-team allocation or free atomic cancellation.</text>
+<text x="36" y="575" font-size="14">Text product labels only. No substitute vendor icons, logos or endorsement.</text>
+</g></svg>

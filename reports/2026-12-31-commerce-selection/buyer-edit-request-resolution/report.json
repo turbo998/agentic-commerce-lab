@@ -1,0 +1,375 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "解决编辑请求不会自动移除订单商品",
+    "en": "Resolving a request does not remove ordered items"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "Resolved 不是订单移除回执",
+        "en": "Resolved is not item-removal evidence"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Shopify 2026-10 REQUESTED/手动 RESOLVED 与实际编辑分开；Salesforce OM preview/submit 有不同数量及整单退款边界；Agent 按真实状态迁移选路。",
+          "绑定原订单、行、数量与顾客范围；Shopify buyer request 创建 REQUESTED 而非真实移除。"
+        ],
+        "en": [
+          "Shopify request/manual resolution differs from actual edits; Salesforce OM preview/submit has distinct quantity and whole-order refund scope; select by business transition.",
+          "Bind order, line, quantity and buyer scope; Shopify buyer requests create REQUESTED, not actual removal."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定原订单、行、数量与顾客范围；Shopify buyer request 创建 REQUESTED 而非真实移除。",
+          "合成案例：顾客仅要求移除混合订单的一件未履约商品，客服 Agent 不能以关闭请求或整单取消代替。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind order, line, quantity and buyer scope; Shopify buyer requests create REQUESTED, not actual removal.",
+          "Synthetic case: remove one unfulfilled unit from a mixed order, not merely close a request or cancel the whole order.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "手动 Resolve 只关闭请求",
+        "en": "Manual Resolve only closes the request"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：顾客仅要求移除混合订单的一件未履约商品，客服 Agent 不能以关闭请求或整单取消代替。",
+          "手动 requestedOrderEditResolve 不改订单；实际 commit 移除全部请求量可自动解决。",
+          "Salesforce preview 退款值可能覆盖整单；独立核验真实编辑、仓库和资金结果。"
+        ],
+        "en": [
+          "Synthetic case: remove one unfulfilled unit from a mixed order, not merely close a request or cancel the whole order.",
+          "Manual requestedOrderEditResolve does not edit; committing all requested removals already resolves it.",
+          "Salesforce preview refund values may be order-wide; verify actual edit, warehouse and funds independently."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Preview 与 Submit 的商业作用不同",
+        "en": "Preview and Submit have different effects"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定原订单、行、数量与顾客范围；Shopify buyer request 创建 REQUESTED 而非真实移除。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind order, line, quantity and buyer scope; Shopify buyer requests create REQUESTED, not actual removal."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "手动 RESOLVED",
+              "商品已移除吗",
+              null,
+              "重读实际订单数量"
+            ],
+            [
+              "REQUESTED",
+              "仓库已停止吗",
+              null,
+              "独立停仓操作与确认"
+            ],
+            [
+              "整单 refundable",
+              "就是本件退款吗",
+              null,
+              "核验金额覆盖范围"
+            ]
+          ],
+          "en": [
+            [
+              "Manual RESOLVED",
+              "Item removed",
+              null,
+              "Read actual order quantity"
+            ],
+            [
+              "REQUESTED",
+              "Warehouse stopped",
+              null,
+              "Separate stop and acknowledgment"
+            ],
+            [
+              "Order-wide refundable",
+              "This item's refund",
+              null,
+              "Verify amount scope"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "请求 订单 仓库 资金分别记账",
+        "en": "Separate request order warehouse and funds"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议取消记录，非统一 API\norder_line_quantity: <approved scope>\nrequest: <REQUESTED RESOLVED DECLINED>\nactual_removed: <authoritative quantity>\nwarehouse: <separate acknowledgment>\nrefund: <actual transaction>\nstatus: <evidence-based>",
+          "建议处理流\ncreate scoped buyer request\nverify editable and warehouse state\napply actual authorized edit\nread request and quantity outcomes\nverify physical stop and money\nreconcile unknown original operation"
+        ],
+        "en": [
+          "Suggested cancel record, not universal API\norder_line_quantity: <approved scope>\nrequest: <REQUESTED RESOLVED DECLINED>\nactual_removed: <authoritative quantity>\nwarehouse: <separate acknowledgment>\nrefund: <actual transaction>\nstatus: <evidence-based>",
+          "Suggested processing flow\ncreate scoped buyer request\nverify editable and warehouse state\napply actual authorized edit\nread request and quantity outcomes\nverify physical stop and money\nreconcile unknown original operation"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "部分移除不代表全部请求完成",
+        "en": "Partial removal is not complete fulfillment"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "Salesforce preview 退款值可能覆盖整单；独立核验真实编辑、仓库和资金结果。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Salesforce preview refund values may be order-wide; verify actual edit, warehouse and funds independently."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "关闭请求但数量未变",
+              null,
+              null,
+              null
+            ],
+            [
+              "配货先于取消",
+              null,
+              null,
+              null
+            ],
+            [
+              "整单退款值包含其他义务",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Closed request, unchanged quantity",
+              null,
+              null,
+              null
+            ],
+            [
+              "Allocation before cancellation",
+              null,
+              null,
+              null
+            ],
+            [
+              "Refund total includes other obligations",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "客服模拟成功不是取消实测",
+        "en": "Simulated success is not a cancellation test"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "入口/模型、请求/订单集成、仓库协同、资金对账和异常分列；无实测取消成功率或统一价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate intake/models, request/order integration, warehouse coordination, financial reconciliation and exceptions; no measured success rate or universal price.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "按实际数量与独立回执报告结果",
+        "en": "Report actual quantities and separate receipts"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "按准确逐行意图选择操作，实际数量、仓库和退款有独立证据。",
+        "en": "Choose exact line-level operations and retain independent quantity, warehouse and refund evidence."
+      },
+      "not_for": {
+        "zh-CN": "Resolve 当真实编辑；REQUESTED 当停仓；整单退款值当本次差额；聊天模拟当实测。",
+        "en": "Resolve as edit; REQUESTED as warehouse stop; order-wide refund as action delta; simulated chat as measurement."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Shopify manual request resolution 2026-10",
+      "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/requestedOrderEditResolve"
+    },
+    {
+      "label": "Shopify October 1 requested-edit release",
+      "url": "https://shopify.dev/changelog/posts/new-apis-for-buyer-requested-order-edits"
+    },
+    {
+      "label": "Customer orderRequestEdit 2026-10",
+      "url": "https://shopify.dev/docs/api/customer/2026-10/mutations/orderRequestEdit"
+    },
+    {
+      "label": "Salesforce actual item cancellation",
+      "url": "https://help.salesforce.com/s/articleView?id=om_cancel_order_items.htm&language=en_US&type=5"
+    },
+    {
+      "label": "Salesforce cancellation preview scope",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_om_actions_cancel_ois_preview.htm&language=en_US&type=5"
+    },
+    {
+      "label": "Gorgias connected actions and simulation",
+      "url": "https://helpcenter.gorgias.com/en-US/allow-ai-agent-to-perform-actions-567325"
+    },
+    {
+      "label": "Shopify separate fulfillment hold 2026-10",
+      "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/fulfillmentOrderHold"
+    }
+  ]
+}

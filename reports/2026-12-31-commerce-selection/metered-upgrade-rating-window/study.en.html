@@ -1,0 +1,144 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-OhxMxZthUb8u2ox4eGNYmqaqpz01FvipCi2Jy7IskBE='"><title>Upgrade from today can affect earlier usage</title><style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cp-bg);color:var(--cp-text);
+font:18px/1.6 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1120px;padding:32px;margin:auto}header,section,aside{padding:24px;
+margin:24px 0;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:16px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.2}h2{font-size:25px}
+a{color:var(--cp-link)}code{font-family:Consolas,"Courier New",monospace}
+.eyebrow,.muted{color:var(--cp-text-muted)}.grid{display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+label{display:block;padding:12px;border:1px solid var(--cp-border);border-radius:10px;margin:12px 0}
+input[type=number]{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--cp-border-strong);
+background:var(--cp-surface-soft);color:var(--cp-text);font:inherit}
+input[type=checkbox]{margin-right:12px;accent-color:var(--cp-accent)}
+button{font:inherit;background:var(--cp-accent-soft);color:var(--cp-text);
+border:1px solid var(--cp-border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;margin:4px}
+button:hover{background:var(--cp-highlight)}a:focus-visible,button:focus-visible,input:focus-visible{
+outline:3px solid var(--cp-accent);outline-offset:3px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:12px;
+border-bottom:1px solid var(--cp-border);overflow-wrap:anywhere}
+.result{background:var(--cp-surface-soft);padding:16px;border-radius:10px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:56px;height:56px}
+.diagram{width:100%;height:auto}footer{color:var(--cp-text-muted);padding:16px}
+@media(max-width:600px){main{padding:12px}header,section,aside{padding:18px}table{font-size:15px}}
+</style></head><body><main><header><div class='eyebrow'>2026-12-31 · SYNTHETIC · not_measured</div><h1>Upgrade from today can affect earlier usage</h1><p>Synthetic study changes no quota, invoice, payment or seat; explain historical and future effects first.</p><a href='study.html'>中文 / English</a> · <a href='../../../docs/saas-agent-midterm-usage-price-rating-window-selection-faq.en.md'>FAQ</a> · <a href='index.en.html'>7-Card study</a></header><noscript><p class='result'>Interactive simulation needs the packaged script. Read the FAQ; no evidence or costs are assumed.</p></noscript><section><h2>合成证据 / Synthetic evidence</h2><p class='muted'>Unbilled repricing, quota overrides and future drawdown differ; consent must bind actual effects.</p><button type='button' data-preset='0'>Operation only</button><button type='button' data-preset='1'>Usage identified</button><button type='button' data-preset='2'>Approved, not applied</button><div class='grid'><div><label for='evidence-operation'><input type='checkbox' data-evidence id='evidence-operation'>Actual operation</label><label for='evidence-usage'><input type='checkbox' data-evidence id='evidence-usage'>Usage window</label><label for='evidence-grants'><input type='checkbox' data-evidence id='evidence-grants'>Rating and grants</label><label for='evidence-approval'><input type='checkbox' data-evidence id='evidence-approval'>Scope approval</label><label for='evidence-applied'><input type='checkbox' data-evidence id='evidence-applied'>Billing and access</label></div><div><table><thead><tr><th scope='col'>Stage</th><th scope='col'>Evidence supplied</th></tr></thead><tbody id='evidence-output'></tbody></table></div></div></section><section><h2>合成预算 / Synthetic budget</h2><p>No default prices. Missing inputs remain not_measured; this is not an official quote.</p><div class='grid'><label for='cost-volume'>Synthetic expansion changes <small>(count)</small><input data-cost type='number' min='0' step='1' id='cost-volume'></label><label for='cost-primary'>Models/integration per change <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-primary'></label><label for='cost-operations'>Finance/sync per change <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-operations'></label></div><output class='result' id='cost-output' aria-live='polite'>not_measured</output></section><section><h2>Architecture</h2><img class='diagram' src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIHZpZXdCb3g9JzAgMCAyNTYwIDE0NDAnIHJvbGU9J2ltZycgYXJpYS1sYWJlbGxlZGJ5PSd0aXRsZSBkZXNjJyB4bWw6bGFuZz0nZW4nPjx0aXRsZSBpZD0ndGl0bGUnPlVwZ3JhZGUgZnJvbSB0b2RheSBjYW4gYWZmZWN0IGVhcmxpZXIgdXNhZ2U8L3RpdGxlPjxkZXNjIGlkPSdkZXNjJz5BcmNoaXRlY3R1cmFsIHN0dWR5OyBkZWNsYXJlZCBidXNpbmVzcyBzdGFnZXMgcmV0YWluIHNlcGFyYXRlIGV2aWRlbmNlLiBObyBtZWFzdXJlZCBtZXRyaWNzLjwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSdhcnJvdycgbWFya2VyV2lkdGg9JzgnIG1hcmtlckhlaWdodD0nOCcgcmVmWD0nNycgcmVmWT0nNCcgb3JpZW50PSdhdXRvJz48cGF0aCBkPSdNMCwwIEw4LDQgTDAsOCcgZmlsbD0nIzY0NzQ4QicvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0nMjU2MCcgaGVpZ2h0PScxNDQwJyBmaWxsPScjRkZGRkZGJy8+PGcgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFwdG9zLENhbGlicmksc2Fucy1zZXJpZic+PHRleHQgeD0nMTIwJyB5PScxMTUnIGZvbnQtc2l6ZT0nMjYnIGZpbGw9JyM0NzU1NjknPlNZTlRIRVRJQyBBUkNISVRFQ1RVUkUgwrcgbm90X21lYXN1cmVkPC90ZXh0Pjx0ZXh0IHg9JzEyMCcgeT0nMjE1JyBmb250LXNpemU9JzQ2JyBmaWxsPScjMEYxNzJBJz5VcGdyYWRlIGZyb20gdG9kYXkgY2FuIGFmZmVjdCBlYXJsaWVyIHVzYWdlPC90ZXh0PjxyZWN0IHg9JzEyMCcgeT0nMzAwJyB3aWR0aD0nMjMwMCcgaGVpZ2h0PScxMzAnIHJ4PScyMCcgZmlsbD0nIzBGMTcyQScvPjx0ZXh0IHg9JzE1MCcgeT0nMzYwJyBmb250LXNpemU9JzMwJyBmaWxsPScjRkZGRkZGJz5Db250cm9sIHBsYW5lOiBpZGVudGl0eSwgc2NvcGUsIGZlZXMsIGFwcHJvdmFsIGFuZCByZWNvdmVyeTwvdGV4dD48dGV4dCB4PScxNTAnIHk9JzQwNScgZm9udC1zaXplPScyNCcgZmlsbD0nI0NCRDVFMSc+TW9kZWwgcHJvcG9zZXM7IGRldGVybWluaXN0aWMgc2VydmljZXMgdmVyaWZ5LjwvdGV4dD48cmVjdCB4PScxMjAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTQ0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjEuIEFjdHVhbCBvcGVyYXRpb248L3RleHQ+PHRleHQgeD0nMTQ0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J001NDAsNjMwIEg1ODAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzU4MCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PSc2MDQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+Mi4gVXNhZ2Ugd2luZG93PC90ZXh0Pjx0ZXh0IHg9JzYwNCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNMTAwMCw2MzAgSDEwNDAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzEwNDAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTA2NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz4zLiBSYXRpbmcgYW5kIGdyYW50czwvdGV4dD48dGV4dCB4PScxMDY0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J00xNDYwLDYzMCBIMTUwMCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjNjQ3NDhCJyBzdHJva2Utd2lkdGg9JzQnIG1hcmtlci1lbmQ9J3VybCgjYXJyb3cpJy8+PHJlY3QgeD0nMTUwMCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PScxNTI0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjQuIFNjb3BlIGFwcHJvdmFsPC90ZXh0Pjx0ZXh0IHg9JzE1MjQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHBhdGggZD0nTTE5MjAsNjMwIEgxOTYwJyBmaWxsPSdub25lJyBzdHJva2U9JyM2NDc0OEInIHN0cm9rZS13aWR0aD0nNCcgbWFya2VyLWVuZD0ndXJsKCNhcnJvdyknLz48cmVjdCB4PScxOTYwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzE5ODQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+NS4gQmlsbGluZyBhbmQgYWNjZXNzPC90ZXh0Pjx0ZXh0IHg9JzE5ODQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHJlY3QgeD0nMTIwJyB5PSc4NDAnIHdpZHRoPScyMzAwJyBoZWlnaHQ9JzEyMCcgcng9JzIwJyBmaWxsPScjRUVGMkY2Jy8+PHRleHQgeD0nMTUwJyB5PSc5MTAnIGZvbnQtc2l6ZT0nMjgnIGZpbGw9JyMwRjE3MkEnPkRhdGEgcGxhbmU6IGluZGVwZW5kZW50IHJlc291cmNlcywgZXZlbnRzLCBvcmlnaW5hbC1vcmRlciBsaW5rcyBhbmQgcmVjb25jaWxpYXRpb248L3RleHQ+PHRleHQgeD0nMTIwJyB5PScxMDk1JyBmb250LXNpemU9JzI4JyBmaWxsPScjMEYxNzJBJz5Qcm9kdWN0IGxhYmVscyBvbmx5OyBubyB1bnZlcmlmaWVkIHZlbmRvciBpY29ucy48L3RleHQ+PHRleHQgeD0nMTIwJyB5PScxMjgwJyBmb250LXNpemU9JzI0JyBmaWxsPScjNDc1NTY5Jz5Tb3VyY2UtbGlua2VkIEZBUSBhbmQgbWVyY2hhbnQgcG9saWNpZXMgcmVtYWluIGF1dGhvcml0YXRpdmU7IG5vIHBheW1lbnQgb3IgcHJvZHVjdGlvbiBBUEkgZXhlY3V0ZWQuPC90ZXh0PjwvZz48L3N2Zz4K' alt='Upgrade from today can affect earlier usage'><a href='architecture.en.svg'>2560 × 1440 SVG</a></section><aside><h2>Official evidence</h2><ul><li><a href='https://docs.stripe.com/billing/subscriptions/billing-mode/compare'>Stripe mode-specific usage pricing</a></li><li><a href='https://www.chargebee.com/docs/billing/2.0/usage-based-billing/mid-term-subscription-changes-ubb'>Chargebee UBB mid-term rating windows</a></li><li><a href='https://developer.paddle.com/build/usage-based-billing/'>Paddle usage beta and prospective rate</a></li><li><a href='https://www.chargebee.com/docs/billing/2.0/usage-based-billing/usage-based-billing-faqs'>Chargebee UBB eligibility and migration</a></li><li><a href='https://docs.stripe.com/billing/subscriptions/pending-updates'>Stripe pending-update metered usage</a></li></ul></aside><footer><p>Text product labels only; no unverified vendor icons or endorsement.</p><p>AI-assisted architectural synthesis. No vendor API, payment or measured model evaluation executed.</p></footer></main><script>(() => {
+  const param = new URLSearchParams(window.location.search).get("scoutTheme");
+  const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+const study={"stages": [{"key": "operation", "label": {"zh-CN": "准确变更操作", "en": "Actual operation"}}, {"key": "usage", "label": {"zh-CN": "历史用量窗口", "en": "Usage window"}}, {"key": "grants", "label": {"zh-CN": "额度计价影响", "en": "Rating and grants"}}, {"key": "approval", "label": {"zh-CN": "客户财务批准", "en": "Scope approval"}}, {"key": "applied", "label": {"zh-CN": "计费权限回执", "en": "Billing and access"}}], "presets": [{"label": {"zh-CN": "仅定义升级操作", "en": "Operation only"}, "evidence": ["operation"]}, {"label": {"zh-CN": "已知历史用量", "en": "Usage identified"}, "evidence": ["operation", "usage"]}, {"label": {"zh-CN": "影响已批，未执行", "en": "Approved, not applied"}, "evidence": ["operation", "usage", "grants", "approval"]}], "cost_fields": [{"key": "volume", "label": {"zh-CN": "合成扩容变更数", "en": "Synthetic expansion changes"}, "unit": "count"}, {"key": "primary", "label": {"zh-CN": "每次模型/集成预算", "en": "Models/integration per change"}, "unit": "USD/item"}, {"key": "operations", "label": {"zh-CN": "每次财务/同步预算", "en": "Finance/sync per change"}, "unit": "USD/item"}], "cost_formula": "volume * (primary + operations)", "finding": {"zh-CN": "合成学习不修改额度、发票、付款或席位；先明确历史与未来的商业影响。", "en": "Synthetic study changes no quota, invoice, payment or seat; explain historical and future effects first."}, "boundary": {"zh-CN": "未开票用量改价、额度覆盖与未来扣减不是同一操作，客户同意需绑定实际影响。", "en": "Unbilled repricing, quota overrides and future drawdown differ; consent must bind actual effects."}};const language="en";
+
+const localized = value => value[language];
+const checked = key => document.getElementById('evidence-' + key).checked;
+const output = document.getElementById('evidence-output');
+function refreshEvidence() {
+  output.replaceChildren();
+  for (const stage of study.stages) {
+    const row = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row'; name.textContent = localized(stage.label);
+    const value = document.createElement('td');
+    value.textContent = checked(stage.key)
+      ? (language === 'en' ? 'Synthetic evidence supplied' : '已给定合成证据')
+      : 'not_measured';
+    row.append(name, value); output.append(row);
+  }
+}
+for (const input of document.querySelectorAll('[data-evidence]')) {
+  input.addEventListener('change', refreshEvidence);
+}
+for (const button of document.querySelectorAll('[data-preset]')) {
+  button.addEventListener('click', () => {
+    const preset = study.presets[Number(button.dataset.preset)];
+    for (const stage of study.stages) {
+      document.getElementById('evidence-' + stage.key).checked = preset.evidence.includes(stage.key);
+    }
+    refreshEvidence();
+  });
+}
+const costOutput = document.getElementById('cost-output');
+function refreshCost() {
+  const values = {};
+  for (const field of study.cost_fields) {
+    const raw = document.getElementById('cost-' + field.key).value.trim();
+    if (raw === '') { costOutput.textContent = 'not_measured'; return; }
+    const value = Number(raw);
+    const [whole, fraction = ''] = raw.split('.');
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    const validCount = /^(0|[1-9][0-9]*)$/.test(raw) && Number.isSafeInteger(value);
+    const validMoney = /^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(raw)
+      && Number.isSafeInteger(cents);
+    if (!Number.isFinite(value) || value < 0 ||
+        (field.unit === 'count' ? !validCount : !validMoney)) {
+      costOutput.textContent = language === 'en' ? 'Invalid synthetic input' : '合成输入无效';
+      return;
+    }
+    values[field.key] = field.unit === 'count' ? value : cents;
+  }
+  let totalCents;
+  if (study.cost_formula === 'volume * (carrier + operations)') {
+    totalCents = values.volume * (values.carrier + values.operations);
+  } else if (study.cost_formula === 'volume * (primary + operations)') {
+    totalCents = values.volume * (values.primary + values.operations);
+  } else { throw new Error('Unsupported reviewed cost formula'); }
+  if (!Number.isSafeInteger(totalCents)) {
+    costOutput.textContent = language === 'en' ? 'Input exceeds numeric range' : '输入超出数值范围';
+    return;
+  }
+  costOutput.textContent = 'SYNTHETIC · USD ' + (totalCents / 100).toFixed(2) + ' · not an invoice';
+}
+for (const input of document.querySelectorAll('[data-cost]')) {
+  input.addEventListener('input', refreshCost);
+}
+refreshEvidence();refreshCost();
+</script></body></html>

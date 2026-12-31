@@ -1,0 +1,355 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "一小时阈值不保证fallback最多一小时",
+    "en": "A one-hour threshold does not cap stale fallback age"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "返回内容年龄与请求阈值分开",
+        "en": "Returned age and requested threshold are separate"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Exa refresh失败可返任意年龄cache；Firecrawl maxAge/minAge单位和cache-only不同，历史as-of不当当前quote。",
+          "区分当前/历史任务，核原生单位、cache和fallback契约。"
+        ],
+        "en": [
+          "Exa failed refresh can return any-age cache; Firecrawl age/cache-only contracts differ; stored as-of is not a current quote.",
+          "Separate current/history and verify native units, cache and fallback contracts."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "区分当前/历史任务，核原生单位、cache和fallback契约。",
+          "合成案例：要求一小时内公开价格，但fresh fetch失败回旧cache；Agent标unknown/历史，不伪装当前报价或付款权限。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Separate current/history and verify native units, cache and fallback contracts.",
+          "Synthetic case: a one-hour public-price request falls back to old cache; Agent labels unknown/history rather than current quotation or payment authority.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Exa失败fallback可超刷新阈值",
+        "en": "Exa fallback can exceed the refresh threshold"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：要求一小时内公开价格，但fresh fetch失败回旧cache；Agent标unknown/历史，不伪装当前报价或付款权限。",
+          "逐URL核status、来源和可信时间；缺失不以retrieval/publication时间替代。",
+          "超龄或未知仅作标注背景；商户当前quote和买家批准独立核。"
+        ],
+        "en": [
+          "Synthetic case: a one-hour public-price request falls back to old cache; Agent labels unknown/history rather than current quotation or payment authority.",
+          "Check URL status, source and trusted timing; retrieval/publication dates cannot fill missing age.",
+          "Label stale/unknown as background; verify native quote and buyer approval independently."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Published date不是本次crawl时间",
+        "en": "Publication date is not this crawl's time"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "区分当前/历史任务，核原生单位、cache和fallback契约。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Separate current/history and verify native units, cache and fallback contracts."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "maxAgeHours=1且fetch失败",
+              "返回必小于一小时",
+              null,
+              "核fallback实际年龄"
+            ],
+            [
+              "minAge无matching cache",
+              "无商品或价为零",
+              null,
+              "保缺cache错误"
+            ],
+            [
+              "snapshotAsOf日期",
+              "BJT当日收盘价",
+              null,
+              "UTC午夜和stored覆盖"
+            ]
+          ],
+          "en": [
+            [
+              "maxAgeHours=1, fetch fails",
+              "Always under one hour",
+              null,
+              "Inspect fallback age"
+            ],
+            [
+              "No minAge matching cache",
+              "No product or zero price",
+              null,
+              "Preserve missing-cache error"
+            ],
+            [
+              "Date-only snapshotAsOf",
+              "BJT day-end price",
+              null,
+              "UTC midnight/stored coverage"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Firecrawl毫秒不能照搬Exa小时",
+        "en": "Firecrawl milliseconds are not Exa hours"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议证据记录，非统一响应schema\npublic_url_product_context: <bound>\ncurrent_or_historical_task: <explicit>\nnative_cache_policy_units: <verified>\nstatus_source_actual_time: <known or unknown>\nfallback_freshness_verdict: <separate>\nmerchant_quote_buyer_authority: <separate>",
+          "建议控制流\nselect current or stored-history contract\nrequest permitted public evidence\ninspect per-URL status source and timing\nlabel stale or unknown without fabrication\nverify current buyer-specific merchant quote\nobtain separate purchase/payment authority"
+        ],
+        "en": [
+          "Suggested evidence, not universal response schema\npublic_url_product_context: <bound>\ncurrent_or_historical_task: <explicit>\nnative_cache_policy_units: <verified>\nstatus_source_actual_time: <known or unknown>\nfallback_freshness_verdict: <separate>\nmerchant_quote_buyer_authority: <separate>",
+          "Suggested control flow\nselect current or stored-history contract\nrequest permitted public evidence\ninspect per-URL status source and timing\nlabel stale or unknown without fabrication\nverify current buyer-specific merchant quote\nobtain separate purchase/payment authority"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "MinAge只查cache无数据报错",
+        "en": "MinAge is cache-only and may return no data"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "超龄或未知仅作标注背景；商户当前quote和买家批准独立核。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Label stale/unknown as background; verify native quote and buyer approval independently."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "刷新失败回旧cache/无时间",
+              null,
+              null,
+              null
+            ],
+            [
+              "小时毫秒混用/minAge404",
+              null,
+              null,
+              null
+            ],
+            [
+              "历史date-only/fresh但地区不同",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Failed refresh/old cache/missing time",
+              null,
+              null,
+              null
+            ],
+            [
+              "Hour-ms confusion/minAge404",
+              null,
+              null,
+              null
+            ],
+            [
+              "Historical date/fresh wrong region",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Stored as-of不是当时完整市场",
+        "en": "Stored as-of is not a complete market snapshot"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算检索、provenance准入和商户核价；不复用厂商加速宣传，不比较计费扇出。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget retrieval, provenance admission and native quote checks; no reused speed claims or fanout billing comparison.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "足够fresh仍需本买家当前quote",
+        "en": "Fresh evidence still needs a buyer-specific quote"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "请求契约与实际年龄分核，历史/unknown明确标注，当前quote另验。",
+        "en": "Separate requested contract/actual age, label history/unknown and verify current quotes."
+      },
+      "not_for": {
+        "zh-CN": "HTTP200即fresh、publication当crawl、404当零价、历史cache当当前买入权。",
+        "en": "HTTP200 as fresh, publication as crawl,404 as zero price or history as current purchase authority."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Exa current Contents age fallback snapshot and status contract",
+      "url": "https://docs.exa.ai/reference/get-contents"
+    },
+    {
+      "label": "Firecrawl Scrapev2 maxAge minAge and missing cache",
+      "url": "https://docs.firecrawl.dev/api-reference/endpoint/scrape"
+    }
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "summary": {
+    "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+    "provenance": "measured",
+    "independently_reproduced": false,
+    "first_observation_bjt": "2026-12-31T23:40:21.953982+08:00",
+    "last_sample_completed_bjt": "2027-01-01T04:50:05.453399+08:00",
+    "sample_rounds": 12,
+    "distinct_public_documents": 4,
+    "requests": 48,
+    "status_counts": {
+      "ok": 48
+    },
+    "change_counts": {
+      "baseline": 4,
+      "unchanged": 44
+    },
+    "fingerprint_method": "scripts.source_monitor.fingerprint on retrieved public documents",
+    "limitations": [
+      "Nominal 1800-second interval plus one final bounded-deadline sample; not an exact fixed-period series.",
+      "No content change is inferred only for these sampled public documents, not all vendor announcements.",
+      "Unchanged fingerprints do not establish GA, entitlement, merchant rollout, model quality, or financial correctness.",
+      "Phrase flags are literal document observations, not capability or readiness verdicts.",
+      "No authenticated merchant, payment, model, or customer data endpoint was queried."
+    ]
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "sample_completed_at_bjt": "2026-12-31T23:40:30.532194+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2026-12-31T23:40:21.953982+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "baseline",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2026-12-31T23:40:24.366118+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "baseline",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2026-12-31T23:40:25.925004+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "baseline",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2026-12-31T23:40:27.718369+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "baseline",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 2,
+      "sample_completed_at_bjt": "2027-01-01T00:10:36.841333+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T00:10:30.586118+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T00:10:32.492039+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T00:10:33.261433+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T00:10:34.201143+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 3,
+      "sample_completed_at_bjt": "2027-01-01T00:40:41.249726+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T00:40:36.848893+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T00:40:38.254679+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T00:40:39.406882+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T00:40:40.549388+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 4,
+      "sample_completed_at_bjt": "2027-01-01T01:10:51.215470+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T01:10:41.252531+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T01:10:47.806274+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T01:10:49.296318+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T01:10:50.493907+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 5,
+      "sample_completed_at_bjt": "2027-01-01T01:40:55.917965+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T01:40:51.217765+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T01:40:52.696761+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T01:40:53.699959+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T01:40:54.974601+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 6,
+      "sample_completed_at_bjt": "2027-01-01T02:11:01.498396+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T02:10:55.919077+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T02:10:57.353051+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T02:10:59.502504+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T02:11:00.640379+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 7,
+      "sample_completed_at_bjt": "2027-01-01T02:41:06.152092+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T02:41:01.500242+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T02:41:03.146737+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T02:41:04.474009+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T02:41:05.505642+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 8,
+      "sample_completed_at_bjt": "2027-01-01T03:11:11.278416+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T03:11:06.154183+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T03:11:07.582796+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T03:11:08.775213+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T03:11:09.719692+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 9,
+      "sample_completed_at_bjt": "2027-01-01T03:41:15.401628+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T03:41:11.280234+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T03:41:12.250855+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T03:41:13.637437+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T03:41:14.681017+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 10,
+      "sample_completed_at_bjt": "2027-01-01T04:11:18.998628+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T04:11:15.408023+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T04:11:16.377003+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T04:11:17.673482+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T04:11:18.295210+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 11,
+      "sample_completed_at_bjt": "2027-01-01T04:41:22.661930+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T04:41:19.000979+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T04:41:20.299507+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T04:41:20.936892+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T04:41:21.968009+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    },
+    {
+      "sample": 12,
+      "sample_completed_at_bjt": "2027-01-01T04:50:05.453399+08:00",
+      "scope": "public_document_observation_not_merchant_api_or_model_benchmark",
+      "observations": [
+        {
+          "source_id": "shopify-release-2027-01",
+          "url": "https://shopify.dev/changelog/release-notes/2027-01.md",
+          "observed_at_bjt": "2027-01-01T04:50:00.000510+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "14fbb47bc7f0aa27e414582e402cf2588e502dc86f8b8f9b468fa46ea09d3196",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-versioning",
+          "url": "https://shopify.dev/docs/api/usage/versioning.md",
+          "observed_at_bjt": "2027-01-01T04:50:02.471149+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "ba6b605b27d4f1b091fa92afbb1a411fdc605f7268036910f573310c0a0df6a2",
+          "change": "unchanged",
+          "release_candidate_phrase_present": true,
+          "quarterly_5pm_utc_phrase_present": true,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        },
+        {
+          "source_id": "shopify-renewal-failure",
+          "url": "https://shopify.dev/changelog/posts/new-store-credit-payment-failed-error-code-for-subscription-billing-attempts.md",
+          "observed_at_bjt": "2027-01-01T04:50:03.700302+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "875d7e9210e694e15a56bb9d9b6fb4abc9ffeef580eb9334889d37e77d8194d5",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": true,
+          "source_updated_metadata": [
+            "'2026-12-16T08:59:17-05:00'",
+            "'2026-12-16T12:00:00-05:00'"
+          ]
+        },
+        {
+          "source_id": "stripe-webhook-versioning",
+          "url": "https://docs.stripe.com/webhooks/versioning.md",
+          "observed_at_bjt": "2027-01-01T04:50:04.750229+08:00",
+          "status": "ok",
+          "http_status": 200,
+          "sha256": "c390915be9e49b61f7850a9f4f4d34023ef494a36b337a723bc80f68c77a86f9",
+          "change": "unchanged",
+          "release_candidate_phrase_present": false,
+          "quarterly_5pm_utc_phrase_present": false,
+          "specific_credit_failure_phrase_present": false,
+          "source_updated_metadata": []
+        }
+      ]
+    }
+  ]
+}

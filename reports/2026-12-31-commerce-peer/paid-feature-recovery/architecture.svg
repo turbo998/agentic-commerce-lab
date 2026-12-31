@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title description">
+<title id="title">SaaS paid feature recovery / SaaS付费功能恢复</title>
+<desc id="description">A support agent reads scoped evidence from Stripe Billing and native Entitlements, tenant rights and LaunchDarkly runtime context. Exact approved local projection recovery is separate from billing changes, global product configuration and release controls. Revalidate before any backend write.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#334155"/></marker></defs>
+<rect width="1000" height="610" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">
+<text x="36" y="46" font-size="26" font-weight="700">Recover proven access, not another charge / 恢复已证实权益，不重收费</text>
+<text x="36" y="80" font-size="16">SYNTHETIC ARCHITECTURE · not_measured · no customer, entitlement or billing writes</text>
+<g fill="#ffffff" stroke="#64748b" stroke-width="2">
+<rect x="36" y="130" width="260" height="110" rx="12"/><rect x="370" y="130" width="260" height="110" rx="12"/><rect x="704" y="130" width="260" height="110" rx="12"/>
+<rect x="704" y="340" width="260" height="110" rx="12"/><rect x="370" y="340" width="260" height="110" rx="12"/><rect x="36" y="340" width="260" height="110" rx="12"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="166" y="168">User + support agent</text><text x="166" y="201" font-size="16">tenant / feature / incident</text>
+<text x="500" y="168">Read-only diagnosis</text><text x="500" y="201" font-size="16">complete scoped evidence</text>
+<text x="834" y="168">Stripe Billing / grants</text><text x="834" y="201" font-size="16">contract / entitlement / time</text>
+<text x="834" y="378">Identity + LaunchDarkly</text><text x="834" y="411" font-size="16">seat / RBAC / runtime context</text>
+<text x="500" y="378">Exact repair authority</text><text x="500" y="411" font-size="16">revalidate / idempotent audit</text>
+<text x="166" y="378">Local projection / access</text><text x="166" y="411" font-size="16">verify actual recovery</text>
+</g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M296 185H370"/><path d="M630 185H704"/><path d="M834 240V340"/><path d="M704 395H630"/><path d="M370 395H296"/><path d="M500 240V340"/>
+</g>
+<text x="36" y="506" font-size="18" font-weight="700">Invoice paid, active grants, user rights and runtime availability are different facts.</text>
+<text x="36" y="538" font-size="16">No global product edits, permanent admin grants, recharge fixes or safety-flag bypasses.</text>
+<text x="36" y="575" font-size="14">Text product labels only. No substitute vendor icons, logos or endorsement.</text>
+</g></svg>

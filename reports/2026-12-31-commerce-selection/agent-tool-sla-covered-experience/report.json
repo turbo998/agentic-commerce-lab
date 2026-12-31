@@ -1,0 +1,363 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "API失败不自动属于浏览器SLA",
+    "en": "API failure is not automatically covered browser downtime"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "工具失败先核covered experience",
+        "en": "Map tool failures to covered experiences"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Atlassian体验/两类case，Workspace UI与reseller给付，Slack现行公开页；隔离未来生效法律页。",
+          "绑定客户/合同/产品/体验，未知不伪造为covered downtime。"
+        ],
+        "en": [
+          "Map Atlassian experiences/two cases, Workspace UI/reseller remedies and Slack public terms; quarantine future-effective legal text.",
+          "Bind customer/contract/product/experience; unknown is not covered downtime."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定客户/合同/产品/体验，未知不伪造为covered downtime。",
+          "合成案例：采购Agent的Jira API失败；供应商管理Agent先核app/plan/体验，再准备合资格申请，不自动扣AP或退款。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind customer/contract/product/experience; unknown is not covered downtime.",
+          "Synthetic case: procurement Jira API calls fail; a supplier-management Agent checks app/plan/experience before preparing a claim, without AP withholding or refunds.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "API重试日志不是浏览器停机",
+        "en": "API retries do not prove browser downtime"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：采购Agent的Jira API失败；供应商管理Agent先核app/plan/体验，再准备合资格申请，不自动扣AP或退款。",
+          "按供应商case、主体和截止依据准备，提交由有资格人员批准。",
+          "供应商award与实际invoice或服务天数分别核对，财务另准。"
+        ],
+        "en": [
+          "Synthetic case: procurement Jira API calls fail; a supplier-management Agent checks app/plan/experience before preparing a claim, without AP withholding or refunds.",
+          "Prepare provider-specific cases, parties and deadlines; eligible people approve submission.",
+          "Reconcile provider award and actual invoice/service days separately with finance."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Premium不覆盖所有工具路径",
+        "en": "Premium does not cover every tool path"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定客户/合同/产品/体验，未知不伪造为covered downtime。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind customer/contract/product/experience; unknown is not covered downtime."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Jira API失败",
+              "浏览器SLA自动覆盖",
+              null,
+              "核实际体验与合同"
+            ],
+            [
+              "技术单已创建",
+              "补偿已申请",
+              null,
+              "独立compensation case"
+            ],
+            [
+              "Reseller收到credit",
+              "客户已到账",
+              null,
+              "核客户invoice/服务天数"
+            ]
+          ],
+          "en": [
+            [
+              "Jira API fails",
+              "Browser SLA covers it",
+              null,
+              "Map actual experience/contract"
+            ],
+            [
+              "Technical case exists",
+              "Claim submitted",
+              null,
+              "Separate compensation case"
+            ],
+            [
+              "Reseller receives credit",
+              "Customer remedy posted",
+              null,
+              "Verify customer invoice/service days"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "技术单不等于补偿申请单",
+        "en": "Technical cases are not compensation cases"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议证据记录，非统一厂商API\ncontract_customer_version: <verified>\nproduct_plan_experience: <mapped>\ncovered_outage_evidence: <not inferred>\nclaim_case_deadline_basis: <verified>\nprovider_award: <separate>\nposted_invoice_service_days: <separate>",
+          "建议控制流\nmap actual workload to applicable coverage\npreserve unknown or excluded cases\nprepare provider-specific support and claim\nobtain eligible submitter approval\ntrack award independently\nreconcile actual billing remedy"
+        ],
+        "en": [
+          "Suggested evidence, not universal vendor API\ncontract_customer_version: <verified>\nproduct_plan_experience: <mapped>\ncovered_outage_evidence: <not inferred>\nclaim_case_deadline_basis: <verified>\nprovider_award: <separate>\nposted_invoice_service_days: <separate>",
+          "Suggested control flow\nmap actual workload to applicable coverage\npreserve unknown or excluded cases\nprepare provider-specific support and claim\nobtain eligible submitter approval\ntrack award independently\nreconcile actual billing remedy"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "30天起点不能跨厂商照搬",
+        "en": "Claim clocks have different starting points"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "供应商award与实际invoice或服务天数分别核对，财务另准。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Reconcile provider award and actual invoice/service days separately with finance."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "API故障而UI coverage未知",
+              null,
+              null,
+              null
+            ],
+            [
+              "技术单缺补偿单/跨app事件",
+              null,
+              null,
+              null
+            ],
+            [
+              "年付/reseller/未来条款",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "API failure, unknown UI coverage",
+              null,
+              null,
+              null
+            ],
+            [
+              "Technical-only case or cross-app incidents",
+              null,
+              null,
+              null
+            ],
+            [
+              "Annual/reseller/future-effective terms",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Award与实际账单抵扣分开",
+        "en": "Awards and posted remedies are separate"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算合同/证据、case、人工与账单核验；潜在credit不是已省费用，无统一公开美元价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget contract/evidence, cases, review and billing reconciliation; prospective credits are not savings or a universal USD rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "未来条款不能提前授予权利",
+        "en": "Future terms do not grant current rights"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "体验映射、合资格提交、正确case窗口、award与账单分别留证。",
+        "en": "Mapped experiences, eligible submission, correct case clocks and separate award/posting evidence."
+      },
+      "not_for": {
+        "zh-CN": "Statuspage自动赔付、所有API算停机、统一30天、case当现金、提前套未来条款。",
+        "en": "Automatic Statuspage compensation, all APIs as downtime, universal 30 days, cases as cash or early future terms."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Atlassian current compensation experiences roles and cases",
+      "url": "https://support.atlassian.com/subscriptions-and-billing/docs/service-level-agreement-for-atlassian-cloud-products/"
+    },
+    {
+      "label": "Workspace August2026 SLA and reseller remedy",
+      "url": "https://workspace.google.com/terms/sla/"
+    },
+    {
+      "label": "Slack July2024 public SLA",
+      "url": "https://slack.com/terms/service-level-agreement"
+    },
+    {
+      "label": "Atlassian legal page future-effective January11 not applied early",
+      "url": "https://www.atlassian.com/legal/sla"
+    }
+  ]
+}

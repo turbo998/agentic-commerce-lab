@@ -1,0 +1,375 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "已存方式能展示，不代表本次扣款获准",
+    "en": "Saved-method redisplay does not authorize a charge"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "保存、展示、批准与付款分四层",
+        "en": "Separate storage, display, approval and payment"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Stripe Checkout Sessions/Elements展示同意与Adyen shopper/merchant token范围对比；顾客选择、本次批准和支付回执分开。",
+          "核验商户顾客映射和适当保存/展示同意，不为UI可见性批量改always。"
+        ],
+        "en": [
+          "Stripe Sessions/Elements redisplay consent versus Adyen shopper/merchant scope; separate choice, charge approval and receipts.",
+          "Verify merchant/customer mapping and saving/display consent; do not bulk-elevate to always."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "核验商户顾客映射和适当保存/展示同意，不为UI可见性批量改always。",
+          "合成案例：顾客复购说用上次的卡，旧PaymentMethod是unspecified且绑定持续订阅。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Verify merchant/customer mapping and saving/display consent; do not bulk-elevate to always.",
+          "Synthetic case: a repeat buyer requests a prior method that is unspecified and used by an ongoing subscription.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "旧方式没显示，不等于不存在",
+        "en": "Not displayed does not mean absent"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：顾客复购说用上次的卡，旧PaymentMethod是unspecified且绑定持续订阅。",
+          "原生checkout展示和本次订单金额批准分开；SetupIntent成功不是已付款。",
+          "方式移除/禁用与已开始交易分开，未知资金结果回读原操作。"
+        ],
+        "en": [
+          "Synthetic case: a repeat buyer requests a prior method that is unspecified and used by an ongoing subscription.",
+          "Native display and current amount approval differ; successful setup is not payment.",
+          "Removal/disablement differs from in-flight payments; read original unknown operations."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "顾客归属不能用卡末位推断",
+        "en": "Card suffixes do not establish ownership"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "核验商户顾客映射和适当保存/展示同意，不为UI可见性批量改always。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Verify merchant/customer mapping and saving/display consent; do not bulk-elevate to always."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "unspecified旧方式",
+              "自动改always吗",
+              null,
+              "核验同意或重新收集"
+            ],
+            [
+              "顾客口头选择",
+              "立即扣款吗",
+              null,
+              "受控UI确认当前订单"
+            ],
+            [
+              "Saved区删除",
+              "只是隐藏吗",
+              null,
+              "核对订阅依赖"
+            ]
+          ],
+          "en": [
+            [
+              "Unspecified legacy method",
+              "Set always automatically",
+              null,
+              "Verify or recollect consent"
+            ],
+            [
+              "Verbal selection",
+              "Charge immediately",
+              null,
+              "Controlled UI confirms current order"
+            ],
+            [
+              "Remove Saved option",
+              "Only hides UI",
+              null,
+              "Inspect subscription dependencies"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "展示过滤不代替具体用途同意",
+        "en": "Display filters do not replace purpose-specific consent"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "商户控制契约（示意）\nmerchant_customer: <verified>\nsaving_purpose: <consented>\nredisplay_policy: <current>\norder_amount: <confirmed>\npsp_receipt: <independent>",
+          "建议流\nverify scope and consent\ncreate controlled checkout\ndisplay eligible methods\nbuyer confirms and authenticates\nread payment and order result"
+        ],
+        "en": [
+          "Merchant envelope (illustrative)\nmerchant_customer: <verified>\nsaving_purpose: <consented>\nredisplay_policy: <current>\norder_amount: <confirmed>\npsp_receipt: <independent>",
+          "Suggested flow\nverify scope and consent\ncreate controlled checkout\ndisplay eligible methods\nbuyer confirms and authenticates\nread payment and order result"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "移除支付方式会影响订阅依赖",
+        "en": "Method removal can affect subscriptions"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "方式移除/禁用与已开始交易分开，未知资金结果回读原操作。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Removal/disablement differs from in-flight payments; read original unknown operations."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "换为另一顾客",
+              null,
+              null,
+              null
+            ],
+            [
+              "移除默认订阅方式",
+              null,
+              null,
+              null
+            ],
+            [
+              "认证或付款超时",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Switch customer",
+              null,
+              null,
+              null
+            ],
+            [
+              "Remove subscription method",
+              null,
+              null,
+              null
+            ],
+            [
+              "Authentication/payment timeout",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "未知预算不按零计算",
+        "en": "Unknown budgets are not zero"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "模型/平台、checkout/PSP、同意管理、状态与异常人工分列；无实际单价/商业效果实测。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate models/platform, checkout/PSP, consent, state and exceptions; no measured rates/outcomes.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "让原生UI选方式，模型不持有凭证",
+        "en": "Native UI selects methods; models hold no credentials"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "原生UI、已核验顾客范围、用途同意和独立交易回执。",
+        "en": "Native UI, verified customer scope, purpose consent and independent receipts."
+      },
+      "not_for": {
+        "zh-CN": "已存即任意可扣；为显示绕过同意；支付未知就换卡重扣。",
+        "en": "Storage as unlimited authority; redisplay without consent; alternative-method retry on unknown payment."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Stripe saved-method redisplay",
+      "url": "https://docs.stripe.com/payments/checkout/save-customer-payment-methods"
+    },
+    {
+      "label": "Stripe PaymentMethod object",
+      "url": "https://docs.stripe.com/api/payment_methods/object"
+    },
+    {
+      "label": "Stripe saving consent",
+      "url": "https://docs.stripe.com/payments/checkout/save-during-payment?ui=elements"
+    },
+    {
+      "label": "Stripe future-payment setup",
+      "url": "https://docs.stripe.com/payments/save-and-reuse"
+    },
+    {
+      "label": "Adyen tokenization",
+      "url": "https://docs.adyen.com/online-payments/tokenization/"
+    },
+    {
+      "label": "Adyen token lifecycle",
+      "url": "https://docs.adyen.com/online-payments/tokenization/create-tokens"
+    },
+    {
+      "label": "Adyen token payment types",
+      "url": "https://docs.adyen.com/online-payments/tokenization/make-token-payments"
+    }
+  ]
+}

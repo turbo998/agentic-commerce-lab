@@ -1,0 +1,13 @@
+{
+  "product": "Microsoft Dynamics 365 Commerce",
+  "official_source": "https://learn.microsoft.com/en-us/dynamics365/get-started/icons",
+  "download": "https://download.microsoft.com/download/498606aa-6d27-4f13-aa5c-1401078c153b/Dynamics-365-icons-scalable.zip",
+  "archive_entry": "Dynamics 365 App Icons/Commerce_scalable.svg",
+  "sha256": "afc13a8f1cc879527d82284d948b042ea5f2d1b6e949da08290e04ce5b9d09f9",
+  "bytes": 1638,
+  "retrieved_bjt_date": "2026-12-29",
+  "modified": false,
+  "permitted_use": "Architecture and training with actual product name; no endorsement.",
+  "reverified_bjt_date": "2026-12-31",
+  "reverification": "Official Microsoft icon documentation re-read; unchanged original asset SHA256 verified."
+}

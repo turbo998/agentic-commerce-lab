@@ -1,0 +1,37 @@
+{
+  "verified_date_bjt": "2027-01-01",
+  "provenance": "official_documentation_contract",
+  "actual_model_documents_or_training_executed": false,
+  "azure_content_understanding": {
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/analyzer-improvement",
+      "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference"
+    ],
+    "reviewed_profiles": ["2025-11-01", "2026-06-01-preview"],
+    "field_source_confidence_methods": ["extract", "classify", "generate"],
+    "labeled_training_generate_supported": false,
+    "preview_labeled_data_in_built_analyzer_or_runtime_access": false,
+    "preview_design_samples_remain_in_project_storage": true,
+    "preview_custom_default_with_labels_workflow": "advanced.2026-06-01-preview",
+    "preview_custom_default_with_labels_contextualization_rate_kind": "Advanced",
+    "numeric_rates_and_actual_savings": null,
+    "preview_production_recommended": false
+  },
+  "bedrock_data_automation": {
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-output-documents.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-fallback-blueprint.html"
+    ],
+    "docx_standard_processing": "Converted to PDF; original DOCX page-number mapping does not work",
+    "docx_sync_api_supported": false,
+    "json_plus_assets": "Async only; sync does not emit extra crops/CSV/rectified-image files",
+    "single_blueprint_without_fallback": {
+      "matcher_runs": false,
+      "reported_match_confidence": "1.0",
+      "meaning": "Forced blueprint match, not measured per-field accuracy"
+    },
+    "fallback_documentation_gap": "Behavior table describes fallback confidence0, while the same page's FALLBACK example has matched_blueprint.confidence1.0. Preserve status/configuration and validate actual payload; do not normalize or invent per-field scores."
+  },
+  "commercial_metrics": "not_measured",
+  "legal_or_procurement_authorization": "not_granted"
+}

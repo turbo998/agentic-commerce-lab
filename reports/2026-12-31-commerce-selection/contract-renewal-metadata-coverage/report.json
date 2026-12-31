@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "提醒为空不证明没有到期通知义务",
+    "en": "Empty reminders do not prove no notice deadlines"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "空提醒不是零续约风险",
+        "en": "Empty reminders are not zero renewal risk"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Ironclad 缺触发日期会漏提醒，Docusign 图表混合未审建议且有默认筛选；采购 Agent 先对账合同覆盖和字段来源，再提续约/通知建议。",
+          "先对账获准合同库存、版本和缺失字段，不将未知当非自动续约或默认日期。"
+        ],
+        "en": [
+          "Ironclad missing dates omit reminders; Docusign charts mix verification states and defaults. Reconcile contract coverage and source fields before renewal/notice proposals.",
+          "Reconcile authorized inventory, versions and missing fields; unknown is not no-auto-renewal or a default date."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "先对账获准合同库存、版本和缺失字段，不将未知当非自动续约或默认日期。",
+          "合成案例：采购 Agent 检查软件/支持合同续约，部分第三方合同缺到期日，仪表盘和提醒看起来清空但覆盖并不完整。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Reconcile authorized inventory, versions and missing fields; unknown is not no-auto-renewal or a default date.",
+          "Synthetic case: some software/support contracts lack expiry metadata, so clean dashboards/reminders do not establish portfolio coverage.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "缺少日期的合同可能永不触发提醒",
+        "en": "Missing dates can omit contracts entirely"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：采购 Agent 检查软件/支持合同续约，部分第三方合同缺到期日，仪表盘和提醒看起来清空但覆盖并不完整。",
+          "Docusign 图表可含未审 AI 建议；Ironclad 当前 record、冻结 workflow 和提取支持范围分开验证。",
+          "内部提醒有权限/筛选/数量边界；对外通知或续约由有权负责人另批并取得真实回执。"
+        ],
+        "en": [
+          "Synthetic case: some software/support contracts lack expiry metadata, so clean dashboards/reminders do not establish portfolio coverage.",
+          "Docusign charts may include unverified AI; distinguish Ironclad records, frozen workflows and extraction limits.",
+          "Internal reminders have permission/filter/count limits; external notice or renewal needs separate authority and receipts."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "AI 图表不是已审义务台账",
+        "en": "AI charts are not reviewed obligations"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "先对账获准合同库存、版本和缺失字段，不将未知当非自动续约或默认日期。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Reconcile authorized inventory, versions and missing fields; unknown is not no-auto-renewal or a default date."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Expiration Date 空",
+              "没有期限风险吗",
+              null,
+              "进入缺字段复核队列"
+            ],
+            [
+              "已分组 AI property",
+              "已经人工验证吗",
+              null,
+              "核验来源与 review 状态"
+            ],
+            [
+              "内部提醒送达",
+              "已对外有效通知吗",
+              null,
+              "独立合同通知流程"
+            ]
+          ],
+          "en": [
+            [
+              "Empty Expiration Date",
+              "No deadline risk",
+              null,
+              "Missing-field review queue"
+            ],
+            [
+              "AI property group",
+              "Human verified",
+              null,
+              "Check origin and review state"
+            ],
+            [
+              "Internal reminder delivered",
+              "External notice effective",
+              null,
+              "Separate contract notice workflow"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "字段来源与当前合同版本绑定",
+        "en": "Bind fields to actual contract sources"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议义务覆盖记录，非统一 API\ncontract_version: <authorized source>\nrequired_fields: <present or unknown>\nfield_origin: <AI manual reviewed>\nclause_evidence: <source reference>\nview_coverage: <explicit filters>\naction_authority: <separate approval>",
+          "建议复核流\ninventory -> missing-field queue\nsource-backed metadata validation\nexplicit view and reminder coverage\ncontract owner confirms obligation\napprove external notice or renewal\nread actual delivery and commercial receipts"
+        ],
+        "en": [
+          "Suggested coverage record, not universal API\ncontract_version: <authorized source>\nrequired_fields: <present or unknown>\nfield_origin: <AI manual reviewed>\nclause_evidence: <source reference>\nview_coverage: <explicit filters>\naction_authority: <separate approval>",
+          "Suggested review flow\ninventory -> missing-field queue\nsource-backed metadata validation\nexplicit view and reminder coverage\ncontract owner confirms obligation\napprove external notice or renewal\nread actual delivery and commercial receipts"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "筛选和邮件上限影响覆盖",
+        "en": "Filters and email limits affect coverage"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "内部提醒有权限/筛选/数量边界；对外通知或续约由有权负责人另批并取得真实回执。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Internal reminders have permission/filter/count limits; external notice or renewal needs separate authority and receipts."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "触发日期字段缺失",
+              null,
+              null,
+              null
+            ],
+            [
+              "新增后续 amendment",
+              null,
+              null,
+              null
+            ],
+            [
+              "邮件只含部分合同",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Missing trigger date",
+              null,
+              null,
+              null
+            ],
+            [
+              "Later contract amendment",
+              null,
+              null,
+              null
+            ],
+            [
+              "Email lists only some contracts",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "提醒生成不等于已保住取消权",
+        "en": "A reminder does not preserve cancellation rights"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "按合同/文档、提取字段、覆盖对账、法务采购人工和获准通知/续约集成核算；没有统一费用或实测节省。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Account for contracts/documents, extracted fields, coverage reconciliation, legal/procurement review and authorized-action integration; no universal fee or measured savings.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "先验证义务，再批准独立商业动作",
+        "en": "Verify obligations before business actions"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "完整获准库存、明确未知与人工验证、原条款证据、独立通知/采购权。",
+        "en": "Complete authorized inventory, explicit unknown/review states, source clauses and separate notice/purchasing authority."
+      },
+      "not_for": {
+        "zh-CN": "空列表当无风险；AI 标签当已审；邮件正文当全部组合；内部提醒当对外 notice。",
+        "en": "Empty lists as no risk; AI labels as verified; email body as full inventory; internal reminders as external notice."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ironclad missing-date renewal reminder recipe",
+      "url": "https://support.ironcladapp.com/en-us/articles/18170832-use-automated-emails-to-streamline-your-renewals-process"
+    },
+    {
+      "label": "Docusign IAM current renewal dashboard",
+      "url": "https://support.docusign.com/s/document-item?language=en_US&bundleId=msb1736279079453&topicId=vir1712251054892.html"
+    },
+    {
+      "label": "Ironclad custom AI property limits",
+      "url": "https://support.ironcladapp.com/en-us/articles/18170833-set-up-custom-ai-properties-for-smart-import-and-extract-metadata"
+    },
+    {
+      "label": "Ironclad internal reminder permissions and schedules",
+      "url": "https://support.ironcladapp.com/en-us/articles/18170712-contract-reminders"
+    },
+    {
+      "label": "Ironclad current record and workflow metadata",
+      "url": "https://support.ironcladapp.com/en-us/articles/18170816-track-your-ai-labeled-properties-with-metadata-groups-and-matching-views"
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "官方认证须匹配真实可采购配置",
+    "en": "Official certification must match the purchasable configuration"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "Registry 匹配不等于已获准采购 SKU",
+        "en": "Registry matches are not approved purchase SKUs"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "EPEAT 1.0/2.0 并存，tier/status/country/configuration 分开；ENERGY STAR 认证 model 不等于品牌宣传；再核真实 supplier quote 与 PO 批准。",
+          "绑定公司 policy/country/version/tier 与员工 budget，不从排名改采购标准。"
+        ],
+        "en": [
+          "Separate EPEAT version/tier/status/country/configuration and ENERGY STAR model certification from brand claims, then verify supplier quote and purchase approval.",
+          "Bind company policy/country/version/tier and employee budget; rankings do not rewrite buying requirements."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定公司 policy/country/version/tier 与员工 budget，不从排名改采购标准。",
+          "合成案例：公司买合政策办公电脑，Agent 不能把品牌 logo、旧 archive 或未匹配配置当已合格可买商品。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind company policy/country/version/tier and employee budget; rankings do not rewrite buying requirements.",
+          "Synthetic case: policy-qualified office laptops require actual configuration evidence, not brand logos, archived records or unmatched variants.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "EPEAT Gold 不自动说明 criteria version",
+        "en": "EPEAT Gold alone does not identify a version"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：公司买合政策办公电脑，Agent 不能把品牌 logo、旧 archive 或未匹配配置当已合格可买商品。",
+          "核 registry status 和 model coverage；ID 未列全保留 unknown，不伪造证书或自动否决。",
+          "Supplier quote 才给实际 SKU/价格/库存/服务，原采购流程批准 PO 并核交付/账款。"
+        ],
+        "en": [
+          "Synthetic case: policy-qualified office laptops require actual configuration evidence, not brand logos, archived records or unmatched variants.",
+          "Verify status/model coverage; incomplete IDs remain unknown, not invented certificates or automatic rejection.",
+          "Supplier quotes provide actual SKU/price/stock/service; original purchasing approves POs and verifies goods/funds."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "1.0 与 2.0 过渡至 2027 年中并存",
+        "en": "EPEAT versions coexist through the transition"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定公司 policy/country/version/tier 与员工 budget，不从排名改采购标准。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind company policy/country/version/tier and employee budget; rankings do not rewrite buying requirements."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "EPEAT Gold",
+              "必定是 2.0 吗",
+              null,
+              "单独读取 criteria version"
+            ],
+            [
+              "同 model family",
+              "配置均覆盖吗",
+              null,
+              "核官方 coverage/例外"
+            ],
+            [
+              "官方 registry entry",
+              "已可下单付款吗",
+              null,
+              "实际 supplier quote 与批准"
+            ]
+          ],
+          "en": [
+            [
+              "EPEAT Gold",
+              "Necessarily version 2.0",
+              null,
+              "Read criteria version separately"
+            ],
+            [
+              "Same model family",
+              "Every configuration covered",
+              null,
+              "Verify official coverage/exceptions"
+            ],
+            [
+              "Official registry entry",
+              "Ready to order/pay",
+              null,
+              "Actual supplier quote and approval"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Archived 与当前 active 不可互换",
+        "en": "Archived and current active are different"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议采购证据，非统一 API\ncompany_policy_country: <bound>\ncriteria_version_tier_status: <actual>\nmodel_configuration_coverage: <verified>\nidentifier_gaps: <unknown>\nsupplier_SKU_quote: <current>\nPO_receipt_funds: <separate>",
+          "建议处理流\nread approved sustainability buying policy\nfind authoritative model/version/status evidence\nresolve configuration and identifier coverage\nmap actual approved supplier SKU/quote\nobtain purchase approval before native PO\nverify delivered configuration invoice and cash"
+        ],
+        "en": [
+          "Suggested procurement evidence, not universal API\ncompany_policy_country: <bound>\ncriteria_version_tier_status: <actual>\nmodel_configuration_coverage: <verified>\nidentifier_gaps: <unknown>\nsupplier_SKU_quote: <current>\nPO_receipt_funds: <separate>",
+          "Suggested processing flow\nread approved sustainability buying policy\nfind authoritative model/version/status evidence\nresolve configuration and identifier coverage\nmap actual approved supplier SKU/quote\nobtain purchase approval before native PO\nverify delivered configuration invoice and cash"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "型号家族可能含不合格配置例外",
+        "en": "Model families can have configuration exceptions"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "Supplier quote 才给实际 SKU/价格/库存/服务，原采购流程批准 PO 并核交付/账款。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Supplier quotes provide actual SKU/price/stock/service; original purchasing approves POs and verifies goods/funds."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "同 tier 但 criteria version 不同",
+              null,
+              null,
+              null
+            ],
+            [
+              "Archived 或配置排除",
+              null,
+              null,
+              null
+            ],
+            [
+              "Supplier 改 SKU/ID 仍不明",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Same tier, different criteria version",
+              null,
+              null,
+              null
+            ],
+            [
+              "Archived or excluded configuration",
+              null,
+              null,
+              null
+            ],
+            [
+              "Supplier SKU changes or ID unresolved",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "品牌参与不是每台产品已认证",
+        "en": "Brand participation is not unit certification"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "官方证据/映射、supplier quote、审批和交付配置/票据分列；无实测环境或采购节省，API terms/fee 未核。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget evidence/mapping, supplier quote, approval and delivered-configuration/invoice checks; no measured environmental/purchase savings, API terms/fee unverified.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "核真实报价，再批准准确 PO",
+        "en": "Verify real quotes before exact PO approval"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实版本/状态/国家/配置证据、未决 ID 明示、获准供应商报价与 PO/交付回执。",
+        "en": "Actual version/status/country/configuration, explicit unresolved IDs and approved supplier quote/PO/delivery evidence."
+      },
+      "not_for": {
+        "zh-CN": "Gold 必2.0；家族全配置均合格；缺 UPC 必失败；registry 当库存；品牌宣传当可直接付款。",
+        "en": "Gold implies2.0; every family configuration qualifies; absent UPC fails; registry equals stock; brand claims authorize payment."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "EPEAT active products country filters and participation",
+      "url": "https://www.epeat.net/about-epeat"
+    },
+    {
+      "label": "EPEAT criteria transition and daily-update statement",
+      "url": "https://www.epeat.net/product-finder"
+    },
+    {
+      "label": "Archived notebook configuration/identifier caveats",
+      "url": "https://www.epeat.net/product-details/75fe3d85a87b489c94dad0669f6bdb50"
+    },
+    {
+      "label": "ENERGY STAR computer v9.0 certification process",
+      "url": "https://www.energystar.gov/products/computers/partners"
+    },
+    {
+      "label": "ENERGY STAR model availability and production changes",
+      "url": "https://www.energystar.gov/partner-resources/products_partner_resources/brand-owner/associating-label-products"
+    },
+    {
+      "label": "GEC December2025 EPEAT2.0 transition announcement",
+      "url": "https://globalelectronicscouncil.org/de/news/gec-launches-epeat-2-0-2/"
+    }
+  ]
+}

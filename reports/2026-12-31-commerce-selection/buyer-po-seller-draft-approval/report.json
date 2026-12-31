@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "买方 PO 批准不等于卖方草稿审核",
+    "en": "Buyer PO approval differs from seller draft review"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "买方与卖方审批属于两个控制面",
+        "en": "Buyer and seller approvals are separate"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Adobe B2B 公司规则、offline PO 支付名称、最终放单不同；Shopify checkout-to-draft 是卖方审核；当前套餐与支付路径需准确核验。",
+          "辨明 B2B PO workflow、offline PO 支付或 seller draft；绑定真实公司角色。"
+        ],
+        "en": [
+          "Adobe company approval, offline PO payment and final placement differ; Shopify checkout-to-draft is merchant review; verify actual current plan and payment support.",
+          "Identify B2B PO workflow, offline PO payment or seller draft; bind the actual company role."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "辨明 B2B PO workflow、offline PO 支付或 seller draft；绑定真实公司角色。",
+          "合成案例：员工采购批发用品，经理批预算、商户审条款、付款人支付不能只用一个 Approved 字段。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Identify B2B PO workflow, offline PO payment or seller draft; bind the actual company role.",
+          "Synthetic case: wholesale supplies require distinct buyer budget, seller terms and payer evidence, not a single Approved flag.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "已批 PO 可能仍需完成在线付款",
+        "en": "An approved PO may still require payment"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：员工采购批发用品，经理批预算、商户审条款、付款人支付不能只用一个 Approved 字段。",
+          "读取规则与审批历史，不把 banner/自动批准等同另一位人工审查。",
+          "保留已批快照，核验库存与支持支付路径，最后读取订单和资金。"
+        ],
+        "en": [
+          "Synthetic case: wholesale supplies require distinct buyer budget, seller terms and payer evidence, not a single Approved flag.",
+          "Read rules and approval history; banners and autoapproval are not independent human review.",
+          "Preserve approved terms, validate stock and supported payment path, then read final order/funds."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Offline PO 名称不是 B2B 审批功能",
+        "en": "Offline PO is not the B2B approval feature"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "辨明 B2B PO workflow、offline PO 支付或 seller draft；绑定真实公司角色。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Identify B2B PO workflow, offline PO payment or seller draft; bind the actual company role."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Offline PO 名称",
+              "买方经理已批吗",
+              null,
+              "核验真实 B2B workflow"
+            ],
+            [
+              "Seller draft approved",
+              "买方预算已批吗",
+              null,
+              "另读买方批准"
+            ],
+            [
+              "PO Approved",
+              "已下单收款吗",
+              null,
+              "最终 placement/payment 回执"
+            ]
+          ],
+          "en": [
+            [
+              "Offline PO label",
+              "Buyer manager approved",
+              null,
+              "Verify actual B2B workflow"
+            ],
+            [
+              "Seller draft approved",
+              "Buyer budget approved",
+              null,
+              "Read separate buyer authority"
+            ],
+            [
+              "PO Approved",
+              "Ordered and paid",
+              null,
+              "Final placement/payment receipts"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "创建 PO 与最终放单是不同操作",
+        "en": "Create PO and place order are different"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议审批记录，非统一 API\nbuyer_company_role: <trusted>\napproval_rules_history: <actual>\napproved_po_snapshot: <bound>\nseller_draft_review: <separate>\npayment_path_authority: <supported>\nfinal_order_funds: <read>",
+          "建议处理流\nclassify PO meaning and actual role\nread required approval history\npreserve approved commercial snapshot\nvalidate availability/payment support\nperform only authorized final placement\nreconcile original PO/draft and funds"
+        ],
+        "en": [
+          "Suggested approval record, not universal API\nbuyer_company_role: <trusted>\napproval_rules_history: <actual>\napproved_po_snapshot: <bound>\nseller_draft_review: <separate>\npayment_path_authority: <supported>\nfinal_order_funds: <read>",
+          "Suggested processing flow\nclassify PO meaning and actual role\nread required approval history\npreserve approved commercial snapshot\nvalidate availability/payment support\nperform only authorized final placement\nreconcile original PO/draft and funds"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "获批价格快照不证明当前可用",
+        "en": "Approved terms do not prove availability"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "保留已批快照，核验库存与支持支付路径，最后读取订单和资金。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Preserve approved terms, validate stock and supported payment path, then read final order/funds."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Submitted banner 但无规则",
+              null,
+              null,
+              null
+            ],
+            [
+              "获批后商品缺货",
+              null,
+              null,
+              null
+            ],
+            [
+              "商户已审但买方未批",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Submitted banner without rules",
+              null,
+              null,
+              null
+            ],
+            [
+              "Stock unavailable after approval",
+              null,
+              null,
+              null
+            ],
+            [
+              "Seller reviewed, buyer not approved",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Approved PO 不是已收款回执",
+        "en": "Approved POs are not collected cash"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "模型/cart、role/rule、双边审批、支付放单和对账分列；无实测完成率或统一已批采购价格。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate model/cart, role/rule operations, both approval gates, payment/placement and reconciliation; no measured completion or uniform approved-purchase rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "双审批门与最终回执分别核验",
+        "en": "Keep both approval gates and final receipts"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实买方角色/预算、卖方审核、获准付款及最终订单资金分别留证。",
+        "en": "Separate actual buyer role/budget, merchant review, authorized payment and final order/funds."
+      },
+      "not_for": {
+        "zh-CN": "PO 编号当审批；Submitted 当经理审过；卖方批准当买方预算权；PO Approved 当已收款。",
+        "en": "PO references as approval; banners as manager review; seller review as buyer budget authority; Approved POs as collected funds."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Adobe company PO flow and payment limits",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/b2b/purchase-orders/purchase-order-flow"
+    },
+    {
+      "label": "Adobe December 20 approval-rule update",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/b2b/purchase-orders/account-dashboard-approval-rules"
+    },
+    {
+      "label": "Shopify merchant checkout-to-draft review",
+      "url": "https://help.shopify.com/en/manual/b2b/checkout-and-orders/checkout-settings.md"
+    },
+    {
+      "label": "Shopify current B2B plan features",
+      "url": "https://help.shopify.com/en/manual/b2b/getting-started/plan-features.md"
+    },
+    {
+      "label": "Adobe distinct PO and final-order functions",
+      "url": "https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins-b2b/purchase-order/functions/"
+    },
+    {
+      "label": "Adobe final-order conversion mutation",
+      "url": "https://developer.adobe.com/commerce/webapi/graphql/schema/b2b/purchase-order/mutations/place-order"
+    }
+  ]
+}

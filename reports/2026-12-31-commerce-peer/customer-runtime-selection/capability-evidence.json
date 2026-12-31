@@ -1,0 +1,32 @@
+{
+  "verified_date_bjt": "2027-01-01",
+  "provenance": "official_documentation_contract",
+  "sources": {
+    "harnesses": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview",
+    "customer_conversation": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview-customer-conversation",
+    "selection": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness",
+    "standard_billing": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management"
+  },
+  "customer_conversation": {
+    "agent_name": "Customer Assist Agent",
+    "documented_channels": ["website chat", "voice / Teams Phone"],
+    "voice_end_user_sign_in_supported": false,
+    "knowledge_requiring_end_user_credentials": "Chat only",
+    "subagents": "Share primary configuration, deployment and ALM",
+    "connected_agents": "Independent configuration and ALM",
+    "building_testing_evaluating_may_consume_credits": true
+  },
+  "selection_constraints": [
+    "Microsoft Copilot harness can publish internally or externally; external alone does not uniquely select Customer Conversation.",
+    "Standard supports tools, flows and bounded reasoning; not-focus does not mean absolute unsupported.",
+    "Migration is rearchitecture and journey validation, not mechanical topic conversion.",
+    "Runtime recovery and sandboxing do not confer ERP/payment authority or native exactly-once."
+  ],
+  "unresolved_documentation_scope": {
+    "comparison_page": "States reasoning models and some emerging capabilities are exclusive to Microsoft Copilot harness.",
+    "standard_billing_page": "Explicitly documents standard-harness reasoning-model consumption and an illustrative example.",
+    "resolution": "Do not infer universal reasoning availability or unavailability. Verify the actual model, harness, tenant and current release; no account/model picker was tested."
+  },
+  "actual_account_channels_models_or_billing_validated": false,
+  "business_and_latency_metrics": "not_measured"
+}

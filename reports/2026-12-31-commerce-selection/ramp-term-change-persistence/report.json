@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "改 term 不自动移 ramp 日期或保存报价",
+    "en": "Term changes do not move ramp dates or persist quotes"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "Term header 不证明阶梯时间线已变",
+        "en": "Term headers do not prove changed ramp timelines"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Salesforce line-ramp 更新返回 context，需后续保存且 header 可部分保留；Zuora 改 term 不自动更新 ramp intervals，缺 metrics 不是零。",
+          "识别 initial sale/existing asset 与 line/group，批准准确 interval/date/quantity/discount。"
+        ],
+        "en": [
+          "Salesforce line ramps return context needing persistence and headers can survive later failure; Zuora term changes do not update intervals and missing metrics are not zero.",
+          "Identify initial sale/existing asset and line/group; approve exact intervals/dates/quantities/discounts."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "识别 initial sale/existing asset 与 line/group，批准准确 interval/date/quantity/discount。",
+          "合成案例：客户要延长/延后 ramp deal 并保留价量节奏，Agent 不能只改 term 或拿 context ID 宣称合同全部生效。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Identify initial sale/existing asset and line/group; approve exact intervals/dates/quantities/discounts.",
+          "Synthetic case: extend/defer a ramp deal while preserving price/quantity timing; a term field or context ID is not a fully effective contract change.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Salesforce ramp context 仍需保存",
+        "en": "Salesforce ramp contexts still need persistence"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：客户要延长/延后 ramp deal 并保留价量节奏，Agent 不能只改 term 或拿 context ID 宣称合同全部生效。",
+          "Salesforce context 后走支持的保存，同 transaction 串行，失败读原 header/components 而非重复建 quote。",
+          "Zuora 明确改 ramp dates/intervals，核 Orders/Ramps 和 metrics 限制；发票付款另核。"
+        ],
+        "en": [
+          "Synthetic case: extend/defer a ramp deal while preserving price/quantity timing; a term field or context ID is not a fully effective contract change.",
+          "Persist Salesforce contexts through supported steps, serialize one transaction and recover original header/components.",
+          "Explicitly update Zuora intervals/dates, verify Orders/Ramps/metric constraints, and check invoices/payment separately."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Line ramp 与 group ramp 不是同一路",
+        "en": "Line ramps and group ramps use different paths"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "识别 initial sale/existing asset 与 line/group，批准准确 interval/date/quantity/discount。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Identify initial sale/existing asset and line/group; approve exact intervals/dates/quantities/discounts."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Ramp context 更新",
+              "报价已保存吗",
+              null,
+              "必需支持的 Place persistence"
+            ],
+            [
+              "Header 有 quote ID",
+              "Lines 全成功吗",
+              null,
+              "读部分保存原记录"
+            ],
+            [
+              "Zuora term 延长",
+              "Intervals 自动后移吗",
+              null,
+              "明确 interval changes"
+            ]
+          ],
+          "en": [
+            [
+              "Ramp context updated",
+              "Quote persisted",
+              null,
+              "Required supported persistence"
+            ],
+            [
+              "Header has quote ID",
+              "All lines succeeded",
+              null,
+              "Read original partial state"
+            ],
+            [
+              "Zuora term extended",
+              "Intervals shift automatically",
+              null,
+              "Explicit interval changes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "后续失败可留下已 commit header",
+        "en": "Later failure can leave a committed header"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议变更记录，非统一 API\ncustomer_deal_version: <bound>\nlifecycle_line_or_group: <verified>\napproved_interval_changes: <exact>\ncontext_and_persistence: <separate>\nheader_components_intervals: <read>\nbilling_payment: <independent>",
+          "建议处理流\nread lifecycle and full original ramp\napprove exact commercial timeline\nuse supported line/group/amendment route\npersist context if required and serialize\nreconcile original partial header/lines\nread actual intervals billing and funds"
+        ],
+        "en": [
+          "Suggested change record, not universal API\ncustomer_deal_version: <bound>\nlifecycle_line_or_group: <verified>\napproved_interval_changes: <exact>\ncontext_and_persistence: <separate>\nheader_components_intervals: <read>\nbilling_payment: <independent>",
+          "Suggested processing flow\nread lifecycle and full original ramp\napprove exact commercial timeline\nuse supported line/group/amendment route\npersist context if required and serialize\nreconcile original partial header/lines\nread actual intervals billing and funds"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Zuora term 不自动改变 interval dates",
+        "en": "Zuora terms do not auto-shift interval dates"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "Zuora 明确改 ramp dates/intervals，核 Orders/Ramps 和 metrics 限制；发票付款另核。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Explicitly update Zuora intervals/dates, verify Orders/Ramps/metric constraints, and check invoices/payment separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Initial sale 变成已 assetized",
+              null,
+              null,
+              null
+            ],
+            [
+              "Header 成功但 pricing/lines 失败",
+              null,
+              null,
+              null
+            ],
+            [
+              "Term 改了但 intervals 未改",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Initial sale becomes assetized",
+              null,
+              null,
+              null
+            ],
+            [
+              "Header commits then pricing/lines fail",
+              null,
+              null,
+              null
+            ],
+            [
+              "Term changes without interval changes",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "缺 Ramp Metrics 不等于零合同价值",
+        "en": "Missing Ramp Metrics are not zero contract value"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "建议、lifecycle/批准、context/pricing、有序保存和 interval/billing 对账分别预算；无实测报价加速或单价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget proposal, lifecycle/approval, context/pricing, ordered saves and interval/billing checks; no measured quote acceleration or unit rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "逐区间批准并读回真实持久化",
+        "en": "Approve intervals and read actual persisted terms"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实生命周期、逐区间批准、支持的持久化及原记录部分失败恢复，billing/资金独立。",
+        "en": "Actual lifecycle, interval approval, supported persistence and original-record partial recovery, with separate billing/funds."
+      },
+      "not_for": {
+        "zh-CN": "Context 当完成；quote ID 当完整；term 自动搬 dates；缺 metrics 补零；重建重复 quote。",
+        "en": "Context as completion; quote ID as complete content; auto-shifted dates; missing metrics as zero; duplicate new quotes."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Salesforce Create Ramp context and line/group model",
+      "url": "https://developer.salesforce.com/docs/revenue/revenue-management/guide/connect-resources-create-ramp-deal.md"
+    },
+    {
+      "label": "Salesforce Update Ramp lifecycle/date scope",
+      "url": "https://developer.salesforce.com/docs/revenue/revenue-management/guide/connect-resources-update-ramp-deal.md"
+    },
+    {
+      "label": "Salesforce Place serialization and partial persistence",
+      "url": "https://developer.salesforce.com/docs/revenue/revenue-management/guide/connect-resources-place-sales-transaction.md"
+    },
+    {
+      "label": "Zuora Ramps date and metric limitations",
+      "url": "https://docs.zuora.com/en/zuora-billing/subscriptions-and-orders/orders/ramps-and-ramp-metrics/overview-of-ramps-and-ramp-metrics"
+    },
+    {
+      "label": "Zuora explicit ramp update on term extension",
+      "url": "https://docs.zuora.com/en/zuora-billing/subscriptions-and-orders/orders/ramps-and-ramp-metrics/terms-and-conditions-of-ramp-deals-changes"
+    },
+    {
+      "label": "Zuora CPQ X prerequisites and limits",
+      "url": "https://docs.zuora.com/en/zuora-cpq/manage-subscriptions/advanced-cpq-x-functionalities/ramp-deals-in-cpq-x/create-ramp-deals"
+    }
+  ]
+}

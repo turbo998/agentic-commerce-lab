@@ -1,0 +1,52 @@
+{
+  "verified_date_bjt": "2027-01-01",
+  "price_provenance": "official_list_price",
+  "scope": "Published consumption rates and public USD pack displays, not negotiated contracts, actual usage, complete bills or equivalent work across platforms.",
+  "copilot_studio": {
+    "source": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management",
+    "scope": "Standard harness, built-in models; metered text-reasoning example only. Inclusion conditions, other harnesses, voice and BYOM require separate evaluation.",
+    "rate_kind": "credit_consumption_not_usd",
+    "classic_answer_credits": "1",
+    "generative_answer_credits": "2",
+    "agent_action_credits": "5",
+    "tenant_graph_credits": "10",
+    "agent_flow_credits_per_100_actions": "13",
+    "reasoning_premium_credits_per_1000_billed_tokens": "10",
+    "cache_read_input_tokens_billed": false,
+    "cache_write_input_tokens_billed": true,
+    "output_including_reasoning_tokens_billed": true,
+    "usd_per_copilot_credit": null
+  },
+  "official_illustrative_fixture": {
+    "provenance": "official_illustrative_not_measured",
+    "independently_reproduced": false,
+    "calls": [
+      {"input_tokens_including_cache_read": 42000, "cache_read_input_tokens": 38000, "output_tokens_including_reasoning": 600},
+      {"input_tokens_including_cache_read": 50600, "cache_read_input_tokens": 42000, "output_tokens_including_reasoning": 900}
+    ],
+    "expected_billed_tokens": 14100,
+    "expected_premium_credits": "141",
+    "composition_assumption": {
+      "provenance": "synthetic",
+      "feature_subtotal_credits": "2",
+      "meaning": "Explicit learner-entered toy subtotal, not a verified feature mapping of the official two-call workflow. Other actual bill components remain unmeasured.",
+      "expected_feature_plus_premium_credits": "143"
+    }
+  },
+  "agentforce": {
+    "source": "https://www.salesforce.com/agentforce/pricing/",
+    "currency": "USD",
+    "public_flex_pack_usd": "500",
+    "public_flex_pack_credits": 100000,
+    "standard_action_flex_credits": "20",
+    "voice_action_flex_credits": "30",
+    "public_conversation_usd": "2",
+    "scope": "Alternative commercial models and plan/region/commitment conditions; not additively charged together by assumption. Action definitions are not Copilot Studio action definitions."
+  },
+  "prompt_tool_scope": {
+    "source": "https://learn.microsoft.com/en-us/ai-builder/message-management",
+    "note": "The dedicated AI tools guide gives capability-specific token/character/image/page units. The generic table extraction mixes response/token wording; this estimator does not normalize prompt-tool units or round them as orchestration tokens.",
+    "byom_prompt_tool": "Invocation is an agent action; processing is billed by the Foundry-hosted model, without an extra native prompt-processing credit charge. This statement is scoped to BYOM prompt tools, not all platform charges."
+  },
+  "actual_customer_success_latency_usage_or_invoice": "not_measured"
+}

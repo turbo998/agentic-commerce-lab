@@ -1,0 +1,144 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-zcpQjtS6KW0gtP/Ex2FyVITLAeVqdGlQ91Py9JdQy2M='"><title>未扣款余量不等于可用凭据预算</title><style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cp-bg);color:var(--cp-text);
+font:18px/1.6 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1120px;padding:32px;margin:auto}header,section,aside{padding:24px;
+margin:24px 0;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:16px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.2}h2{font-size:25px}
+a{color:var(--cp-link)}code{font-family:Consolas,"Courier New",monospace}
+.eyebrow,.muted{color:var(--cp-text-muted)}.grid{display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+label{display:block;padding:12px;border:1px solid var(--cp-border);border-radius:10px;margin:12px 0}
+input[type=number]{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--cp-border-strong);
+background:var(--cp-surface-soft);color:var(--cp-text);font:inherit}
+input[type=checkbox]{margin-right:12px;accent-color:var(--cp-accent)}
+button{font:inherit;background:var(--cp-accent-soft);color:var(--cp-text);
+border:1px solid var(--cp-border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;margin:4px}
+button:hover{background:var(--cp-highlight)}a:focus-visible,button:focus-visible,input:focus-visible{
+outline:3px solid var(--cp-accent);outline-offset:3px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:12px;
+border-bottom:1px solid var(--cp-border);overflow-wrap:anywhere}
+.result{background:var(--cp-surface-soft);padding:16px;border-radius:10px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:56px;height:56px}
+.diagram{width:100%;height:auto}footer{color:var(--cp-text-muted);padding:16px}
+@media(max-width:600px){main{padding:12px}header,section,aside{padding:18px}table{font-size:15px}}
+</style></head><body><main><header><div class='eyebrow'>2026-12-31 · SYNTHETIC · not_measured</div><h1>未扣款余量不等于可用凭据预算</h1><p>合成勾选仅演示证据层，不发放凭据、不批准或执行资金动作。</p><a href='study.en.html'>中文 / English</a> · <a href='../../../docs/retail-agent-multi-purchase-reservation-budget-selection-faq.md'>FAQ</a> · <a href='index.html'>7-Card study</a></header><noscript><p class='result'>Interactive simulation needs the packaged script. Read the FAQ; no evidence or costs are assumed.</p></noscript><section><h2>合成证据 / Synthetic evidence</h2><p class='muted'>预留额度不按零扣款恢复；不同 SPT 路径和准入资格不可混用。</p><button type='button' data-preset='0'>仅顾客批准</button><button type='button' data-preset='1'>已预留未扣款</button><button type='button' data-preset='2'>支付已知未对订单</button><div class='grid'><div><label for='evidence-approval'><input type='checkbox' data-evidence id='evidence-approval'>购物范围批准</label><label for='evidence-budget'><input type='checkbox' data-evidence id='evidence-budget'>应用预算预留</label><label for='evidence-credential'><input type='checkbox' data-evidence id='evidence-credential'>凭据金额预留</label><label for='evidence-payment'><input type='checkbox' data-evidence id='evidence-payment'>支付结果核验</label><label for='evidence-order'><input type='checkbox' data-evidence id='evidence-order'>商户订单对账</label></div><div><table><thead><tr><th scope='col'>Stage</th><th scope='col'>Evidence supplied</th></tr></thead><tbody id='evidence-output'></tbody></table></div></div></section><section><h2>合成预算 / Synthetic budget</h2><p>No default prices. Missing inputs remain not_measured; this is not an official quote.</p><div class='grid'><label for='cost-volume'>合成购买数量 <small>(count)</small><input data-cost type='number' min='0' step='1' id='cost-volume'></label><label for='cost-primary'>每笔模型/平台预算 <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-primary'></label><label for='cost-operations'>每笔对账/人工预算 <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-operations'></label></div><output class='result' id='cost-output' aria-live='polite'>not_measured</output></section><section><h2>Architecture</h2><img class='diagram' src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIHZpZXdCb3g9JzAgMCAyNTYwIDE0NDAnIHJvbGU9J2ltZycgYXJpYS1sYWJlbGxlZGJ5PSd0aXRsZSBkZXNjJyB4bWw6bGFuZz0nemgtQ04nPjx0aXRsZSBpZD0ndGl0bGUnPuacquaJo+asvuS9memHj+S4jeetieS6juWPr+eUqOWHreaNrumihOeulzwvdGl0bGU+PGRlc2MgaWQ9J2Rlc2MnPkFyY2hpdGVjdHVyYWwgc3R1ZHk7IGRlY2xhcmVkIGJ1c2luZXNzIHN0YWdlcyByZXRhaW4gc2VwYXJhdGUgZXZpZGVuY2UuIE5vIG1lYXN1cmVkIG1ldHJpY3MuPC9kZXNjPjxkZWZzPjxtYXJrZXIgaWQ9J2Fycm93JyBtYXJrZXJXaWR0aD0nOCcgbWFya2VySGVpZ2h0PSc4JyByZWZYPSc3JyByZWZZPSc0JyBvcmllbnQ9J2F1dG8nPjxwYXRoIGQ9J00wLDAgTDgsNCBMMCw4JyBmaWxsPScjNjQ3NDhCJy8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIGZpbGw9JyNGRkZGRkYnLz48ZyBmb250LWZhbWlseT0nU2Vnb2UgVUksQXB0b3MsQ2FsaWJyaSxzYW5zLXNlcmlmJz48dGV4dCB4PScxMjAnIHk9JzExNScgZm9udC1zaXplPScyNicgZmlsbD0nIzQ3NTU2OSc+U1lOVEhFVElDIEFSQ0hJVEVDVFVSRSDCtyBub3RfbWVhc3VyZWQ8L3RleHQ+PHRleHQgeD0nMTIwJyB5PScyMTUnIGZvbnQtc2l6ZT0nNDYnIGZpbGw9JyMwRjE3MkEnPuacquaJo+asvuS9memHj+S4jeetieS6juWPr+eUqOWHreaNrumihOeulzwvdGV4dD48cmVjdCB4PScxMjAnIHk9JzMwMCcgd2lkdGg9JzIzMDAnIGhlaWdodD0nMTMwJyByeD0nMjAnIGZpbGw9JyMwRjE3MkEnLz48dGV4dCB4PScxNTAnIHk9JzM2MCcgZm9udC1zaXplPSczMCcgZmlsbD0nI0ZGRkZGRic+5o6n5Yi26Z2i77ya6Lqr5Lu944CB6IyD5Zu044CB6LS555So44CB5Lq657G75om55YeG44CB5bmC562J5oGi5aSNPC90ZXh0Pjx0ZXh0IHg9JzE1MCcgeT0nNDA1JyBmb250LXNpemU9JzI0JyBmaWxsPScjQ0JENUUxJz5Nb2RlbCBwcm9wb3NlczsgZGV0ZXJtaW5pc3RpYyBzZXJ2aWNlcyB2ZXJpZnkuPC90ZXh0PjxyZWN0IHg9JzEyMCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PScxNDQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+MS4g6LSt54mp6IyD5Zu05om55YeGPC90ZXh0Pjx0ZXh0IHg9JzE0NCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNNTQwLDYzMCBINTgwJyBmaWxsPSdub25lJyBzdHJva2U9JyM2NDc0OEInIHN0cm9rZS13aWR0aD0nNCcgbWFya2VyLWVuZD0ndXJsKCNhcnJvdyknLz48cmVjdCB4PSc1ODAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nNjA0JyB5PSc1OTAnIGZvbnQtc2l6ZT0nMjUnIGZpbGw9JyMwRjE3MkEnPjIuIOW6lOeUqOmihOeul+mihOeVmTwvdGV4dD48dGV4dCB4PSc2MDQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHBhdGggZD0nTTEwMDAsNjMwIEgxMDQwJyBmaWxsPSdub25lJyBzdHJva2U9JyM2NDc0OEInIHN0cm9rZS13aWR0aD0nNCcgbWFya2VyLWVuZD0ndXJsKCNhcnJvdyknLz48cmVjdCB4PScxMDQwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzEwNjQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+My4g5Yet5o2u6YeR6aKd6aKE55WZPC90ZXh0Pjx0ZXh0IHg9JzEwNjQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHBhdGggZD0nTTE0NjAsNjMwIEgxNTAwJyBmaWxsPSdub25lJyBzdHJva2U9JyM2NDc0OEInIHN0cm9rZS13aWR0aD0nNCcgbWFya2VyLWVuZD0ndXJsKCNhcnJvdyknLz48cmVjdCB4PScxNTAwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzE1MjQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+NC4g5pSv5LuY57uT5p6c5qC46aqMPC90ZXh0Pjx0ZXh0IHg9JzE1MjQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHBhdGggZD0nTTE5MjAsNjMwIEgxOTYwJyBmaWxsPSdub25lJyBzdHJva2U9JyM2NDc0OEInIHN0cm9rZS13aWR0aD0nNCcgbWFya2VyLWVuZD0ndXJsKCNhcnJvdyknLz48cmVjdCB4PScxOTYwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzE5ODQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+NS4g5ZWG5oi36K6i5Y2V5a+56LSmPC90ZXh0Pjx0ZXh0IHg9JzE5ODQnIHk9JzY1MCcgZm9udC1zaXplPScyMCcgZmlsbD0nIzQ3NTU2OSc+SW5kZXBlbmRlbnQgZXZpZGVuY2U8L3RleHQ+PHJlY3QgeD0nMTIwJyB5PSc4NDAnIHdpZHRoPScyMzAwJyBoZWlnaHQ9JzEyMCcgcng9JzIwJyBmaWxsPScjRUVGMkY2Jy8+PHRleHQgeD0nMTUwJyB5PSc5MTAnIGZvbnQtc2l6ZT0nMjgnIGZpbGw9JyMwRjE3MkEnPuaVsOaNrumdou+8mueLrOeri+i1hOa6kOOAgeS6i+S7tuOAgeWOn+Wni+iuouWNleWFs+iBlOS4juWvuei0pjwvdGV4dD48dGV4dCB4PScxMjAnIHk9JzEwOTUnIGZvbnQtc2l6ZT0nMjgnIGZpbGw9JyMwRjE3MkEnPlByb2R1Y3QgbGFiZWxzIG9ubHk7IG5vIHVudmVyaWZpZWQgdmVuZG9yIGljb25zLjwvdGV4dD48dGV4dCB4PScxMjAnIHk9JzEyODAnIGZvbnQtc2l6ZT0nMjQnIGZpbGw9JyM0NzU1NjknPlNvdXJjZS1saW5rZWQgRkFRIGFuZCBtZXJjaGFudCBwb2xpY2llcyByZW1haW4gYXV0aG9yaXRhdGl2ZTsgbm8gcGF5bWVudCBvciBwcm9kdWN0aW9uIEFQSSBleGVjdXRlZC48L3RleHQ+PC9nPjwvc3ZnPgo=' alt='未扣款余量不等于可用凭据预算'><a href='architecture.svg'>2560 × 1440 SVG</a></section><aside><h2>Official evidence</h2><ul><li><a href='https://docs.stripe.com/agentic-commerce/concepts/agentic-tokens'>Stripe agentic tokens private preview</a></li><li><a href='https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=seller'>Stripe seller SPT resolution</a></li><li><a href='https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent'>Stripe agent SPT and country list</a></li><li><a href='https://developer.paypal.com/ai-tools/toolkit.md'>PayPal Agent Toolkit</a></li><li><a href='https://developer.paypal.com/agent-ready/agentic-commerce-protocol.md'>Braintree ACP allowance validation</a></li><li><a href='https://docs.stripe.com/issuing/controls/spending-controls'>Stripe Issuing controls</a></li><li><a href='https://docs.stripe.com/issuing'>Stripe Issuing availability</a></li><li><a href='https://docs.visaacceptance.com/experience/merchant/ai-agents/intelligent-commerce/overview-intelligent-commerce/'>Visa Acceptance Connect pilot</a></li><li><a href='https://developer.visa.com/docs/visa-intelligent-commerce'>Visa Intelligent Commerce onboarding</a></li></ul></aside><footer><p>Text product labels only; no unverified vendor icons or endorsement.</p><p>AI-assisted architectural synthesis. No vendor API, payment or measured model evaluation executed.</p></footer></main><script>(() => {
+  const param = new URLSearchParams(window.location.search).get("scoutTheme");
+  const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+const study={"stages": [{"key": "approval", "label": {"zh-CN": "购物范围批准", "en": "Shopping approval"}}, {"key": "budget", "label": {"zh-CN": "应用预算预留", "en": "Application budget"}}, {"key": "credential", "label": {"zh-CN": "凭据金额预留", "en": "Credential reservation"}}, {"key": "payment", "label": {"zh-CN": "支付结果核验", "en": "Payment outcome"}}, {"key": "order", "label": {"zh-CN": "商户订单对账", "en": "Merchant order"}}], "presets": [{"label": {"zh-CN": "仅顾客批准", "en": "Approval only"}, "evidence": ["approval"]}, {"label": {"zh-CN": "已预留未扣款", "en": "Reserved, not paid"}, "evidence": ["approval", "budget", "credential"]}, {"label": {"zh-CN": "支付已知未对订单", "en": "Payment, no order"}, "evidence": ["approval", "budget", "credential", "payment"]}], "cost_fields": [{"key": "volume", "label": {"zh-CN": "合成购买数量", "en": "Synthetic purchases"}, "unit": "count"}, {"key": "primary", "label": {"zh-CN": "每笔模型/平台预算", "en": "Models/platform per purchase"}, "unit": "USD/item"}, {"key": "operations", "label": {"zh-CN": "每笔对账/人工预算", "en": "Reconciliation per purchase"}, "unit": "USD/item"}], "cost_formula": "volume * (primary + operations)", "finding": {"zh-CN": "合成勾选仅演示证据层，不发放凭据、不批准或执行资金动作。", "en": "Synthetic evidence demonstrates layers; it issues no credentials and authorizes no money actions."}, "boundary": {"zh-CN": "预留额度不按零扣款恢复；不同 SPT 路径和准入资格不可混用。", "en": "Zero capture does not restore capacity; keep SPT paths and admission distinct."}};const language="zh-CN";
+
+const localized = value => value[language];
+const checked = key => document.getElementById('evidence-' + key).checked;
+const output = document.getElementById('evidence-output');
+function refreshEvidence() {
+  output.replaceChildren();
+  for (const stage of study.stages) {
+    const row = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row'; name.textContent = localized(stage.label);
+    const value = document.createElement('td');
+    value.textContent = checked(stage.key)
+      ? (language === 'en' ? 'Synthetic evidence supplied' : '已给定合成证据')
+      : 'not_measured';
+    row.append(name, value); output.append(row);
+  }
+}
+for (const input of document.querySelectorAll('[data-evidence]')) {
+  input.addEventListener('change', refreshEvidence);
+}
+for (const button of document.querySelectorAll('[data-preset]')) {
+  button.addEventListener('click', () => {
+    const preset = study.presets[Number(button.dataset.preset)];
+    for (const stage of study.stages) {
+      document.getElementById('evidence-' + stage.key).checked = preset.evidence.includes(stage.key);
+    }
+    refreshEvidence();
+  });
+}
+const costOutput = document.getElementById('cost-output');
+function refreshCost() {
+  const values = {};
+  for (const field of study.cost_fields) {
+    const raw = document.getElementById('cost-' + field.key).value.trim();
+    if (raw === '') { costOutput.textContent = 'not_measured'; return; }
+    const value = Number(raw);
+    const [whole, fraction = ''] = raw.split('.');
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    const validCount = /^(0|[1-9][0-9]*)$/.test(raw) && Number.isSafeInteger(value);
+    const validMoney = /^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(raw)
+      && Number.isSafeInteger(cents);
+    if (!Number.isFinite(value) || value < 0 ||
+        (field.unit === 'count' ? !validCount : !validMoney)) {
+      costOutput.textContent = language === 'en' ? 'Invalid synthetic input' : '合成输入无效';
+      return;
+    }
+    values[field.key] = field.unit === 'count' ? value : cents;
+  }
+  let totalCents;
+  if (study.cost_formula === 'volume * (carrier + operations)') {
+    totalCents = values.volume * (values.carrier + values.operations);
+  } else if (study.cost_formula === 'volume * (primary + operations)') {
+    totalCents = values.volume * (values.primary + values.operations);
+  } else { throw new Error('Unsupported reviewed cost formula'); }
+  if (!Number.isSafeInteger(totalCents)) {
+    costOutput.textContent = language === 'en' ? 'Input exceeds numeric range' : '输入超出数值范围';
+    return;
+  }
+  costOutput.textContent = 'SYNTHETIC · USD ' + (totalCents / 100).toFixed(2) + ' · not an invoice';
+}
+for (const input of document.querySelectorAll('[data-cost]')) {
+  input.addEventListener('input', refreshCost);
+}
+refreshEvidence();refreshCost();
+</script></body></html>

@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "商品预测与调拨到店不是同种到货日",
+    "en": "Product predictions and store-transfer ETA differ"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "日期先绑定数量终点和业务含义",
+        "en": "Bind dates to quantity destination and meaning"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Shopify product benefits 与 automated date 分开；MCF 单品 offer 需整单 shipment/fee preview；D365 preview ETA 到店且只准 Employee/Application。",
+          "固定商品数量、真实目的地、deadline 和日期类型，Shopify badge benefit 与预测分开。"
+        ],
+        "en": [
+          "Shopify benefits differ from automated dates; MCF item offers need full-order shipment/fee preview; D365 preview ETA targets a store and is Employee/Application-only.",
+          "Bind items/quantity, actual destination, deadline and date type; separate Shopify benefits from predictions."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "固定商品数量、真实目的地、deadline 和日期类型，Shopify badge benefit 与预测分开。",
+          "合成案例：顾客有到货截止日，Agent 不能把 returns badge、过期单品日期或仓到店 ETA 拼成整单到家保证。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind items/quantity, actual destination, deadline and date type; separate Shopify benefits from predictions.",
+          "Synthetic case: a shopper has a deadline; returns badges, expired item dates and warehouse-to-store ETA cannot form an all-cart doorstep guarantee.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Shop Promise returns 不等于快速到货",
+        "en": "Shop Promise returns do not imply fast arrival"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：顾客有到货截止日，Agent 不能把 returns badge、过期单品日期或仓到店 ETA 拼成整单到家保证。",
+          "MCF 按 expiry 刷新单品消息，再读完整 planned shipments、arrival/ship interval 与履约费用。",
+          "D365 ETA 保留到店/员工应用/preview 范围，缺 transit 不补零，真实下单与交付独立。"
+        ],
+        "en": [
+          "Synthetic case: a shopper has a deadline; returns badges, expired item dates and warehouse-to-store ETA cannot form an all-cart doorstep guarantee.",
+          "Refresh MCF item messages by expiry, then read all planned shipments, arrival/ship intervals and fulfillment fees.",
+          "Preserve D365 store/employee-app/preview scope and unknown transit; actual purchase and delivery remain separate."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "MCF 单品 offer 不验证整个购物篮",
+        "en": "MCF item offers do not validate the full basket"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "固定商品数量、真实目的地、deadline 和日期类型，Shopify badge benefit 与预测分开。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind items/quantity, actual destination, deadline and date type; separate Shopify benefits from predictions."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Returns-only badge",
+              "证明快速到货吗",
+              null,
+              "读真实 automated date"
+            ],
+            [
+              "MCF item offer",
+              "整单费用到货已批吗",
+              null,
+              "Full-order preview 与购买确认"
+            ],
+            [
+              "D365 transfer ETA",
+              "顾客可直接承诺到家吗",
+              null,
+              "员工应用、到店范围"
+            ]
+          ],
+          "en": [
+            [
+              "Returns-only badge",
+              "Proves fast delivery",
+              null,
+              "Read actual automated date"
+            ],
+            [
+              "MCF item offer",
+              "Whole order/cost approved",
+              null,
+              "Full-order preview and consent"
+            ],
+            [
+              "D365 transfer ETA",
+              "Consumer doorstep promise",
+              null,
+              "Employee/app and store scope"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Ship interval 不是 delivery interval",
+        "en": "Ship intervals are not delivery intervals"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议日期证据，非统一 API\nitems_quantity_destination: <exact>\ndeadline_date_meaning: <bound>\nprovider_role_eligibility: <verified>\nitem_offer_expiry: <current>\nfull_order_shipments_fees: <actual>\norder_delivery_receipts: <separate>",
+          "建议处理流\nclassify prediction shipment or store ETA\nverify actual quantity destination and role\nrefresh current offer or date evidence\npreview full supported fulfillment order\napprove actual purchase/service/cost\nreconcile order shipment and delivered facts"
+        ],
+        "en": [
+          "Suggested date evidence, not universal API\nitems_quantity_destination: <exact>\ndeadline_date_meaning: <bound>\nprovider_role_eligibility: <verified>\nitem_offer_expiry: <current>\nfull_order_shipments_fees: <actual>\norder_delivery_receipts: <separate>",
+          "Suggested processing flow\nclassify prediction shipment or store ETA\nverify actual quantity destination and role\nrefresh current offer or date evidence\npreview full supported fulfillment order\napprove actual purchase/service/cost\nreconcile order shipment and delivered facts"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "调拨到店 ETA 不是顾客到家日期",
+        "en": "Store-transfer ETA is not doorstep delivery"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "D365 ETA 保留到店/员工应用/preview 范围，缺 transit 不补零，真实下单与交付独立。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Preserve D365 store/employee-app/preview scope and unknown transit; actual purchase and delivery remain separate."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Badge 仍有 returns 无 Trusted delivery",
+              null,
+              null,
+              null
+            ],
+            [
+              "多 shipment 日期不同或 offer 过期",
+              null,
+              null,
+              null
+            ],
+            [
+              "Transport days 缺失与明确零",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Returns badge without Trusted delivery",
+              null,
+              null,
+              null
+            ],
+            [
+              "Different shipment dates or expired offer",
+              null,
+              null,
+              null
+            ],
+            [
+              "Missing versus explicit zero transit",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "缺 transport days 不可当作零天",
+        "en": "Missing transport days are not zero days"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "建议、当前 estimate/preview、商户审核、native fulfillment 和延误异常分别预算；无实测准时率或统一购物费。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget proposal, current estimate/preview, merchant review, native fulfillment and delays; no measured on-time rate or universal shopping fee.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "批准真实订单，再核实际交付",
+        "en": "Approve actual orders then verify delivery"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实 quantity/destination/日期语义、整单范围、支持的业务主体和独立订单交付回执。",
+        "en": "Actual quantity/destination/date meaning, full-order scope, supported principal and separate order/delivery receipts."
+      },
+      "not_for": {
+        "zh-CN": "Badge 当日期保证；单品最早日当整篮；ship 当 delivery；缺 transit 补零；到店当到家。",
+        "en": "Badges as guarantees; earliest item as whole basket; ship as delivery; missing transit as zero; store arrival as doorstep."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Shopify automated dates and regional/order scope",
+      "url": "https://help.shopify.com/en/manual/fulfillment/setup/delivery-expectations/automated-delivery-dates.md"
+    },
+    {
+      "label": "Shop Promise per-product benefits and separate dates",
+      "url": "https://help.shopify.com/en/manual/fulfillment/setup/shop-promise/eligibility.md"
+    },
+    {
+      "label": "Current Shop Promise program overview",
+      "url": "https://help.shopify.com/en/manual/fulfillment/setup/shop-promise.md"
+    },
+    {
+      "label": "D365 November 24 ATP/transfer ETA preview",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/inventory-lookup-atp-transfer"
+    },
+    {
+      "label": "MCF item offers and full-order shipment preview",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/place-fulfillment-order"
+    },
+    {
+      "label": "MCF current Fulfillment Outbound version and seller scope",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/fulfillment-outbound-api-v2020-07-01-use-case-guide"
+    }
+  ]
+}

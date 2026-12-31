@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "部分金额退款不代表只取消一名旅客",
+    "en": "Partial refunds do not mean one traveler was canceled"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "部分退款不等于部分旅客取消",
+        "en": "Partial refund is not partial-passenger scope"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Travelport divide 是独立动作并有 parent/child 回执和 NDC channel/carrier 限制；Duffel v2 引用请求为 order scope，CFAR 是 whole-booking。",
+          "绑定 traveler/segment/ticket 与公司批准，agency/PCC 能力不等于全组同意。"
+        ],
+        "en": [
+          "Travelport divide is separate with parent/child receipts and NDC channel/carrier limits; Duffel's cited v2 request is order-scoped, while CFAR is whole-booking.",
+          "Bind traveler/segment/ticket and company approval; agency/PCC capability is not group consent."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定 traveler/segment/ticket 与公司批准，agency/PCC 能力不等于全组同意。",
+          "合成案例：仅一名员工不能出差，同事仍飞；Agent 需隔离真实旅客范围，不能以 order quote 或部分退款取消全组。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind traveler/segment/ticket and company approval; agency/PCC capability is not group consent.",
+          "Synthetic case: one employee drops out, colleagues still fly; isolate actual traveler scope instead of canceling everyone with an order quote or partial refund.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Divide 成功不代表机票已取消",
+        "en": "Successful divide is not ticket cancellation"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：仅一名员工不能出差，同事仍飞；Agent 需隔离真实旅客范围，不能以 order quote 或部分退款取消全组。",
+          "仅核实支持时独立 divide，回读 parent/child 成员，再报价真实取消目标。",
+          "订单级 API、CFAR 或不明 NDC 不强行扩大；核目标/同事票与资金，交获准 TMC。"
+        ],
+        "en": [
+          "Synthetic case: one employee drops out, colleagues still fly; isolate actual traveler scope instead of canceling everyone with an order quote or partial refund.",
+          "Divide separately only when supported, read both memberships, then quote the real target.",
+          "Do not broaden order APIs, CFAR or ambiguous NDC; verify target/colleague tickets and funds, using authorized TMC handling."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "未指定旅客仍留原 parent booking",
+        "en": "Unsent travelers remain on the parent booking"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定 traveler/segment/ticket 与公司批准，agency/PCC 能力不等于全组同意。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind traveler/segment/ticket and company approval; agency/PCC capability is not group consent."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Divide child 创建",
+              "票已取消吗",
+              null,
+              "双方回读，再独立 servicing"
+            ],
+            [
+              "Duffel credit.passenger_id",
+              "只取消此人吗",
+              null,
+              "请求仍为 order scope"
+            ],
+            [
+              "Partial refund / CFAR",
+              "只影响部分旅客吗",
+              null,
+              "核 whole-booking 条款"
+            ]
+          ],
+          "en": [
+            [
+              "Divide child created",
+              "Ticket canceled",
+              null,
+              "Read both, then separate servicing"
+            ],
+            [
+              "Duffel credit.passenger_id",
+              "Only that person canceled",
+              null,
+              "Request remains order-scoped"
+            ],
+            [
+              "Partial refund / CFAR",
+              "Only part of party affected",
+              null,
+              "Read whole-booking terms"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "NDC divide 必须核真实 channel/carrier",
+        "en": "Verify NDC divide by actual channel/carrier"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议取消范围记录，非统一 API\nbooking_travelers_tickets: <actual>\nrequested_subset_segments: <approved>\ncarrier_channel_PCC: <verified>\nparent_child_membership: <read>\nlatest_target_quote: <scoped>\ncolleagues_and_funds: <retained/read>",
+          "建议处理流\nread exact party and authority\nverify actual subset capability\ndivide only if separately authorized\nretrieve parent and child membership\nquote and confirm only matching target\nreconcile remaining tickets and customer funds"
+        ],
+        "en": [
+          "Suggested cancellation scope, not universal API\nbooking_travelers_tickets: <actual>\nrequested_subset_segments: <approved>\ncarrier_channel_PCC: <verified>\nparent_child_membership: <read>\nlatest_target_quote: <scoped>\ncolleagues_and_funds: <retained/read>",
+          "Suggested processing flow\nread exact party and authority\nverify actual subset capability\ndivide only if separately authorized\nretrieve parent and child membership\nquote and confirm only matching target\nreconcile remaining tickets and customer funds"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Credit 的 passenger ID 不是取消选择器",
+        "en": "Credit passenger IDs are not cancel selectors"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "订单级 API、CFAR 或不明 NDC 不强行扩大；核目标/同事票与资金，交获准 TMC。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Do not broaden order APIs, CFAR or ambiguous NDC; verify target/colleague tickets and funds, using authorized TMC handling."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "同 booking 多人仅一人退出",
+              null,
+              null,
+              null
+            ],
+            [
+              "Divide 响应丢失或 child 不可再分",
+              null,
+              null,
+              null
+            ],
+            [
+              "部分退款但实际取消 whole order",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "One traveler leaves a multi-person booking",
+              null,
+              null,
+              null
+            ],
+            [
+              "Lost divide response or non-divisible child",
+              null,
+              null,
+              null
+            ],
+            [
+              "Partial refund for whole-order cancellation",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Whole-booking CFAR 不是 subset 开关",
+        "en": "Whole-booking CFAR is not a subset switch"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "模型、能力/权限、独立 divide、报价确认和双 booking/ticket/资金分别预算；无实测取消成功率或省费。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget model, capability/authority, divide, quote/confirmation and dual-booking/ticket/funds checks; no measured success or savings.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "核目标已取消，也核同事仍保留",
+        "en": "Verify canceled target and retained colleagues"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "准确旅客目标、支持 channel、双 booking 回执、同事票保留与真实资金对账。",
+        "en": "Exact traveler target, supported channel, dual-booking receipts, retained colleague tickets and actual fund reconciliation."
+      },
+      "not_for": {
+        "zh-CN": "部分退款当部分旅客；divide 当 cancel；credit passenger_id 当 selector；subset 不支持就取消全组。",
+        "en": "Partial refund as subset; divide as cancel; credit passenger_id as selector; cancel everyone when subset is unsupported."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Travelport v11 divide and parent/child receipts",
+      "url": "https://support.travelport.com/webhelp/jsonapis/airv11/content/air11/book/APIRef_ReservationDivide.htm"
+    },
+    {
+      "label": "Travelport NDC plugin conditional divide restrictions",
+      "url": "https://support.travelport.com/webhelp/ndcplugin/Content/SPC/NDCModify.htm"
+    },
+    {
+      "label": "Smartpoint Cloud cancellation and ticket/segment scope",
+      "url": "https://support.travelport.com/webhelp/smartpointcloud/Content/SPC/Cancel.htm"
+    },
+    {
+      "label": "Duffel v2 cancellation quote and confirmation",
+      "url": "https://duffel.com/docs/guides/cancelling-an-order"
+    },
+    {
+      "label": "Duffel order-only create cancellation selector",
+      "url": "https://duffel.com/docs/api/order-cancellations/create-order-cancellation"
+    },
+    {
+      "label": "Duffel May 2024 whole-booking CFAR terms",
+      "url": "https://duffel.com/cfar_terms_and_conditions"
+    }
+  ]
+}

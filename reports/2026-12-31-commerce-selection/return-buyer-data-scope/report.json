@@ -1,0 +1,383 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "能看见订单不等于能批准退款",
+    "en": "Order visibility does not grant refund authority"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "应用读数权不是顾客操作权",
+        "en": "App data access is not buyer authority"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Shopify 应用数据审批、顾客身份与 REQUESTED 退货分层；D365 guest lookup 最小显示；Gorgias 社交验证与动作同意分开。",
+          "分别验证应用数据资格、API scopes、商店/顾客/原订单与渠道身份。"
+        ],
+        "en": [
+          "Separate Shopify app access, buyer identity and REQUESTED returns; retain D365 guest minimization and distinguish Gorgias social verification from consent.",
+          "Verify app eligibility, scopes, store/customer/original-order scope and channel identity separately."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "分别验证应用数据资格、API scopes、商店/顾客/原订单与渠道身份。",
+          "合成案例：顾客从社交私信或 guest lookup 请求退一件原单商品；Agent 只需范围内资格，不导出全部客户档案。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Verify app eligibility, scopes, store/customer/original-order scope and channel identity separately.",
+          "Synthetic case: a social/guest shopper requests one original-order return; eligibility needs scoped data, not a full customer profile.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "null 无错不是零退款",
+        "en": "Null without errors is not a zero refund"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：顾客从社交私信或 guest lookup 请求退一件原单商品；Agent 只需范围内资格，不导出全部客户档案。",
+          "只读当前可退行、数量、原因和费用预览；null/字段删减保持未知。",
+          "动作同意后提交 REQUESTED；商户决策、实物和退款到账独立回执。"
+        ],
+        "en": [
+          "Synthetic case: a social/guest shopper requests one original-order return; eligibility needs scoped data, not a full customer profile.",
+          "Read eligible lines, quantities, reasons and fee preview only; null/redaction stays unknown.",
+          "Submit REQUESTED after consent; merchant decisions, goods and refund settlement need separate receipts."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "原订单合格行不需要完整档案",
+        "en": "Eligible lines do not need a full profile"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "分别验证应用数据资格、API scopes、商店/顾客/原订单与渠道身份。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Verify app eligibility, scopes, store/customer/original-order scope and channel identity separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "计算返回 null",
+              "退款为零吗",
+              null,
+              "访问/数据未知"
+            ],
+            [
+              "社交顾客说 yes",
+              "身份已验证吗",
+              null,
+              "身份与同意分开"
+            ],
+            [
+              "REQUESTED",
+              "已经退款吗",
+              null,
+              "商户审核待处理"
+            ]
+          ],
+          "en": [
+            [
+              "Null calculation",
+              "Zero refund",
+              null,
+              "Access/data unresolved"
+            ],
+            [
+              "Social shopper says yes",
+              "Identity verified",
+              null,
+              "Separate identity and consent"
+            ],
+            [
+              "REQUESTED",
+              "Refund completed",
+              null,
+              "Merchant review pending"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "顾客身份与动作同意分层",
+        "en": "Separate identity and action consent"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议最小业务记录，非厂商 API\nscope: <store customer original order>\nidentity: <verified channel reference>\nselected: <line quantity reason>\ncalculation: <preview or unknown>\nconsent: <this request>\nstatus: <REQUESTED>",
+          "状态流\napproved app access and customer login\nread current eligible original-order lines\ncalculate and explain preview\nconfirm request -> REQUESTED\nmerchant decision -> goods -> refund\nread actual receipts separately"
+        ],
+        "en": [
+          "Suggested minimal record, not vendor API\nscope: <store customer original order>\nidentity: <verified channel reference>\nselected: <line quantity reason>\ncalculation: <preview or unknown>\nconsent: <this request>\nstatus: <REQUESTED>",
+          "State flow\napproved app access and customer login\nread current eligible original-order lines\ncalculate and explain preview\nconfirm request -> REQUESTED\nmerchant decision -> goods -> refund\nread actual receipts separately"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "社交关联不等于每次重新验证",
+        "en": "A social link is not fresh verification"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "动作同意后提交 REQUESTED；商户决策、实物和退款到账独立回执。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Submit REQUESTED after consent; merchant decisions, goods and refund settlement need separate receipts."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "另一个订单的缓存行",
+              null,
+              null,
+              null
+            ],
+            [
+              "未验证社交身份",
+              null,
+              null,
+              null
+            ],
+            [
+              "受保护字段删减",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Cached line from another order",
+              null,
+              null,
+              null
+            ],
+            [
+              "Unverified social identity",
+              null,
+              null,
+              null
+            ],
+            [
+              "Redacted protected field",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "少传数据不免除平台访问要求",
+        "en": "Minimal prompts do not waive app access"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "身份/渠道、模型、商户状态、获准复核和对账分列；物流与退款本金另算，无统一核验价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate identity/channel, models, merchant state, review and reconciliation; shipping/refund principal is separate, with no universal verified rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "申请状态不能冒充已退款",
+        "en": "Requested does not mean refunded"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "范围内最小数据、正确身份和动作同意、如实说明商户待审。",
+        "en": "Scoped minimal data, correct identity/consent and truthful merchant-review status."
+      },
+      "not_for": {
+        "zh-CN": "应用审批当顾客认证；Guest lookup 当退款权；全客户档案进提示词；REQUESTED 当到账。",
+        "en": "App approval as identity; guest lookup as refund authority; full profiles in prompts; REQUESTED as settled cash."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Shopify self-serve returns",
+      "url": "https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps/build-self-serve-returns"
+    },
+    {
+      "label": "Shopify 2026-10 return request",
+      "url": "https://shopify.dev/docs/api/customer/2026-10/mutations/orderRequestReturn"
+    },
+    {
+      "label": "Shopify 2026-10 return calculation",
+      "url": "https://shopify.dev/docs/api/customer/2026-10/queries/returnCalculate"
+    },
+    {
+      "label": "Shopify customer authentication",
+      "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/authenticate-customers"
+    },
+    {
+      "label": "Shopify protected customer data",
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data"
+    },
+    {
+      "label": "D365 Commerce guest lookup",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/order-lookup-guest"
+    },
+    {
+      "label": "Gorgias social identity December 22 update",
+      "url": "https://helpcenter.gorgias.com/en-US/enable-ai-agent-on-instagram-and-facebook-messenger-7355524"
+    },
+    {
+      "label": "Gorgias action consent December 7 update",
+      "url": "https://helpcenter.gorgias.com/en-US/allow-ai-agent-to-perform-actions-567325"
+    },
+    {
+      "label": "Shopify November 10 market settings",
+      "url": "https://changelog.shopify.com/posts/configure-self-serve-returns-and-cancellations-for-each-market-you-sell-in"
+    }
+  ]
+}

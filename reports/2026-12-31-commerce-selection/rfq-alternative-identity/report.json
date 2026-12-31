@@ -1,0 +1,379 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "两个备选组合不能变成两份采购需求",
+    "en": "Two alternative bundles are not two demands"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "备选行不等于新增需求",
+        "en": "Alternative rows are not new demand"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "SAP 同项目可属多个组合；D365 只对 Category 行开放备选且原行/备选二选一。Agent 保留报价关系，有权采购员批准具体方案。",
+          "提取时保留需求、主响应、备选、组合和阶梯标识，不平铺后随意加总。"
+        ],
+        "en": [
+          "SAP items may belong to multiple bundles; D365 alternates are Category-only and original-or-alternate. Preserve offer relations and approve the exact scenario.",
+          "Preserve demand, primary, alternative, bundle and tier identities instead of flattening totals."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "提取时保留需求、主响应、备选、组合和阶梯标识，不平铺后随意加总。",
+          "合成案例：办公 IT 设备附安装/保修；供应商提出两个包含同一需求的备选组合，Agent 不能重复购买。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Preserve demand, primary, alternative, bundle and tier identities instead of flattening totals.",
+          "Synthetic case: office IT plus installation/warranty, with one demand item appearing in two alternative packages.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "同一项目可出现在多个组合",
+        "en": "One item can appear in multiple bundles"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：办公 IT 设备附安装/保修；供应商提出两个包含同一需求的备选组合，Agent 不能重复购买。",
+          "按实际平台和报价核验方案：SAP 可有重叠成员，D365 Category 备选二选一。",
+          "工具凭据和 AI approval 不等于授标权；批准具体方案并重读实际下游文档。"
+        ],
+        "en": [
+          "Synthetic case: office IT plus installation/warranty, with one demand item appearing in two alternative packages.",
+          "Validate actual platform and offer rules: SAP overlap is allowed; D365 Category alternates are either/or.",
+          "Credentials and AI approval are not award authority; approve the scenario and read downstream documents."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Category 备选不同于具体 SKU",
+        "en": "Category alternates are not SKU alternates"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "提取时保留需求、主响应、备选、组合和阶梯标识，不平铺后随意加总。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Preserve demand, primary, alternative, bundle and tier identities instead of flattening totals."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "两个组合含同项目",
+              "买两份吗",
+              null,
+              "保留需求关联再选方案"
+            ],
+            [
+              "D365 SKU 行",
+              "原生支持备选吗",
+              null,
+              "核验 Category 限制"
+            ],
+            [
+              "AI 未给决策",
+              "授标通过吗",
+              null,
+              "保留人工权限门"
+            ]
+          ],
+          "en": [
+            [
+              "Item in two bundles",
+              "Buy twice",
+              null,
+              "Preserve demand relationships"
+            ],
+            [
+              "D365 SKU line",
+              "Native alternate supported",
+              null,
+              "Check Category-only boundary"
+            ],
+            [
+              "No AI decision",
+              "Award approved",
+              null,
+              "Keep human authority gate"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "保留主投标与备选的关系",
+        "en": "Preserve primary and alternative relations"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议关系模型，非厂商 API\ndemand: <requested line>\nresponse: <primary source>\nalternative: <source identity>\nbundles: <membership and terms>\nscenario: <explicit chosen coverage>\napproval: <authorized buyer>",
+          "商业验证建议\npreserve source relations\ncheck quantity service scope and charges\nvalidate offer conditions\napprove exact scenario\naccept native scope\nread journal and downstream document"
+        ],
+        "en": [
+          "Suggested relation model, not vendor API\ndemand: <requested line>\nresponse: <primary source>\nalternative: <source identity>\nbundles: <membership and terms>\nscenario: <explicit chosen coverage>\napproval: <authorized buyer>",
+          "Suggested business verification\npreserve source relations\ncheck quantity service scope and charges\nvalidate offer conditions\napprove exact scenario\naccept native scope\nread journal and downstream document"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "重排或去重不能改变商业条件",
+        "en": "Deduplication must preserve commercial terms"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "工具凭据和 AI approval 不等于授标权；批准具体方案并重读实际下游文档。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Credentials and AI approval are not award authority; approve the scenario and read downstream documents."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "重排两个组合",
+              null,
+              null,
+              null
+            ],
+            [
+              "数量跨阶梯",
+              null,
+              null,
+              null
+            ],
+            [
+              "去重重复需求引用",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Reverse bundle order",
+              null,
+              null,
+              null
+            ],
+            [
+              "Cross volume tier",
+              null,
+              null,
+              null
+            ],
+            [
+              "Deduplicate demand references",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "课程价格不是平台许可价",
+        "en": "Training prices are not platform prices"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "按寻源事件、报价提取、连接器、方案校验、人工和对账分列；无实测时延或统一许可价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate sourcing events, extraction, connectors, scenario validation, humans and reconciliation; no measured latency or universal license rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "选定方案仍需有权采购员批准",
+        "en": "Selected scenarios still need buyer authority"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "明确备选关系、真实报价条件、支持的审批与原生下游回执。",
+        "en": "Explicit alternative relations, real offer conditions, supported approval and native downstream receipts."
+      },
+      "not_for": {
+        "zh-CN": "逐行取最低价；组合全相加；SKU 备选资格臆测；preview AI 批准当采购权。",
+        "en": "Row minima; summing alternatives; assumed SKU eligibility; preview AI decisions as buying authority."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "SAP bundle alternative bids 2611",
+      "url": "https://help.sap.com/docs/strategic-sourcing/participating-in-sourcing-events/how-to-create-bundle-alternative-bids?locale=en-US&version=2611"
+    },
+    {
+      "label": "SAP alternative bid prerequisites 2611",
+      "url": "https://help.sap.com/docs/strategic-sourcing/participating-in-sourcing-events/topics-about-submitting-alternative-bids?locale=en-US&version=2611"
+    },
+    {
+      "label": "D365 Category-only vendor alternates",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-collaboration-work-customers-dynamics-365-operations"
+    },
+    {
+      "label": "D365 original-or-alternate acceptance",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/tasks/enter-compare-rfq-bids-award-contracts"
+    },
+    {
+      "label": "Coupa CSO allocation training",
+      "url": "https://university.coupa.com/ecommerce/products/supplier-award-allocation-in-cso-guided-orchestration"
+    },
+    {
+      "label": "Copilot preview multistage approvals",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-advanced-approvals"
+    },
+    {
+      "label": "D365 RFQ downstream types",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/request-quotations"
+    },
+    {
+      "label": "Copilot connector credentials",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors"
+    }
+  ]
+}

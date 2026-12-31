@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "单订阅日期赠送不等于整客户促销",
+    "en": "Dated subscription concessions are not customer-wide promotions"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "单订阅日期赠送不是整客户促销",
+        "en": "Subscription concessions differ from customer promotions"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Chargebee non-metered schedule 与无日期 item-price override 分开；Stigg promotion 影响该客户所有订阅；Recurly grantor 不是同款私有日期赠送。",
+          "批准准确 customer/subscription、feature kind、native layer、期间与到期，而非仅一句临时。"
+        ],
+        "en": [
+          "Chargebee non-metered schedules differ from undated item-price overrides; Stigg promotions reach all customer subscriptions; Recurly grantors are a different model.",
+          "Approve exact customer/subscription, feature kind, native layer, period and expiry, not merely temporary."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "批准准确 customer/subscription、feature kind、native layer、期间与到期，而非仅一句临时。",
+          "合成案例：仅一项订阅获批临时 reporting，Agent 不能选永久 item-price 值或全客户 promotion 来冒充。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Approve exact customer/subscription, feature kind, native layer, period and expiry, not merely temporary.",
+          "Synthetic case: one subscription gets temporary reporting; an undated item-price override or customer-wide promotion is not equivalent.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Chargebee item-price override 本身无日期",
+        "en": "Chargebee item-price overrides have no dates"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：仅一项订阅获批临时 reporting，Agent 不能选永久 item-price 值或全客户 promotion 来冒充。",
+          "Chargebee dated non-metered、无日期 item-price、Stigg 全客户和 Recurly grantor 各选真实模型。",
+          "移除指定临时赠送后读取当前底层 override，不盲写零、不取消订阅或冒充续费付款。"
+        ],
+        "en": [
+          "Synthetic case: one subscription gets temporary reporting; an undated item-price override or customer-wide promotion is not equivalent.",
+          "Select the actual Chargebee dated/undated, Stigg customer-wide or Recurly grantor model.",
+          "Remove the targeted concession and read current underlying overrides; no blind zero, cancellation or claimed renewal/payment."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Stigg promotion 影响客户所有订阅",
+        "en": "Stigg promotions reach every customer subscription"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "批准准确 customer/subscription、feature kind、native layer、期间与到期，而非仅一句临时。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Approve exact customer/subscription, feature kind, native layer, period and expiry, not merely temporary."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Item-price override",
+              "自带到期吗",
+              null,
+              "不支持 start/expiry"
+            ],
+            [
+              "Stigg customer promotion",
+              "仅一项订阅吗",
+              null,
+              "全订阅范围需批准"
+            ],
+            [
+              "Subscription override 移除",
+              "回旧 catalog 吗",
+              null,
+              "读取最新底层 override"
+            ]
+          ],
+          "en": [
+            [
+              "Item-price override",
+              "Native expiry date",
+              null,
+              "No start/expiry dates"
+            ],
+            [
+              "Stigg customer promotion",
+              "Only one subscription",
+              null,
+              "Approve all-subscription scope"
+            ],
+            [
+              "Subscription override removed",
+              "Old catalog default",
+              null,
+              "Read latest underlying override"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Non-metered schedule 要绑定准确起止",
+        "en": "Bind non-metered schedules to actual dates"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议赠送记录，非统一 API\ncustomer_subscription: <exact>\nfeature_kind_native_layer: <supported>\nstart_expiry: <actual>\nreach_and_approver: <explicit>\nunderlying_override: <current>\nconcession_receipt: <read>",
+          "建议处理流\nread exact concession target\nselect actual native scope/date model\napprove reach and real schedule operation\nperform only supported limited change\nread native concession and dates\nat expiry remove target and read current layer"
+        ],
+        "en": [
+          "Suggested concession record, not universal API\ncustomer_subscription: <exact>\nfeature_kind_native_layer: <supported>\nstart_expiry: <actual>\nreach_and_approver: <explicit>\nunderlying_override: <current>\nconcession_receipt: <read>",
+          "Suggested processing flow\nread exact concession target\nselect actual native scope/date model\napprove reach and real schedule operation\nperform only supported limited change\nread native concession and dates\nat expiry remove target and read current layer"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "赠送移除回到最新底层 override",
+        "en": "Removal restores the latest underlying override"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "移除指定临时赠送后读取当前底层 override，不盲写零、不取消订阅或冒充续费付款。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Remove the targeted concession and read current underlying overrides; no blind zero, cancellation or claimed renewal/payment."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "单订阅批准遇全客户 promotion",
+              null,
+              null,
+              null
+            ],
+            [
+              "无日期 item-price 被当临时",
+              null,
+              null,
+              null
+            ],
+            [
+              "赠送期间底层合同值变化",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "One-subscription approval, customer-wide promo",
+              null,
+              null,
+              null
+            ],
+            [
+              "Undated item-price value mistaken for temporary",
+              null,
+              null,
+              null
+            ],
+            [
+              "Underlying negotiated value changes",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Feature concession 不是续费收款回执",
+        "en": "Feature concessions are not renewal/payment receipts"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "模型建议、范围批准、native schedule/promotion、到期审核和异常分列；无实测挽留提升或 expiry SLA。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget proposal, scope approval, native schedules/promotions, expiry review and exceptions; no measured retention uplift or expiry SLA.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "批准准确范围，再验证目标到期",
+        "en": "Approve exact scope and verify targeted expiry"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "准确 subscription/customer 范围、支持的日期模型、真实批准和目标到期及当前 level 回执。",
+        "en": "Exact subscription/customer reach, supported date model, real approval and targeted-expiry/current-level receipts."
+      },
+      "not_for": {
+        "zh-CN": "整客户冒充单订阅；item-price 假定有日期；低值 promotion 当限流；删除全局功能或取消订阅来结束优惠。",
+        "en": "Customer-wide as one-subscription; dates assumed on item-price values; low promotions as caps; global delete or cancellation to end a benefit."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Chargebee non-metered subscription overrides",
+      "url": "https://www.chargebee.com/docs/billing/2.0/entitlements/subscription-entitlements"
+    },
+    {
+      "label": "Chargebee item-price override precedence and dates",
+      "url": "https://www.chargebee.com/docs/billing/2.0/entitlements/item-price-entitlements-overrides"
+    },
+    {
+      "label": "Chargebee scheduled non-metered overrides",
+      "url": "https://www.chargebee.com/docs/billing/2.0/entitlements/scheduling-entitlements-overrides"
+    },
+    {
+      "label": "Stigg customer promotion periods and lifetime",
+      "url": "https://docs.stigg.io/documentation/managing-customers-and-subscriptions/customers/managing-customers-promotional-entitlements.md"
+    },
+    {
+      "label": "Stigg all-subscription scope and calculation",
+      "url": "https://docs.stigg.io/documentation/managing-customers-and-subscriptions/entitlements/entitlement-calculation"
+    },
+    {
+      "label": "Recurly current grantors and plan eligibility",
+      "url": "https://docs.recurly.com/recurly-subscriptions/docs/entitlements"
+    }
+  ]
+}

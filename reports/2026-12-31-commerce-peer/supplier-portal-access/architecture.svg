@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title description">
+<title id="title">Supplier Engagement access boundaries / 供应商门户权限边界</title>
+<desc id="description">Power Pages contact and web roles map to a Supply Chain Management external user with security roles and vendor-specific XDS. Global qualification and local release do not replace user transaction scope or RFQ invitation. Buyer award is separate. Preview, not production guidance.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6" fill="#334155"/></marker></defs>
+<rect width="1000" height="610" fill="#f8fafc"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#0f172a">
+<text x="36" y="46" font-size="26" font-weight="700">Portal login is not cross-entity bid authority / 登录不是跨法人权限</text>
+<text x="36" y="80" font-size="16">PREVIEW · SYNTHETIC ARCHITECTURE · not_measured · no identity or procurement writes</text>
+<g fill="#ffffff" stroke="#64748b" stroke-width="2">
+<rect x="36" y="130" width="260" height="110" rx="12"/><rect x="370" y="130" width="260" height="110" rx="12"/><rect x="704" y="130" width="260" height="110" rx="12"/>
+<rect x="704" y="340" width="260" height="110" rx="12"/><rect x="370" y="340" width="260" height="110" rx="12"/><rect x="36" y="340" width="260" height="110" rx="12"/>
+</g>
+<g font-size="19" text-anchor="middle">
+<text x="166" y="168">Power Pages</text><text x="166" y="201" font-size="16">supplier authentication</text>
+<text x="500" y="168">Microsoft Dataverse</text><text x="500" y="201" font-size="16">contact + scoped web roles</text>
+<text x="834" y="168">Dynamics 365 SCM</text><text x="834" y="201" font-size="16">external user / roles / XDS</text>
+<text x="834" y="378">Supplier RFQ action</text><text x="834" y="411" font-size="16">entity / reply / expiry</text>
+<text x="500" y="378">Global → local vendor</text><text x="500" y="411" font-size="16">qualified → selected release</text>
+<text x="166" y="378">Buyer award / PO</text><text x="166" y="411" font-size="16">separate line authority</text>
+</g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M296 185H370"/><path d="M630 185H704"/><path d="M834 240V340"/><path d="M630 395H704"/><path d="M834 450V475H166V450"/>
+</g>
+<text x="36" y="516" font-size="18" font-weight="700">RFQ transactional roles are not vendor administration or payment authority.</text>
+<text x="36" y="548" font-size="16">Preview lacks sealed/public RFQs; coexistence is not automatic migration of identity or approvals.</text>
+<text x="36" y="580" font-size="14">Text product labels only. No substitute vendor icons, logos or endorsement.</text>
+</g></svg>

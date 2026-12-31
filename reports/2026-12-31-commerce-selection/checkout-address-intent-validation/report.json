@@ -1,0 +1,375 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "地址完整不证明顾客真实配送意图",
+    "en": "A complete address does not prove buyer delivery intent"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "完整邮政地址不等于顾客想送的地方",
+        "en": "Complete postal addresses can miss buyer intent"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Google complete 可仍有 replaced/unconfirmed；US DPV 分缺 unit 与未证实，Smarty 不将缺单元自动无效；Loqate Find 须 Retrieve 才有完整地址。",
+          "绑定 customer/cart/country 和改址范围，保留原输入、返回、实际确认地址。"
+        ],
+        "en": [
+          "Google complete can include changed/unconfirmed parts; distinguish missing/unconfirmed US units and Loqate candidate IDs from formatted Retrieve.",
+          "Bind customer/cart/country and address-change scope, preserving original, returned and confirmed values."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定 customer/cart/country 和改址范围，保留原输入、返回、实际确认地址。",
+          "合成案例：顾客说了 apartment，Agent 不能把城市/postcode 近似匹配或去掉 unit 的楼宇结果静默写进 checkout。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind customer/cart/country and address-change scope, preserving original, returned and confirmed values.",
+          "Synthetic case: an apartment checkout must not silently adopt a changed postal context or unit-dropped building result as buyer intent.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Complete 仍可能需要 Confirm",
+        "en": "A complete verdict can still require Confirm"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：顾客说了 apartment，Agent 不能把城市/postcode 近似匹配或去掉 unit 的楼宇结果静默写进 checkout。",
+          "读 Google component/granularity、dedicated US DPV 与 Smarty unit 证据，缺失不捏造也不自动否决。",
+          "Loqate Capture 必须 Retrieve，正确 middleware context；确认后由商户重核 shipping/tax/order。"
+        ],
+        "en": [
+          "Synthetic case: an apartment checkout must not silently adopt a changed postal context or unit-dropped building result as buyer intent.",
+          "Read Google components/granularity, dedicated US DPV and Smarty unit evidence; do not invent or automatically reject missing data.",
+          "Finish Loqate Capture with Retrieve and correct middleware context, then verify merchant shipping/tax/order."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "建筑确认不保证 apartment 已确认",
+        "en": "Confirmed buildings do not confirm every unit"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定 customer/cart/country 和改址范围，保留原输入、返回、实际确认地址。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind customer/cart/country and address-change scope, preserving original, returned and confirmed values."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "addressComplete=true",
+              "终点必为顾客本意吗",
+              null,
+              "核 replaced/components 与确认"
+            ],
+            [
+              "US DPV D/S",
+              "单元同一含义吗",
+              null,
+              "缺失/提供未证实分别处理"
+            ],
+            [
+              "Loqate Find ID",
+              "最终格式地址吗",
+              null,
+              "Address-type 后 Retrieve"
+            ]
+          ],
+          "en": [
+            [
+              "addressComplete=true",
+              "Definitely intended destination",
+              null,
+              "Read changed components and confirm"
+            ],
+            [
+              "US DPV D/S",
+              "Same unit meaning",
+              null,
+              "Separate missing and unconfirmed"
+            ],
+            [
+              "Loqate Find ID",
+              "Final formatted address",
+              null,
+              "Address type then Retrieve"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "缺 unit 是不完整而非一律无效",
+        "en": "Missing units are not universally invalid"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议地址证据，非统一 API\ncustomer_cart_country: <bound>\noriginal_returned_confirmed: <separate>\ngranularity_component_changes: <actual>\nunit_DPV_or_capture_ID: <scoped>\nmerchant_shipping_tax_quote: <fresh>\npurchase_delivery: <independent>",
+          "建议处理流\nread original intended address and scope\ncapture or validate through approved service\nretrieve final address when required\nclarify material changes or missing unit\nrecheck merchant order/service/cost\napprove purchase and verify actual delivery"
+        ],
+        "en": [
+          "Suggested address evidence, not universal API\ncustomer_cart_country: <bound>\noriginal_returned_confirmed: <separate>\ngranularity_component_changes: <actual>\nunit_DPV_or_capture_ID: <scoped>\nmerchant_shipping_tax_quote: <fresh>\npurchase_delivery: <independent>",
+          "Suggested processing flow\nread original intended address and scope\ncapture or validate through approved service\nretrieve final address when required\nclarify material changes or missing unit\nrecheck merchant order/service/cost\napprove purchase and verify actual delivery"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Loqate Find 只给候选不回成品地址",
+        "en": "Loqate Find returns candidates not final addresses"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "Loqate Capture 必须 Retrieve，正确 middleware context；确认后由商户重核 shipping/tax/order。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Finish Loqate Capture with Retrieve and correct middleware context, then verify merchant shipping/tax/order."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "完整但 postal context 被替换",
+              null,
+              null,
+              null
+            ],
+            [
+              "Unit 缺失/未证实或 USPS 未填",
+              null,
+              null,
+              null
+            ],
+            [
+              "Find 为 container 或 server IP bias",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Complete with replaced postal context",
+              null,
+              null,
+              null
+            ],
+            [
+              "Missing/unconfirmed unit or absent USPS",
+              null,
+              null,
+              null
+            ],
+            [
+              "Find container or server IP bias",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Agent server IP 不是顾客所在地",
+        "en": "Agent server IP is not the shopper's location"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "澄清、capture/retrieve/validation、商户 quote、获准更新和交付异常分列；无实测误拒/送达或统一查询价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget clarification, capture/retrieve/validation, merchant quote, approved changes and delivery exceptions; no measured rejection/delivery rate or uniform lookup fee.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "确认真实地址，再核商户购买条件",
+        "en": "Confirm intent then verify merchant purchase terms"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实顾客意图、原生质量与范围、按国家unit证据、必要确认和实际商户购买回执。",
+        "en": "Actual buyer intent, native quality/scope, country/unit evidence, appropriate confirmation and real merchant purchase receipts."
+      },
+      "not_for": {
+        "zh-CN": "Complete 当意图；Y 当身份；缺 apartment 造一个；Find首项当成品；server所在地当顾客；改全局 profile。",
+        "en": "Complete as intent; Y as identity; invent units; first Find as final; server location as customer; global profile edits."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Google validation logic and risk policy",
+      "url": "https://developers.google.com/maps/documentation/address-validation/build-validation-logic"
+    },
+    {
+      "label": "Google complete but replaced/unconfirmed examples",
+      "url": "https://developers.google.com/maps/documentation/address-validation/confirm-address-example"
+    },
+    {
+      "label": "Google dedicated US DPV and absent USPS data",
+      "url": "https://developers.google.com/maps/documentation/address-validation/handle-us-address"
+    },
+    {
+      "label": "Smarty unit confirmation and database limits",
+      "url": "https://www.smarty.com/docs/how-do-i-determine-if-a-suite-or-apartment-number-is-valid"
+    },
+    {
+      "label": "Loqate Find candidates and middleware context",
+      "url": "https://docs.loqate.com/api-reference/address-capture/find"
+    },
+    {
+      "label": "Loqate formatted Retrieve and dataset credits",
+      "url": "https://docs.loqate.com/api-reference/address-capture/retrieve"
+    },
+    {
+      "label": "Google country metadata and preview coverage",
+      "url": "https://developers.google.com/maps/documentation/address-validation/coverage"
+    }
+  ]
+}

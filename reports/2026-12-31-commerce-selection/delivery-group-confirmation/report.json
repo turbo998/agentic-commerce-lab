@@ -1,0 +1,375 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "运费已读、配送已选与最终支付批准不能合并",
+    "en": "Retrieved rates, selected delivery and payment approval are separate"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "运费读取不选择配送或更新cart总额",
+        "en": "Retrieving rates does not select delivery or update cart costs"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Shopify多配送组与延迟carrier rates，对照D365行履约与专业代码商户适配；逐组选择、顾客确认和checkout回执分层。",
+          "发现用Catalog预计信息；缺失fulfillment为未知，不能承诺包邮。"
+        ],
+        "en": [
+          "Shopify mixed groups/deferred rates versus D365 line fulfillment and pro-code merchant adapters; separate selections, confirmation and checkout receipts.",
+          "Use Catalog for estimates; missing fulfillment is unknown, not free."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "发现用Catalog预计信息；缺失fulfillment为未知，不能承诺包邮。",
+          "合成案例：顾客让一件商品门店自提、一件配送，carrier费率稍后返回，随后又从checkout回到Agent。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Use Catalog for estimates; missing fulfillment is unknown, not free.",
+          "Synthetic case: pickup plus shipping, deferred carrier rates, then a buyer returns from checkout to the agent.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "混合自提与配送不能只看第一组",
+        "en": "Mixed pickup and shipping cannot use only the first group"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：顾客让一件商品门店自提、一件配送，carrier费率稍后返回，随后又从checkout回到Agent。",
+          "完整读取当前组、行、方式与handle；获取费率不选择方式或更新cost。",
+          "变更后处理错误/警告并重新读取；最终支付和订单回执独立验证。"
+        ],
+        "en": [
+          "Synthetic case: pickup plus shipping, deferred carrier rates, then a buyer returns from checkout to the agent.",
+          "Read current groups, lines, methods and handles; rate retrieval is not selection/cost update.",
+          "Handle errors/warnings and reread changes; verify payment/order receipts independently."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Catalog估计、当前组与资金证据分开",
+        "en": "Separate Catalog estimates, groups and money evidence"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "发现用Catalog预计信息；缺失fulfillment为未知，不能承诺包邮。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Use Catalog for estimates; missing fulfillment is unknown, not free."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "费率延迟",
+              "初始成本含运费吗",
+              null,
+              "pending，不推断免费"
+            ],
+            [
+              "两个配送组",
+              "只处理第一组吗",
+              null,
+              "完整分页与逐组选择"
+            ],
+            [
+              "checkout返回",
+              "恢复缓存旧选择吗",
+              null,
+              "重读服务端现状"
+            ]
+          ],
+          "en": [
+            [
+              "Deferred rates",
+              "Initial cost includes shipping",
+              null,
+              "Pending, not assumed free"
+            ],
+            [
+              "Two groups",
+              "Only process first",
+              null,
+              "Page all groups and select per group"
+            ],
+            [
+              "Checkout return",
+              "Replay cached choices",
+              null,
+              "Read fresh server state"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "按当前组和handle保存顾客选择",
+        "en": "Save choices against current groups and handles"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "商户控制契约（示意）\ncart_scope: <current buyer>\ngroups: <all current groups>\nchoices: <group plus returned handle>\ncost_state: <estimated or pending>\nconfirmation: <bound scope>\nreceipt: <separate>",
+          "建议流\ncatalog discovery\nread groups and complete rate evidence\nselect current options\nreread groups warnings and cost\nconfirm -> checkout -> independent receipt"
+        ],
+        "en": [
+          "Merchant control envelope (illustrative)\ncart_scope: <current buyer>\ngroups: <all current groups>\nchoices: <group plus returned handle>\ncost_state: <estimated or pending>\nconfirmation: <bound scope>\nreceipt: <separate>",
+          "Suggested flow\ncatalog discovery\nread groups and complete rate evidence\nselect current options\nreread groups warnings and cost\nconfirm -> checkout -> independent receipt"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "checkout变化后不能重放旧选择",
+        "en": "Do not replay old choices after checkout changes"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "变更后处理错误/警告并重新读取；最终支付和订单回执独立验证。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Handle errors/warnings and reread changes; verify payment/order receipts independently."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "配送组顺序颠倒",
+              null,
+              null,
+              null
+            ],
+            [
+              "共享行引起重算",
+              null,
+              null,
+              null
+            ],
+            [
+              "checkout变为pickup",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Reverse group order",
+              null,
+              null,
+              null
+            ],
+            [
+              "Shared-line recalculation",
+              null,
+              null,
+              null
+            ],
+            [
+              "Checkout switches to pickup",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "缺失运费与API成本不补零",
+        "en": "Unknown shipping and API costs are not zero"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商品模型/检索、商业API、carrier/checkout、状态观测与人工分列；无实测时延或统一价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate discovery/models, APIs, carrier/checkout, state/observability and humans; no measured latency or universal price.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "复用商业引擎，Agent不估最终扣款",
+        "en": "Reuse commerce engines; agents do not invent charges"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "完整商户cart、当前逐组选项、明确顾客确认和独立交易回执。",
+        "en": "Complete merchant carts, current per-group choices, explicit confirmation and independent receipts."
+      },
+      "not_for": {
+        "zh-CN": "Catalog估计当最终价；只读第一组；缺失当免费；checkout返回重放缓存。",
+        "en": "Catalog estimates as final prices; first-group assumptions; unknown as free; stale replay after checkout."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Shopify delivery-group change announcement",
+      "url": "https://shopify.dev/changelog/posts/cart-delivery-groups-can-include-a-pickup-group"
+    },
+    {
+      "label": "Shopify delivery-group workflow",
+      "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/cart/delivery-groups"
+    },
+    {
+      "label": "Shopify Catalog shipping estimates",
+      "url": "https://shopify.dev/changelog/posts/catalog-api-returns-shipping-prices-and-delivery"
+    },
+    {
+      "label": "Shopify deferred carrier rates",
+      "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/defer"
+    },
+    {
+      "label": "Shopify 2026-10 selection mutation",
+      "url": "https://shopify.dev/docs/api/storefront/2026-10/mutations/cartSelectedDeliveryOptionsUpdate"
+    },
+    {
+      "label": "Shopify 2026-10 CartCost",
+      "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/CartCost"
+    },
+    {
+      "label": "D365 Commerce MCP preview",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/commerce-mcp"
+    }
+  ]
+}

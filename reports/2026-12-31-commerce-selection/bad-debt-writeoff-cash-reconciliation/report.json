@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "Write-off 标 Paid 不等于新增收款",
+    "en": "Write-off Paid status is not newly collected cash"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "核销 Paid 不代表客户又付了钱",
+        "en": "Write-off Paid does not mean new customer cash"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Chargebee write-off 生成 reason-coded adjustment 并令 invoice/schedule Paid；Stripe uncollectible 保持独立坏账状态；async 完成和 journals/现金另核。",
+          "绑定 site/customer/invoice/currency，分既有 payment、remaining due 和获批 reason。"
+        ],
+        "en": [
+          "Chargebee write-off creates an adjustment and Paid invoice/schedule; Stripe uncollectible remains distinct; verify async completion, journals and actual cash separately.",
+          "Bind site/customer/invoice/currency and separate prior payments, remaining due and approved reason."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定 site/customer/invoice/currency，分既有 payment、remaining due 和获批 reason。",
+          "合成案例：催收 Agent 提议关闭坏账，不能因 Chargebee invoice/schedule Paid 就登记现金回收，或将冲回当银行退款。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind site/customer/invoice/currency and separate prior payments, remaining due and approved reason.",
+          "Synthetic case: an agent closes bad debt; Chargebee invoice/schedule Paid is not recovered cash, and allocation reversal is not a bank refund.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Chargebee 分期 entries 也会标 Paid",
+        "en": "Chargebee schedule entries also become Paid"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：催收 Agent 提议关闭坏账，不能因 Chargebee invoice/schedule Paid 就登记现金回收，或将冲回当银行退款。",
+          "核无 pending payment 与 native资格；Chargebee Paid/WriteOff 和 Stripe uncollectible 不强行统一。",
+          "实际 async result/credit allocation/schedule/journal/cash 各自核验，冲回需独立批准。"
+        ],
+        "en": [
+          "Synthetic case: an agent closes bad debt; Chargebee invoice/schedule Paid is not recovered cash, and allocation reversal is not a bank refund.",
+          "Check pending payments/native eligibility; do not flatten Chargebee Paid/WriteOff and Stripe uncollectible.",
+          "Verify actual async result, credit allocation, schedule, journals and cash; reversals require separate approval."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Write Off reason 与付款记录不可互换",
+        "en": "Write Off reasons are not payment records"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定 site/customer/invoice/currency，分既有 payment、remaining due 和获批 reason。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind site/customer/invoice/currency and separate prior payments, remaining due and approved reason."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Write-off 后 Paid",
+              "新增现金吗",
+              null,
+              "读 Write Off credit/payment"
+            ],
+            [
+              "Async 202 空 body",
+              "核销已完成吗",
+              null,
+              "关联 callback/实际结果"
+            ],
+            [
+              "Remove credit allocation",
+              "银行退款吗",
+              null,
+              "应收与既有现金分开"
+            ]
+          ],
+          "en": [
+            [
+              "Paid after write-off",
+              "New cash collected",
+              null,
+              "Read Write Off credit/payments"
+            ],
+            [
+              "Async empty 202",
+              "Write-off completed",
+              null,
+              "Correlate callback/native result"
+            ],
+            [
+              "Remove credit allocation",
+              "Bank refund",
+              null,
+              "Separate restored due and prior cash"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Stripe uncollectible 不是 Void 终态",
+        "en": "Stripe uncollectible is not terminal Void"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议应收记录，非统一 API\nsite_customer_invoice: <bound>\nprior_payments_remaining_due: <separate>\nfinance_reason_approval: <exact>\nnative_status_credit_allocation: <read>\nasync_request_completion: <actual>\njournals_cash: <independent>",
+          "建议处理流\nread invoice payments and actual unpaid remainder\napprove native bad-debt treatment\nverify eligibility and no in-progress payment\nexecute only supported authorized mode\nread completion invoice note and schedule\nreconcile noncash closure with journals/cash"
+        ],
+        "en": [
+          "Suggested receivable record, not universal API\nsite_customer_invoice: <bound>\nprior_payments_remaining_due: <separate>\nfinance_reason_approval: <exact>\nnative_status_credit_allocation: <read>\nasync_request_completion: <actual>\njournals_cash: <independent>",
+          "Suggested processing flow\nread invoice payments and actual unpaid remainder\napprove native bad-debt treatment\nverify eligibility and no in-progress payment\nexecute only supported authorized mode\nread completion invoice note and schedule\nreconcile noncash closure with journals/cash"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Async 202 不携带最终财务结果",
+        "en": "Async 202 contains no final financial result"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "实际 async result/credit allocation/schedule/journal/cash 各自核验，冲回需独立批准。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Verify actual async result, credit allocation, schedule, journals and cash; reversals require separate approval."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "已有 partial payment 后核销余款",
+              null,
+              null,
+              null
+            ],
+            [
+              "202 后失败或 callback 未达",
+              null,
+              null,
+              null
+            ],
+            [
+              "冲回 allocation 或 reason/GL 不同",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Prior partial payment then remainder write-off",
+              null,
+              null,
+              null
+            ],
+            [
+              "Failure after 202 or missing callback",
+              null,
+              null,
+              null
+            ],
+            [
+              "Reversed allocation or different reason/GL",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "移除 allocation 会重开应收而非退款",
+        "en": "Allocation reversal reopens debt, not refunds"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "审核、批准、native完成、credit/payment、journal/cash分别预算；无实测回款率或统一核销费。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget review, approval, native completion, credit/payment and journal/cash checks; no measured recovery rate or uniform write-off fee.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "按真实 reason journals cash 分别对账",
+        "en": "Reconcile actual reasons journals and cash"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "准确余款与原因、无未决收款、finance批准、真实完成与非现金/现金对账。",
+        "en": "Exact remaining due/reason, no unresolved payment, finance approval, actual completion and noncash/cash reconciliation."
+      },
+      "not_for": {
+        "zh-CN": "Paid/schedulePaid 当回款；uncollectible 当 Void；202 当完成；allocation冲回当退款；通用原因映射会计。",
+        "en": "Paid/schedulePaid as cash; uncollectible as Void; 202 as done; allocation reversal as refund; universal reason/accounting mapping."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Chargebee v2 write-off eligibility and effects",
+      "url": "https://apidocs.chargebee.com/docs/api/invoices/write-off-an-invoice"
+    },
+    {
+      "label": "Chargebee scheduled Paid without collection",
+      "url": "https://www.chargebee.com/docs/billing/2.0/kb/billing/scheduled-activity-changed-the-invoice-status-from-payment-due-to-paid-without-payment-collection-why"
+    },
+    {
+      "label": "Stripe invoice uncollectible void and paid lifecycle",
+      "url": "https://docs.stripe.com/invoicing/overview?dashboard-or-api=api&locale=en-GB"
+    },
+    {
+      "label": "Chargebee opt-in async completion and request dedup",
+      "url": "https://apidocs.chargebee.com/docs/api/async_response/async-response-object"
+    },
+    {
+      "label": "Chargebee credit allocation reversal effects",
+      "url": "https://apidocs.chargebee.com/docs/api/invoices/remove-credit-note-from-an-invoice"
+    },
+    {
+      "label": "Chargebee RevRec reason and journal scope",
+      "url": "https://www.chargebee.com/docs/revrec/revenue-recognition/bad-debt-expense"
+    }
+  ]
+}

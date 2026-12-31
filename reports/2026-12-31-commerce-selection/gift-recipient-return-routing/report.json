@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "收礼人退换权不转移购买人付款权",
+    "en": "Gift-return rights do not transfer payer authority"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "收礼人不是原付款人",
+        "en": "Gift recipient is not original payer"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Loop 原生换货通知限制、ReturnGO credit-only 礼品规则、AfterShip 平台特定 resolution 与收礼人补差 checkout；Agent 保留付款人/受益人和通知边界。",
+          "绑定原付款人、收礼人和礼物范围，缺单信息转商户协助，不导出全部订单。"
+        ],
+        "en": [
+          "Loop notification compatibility, ReturnGO gift credit limits and AfterShip platform-specific resolutions/recipient checkout require separate payer, beneficiary and notification scope.",
+          "Bind payer, recipient and gift-item scope; missing order details need merchant help, not full-order disclosure."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定原付款人、收礼人和礼物范围，缺单信息转商户协助，不导出全部订单。",
+          "合成案例：收礼人想换尺码且不打扰送礼人，Agent 需核验 gift path、通知、受益人与差额付款，而不是扣购买人原卡。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind payer, recipient and gift-item scope; missing order details need merchant help, not full-order disclosure.",
+          "Synthetic case: a recipient wants a new size without bothering the giver; verify gift path, notifications, beneficiary and any new payment.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Loop native-exchange 路径有通知限制",
+        "en": "Loop native-exchange has a notification limit"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：收礼人想换尺码且不打扰送礼人，Agent 需核验 gift path、通知、受益人与差额付款，而不是扣购买人原卡。",
+          "按实际 Loop/ReturnGO/AfterShip 及电商平台核验 gift-specific resolution 和通知兼容。",
+          "补差走收礼人获准 checkout；credit 签发、投递、换货履约独立核验。"
+        ],
+        "en": [
+          "Synthetic case: a recipient wants a new size without bothering the giver; verify gift path, notifications, beneficiary and any new payment.",
+          "Verify gift resolutions and notification compatibility for the actual returns and commerce platforms.",
+          "Use recipient-approved checkout for extras; verify credit issuance, delivery and exchange fulfillment separately."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "各平台礼品 resolution 并不相同",
+        "en": "Gift resolutions differ across platforms"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定原付款人、收礼人和礼物范围，缺单信息转商户协助，不导出全部订单。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind payer, recipient and gift-item scope; missing order details need merchant help, not full-order disclosure."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Loop 加原生换货",
+              "保证购买人不知情吗",
+              null,
+              "文档限制，先核验路径"
+            ],
+            [
+              "ReturnGO 礼品",
+              "可换货或原路退吗",
+              null,
+              "所引功能仅 credit/gift card"
+            ],
+            [
+              "更贵替代品",
+              "扣购买人原卡吗",
+              null,
+              "收礼人新批准 checkout"
+            ]
+          ],
+          "en": [
+            [
+              "Loop native exchange",
+              "Guarantee giver not notified",
+              null,
+              "Documented path restriction"
+            ],
+            [
+              "ReturnGO gift",
+              "Exchange or original refund",
+              null,
+              "Cited feature is credit/gift card only"
+            ],
+            [
+              "More expensive item",
+              "Charge purchaser's card",
+              null,
+              "New recipient-approved checkout"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "原订单与收礼 RMA 分开保存",
+        "en": "Separate original order and recipient RMA"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议礼品业务记录，非统一 API\noriginal_order_payer: <separate>\ngift_items: <verified scope>\nrecipient_beneficiary: <approved>\nresolution: <platform-supported>\nnotifications: <explicit route>\nreceipts: <RMA credit payment shipment>",
+          "建议处理流\nverify gift evidence and recipient scope\ncheck integration and notification limits\npresent supported outcome and fees\nconfirm recipient beneficiary\ncreate one authorized RMA\nread credit checkout and exchange results"
+        ],
+        "en": [
+          "Suggested gift record, not universal API\noriginal_order_payer: <separate>\ngift_items: <verified scope>\nrecipient_beneficiary: <approved>\nresolution: <platform-supported>\nnotifications: <explicit route>\nreceipts: <RMA credit payment shipment>",
+          "Suggested processing flow\nverify gift evidence and recipient scope\ncheck integration and notification limits\npresent supported outcome and fees\nconfirm recipient beneficiary\ncreate one authorized RMA\nread credit checkout and exchange results"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "缺货和补差不能擅改资金路径",
+        "en": "Stock and upsell do not change money authority"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "补差走收礼人获准 checkout；credit 签发、投递、换货履约独立核验。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Use recipient-approved checkout for extras; verify credit issuance, delivery and exchange fulfillment separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "一个订单多个收礼人",
+              null,
+              null,
+              null
+            ],
+            [
+              "换货尺码缺货",
+              null,
+              null,
+              null
+            ],
+            [
+              "两套通知同时启用",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Multiple recipients per order",
+              null,
+              null,
+              null
+            ],
+            [
+              "Exchange size out of stock",
+              null,
+              null,
+              null
+            ],
+            [
+              "Two notification systems enabled",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Credit 不是已收收入或留存实测",
+        "en": "Credit is not revenue or measured retention"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "模型/入口、returns 平台、核验、通知、credit/换货对账与人工分列；物流和差额另算。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate intake/models, returns platform, verification, notifications, credit/exchange reconciliation and humans; shipping and price difference are separate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "通知和价值签发都需独立回执",
+        "en": "Verify notifications and issued value separately"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "明确礼物范围、平台兼容、收礼受益人与通知路线，资金回执独立。",
+        "en": "Explicit gift scope, platform compatibility, recipient/beneficiary and notification routes with separate value receipts."
+      },
+      "not_for": {
+        "zh-CN": "收礼人冒充付款人；通用退货功能套礼品；承诺绝对匿名；未授权扣购买人卡。",
+        "en": "Recipient as payer; generic return features assumed for gifts; absolute secrecy promises; unapproved purchaser charges."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Loop Gift Returns and integration limits",
+      "url": "https://help.loopreturns.com/en/articles/1911041"
+    },
+    {
+      "label": "ReturnGO gift-specific resolutions",
+      "url": "https://support.returngo.ai/gift-returns"
+    },
+    {
+      "label": "AfterShip gift resolutions by platform",
+      "url": "https://support.aftership.com/en/returns/articles/15389151-enable-gift-returns-for-your-customers"
+    },
+    {
+      "label": "AfterShip November 16 new-platform guide",
+      "url": "https://support.aftership.com/en/platform/articles/18347520-set-up-your-returns-page"
+    },
+    {
+      "label": "Loop credit implementation",
+      "url": "https://help.loopreturns.com/en/articles/1910081"
+    }
+  ]
+}

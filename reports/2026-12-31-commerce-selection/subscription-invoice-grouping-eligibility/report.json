@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "同一客户与分组 key 不保证一张票",
+    "en": "One customer and group key do not ensure one invoice"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "客户请求一张票，不代表平台可合票",
+        "en": "One-bill requests need real grouping checks"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Chargebee 同日/币种/收款/支付及税地址规则可分票；Zuora ISS 与 charge family 优先，EA configurable grouping 不倒改已有票。",
+          "先区分 statement view 与真实 invoice grouping，绑定合法 customer/account 和 finance。"
+        ],
+        "en": [
+          "Chargebee compatibility and tax/address rules can split invoices; Zuora ISS/charge families override grouping, and EA configuration is prospective.",
+          "Separate a statement view from invoice grouping; bind the actual customer/account and finance owner."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "先区分 statement view 与真实 invoice grouping，绑定合法 customer/account 和 finance。",
+          "合成案例：客户要把多产品订阅一张票，Agent 不能为并票静默改卡、涉税地址、日期或 post/cancel 草稿。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Separate a statement view from invoice grouping; bind the actual customer/account and finance owner.",
+          "Synthetic case: one product bill is requested; the agent must not silently change payment, tax addresses or dates, or post/cancel drafts.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Chargebee 相同 customer 仍可能分票",
+        "en": "One Chargebee customer can have split bills"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：客户要把多产品订阅一张票，Agent 不能为并票静默改卡、涉税地址、日期或 post/cancel 草稿。",
+          "按 Chargebee 前提或 Zuora ISS/属性/charge family 形成实际分组，不只看一个 key。",
+          "核 plan/EA、draft 和 schedule 限制；获准向未来配置，真实票/资金/服务另读。"
+        ],
+        "en": [
+          "Synthetic case: one product bill is requested; the agent must not silently change payment, tax addresses or dates, or post/cancel drafts.",
+          "Partition by Chargebee prerequisites or Zuora ISS/attributes/charge families, not one group key.",
+          "Check plan/EA, drafts and schedules; approve prospective configuration, then read invoices/funds/service."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Site 有税时不同地址强制分开",
+        "en": "Site taxes preserve shipping-address splits"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "先区分 statement view 与真实 invoice grouping，绑定合法 customer/account 和 finance。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Separate a statement view from invoice grouping; bind the actual customer/account and finance owner."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Site 有税/地址不同",
+              "关闭地址分票就能合吗",
+              null,
+              "保留强制 tax/address 分票"
+            ],
+            [
+              "Zuora 相同 group",
+              "ISS 还有效吗",
+              null,
+              "ISS 优先单开"
+            ],
+            [
+              "已有 billing drafts",
+              "Agent 直接 post/cancel 吗",
+              null,
+              "另需 finance authority"
+            ]
+          ],
+          "en": [
+            [
+              "Taxes/different addresses",
+              "Disable address split",
+              null,
+              "Preserve mandatory tax/address groups"
+            ],
+            [
+              "Shared Zuora group",
+              "ISS still applies",
+              null,
+              "ISS takes priority"
+            ],
+            [
+              "Existing billing drafts",
+              "Agent posts/cancels",
+              null,
+              "Separate finance authority"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Zuora ISS 比相同 group key 更优先",
+        "en": "Zuora ISS overrides a shared group key"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议分组记录，非统一 API\ncustomer_invoice_owner: <scoped>\ncharges_day_currency: <actual>\ncollection_payment: <compatible>\ntax_address_or_ISS: <provider rules>\nplan_EA_drafts_schedule: <verified>\ninvoice_lines_funds_service: <read>",
+          "建议处理流\nclassify statement versus grouping\nread actual provider partitions\nreview finance and payer effects\ncheck plan/EA and document blockers\napply only approved prospective change\nreconcile every invoice and subscription"
+        ],
+        "en": [
+          "Suggested grouping record, not universal API\ncustomer_invoice_owner: <scoped>\ncharges_day_currency: <actual>\ncollection_payment: <compatible>\ntax_address_or_ISS: <provider rules>\nplan_EA_drafts_schedule: <verified>\ninvoice_lines_funds_service: <read>",
+          "Suggested processing flow\nclassify statement versus grouping\nread actual provider partitions\nreview finance and payer effects\ncheck plan/EA and document blockers\napply only approved prospective change\nreconcile every invoice and subscription"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Dynamic Usage 不是通用可合并行",
+        "en": "Dynamic Usage is a distinct charge family"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "核 plan/EA、draft 和 schedule 限制；获准向未来配置，真实票/资金/服务另读。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Check plan/EA, drafts and schedules; approve prospective configuration, then read invoices/funds/service."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "同客户不同 payment method",
+              null,
+              null,
+              null
+            ],
+            [
+              "同 group 但 ISS 开启",
+              null,
+              null,
+              null
+            ],
+            [
+              "已有草稿或 schedule 不一致",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Same customer, different payment",
+              null,
+              null,
+              null
+            ],
+            [
+              "Shared group with ISS enabled",
+              null,
+              null,
+              null
+            ],
+            [
+              "Drafts or schedule mismatch",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "合票可能扩大配置后的催收影响",
+        "en": "Consolidation can widen dunning effects"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "按模型读取、分组审核、逐票对账、催收与服务异常预算；无实测省费或通用合票单价。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget model/read, grouping review, per-invoice reconciliation and collection/service exceptions; no measured savings or universal consolidation rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "汇总视图与真实票据分开交付",
+        "en": "Separate statement views from actual invoices"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实平台分区、finance/payer 批准、向未来变更和逐票/逐订阅回执。",
+        "en": "Actual provider partitions, finance/payer approval, prospective changes and per-invoice/subscription receipts."
+      },
+      "not_for": {
+        "zh-CN": "同 customer/key 必合票；为并票改卡地址；自动 post 草稿；一个汇总 PDF 当已收款。",
+        "en": "Customer/key guarantees one bill; edit cards/addresses to force it; autopost drafts; treat one summary PDF as paid."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Chargebee consolidation prerequisites and tax/dunning",
+      "url": "https://www.chargebee.com/docs/billing/2.0/invoices-credit-notes-and-quotes/consolidated-invoicing"
+    },
+    {
+      "label": "Chargebee selective-plan and same-day rules",
+      "url": "https://www.chargebee.com/docs/billing/2.0/kb/billing/can-i-add-multiple-subscriptions-to-a-single-invoice"
+    },
+    {
+      "label": "Chargebee activation consolidation exception",
+      "url": "https://www.chargebee.com/docs/billing/2.0/kb/billing/i-have-consolidated-invoicing-enabled-but-my-new-subscriptions-are-invoiced-separately-why-is-this-happening"
+    },
+    {
+      "label": "Zuora grouping precedence and charge families",
+      "url": "https://docs.zuora.com/en/zuora-billing/invoicing/flexible-billing/invoice-grouping/invoice-grouping-overview"
+    },
+    {
+      "label": "Zuora configurable grouping EA constraints",
+      "url": "https://docs.zuora.com/en/zuora-billing/invoicing/flexible-billing/configurable-invoice-grouping"
+    }
+  ]
+}

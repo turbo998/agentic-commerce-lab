@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 720" role="img" aria-labelledby="title desc">
+<title id="title">Retail SOP release and transaction authority</title>
+<desc id="desc">Proposed separation of shared skill adoption, resource validation, procedural guidance, tools and authoritative commercial execution. No live deployment or vendor icons.</desc>
+<style>text{font-family:"Segoe UI",sans-serif;fill:#0f172a}.h{font-size:27px;font-weight:700}.t{font-size:20px;font-weight:600}.s{font-size:17px}.box{fill:#fff;stroke:#94a3b8;stroke-width:2}.gate{fill:#eff6ff;stroke:#3b82f6;stroke-width:2}.line{fill:none;stroke:#475569;stroke-width:2;marker-end:url(#arrow)}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#475569"/></marker></defs>
+<rect width="1260" height="720" fill="#f8fafc"/>
+<text x="30" y="46" class="h">SOP release is not transaction authority</text>
+<text x="30" y="77" class="s">Public-document-based architecture proposal; not a native configuration or executed refund.</text>
+<rect x="30" y="110" width="360" height="110" rx="10" class="box"/>
+<text x="50" y="147" class="t">SOP owner / shared skill</text>
+<text x="50" y="179" class="s">Edit, then re-share the revision</text>
+<text x="50" y="204" class="s">Browse / share: documented preview</text>
+<rect x="450" y="110" width="360" height="110" rx="10" class="box"/>
+<text x="470" y="147" class="t">Agent snapshot + reference</text>
+<text x="470" y="179" class="s">Explicit adoption, not live sync</text>
+<text x="470" y="204" class="s">Track agent / revision / deployment</text>
+<rect x="870" y="110" width="360" height="110" rx="10" class="gate"/>
+<text x="890" y="147" class="t">Required resources verified</text>
+<text x="890" y="179" class="s">Agent startup is not completeness</text>
+<text x="890" y="204" class="s">Unknown: read-only or human</text>
+<path d="M390 165H445M810 165H865" class="line"/>
+<path d="M1050 220V260H210V305" class="line"/>
+<rect x="30" y="310" width="360" height="110" rx="10" class="box"/>
+<text x="50" y="347" class="t">Generative / Topic skill</text>
+<text x="50" y="379" class="s">Guidance or authored conditions</text>
+<text x="50" y="404" class="s">Not a financial approval ledger</text>
+<rect x="450" y="310" width="360" height="110" rx="10" class="box"/>
+<text x="470" y="347" class="t">Tools / flows / code skill</text>
+<text x="470" y="379" class="s">Current lookup and explicit request</text>
+<text x="470" y="404" class="s">Technical caller rights only</text>
+<rect x="870" y="310" width="360" height="110" rx="10" class="gate"/>
+<text x="890" y="347" class="t">Commerce authority service</text>
+<text x="890" y="379" class="s">Identity, current terms, approval</text>
+<text x="890" y="404" class="s">Original target / intent / amount</text>
+<path d="M390 365H445M810 365H865" class="line"/>
+<rect x="30" y="520" width="560" height="110" rx="10" class="box"/>
+<text x="50" y="558" class="t">Customer confirmation / human review</text>
+<text x="50" y="591" class="s">Material term changes require scoped revalidation</text>
+<rect x="670" y="520" width="560" height="110" rx="10" class="box"/>
+<text x="690" y="558" class="t">Native order / refund result</text>
+<text x="690" y="591" class="s">Unknown outcome: recover the original reference</text>
+<path d="M590 575H630V463H930V425M1120 420V515" class="line"/>
+<text x="30" y="677" class="s">Product text labels only. No live tenant, skill, customer data or payment execution.</text>
+</svg>

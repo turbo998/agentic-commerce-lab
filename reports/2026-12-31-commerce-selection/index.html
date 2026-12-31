@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'">
+<title>商业智能体：选型与交易授权工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F8FAFC;color:#0F172A;font:18px/1.6 'Segoe UI',Aptos,Calibri,sans-serif;overflow-wrap:anywhere}main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:36px}.topic,aside{background:white;border:1px solid #CBD5E1;border-radius:12px;padding:24px;margin:20px 0}a{color:#1D4ED8}.tag{font:14px Consolas,monospace;color:#334155;overflow-wrap:anywhere}h2{font-size:24px}.filters{min-inline-size:0;background:white;border:1px solid #CBD5E1;border-radius:12px;padding:16px}.filters label{display:inline-block;max-width:calc(100% - 36px);overflow-wrap:anywhere;margin:8px 16px 8px 4px}.filters legend{font-weight:700;max-width:100%}.filters input:focus-visible+label{outline:2px solid #1D4ED8;outline-offset:4px}.filter-fallback{display:none}main:has(#filter-commerce:checked) .topic:not([data-category='commerce']){display:none}main:has(#filter-enterprise:checked) .topic:not([data-category='enterprise']){display:none}main:has(#filter-payments:checked) .topic:not([data-category='payments']){display:none}main:has(#filter-saas:checked) .topic:not([data-category='saas']){display:none}main:has(#filter-grounding:checked) .topic:not([data-category='grounding']){display:none}main:has(#filter-platform:checked) .topic:not([data-category='platform']){display:none}@supports not selector(:has(*)){.filters{display:none}.filter-fallback{display:block}}
+</style>
+</head>
+<body>
+<main>
+<h1>商业智能体：选型与交易授权工作台</h1>
+<p>2026-12-31 BJT · <a href='index.en.html'>中文 / English</a> · <a href='../../docs/research/2026-12-31-commercial-agent-selection-index.md'>FAQ catalog / 双语目录</a></p>
+<aside><strong>Evidence / 证据口径</strong><p>案例为 synthetic；商业 KPI 为 not_measured。卡片不是模型 benchmark。官方价格、合成预算与真实账单必须区分。</p></aside>
+<fieldset class='filters'><legend>按业务场景筛选 / Filter by business scenario</legend><input type='radio' name='topic-category' id='filter-all' checked><label for='filter-all'>全部 (42)</label><input type='radio' name='topic-category' id='filter-commerce'><label for='filter-commerce'>零售 / 差旅 / 售后 (12)</label><input type='radio' name='topic-category' id='filter-enterprise'><label for='filter-enterprise'>企业流程 / 采购 (27)</label><input type='radio' name='topic-category' id='filter-payments'><label for='filter-payments'>支付 / 金融 (1)</label><input type='radio' name='topic-category' id='filter-saas'><label for='filter-saas'>SaaS 生命周期 (2)</label><input type='radio' name='topic-category' id='filter-grounding' disabled><label for='filter-grounding'>商业接地 (0)</label><input type='radio' name='topic-category' id='filter-platform' disabled><label for='filter-platform'>平台 / 生产准入 (0)</label></fieldset><p class='filter-fallback'>当前浏览器显示完整目录，筛选不可用。 This browser shows the complete catalog; filters are unavailable.</p>
+<article class='topic' data-round='1' data-category='commerce'>
+<span class='tag'>ROUND 1 · DELIVERY-GROUP-CONFIRMATION</span>
+<h2>运费已读、配送已选与最终支付批准不能合并</h2>
+<p>Shopify多配送组与延迟carrier rates，对照D365行履约与专业代码商户适配；逐组选择、顾客确认和checkout回执分层。</p>
+<a href='delivery-group-confirmation/index.html'>阅读 7-Card</a> · <a href='delivery-group-confirmation/study.html'>交互学习</a> · <a href='delivery-group-confirmation/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-delivery-group-rate-selection-confirmation-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='2' data-category='commerce'>
+<span class='tag'>ROUND 2 · MULTI-PURCHASE-RESERVATION-BUDGET</span>
+<h2>未扣款余量不等于可用凭据预算</h2>
+<p>部分缺货拆单时，区分 Stripe issued-token 金额预留、卖家 SPT 单次 resolve、Braintree allowance 与企业卡聚合限制。</p>
+<a href='multi-purchase-reservation-budget/index.html'>阅读 7-Card</a> · <a href='multi-purchase-reservation-budget/study.html'>交互学习</a> · <a href='multi-purchase-reservation-budget/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-multi-purchase-reservation-budget-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='3' data-category='enterprise'>
+<span class='tag'>ROUND 3 · RFQ-ALTERNATIVE-IDENTITY</span>
+<h2>两个备选组合不能变成两份采购需求</h2>
+<p>SAP 同项目可属多个组合；D365 只对 Category 行开放备选且原行/备选二选一。Agent 保留报价关系，有权采购员批准具体方案。</p>
+<a href='rfq-alternative-identity/index.html'>阅读 7-Card</a> · <a href='rfq-alternative-identity/study.html'>交互学习</a> · <a href='rfq-alternative-identity/architecture.svg'>SVG</a> · <a href='../../docs/b2b-rfq-overlapping-alternative-bid-identity-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='4' data-category='enterprise'>
+<span class='tag'>ROUND 4 · FLIGHT-PRICE-CONTEXT</span>
+<h2>统一币种不能丢掉企业协议价上下文</h2>
+<p>Travelport 任一新价格 modifier 会替换全部搜索缓存；Duffel 部分多币种税行不能算总额；Amadeus 已选服务和支付币种独立核验。</p>
+<a href='flight-price-context/index.html'>阅读 7-Card</a> · <a href='flight-price-context/study.html'>交互学习</a> · <a href='flight-price-context/architecture.svg'>SVG</a> · <a href='../../docs/business-flight-agent-price-context-tax-currency-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='5' data-category='commerce'>
+<span class='tag'>ROUND 5 · RETURN-BUYER-DATA-SCOPE</span>
+<h2>能看见订单不等于能批准退款</h2>
+<p>Shopify 应用数据审批、顾客身份与 REQUESTED 退货分层；D365 guest lookup 最小显示；Gorgias 社交验证与动作同意分开。</p>
+<a href='return-buyer-data-scope/index.html'>阅读 7-Card</a> · <a href='return-buyer-data-scope/study.html'>交互学习</a> · <a href='return-buyer-data-scope/architecture.svg'>SVG</a> · <a href='../../docs/retail-return-agent-buyer-scope-minimal-data-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='6' data-category='enterprise'>
+<span class='tag'>ROUND 6 · METERED-UPGRADE-RATING-WINDOW</span>
+<h2>从今天升级不等于只改变未来用量</h2>
+<p>Stripe 模式下的报告时价格、Chargebee 未开票整期追溯改价、Paddle beta 未来单位扣减不同；CSM Agent 先说明操作和计价窗口。</p>
+<a href='metered-upgrade-rating-window/index.html'>阅读 7-Card</a> · <a href='metered-upgrade-rating-window/study.html'>交互学习</a> · <a href='metered-upgrade-rating-window/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-midterm-usage-price-rating-window-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='7' data-category='enterprise'>
+<span class='tag'>ROUND 7 · APPROVED-SOURCE-POLICY-MONITORING</span>
+<h2>Scope 已应用不代表所有证据都在白名单</h2>
+<p>供应商政策复核需限定 Web IQ Auto 证据类型、隔离来源管理身份，保留 Firecrawl 团队/tag 基线及提取覆盖；政策变化不自动修改合同。</p>
+<a href='approved-source-policy-monitoring/index.html'>阅读 7-Card</a> · <a href='approved-source-policy-monitoring/study.html'>交互学习</a> · <a href='approved-source-policy-monitoring/architecture.svg'>SVG</a> · <a href='../../docs/procurement-agent-approved-source-policy-monitoring-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='8' data-category='enterprise'>
+<span class='tag'>ROUND 8 · RENEWAL-EVENT-EXECUTION-PRINCIPAL</span>
+<h2>续约事件主体不是实际工具运行身份</h2>
+<p>同一续约工作流在 Copilot 两种 harness、Foundry toolbox、Agentforce 有不同运行身份；收事件、工具批准和商业计费权分层。</p>
+<a href='renewal-event-execution-principal/index.html'>阅读 7-Card</a> · <a href='renewal-event-execution-principal/study.html'>交互学习</a> · <a href='renewal-event-execution-principal/architecture.svg'>SVG</a> · <a href='../../docs/saas-renewal-agent-event-runtime-principal-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='9' data-category='commerce'>
+<span class='tag'>ROUND 9 · BUYER-EDIT-REQUEST-RESOLUTION</span>
+<h2>解决编辑请求不会自动移除订单商品</h2>
+<p>Shopify 2026-10 REQUESTED/手动 RESOLVED 与实际编辑分开；Salesforce OM preview/submit 有不同数量及整单退款边界；Agent 按真实状态迁移选路。</p>
+<a href='buyer-edit-request-resolution/index.html'>阅读 7-Card</a> · <a href='buyer-edit-request-resolution/study.html'>交互学习</a> · <a href='buyer-edit-request-resolution/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-buyer-edit-request-resolution-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='10' data-category='commerce'>
+<span class='tag'>ROUND 10 · GIFT-RECIPIENT-RETURN-ROUTING</span>
+<h2>收礼人退换权不转移购买人付款权</h2>
+<p>Loop 原生换货通知限制、ReturnGO credit-only 礼品规则、AfterShip 平台特定 resolution 与收礼人补差 checkout；Agent 保留付款人/受益人和通知边界。</p>
+<a href='gift-recipient-return-routing/index.html'>阅读 7-Card</a> · <a href='gift-recipient-return-routing/study.html'>交互学习</a> · <a href='gift-recipient-return-routing/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-gift-recipient-return-routing-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='11' data-category='enterprise'>
+<span class='tag'>ROUND 11 · CONTRACT-RENEWAL-METADATA-COVERAGE</span>
+<h2>提醒为空不证明没有到期通知义务</h2>
+<p>Ironclad 缺触发日期会漏提醒，Docusign 图表混合未审建议且有默认筛选；采购 Agent 先对账合同覆盖和字段来源，再提续约/通知建议。</p>
+<a href='contract-renewal-metadata-coverage/index.html'>阅读 7-Card</a> · <a href='contract-renewal-metadata-coverage/study.html'>交互学习</a> · <a href='contract-renewal-metadata-coverage/architecture.svg'>SVG</a> · <a href='../../docs/procurement-agent-contract-renewal-metadata-coverage-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='12' data-category='enterprise'>
+<span class='tag'>ROUND 12 · AIRLINE-CHANGE-SERVICING-RECEIPT</span>
+<h2>报告航变已接受不等于向航司执行接受</h2>
+<p>Duffel 原生 accept 与自有 IATA 外部处理报告不同；Travelport 产品/provider 范围和机票服务需验证；Amadeus 票后服务归签约 consolidator。</p>
+<a href='airline-change-servicing-receipt/index.html'>阅读 7-Card</a> · <a href='airline-change-servicing-receipt/study.html'>交互学习</a> · <a href='airline-change-servicing-receipt/architecture.svg'>SVG</a> · <a href='../../docs/business-travel-agent-airline-change-servicing-receipt-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='13' data-category='enterprise'>
+<span class='tag'>ROUND 13 · SUPPLIER-SOURCING-SPEND-ELIGIBILITY</span>
+<h2>可参与报价不代表可创建采购承诺</h2>
+<p>Oracle prospective 与 spend-authorized 分开；SAP overall Qualified 不覆盖所有品类地区且续审 eligibility 有例外；Coupa CSP 取决于买方配置。</p>
+<a href='supplier-sourcing-spend-eligibility/index.html'>阅读 7-Card</a> · <a href='supplier-sourcing-spend-eligibility/study.html'>交互学习</a> · <a href='supplier-sourcing-spend-eligibility/architecture.svg'>SVG</a> · <a href='../../docs/procurement-agent-supplier-sourcing-spend-eligibility-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='14' data-category='enterprise'>
+<span class='tag'>ROUND 14 · EXTERNAL-PAYMENT-RECORD-RECONCILIATION</span>
+<h2>报告外部退款不会执行真实资金退款</h2>
+<p>Stripe 第三方收款需真实处理商先执行，再报告 PaymentRecord/关联发票 credit note；PayPal 原生和外部记录有不同来源，Agent 不靠 paid 标签推断资金。</p>
+<a href='external-payment-record-reconciliation/index.html'>阅读 7-Card</a> · <a href='external-payment-record-reconciliation/study.html'>交互学习</a> · <a href='external-payment-record-reconciliation/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-external-payment-record-reconciliation-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='15' data-category='commerce'>
+<span class='tag'>ROUND 15 · SAVED-SHOPPING-LIST-CART-REVALIDATION</span>
+<h2>心愿单基础价不等于顾客购物车价</h2>
+<p>commercetools 引用补全不自动选顾客价格；Adobe guest 本地 key、server ID 和 UI scope 不同；Agent 从保存计划转购买时需当前规格/库存/cart 核验。</p>
+<a href='saved-shopping-list-cart-revalidation/index.html'>阅读 7-Card</a> · <a href='saved-shopping-list-cart-revalidation/study.html'>交互学习</a> · <a href='saved-shopping-list-cart-revalidation/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-saved-shopping-list-cart-revalidation-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='16' data-category='enterprise'>
+<span class='tag'>ROUND 16 · BUYER-PO-SELLER-DRAFT-APPROVAL</span>
+<h2>买方 PO 批准不等于卖方草稿审核</h2>
+<p>Adobe B2B 公司规则、offline PO 支付名称、最终放单不同；Shopify checkout-to-draft 是卖方审核；当前套餐与支付路径需准确核验。</p>
+<a href='buyer-po-seller-draft-approval/index.html'>阅读 7-Card</a> · <a href='buyer-po-seller-draft-approval/study.html'>交互学习</a> · <a href='buyer-po-seller-draft-approval/architecture.svg'>SVG</a> · <a href='../../docs/b2b-agent-buyer-po-seller-draft-approval-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='17' data-category='enterprise'>
+<span class='tag'>ROUND 17 · SUBSCRIPTION-INVOICE-GROUPING-ELIGIBILITY</span>
+<h2>同一客户与分组 key 不保证一张票</h2>
+<p>Chargebee 同日/币种/收款/支付及税地址规则可分票；Zuora ISS 与 charge family 优先，EA configurable grouping 不倒改已有票。</p>
+<a href='subscription-invoice-grouping-eligibility/index.html'>阅读 7-Card</a> · <a href='subscription-invoice-grouping-eligibility/study.html'>交互学习</a> · <a href='subscription-invoice-grouping-eligibility/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-subscription-invoice-grouping-eligibility-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='18' data-category='enterprise'>
+<span class='tag'>ROUND 18 · SCHEDULED-FEATURE-CONCESSION-SCOPE</span>
+<h2>单订阅日期赠送不等于整客户促销</h2>
+<p>Chargebee non-metered schedule 与无日期 item-price override 分开；Stigg promotion 影响该客户所有订阅；Recurly grantor 不是同款私有日期赠送。</p>
+<a href='scheduled-feature-concession-scope/index.html'>阅读 7-Card</a> · <a href='scheduled-feature-concession-scope/study.html'>交互学习</a> · <a href='scheduled-feature-concession-scope/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-scheduled-feature-concession-scope-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='19' data-category='commerce'>
+<span class='tag'>ROUND 19 · DELIVERY-DATE-EVIDENCE-SCOPE</span>
+<h2>商品预测与调拨到店不是同种到货日</h2>
+<p>Shopify product benefits 与 automated date 分开；MCF 单品 offer 需整单 shipment/fee preview；D365 preview ETA 到店且只准 Employee/Application。</p>
+<a href='delivery-date-evidence-scope/index.html'>阅读 7-Card</a> · <a href='delivery-date-evidence-scope/study.html'>交互学习</a> · <a href='delivery-date-evidence-scope/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-delivery-date-evidence-scope-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='20' data-category='enterprise'>
+<span class='tag'>ROUND 20 · TRAVELER-SUBSET-CANCELLATION-SCOPE</span>
+<h2>部分金额退款不代表只取消一名旅客</h2>
+<p>Travelport divide 是独立动作并有 parent/child 回执和 NDC channel/carrier 限制；Duffel v2 引用请求为 order scope，CFAR 是 whole-booking。</p>
+<a href='traveler-subset-cancellation-scope/index.html'>阅读 7-Card</a> · <a href='traveler-subset-cancellation-scope/study.html'>交互学习</a> · <a href='traveler-subset-cancellation-scope/architecture.svg'>SVG</a> · <a href='../../docs/business-travel-agent-traveler-subset-cancellation-scope-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='21' data-category='enterprise'>
+<span class='tag'>ROUND 21 · RAMP-TERM-CHANGE-PERSISTENCE</span>
+<h2>改 term 不自动移 ramp 日期或保存报价</h2>
+<p>Salesforce line-ramp 更新返回 context，需后续保存且 header 可部分保留；Zuora 改 term 不自动更新 ramp intervals，缺 metrics 不是零。</p>
+<a href='ramp-term-change-persistence/index.html'>阅读 7-Card</a> · <a href='ramp-term-change-persistence/study.html'>交互学习</a> · <a href='ramp-term-change-persistence/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-ramp-term-change-persistence-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='22' data-category='commerce'>
+<span class='tag'>ROUND 22 · LOYALTY-TIER-PROGRESS-MEMBERSHIP-CLOCK</span>
+<h2>跨年进度归零不等于 VIP 会籍到期</h2>
+<p>Smile earned progress 非当前余额、calendar 用 UTC；LoyaltyLion qualification 与 membership term 分开；Yotpo current/legacy、store scope 和 refund 重评有别。</p>
+<a href='loyalty-tier-progress-membership-clock/index.html'>阅读 7-Card</a> · <a href='loyalty-tier-progress-membership-clock/study.html'>交互学习</a> · <a href='loyalty-tier-progress-membership-clock/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-loyalty-tier-progress-membership-clock-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='23' data-category='enterprise'>
+<span class='tag'>ROUND 23 · RATING-INVOICING-CADENCE-SEPARATION</span>
+<h2>月度开票不必重置年度用量阶梯</h2>
+<p>Orb cumulative limited beta 分 rating/invoice cycle；threshold 是金额触发非日历；Stripe anchor reset 会影响 tiers；already invoiced 不等于 paid。</p>
+<a href='rating-invoicing-cadence-separation/index.html'>阅读 7-Card</a> · <a href='rating-invoicing-cadence-separation/study.html'>交互学习</a> · <a href='rating-invoicing-cadence-separation/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-rating-invoicing-cadence-separation-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='24' data-category='enterprise'>
+<span class='tag'>ROUND 24 · PROCUREMENT-PRODUCT-CERTIFICATION-EVIDENCE</span>
+<h2>官方认证须匹配真实可采购配置</h2>
+<p>EPEAT 1.0/2.0 并存，tier/status/country/configuration 分开；ENERGY STAR 认证 model 不等于品牌宣传；再核真实 supplier quote 与 PO 批准。</p>
+<a href='procurement-product-certification-evidence/index.html'>阅读 7-Card</a> · <a href='procurement-product-certification-evidence/study.html'>交互学习</a> · <a href='procurement-product-certification-evidence/architecture.svg'>SVG</a> · <a href='../../docs/procurement-agent-product-certification-evidence-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='25' data-category='enterprise'>
+<span class='tag'>ROUND 25 · SEAT-RIGHTSIZING-RENEWAL-PLAN-SURVIVAL</span>
+<h2>期中加席可能删除原续费减席计划</h2>
+<p>CSP immediate change 删除 scheduled renewal，减席窗口针对实际可减数量；Google annual 需续费选项/许可准备，assignment 与采购承诺分开。</p>
+<a href='seat-rightsizing-renewal-plan-survival/index.html'>阅读 7-Card</a> · <a href='seat-rightsizing-renewal-plan-survival/study.html'>交互学习</a> · <a href='seat-rightsizing-renewal-plan-survival/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-seat-rightsizing-renewal-plan-survival-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='26' data-category='commerce'>
+<span class='tag'>ROUND 26 · DIGITAL-DELIVERY-RESEND-PERMISSION-SCOPE</span>
+<h2>原链接重发不等于新增下载额度</h2>
+<p>Shopify 原 resend 保留 count，share/update 新计数且 variant limit 全局；Woo regenerate 丢权限历史，Adobe delivery status/shareability 需按配置。</p>
+<a href='digital-delivery-resend-permission-scope/index.html'>阅读 7-Card</a> · <a href='digital-delivery-resend-permission-scope/study.html'>交互学习</a> · <a href='digital-delivery-resend-permission-scope/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-digital-delivery-resend-permission-scope-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='27' data-category='enterprise'>
+<span class='tag'>ROUND 27 · BAD-DEBT-WRITEOFF-CASH-RECONCILIATION</span>
+<h2>Write-off 标 Paid 不等于新增收款</h2>
+<p>Chargebee write-off 生成 reason-coded adjustment 并令 invoice/schedule Paid；Stripe uncollectible 保持独立坏账状态；async 完成和 journals/现金另核。</p>
+<a href='bad-debt-writeoff-cash-reconciliation/index.html'>阅读 7-Card</a> · <a href='bad-debt-writeoff-cash-reconciliation/study.html'>交互学习</a> · <a href='bad-debt-writeoff-cash-reconciliation/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-bad-debt-writeoff-cash-reconciliation-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='28' data-category='commerce'>
+<span class='tag'>ROUND 28 · CHECKOUT-ADDRESS-INTENT-VALIDATION</span>
+<h2>地址完整不证明顾客真实配送意图</h2>
+<p>Google complete 可仍有 replaced/unconfirmed；US DPV 分缺 unit 与未证实，Smarty 不将缺单元自动无效；Loqate Find 须 Retrieve 才有完整地址。</p>
+<a href='checkout-address-intent-validation/index.html'>阅读 7-Card</a> · <a href='checkout-address-intent-validation/study.html'>交互学习</a> · <a href='checkout-address-intent-validation/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-checkout-address-intent-validation-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='29' data-category='enterprise'>
+<span class='tag'>ROUND 29 · GUEST-RIDE-READINESS-DISPATCH</span>
+<h2>Flexible ride 邀请不是司机已等候</h2>
+<p>Uber 缺 scheduling 即 on-demand，flex 需有效 readiness dispatch 和 current trip；Amadeus offer/booking 为预安排；Lyft正文403，细节unknown。</p>
+<a href='guest-ride-readiness-dispatch/index.html'>阅读 7-Card</a> · <a href='guest-ride-readiness-dispatch/study.html'>交互学习</a> · <a href='guest-ride-readiness-dispatch/architecture.svg'>SVG</a> · <a href='../../docs/business-travel-agent-guest-ride-readiness-dispatch-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='30' data-category='enterprise'>
+<span class='tag'>ROUND 30 · INVOICE-PACKET-LOGICAL-DOCUMENT-IDENTITY</span>
+<h2>处理一份PDF不等于收齐完整应付票</h2>
+<p>Azure grouping默认none，composed流程有首instance边界；Textract ExpenseIndex/async分页不是invoice身份；Google预测边界非物理拆分。</p>
+<a href='invoice-packet-logical-document-identity/index.html'>阅读 7-Card</a> · <a href='invoice-packet-logical-document-identity/study.html'>交互学习</a> · <a href='invoice-packet-logical-document-identity/architecture.svg'>SVG</a> · <a href='../../docs/procurement-agent-invoice-packet-logical-document-identity-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='31' data-category='commerce'>
+<span class='tag'>ROUND 31 · CART-LINE-INTENT-MUTATION</span>
+<h2>相同variant不唯一标识顾客定制行</h2>
+<p>Shopify Ajax key/Checkout UI2026-10 lineID可变，properties整替换；BCv3选项用product_options/version，不能echo价格或删最后行重加。</p>
+<a href='cart-line-intent-mutation/index.html'>阅读 7-Card</a> · <a href='cart-line-intent-mutation/study.html'>交互学习</a> · <a href='cart-line-intent-mutation/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-cart-line-intent-mutation-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='32' data-category='enterprise'>
+<span class='tag'>ROUND 32 · AGENT-TOOL-SLA-COVERED-EXPERIENCE</span>
+<h2>API失败不自动属于浏览器SLA</h2>
+<p>Atlassian体验/两类case，Workspace UI与reseller给付，Slack现行公开页；隔离未来生效法律页。</p>
+<a href='agent-tool-sla-covered-experience/index.html'>阅读 7-Card</a> · <a href='agent-tool-sla-covered-experience/study.html'>交互学习</a> · <a href='agent-tool-sla-covered-experience/architecture.svg'>SVG</a> · <a href='../../docs/enterprise-agent-tool-sla-covered-experience-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='33' data-category='saas'>
+<span class='tag'>ROUND 33 · PARENT-BILLING-PAYMENT-OWNER-BOUNDARY</span>
+<h2>总部收票不授权子公司Checkout用卡</h2>
+<p>Chargebee三类owner与Checkout/fallback，Zuora owner-transfer surface；旧票、Xero与revenue不自动一致。</p>
+<a href='parent-billing-payment-owner-boundary/index.html'>阅读 7-Card</a> · <a href='parent-billing-payment-owner-boundary/study.html'>交互学习</a> · <a href='parent-billing-payment-owner-boundary/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-parent-billing-payment-owner-boundary-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='34' data-category='enterprise'>
+<span class='tag'>ROUND 34 · SUPPLIER-HOLD-TRANSACTION-STAGE-SCOPE</span>
+<h2>暂停交易不等于冻结在途付款</h2>
+<p>D365 preview Payment仍可post旧付款；Oracle26D site与invoice holds、accounting、release不同，不造统一hold API。</p>
+<a href='supplier-hold-transaction-stage-scope/index.html'>阅读 7-Card</a> · <a href='supplier-hold-transaction-stage-scope/study.html'>交互学习</a> · <a href='supplier-hold-transaction-stage-scope/architecture.svg'>SVG</a> · <a href='../../docs/procurement-agent-supplier-hold-transaction-stage-scope-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='35' data-category='enterprise'>
+<span class='tag'>ROUND 35 · TRAVEL-EXPENSE-IMPORT-ASSIGNMENT</span>
+<h2>新归属规则不会修复已有差旅费用</h2>
+<p>Perk Draft可见性、booker/traveler/processor和line粒度；Ramp future-only policy与类型路由，expense编辑不改booking。</p>
+<a href='travel-expense-import-assignment/index.html'>阅读 7-Card</a> · <a href='travel-expense-import-assignment/study.html'>交互学习</a> · <a href='travel-expense-import-assignment/architecture.svg'>SVG</a> · <a href='../../docs/business-travel-agent-expense-import-assignment-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='36' data-category='enterprise'>
+<span class='tag'>ROUND 36 · APPROVAL-QUORUM-ACTUAL-HUMAN-ACTORS</span>
+<h2>两个审批名额不证明两个实际复核人</h2>
+<p>Ramp Multiple Beta可由共享delegate满足多个名额；Power Automate一人代表group，企业另核actual actors、角色与版本。</p>
+<a href='approval-quorum-actual-human-actors/index.html'>阅读 7-Card</a> · <a href='approval-quorum-actual-human-actors/study.html'>交互学习</a> · <a href='approval-quorum-actual-human-actors/architecture.svg'>SVG</a> · <a href='../../docs/procurement-agent-approval-quorum-actual-human-actors-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='37' data-category='commerce'>
+<span class='tag'>ROUND 37 · PRICE-EVIDENCE-CACHE-FALLBACK-AGE</span>
+<h2>一小时阈值不保证fallback最多一小时</h2>
+<p>Exa refresh失败可返任意年龄cache；Firecrawl maxAge/minAge单位和cache-only不同，历史as-of不当当前quote。</p>
+<a href='price-evidence-cache-fallback-age/index.html'>阅读 7-Card</a> · <a href='price-evidence-cache-fallback-age/study.html'>交互学习</a> · <a href='price-evidence-cache-fallback-age/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-price-evidence-cache-fallback-age-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='38' data-category='enterprise'>
+<span class='tag'>ROUND 38 · PAYMENT-RELEASE-POLICY-CUTOVER</span>
+<h2>发布新规则不重排全部pending付款</h2>
+<p>Ramp draft/pending/approved-waiting有不同cutover；Oracle重审有状态条件，D365 activation非业务拒绝。</p>
+<a href='payment-release-policy-cutover/index.html'>阅读 7-Card</a> · <a href='payment-release-policy-cutover/study.html'>交互学习</a> · <a href='payment-release-policy-cutover/architecture.svg'>SVG</a> · <a href='../../docs/b2b-agent-payment-release-policy-cutover-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='39' data-category='saas'>
+<span class='tag'>ROUND 39 · TAX-ID-VERIFICATION-CALCULATION-BOUNDARY</span>
+<h2>税额零不证明政府验证已通过</h2>
+<p>Stripe格式/验证/Tax不同；Chargebee可配VIES、outage与三个月时效；身份、票据和资金另核。</p>
+<a href='tax-id-verification-calculation-boundary/index.html'>阅读 7-Card</a> · <a href='tax-id-verification-calculation-boundary/study.html'>交互学习</a> · <a href='tax-id-verification-calculation-boundary/architecture.svg'>SVG</a> · <a href='../../docs/saas-agent-tax-id-verification-calculation-boundary-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='40' data-category='enterprise'>
+<span class='tag'>ROUND 40 · AIRFARE-TAX-BREAKDOWN-EVIDENCE</span>
+<h2>税费明细不能相加当对账总额</h2>
+<p>Duffel税项可不完整/跨币种/null且随订单变价替换；Travelport JSON/UAPI不同，Perk expense又是投影。</p>
+<a href='airfare-tax-breakdown-evidence/index.html'>阅读 7-Card</a> · <a href='airfare-tax-breakdown-evidence/study.html'>交互学习</a> · <a href='airfare-tax-breakdown-evidence/architecture.svg'>SVG</a> · <a href='../../docs/business-travel-agent-airfare-tax-breakdown-evidence-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='41' data-category='enterprise'>
+<span class='tag'>ROUND 41 · COMPANY-ENRICHMENT-PROVIDER-ACCESS</span>
+<h2>数据平台key不等于可登录客户CRM</h2>
+<p>Alexandria不登录用户apps；Direct Apollo公司scope与Exa discovery不同，terms/逐项结果和内部写入分别核。</p>
+<a href='company-enrichment-provider-access/index.html'>阅读 7-Card</a> · <a href='company-enrichment-provider-access/study.html'>交互学习</a> · <a href='company-enrichment-provider-access/architecture.svg'>SVG</a> · <a href='../../docs/b2b-agent-company-enrichment-provider-access-selection-faq.md'>阅读全文</a>
+</article>
+<article class='topic' data-round='42' data-category='payments'>
+<span class='tag'>ROUND 42 · SAVED-METHOD-DISPLAY</span>
+<h2>已存方式能展示，不代表本次扣款获准</h2>
+<p>Stripe Checkout Sessions/Elements展示同意与Adyen shopper/merchant token范围对比；顾客选择、本次批准和支付回执分开。</p>
+<a href='saved-method-display/index.html'>阅读 7-Card</a> · <a href='saved-method-display/study.html'>交互学习</a> · <a href='saved-method-display/architecture.svg'>SVG</a> · <a href='../../docs/retail-agent-saved-method-redisplay-charge-consent-selection-faq.md'>阅读全文</a>
+</article>
+<aside><strong>Launch boundary / 上线边界</strong><p>模型提出方案；确定性服务核验权限、预算、报价、幂等与终态。工具可调用不等于生产交易获准。</p></aside>
+</main>
+</body>
+</html>

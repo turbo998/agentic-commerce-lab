@@ -1,0 +1,52 @@
+{
+  "executed_at_utc": "2026-12-31T20:15:46.192429+00:00",
+  "python_version": "3.12.10",
+  "provenance": "synthetic_inputs_observed_local_functional_results",
+  "source_sha256": {
+    "case_ledger.py": "e9dad47ce1a8192f511644f46d7f3dbda526abf00fd6b062b90d30fdccb8a9c1",
+    "test_case_ledger.py": "6fb7ed2e52d5a1c35d56cbeca1e642bfcdb1391aa1a8c05e5589b866b2a397e0",
+    "case_ledger_demo.py": "01d0917fc5d407900989a6d49d64e387c0ec51432dd50cbd701904f8951765ce"
+  },
+  "checks": {
+    "run": 17,
+    "failures": 0,
+    "errors": 0
+  },
+  "observations": {
+    "concurrent_proposals": {
+      "parallel_submissions": 8,
+      "accepted_commands": 1,
+      "stale_rejections": 7,
+      "outbox_rows": 1
+    },
+    "same_key_replay": {
+      "same_command_reused": true,
+      "outbox_rows": 1
+    },
+    "handoff_before_dispatch": {
+      "dispatch_allowed": false,
+      "command_state": "superseded_before_dispatch",
+      "owner_preserved": "human",
+      "unsent_reservation_released": true
+    },
+    "handoff_after_dispatch_restart": {
+      "state_after_restart": "outcome_unknown",
+      "active_intent_retained": true,
+      "fresh_key_result": "UNRESOLVED_COMMAND",
+      "late_fixture_receipt_state": "fixture_confirmed",
+      "original_target_preserved": true,
+      "current_owner_after_readback": "human"
+    },
+    "paid_recharge": {
+      "result": "ALREADY_PAID",
+      "outbox_rows": 0
+    }
+  },
+  "boundary": "Single-tenant fixture labels, local SQL only. No auth provider, LLM, workflow-engine deployment, payment/ERP/CRM adapter, or distributed exactly-once proof.",
+  "database": "Unique owned temporary directories, closed and removed; no runtime DB exported.",
+  "commercial_metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  }
+}

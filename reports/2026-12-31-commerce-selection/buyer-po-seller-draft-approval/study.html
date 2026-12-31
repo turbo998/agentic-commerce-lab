@@ -1,0 +1,144 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-rtJS+lU5KPI/O7we/vzKYW5dDBd2V1qX6Zosg6+QdMI='"><title>买方 PO 批准不等于卖方草稿审核</title><style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cp-bg);color:var(--cp-text);
+font:18px/1.6 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1120px;padding:32px;margin:auto}header,section,aside{padding:24px;
+margin:24px 0;background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:16px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.2}h2{font-size:25px}
+a{color:var(--cp-link)}code{font-family:Consolas,"Courier New",monospace}
+.eyebrow,.muted{color:var(--cp-text-muted)}.grid{display:grid;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+label{display:block;padding:12px;border:1px solid var(--cp-border);border-radius:10px;margin:12px 0}
+input[type=number]{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--cp-border-strong);
+background:var(--cp-surface-soft);color:var(--cp-text);font:inherit}
+input[type=checkbox]{margin-right:12px;accent-color:var(--cp-accent)}
+button{font:inherit;background:var(--cp-accent-soft);color:var(--cp-text);
+border:1px solid var(--cp-border-strong);border-radius:10px;padding:8px 12px;cursor:pointer;margin:4px}
+button:hover{background:var(--cp-highlight)}a:focus-visible,button:focus-visible,input:focus-visible{
+outline:3px solid var(--cp-accent);outline-offset:3px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:12px;
+border-bottom:1px solid var(--cp-border);overflow-wrap:anywhere}
+.result{background:var(--cp-surface-soft);padding:16px;border-radius:10px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:56px;height:56px}
+.diagram{width:100%;height:auto}footer{color:var(--cp-text-muted);padding:16px}
+@media(max-width:600px){main{padding:12px}header,section,aside{padding:18px}table{font-size:15px}}
+</style></head><body><main><header><div class='eyebrow'>2026-12-31 · SYNTHETIC · not_measured</div><h1>买方 PO 批准不等于卖方草稿审核</h1><p>合成学习控件不改角色/规则、不审批、不放单或付款。</p><a href='study.en.html'>中文 / English</a> · <a href='../../../docs/b2b-agent-buyer-po-seller-draft-approval-selection-faq.md'>FAQ</a> · <a href='index.html'>7-Card study</a></header><noscript><p class='result'>Interactive simulation needs the packaged script. Read the FAQ; no evidence or costs are assumed.</p></noscript><section><h2>合成证据 / Synthetic evidence</h2><p class='muted'>买方公司审批与卖方草稿审核分别授权；PO 状态不代替最终订单和资金回执。</p><button type='button' data-preset='0'>仅知道买方角色</button><button type='button' data-preset='1'>买方已批未审卖方</button><button type='button' data-preset='2'>双边已审未放单</button><div class='grid'><div><label for='evidence-buyer'><input type='checkbox' data-evidence id='evidence-buyer'>买方公司角色</label><label for='evidence-approval'><input type='checkbox' data-evidence id='evidence-approval'>买方规则批准</label><label for='evidence-seller'><input type='checkbox' data-evidence id='evidence-seller'>卖方条款审核</label><label for='evidence-placement'><input type='checkbox' data-evidence id='evidence-placement'>支持的最终放单</label><label for='evidence-receipt'><input type='checkbox' data-evidence id='evidence-receipt'>订单资金回执</label></div><div><table><thead><tr><th scope='col'>Stage</th><th scope='col'>Evidence supplied</th></tr></thead><tbody id='evidence-output'></tbody></table></div></div></section><section><h2>合成预算 / Synthetic budget</h2><p>No default prices. Missing inputs remain not_measured; this is not an official quote.</p><div class='grid'><label for='cost-volume'>合成批发采购案例数 <small>(count)</small><input data-cost type='number' min='0' step='1' id='cost-volume'></label><label for='cost-primary'>每次模型/审批预算 <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-primary'></label><label for='cost-operations'>每次放单/对账预算 <small>(USD/item)</small><input data-cost type='number' min='0' step='0.01' id='cost-operations'></label></div><output class='result' id='cost-output' aria-live='polite'>not_measured</output></section><section><h2>Architecture</h2><img class='diagram' src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTYwJyBoZWlnaHQ9JzE0NDAnIHZpZXdCb3g9JzAgMCAyNTYwIDE0NDAnIHJvbGU9J2ltZycgYXJpYS1sYWJlbGxlZGJ5PSd0aXRsZSBkZXNjJyB4bWw6bGFuZz0nemgtQ04nPjx0aXRsZSBpZD0ndGl0bGUnPuS5sOaWuSBQTyDmibnlh4bkuI3nrYnkuo7ljZbmlrnojYnnqL/lrqHmoLg8L3RpdGxlPjxkZXNjIGlkPSdkZXNjJz5BcmNoaXRlY3R1cmFsIHN0dWR5OyBkZWNsYXJlZCBidXNpbmVzcyBzdGFnZXMgcmV0YWluIHNlcGFyYXRlIGV2aWRlbmNlLiBObyBtZWFzdXJlZCBtZXRyaWNzLjwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSdhcnJvdycgbWFya2VyV2lkdGg9JzgnIG1hcmtlckhlaWdodD0nOCcgcmVmWD0nNycgcmVmWT0nNCcgb3JpZW50PSdhdXRvJz48cGF0aCBkPSdNMCwwIEw4LDQgTDAsOCcgZmlsbD0nIzY0NzQ4QicvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0nMjU2MCcgaGVpZ2h0PScxNDQwJyBmaWxsPScjRkZGRkZGJy8+PGcgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFwdG9zLENhbGlicmksc2Fucy1zZXJpZic+PHRleHQgeD0nMTIwJyB5PScxMTUnIGZvbnQtc2l6ZT0nMjYnIGZpbGw9JyM0NzU1NjknPlNZTlRIRVRJQyBBUkNISVRFQ1RVUkUgwrcgbm90X21lYXN1cmVkPC90ZXh0Pjx0ZXh0IHg9JzEyMCcgeT0nMjE1JyBmb250LXNpemU9JzQ2JyBmaWxsPScjMEYxNzJBJz7kubDmlrkgUE8g5om55YeG5LiN562J5LqO5Y2W5pa56I2J56i/5a6h5qC4PC90ZXh0PjxyZWN0IHg9JzEyMCcgeT0nMzAwJyB3aWR0aD0nMjMwMCcgaGVpZ2h0PScxMzAnIHJ4PScyMCcgZmlsbD0nIzBGMTcyQScvPjx0ZXh0IHg9JzE1MCcgeT0nMzYwJyBmb250LXNpemU9JzMwJyBmaWxsPScjRkZGRkZGJz7mjqfliLbpnaLvvJrouqvku73jgIHojIPlm7TjgIHotLnnlKjjgIHkurrnsbvmibnlh4bjgIHluYLnrYnmgaLlpI08L3RleHQ+PHRleHQgeD0nMTUwJyB5PSc0MDUnIGZvbnQtc2l6ZT0nMjQnIGZpbGw9JyNDQkQ1RTEnPk1vZGVsIHByb3Bvc2VzOyBkZXRlcm1pbmlzdGljIHNlcnZpY2VzIHZlcmlmeS48L3RleHQ+PHJlY3QgeD0nMTIwJyB5PSc1MjAnIHdpZHRoPSc0MjAnIGhlaWdodD0nMjIwJyByeD0nMjAnIGZpbGw9JyNGMUY1RjknIHN0cm9rZT0nIzk0QTNCOCcvPjx0ZXh0IHg9JzE0NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz4xLiDkubDmlrnlhazlj7jop5LoibI8L3RleHQ+PHRleHQgeD0nMTQ0JyB5PSc2NTAnIGZvbnQtc2l6ZT0nMjAnIGZpbGw9JyM0NzU1NjknPkluZGVwZW5kZW50IGV2aWRlbmNlPC90ZXh0PjxwYXRoIGQ9J001NDAsNjMwIEg1ODAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzU4MCcgeT0nNTIwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzIyMCcgcng9JzIwJyBmaWxsPScjRjFGNUY5JyBzdHJva2U9JyM5NEEzQjgnLz48dGV4dCB4PSc2MDQnIHk9JzU5MCcgZm9udC1zaXplPScyNScgZmlsbD0nIzBGMTcyQSc+Mi4g5Lmw5pa56KeE5YiZ5om55YeGPC90ZXh0Pjx0ZXh0IHg9JzYwNCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNMTAwMCw2MzAgSDEwNDAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzEwNDAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTA2NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz4zLiDljZbmlrnmnaHmrL7lrqHmoLg8L3RleHQ+PHRleHQgeD0nMTA2NCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNMTQ2MCw2MzAgSDE1MDAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzE1MDAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTUyNCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz40LiDmlK/mjIHnmoTmnIDnu4jmlL7ljZU8L3RleHQ+PHRleHQgeD0nMTUyNCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cGF0aCBkPSdNMTkyMCw2MzAgSDE5NjAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0NzQ4Qicgc3Ryb2tlLXdpZHRoPSc0JyBtYXJrZXItZW5kPSd1cmwoI2Fycm93KScvPjxyZWN0IHg9JzE5NjAnIHk9JzUyMCcgd2lkdGg9JzQyMCcgaGVpZ2h0PScyMjAnIHJ4PScyMCcgZmlsbD0nI0YxRjVGOScgc3Ryb2tlPScjOTRBM0I4Jy8+PHRleHQgeD0nMTk4NCcgeT0nNTkwJyBmb250LXNpemU9JzI1JyBmaWxsPScjMEYxNzJBJz41LiDorqLljZXotYTph5Hlm57miac8L3RleHQ+PHRleHQgeD0nMTk4NCcgeT0nNjUwJyBmb250LXNpemU9JzIwJyBmaWxsPScjNDc1NTY5Jz5JbmRlcGVuZGVudCBldmlkZW5jZTwvdGV4dD48cmVjdCB4PScxMjAnIHk9Jzg0MCcgd2lkdGg9JzIzMDAnIGhlaWdodD0nMTIwJyByeD0nMjAnIGZpbGw9JyNFRUYyRjYnLz48dGV4dCB4PScxNTAnIHk9JzkxMCcgZm9udC1zaXplPScyOCcgZmlsbD0nIzBGMTcyQSc+5pWw5o2u6Z2i77ya54us56uL6LWE5rqQ44CB5LqL5Lu244CB5Y6f5aeL6K6i5Y2V5YWz6IGU5LiO5a+56LSmPC90ZXh0Pjx0ZXh0IHg9JzEyMCcgeT0nMTA5NScgZm9udC1zaXplPScyOCcgZmlsbD0nIzBGMTcyQSc+UHJvZHVjdCBsYWJlbHMgb25seTsgbm8gdW52ZXJpZmllZCB2ZW5kb3IgaWNvbnMuPC90ZXh0Pjx0ZXh0IHg9JzEyMCcgeT0nMTI4MCcgZm9udC1zaXplPScyNCcgZmlsbD0nIzQ3NTU2OSc+U291cmNlLWxpbmtlZCBGQVEgYW5kIG1lcmNoYW50IHBvbGljaWVzIHJlbWFpbiBhdXRob3JpdGF0aXZlOyBubyBwYXltZW50IG9yIHByb2R1Y3Rpb24gQVBJIGV4ZWN1dGVkLjwvdGV4dD48L2c+PC9zdmc+Cg==' alt='买方 PO 批准不等于卖方草稿审核'><a href='architecture.svg'>2560 × 1440 SVG</a></section><aside><h2>Official evidence</h2><ul><li><a href='https://experienceleague.adobe.com/en/docs/commerce-admin/b2b/purchase-orders/purchase-order-flow'>Adobe company PO flow and payment limits</a></li><li><a href='https://experienceleague.adobe.com/en/docs/commerce-admin/b2b/purchase-orders/account-dashboard-approval-rules'>Adobe December 20 approval-rule update</a></li><li><a href='https://help.shopify.com/en/manual/b2b/checkout-and-orders/checkout-settings.md'>Shopify merchant checkout-to-draft review</a></li><li><a href='https://help.shopify.com/en/manual/b2b/getting-started/plan-features.md'>Shopify current B2B plan features</a></li><li><a href='https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins-b2b/purchase-order/functions/'>Adobe distinct PO and final-order functions</a></li><li><a href='https://developer.adobe.com/commerce/webapi/graphql/schema/b2b/purchase-order/mutations/place-order'>Adobe final-order conversion mutation</a></li></ul></aside><footer><p>Text product labels only; no unverified vendor icons or endorsement.</p><p>AI-assisted architectural synthesis. No vendor API, payment or measured model evaluation executed.</p></footer></main><script>(() => {
+  const param = new URLSearchParams(window.location.search).get("scoutTheme");
+  const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+const study={"stages": [{"key": "buyer", "label": {"zh-CN": "买方公司角色", "en": "Buyer company role"}}, {"key": "approval", "label": {"zh-CN": "买方规则批准", "en": "Buyer approval"}}, {"key": "seller", "label": {"zh-CN": "卖方条款审核", "en": "Seller review"}}, {"key": "placement", "label": {"zh-CN": "支持的最终放单", "en": "Final placement"}}, {"key": "receipt", "label": {"zh-CN": "订单资金回执", "en": "Order and funds"}}], "presets": [{"label": {"zh-CN": "仅知道买方角色", "en": "Buyer role only"}, "evidence": ["buyer"]}, {"label": {"zh-CN": "买方已批未审卖方", "en": "Buyer approved only"}, "evidence": ["buyer", "approval"]}, {"label": {"zh-CN": "双边已审未放单", "en": "Both gates, not placed"}, "evidence": ["buyer", "approval", "seller"]}], "cost_fields": [{"key": "volume", "label": {"zh-CN": "合成批发采购案例数", "en": "Synthetic wholesale cases"}, "unit": "count"}, {"key": "primary", "label": {"zh-CN": "每次模型/审批预算", "en": "Model/approval per case"}, "unit": "USD/item"}, {"key": "operations", "label": {"zh-CN": "每次放单/对账预算", "en": "Placement/reconcile per case"}, "unit": "USD/item"}], "cost_formula": "volume * (primary + operations)", "finding": {"zh-CN": "合成学习控件不改角色/规则、不审批、不放单或付款。", "en": "Synthetic study controls change no role/rule and approve, place or pay for no order."}, "boundary": {"zh-CN": "买方公司审批与卖方草稿审核分别授权；PO 状态不代替最终订单和资金回执。", "en": "Buyer approval and merchant draft review grant different authority; PO states are not final order/funds receipts."}};const language="zh-CN";
+
+const localized = value => value[language];
+const checked = key => document.getElementById('evidence-' + key).checked;
+const output = document.getElementById('evidence-output');
+function refreshEvidence() {
+  output.replaceChildren();
+  for (const stage of study.stages) {
+    const row = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row'; name.textContent = localized(stage.label);
+    const value = document.createElement('td');
+    value.textContent = checked(stage.key)
+      ? (language === 'en' ? 'Synthetic evidence supplied' : '已给定合成证据')
+      : 'not_measured';
+    row.append(name, value); output.append(row);
+  }
+}
+for (const input of document.querySelectorAll('[data-evidence]')) {
+  input.addEventListener('change', refreshEvidence);
+}
+for (const button of document.querySelectorAll('[data-preset]')) {
+  button.addEventListener('click', () => {
+    const preset = study.presets[Number(button.dataset.preset)];
+    for (const stage of study.stages) {
+      document.getElementById('evidence-' + stage.key).checked = preset.evidence.includes(stage.key);
+    }
+    refreshEvidence();
+  });
+}
+const costOutput = document.getElementById('cost-output');
+function refreshCost() {
+  const values = {};
+  for (const field of study.cost_fields) {
+    const raw = document.getElementById('cost-' + field.key).value.trim();
+    if (raw === '') { costOutput.textContent = 'not_measured'; return; }
+    const value = Number(raw);
+    const [whole, fraction = ''] = raw.split('.');
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+    const validCount = /^(0|[1-9][0-9]*)$/.test(raw) && Number.isSafeInteger(value);
+    const validMoney = /^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(raw)
+      && Number.isSafeInteger(cents);
+    if (!Number.isFinite(value) || value < 0 ||
+        (field.unit === 'count' ? !validCount : !validMoney)) {
+      costOutput.textContent = language === 'en' ? 'Invalid synthetic input' : '合成输入无效';
+      return;
+    }
+    values[field.key] = field.unit === 'count' ? value : cents;
+  }
+  let totalCents;
+  if (study.cost_formula === 'volume * (carrier + operations)') {
+    totalCents = values.volume * (values.carrier + values.operations);
+  } else if (study.cost_formula === 'volume * (primary + operations)') {
+    totalCents = values.volume * (values.primary + values.operations);
+  } else { throw new Error('Unsupported reviewed cost formula'); }
+  if (!Number.isSafeInteger(totalCents)) {
+    costOutput.textContent = language === 'en' ? 'Input exceeds numeric range' : '输入超出数值范围';
+    return;
+  }
+  costOutput.textContent = 'SYNTHETIC · USD ' + (totalCents / 100).toFixed(2) + ' · not an invoice';
+}
+for (const input of document.querySelectorAll('[data-cost]')) {
+  input.addEventListener('input', refreshCost);
+}
+refreshEvidence();refreshCost();
+</script></body></html>

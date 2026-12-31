@@ -1,0 +1,379 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "Scope 已应用不代表所有证据都在白名单",
+    "en": "Applied scope does not constrain every evidence type"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "来源白名单还需限定证据类型",
+        "en": "Source allowlists also need evidence types"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "供应商政策复核需限定 Web IQ Auto 证据类型、隔离来源管理身份，保留 Firecrawl 团队/tag 基线及提取覆盖；政策变化不自动修改合同。",
+          "Web IQ Scopes 非 OAuth scope；Auto 只限制 Web/News，来源管理权与运行检索权分开。"
+        ],
+        "en": [
+          "Supplier-policy review needs constrained Auto evidence types, separate policy identity, stable team/tag baselines and extraction coverage; changed pages do not amend contracts.",
+          "Web IQ scopes are not OAuth scopes; Auto filters Web/News only; isolate management from runtime."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "Web IQ Scopes 非 OAuth scope；Auto 只限制 Web/News，来源管理权与运行检索权分开。",
+          "合成案例：采购 Agent 检查续约前公开保修/取消政策，必须解释哪条获准来源相对何基线变化，并请合同负责人确认适用。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Web IQ scopes are not OAuth scopes; Auto filters Web/News only; isolate management from runtime.",
+          "Synthetic case: procurement reviews public warranty/cancellation changes before renewal, with an approved source and explicit baseline.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Auto scope 只约束 Web 和 News",
+        "en": "Auto scopes constrain Web and News only"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：采购 Agent 检查续约前公开保修/取消政策，必须解释哪条获准来源相对何基线变化，并请合同负责人确认适用。",
+          "Firecrawl 精确 URL/team/markdown/tag 和设置一致；提取失败、片段与缺失状态都不是未变。",
+          "保留引用/链接和适用缺口；人工确认合同，再由采购后端独立取得报价与续约回执。"
+        ],
+        "en": [
+          "Synthetic case: procurement reviews public warranty/cancellation changes before renewal, with an approved source and explicit baseline.",
+          "Keep Firecrawl URL/team/markdown/tag/settings consistent; failed/partial/missing evidence is not unchanged.",
+          "Preserve citations/links and applicability gaps; human contract review precedes separate procurement receipts."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "New 基线不等于新发布政策",
+        "en": "A new baseline is not a new policy"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "Web IQ Scopes 非 OAuth scope；Auto 只限制 Web/News，来源管理权与运行检索权分开。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Web IQ scopes are not OAuth scopes; Auto filters Web/News only; isolate management from runtime."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "scopeApplied true",
+              "全部类型均受限吗",
+              null,
+              "Auto 还需证据类型控制"
+            ],
+            [
+              "首次 changeTracking",
+              "供应商刚改政策吗",
+              null,
+              "New 仅代表首次基线"
+            ],
+            [
+              "全部提取失败",
+              "政策没变化吗",
+              null,
+              "覆盖未知，复核来源"
+            ]
+          ],
+          "en": [
+            [
+              "scopeApplied true",
+              "All types constrained",
+              null,
+              "Auto also needs type control"
+            ],
+            [
+              "First changeTracking",
+              "Policy just changed",
+              null,
+              "New is first baseline only"
+            ],
+            [
+              "All extractions fail",
+              "No policy change",
+              null,
+              "Unknown coverage; review sources"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "保存来源覆盖与批准基线",
+        "en": "Preserve coverage and approved baselines"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议证据记录，非统一 API\nsupplier_scope: <entity product territory>\nsource_policy: <reviewed named definition>\nevidence_types: <allowed>\nbaseline: <approved source context>\ncoverage: <complete partial failed unknown>\napplicability: <human review>",
+          "建议复核流\nscoped discovery and supported types\nretrieve permitted original evidence\nvalidate baseline and extraction coverage\nexplain changes and applicability gaps\nhuman contract review\nseparate quote renewal and receipt"
+        ],
+        "en": [
+          "Suggested evidence record, not universal API\nsupplier_scope: <entity product territory>\nsource_policy: <reviewed named definition>\nevidence_types: <allowed>\nbaseline: <approved source context>\ncoverage: <complete partial failed unknown>\napplicability: <human review>",
+          "Suggested review flow\nscoped discovery and supported types\nretrieve permitted original evidence\nvalidate baseline and extraction coverage\nexplain changes and applicability gaps\nhuman contract review\nseparate quote renewal and receipt"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "部分提取不能证明条款未变",
+        "en": "Partial extraction cannot prove no change"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "保留引用/链接和适用缺口；人工确认合同，再由采购后端独立取得报价与续约回执。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Preserve citations/links and applicability gaps; human contract review precedes separate procurement receipts."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "混入其他 Auto 类型",
+              null,
+              null,
+              null
+            ],
+            [
+              "改变正文提取设置",
+              null,
+              null,
+              null
+            ],
+            [
+              "引用 URL 清单被截断",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Other Auto evidence type",
+              null,
+              null,
+              null
+            ],
+            [
+              "Changed extraction settings",
+              null,
+              null,
+              null
+            ],
+            [
+              "Truncated citation URL list",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "检索成本之外还有合同复核",
+        "en": "Contract review remains beyond retrieval"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "检索、模型/提取核验、获准基线保留、合同人工与采购交接分列，不作每查询费用排名。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Separate retrieval, model/extraction validation, permitted baselines, contract review and handoff; no per-query cost ranking.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "公开政策变化不自动修改合同",
+        "en": "Changed public pages do not amend contracts"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "获准来源和类型、完整覆盖证据、明确基线、人工合同适用确认。",
+        "en": "Approved sources/types, explicit coverage, stable baselines and human contract-applicability review."
+      },
+      "not_for": {
+        "zh-CN": "scopeApplied 当全部受限；片段当全文；new 当发布；网页变化自动续约或付款。",
+        "en": "scopeApplied as universal filtering; chunks as full text; new as publication; page changes as renewal/payment authority."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Web IQ source scope qualifications",
+      "url": "https://learn.microsoft.com/en-us/web-iq/guides/create-scopes"
+    },
+    {
+      "label": "Firecrawl baseline and settings consistency",
+      "url": "https://docs.firecrawl.dev/features/change-tracking"
+    },
+    {
+      "label": "Tavily Extract per-URL and partial-content contract",
+      "url": "https://docs.tavily.com/documentation/api-reference/endpoint/extract"
+    },
+    {
+      "label": "Exa Contents links and truncation",
+      "url": "https://docs.exa.ai/reference/get-contents"
+    },
+    {
+      "label": "Perplexity actual search and output evidence",
+      "url": "https://docs.perplexity.ai/docs/agent-api/quickstart"
+    },
+    {
+      "label": "Browser Use navigation guards not sandbox",
+      "url": "https://docs.browser-use.com/open-source/domains"
+    },
+    {
+      "label": "Microsoft November 17 Web IQ update",
+      "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183"
+    },
+    {
+      "label": "Web IQ content terms",
+      "url": "https://www.microsoft.com/en-us/webiq/webiq-legal"
+    }
+  ]
+}

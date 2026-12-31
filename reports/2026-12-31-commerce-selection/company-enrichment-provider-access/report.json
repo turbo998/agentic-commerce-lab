@@ -1,0 +1,375 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "数据平台key不等于可登录客户CRM",
+    "en": "A data-platform key is not access to a customer's CRM"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "公司数据接入不授予CRM写权",
+        "en": "Company-data access grants no CRM write rights"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Alexandria不登录用户apps；Direct Apollo公司scope与Exa discovery不同，terms/逐项结果和内部写入分别核。",
+          "核公司级任务、domain、team scope、provider contract和terms，不绕403。"
+        ],
+        "en": [
+          "Alexandria does not log into user apps; direct Apollo scope and Exa discovery differ; verify terms/item results separately from CRM writes.",
+          "Verify company task/domain, team scope, provider contract and terms without403 workarounds."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "核公司级任务、domain、team scope、provider contract和terms，不绕403。",
+          "合成案例：更新供应商公司资料；Agent仅核approved domain/provider，提出有来源差异，不查个人或自动改CRM/付款主体。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Verify company task/domain, team scope, provider contract and terms without403 workarounds.",
+          "Synthetic supplier-profile refresh: Agent checks approved domain/provider and proposes sourced differences, without people lookups or automatic CRM/payer changes.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Alexandria不登录用户自己的app",
+        "en": "Alexandria does not log into users' apps"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：更新供应商公司资料；Agent仅核approved domain/provider，提出有来源差异，不查个人或自动改CRM/付款主体。",
+          "逐项核source/error/miss/null与匹配，provider ID不当内部financial ID。",
+          "内部运营批准record/fields，独立CRM身份写入并读回；采购付款资格另核。"
+        ],
+        "en": [
+          "Synthetic supplier-profile refresh: Agent checks approved domain/provider and proposes sourced differences, without people lookups or automatic CRM/payer changes.",
+          "Inspect source/error/miss/null and matching; provider IDs are not financial-system IDs.",
+          "Operations approves record/fields; separate CRM identity writes/readbacks, with independent supplier/payment rights."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "发现contract不等实际执行",
+        "en": "Discovering contracts is not executing tools"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "核公司级任务、domain、team scope、provider contract和terms，不绕403。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Verify company task/domain, team scope, provider contract and terms without403 workarounds."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "domainTools返回contract",
+              "公司已补全",
+              null,
+              "仍需获准执行与结果"
+            ],
+            [
+              "Apollo公司parent ID",
+              "可改invoice owner",
+              null,
+              "仅provider公司引用"
+            ],
+            [
+              "Profile not_found/null",
+              "公司不存在/人数零",
+              null,
+              "保缺失并人工核"
+            ]
+          ],
+          "en": [
+            [
+              "domainTools returns contract",
+              "Company enriched",
+              null,
+              "Authorized execution/result still needed"
+            ],
+            [
+              "Apollo parent ID",
+              "Change invoice owner",
+              null,
+              "Provider company reference only"
+            ],
+            [
+              "Profile miss/null",
+              "Absent company/zero staff",
+              null,
+              "Preserve missing evidence/review"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Provider terms需要合资格管理员",
+        "en": "Provider terms need eligible administrator review"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议公司更新证据，非统一API\ncompany_domain_task: <approved>\nprovider_contract_terms_scope: <reviewed>\nitem_source_error_match: <retained>\nold_proposed_fields: <explicit>\ninternal_record_approval: <separate>\ncrm_write_receipt: <read back>",
+          "建议控制流\nselect approved company-only source\ninspect access terms and tool contract\nexecute only within approved data scope\nretain per-item errors misses and nulls\npropose sourced differences for operations\nwrite CRM only with independent authority"
+        ],
+        "en": [
+          "Suggested company-change evidence, not universal API\ncompany_domain_task: <approved>\nprovider_contract_terms_scope: <reviewed>\nitem_source_error_match: <retained>\nold_proposed_fields: <explicit>\ninternal_record_approval: <separate>\ncrm_write_receipt: <read back>",
+          "Suggested control flow\nselect approved company-only source\ninspect access terms and tool contract\nexecute only within approved data scope\nretain per-item errors misses and nulls\npropose sourced differences for operations\nwrite CRM only with independent authority"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Apollo公司scope不需全部写权",
+        "en": "Apollo company scope needs no blanket writes"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "内部运营批准record/fields，独立CRM身份写入并读回；采购付款资格另核。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Operations approves record/fields; separate CRM identity writes/readbacks, with independent supplier/payment rights."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Team未启/terms待审/仅discovery",
+              null,
+              null,
+              null
+            ],
+            [
+              "逐项error/miss/estimated字段null",
+              null,
+              null,
+              null
+            ],
+            [
+              "同名异domain/provider parent冲突",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Disabled team/pending terms/discovery",
+              null,
+              null,
+              null
+            ],
+            [
+              "Item error/miss/null estimated field",
+              null,
+              null,
+              null
+            ],
+            [
+              "Same name/different domain/parent conflict",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Miss或null不是公司不存在",
+        "en": "Misses/nulls do not prove a company absent"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算公司数据执行、匹配、人工和readback，不换算provider credits或引用质量宣传。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget company-data execution, matching, review and readback without converting provider credits or claiming quality.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "字段差异须内部批准与readback",
+        "en": "Field changes need internal approval and readback"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "Approved公司scope、真实contract/terms、逐项provenance、内部写权分离。",
+        "en": "Approved company scope, actual contracts/terms, item provenance and separate internal writes."
+      },
+      "not_for": {
+        "zh-CN": "统一key即CRM登录、discovery当执行、自动接受terms、null当零、公司ID当付款权。",
+        "en": "Unified key as CRM login, discovery as execution, auto terms, null as zero or company ID as payer authority."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Alexandria data provider not user-app action boundary",
+      "url": "https://docs.firecrawl.dev/features/alexandria"
+    },
+    {
+      "label": "Direct Apollo December2026 company read contract",
+      "url": "https://docs.apollo.io/reference/organization-enrichment"
+    },
+    {
+      "label": "Exa company discovery and structured Agent distinction",
+      "url": "https://docs.exa.ai/docs/search/data/companies-people"
+    },
+    {
+      "label": "Alexandria December16 company catalogue",
+      "url": "https://alexandria.firecrawl.dev/categories/company"
+    },
+    {
+      "label": "Firecrawlv2 provider access terms and discovery schema",
+      "url": "https://docs.firecrawl.dev/api-reference/endpoint/scrape"
+    },
+    {
+      "label": "Alexandria Apollo actual company capabilities",
+      "url": "https://alexandria.firecrawl.dev/providers/apollo"
+    },
+    {
+      "label": "Listing owner control-plane separation",
+      "url": "https://docs.firecrawl.dev/features/alexandria-listing"
+    }
+  ]
+}

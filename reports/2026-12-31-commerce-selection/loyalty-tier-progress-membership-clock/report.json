@@ -1,0 +1,367 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "跨年进度归零不等于 VIP 会籍到期",
+    "en": "New-year progress reset is not VIP membership expiry"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "Progress reset 不是已持有 tier 到期",
+        "en": "Progress resets differ from held-tier expiry"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Smile earned progress 非当前余额、calendar 用 UTC；LoyaltyLion qualification 与 membership term 分开；Yotpo current/legacy、store scope 和 refund 重评有别。",
+          "绑定 store/program/customer/participation，钱包、earned progress、window、held-tier expiry 各自读取。"
+        ],
+        "en": [
+          "Smile earned progress differs from balance and uses UTC calendars; LoyaltyLion separates qualification/term; Yotpo program/store/refund scope differs.",
+          "Bind store/program/customer/participation and read wallet, progress, window and held-tier expiry separately."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定 store/program/customer/participation，钱包、earned progress、window、held-tier expiry 各自读取。",
+          "合成案例：BJT 新年顾客已兑换积分，Agent 不能提前按零余额降级，需核真实 earned window 与仍保留会籍。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind store/program/customer/participation and read wallet, progress, window and held-tier expiry separately.",
+          "Synthetic case: at BJT new year a shopper has redeemed points; do not demote from zero balance—read qualifying history and held membership.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Smile 年界是 BJT 08:00 而非零点",
+        "en": "Smile year boundary is 08:00 BJT not midnight"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：BJT 新年顾客已兑换积分，Agent 不能提前按零余额降级，需核真实 earned window 与仍保留会籍。",
+          "Smile UTC、LoyaltyLion rolling/cohort、Yotpo current/store/refund 按实际文档，不跨平台套时钟。",
+          "先解释真实资格，真错误才商户批准准确 correction/entry reward，checkout/payment 独立。"
+        ],
+        "en": [
+          "Synthetic case: at BJT new year a shopper has redeemed points; do not demote from zero balance—read qualifying history and held membership.",
+          "Use actual Smile UTC, LoyaltyLion rolling/cohort and Yotpo current/store/refund rules; do not transplant clocks.",
+          "Explain real eligibility, obtain merchant approval only for a genuine scoped correction/reward, and keep checkout/payment separate."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "已兑换余额不撤销 earned progress",
+        "en": "Redeemed balances do not erase earned progress"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定 store/program/customer/participation，钱包、earned progress、window、held-tier expiry 各自读取。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind store/program/customer/participation and read wallet, progress, window and held-tier expiry separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "已兑换积分余额低",
+              "VIP 该降级吗",
+              null,
+              "看 earned window 与 held tier"
+            ],
+            [
+              "BJT 新年零点",
+              "Smile UTC 已跨年吗",
+              null,
+              "08:00 BJT 才到 UTC 年界"
+            ],
+            [
+              "另一店 spend/shared points",
+              "同一资格吗",
+              null,
+              "核 Yotpo threshold/store scope"
+            ]
+          ],
+          "en": [
+            [
+              "Low redeemed-point balance",
+              "VIP should drop",
+              null,
+              "Read earned window and held tier"
+            ],
+            [
+              "BJT midnight new year",
+              "Smile UTC year changed",
+              null,
+              "UTC boundary is 08:00 BJT"
+            ],
+            [
+              "Other-store spend/shared points",
+              "Same qualification",
+              null,
+              "Verify threshold/store scope"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Pending points 与 spend milestone 不同",
+        "en": "Pending points differ from spend milestones"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议会员证据，非统一 API\nstore_program_customer: <scoped>\nparticipation_and_cohort: <actual>\nwallet_earned_progress: <separate>\nwindow_timezone: <verified or unknown>\nheld_tier_expiry: <read>\ncorrection_reward: <approved>",
+          "建议处理流\nread native program and customer membership\nclassify balance progress and held tier\napply actual time basis and qualifying events\nexplain mismatch without inventing rewards\napprove only exact genuine correction\nread tier reward and commerce results separately"
+        ],
+        "en": [
+          "Suggested loyalty evidence, not universal API\nstore_program_customer: <scoped>\nparticipation_and_cohort: <actual>\nwallet_earned_progress: <separate>\nwindow_timezone: <verified or unknown>\nheld_tier_expiry: <read>\ncorrection_reward: <approved>",
+          "Suggested processing flow\nread native program and customer membership\nclassify balance progress and held tier\napply actual time basis and qualifying events\nexplain mismatch without inventing rewards\napprove only exact genuine correction\nread tier reward and commerce results separately"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Yotpo shared points 不等于跨店 spend",
+        "en": "Yotpo shared points are not cross-store spend"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "先解释真实资格，真错误才商户批准准确 correction/entry reward，checkout/payment 独立。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Explain real eligibility, obtain merchant approval only for a genuine scoped correction/reward, and keep checkout/payment separate."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "积分兑换但 earned history 不变",
+              null,
+              null,
+              null
+            ],
+            [
+              "BJT 零点与 UTC 年界不同",
+              null,
+              null,
+              null
+            ],
+            [
+              "不同 refund cohort 或 store scope",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Redeemed points with unchanged earned history",
+              null,
+              null,
+              null
+            ],
+            [
+              "BJT midnight versus UTC year boundary",
+              null,
+              null,
+              null
+            ],
+            [
+              "Different refund cohort or store scope",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Refund cohort 决定 tier 重评行为",
+        "en": "Refund cohorts change tier re-evaluation"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "解释、rule/event 读取、商户审核、native correction、tier/reward 对账分别预算；无实测复购提升或统一费用。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget explanation, rule/event reads, merchant review, native correction and tier/reward checks; no measured repeat-purchase uplift or uniform rate.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "先解释真实会籍，再批准确纠正",
+        "en": "Explain real membership before exact corrections"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "准确 program/参与资格、时钟和已持有会籍，真实纠正需批准并单独核发奖。",
+        "en": "Actual program/participation, clock and held membership, with approved genuine corrections and separate reward evidence."
+      },
+      "not_for": {
+        "zh-CN": "余额当 tier progress；BJT 当 UTC；所有 lifetime 同义；单客改全局；积分或 tier update 当付款。",
+        "en": "Balance as progress; BJT as UTC; identical lifetime semantics; global edits for one case; points/tier updates as payment."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Smile earned milestones and UTC membership clock",
+      "url": "https://help.smile.io/en/articles/4036321-understand-vip-tier-milestones"
+    },
+    {
+      "label": "Smile settings and customer placement recalculation",
+      "url": "https://help.smile.io/en/articles/4036300-configure-vip-settings.md"
+    },
+    {
+      "label": "LoyaltyLion September guide and June refund cohort",
+      "url": "https://help.loyaltylion.com/articles/building-tiers-how-they-work"
+    },
+    {
+      "label": "Yotpo current program store and refund scope",
+      "url": "https://support.yotpo.com/docs/create-loyalty-tiers-program"
+    },
+    {
+      "label": "Smile guest platform and POS participation",
+      "url": "https://help.smile.io/en/articles/4536631-configure-program-participation.md"
+    }
+  ]
+}

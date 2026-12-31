@@ -1,0 +1,371 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "期中加席可能删除原续费减席计划",
+    "en": "Midterm seat changes can erase renewal reduction plans"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "期中加席不保证旧续费计划仍在",
+        "en": "Midterm adds do not preserve renewal plans"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "CSP immediate change 删除 scheduled renewal，减席窗口针对实际可减数量；Google annual 需续费选项/许可准备，assignment 与采购承诺分开。",
+          "绑定真实渠道/plan/term/customer，减席窗口读实际 count/deadline，partial upgrade 不重开。"
+        ],
+        "en": [
+          "CSP immediate changes delete scheduled renewals and reduction eligibility is scoped; Google annual needs renewal settings/license preparation, separate from assignment.",
+          "Bind actual channel/plan/term/customer; read reducible count/deadline, including inherited partial-upgrade windows."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定真实渠道/plan/term/customer，减席窗口读实际 count/deadline，partial upgrade 不重开。",
+          "合成案例：先排下期减席，再为新人紧急加席；Agent 需重读 future instructions，不把加席成功当节省计划仍在。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind actual channel/plan/term/customer; read reducible count/deadline, including inherited partial-upgrade windows.",
+          "Synthetic case: planned renewal reductions precede urgent new-hire seats; reread future instructions rather than assume the savings plan survives.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "CSP immediate change 会删 scheduled changes",
+        "en": "CSP immediate changes delete scheduled changes"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：先排下期减席，再为新人紧急加席；Agent 需重读 future instructions，不把加席成功当节省计划仍在。",
+          "CSP immediate 前后保存/回读 future instructions，人员意图变了须重批，不盲重放旧 quantity。",
+          "Google annual/Flexible/reseller 与 direct Microsoft 区别处理，保数据准备和真实 renewal/invoice 独立验收。"
+        ],
+        "en": [
+          "Synthetic case: planned renewal reductions precede urgent new-hire seats; reread future instructions rather than assume the savings plan survives.",
+          "Read future instructions before/after CSP immediate changes and reapprove changed intent instead of replaying old quantities.",
+          "Distinguish Google annual/Flexible/reseller and Microsoft direct; preserve data and verify actual renewal/invoice separately."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "只读当前 quantity 会漏掉未来承诺",
+        "en": "Current quantity misses future commitments"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定真实渠道/plan/term/customer，减席窗口读实际 count/deadline，partial upgrade 不重开。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind actual channel/plan/term/customer; read reducible count/deadline, including inherited partial-upgrade windows."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "CSP urgent add 成功",
+              "旧续费减席仍在吗",
+              null,
+              "重读 future instructions"
+            ],
+            [
+              "Partial upgrade 新订阅",
+              "有新七天吗",
+              null,
+              "继承 source window"
+            ],
+            [
+              "Google annual unassign",
+              "立即节省吗",
+              null,
+              "续费 option/准备/实际账单"
+            ]
+          ],
+          "en": [
+            [
+              "CSP urgent add succeeds",
+              "Old reduction survives",
+              null,
+              "Read future instructions"
+            ],
+            [
+              "New partial-upgrade subscription",
+              "Fresh seven days",
+              null,
+              "Inherited source window"
+            ],
+            [
+              "Google annual unassignment",
+              "Immediate savings",
+              null,
+              "Renewal setting/preparation/invoice"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Partial upgrade 不新开取消窗口",
+        "en": "Partial upgrades do not open a fresh window"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议续费记录，非统一 API\ncustomer_subscription_channel: <actual>\nterm_frequency_quantity: <separate>\nreducible_count_deadline: <read>\nfuture_instructions_before_after: <verified>\ncurrent_future_approvals: <bound>\nrenewal_invoice_service: <separate>",
+          "建议处理流\nread channel term and existing future intent\napprove immediate seats and future consequences\nperform supported authorized action\nreread quantity and surviving instructions\nreapprove any changed future target\nverify renewal quantity invoice and service"
+        ],
+        "en": [
+          "Suggested renewal record, not universal API\ncustomer_subscription_channel: <actual>\nterm_frequency_quantity: <separate>\nreducible_count_deadline: <read>\nfuture_instructions_before_after: <verified>\ncurrent_future_approvals: <bound>\nrenewal_invoice_service: <separate>",
+          "Suggested processing flow\nread channel term and existing future intent\napprove immediate seats and future consequences\nperform supported authorized action\nreread quantity and surviving instructions\nreapprove any changed future target\nverify renewal quantity invoice and service"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "Google annual 去许可不立即降账",
+        "en": "Google annual removals do not cut bills now"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "Google annual/Flexible/reseller 与 direct Microsoft 区别处理，保数据准备和真实 renewal/invoice 独立验收。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Distinguish Google annual/Flexible/reseller and Microsoft direct; preserve data and verify actual renewal/invoice separately."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "减席计划后立即加席",
+              null,
+              null,
+              null
+            ],
+            [
+              "新增少量 seats 与旧窗口不同",
+              null,
+              null,
+              null
+            ],
+            [
+              "Annual 月付/Google option 漏配",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Immediate add after reduction schedule",
+              null,
+              null,
+              null
+            ],
+            [
+              "New seats differ from old reduction window",
+              null,
+              null,
+              null
+            ],
+            [
+              "Annual monthly bill/missing Google setting",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Monthly billing 不等于 monthly commitment",
+        "en": "Monthly billing is not monthly commitment"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合同 seat-term、模型变更、许可/数据准备、renewal/invoice 分列；无实测 true-down 节省或统一退款额。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget contracted seat-term, model/change, license/data preparation and renewal/invoice checks; no measured true-down savings or uniform refund.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "重核未来意图，再验实际 renewal",
+        "en": "Reapprove future intent and verify renewal"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "真实 channel/term/窗口、当前及未来批准、存续 schedule、数据保留和实际续费票据。",
+        "en": "Actual channel/term/window, current/future approvals, surviving schedules, retained data and actual renewal bills."
+      },
+      "not_for": {
+        "zh-CN": "加席后默认旧计划仍存；新 seat 重开全量窗口；unassign 当退款；monthly invoice 当月度合同；省钱删用户。",
+        "en": "Assume schedules survive; new seats reopen all windows; unassign equals refund; monthly invoice equals monthly term; delete users to save."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Partner Center scheduled changes and midterm deletion",
+      "url": "https://learn.microsoft.com/en-us/partner-center/developer/create-scheduled-changes"
+    },
+    {
+      "label": "CSP reduction windows and partial-upgrade inheritance",
+      "url": "https://learn.microsoft.com/en-us/partner-center/customers/create-a-new-subscription"
+    },
+    {
+      "label": "Microsoft direct account-type license rules",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/commerce/buy-licenses?view=o365-worldwide"
+    },
+    {
+      "label": "Google fewer-license renewal and preparation",
+      "url": "https://knowledge.workspace.google.com/admin/billing/reduce-user-licenses"
+    },
+    {
+      "label": "Google annual commitment and plan-date basis",
+      "url": "https://knowledge.workspace.google.com/admin/billing/annual-fixed-term-plan"
+    },
+    {
+      "label": "Google Flexible billing and add-on qualifications",
+      "url": "https://knowledge.workspace.google.com/admin/billing/flexible-plan"
+    }
+  ]
+}

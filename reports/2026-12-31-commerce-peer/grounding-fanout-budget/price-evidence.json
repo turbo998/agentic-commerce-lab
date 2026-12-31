@@ -1,0 +1,30 @@
+{
+  "verified_date_bjt": "2027-01-01",
+  "shift_date_bjt": "2026-12-31",
+  "price_provenance": "official_list_price",
+  "currency": "USD",
+  "actual_provider_usage": "not_measured",
+  "rates": {
+    "webiq_direct_search_per_1000_calls": {"value": "7.00", "source": "https://learn.microsoft.com/en-us/web-iq/resources/pricing"},
+    "webiq_direct_browse_per_1000_calls": {"value": "1.00", "source": "https://learn.microsoft.com/en-us/web-iq/resources/pricing"},
+    "perplexity_standard_search_per_1000_successful_requests": {"value": "5.00", "queries_per_request_up_to": 5, "source": "https://docs.perplexity.ai/docs/getting-started/pricing"},
+    "perplexity_agent_standard_web_search_per_invocation": {"value": "0.0025", "excludes": "model token charges", "source": "https://docs.perplexity.ai/docs/getting-started/pricing"},
+    "tavily_payg_per_credit": {"value": "0.008", "basic_credits": 1, "advanced_credits": 2, "source": "https://docs.tavily.com/documentation/api-credits"},
+    "exa_lite_per_1000_requests": {"value": "4.00", "included_results": 10, "extra_result_per_1000": "1.00", "source": "https://exa.ai/docs/admin/pricing"},
+    "firecrawl_payg_per_1000_credits": {"value": "2.00", "search_credits_per_10_results_rounded_up": 2, "ordinary_scrape_credits_per_page": 1, "json_additional_credits_per_page": 4, "source": "https://docs.firecrawl.dev/billing"},
+    "browser_use_ordinary_browser_per_hour": {"value": "0.06", "billing_unit": "minute", "minimum_minutes": 1, "excludes": "model, traffic and search charges; older plans have their own rate", "source": "https://docs.browser-use.com/cloud/guides/billing"}
+  },
+  "synthetic_examples": [
+    {"product": "perplexity_standard_search", "successful_requests": 1, "queries": 5, "derived_usd": "0.005"},
+    {"product": "tavily_advanced_payg", "requests": 1, "credits": 2, "derived_usd": "0.016"},
+    {"product": "exa_lite", "requests": 1, "returned_results": 20, "derived_usd": "0.014"},
+    {"product": "firecrawl_search_scrape_json_payg", "returned_results": 11, "ordinary_scraped_json_pages": 11, "derived_credits": 59, "derived_usd": "0.118", "excludes": "other modifiers, PDFs, provider-routed URLs and negotiated terms"}
+  ],
+  "guardrails": [
+    "Examples are different workloads, not a cheapest-provider ranking.",
+    "Foundry agent turns are not equated with direct Web IQ API call counts.",
+    "No legacy Sonar prices are inferred from Agent or Search pricing.",
+    "List price excludes taxes, discounts and contract-specific adjustments.",
+    "Rates do not establish accuracy, freshness, latency or merchant checkout authority."
+  ]
+}

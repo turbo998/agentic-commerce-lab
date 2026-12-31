@@ -1,0 +1,359 @@
+{
+  "report_type": "architecture_readiness",
+  "provenance": "synthetic",
+  "independently_reproduced": false,
+  "measurement_status": "not_measured",
+  "metrics": {
+    "conversion_lift_pct": null,
+    "p95_latency_ms": null,
+    "payment_success_pct": null
+  },
+  "title": {
+    "zh-CN": "新归属规则不会修复已有差旅费用",
+    "en": "New assignment defaults do not repair old travel expenses"
+  },
+  "cards": [
+    {
+      "kind": "overview",
+      "eyebrow": "HANDS-ON · COMMERCE",
+      "headline": {
+        "zh-CN": "Booker Traveler Expense owner不相同",
+        "en": "Booker traveler and expense owner can differ"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "Perk Draft可见性、booker/traveler/processor和line粒度；Ramp future-only policy与类型路由，expense编辑不改booking。",
+          "绑定公司与booking/invoice/line、booker/traveler和实际付款类型。"
+        ],
+        "en": [
+          "Perk Draft visibility, booker/traveler/processor and line granularity; Ramp future-only/type routing; expense edits do not change bookings.",
+          "Bind company, booking/invoice/line, booker/traveler and real payment type."
+        ]
+      },
+      "columns": {
+        "zh-CN": [
+          "绑定公司与booking/invoice/line、booker/traveler和实际付款类型。",
+          "合成案例：助理替同事订票，费用归属或可见性不合预期；Agent核native策略和旧记录，processor批准修复，不改票或报销。",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ],
+        "en": [
+          "Bind company, booking/invoice/line, booker/traveler and real payment type.",
+          "Synthetic case: assistant-booked travel imports with unexpected ownership/visibility; Agent maps native strategy and old records, processor approves repair without rebooking or reimbursement.",
+          "latency: not_measured · tokens: not_measured · no payment API executed"
+        ]
+      }
+    },
+    {
+      "kind": "case",
+      "eyebrow": "SCENARIO: BUSINESS CHANGE",
+      "headline": {
+        "zh-CN": "Travel draft仅给processor管理",
+        "en": "Travel draft is processor-only"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成案例：助理替同事订票，费用归属或可见性不合预期；Agent核native策略和旧记录，processor批准修复，不改票或报销。",
+          "核Draft/Travel draft、group例外和新旧cutover；未知交processor。",
+          "逐记录批准改派和readback，原booking、财务review/export和付款分别处理。"
+        ],
+        "en": [
+          "Synthetic case: assistant-booked travel imports with unexpected ownership/visibility; Agent maps native strategy and old records, processor approves repair without rebooking or reimbursement.",
+          "Check Draft visibility, group exceptions and cutover; send unknowns to the processor.",
+          "Approve per-record repair/readback; keep booking, review/export and payment separate."
+        ]
+      }
+    },
+    {
+      "kind": "matrix",
+      "eyebrow": "WHAT I TESTED",
+      "headline": {
+        "zh-CN": "Periodic invoice按line导入expense",
+        "en": "Periodic invoices import expenses per line"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "合成架构推演，不是模型执行结果；模型答案全部未测。",
+          "绑定公司与booking/invoice/line、booker/traveler和实际付款类型。"
+        ],
+        "en": [
+          "Synthetic architecture cases, not model executions; model answers are unmeasured.",
+          "Bind company, booking/invoice/line, booker/traveler and real payment type."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ],
+          "en": [
+            "SCENARIO",
+            "QUESTION/TASK",
+            "MODEL ANSWER",
+            "ACTION"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Travel draft已分配Employee",
+              "员工必可见",
+              null,
+              "核import status和角色"
+            ],
+            [
+              "改为traveler-first",
+              "旧费用已修复",
+              null,
+              "仅新booking；backlog另审"
+            ],
+            [
+              "Expense Employee改名",
+              "旅客/收款人已改",
+              null,
+              "不影响原travel booking"
+            ]
+          ],
+          "en": [
+            [
+              "Employee set on Travel draft",
+              "Employee can see it",
+              null,
+              "Check import status and role"
+            ],
+            [
+              "Switch traveler-first",
+              "Old expenses repaired",
+              null,
+              "New bookings only; review backlog"
+            ],
+            [
+              "Change expense Employee",
+              "Traveler/payee changed",
+              null,
+              "Original booking unaffected"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "contract",
+      "eyebrow": "UNDER THE HOOD",
+      "headline": {
+        "zh-CN": "Group booking不走traveler-first",
+        "en": "Group bookings do not use traveler-first"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "商户控制建议，不是厂商完整 API 契约或已执行 verifier。"
+        ],
+        "en": [
+          "Merchant control recommendation, not a complete vendor API contract or executed verifier."
+        ]
+      },
+      "code": {
+        "zh-CN": [
+          "建议导入差异，非统一写API\ncompany_booking_invoice_line: <bound>\nbooker_traveler_payment_type: <verified>\nimport_status_owner_strategy: <native>\nbacklog_and_group_exceptions: <explicit>\nprocessor_approval_receipt: <required>\nbooking_payment: <separate>",
+          "建议控制流\nmap real company and import granularity\ninspect status and assignment strategy\nidentify group and old-record exceptions\nobtain authorized processor approval\nrepair through supported native handling\nread back expense without changing booking"
+        ],
+        "en": [
+          "Suggested import difference, not universal write API\ncompany_booking_invoice_line: <bound>\nbooker_traveler_payment_type: <verified>\nimport_status_owner_strategy: <native>\nbacklog_and_group_exceptions: <explicit>\nprocessor_approval_receipt: <required>\nbooking_payment: <separate>",
+          "Suggested control flow\nmap real company and import granularity\ninspect status and assignment strategy\nidentify group and old-record exceptions\nobtain authorized processor approval\nrepair through supported native handling\nread back expense without changing booking"
+        ]
+      }
+    },
+    {
+      "kind": "robustness",
+      "eyebrow": "ROBUSTNESS CHECK",
+      "headline": {
+        "zh-CN": "策略变更只影响新记录",
+        "en": "New defaults do not replay existing records"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "计划测试集；原始、扰动和变化数值未测，不补零。",
+          "逐记录批准改派和readback，原booking、财务review/export和付款分别处理。"
+        ],
+        "en": [
+          "Planned tests; original, perturbed and change values are unmeasured, not zero.",
+          "Approve per-record repair/readback; keep booking, review/export and payment separate."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ],
+          "en": [
+            "QUESTION/ANSWER",
+            "ORIGINAL",
+            "PERTURBED",
+            "CHANGE (PTS)"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Group/多旅客/periodic fee line",
+              null,
+              null,
+              null
+            ],
+            [
+              "Travel draft/外公司owner/旧记录",
+              null,
+              null,
+              null
+            ],
+            [
+              "无card data/VAT/PDF",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Group/multiple travelers/periodic fee line",
+              null,
+              null,
+              null
+            ],
+            [
+              "Travel draft/external owner/old record",
+              null,
+              null,
+              null
+            ],
+            [
+              "Missing card data/VAT/PDF",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "latency",
+      "eyebrow": "LATENCY",
+      "headline": {
+        "zh-CN": "Expense编辑不修改travel booking",
+        "en": "Expense edits do not change travel bookings"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "预算真实expense line、owner修复和review；不以booking数假定一对一或捏造节省。",
+          "计划负载，不是实测样本；无中位数、P95、重复次数或硬件性能结果。"
+        ],
+        "en": [
+          "Budget actual expense lines, ownership repair and review; no assumed one-to-one bookings or measured savings.",
+          "Planned loads, not measured samples; no median, P95, repeat count or hardware performance result."
+        ]
+      },
+      "table": {
+        "headers": {
+          "zh-CN": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ],
+          "en": [
+            "PLANNED LOAD",
+            "PRIMARY",
+            "BASELINE",
+            "REPEATS"
+          ]
+        },
+        "rows": {
+          "zh-CN": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ],
+          "en": [
+            [
+              "Single change",
+              null,
+              null,
+              null
+            ],
+            [
+              "Concurrent changes",
+              null,
+              null,
+              null
+            ],
+            [
+              "Recovery backlog",
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "readiness",
+      "eyebrow": "MY TAKE",
+      "headline": {
+        "zh-CN": "无card或VAT映射不是零或应付现金",
+        "en": "Missing card or VAT data is not zero or cash owed"
+      },
+      "paragraphs": {
+        "zh-CN": [
+          "能力与费用资格依官方来源；合成案例不能证明生产就绪。"
+        ],
+        "en": [
+          "Capabilities and pricing eligibility follow official sources; synthetic cases do not prove production readiness."
+        ]
+      },
+      "good_fit": {
+        "zh-CN": "原生粒度、公司owner映射、可见性、cutover与processor单笔批准。",
+        "en": "Native granularity, company ownership, visibility, cutover and processor-approved repair."
+      },
+      "not_for": {
+        "zh-CN": "统一取traveler、全局策略修旧单、Travel draft必可见、expense改票、无match就报销。",
+        "en": "Always traveler, defaults as backlog repair, visible Travel draft, expense as booking edit or reimbursement from missing matches."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Perk official public article travel booking expense body",
+      "url": "https://support.perk.com/api/v2/help_center/en-us/articles/22004055638172.json"
+    },
+    {
+      "label": "Perk official public processor role and booking separation",
+      "url": "https://support.perk.com/api/v2/help_center/en-us/articles/22004060444444.json"
+    },
+    {
+      "label": "Ramp expense policy routing cutover and duties",
+      "url": "https://support.ramp.com/setting-up-expense-review-policies-for-transactions-and-reimbursements/"
+    }
+  ]
+}
